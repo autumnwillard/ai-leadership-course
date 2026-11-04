@@ -38,7 +38,7 @@ Source detail per module (situations, objectives, exercises, cases): [`curriculu
 |---|---|---|---|---|
 | C0 | Orientation: where you are, where AI is (Nov 2026) + diagnostic | 0.25 | M0, P0 | Diagnostic that recommends modules to skip |
 | C1 | Talk credibly: the ~15 concepts that drive every AI decision | 1.5 | M1, P1 | "Ask" cards + short intuition visuals (context window, model tiers, cost per task) |
-| C2 | Your AI-powered work week: research, analysis, writing, meetings, delegating to agents | 1.5 | P2 (+ M4 personal use) | Hands-on workflow labs (recorded outputs, live optional) + judge-the-output |
+| C2 | Your AI-powered work week: research, analysis, writing, meetings, delegating to agents | 1.5 | P2 (+ M4 personal use) | Agent workflow labs (Claude Code / chat) + judge-the-output |
 | C3 | Choosing tools, evaluating vendors, spotting hype | 1.5 | M2, P4 | Role-play: push back on a vendor pitch; spot the benchmark trick |
 | C4 | Judging AI opportunities and proposals (and saying no) | 1.5 | P5, M7 | Scenario simulator: triage proposals; copilot vs. agent vs. autopilot |
 | C5 | Is it working? Cost, ROI and measuring impact | 1.25 | M6, P7 | Cost / value / ROI calculator; read a misleading dashboard |
@@ -105,8 +105,8 @@ An optional "Explain more" expander is available for readers who want the full p
 | **Scenario decision simulator** | M (engine) | Branching decisions with consequences and expert rationale. It also powers case studies and capstones. This is the most important piece to build. |
 | "Which tool or approach fits?" matcher | S | Drag situations onto approaches or tools |
 | Judge the AI output | M | Review real outputs, then make a ship/don't-ship call with reasons |
-| Role-play conversations | M | Vendor, CFO, skeptical engineer. Scripted branches offline, LLM-driven when live. |
-| Hands-on workflow labs | S–M each | Real PM/EM tasks; recorded outputs offline, live with a key |
+| Role-play conversations | M | Vendor, CFO, skeptical engineer. Scripted branches in-app, plus an optional agent-lab prompt to role-play in chat. |
+| Agent labs | S–M each | Real PM/EM tasks done in Claude Code or chat from in-app instructions (see 4.5) |
 | Cost / value / ROI calculator | S | Sliders for volume, model tier and price → cost per task and ROI |
 | Adoption roadmap builder | M | Arrange phases, owners and metrics; compared against a reference plan |
 | Intuition visuals (context window, tiers, agent loop) | S each | 2–5 minutes each, and only where they change a decision |
@@ -116,7 +116,7 @@ An optional "Explain more" expander is available for readers who want the full p
 - **Per module:** scenario quiz (mastery at 80%) + one practical artifact (memo, policy, scorecard), self-scored against a visible rubric and an expert exemplar.
 - **Question types:** best/worst ranking, sort and categorize, spot the flaw, estimate, choose and justify, explain it to an exec.
 - **Confidence rating** on answers. Confident wrong answers get scheduled for earlier review.
-- **Capstones:** rubric-graded, with an expert exemplar. LLM feedback is post-v1.
+- **Capstones:** rubric-graded, with an expert exemplar. Agent-assisted feedback may come later.
 
 ### 4.4 Progress and motivation
 - **Per-objective mastery:** Not started → Attempted → Familiar → Proficient → Mastered (Khan-style). Mastered requires a correct answer on a later spaced check, and levels decay.
@@ -125,18 +125,32 @@ An optional "Explain more" expander is available for readers who want the full p
 - **Review queue:** a single FSRS-scheduled queue (ts-fsrs) fed by in-lesson prompts and "Ask" cards in situational form. A "reviews due" badge appears on the dashboard.
 - **Export/import** of progress as JSON.
 
-### 4.5 Optional live labs
-- Every lab works offline with recorded outputs labeled "sample output."
-- Live mode means the learner's own Anthropic or OpenAI key (local models optional later), called through a server-side proxy. The key never reaches the browser.
-- **Key storage (v1):** `.env.local`, with an in-app Settings entry that writes to the gitignored local DB. OS keychain is deferred.
-- **Guardrails:**
-  - a model allowlist
-  - a small default `max_tokens`
-  - a cost estimate before each run
-  - per-session and monthly caps
-  - a response cache
-  - a spend log shown in Settings
-- **Docs** tell the learner to use a dedicated provider workspace with a low spend limit.
+### 4.5 Agent labs ("Try it with an agent")
+The app never calls an AI model and stores no API keys. Hands-on practice happens in the learner's own AI tools. The app gives precise instructions, then brings the learner back to reflect and self-check.
+
+**Default tool:** Claude Code. Labs stay model-flexible and say when another tool would work equally well.
+
+**Each lab is an `<AgentLab>` card with:**
+| Field | Purpose |
+|---|---|
+| **Where** | `chat` (claude.ai / desktop app), `terminal` (Claude Code in a folder), or `either`, with a one-line reason (e.g., "terminal: it needs to read and write the files in the lab folder") |
+| **Model** | `any` by default. When a lab needs a particular tier (e.g., "frontier tier: the long, multi-step reasoning is the point"), it says so and why. Tier → current model names resolve from `content/data/models.yaml`. |
+| **Effort** | Reasoning/effort level to set (e.g., low / medium / high), and why, when it matters |
+| **Setup** | What to open or prepare, e.g., `cd labs/c2-research && claude`, or "start a new chat, attach `tickets.csv`" |
+| **Prompt(s)** | Copy-button prompt blocks, including follow-ups |
+| **Time** | Expected minutes |
+| **What to look for** | What a good result looks like, and the planted traps or failure modes to watch for |
+| **Check back** | In-app questions answered after the lab (what happened, what you had to fix, would you delegate this again). Saved to progress, and some count toward mastery. |
+
+**Lab materials:** a `labs/` folder in the repo holds fictional sample data per lab (tickets, transcripts, a usage export, a messy spec, a small demo codebase for engineering labs). Each lab folder can include a `CLAUDE.md` that sets up its scenario.
+
+**Lab types:**
+- **Workflow labs:** do a real PM/EM task with an agent (synthesis, analysis, drafting, delegating).
+- **Judge-the-agent labs:** run a task, then audit the output against a checklist.
+- **Role-play labs:** a prompt that turns a chat into the skeptical CFO, the vendor or the anxious junior. The in-app scripted version stays available as the offline default.
+- **Real-work bridges:** "try this on your own work this week" variants.
+
+**Safety notes on every lab:** use the provided fictional data, never paste real customer data, and say which permission modes are appropriate in the terminal.
 
 ## 5. UI / UX
 
@@ -148,7 +162,8 @@ Detail, including wireframes: [`ui.md`](docs/research/ui.md).
 - **Lesson (`/m/[module]/[lesson]`):** stepped reveal, sticky progress.
 - **Quiz:** module scenario quiz and results.
 - **Review (`/review`):** the flashcard queue.
-- **Glossary**, **Progress** and **Settings** (keys, budget, export).
+- **Glossary**, **Progress** and **Settings** (theme, export/import).
+- **Labs index (`/labs`):** all agent labs, filterable by where (chat/terminal), model tier and effort.
 
 **Principles:**
 - Calm, readable typography and light/dark themes.
@@ -169,7 +184,6 @@ Versions as of 2026-11-04; detail in [`ui.md` §3](docs/research/ui.md).
 | Visuals | Motion (animation), React Flow (interactive diagrams), D3/Recharts (charts), Mermaid (quick text diagrams) |
 | Persistence | SQLite via Drizzle + libSQL (`data/course.db`, gitignored), behind a `ProgressStore` interface |
 | Spaced repetition | ts-fsrs |
-| LLM proxy | Vercel AI SDK in a Route Handler (`/api/llm`) |
 | Testing | Vitest (mastery and FSRS logic), Playwright smoke test that renders every lesson |
 | Run | `npm run dev` |
 
@@ -184,7 +198,7 @@ content/
   data/{models,prices,stats,regulation}.yaml   # volatile facts with source/date/confidence
 ```
 
-**DB tables (sketch):** `lesson_progress`, `attempts`, `mastery`, `cards`, `review_log`, `activity`, `settings`, `llm_usage`.
+**DB tables (sketch):** `lesson_progress`, `attempts`, `mastery`, `cards`, `review_log`, `activity`, `settings`, `lab_reflections`.
 
 ## 7. Build plan (phases)
 1. **Skeleton:** scaffold the app, theme, content loader, `LessonShell` with `Step`/`Check`, and one sample lesson.
@@ -193,7 +207,7 @@ content/
 4. **Review:** FSRS queue, card sync from content.
 5. **Reference:** glossary popovers, search, toolkit pages.
 6. **Visual kit:** FlowDiagram, Mermaid, calculator and chart widgets, Predict.
-7. **Live labs:** `/api/llm` proxy, Settings, guardrails, first live lab.
+7. **Agent labs:** `<AgentLab>` component, `labs/` sample-data folders, check-back reflections, labs index.
 8. **Content:** fact verification pass, then author modules in course order. C0–C2 come first to validate the format, then the rest.
 9. **Polish:** progress page, export/import, a11y pass.
 
@@ -203,16 +217,17 @@ Phases 1–7 build the platform. Phase 8 is the bulk of the effort: good scenari
 - Multi-user accounts, hosting, auth, payments.
 - Deep ML theory, math, or building AI systems.
 - Notifications or email reminders.
-- OS keychain key storage.
+- Any in-app model calls, API keys or proxies. Hands-on AI work happens in the learner's own agent (§4.5).
 
 ## 9. Future (post-v1)
 - Hosting (Turso + auth).
-- LLM-graded free-text answers by default.
+- Optional agent-assisted feedback: a lab prompt that has Claude grade an artifact against its rubric.
 - More capstones.
 - A content-refresh workflow that re-runs research agents monthly and diffs `content/data/`.
 
 ## 10. Decisions (resolved 2026-11-04)
-1. **Capstone and artifact grading:** v1 uses self-scoring against a rubric and an expert exemplar. LLM feedback is a post-v1 option.
+0. **No in-app AI (pivot, 2026-11-04):** the app does not call models or hold API keys. Hands-on practice happens as agent labs: instructions for Claude Code or chat, stating where, model tier and effort when they matter (§4.5).
+1. **Capstone and artifact grading:** v1 uses self-scoring against a rubric and an expert exemplar. Agent-assisted feedback (running the rubric through Claude) may come later as a lab.
 2. **Content authoring:** Claude drafts all content from the research. The author approves only the overall structure (the lesson-level table of contents in [`docs/TOC.md`](docs/TOC.md)), not individual lessons.
 3. **Tracks:** the learner takes both the engineering and product tracks in full (~20 h).
 4. **Model names:** lessons refer to model *tiers* generically ("frontier", "fast/cheap"). Specific names come from `content/data/models.yaml` after verification.
