@@ -1,0 +1,20 @@
+id: j1-concepts-that-drive-decisions
+code: J1
+title: "Concepts that drive decisions"
+block: judge
+hours: 0.75
+summary: ""
+objectives: []
+lessons:
+  - slug: 01-tiers-effort-and-the-costqualityspeed-dial
+    title: "Tiers, effort and the cost/quality/speed dial"
+    summary: "→ tradeoff dial widget."
+    minutes: 15
+  - slug: 02-the-four-levers
+    title: "The four levers"
+    summary: "Context → RAG → tools → fine-tuning → \"which lever?\" matcher."
+    minutes: 15
+  - slug: 03-decode-the-meeting
+    title: "Decode the meeting"
+    summary: "Flag the hand-wavy claims in a design-review transcript and pick the best follow-up question."
+    minutes: 15

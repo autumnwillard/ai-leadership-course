@@ -1,0 +1,48 @@
+id: u3-scaling-yourself
+code: U3
+title: "Scaling yourself"
+block: use
+hours: 1.0
+summary: ""
+objectives: []
+lessons:
+  - slug: 01-the-trust-ladder
+    title: "The trust ladder"
+    summary: "Local → checked → longer → parallel → unattended. Trust first, then parallel."
+    minutes: 10
+  - slug: 02-two-agents-at-once
+    title: "Two agents at once"
+    summary: "Worktrees, and watching the bottleneck move to your review."
+    minutes: 10
+    lab:
+      id: u3-2
+      title: "Two agents at once"
+      minutes: 10
+      where: terminal
+  - slug: 03-hooks
+    title: "Hooks"
+    summary: "Automate the correction you keep making."
+    minutes: 10
+    lab:
+      id: u3-3
+      title: "Hooks"
+      minutes: 10
+      where: terminal
+  - slug: 04-the-overnight-contract-small
+    title: "The overnight contract, small"
+    summary: "A bounded unattended run (goal, finish condition, permissions, escape hatch), then a morning audit."
+    minutes: 10
+    lab:
+      id: u3-4
+      title: "The overnight contract, small"
+      minutes: 10
+      where: terminal
+  - slug: 05-debug-a-bad-session
+    title: "Debug a bad session"
+    summary: "Find the root cause in a transcript and fix the setup, not the output."
+    minutes: 10
+    lab:
+      id: u3-5
+      title: "Debug a bad session"
+      minutes: 10
+      where: terminal

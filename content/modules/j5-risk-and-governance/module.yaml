@@ -1,0 +1,34 @@
+id: j5-risk-and-governance
+code: J5
+title: "Risk and governance"
+block: judge
+hours: 1.0
+summary: ""
+artifact: "the one-page team AI policy"
+objectives: []
+lessons:
+  - slug: 01-inject-your-own-agent
+    title: "Inject your own agent"
+    summary: "A planted instruction in a sandbox, then the lethal trifecta across permission settings."
+    minutes: 10
+    lab:
+      id: j5-1
+      title: "Inject your own agent"
+      minutes: 10
+      where: terminal
+  - slug: 02-permissions-and-sandboxing-you-should-demand
+    title: "Permissions and sandboxing you should demand"
+    summary: "Modes, least privilege, MCP and skill approval."
+    minutes: 10
+  - slug: 03-data-and-shadow-ai
+    title: "Data and shadow AI"
+    summary: "What goes into which tool → the paste incident (branching)."
+    minutes: 10
+  - slug: 04-regulation-nov-2026
+    title: "Regulation (Nov 2026)"
+    summary: "EU AI Act dates, US state laws, provider vs. deployer → flag the high-risk features."
+    minutes: 10
+  - slug: 05-a-one-page-ai-policy
+    title: "A one-page AI policy"
+    summary: "An owner per row, stress-tested against 8 incidents."
+    minutes: 10

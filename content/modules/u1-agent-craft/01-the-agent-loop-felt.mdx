@@ -1,0 +1,139 @@
+<Step>
+
+## The situation
+
+It's Monday. Three sets of meeting notes from last week are sitting in a folder, and you need one clean list of action items before your 10:00. You hand it to an agent.
+
+You've probably done something like this before. This time, watch *how* the agent does it, not just what it hands back. Everything else in this module builds on that picture.
+
+<Predict
+  id="u1-1.predict-first-move"
+  question="You ask an agent to pull every action item from three meeting-note files in a folder. What does it do first?"
+  options={[
+    "Writes the list straight away from what it already knows",
+    "Looks for and reads the files",
+    "Asks you clarifying questions before doing anything",
+    "Searches the web for a meeting-notes template",
+  ]}
+  explain="It almost always reads first. The model can't see your files until it uses a tool to open them. What it reads becomes part of its context, and that's what it reasons over. Watch for this in the lab."
+/>
+
+</Step>
+
+<Step>
+
+## Run it
+
+<AgentLab id="u1-1">
+
+<Prompt
+  label="Prompt 1"
+  text={`Read the meeting notes in notes/ and write action-items.md: one table with columns Action, Owner, Due, Source file. Only include what's actually in the notes.`}
+/>
+
+While it works, don't intervene. Watch for each time it **reads** something, **runs** something, or **writes** something. Those are tool calls.
+
+<Prompt
+  label="Prompt 2: in a fresh session"
+  text={`Read the meeting notes in notes/ and write action-items-2.md: one table with columns Action, Owner, Due, Source file. Only include what's actually in the notes.`}
+/>
+
+Exit, start `claude` again in the same folder, and run Prompt 2. Then compare the two files.
+
+<LookFor>
+- Items with **no clear owner** ("we should probably…", "someone needs to…"). Did the agent invent an owner, leave it blank, or flag it?
+- The **relative date** "by Monday" in the customer call. Did it resolve the date, and was it right?
+- The **promise that isn't on the roadmap**. Is that an action item? Reasonable people disagree; notice what the agent decided.
+- **Differences between the two runs**, from the same prompt on the same files.
+</LookFor>
+
+</AgentLab>
+
+</Step>
+
+<Step>
+
+## What you just watched: the loop
+
+An agent is a **model + tools + a loop**. Each turn of the loop looks like this:
+
+1. **Read the context.** That's everything in front of the model right now: your prompt, the folder's `CLAUDE.md`, and every file and tool result so far.
+2. **Decide the next action.** Read a file, run a command, write a file, or stop and answer.
+3. **Act.** The harness (Claude Code here) runs that tool.
+4. **Observe.** The result is added to the context, and the loop goes around again.
+
+It stops when the model decides it's done, which is not the same as being *right*.
+
+<Callout title="Context is the whole game" kind="key">
+The model only knows what's in its context window this turn. It didn't "know" about Northwind Dental until it opened that file. That's why giving it the right material matters more than clever wording, and it's what U1.3 is about. In Claude Code, `/context` shows what's using the window right now.
+</Callout>
+
+</Step>
+
+<Step>
+
+## Why your two runs differed
+
+The model picks each next step by likelihood, not by a fixed rule. So the same prompt on the same files can take a different path and produce a different list. That's especially true where the notes are ambiguous, like an owner of "someone."
+
+That has two practical consequences:
+
+- **"It worked when I tried it" is one sample, not evidence.** When a teammate or a vendor shows you one good run, ask how often it works.
+- **Ambiguity in your input becomes variance in the output.** The fix is usually a clearer brief ("if there's no named owner, write UNASSIGNED"), not a better model. That's U1.2.
+
+</Step>
+
+<Step>
+
+<Check
+  id="u1-1.check-owner"
+  objective="u1.loop"
+  question="Run 1 lists Marcus as owner of 'update the on-call runbook.' Run 2 leaves it blank. The notes just say 'someone needs to.' What's the best read?"
+  options={[
+    "Run 1 is better: it filled in a sensible owner",
+    "The agent is broken; switch to a stronger model",
+    "The input is ambiguous, so the output varies; Run 1 invented a fact",
+    "Run 2 is wrong because every action needs an owner",
+  ]}
+  answer={2}
+  why={{
+    0: "Sensible-looking isn't the same as true. Marcus never took that item, and a plausible invention is the most dangerous kind.",
+    1: "A stronger model might guess more confidently, but it's still guessing. The fix is in the brief: tell it what to do when there's no owner.",
+    3: "Leaving it blank (or flagging it) is the honest output. Assigning owners is a decision for the humans in the meeting.",
+  }}
+  explain="The notes don't name an owner, so any owner is an invention. Different runs resolving ambiguity differently is the agent loop working as designed. Your brief should say how to handle it."
+/>
+
+<Check
+  id="u1-1.check-context"
+  objective="u1.loop"
+  question="Halfway through a long session, the agent ignores a rule from your first message. Based on the loop, what's the most likely cause?"
+  options={[
+    "The model is being disobedient",
+    "The rule is buried under a lot of later context, or was compacted away",
+    "Agents can only follow one rule at a time",
+    "The harness deleted your message",
+  ]}
+  answer={1}
+  why={{
+    0: "There's no intent here. The model weighs everything in context, and early instructions can lose out to a lot of later material.",
+    2: "Agents follow many rules at once; the problem is where the rule sits and how much competes with it.",
+    3: "Your message is still there (unless compacted). It's just one small part of a big context.",
+  }}
+  explain="Long sessions fill the context with file contents and tool results. Rules you'll always want belong in persistent context like CLAUDE.md (U1.3), and long work benefits from fresh sessions with a clean brief."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="Take this with you" kind="key">
+- An agent is a **model + tools + a loop**: read context → act → observe → repeat.
+- It only knows **what's in its context** this turn.
+- The same prompt can take **different paths**. One good run is a sample, not proof.
+- **Ambiguous input → variable output.** Fix it in the brief.
+</Callout>
+
+**Try it this week:** hand an agent one small real task you'd normally do yourself, and watch the loop instead of just the result. Note one place it read something you didn't expect.
+
+</Step>

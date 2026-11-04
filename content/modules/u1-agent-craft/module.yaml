@@ -1,0 +1,77 @@
+id: u1-agent-craft
+code: U1
+title: "Agent craft"
+block: use
+hours: 2.0
+summary: "How to brief, steer, recover and review an agent. Every lesson is a lab, because doing it is the skill."
+objectives:
+  - id: u1.loop
+    text: "Describe what an agent did in a session as a loop of reading, acting and checking, and what was in its context."
+  - id: u1.brief
+    text: "Write a brief with a goal and a way to check the result."
+  - id: u1.context
+    text: "Use persistent context (CLAUDE.md) for rules you'd otherwise repeat."
+  - id: u1.plan
+    text: "Get a plan approved before execution on non-trivial work."
+  - id: u1.recover
+    text: "Notice when a session goes off the rails and interrupt, rewind or restart."
+  - id: u1.review
+    text: "Review agent output quickly by demanding evidence and reading diffs."
+
+lessons:
+  - slug: 01-the-agent-loop-felt
+    title: "The agent loop, felt"
+    summary: "A first real run, then the picture of what happened (context window, tools, non-determinism), drawn on your own session."
+    minutes: 15
+    lab:
+      id: u1-1
+      title: "The agent loop, felt"
+      minutes: 15
+      where: terminal
+      whereWhy: "The agent needs to read and write files in the lab folder, which is what makes the loop visible."
+      folder: u1-1-agent-loop
+  - slug: 02-goal-a-way-to-check-it
+    title: "Goal + a way to check it"
+    summary: "The same task delegated with and without a brief, and the \"restate the brief back to me\" trick."
+    minutes: 15
+    lab:
+      id: u1-2
+      title: "Goal + a way to check it"
+      minutes: 15
+      where: terminal
+  - slug: 03-context-that-persists
+    title: "Context that persists"
+    summary: "`CLAUDE.md` as \"rules I'm tired of repeating,\" with outputs compared with and without it."
+    minutes: 15
+    lab:
+      id: u1-3
+      title: "Context that persists"
+      minutes: 15
+      where: terminal
+  - slug: 04-plan-first-then-execute
+    title: "Plan first, then execute"
+    summary: "Break the work down, approve the plan, use checkpoints."
+    minutes: 15
+    lab:
+      id: u1-4
+      title: "Plan first, then execute"
+      minutes: 15
+      where: terminal
+  - slug: 05-off-the-rails
+    title: "Off the rails"
+    summary: "Spot loops, scope creep and test-gaming, then interrupt, rewind or restart."
+    minutes: 15
+    lab:
+      id: u1-5
+      title: "Off the rails"
+      minutes: 15
+      where: terminal
+  - slug: 06-review-output-fast
+    title: "Review output fast"
+    summary: "Demand evidence, read diffs rather than narration, spot-check by risk."
+    minutes: 15
+    lab:
+      id: u1-6
+      title: "Review output fast"
+      minutes: 15
+      where: terminal

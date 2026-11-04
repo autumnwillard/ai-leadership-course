@@ -1,0 +1,34 @@
+id: e3-review-quality-and-security
+code: E3
+title: "Review, quality and security"
+block: engineering
+hours: 1.0
+summary: ""
+artifact: "a review-lanes policy"
+objectives: []
+lessons:
+  - slug: 01-when-pr-volume-triples
+    title: "When PR volume triples"
+    summary: "→ bottleneck simulator."
+    minutes: 10
+  - slug: 02-compile-a-review-comment
+    title: "Compile a review comment"
+    summary: "Turn a repeated comment into a lint rule, hook or `AGENTS.md` rule, then verify it fires."
+    minutes: 10
+    lab:
+      id: e3-2
+      title: "Compile a review comment"
+      minutes: 10
+      where: terminal
+  - slug: 03-risk-classified-review-lanes
+    title: "Risk-classified review lanes"
+    summary: "→ design lanes for a fictional codebase."
+    minutes: 10
+  - slug: 04-agent-security-controls
+    title: "Agent security controls"
+    summary: "Sandboxing, least privilege, secrets → the \"can it access prod?\" and \"can it run overnight or auto-merge?\" Ask cards."
+    minutes: 10
+  - slug: 05-postmortem
+    title: "Postmortem"
+    summary: "An agent-caused incident → pick the 3 changes that would have prevented it."
+    minutes: 10

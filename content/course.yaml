@@ -1,0 +1,44 @@
+title: "AI Leadership Course"
+tagline: "Use it. Judge it. Lead with it."
+blocks:
+  - id: use
+    title: "Use"
+    summary: "Hands-on agent craft. Mostly labs."
+    modules:
+      - u0-start-here
+      - u1-agent-craft
+      - u2-your-work-with-agents
+      - u3-scaling-yourself
+  - id: judge
+    title: "Judge"
+    summary: "The decisions behind AI: tools, proposals, cost, risk."
+    modules:
+      - j1-concepts-that-drive-decisions
+      - j2-tools-vendors-and-hype
+      - j3-should-this-be-ai-judging-proposals
+      - j4-cost-and-impact
+      - j5-risk-and-governance
+  - id: lead
+    title: "Lead"
+    summary: "Bringing your team with you."
+    modules:
+      - l1-leading-adoption
+  - id: engineering
+    title: "Engineering track"
+    summary: "Coding agents on a real team."
+    modules:
+      - e1-piloting-coding-agents
+      - e2-team-workflows-that-work
+      - e3-review-quality-and-security
+  - id: product
+    title: "Product track"
+    summary: "Prototypes, specs and shipping AI features."
+    modules:
+      - p1-prototyping-to-learn
+      - p2-specs-agents-can-execute
+      - p3-shipping-ai-features
+  - id: capstone
+    title: "Capstones"
+    summary: "Pick two. Put it all together."
+    modules:
+      - capstones

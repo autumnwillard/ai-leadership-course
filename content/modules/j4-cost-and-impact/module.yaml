@@ -1,0 +1,33 @@
+id: j4-cost-and-impact
+code: J4
+title: "Cost and impact"
+block: judge
+hours: 1.0
+summary: ""
+objectives: []
+lessons:
+  - slug: 01-why-the-bill-rose-when-prices-fell
+    title: "Why the bill rose when prices fell"
+    summary: "Cost per task, not per token → bill explainer."
+    minutes: 10
+  - slug: 02-metrics-that-resist-gaming
+    title: "Metrics that resist gaming"
+    summary: "Outcomes vs. outputs, and the \"N PRs a month\" trap → Goodhart game."
+    minutes: 10
+  - slug: 03-the-misleading-dashboard
+    title: "The misleading dashboard"
+    summary: "An agent analyzes the usage export, you catch the denominator trick, then write a 3-sentence exec summary with a baseline."
+    minutes: 10
+    lab:
+      id: j4-3
+      title: "The misleading dashboard"
+      minutes: 10
+      where: terminal
+  - slug: 04-budgets-caps-and-tier-defaults
+    title: "Budgets, caps and tier defaults"
+    summary: "→ cost calculator."
+    minutes: 10
+  - slug: 05-exec-q-a
+    title: "Exec Q&A"
+    summary: "Including \"why aren't we 10x?\" → simulator."
+    minutes: 10

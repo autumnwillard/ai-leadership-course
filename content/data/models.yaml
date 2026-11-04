@@ -1,0 +1,20 @@
+# Model tiers referenced by agent labs. Lessons name tiers, never specific models.
+# Re-verify examples on each content refresh (SPEC §3.5).
+verified: "2026-11-04"
+tiers:
+  any:
+    label: "Any model"
+    description: "Whatever your agent defaults to. The lab works the same."
+    examples: []
+  fast:
+    label: "Fast / cheap tier"
+    description: "Quick and inexpensive. Good for simple, high-volume, easily checked work."
+    examples: ["Claude Haiku 5.5"]
+  workhorse:
+    label: "Workhorse tier"
+    description: "The everyday default for most real work."
+    examples: ["Claude Sonnet 5.5"]
+  frontier:
+    label: "Frontier tier"
+    description: "Strongest reasoning for long, multi-step or ambiguous work. Slower and costlier."
+    examples: ["Claude Opus 5.5"]

@@ -1,0 +1,34 @@
+id: p3-shipping-ai-features
+code: P3
+title: "Shipping AI features"
+block: product
+hours: 1.25
+summary: ""
+artifact: "an AI feature one-pager with the eval attached"
+objectives: []
+lessons:
+  - slug: 01-how-much-autonomy
+    title: "How much autonomy?"
+    summary: "Suggest → draft → act with undo → act and report → autonomy dial with failure playback."
+    minutes: 15
+  - slug: 02-defining-good
+    title: "Defining \"good.\""
+    summary: "Rewrite vague criteria into concrete pass/fail checks."
+    minutes: 15
+  - slug: 03-read-the-outputs
+    title: "Read the outputs"
+    summary: "25 support-bot answers → error analysis with pattern counts."
+    minutes: 15
+  - slug: 04-a-20-case-eval-with-an-agent-grader
+    title: "A 20-case eval with an agent grader"
+    summary: "Check the grader against your own labels."
+    minutes: 15
+    lab:
+      id: p3-4
+      title: "A 20-case eval with an agent grader"
+      minutes: 15
+      where: terminal
+  - slug: 05-when-its-wrong-and-launch-or-not
+    title: "When it's wrong, and launch-or-not"
+    summary: "Sources, \"I don't know,\" undo, escalation, then a beta-results decision and what to watch after."
+    minutes: 15

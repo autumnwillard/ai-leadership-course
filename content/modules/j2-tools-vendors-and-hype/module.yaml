@@ -1,0 +1,34 @@
+id: j2-tools-vendors-and-hype
+code: J2
+title: "Tools, vendors and hype"
+block: judge
+hours: 1.0
+summary: ""
+artifact: "your eval set, kept and re-run"
+objectives: []
+lessons:
+  - slug: 01-reading-claims
+    title: "Reading claims"
+    summary: "Benchmarks, demos, and the real range of productivity evidence → claim triage."
+    minutes: 10
+  - slug: 02-agent-washing-and-the-demo-to-production-gap
+    title: "Agent washing and the demo-to-production gap"
+    summary: "→ red-flag hunt in a vendor demo."
+    minutes: 10
+  - slug: 03-the-vendor-call
+    title: "The vendor call"
+    summary: "→ role-play: push back on a pitch."
+    minutes: 10
+  - slug: 04-your-personal-eval-set
+    title: "Your personal eval set"
+    summary: "8–10 of your real tasks, run on two tiers or tools and compared. This is your launch-day answer to \"should we switch?\""
+    minutes: 10
+    lab:
+      id: j2-4
+      title: "Your personal eval set"
+      minutes: 10
+      where: terminal
+  - slug: 05-tool-sprawl
+    title: "Tool sprawl"
+    summary: "Approve, consolidate or deny five team requests."
+    minutes: 10

@@ -1,0 +1,28 @@
+id: j3-should-this-be-ai-judging-proposals
+code: J3
+title: "Should this be AI? Judging proposals"
+block: judge
+hours: 1.0
+summary: ""
+objectives: []
+lessons:
+  - slug: 01-ai-not-ai-ai-human
+    title: "AI / not AI / AI + human"
+    summary: "→ swipe drill."
+    minutes: 10
+  - slug: 02-the-autonomy-spectrum
+    title: "The autonomy spectrum"
+    summary: "Copilot → agent → autopilot, kept short."
+    minutes: 10
+  - slug: 03-when-your-team-proposes-x
+    title: "When your team proposes X"
+    summary: "The levers as Ask cards (fine-tune, RAG, \"an agent that takes actions,\" \"the best model\")."
+    minutes: 10
+  - slug: 04-what-a-credible-plan-contains
+    title: "What a credible plan contains"
+    summary: "Review three proposals: approve, approve with conditions, or send back."
+    minutes: 10
+  - slug: 05-build-compose-or-buy
+    title: "Build, compose or buy"
+    summary: "→ decide using a vendor quote, an internal estimate and data constraints."
+    minutes: 10

@@ -1,0 +1,779 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* ==========================================================================
+   STARBOARD: design tokens for the AI Leadership course app
+   Tailwind CSS v4 (CSS-first) + shadcn/ui variable names + next-themes (.dark)
+
+   Paste into app/globals.css AFTER:
+     @import "tailwindcss";
+     @plugin "@tailwindcss/typography";
+   and import the fonts once in app/layout.tsx:
+     import "@fontsource-variable/atkinson-hyperlegible-next";
+     import "@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css";
+     import "@fontsource-variable/oxanium";
+     import "@fontsource-variable/jetbrains-mono";
+
+   next-themes: <ThemeProvider attribute="class" defaultTheme="dark" enableSystem
+                               disableTransitionOnChange>
+   Spec + contrast tables: docs/DESIGN.md. Every color pair below was computed
+   (WCAG 2.x relative luminance), not eyeballed. Do not change a value without
+   re-running the contrast check described in DESIGN.md §2.6.
+   ========================================================================== */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* --------------------------------------------------------------------------
+   1. Static theme tokens (fonts, type scale, easing, layout, animations)
+   -------------------------------------------------------------------------- */
+@theme {
+  /* Fonts (Fontsource variable families) */
+  --font-sans: "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Oxanium Variable", "Atkinson Hyperlegible Next Variable", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Type scale (rem only, so 200% text zoom works). Use these, not raw text-[..] */
+  --text-label: 0.75rem;          /* HUD label: mono, uppercase, tracked */
+  --text-label--line-height: 1.25;
+  --text-label--letter-spacing: 0.12em;
+  --text-label--font-weight: 500;
+  --text-caption: 0.8125rem;      /* 13px: metadata only, never paragraphs */
+  --text-caption--line-height: 1.45;
+  --text-ui: 0.9375rem;           /* 15px: dense UI (nav, table cells, chips) */
+  --text-ui--line-height: 1.5;
+  --text-body: 1rem;              /* 16px: default UI body */
+  --text-body--line-height: 1.55;
+  --text-prose: 1.125rem;         /* 18px: lesson prose */
+  --text-prose--line-height: 1.65;
+  --text-h4: 1.0625rem;           /* sans 700 */
+  --text-h4--line-height: 1.4;
+  --text-h3: 1.25rem;             /* display 600 */
+  --text-h3--line-height: 1.3;
+  --text-h2: 1.625rem;            /* display 600 */
+  --text-h2--line-height: 1.25;
+  --text-h1: 2.25rem;             /* display 600 */
+  --text-h1--line-height: 1.15;
+  --text-h1--letter-spacing: -0.005em;
+  --text-display: 2.75rem;        /* display 600: dashboard greeting, big readouts */
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.01em;
+
+  --tracking-hud: 0.12em;
+  --tracking-hud-wide: 0.18em;    /* only for <= 4-char tags like [T/C] */
+
+  /* Reading measure + layout */
+  --container-reading: 70ch;      /* applied on the prose element (18px) ~ 68-72 chars */
+  --container-panel: 46rem;       /* quiz / review single-card width */
+
+  /* Easing */
+  --ease-hud-out: cubic-bezier(0.22, 1, 0.36, 1);     /* enter, reveal */
+  --ease-hud-in: cubic-bezier(0.55, 0, 0.78, 0.2);    /* exit */
+  --ease-hud-inout: cubic-bezier(0.65, 0, 0.35, 1);   /* move, resize */
+  --ease-hud-snap: cubic-bezier(0.2, 0.9, 0.1, 1);    /* toggles, lock-on */
+
+  /* Animations (all neutralized by the reduced-motion block in §6) */
+  --animate-hud-reveal: hud-reveal 420ms var(--ease-hud-out) both;
+  --animate-hud-boot: hud-boot 320ms var(--ease-hud-out) both;
+  --animate-hud-scan: hud-scan 600ms var(--ease-hud-inout) both;
+  --animate-hud-pulse: hud-pulse 2.4s ease-in-out infinite;
+  --animate-hud-lock: hud-lock 200ms var(--ease-hud-snap) both;
+
+  @keyframes hud-reveal {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes hud-boot {
+    from { opacity: 0; clip-path: inset(0 100% 0 0); }
+    to   { opacity: 1; clip-path: inset(0 0 0 0); }
+  }
+  @keyframes hud-scan {
+    from { transform: scaleX(0); opacity: 1; }
+    80%  { transform: scaleX(1); opacity: 1; }
+    to   { transform: scaleX(1); opacity: 0; }
+  }
+  @keyframes hud-pulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.35; }
+  }
+  @keyframes hud-lock {
+    from { outline-offset: 6px; }
+    to   { outline-offset: 2px; }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Runtime color tokens. :root = "Daylight console" (light), .dark = "Night
+      bridge" (dark, the primary theme). shadcn names first, Starboard names after.
+
+      NAMING TRAP: shadcn's --accent is the subtle HOVER surface (menu items),
+      NOT the brand accent. The brand accent is --signal (= --primary).
+      The second accent is --ion.
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --radius: 0.375rem;
+
+  /* shadcn/ui contract */
+  --background: #F3F6FA;
+  --foreground: #0B1424;
+  --card: #FFFFFF;
+  --card-foreground: #0B1424;
+  --popover: #FFFFFF;
+  --popover-foreground: #0B1424;
+  --primary: #006F82;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EAEFF6;
+  --secondary-foreground: #0B1424;
+  --muted: #EAEFF6;
+  --muted-foreground: #525F75;
+  --accent: #DFE6F0;               /* hover surface (shadcn meaning) */
+  --accent-foreground: #0B1424;
+  --destructive: #BF1D38;
+  --destructive-foreground: #FFFFFF;
+  --border: #D3DBE7;               /* decorative hairline: NOT for control boundaries */
+  --input: #6E7B91;                /* control boundary, >= 3:1 on every surface */
+  --ring: #0A6E9E;
+  --chart-1: #006F82;
+  --chart-2: #5B3FD6;
+  --chart-3: #8F5A00;
+  --chart-4: #1F5FC4;
+  --chart-5: #137A3B;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #0B1424;
+  --sidebar-primary: #006F82;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #DFE6F0;
+  --sidebar-accent-foreground: #0B1424;
+  --sidebar-border: #D3DBE7;
+  --sidebar-ring: #0A6E9E;
+
+  /* Surfaces */
+  --surface-0: var(--background);
+  --surface-1: #FFFFFF;            /* cards, panels */
+  --surface-2: #EAEFF6;            /* raised: popovers, inset wells, secondary buttons */
+  --surface-3: #DFE6F0;            /* hover / pressed only */
+  --hairline: var(--border);
+  --border-strong: var(--input);
+
+  /* Text */
+  --fg: var(--foreground);
+  --fg-secondary: #384861;
+  --fg-muted: #525F75;
+
+  /* Brand accents */
+  --signal: #006F82;               /* accent: interactive, current, "live" */
+  --signal-hover: #005A6A;
+  --signal-foreground: #FFFFFF;
+  --signal-soft: #E6F1F3;
+  --ion: #5B3FD6;                  /* accent-2: agent labs, chat, model */
+  --ion-foreground: #FFFFFF;
+  --ion-soft: #EFECFB;
+
+  /* Status (always paired with icon + text) */
+  --success: #137A3B;  --success-soft: #E7F2EB;
+  --warning: #A34E00;  --warning-soft: #F6EDE6;
+  --danger:  #BF1D38;  --danger-soft:  #F9E8EB;
+  --info:    #1F5FC4;  --info-soft:    #E9EFF9;
+
+  /* Mastery ladder (always paired with pip count + label) */
+  --mastery-0: #7A879C;            /* Not started  0/4 */
+  --mastery-1: #6070A0;            /* Attempted    1/4 */
+  --mastery-2: #2563D9;            /* Familiar     2/4 */
+  --mastery-3: #00808F;            /* Proficient   3/4 */
+  --mastery-4: #8F5A00;            /* Mastered     4/4 + star */
+  --mastery-4-soft: #F4EFE6;
+
+  /* Agent-lab "where" tags (always paired with [T]/[C]/[T/C] + icon + word) */
+  --where-t: #44700A;  --where-t-soft: #ECF1E7;   /* terminal */
+  --where-c: #5B3FD6;  --where-c-soft: #EFECFB;   /* chat */
+  --where-tc: #384861;                            /* either: neutral + split edge */
+
+  /* Diagram semantics (React Flow / Mermaid): stroke + label, never fill-only */
+  --dx-input: #1F5FC4;
+  --dx-model: #5B3FD6;
+  --dx-tool: #44700A;
+  --dx-context: #8F5A00;
+  --dx-output: #006F82;
+  --dx-human: #A3287A;
+
+  /* Console island (prompt/code blocks are dark in BOTH themes) */
+  --console-bg: #0E1626;
+
+  /* Elevation + light effects. Daylight has no glow: crisp edges + soft shadow */
+  --elev-raised: 0 1px 2px rgb(11 20 36 / 0.06), 0 4px 12px -2px rgb(11 20 36 / 0.08);
+  --elev-overlay: 0 2px 4px rgb(11 20 36 / 0.08), 0 16px 40px -8px rgb(11 20 36 / 0.22);
+  --glow-signal: 0 0 0 1px var(--signal);
+  --glow-ion: 0 0 0 1px var(--ion);
+  --grid-line: rgb(0 111 130 / 0.07);
+  --scrim: rgb(11 20 36 / 0.45);
+
+  /* Motion durations (zeroed under reduced motion, §6) */
+  --dur-instant: 80ms;
+  --dur-fast: 140ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+  --dur-reveal: 420ms;
+
+  /* Shape */
+  --cut-sm: 6px;
+  --cut-md: 10px;
+  --cut-lg: 16px;
+
+  /* Layout chrome (used for scroll-padding so focus is never hidden) */
+  --header-h: 3.5rem;
+  --stepbar-h: 4.5rem;
+  --rail-left: 16rem;
+  --rail-right: 15rem;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #0A0F1A;
+  --foreground: #E6EDF7;
+  --card: #101826;
+  --card-foreground: #E6EDF7;
+  --popover: #162033;
+  --popover-foreground: #E6EDF7;
+  --primary: #3DD6E8;
+  --primary-foreground: #04111A;
+  --secondary: #162033;
+  --secondary-foreground: #E6EDF7;
+  --muted: #162033;
+  --muted-foreground: #8D9AB2;
+  --accent: #1E2A40;
+  --accent-foreground: #E6EDF7;
+  --destructive: #FF6E7F;
+  --destructive-foreground: #1A0408;
+  --border: #243049;
+  --input: #6B7B9A;
+  --ring: #7FEBF7;
+  --chart-1: #3DD6E8;
+  --chart-2: #B79CFF;
+  --chart-3: #FFC94A;
+  --chart-4: #6AAEFF;
+  --chart-5: #4ADE8B;
+  --sidebar: #101826;
+  --sidebar-foreground: #E6EDF7;
+  --sidebar-primary: #3DD6E8;
+  --sidebar-primary-foreground: #04111A;
+  --sidebar-accent: #1E2A40;
+  --sidebar-accent-foreground: #E6EDF7;
+  --sidebar-border: #243049;
+  --sidebar-ring: #7FEBF7;
+
+  --surface-1: #101826;
+  --surface-2: #162033;
+  --surface-3: #1E2A40;
+
+  --fg-secondary: #AAB7CC;
+  --fg-muted: #8D9AB2;
+
+  --signal: #3DD6E8;
+  --signal-hover: #6BE3F0;
+  --signal-foreground: #04111A;
+  --signal-soft: #163341;
+  --ion: #B79CFF;
+  --ion-foreground: #120A2A;
+  --ion-soft: #272A44;
+
+  --success: #4ADE8B;  --success-soft: #183434;
+  --warning: #FFA24C;  --warning-soft: #312B2B;
+  --danger:  #FF6E7F;  --danger-soft:  #312432;
+  --info:    #6AAEFF;  --info-soft:    #1D2D44;
+
+  --mastery-0: #6B7A96;
+  --mastery-1: #8C9AC2;
+  --mastery-2: #5AA9FF;
+  --mastery-3: #3DD6E8;
+  --mastery-4: #FFC94A;
+  --mastery-4-soft: #31312B;
+
+  --where-t: #B5E35A;  --where-t-soft: #27342D;
+  --where-c: #B79CFF;  --where-c-soft: #272A44;
+  --where-tc: #AAB7CC;
+
+  --dx-input: #6AAEFF;
+  --dx-model: #B79CFF;
+  --dx-tool: #B5E35A;
+  --dx-context: #FFC94A;
+  --dx-output: #3DD6E8;
+  --dx-human: #F59AD3;
+
+  --console-bg: #070B13;
+
+  /* Night bridge: elevation = lighter surface + hairline; glow only on live/active */
+  --elev-raised: 0 0 0 1px var(--border), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+  --elev-overlay: 0 0 0 1px var(--border), 0 24px 64px -16px rgb(0 0 0 / 0.75);
+  --glow-signal: 0 0 0 1px rgb(61 214 232 / 0.55), 0 0 18px -4px rgb(61 214 232 / 0.45);
+  --glow-ion: 0 0 0 1px rgb(183 156 255 / 0.55), 0 0 18px -4px rgb(183 156 255 / 0.4);
+  --grid-line: rgb(61 214 232 / 0.06);
+  --scrim: rgb(3 6 12 / 0.7);
+}
+
+/* Console island: re-declares the dark tokens so prompt/code blocks, their copy
+   buttons and focus rings are verified-dark in BOTH themes. --console-bg is kept
+   from the outer theme (#070B13 in dark, #0E1626 in light). */
+.console {
+  color-scheme: dark;
+  --foreground: #D8E3F2;
+  --fg: #D8E3F2;
+  --fg-secondary: #AAB7CC;
+  --fg-muted: #8D9AB2;
+  --muted-foreground: #8D9AB2;
+  --surface-2: #162033;
+  --surface-3: #1E2A40;
+  --secondary: #162033;
+  --secondary-foreground: #E6EDF7;
+  --accent: #1E2A40;
+  --accent-foreground: #E6EDF7;
+  --border: #243049;
+  --hairline: #243049;
+  --input: #6B7B9A;
+  --border-strong: #6B7B9A;
+  --ring: #7FEBF7;
+  --signal: #3DD6E8;
+  --signal-foreground: #04111A;
+  --ion: #B79CFF;
+  --success: #4ADE8B;
+  --warning: #FFA24C;
+  --danger: #FF6E7F;
+  --where-t: #B5E35A;
+  background-color: var(--console-bg);
+  color: var(--fg);
+}
+
+/* --------------------------------------------------------------------------
+   3. Map runtime tokens to Tailwind utilities (bg-*, text-*, border-*, ...)
+   -------------------------------------------------------------------------- */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-surface-0: var(--surface-0);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-hairline: var(--hairline);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-muted: var(--fg-muted);
+
+  --color-signal: var(--signal);
+  --color-signal-hover: var(--signal-hover);
+  --color-signal-foreground: var(--signal-foreground);
+  --color-signal-soft: var(--signal-soft);
+  --color-ion: var(--ion);
+  --color-ion-foreground: var(--ion-foreground);
+  --color-ion-soft: var(--ion-soft);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --color-mastery-0: var(--mastery-0);
+  --color-mastery-1: var(--mastery-1);
+  --color-mastery-2: var(--mastery-2);
+  --color-mastery-3: var(--mastery-3);
+  --color-mastery-4: var(--mastery-4);
+  --color-mastery-4-soft: var(--mastery-4-soft);
+
+  --color-where-t: var(--where-t);
+  --color-where-t-soft: var(--where-t-soft);
+  --color-where-c: var(--where-c);
+  --color-where-c-soft: var(--where-c-soft);
+  --color-where-tc: var(--where-tc);
+
+  --color-dx-input: var(--dx-input);
+  --color-dx-model: var(--dx-model);
+  --color-dx-tool: var(--dx-tool);
+  --color-dx-context: var(--dx-context);
+  --color-dx-output: var(--dx-output);
+  --color-dx-human: var(--dx-human);
+
+  --color-console: var(--console-bg);
+  --color-scrim: var(--scrim);
+
+  --radius-sm: calc(var(--radius) - 4px);   /* 2px: chips, pips */
+  --radius-md: calc(var(--radius) - 2px);   /* 4px: inputs, small buttons */
+  --radius-lg: var(--radius);               /* 6px: popovers, menus */
+  --radius-xl: calc(var(--radius) + 4px);   /* 10px: dialogs, sheets */
+
+  --shadow-raised: var(--elev-raised);
+  --shadow-overlay: var(--elev-overlay);
+  --shadow-glow-signal: var(--glow-signal);
+  --shadow-glow-ion: var(--glow-ion);
+}
+
+/* --------------------------------------------------------------------------
+   4. Base layer
+   -------------------------------------------------------------------------- */
+@layer base {
+  * {
+    border-color: var(--border);
+    /* Full-strength ring. Do NOT use shadcn's default ring/50 (halves contrast). */
+    outline-color: var(--ring);
+  }
+  html {
+    /* WCAG 2.4.11: focused elements scroll clear of sticky header + step bar */
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    scroll-padding-bottom: calc(var(--stepbar-h) + 1rem);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  h4, h5, h6 { font-family: var(--font-sans); font-weight: 700; }
+  p, li { text-wrap: pretty; }
+  code, kbd, samp, pre { font-family: var(--font-mono); font-variant-ligatures: none; }
+
+  /* One focus style everywhere: 2px ring, 2px offset gap (the gap is what
+     separates the ring from same-hue primary buttons). */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  :focus:not(:focus-visible) { outline: none; }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--signal) 30%, transparent);
+    color: var(--foreground);
+  }
+
+  [hidden] { display: none !important; }
+
+  @media (forced-colors: active) {
+    :focus-visible { outline: 2px solid Highlight; }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Custom utilities
+   -------------------------------------------------------------------------- */
+
+/* HUD label: mono, uppercase, tracked. Section labels and metadata only:
+   never form labels, never sentences, never < 12px. */
+@utility text-hud {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: 500;
+  letter-spacing: var(--tracking-hud);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums slashed-zero;
+  /* color is NOT set here: pair with text-fg-secondary (default) or a token */
+}
+
+/* Numeric readouts (cards due, minutes, scores) */
+@utility readout {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+@utility focus-ring {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* --- Chamfer (cut corners) ------------------------------------------------
+   Shape lives on ::before (edge) and ::after (fill), NOT on the element, so the
+   element's outline focus ring is never clipped. Signature shape cuts the
+   top-right and bottom-left corners. Set the colors with variables:
+     class="chamfer [--chamfer-fill:var(--primary)] [--chamfer-edge:var(--primary)]"
+   Do not put bg-* on a chamfered element (it would paint a rectangle).
+   Variants: chamfer-sm / chamfer-lg (cut size), chamfer-tr (one corner).
+   The element must not use its own ::before/::after for anything else.        */
+@utility chamfer {
+  /* Defaults come from var() fallbacks so modifier utilities never race. */
+  --_c: var(--cut, var(--cut-md));
+  --_ci: calc(var(--_c) - 0.59px); /* keeps a true 1px edge on the diagonal */
+  position: relative;
+  isolation: isolate;
+  background-color: transparent;
+  border-color: transparent;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    transition: background-color var(--dur-fast) var(--ease-hud-out);
+  }
+  &::before {
+    inset: 0;
+    background: var(--chamfer-edge, var(--border));
+    clip-path: var(--chamfer-shape, polygon(0 0, calc(100% - var(--_c)) 0, 100% var(--_c), 100% 100%, var(--_c) 100%, 0 calc(100% - var(--_c))));
+  }
+  &::after {
+    inset: 1px;
+    background: var(--chamfer-fill, var(--card));
+    clip-path: var(--chamfer-shape-inner, polygon(0 0, calc(100% - var(--_ci)) 0, 100% var(--_ci), 100% 100%, var(--_ci) 100%, 0 calc(100% - var(--_ci))));
+  }
+
+  @supports not (clip-path: polygon(0 0, 100% 0, 100% 100%)) {
+    border: 1px solid var(--chamfer-edge, var(--border));
+    border-radius: var(--radius-md);
+    background-color: var(--chamfer-fill, var(--card));
+    &::before, &::after { display: none; }
+  }
+  @media (forced-colors: active) {
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    &::before, &::after { display: none; }
+  }
+}
+@utility chamfer-sm { --cut: var(--cut-sm); }
+@utility chamfer-lg { --cut: var(--cut-lg); }
+/* Only the top-right corner cut (tabs, panel headers). Use with `chamfer`. */
+@utility chamfer-tr {
+  --chamfer-shape: polygon(0 0, calc(100% - var(--_c)) 0, 100% var(--_c), 100% 100%, 0 100%);
+  --chamfer-shape-inner: polygon(0 0, calc(100% - var(--_ci)) 0, 100% var(--_ci), 100% 100%, 0 100%);
+}
+/* Clip the element itself. ONLY for non-focusable, decorative or image content. */
+@utility chamfer-clip {
+  clip-path: polygon(0 0, calc(100% - var(--cut, var(--cut-md))) 0, 100% var(--cut, var(--cut-md)), 100% 100%, var(--cut, var(--cut-md)) 100%, 0 calc(100% - var(--cut, var(--cut-md))));
+}
+
+/* --- Corner brackets: four L-shaped ticks drawn with backgrounds -------------
+   Purely decorative (backgrounds are invisible to AT and removed in forced
+   colors). Combine with any bg-* color. */
+@utility hud-brackets {
+  --_bc: var(--bracket-color, var(--signal));
+  --_bl: var(--bracket-size, 12px);
+  --_bw: 1.5px;
+  background-image:
+    linear-gradient(var(--_bc), var(--_bc)),
+    linear-gradient(var(--_bc), var(--_bc)),
+    linear-gradient(var(--_bc), var(--_bc)),
+    linear-gradient(var(--_bc), var(--_bc)),
+    linear-gradient(var(--_bc), var(--_bc)),
+    linear-gradient(var(--_bc), var(--_bc)),
+    linear-gradient(var(--_bc), var(--_bc)),
+    linear-gradient(var(--_bc), var(--_bc));
+  background-repeat: no-repeat;
+  background-position:
+    top left, top left,
+    top right, top right,
+    bottom left, bottom left,
+    bottom right, bottom right;
+  background-size:
+    var(--_bl) var(--_bw), var(--_bw) var(--_bl),
+    var(--_bl) var(--_bw), var(--_bw) var(--_bl),
+    var(--_bl) var(--_bw), var(--_bw) var(--_bl),
+    var(--_bl) var(--_bw), var(--_bw) var(--_bl);
+}
+@utility hud-brackets-ion { --bracket-color: var(--ion); }
+@utility hud-brackets-muted { --bracket-color: var(--border-strong); }
+
+/* --- Grid backdrop: decorative zones ONLY (dashboard header band, map canvas,
+   empty states). Never behind lesson prose, cards with body text, or forms. */
+@utility bg-hud-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 35%, transparent 80%);
+}
+
+/* --- Scan line: a 1px signal line that sweeps once along a panel's top edge.
+   Put on an aria-hidden <span> absolutely positioned at top:0; left:0; right:0. */
+@utility hud-scanline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--signal) 20%, var(--signal) 80%, transparent);
+  transform-origin: left center;
+  animation: var(--animate-hud-scan);
+}
+
+/* --- Live indicator dot (lab running). Text label is mandatory beside it. */
+@utility hud-live-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--signal);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--signal) 25%, transparent);
+  animation: var(--animate-hud-pulse);
+}
+
+/* --- Dotted underline for glossary <Term> triggers */
+@utility term-underline {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--fg-muted);
+  cursor: help;
+  &:hover, &[data-state="open"] { text-decoration-color: var(--signal); text-decoration-style: solid; }
+}
+
+/* --- Scrollable code region must be keyboard-focusable (tabindex=0); this
+   gives it a visible, non-clipped focus ring inside the console island. */
+@utility scroll-region {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+}
+
+/* --- Lesson prose: @tailwindcss/typography mapped to tokens.
+   Use: class="prose prose-starboard max-w-reading" */
+@utility prose-starboard {
+  font-size: var(--text-prose);
+  line-height: var(--text-prose--line-height);
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-lead: var(--fg-secondary);
+  --tw-prose-links: var(--signal);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-counters: var(--fg-muted);
+  --tw-prose-bullets: var(--border-strong);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--fg-secondary);
+  --tw-prose-quote-borders: var(--ion);
+  --tw-prose-captions: var(--fg-muted);
+  --tw-prose-code: var(--foreground);
+  --tw-prose-pre-code: #D8E3F2;
+  --tw-prose-pre-bg: var(--console-bg);
+  --tw-prose-th-borders: var(--border-strong);
+  --tw-prose-td-borders: var(--border);
+  & a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  & a:hover { text-decoration-thickness: 2px; }
+  & :where(code):not(:where(pre *)) {
+    background: var(--surface-2);
+    border-radius: var(--radius-sm);
+    padding: 0.1em 0.35em;
+    font-size: 0.9em;
+    font-weight: 450;
+  }
+  & :where(code):not(:where(pre *))::before,
+  & :where(code):not(:where(pre *))::after { content: none; }
+  & :where(h2, h3) { font-family: var(--font-display); font-weight: 600; }
+}
+
+/* --------------------------------------------------------------------------
+   6. Reduced motion: system preference OR in-app setting (html[data-motion])
+      html[data-motion="full"] lets the learner opt back in explicitly.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) {
+    --dur-instant: 0ms;
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --dur-reveal: 0ms;
+  }
+  :root:not([data-motion="full"]) *,
+  :root:not([data-motion="full"]) *::before,
+  :root:not([data-motion="full"]) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+:root[data-motion="reduced"] {
+  --dur-instant: 0ms;
+  --dur-fast: 0ms;
+  --dur-base: 0ms;
+  --dur-slow: 0ms;
+  --dur-reveal: 0ms;
+}
+:root[data-motion="reduced"] *,
+:root[data-motion="reduced"] *::before,
+:root[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Third-party theming (React Flow, Sonner). Mermaid is themed in JS from
+      the computed values of these same variables (see DESIGN.md §6.4).
+   -------------------------------------------------------------------------- */
+@layer components {
+  .react-flow {
+    --xy-background-color-default: transparent;
+    --xy-background-pattern-color-default: var(--border);
+    --xy-node-background-color-default: var(--card);
+    --xy-node-color-default: var(--foreground);
+    --xy-node-border-default: 1px solid var(--border-strong);
+    --xy-node-boxshadow-selected-default: 0 0 0 2px var(--signal);
+    --xy-edge-stroke-default: var(--border-strong);
+    --xy-edge-stroke-selected-default: var(--signal);
+    --xy-edge-stroke-width-default: 1.5;
+    --xy-handle-background-color-default: var(--surface-2);
+    --xy-handle-border-color-default: var(--border-strong);
+    --xy-controls-button-background-color-default: var(--surface-2);
+    --xy-controls-button-background-color-hover-default: var(--surface-3);
+    --xy-controls-button-color-default: var(--foreground);
+    --xy-controls-button-border-color-default: var(--border);
+    --xy-minimap-background-color-default: var(--surface-1);
+    --xy-attribution-background-color-default: transparent;
+    font-family: var(--font-sans);
+  }
+  .react-flow .react-flow__node:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  [data-sonner-toaster] {
+    --normal-bg: var(--popover);
+    --normal-text: var(--popover-foreground);
+    --normal-border: var(--border);
+    font-family: var(--font-sans);
+  }
+}

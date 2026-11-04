@@ -1,0 +1,42 @@
+id: l1-leading-adoption
+code: L1
+title: "Leading adoption"
+block: lead
+hours: 1.5
+summary: ""
+objectives: []
+lessons:
+  - slug: 01-adoption-is-social-and-the-rollout-shape
+    title: "Adoption is social, and the rollout shape"
+    summary: "Peer effects, why mandates fail, pilot → champions → visible wins → norms."
+    minutes: 15
+  - slug: 02-show-your-session
+    title: "Show your session"
+    summary: "Upskilling by reviewing real agent sessions together, not with slide decks."
+    minutes: 15
+  - slug: 03-ship-the-shared-asset
+    title: "Ship the shared asset"
+    summary: "Encode a repeated team correction as a team skill or `CLAUDE.md` section."
+    minutes: 15
+    lab:
+      id: l1-3
+      title: "Ship the shared asset"
+      minutes: 15
+      where: terminal
+  - slug: 04-hard-conversations
+    title: "Hard conversations"
+    summary: "Role-play the skeptic, the anxious junior and the over-enthusiast in chat (scripted in-app version also available)."
+    minutes: 15
+    lab:
+      id: l1-4
+      title: "Hard conversations"
+      minutes: 15
+      where: chat
+  - slug: 05-hiring-and-roles
+    title: "Hiring and roles"
+    summary: "Interview redesign for an AI-allowed world, judgment and taste going up, the head-chef shift."
+    minutes: 15
+  - slug: 06-staying-current
+    title: "Staying current"
+    summary: "A short feed, with re-running your eval set as the habit."
+    minutes: 15

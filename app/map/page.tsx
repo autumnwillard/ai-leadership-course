@@ -1,0 +1,81 @@
+import { Suspense } from "react";
+import Link from "next/link";
+import type { Metadata } from "next";
+import { getCourse, lessonKey } from "@/lib/content";
+import { getLessonProgressMap } from "@/lib/progress";
+import { LabTag } from "@/components/course/lab-tag";
+import { LessonStatus } from "@/components/course/lesson-status";
+
+export const metadata: Metadata = { title: "Course map" };
+
+export default async function MapPage() {
+  const course = await getCourse();
+  return (
+    <div className="space-y-12">
+      <header>
+        <p className="text-hud text-signal">Star chart</p>
+        <h1 className="mt-1 text-h1">Course map</h1>
+        <p className="mt-2 text-fg-secondary">{course.tagline} Nothing is locked; the order is a recommendation.</p>
+      </header>
+      {course.blocks.map((block) => (
+        <section key={block.id} aria-labelledby={`block-${block.id}`}>
+          <h2 id={`block-${block.id}`} className="text-hud font-sans text-signal">
+            {block.title}
+          </h2>
+          <p className="mb-4 text-ui text-fg-secondary">{block.summary}</p>
+          <div className="grid gap-4 md:grid-cols-2">
+            {block.modules.map((id) => {
+              const m = course.moduleMap[id];
+              return (
+                <article key={id} className="chamfer p-5">
+                  <h3 className="text-h3">
+                    <Link href={`/m/${m.id}`} className="hover:underline">
+                      <span className="mr-2 text-signal">{m.code}</span>
+                      {m.title}
+                    </Link>
+                  </h3>
+                  <p className="mb-3 mt-1 text-hud text-fg-secondary">
+                    {m.hours.toFixed(1)} h · {m.lessons.length} lessons
+                  </p>
+                  <Suspense fallback={<LessonList module={m} progress={{}} />}>
+                    <LessonListWithProgress module={m} />
+                  </Suspense>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+async function LessonListWithProgress({ module }: { module: Parameters<typeof LessonList>[0]["module"] }) {
+  const progress = await getLessonProgressMap();
+  return <LessonList module={module} progress={progress} />;
+}
+
+function LessonList({
+  module: m,
+  progress,
+}: {
+  module: Awaited<ReturnType<typeof getCourse>>["moduleMap"][string];
+  progress: Record<string, { status: "started" | "completed" }>;
+}) {
+  return (
+    <ol className="space-y-0.5 text-ui">
+      {m.lessons.map((l) => (
+        <li key={l.slug}>
+          <Link
+            href={`/m/${m.id}/${l.slug}`}
+            className="flex min-h-9 items-center gap-2 rounded-md px-2 hover:bg-surface-3"
+          >
+            <LessonStatus status={progress[lessonKey(m.id, l.slug)]?.status ?? "not-started"} />
+            <span className="flex-1">{l.title}</span>
+            {l.lab && <LabTag where={l.lab.where} compact />}
+          </Link>
+        </li>
+      ))}
+    </ol>
+  );
+}

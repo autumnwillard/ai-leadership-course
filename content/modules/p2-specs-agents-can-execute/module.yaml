@@ -1,0 +1,17 @@
+id: p2-specs-agents-can-execute
+code: P2
+title: "Specs agents can execute"
+block: product
+hours: 0.5
+summary: ""
+objectives: []
+lessons:
+  - slug: 01-write-a-prd-slice-with-acceptance-checks
+    title: "Write a PRD slice with acceptance checks"
+    summary: "Let an agent build it, then fix the spec, not the output."
+    minutes: 25
+    lab:
+      id: p2-1
+      title: "Write a PRD slice with acceptance checks"
+      minutes: 25
+      where: terminal

@@ -1,0 +1,35 @@
+id: e2-team-workflows-that-work
+code: E2
+title: "Team workflows that work"
+block: engineering
+hours: 1.0
+summary: ""
+artifact: "the repo diff from E2.2"
+objectives: []
+lessons:
+  - slug: 01-same-ticket-twice
+    title: "Same ticket, twice"
+    summary: "\"Just fix it\" vs. spec → plan → isolate → verify, on the demo codebase."
+    minutes: 15
+    lab:
+      id: e2-1
+      title: "Same ticket, twice"
+      minutes: 15
+      where: terminal
+  - slug: 02-the-repo-is-the-interface
+    title: "The repo is the interface"
+    summary: "Commit an `AGENTS.md`, a `/verify` skill and a hook."
+    minutes: 15
+    lab:
+      id: e2-2
+      title: "The repo is the interface"
+      minutes: 15
+      where: terminal
+  - slug: 03-task-fit-at-team-scale
+    title: "Task fit at team scale"
+    summary: "Backlog sorter, and when to parallelize."
+    minutes: 15
+  - slug: 04-practices-that-transfer
+    title: "Practices that transfer"
+    summary: "Trust first, then parallel; make the shortcut the correct path. Includes the Lauren Tan / Grok Bot case, with a vendor-voice caveat."
+    minutes: 15

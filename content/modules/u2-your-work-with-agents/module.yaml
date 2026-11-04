@@ -1,0 +1,54 @@
+id: u2-your-work-with-agents
+code: U2
+title: "Your work with agents"
+block: use
+hours: 1.25
+summary: ""
+artifact: "your personal agent setup: a folder with a `CLAUDE.md`, one skill, one MCP connection, and a started \"what AI did / what I fixed\" log"
+objectives: []
+lessons:
+  - slug: 01-research-and-synthesis
+    title: "Research and synthesis"
+    summary: "Tickets, NPS comments and transcripts → catch the fabricated quote."
+    minutes: 15
+    lab:
+      id: u2-1
+      title: "Research and synthesis"
+      minutes: 15
+      where: terminal
+  - slug: 02-data-analysis
+    title: "Data analysis"
+    summary: "A usage export → catch the wrong cohort definition."
+    minutes: 15
+    lab:
+      id: u2-2
+      title: "Data analysis"
+      minutes: 15
+      where: terminal
+  - slug: 03-writing
+    title: "Writing"
+    summary: "The agent as drafter, critic and editor, and how to beat sycophancy."
+    minutes: 15
+    lab:
+      id: u2-3
+      title: "Writing"
+      minutes: 15
+      where: either
+  - slug: 04-mcp-in-practice
+    title: "MCP in practice"
+    summary: "Connect a read-only server, then a write tool, and see exactly what you granted."
+    minutes: 15
+    lab:
+      id: u2-4
+      title: "MCP in practice"
+      minutes: 15
+      where: terminal
+  - slug: 05-package-it
+    title: "Package it"
+    summary: "Turn a task you've done twice into a skill."
+    minutes: 15
+    lab:
+      id: u2-5
+      title: "Package it"
+      minutes: 15
+      where: terminal

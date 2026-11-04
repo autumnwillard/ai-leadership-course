@@ -1,0 +1,25 @@
+id: p1-prototyping-to-learn
+code: P1
+title: "Prototyping to learn"
+block: product
+hours: 0.75
+summary: ""
+objectives: []
+lessons:
+  - slug: 01-prototype-or-write
+    title: "Prototype or write?"
+    summary: "Fidelity and audience → decision drill."
+    minutes: 15
+  - slug: 02-build-one
+    title: "Build one"
+    summary: "A 30-minute prototype (Claude Code or a chat artifact) plus reflection. Not graded on code."
+    minutes: 15
+    lab:
+      id: p1-2
+      title: "Build one"
+      minutes: 15
+      where: either
+  - slug: 03-the-prototype-escaped
+    title: "The prototype escaped"
+    summary: "Sales promised it to a customer → branching scenario, ending with a prototype-to-production policy."
+    minutes: 15

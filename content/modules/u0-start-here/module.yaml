@@ -1,0 +1,16 @@
+id: u0-start-here
+code: U0
+title: "Start here"
+block: use
+hours: 0.25
+summary: ""
+objectives: []
+lessons:
+  - slug: 01-what-changed-in-the-last-6-months
+    title: "What changed in the last 6 months"
+    summary: "A skimmable timeline of models, agents, adoption and regulation."
+    minutes: 5
+  - slug: 02-diagnostic
+    title: "Diagnostic"
+    summary: "12 \"what would you do?\" scenarios. It recommends modules to skip."
+    minutes: 5

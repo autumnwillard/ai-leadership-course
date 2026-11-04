@@ -1,0 +1,131 @@
+import { expect, test, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+const SHOTS = process.env.SHOT_DIR;
+const PAGES = [
+  "/",
+  "/map",
+  "/labs",
+  "/m/u1-agent-craft",
+  "/m/u1-agent-craft/01-the-agent-loop-felt",
+];
+
+async function setTheme(page: Page, theme: "dark" | "light") {
+  await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
+}
+
+async function expectNoAxeViolations(page: Page) {
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
+  const summary = results.violations.map(
+    (v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`,
+  );
+  expect(summary).toEqual([]);
+}
+
+for (const theme of ["dark", "light"] as const) {
+  test.describe(`${theme} theme`, () => {
+    test.beforeEach(({ page }) => setTheme(page, theme));
+
+    for (const path of PAGES) {
+      test(`renders ${path} without errors or axe violations`, async ({
+        page,
+      }) => {
+        const errors: string[] = [];
+        page.on("pageerror", (e) => errors.push(e.message));
+        page.on(
+          "console",
+          (m) => m.type() === "error" && errors.push(m.text()),
+        );
+        const res = await page.goto(path);
+        expect(res?.status()).toBe(200);
+        await page.waitForLoadState("networkidle");
+        if (SHOTS)
+          await page.screenshot({
+            path: `${SHOTS}/${theme}${path.replaceAll("/", "_") || "_home"}.png`,
+            fullPage: true,
+          });
+        await expectNoAxeViolations(page);
+        expect(errors).toEqual([]);
+      });
+    }
+  });
+}
+
+test("a lesson can be completed end to end, and progress persists", async ({
+  page,
+}) => {
+  const theme = "dark";
+  await setTheme(page, theme);
+  await page.goto("/m/u1-agent-craft/01-the-agent-loop-felt");
+
+  // Step 1: ungraded prediction.
+  await page.getByText("Looks for and reads the files").click();
+  await page.getByRole("button", { name: "Lock in prediction" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Here's what usually happens" }),
+  ).toBeVisible();
+
+  // Step 2: the agent lab, with a check-back reflection.
+  await page.getByRole("button", { name: /Continue/ }).click();
+  const lab = page.getByRole("region", { name: "The agent loop, felt" });
+  await expect(lab).toBeVisible();
+  await expect(lab.getByText("Setup · shell")).toBeVisible();
+  await lab.getByText("Partly").click();
+  await lab
+    .getByLabel("What did you have to fix or redirect?")
+    .fill("It invented an owner for the runbook item.");
+  await lab.getByRole("button", { name: "Save reflection" }).click();
+  await expect(lab.getByText(/Saved ·/)).toBeVisible();
+  if (SHOTS) await lab.screenshot({ path: `${SHOTS}/lab-card-${theme}.png` });
+
+  // Steps 3–5, including two graded checks.
+  await page.getByRole("button", { name: /Continue/ }).click();
+  await page.getByRole("button", { name: /Continue/ }).click();
+  await page.getByRole("button", { name: /Continue/ }).click();
+  const check = page.locator("fieldset", { hasText: "Run 1 lists Marcus" });
+  await check.getByText("The input is ambiguous").click();
+  await check.getByText("Sure", { exact: true }).click();
+  await check.getByRole("button", { name: "Check answer" }).click();
+  await expect(check.getByRole("heading", { name: "Correct." })).toBeVisible();
+  if (SHOTS)
+    await check.screenshot({ path: `${SHOTS}/check-card-${theme}.png` });
+
+  await page.getByRole("button", { name: /Continue/ }).click();
+  await page.getByRole("button", { name: "Complete lesson" }).click();
+  await expect(page.getByText("Lesson complete")).toBeVisible();
+  // Every step is now revealed, so axe sees the lab card, checks and callouts too.
+  await expectNoAxeViolations(page);
+  if (SHOTS)
+    await page.screenshot({
+      path: `${SHOTS}/lesson-complete-${theme}.png`,
+      fullPage: true,
+    });
+
+  await page.goto("/");
+  await expect(page.locator("#main").getByText("/ 74 lessons")).toBeVisible();
+  await expect(
+    page
+      .locator("#main")
+      .getByRole("progressbar", { name: /Use: 1 of 18 lessons/ }),
+  ).toBeVisible();
+  await page.goto("/labs");
+  await expect(
+    page.getByRole("link", { name: /The agent loop, felt.*Done/ }),
+  ).toBeVisible();
+});
+
+test("a completed lesson (every step revealed) passes axe in light theme", async ({
+  page,
+}) => {
+  await setTheme(page, "light");
+  await page.goto("/m/u1-agent-craft/01-the-agent-loop-felt");
+  await expect(page.getByText("Lesson complete")).toBeVisible();
+  await expectNoAxeViolations(page);
+  if (SHOTS)
+    await page.screenshot({
+      path: `${SHOTS}/lesson-complete-light.png`,
+      fullPage: true,
+    });
+});
