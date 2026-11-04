@@ -13,13 +13,15 @@ An interactive, local-first course on AI for product managers and engineering ma
 
 ## 2. Audience
 - Primary: the author (PM / EM perspective), single user, running locally.
-- Assumed background: _TBD_
+- Assumed background: mixed. Knows some technical terms, has worked with APIs, knows what MCP is, and has used AI tools, but learned as needed and on their own, so there are gaps. The course should fill gaps systematically without re-teaching basics at length.
+- Size: ~15–25 hours for v1 (8–12 modules), expandable later.
 
 ## 3. Learning experience
 Inspired by Codecademy, Khan Academy, and similar platforms.
 - Short lessons with heavy use of visuals (diagrams, animations, interactive widgets).
 - Hands-on interactive exercises: _TBD (see `docs/research/interactivity.md`)_
 - Assessments: per-lesson checks, module quizzes, scenario-based capstones. _TBD_
+- Labs: simulated/offline by default, plus **optional live labs** that call real models when an API key is configured locally (with cost guardrails).
 - Progress tracking: lesson completion, quiz scores, streaks/mastery. Stored locally.
 
 ## 4. Curriculum
@@ -31,7 +33,7 @@ _TBD — see `docs/research/ui.md`._
 
 ## 6. Technical architecture
 - Runs locally only (no auth, no hosting) for now.
-- Stack: _TBD_
+- Stack: _TBD — chosen from research (no prior preference)._
 - Persistence: local (e.g., SQLite or browser storage). _TBD_
 - Content format: lessons authored as files (e.g., MDX) so content is easy to update. _TBD_
 
