@@ -112,6 +112,8 @@
 | 10 | **Marty Cagan** | SVPG | The product-operating-model view of AI | SVPG articles on predictability vs. outcomes (Oct 12) and experimentation, AI and the product model (Oct 21). https://www.svpg.com/ |
 | 11 | **swyx** (Shawn Wang) & Latent Space | AI Engineer conference, Latent Space podcast | Where practitioners and vendors explain how production agents actually work | Oct episodes: Claude Platform engineering (Oct 27), Supabase on agents and schemas (Oct 28), finance agents (Oct 31). GPT-6 Astra AINews recap (Sep). https://latent.space/p/ainews-gpt-6-astra-openais-biggest |
 
+**Addendum: Lauren Tan ("poteto")**, software engineer on Grok Bot at xAI/SpaceXAI (now SpaceXSI). She came from Cursor, which SpaceX acquired on Aug 14, 2026, and before that Meta React Compiler. She is the most visible practitioner of running fleets of coding agents. Her message is "trust first, then parallel": verification before parallelism, and turn repeated review comments into automated checks. The pstack guide (updated Oct 27) and the Aug–Oct talks are useful for E2, E3 and C7. Treat her as a vendor voice: her PR counts are self-reported. Full profile: [expert-lauren-tan.md](expert-lauren-tan.md)
+
 ### Tier B: lab leaders and researchers who set the agenda (frame as "what the vendors want you to believe, and why")
 
 | # | Person | Why they matter for someone applying AI | Window statements |
@@ -179,12 +181,13 @@ Ordered by value to a PM/EM who applies AI. Aim for about 2 hours a week.
 6. **Hamel Husain's blog and Evals FAQ** (with Shreya Shankar), plus the O'Reilly book *Evals for AI Engineers*. https://hamel.dev/
 7. **Product Talk**, Teresa Torres (AI evals as discovery) and **SVPG**, Marty Cagan. https://www.producttalk.org/ · https://www.svpg.com/
 8. **Will Larson / Irrational Exuberance**: engineering management in the AI era. https://lethain.com/
+9. **Lauren Tan (@poteto) and the pstack guide**: how to trust agent output at scale. Check quarterly, and treat her as a vendor voice (xAI Grok Bot). https://github.com/cursor/plugins/tree/main/pstack/docs/guide · see [expert-lauren-tan.md](expert-lauren-tan.md)
 
 **Industry and strategy (pick 1–2)**
-9. **Latent Space** (podcast plus AINews daily), swyx & Alessio: how production agents are built. https://latent.space/
-10. **Stratechery**, Ben Thompson: platform strategy, IPOs, competition. https://stratechery.com/
-11. **Import AI**, Jack Clark: research and policy digest. https://importai.substack.com/
-12. **Interconnects**, Nathan Lambert: open models, benchmarks, RSI skepticism. https://www.interconnects.ai/
+10. **Latent Space** (podcast plus AINews daily), swyx & Alessio: how production agents are built. https://latent.space/
+11. **Stratechery**, Ben Thompson: platform strategy, IPOs, competition. https://stratechery.com/
+12. **Import AI**, Jack Clark: research and policy digest. https://importai.substack.com/
+13. **Interconnects**, Nathan Lambert: open models, benchmarks, RSI skepticism. https://www.interconnects.ai/
 
 **Primary sources (check monthly)**
 - Anthropic news and engineering: https://www.anthropic.com/news · https://www.anthropic.com/engineering · Economics research: https://www.anthropic.com/research/team/economics

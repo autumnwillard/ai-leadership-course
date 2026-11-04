@@ -54,7 +54,7 @@
 
 ### C5. Is it working? Cost, ROI and measuring impact (1.25 h)
 1. **Why the bill rose when prices fell.** Cost per task, not per token → bill explainer.
-2. **Metrics that resist gaming.** Outcomes vs. outputs, DORA / DX, usage-mandate anti-patterns → Goodhart game.
+2. **Metrics that resist gaming.** Outcomes vs. outputs, DORA / DX, usage-mandate anti-patterns, self-reported "N PRs a month" claims → Goodhart game.
 3. **Reading a misleading dashboard.** → write the 3-sentence exec summary.
 4. **Budgets and spend controls.** Tier defaults, caps, per-team budgets → cost / value / ROI calculator.
 5. **Presenting ROI honestly.** Baselines and the J-curve → board-question role-play.
@@ -103,7 +103,7 @@
 1. **Same tool, different results.** Spec → isolate → verify → review → compare two engineers' sessions.
 2. **The repo is the interface.** Tests, AGENTS.md, shared skills and hooks → "agent doesn't work for our codebase" Ask card.
 3. **Task fit and parallel agents.** → backlog sorter (pair / delegate / automate / human-only).
-4. **Case studies: OpenAI and Anthropic at agent scale.** → identify which practices transfer to your team.
+4. **Case studies: OpenAI, Anthropic, and one practitioner at agent scale.** Includes Lauren Tan (xAI, Grok Bot): "trust first, then parallel," and automating repeated review comments as rules → identify which practices transfer to your team.
 5. **Your team playbook.** → pick 5 norms from 15 and justify.
 
 *Artifact:* a team agent playbook.
@@ -111,7 +111,7 @@
 ### E3. The bottleneck moved: review, quality and security (1.0 h)
 1. **When PR volume triples.** → bottleneck simulator.
 2. **Risk-classified review lanes.** → design lanes for a fictional codebase.
-3. **Agent security controls you ask for.** Sandboxing, least privilege, MCP/skill approval → "can the agent access prod?" Ask cards.
+3. **Agent security controls you ask for.** Sandboxing, least privilege, MCP/skill approval, and the "overnight contract" for unattended runs (goal, finish condition, permissions, escape hatch) → "can the agent access prod?" and "can it run overnight or auto-merge?" Ask cards.
 4. **Postmortem.** An agent-caused incident → pick the 3 changes that would have prevented it.
 
 *Artifact:* a review policy redesign.
@@ -157,4 +157,4 @@
 
 ---
 
-_Pending: findings from the Lauren Tan (poteto) research may add case studies or lesson points, most likely to C2, E2 or C8. These would be merged without changing the structure above._
+_Lauren Tan research merged into E2.4, E3.3 and C5.2 (see `docs/research/expert-lauren-tan.md`). She is presented as a practitioner and vendor voice, and her numbers are labeled as self-reported._
