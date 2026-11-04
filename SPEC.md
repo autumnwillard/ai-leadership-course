@@ -6,6 +6,8 @@
 
 An interactive, local-first course on AI for product managers and engineering managers. Focus is high-level implementation, vocabulary, and decision-making — not ML math.
 
+**Core principle: this course is about *using* AI, not *building* AI.** Concepts are taught only as deeply as needed to make decisions and talk credibly. Most of the time goes to application: real situations, tool choice, adoption, judgment, and case studies. Avoid the over-granular, low-application style common in developer-focused AI material.
+
 ### Outcomes (by the end, the learner can…)
 1. Hold informed conversations about AI with engineers, executives, and vendors.
 2. Choose the right AI approach/tool for a given problem (and know when *not* to use AI).
