@@ -1,24 +1,26 @@
 # AI Leadership Course — Spec
 
-> Status: **Draft v1** (2026-11-04). Synthesized from the research in [`docs/research/`](docs/research/). Decisions are recorded in §10.
+> Status: **Draft v2** (2026-11-04). Synthesized from the research in [`docs/research/`](docs/research/). Decisions are recorded in §10.
 
 ## 1. Purpose
 
 An interactive, local-first course on AI for product managers and engineering managers.
 
-**Core principle: this course is about *using* AI, not *building* AI.** Concepts are taught only as deeply as needed to make decisions and talk credibly. Most of the time goes to application: real situations, tool choice, adoption, judgment and case studies. We avoid the over-detailed, low-application style common in developer-focused AI material.
+**Core principle: this course is about *using* AI, not *building* AI.** Concepts are taught only as deeply as needed to make decisions and talk credibly. Most of the time goes to application: hands-on agent use first, then judgment, then leadership. We avoid the over-detailed, low-application style common in developer-focused AI material.
 
 ### Outcomes (by the end, the learner can…)
-1. Hold informed conversations about AI with engineers, executives and vendors.
-2. Choose the right AI approach or tool for a given situation, and know when *not* to use AI.
-3. Lead AI adoption and implementation across product and engineering teams.
+1. Use AI agents well in their own work: briefing, context, planning, verification, recovery, and scaling to parallel and unattended runs.
+2. Hold informed conversations about AI with engineers, executives and vendors.
+3. Choose the right AI approach or tool for a given situation, and know when *not* to use AI.
+4. Lead AI adoption and implementation across product and engineering teams.
 
 ### Design rules (apply to every module)
 1. **Situation first.** Every module and lesson opens with a real moment, such as "A vendor demo claims…", "Your staff engineer proposes…" or "Finance flags the AI bill…". Concepts appear only when the situation needs them.
-2. **Judgment over mechanics.** Assessments are decisions, not definitions. There is no definition-recall quiz anywhere.
+2. **Judgment over mechanics, except where the mechanics are the skill.** Assessments are decisions, not definitions, and there is no definition-recall quiz anywhere. The exception is the Use block (U1–U3): briefing an agent, `CLAUDE.md`, plan-first, hooks, worktrees and reviewing diffs are taught hands-on, because doing them *is* the skill.
 3. **"When your team proposes X, ask…" cards** replace "how to build X" lessons. Each card has five parts: what X is in one sentence, when it's right, the red flags, and 4–6 questions to ask.
-4. **Your own work is the first application.** Learners use AI on real PM/EM tasks before judging it on others' work.
+4. **Use before judge before lead.** Learners use agents hands-on before judging AI decisions, and judge before leading others. Every module after the Use block contains at least one real agent lab.
 5. **Volatile facts live in data, not prose.** Model names, prices, stats and regulatory dates go in `content/data/*.yaml`, are referenced from lessons, and are re-verified on each content refresh.
+6. **No fluff artifacts.** Artifacts are things the learner keeps and uses: a personal agent setup, a skill, a repo diff, an eval set, or a policy. A document appears only where the document is the real deliverable (policy, pilot plan, review lanes, feature one-pager).
 
 ## 2. Audience
 - **Learner:** the author. They have a PM/EM perspective and want to lead both product and engineering teams.
@@ -28,59 +30,30 @@ An interactive, local-first course on AI for product managers and engineering ma
 
 ## 3. Curriculum
 
-The engineering and product research produced two tracks of about 12.5 h and 14.5 h, with heavy overlap. They are merged into a **shared core plus two short role tracks**, and the learner takes all of it.
+**The lesson-level outline is [`docs/TOC.md`](docs/TOC.md), and it is authoritative.** The research tracks ([`curriculum-engineering.md`](docs/research/curriculum-engineering.md), [`curriculum-product.md`](docs/research/curriculum-product.md)) were merged, then restructured after a practitioner review ([`docs/reviews/toc-review.md`](docs/reviews/toc-review.md)). The review cut business fluff and moved hands-on agent use to the front. The learner takes everything (~19.5 h, 27 agent labs).
 
-Source detail per module (situations, objectives, exercises, cases): [`curriculum-engineering.md`](docs/research/curriculum-engineering.md) (M#) and [`curriculum-product.md`](docs/research/curriculum-product.md) (P#).
-
-### 3.1 Shared core (~11 h)
-
-| # | Module | Hours | Merged from | Centerpiece interaction |
-|---|---|---|---|---|
-| C0 | Orientation: where you are, where AI is (Nov 2026) + diagnostic | 0.25 | M0, P0 | Diagnostic that recommends modules to skip |
-| C1 | Talk credibly: the ~15 concepts that drive every AI decision | 1.5 | M1, P1 | "Ask" cards + short intuition visuals (context window, model tiers, cost per task) |
-| C2 | Your AI-powered work week: research, analysis, writing, meetings, delegating to agents | 1.5 | P2 (+ M4 personal use) | Agent workflow labs (Claude Code / chat) + judge-the-output |
-| C3 | Choosing tools, evaluating vendors, spotting hype | 1.5 | M2, P4 | Role-play: push back on a vendor pitch; spot the benchmark trick |
-| C4 | Judging AI opportunities and proposals (and saying no) | 1.5 | P5, M7 | Scenario simulator: triage proposals; copilot vs. agent vs. autopilot |
-| C5 | Is it working? Cost, ROI and measuring impact | 1.25 | M6, P7 | Cost / value / ROI calculator; read a misleading dashboard |
-| C6 | Risk, trust, governance and regulation | 1.25 | M9, P8 | Spot the "lethal trifecta"; rewrite a weak AI policy |
-| C7 | Leading adoption: rollout, change management, skeptics, hiring and roles | 1.5 | M8, P9 | Adoption roadmap builder; role-play the skeptic |
-| C8 | Talking AI strategy to execs, and how your role is changing | 0.75 | P10 | Explain-it-to-the-CEO exercise |
-
-### 3.2 Engineering track (~3.5 h)
-
-| # | Module | Hours | From |
+### 3.1 Structure
+| Block | Modules | Hours | Focus |
 |---|---|---|---|
-| E1 | Your team wants coding agents: choosing tools and running a pilot | 1.25 | M3 |
-| E2 | Workflows that actually work: how strong teams use agents day to day | 1.25 | M4 |
-| E3 | The bottleneck moved: review, quality and security when agents write the code | 1.0 | M5 |
+| **Use** | U0 Start here · U1 Agent craft · U2 Your work with agents · U3 Scaling yourself | 4.5 | Nearly all agent labs. Briefing, context, planning, recovery, review, MCP, skills, parallel and unattended runs, debugging sessions. |
+| **Judge** | J1 Concepts · J2 Tools, vendors and hype · J3 Should this be AI? · J4 Cost and impact · J5 Risk and governance | 4.5 | Decisions, with one real lab per module (personal eval set, dashboard analysis, prompt-injection sandbox). |
+| **Lead** | L1 Leading adoption | 1.5 | Social adoption, session reviews, shared team assets, hard conversations, hiring and roles, staying current. |
+| **Engineering** | E1 Piloting coding agents · E2 Team workflows · E3 Review, quality and security | 3.0 | Pilots, repo-as-interface, compiling review comments into rules, review lanes. |
+| **Product** | P1 Prototyping · P2 Specs agents can execute · P3 Shipping AI features | 2.5 | Prototypes, executable specs, autonomy, evals with an agent grader. |
+| **Capstones** | Pick 2 of 5 | 2.5 | Includes an agent-run workflow capstone, graded on the audit and setup files rather than the code. |
 
-### 3.3 Product track (~2.25 h)
+### 3.2 Course order
+U0 → U1 → U2 → U3 → J1–J5 → L1 → E1–E3 and P1–P3 (any order) → capstones. Nothing is locked: a guided path is recommended, and the diagnostic can mark modules as "likely known."
 
-| # | Module | Hours | From |
-|---|---|---|---|
-| P1 | Prototyping to learn (and the prototype-to-production policy) | 1.0 | P3 |
-| P2 | Shipping AI features: the decisions a PM owns (autonomy, quality bar, evals, post-launch signals) | 1.25 | P6 |
+### 3.3 Capstones
+Capstones are judgment scenarios with documents, data and stakeholder messages. One capstone is an agent-run workflow, graded on the learner's brief, verification and audit rather than on the code. "Then vs. now" re-runs the U0 diagnostic and the J2 eval set.
 
-### 3.4 Capstones (~3 h: pick 2–3)
-All capstones are judgment scenarios with documents, data and stakeholder messages, and none involves building anything.
-- **Vendor bake-off.** A pilot sheet with a hidden flaw, plus pricing models.
-- **"The board wants AI."** Triage 12 ideas, including EU AI Act high-risk flags.
-- **Org-wide rollout.** A 90-day plan, policies, and talk tracks for skeptics and execs.
-- **The AI feature that's "mostly fine".** Read outputs, diagnose the problem, explain the 3x bill.
-- **The PR flood.** Agent output is overwhelming code review.
-- **The CEO "10x" memo.** Respond to a hype-driven productivity mandate.
-
-Optional "then vs. now": re-attempt the C0 diagnostic scenario at the end and compare.
-
-### 3.5 Course order
-C0 → C1 → C2 → (C3–C8 interleaved with E1–E3 and P1–P2) → capstones. Nothing is locked: a guided path is recommended, but every module is open. The diagnostic can mark modules as "likely known."
-
-### 3.6 Reference content
+### 3.4 Reference content
 - **Glossary.** About 90 terms in plain English, merged from both tracks. Each term notes its decision relevance and appears as a hover popover in lessons.
 - **"Stay current" module.** Core weekly sources and experts from [`landscape-and-experts.md`](docs/research/landscape-and-experts.md).
-- **Leader's toolkit.** Downloadable or printable checklists: the tool-selection rubric, vendor questions, pilot plan template, AI policy skeleton and ROI worksheet.
+- **Toolkit.** The learner's artifacts plus templates: the vendor questions, pilot plan, policy skeleton, review lanes, feature one-pager and eval-set starter.
 
-### 3.7 Currency and fact-checking
+### 3.5 Currency and fact-checking
 - Content reflects Aug–Nov 2026. Each fact in `content/data/` carries `source`, `date` and `confidence: primary | press | secondary`.
 - **Before lesson copy is written, a verification pass covers every `secondary` claim.** The research flagged several: OpenAI facts from press coverage only, GitHub Octoverse figures, the OWASP 2026 list, the EU AI Act Omnibus dates and the Forrester stats.
 - A `npm run facts:stale` script lists facts older than N days.
@@ -102,18 +75,18 @@ An optional "Explain more" expander is available for readers who want the full p
 ### 4.2 Interaction patterns (v1 set, by priority)
 | Pattern | Effort | Notes |
 |---|---|---|
-| **Scenario decision simulator** | M (engine) | Branching decisions with consequences and expert rationale. It also powers case studies and capstones. This is the most important piece to build. |
+| **Agent labs** | S–M each | Hands-on work in Claude Code or chat from in-app instructions (see 4.5). Most of the Use block, and at least one per later module. This is the most important format. |
+| **Scenario decision simulator** | M (engine) | Branching decisions with consequences and expert rationale. It also powers case studies and capstones. This is the most important piece of in-app engineering. |
 | "Which tool or approach fits?" matcher | S | Drag situations onto approaches or tools |
 | Judge the AI output | M | Review real outputs, then make a ship/don't-ship call with reasons |
 | Role-play conversations | M | Vendor, CFO, skeptical engineer. Scripted branches in-app, plus an optional agent-lab prompt to role-play in chat. |
-| Agent labs | S–M each | Real PM/EM tasks done in Claude Code or chat from in-app instructions (see 4.5) |
 | Cost / value / ROI calculator | S | Sliders for volume, model tier and price → cost per task and ROI |
-| Adoption roadmap builder | M | Arrange phases, owners and metrics; compared against a reference plan |
 | Intuition visuals (context window, tiers, agent loop) | S each | 2–5 minutes each, and only where they change a decision |
 
 ### 4.3 Assessments
 - **Per lesson:** scenario checks.
-- **Per module:** scenario quiz (mastery at 80%) + one practical artifact (memo, policy, scorecard), self-scored against a visible rubric and an expert exemplar.
+- **Per module:** scenario quiz (mastery at 80%). Where the TOC lists an artifact, it's a kept working file (setup folder, skill, repo diff, eval set, policy), self-scored against a visible rubric and an exemplar.
+- **Agent labs:** check-back questions count toward mastery. In the Use block, the lab itself (e.g., "did your hook fire?") is the assessment.
 - **Question types:** best/worst ranking, sort and categorize, spot the flaw, estimate, choose and justify, explain it to an exec.
 - **Confidence rating** on answers. Confident wrong answers get scheduled for earlier review.
 - **Capstones:** rubric-graded, with an expert exemplar. Agent-assisted feedback may come later.
@@ -208,7 +181,7 @@ content/
 5. **Reference:** glossary popovers, search, toolkit pages.
 6. **Visual kit:** FlowDiagram, Mermaid, calculator and chart widgets, Predict.
 7. **Agent labs:** `<AgentLab>` component, `labs/` sample-data folders, check-back reflections, labs index.
-8. **Content:** fact verification pass, then author modules in course order. C0–C2 come first to validate the format, then the rest.
+8. **Content:** fact verification pass, then author modules in course order. U0–U1 and their `labs/` folders come first to validate the format, then the rest.
 9. **Polish:** progress page, export/import, a11y pass.
 
 Phases 1–7 build the platform. Phase 8 is the bulk of the effort: good scenarios take an estimated 0.5–1 day each to write.
