@@ -1,6 +1,6 @@
 # AI Leadership Course — Spec
 
-> Status: **Draft v1** (2026-11-04). Synthesized from the research in [`docs/research/`](docs/research/). Items marked **[DECIDE]** need the author's call; see §10.
+> Status: **Draft v1** (2026-11-04). Synthesized from the research in [`docs/research/`](docs/research/). Decisions are recorded in §10.
 
 ## 1. Purpose
 
@@ -116,7 +116,7 @@ An optional "Explain more" expander is available for readers who want the full p
 - **Per module:** scenario quiz (mastery at 80%) + one practical artifact (memo, policy, scorecard), self-scored against a visible rubric and an expert exemplar.
 - **Question types:** best/worst ranking, sort and categorize, spot the flaw, estimate, choose and justify, explain it to an exec.
 - **Confidence rating** on answers. Confident wrong answers get scheduled for earlier review.
-- **Capstones:** rubric-graded, with an expert exemplar. Optional LLM feedback when a key is configured (**[DECIDE]** §10).
+- **Capstones:** rubric-graded, with an expert exemplar. LLM feedback is post-v1.
 
 ### 4.4 Progress and motivation
 - **Per-objective mastery:** Not started → Attempted → Familiar → Proficient → Mastered (Khan-style). Mastered requires a correct answer on a later spaced check, and levels decay.
@@ -211,8 +211,8 @@ Phases 1–7 build the platform. Phase 8 is the bulk of the effort: good scenari
 - More capstones.
 - A content-refresh workflow that re-runs research agents monthly and diffs `content/data/`.
 
-## 10. Open decisions
-1. **[DECIDE] Capstone and artifact grading:** self-score against rubric + exemplar only (recommended for v1), or also offer LLM feedback when a key is set?
-2. **[DECIDE] Content authoring approach:** Claude drafts each module from the research, then the author reviews (recommended), or the author outlines and Claude fills in?
-3. **[DECIDE] Track emphasis:** take both tracks fully (current plan, ~20 h), or make one track optional?
-4. **[DECIDE] Model names in lessons:** the research found conflicting reports on Oct–Nov 2026 releases. Proposal: lessons reference model *tiers* generically ("frontier", "fast/cheap") and pull names from `content/data/models.yaml` after verification.
+## 10. Decisions (resolved 2026-11-04)
+1. **Capstone and artifact grading:** v1 uses self-scoring against a rubric and an expert exemplar. LLM feedback is a post-v1 option.
+2. **Content authoring:** Claude drafts all content from the research. The author approves only the overall structure (the lesson-level table of contents in [`docs/TOC.md`](docs/TOC.md)), not individual lessons.
+3. **Tracks:** the learner takes both the engineering and product tracks in full (~20 h).
+4. **Model names:** lessons refer to model *tiers* generically ("frontier", "fast/cheap"). Specific names come from `content/data/models.yaml` after verification.
