@@ -210,7 +210,7 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
 - **Order:** brand (`STARBOARD`, Saira 125%, a link home) · a decorative rail · breadcrumbs · Back with an `Esc` hint · the reviews-due chip · Daylight / Sound / Motion toggles · Settings.
 - **Breadcrumbs** (`nav[aria-label=Breadcrumb]`) are derived from the route: `/map` is Missions, `/glossary` Codex, `/labs` Labs, `/review` Review, `/settings` Settings, `/m/[module]` "U1 Agent craft", and a lesson "U1.3 Title". The last crumb is `aria-current="page"` and truncates with an ellipsis. Separators are CSS with empty alt text (`content: "/" / ""`). A new route gets its crumb in `SECTIONS` in `crumbs.tsx`.
 - **Back** goes one level up the crumb trail (not browser history), so it is predictable. **Esc** does the same, unless something else owns the key: a focused input, textarea, select or contenteditable, an open popover or dialog, the boot sequence, or a handler that already called `preventDefault()`. Components that use Esc must call `preventDefault()`. The listener is on `window`, so `document` listeners run first.
-- **Reviews due:** an amber `chip chip-due` link to `/review` ("△ 3 due", named "Review: 3 cards due"). It's hidden at zero.
+- **Reviews due:** an amber `chip chip-due` link to `/review` ("△ 3 due", named "Review: 3 due", so the accessible name contains the visible text (2.5.3)). It's hidden at zero.
 - **Toggles** are `aria-pressed` buttons (`.tog`):
   - Daylight sets next-themes `light`/`dark`.
   - Sound is off by default and stored in `localStorage["sb-sound"]`.

@@ -25,8 +25,9 @@ async function ReviewsDue() {
   const { due } = await getReviewSummary();
   if (!due) return null;
   return (
-    <Link href="/review" className="chip chip-due due-link" aria-label={`Review: ${due} ${due === 1 ? "card" : "cards"} due`}>
+    <Link href="/review" className="chip chip-due due-link">
       <Icon name="due" />
+      <span className="sr-only">Review: </span>
       <span className="num">{due}</span> due
     </Link>
   );

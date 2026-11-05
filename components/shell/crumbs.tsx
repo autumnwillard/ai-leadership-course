@@ -83,13 +83,17 @@ export function Crumbs({ index }: { index: CrumbIndex }) {
           href={parent.href}
           className="btn btn-ghost btn-sm"
           aria-keyshortcuts="Escape"
-          aria-label={`Back to ${parent.label}`}
           onClick={() => sfx.navigate(true)}
         >
           <svg viewBox="0 0 16 16" aria-hidden="true">
             <path d="M13 8H4M7.5 4l-4 4 4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square" />
           </svg>
-          Back <kbd className="back-kbd">Esc</kbd>
+          <span>
+            Back<span className="sr-only"> to {parent.label}</span>
+          </span>
+          <kbd className="back-kbd" aria-hidden="true">
+            Esc
+          </kbd>
         </Link>
       )}
     </>

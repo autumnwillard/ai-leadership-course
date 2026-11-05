@@ -121,7 +121,7 @@ test("completing a lesson unlocks its cards; reviewing them by keyboard updates 
   // The dashboard and the header show the lesson's cards as due.
   await page.goto("/");
   await expect(menuReview(page)).toContainText(`${cards.length} due`, NAV);
-  await expect(dueChip(page)).toHaveAccessibleName(`Review: ${cards.length} cards due`);
+  await expect(dueChip(page)).toHaveAccessibleName(`Review: ${cards.length} due`);
   await menuReview(page).focus();
   await expect(reviewReadout(page)).toContainText(`${cards.length} cards`);
   await expectNoAxeViolations(page);
@@ -191,7 +191,7 @@ test("a card that comes due later shows up again; Again repeats it in the sessio
 
   await page.goto("/");
   await expect(menuReview(page)).toContainText("1 due", NAV);
-  await expect(dueChip(page)).toHaveAccessibleName("Review: 1 card due");
+  await expect(dueChip(page)).toHaveAccessibleName("Review: 1 due");
   await expect(page.locator("html")).toHaveClass(/light/);
   await expectNoAxeViolations(page);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/review-dashboard-light.png`, fullPage: true });

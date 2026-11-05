@@ -105,7 +105,7 @@ main:has(> .home) { max-width: var(--container-stage); padding-top: 1rem; paddin
 .read-row + .read-row { margin-top: 0.375rem; }
 .read-act { margin-top: 0.875rem; width: 100%; }
 .gm-read .read-note { margin-top: 0.75rem; font-size: 0.875rem; }
-.gm-read a:not(.btn) { color: var(--cyan); }
+.gm-read a:not(.btn) { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
 .read-list { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.4375rem; }
 .read-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto 5.5rem; gap: 0.5rem; align-items: center; font-size: 0.875rem; color: var(--fg); }
 .read-w { color: var(--dim); font-size: 0.84375rem; }
