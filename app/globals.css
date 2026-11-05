@@ -2,41 +2,37 @@
 @plugin "@tailwindcss/typography";
 
 /* ==========================================================================
-   STARBOARD: design tokens for the AI Leadership course app
-   Tailwind CSS v4 (CSS-first) + shadcn/ui variable names + next-themes (.dark)
+   STARBOARD HUD: design tokens for the AI Leadership course app
+   Tailwind CSS v4 (CSS-first) + shadcn/ui variable names + next-themes (class)
 
-   Paste into app/globals.css AFTER:
-     @import "tailwindcss";
-     @plugin "@tailwindcss/typography";
-   and import the fonts once in app/layout.tsx:
-     import "@fontsource-variable/atkinson-hyperlegible-next";
-     import "@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css";
-     import "@fontsource-variable/oxanium";
-     import "@fontsource-variable/jetbrains-mono";
+   Night (dark) is the default and lives on :root, so the page is night before
+   any script runs. Daylight is next-themes' "light" class and remaps the same
+   names. Fonts are self-hosted with Fontsource and imported in app/layout.tsx.
 
-   next-themes: <ThemeProvider attribute="class" defaultTheme="dark" enableSystem
-                               disableTransitionOnChange>
-   Spec + contrast tables: docs/DESIGN.md. Every color pair below was computed
-   (WCAG 2.x relative luminance), not eyeballed. Do not change a value without
-   re-running the contrast check described in DESIGN.md §2.6.
+   The spec, contrast tables and recipes are in docs/DESIGN.md. Every colour
+   pair below was computed with the WCAG 2.x formula, not eyeballed. Re-run the
+   check in DESIGN.md §2.4 before changing any value.
    ========================================================================== */
 
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:where(.light, .light *));
 
 /* --------------------------------------------------------------------------
-   1. Static theme tokens (fonts, type scale, easing, layout, animations)
+   1. Static theme tokens (fonts, type scale, easing, layout)
    -------------------------------------------------------------------------- */
 @theme {
-  /* Fonts (Fontsource variable families) */
+  /* Fonts. Reading/UI copy, menu/HUD/headings, wide display, data, code. */
   --font-sans: "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Oxanium Variable", "Atkinson Hyperlegible Next Variable", ui-sans-serif, sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-display: "Jura Variable", "Atkinson Hyperlegible Next Variable", ui-sans-serif, sans-serif;
+  --font-wide: "Saira Variable", "Jura Variable", ui-sans-serif, sans-serif;
+  --font-mono: "Kode Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-code: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  /* Type scale (rem only, so 200% text zoom works). Use these, not raw text-[..] */
-  --text-label: 0.75rem;          /* HUD label: mono, uppercase, tracked */
-  --text-label--line-height: 1.25;
-  --text-label--letter-spacing: 0.12em;
-  --text-label--font-weight: 500;
+  /* Type scale (rem only, so 200% text zoom works). Meaningful text is >= 12.5px. */
+  --text-label: 0.8125rem;        /* 13px: HUD panel titles (Jura 700, uppercase, tracked) */
+  --text-label--line-height: 1.3;
+  --text-label--letter-spacing: 0.14em;
+  --text-label--font-weight: 700;
   --text-caption: 0.8125rem;      /* 13px: metadata only, never paragraphs */
   --text-caption--line-height: 1.45;
   --text-ui: 0.9375rem;           /* 15px: dense UI (nav, table cells, chips) */
@@ -45,35 +41,40 @@
   --text-body--line-height: 1.55;
   --text-prose: 1.125rem;         /* 18px: lesson prose */
   --text-prose--line-height: 1.65;
-  --text-h4: 1.0625rem;           /* sans 700 */
+  --text-h4: 1.0625rem;
   --text-h4--line-height: 1.4;
-  --text-h3: 1.25rem;             /* display 600 */
+  --text-h3: 1.25rem;
   --text-h3--line-height: 1.3;
-  --text-h2: 1.625rem;            /* display 600 */
+  --text-h2: 1.625rem;
   --text-h2--line-height: 1.25;
-  --text-h1: 2.25rem;             /* display 600 */
+  --text-h1: 2.125rem;            /* Saira wide 300 for screen titles (.title-wide) */
   --text-h1--line-height: 1.15;
-  --text-h1--letter-spacing: -0.005em;
-  --text-display: 2.75rem;        /* display 600: dashboard greeting, big readouts */
+  --text-h1--letter-spacing: 0.02em;
+  --text-display: 2.75rem;
   --text-display--line-height: 1.08;
-  --text-display--letter-spacing: -0.01em;
+  --text-display--letter-spacing: 0;
+  --text-menu: clamp(1.5rem, 2.5vw, 1.9375rem); /* 24-31px game-menu items */
+  --text-menu--line-height: 1.1;
 
-  --tracking-hud: 0.12em;
+  --tracking-hud: 0.14em;
   --tracking-hud-wide: 0.18em;    /* only for <= 4-char tags like [T/C] */
+  --tracking-brand: 0.32em;
 
   /* Reading measure + layout */
-  --container-reading: 70ch;      /* applied on the prose element (18px) ~ 68-72 chars */
-  --container-panel: 46rem;       /* quiz / review single-card width */
+  --container-reading: 68ch;
+  --container-panel: 46rem;
+  --container-stage: 80rem;       /* 1280px: the HUD stage */
 
-  /* Easing */
-  --ease-hud-out: cubic-bezier(0.22, 1, 0.36, 1);     /* enter, reveal */
-  --ease-hud-in: cubic-bezier(0.55, 0, 0.78, 0.2);    /* exit */
-  --ease-hud-inout: cubic-bezier(0.65, 0, 0.35, 1);   /* move, resize */
-  --ease-hud-snap: cubic-bezier(0.2, 0.9, 0.1, 1);    /* toggles, lock-on */
+  /* Easing. --ease-hud is the one curve of the HUD (SPEC-NOTES §5). */
+  --ease-hud: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-hud-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-hud-in: cubic-bezier(0.55, 0, 0.78, 0.2);
+  --ease-hud-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-hud-snap: cubic-bezier(0.2, 0.9, 0.1, 1);
 
-  /* Animations (all neutralized by the reduced-motion block in §6) */
-  --animate-hud-reveal: hud-reveal 420ms var(--ease-hud-out) both;
-  --animate-hud-boot: hud-boot 320ms var(--ease-hud-out) both;
+  /* Animations (all neutralized by the motion policy in §7) */
+  --animate-hud-reveal: hud-reveal 420ms var(--ease-hud) both;
+  --animate-hud-boot: hud-boot 320ms var(--ease-hud) both;
   --animate-hud-scan: hud-scan 600ms var(--ease-hud-inout) both;
   --animate-hud-pulse: hud-pulse 2.4s ease-in-out infinite;
   --animate-hud-lock: hud-lock 200ms var(--ease-hud-snap) both;
@@ -97,124 +98,62 @@
   }
   @keyframes hud-lock {
     from { outline-offset: 6px; }
-    to   { outline-offset: 2px; }
+    to   { outline-offset: 3px; }
   }
 }
 
 /* --------------------------------------------------------------------------
-   2. Runtime color tokens. :root = "Daylight console" (light), .dark = "Night
-      bridge" (dark, the primary theme). shadcn names first, Starboard names after.
+   2. Runtime colour tokens.
+      2.1 The HUD palette (the source of truth), night on :root, daylight on .light.
+      2.2 Semantic aliases (shadcn + the Starboard v1 names) that existing
+          components use. They point at the palette, so they follow the theme.
 
-      NAMING TRAP: shadcn's --accent is the subtle HOVER surface (menu items),
-      NOT the brand accent. The brand accent is --signal (= --primary).
-      The second accent is --ion.
+      NAMING TRAP: shadcn's --accent is the subtle HOVER surface, NOT the brand
+      accent. The signal colour is --cyan (= --signal = --primary).
    -------------------------------------------------------------------------- */
 :root {
-  color-scheme: light;
-  --radius: 0.375rem;
+  color-scheme: dark;
 
-  /* shadcn/ui contract */
-  --background: #F3F6FA;
-  --foreground: #0B1424;
-  --card: #FFFFFF;
-  --card-foreground: #0B1424;
-  --popover: #FFFFFF;
-  --popover-foreground: #0B1424;
-  --primary: #006F82;
-  --primary-foreground: #FFFFFF;
-  --secondary: #EAEFF6;
-  --secondary-foreground: #0B1424;
-  --muted: #EAEFF6;
-  --muted-foreground: #525F75;
-  --accent: #DFE6F0;               /* hover surface (shadcn meaning) */
-  --accent-foreground: #0B1424;
-  --destructive: #BF1D38;
-  --destructive-foreground: #FFFFFF;
-  --border: #D3DBE7;               /* decorative hairline: NOT for control boundaries */
-  --input: #6E7B91;                /* control boundary, >= 3:1 on every surface */
-  --ring: #0A6E9E;
-  --chart-1: #006F82;
-  --chart-2: #5B3FD6;
-  --chart-3: #8F5A00;
-  --chart-4: #1F5FC4;
-  --chart-5: #137A3B;
-  --sidebar: #FFFFFF;
-  --sidebar-foreground: #0B1424;
-  --sidebar-primary: #006F82;
-  --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #DFE6F0;
-  --sidebar-accent-foreground: #0B1424;
-  --sidebar-border: #D3DBE7;
-  --sidebar-ring: #0A6E9E;
+  /* 2.1 HUD palette: night */
+  --void: #030a13;      /* page ground, near-black navy */
+  --hull: #06121f;      /* panel fill */
+  --plate: #0d1a28;     /* reading surface: lesson prose, review card, popovers */
+  --hover: #11263a;     /* solid hover / pressed surface */
+  --ink: #e2eef5;       /* prose text */
+  --fg: #cfe9f4;        /* UI text */
+  --dim: #8eb3c6;       /* secondary text */
+  --cyan: #5fe6ff;      /* signal: live, current, interactive, focus */
+  --teal: #37dcc0;      /* done / learned */
+  --azure: #5aa2ff;     /* secondary structure, agent labs */
+  --amber: #ffb648;     /* the only warm accent: reviews due, overdue */
+  --red: #ff8595;       /* errors and wrong answers (always with icon + word) */
+  --violet: #b79cff;    /* diagrams only: "model" */
+  --edge: #2f86a3;      /* control boundaries (>= 3:1) */
+  --flt: #3a7a92;       /* future nodes and ticks (>= 3:1 on void/hull) */
+  --line: rgb(95 230 255 / 0.22);    /* decorative hairlines */
+  --line-2: rgb(95 230 255 / 0.10);
+  --grid: rgb(95 230 255 / 0.045);   /* grid texture (frames only) */
+  --micro: rgb(142 179 198 / 0.55);  /* decorative micro-type only, aria-hidden */
+  --glow: rgb(95 230 255 / 0.55);    /* bloom layers: live/selected only */
+  --glow-2: rgb(95 230 255 / 0.22);
+  --glow-t: rgb(55 220 192 / 0.5);
+  --glow-a: rgb(255 182 72 / 0.5);
+  --sel-fill: rgb(95 230 255 / 0.08);
+  --on-cyan: #030a13;   /* text on a solid --cyan fill (13.5:1) */
+  --bloom: url(#bloom);
+  --bloom-s: url(#bloom-s);
 
-  /* Surfaces */
-  --surface-0: var(--background);
-  --surface-1: #FFFFFF;            /* cards, panels */
-  --surface-2: #EAEFF6;            /* raised: popovers, inset wells, secondary buttons */
-  --surface-3: #DFE6F0;            /* hover / pressed only */
-  --hairline: var(--border);
-  --border-strong: var(--input);
+  --radius: 2px;
 
-  /* Text */
-  --fg: var(--foreground);
-  --fg-secondary: #384861;
-  --fg-muted: #525F75;
-
-  /* Brand accents */
-  --signal: #006F82;               /* accent: interactive, current, "live" */
-  --signal-hover: #005A6A;
-  --signal-foreground: #FFFFFF;
-  --signal-soft: #E6F1F3;
-  --ion: #5B3FD6;                  /* accent-2: agent labs, chat, model */
-  --ion-foreground: #FFFFFF;
-  --ion-soft: #EFECFB;
-
-  /* Status (always paired with icon + text) */
-  --success: #137A3B;  --success-soft: #E7F2EB;
-  --warning: #A34E00;  --warning-soft: #F6EDE6;
-  --danger:  #BF1D38;  --danger-soft:  #F9E8EB;
-  --info:    #1F5FC4;  --info-soft:    #E9EFF9;
-
-  /* Mastery ladder (always paired with pip count + label) */
-  --mastery-0: #7A879C;            /* Not started  0/4 */
-  --mastery-1: #6070A0;            /* Attempted    1/4 */
-  --mastery-2: #2563D9;            /* Familiar     2/4 */
-  --mastery-3: #00808F;            /* Proficient   3/4 */
-  --mastery-4: #8F5A00;            /* Mastered     4/4 + star */
-  --mastery-4-soft: #F4EFE6;
-
-  /* Agent-lab "where" tags (always paired with [T]/[C]/[T/C] + icon + word) */
-  --where-t: #44700A;  --where-t-soft: #ECF1E7;   /* terminal */
-  --where-c: #5B3FD6;  --where-c-soft: #EFECFB;   /* chat */
-  --where-tc: #384861;                            /* either: neutral + split edge */
-
-  /* Diagram semantics (React Flow / Mermaid): stroke + label, never fill-only */
-  --dx-input: #1F5FC4;
-  --dx-model: #5B3FD6;
-  --dx-tool: #44700A;
-  --dx-context: #8F5A00;
-  --dx-output: #006F82;
-  --dx-human: #A3287A;
-
-  /* Console island (prompt/code blocks are dark in BOTH themes) */
-  --console-bg: #0E1626;
-
-  /* Elevation + light effects. Daylight has no glow: crisp edges + soft shadow */
-  --elev-raised: 0 1px 2px rgb(11 20 36 / 0.06), 0 4px 12px -2px rgb(11 20 36 / 0.08);
-  --elev-overlay: 0 2px 4px rgb(11 20 36 / 0.08), 0 16px 40px -8px rgb(11 20 36 / 0.22);
-  --glow-signal: 0 0 0 1px var(--signal);
-  --glow-ion: 0 0 0 1px var(--ion);
-  --grid-line: rgb(0 111 130 / 0.07);
-  --scrim: rgb(11 20 36 / 0.45);
-
-  /* Motion durations (zeroed under reduced motion, §6) */
+  /* Motion durations (zeroed by the motion policy, §7) */
   --dur-instant: 80ms;
   --dur-fast: 140ms;
   --dur-base: 200ms;
-  --dur-slow: 320ms;
+  --dur-slow: 340ms;
   --dur-reveal: 420ms;
+  --dur-charge: 420ms;
 
-  /* Shape */
+  /* Shape (kept for the legacy chamfer utility) */
   --cut-sm: 6px;
   --cut-md: 10px;
   --cut-lg: 16px;
@@ -226,125 +165,192 @@
   --rail-right: 15rem;
 }
 
-.dark {
-  color-scheme: dark;
+:root.light {
+  color-scheme: light;
 
-  --background: #0A0F1A;
-  --foreground: #E6EDF7;
-  --card: #101826;
-  --card-foreground: #E6EDF7;
-  --popover: #162033;
-  --popover-foreground: #E6EDF7;
-  --primary: #3DD6E8;
-  --primary-foreground: #04111A;
-  --secondary: #162033;
-  --secondary-foreground: #E6EDF7;
-  --muted: #162033;
-  --muted-foreground: #8D9AB2;
-  --accent: #1E2A40;
-  --accent-foreground: #E6EDF7;
-  --destructive: #FF6E7F;
-  --destructive-foreground: #1A0408;
-  --border: #243049;
-  --input: #6B7B9A;
-  --ring: #7FEBF7;
-  --chart-1: #3DD6E8;
-  --chart-2: #B79CFF;
-  --chart-3: #FFC94A;
-  --chart-4: #6AAEFF;
-  --chart-5: #4ADE8B;
-  --sidebar: #101826;
-  --sidebar-foreground: #E6EDF7;
-  --sidebar-primary: #3DD6E8;
-  --sidebar-primary-foreground: #04111A;
-  --sidebar-accent: #1E2A40;
-  --sidebar-accent-foreground: #E6EDF7;
-  --sidebar-border: #243049;
-  --sidebar-ring: #7FEBF7;
-
-  --surface-1: #101826;
-  --surface-2: #162033;
-  --surface-3: #1E2A40;
-
-  --fg-secondary: #AAB7CC;
-  --fg-muted: #8D9AB2;
-
-  --signal: #3DD6E8;
-  --signal-hover: #6BE3F0;
-  --signal-foreground: #04111A;
-  --signal-soft: #163341;
-  --ion: #B79CFF;
-  --ion-foreground: #120A2A;
-  --ion-soft: #272A44;
-
-  --success: #4ADE8B;  --success-soft: #183434;
-  --warning: #FFA24C;  --warning-soft: #312B2B;
-  --danger:  #FF6E7F;  --danger-soft:  #312432;
-  --info:    #6AAEFF;  --info-soft:    #1D2D44;
-
-  --mastery-0: #6B7A96;
-  --mastery-1: #8C9AC2;
-  --mastery-2: #5AA9FF;
-  --mastery-3: #3DD6E8;
-  --mastery-4: #FFC94A;
-  --mastery-4-soft: #31312B;
-
-  --where-t: #B5E35A;  --where-t-soft: #27342D;
-  --where-c: #B79CFF;  --where-c-soft: #272A44;
-  --where-tc: #AAB7CC;
-
-  --dx-input: #6AAEFF;
-  --dx-model: #B79CFF;
-  --dx-tool: #B5E35A;
-  --dx-context: #FFC94A;
-  --dx-output: #3DD6E8;
-  --dx-human: #F59AD3;
-
-  --console-bg: #070B13;
-
-  /* Night bridge: elevation = lighter surface + hairline; glow only on live/active */
-  --elev-raised: 0 0 0 1px var(--border), 0 8px 24px -12px rgb(0 0 0 / 0.6);
-  --elev-overlay: 0 0 0 1px var(--border), 0 24px 64px -16px rgb(0 0 0 / 0.75);
-  --glow-signal: 0 0 0 1px rgb(61 214 232 / 0.55), 0 0 18px -4px rgb(61 214 232 / 0.45);
-  --glow-ion: 0 0 0 1px rgb(183 156 255 / 0.55), 0 0 18px -4px rgb(183 156 255 / 0.4);
-  --grid-line: rgb(61 214 232 / 0.06);
-  --scrim: rgb(3 6 12 / 0.7);
+  /* 2.1 HUD palette: daylight. Light emitted becomes ink printed: no bloom. */
+  --void: #e8f0f4;
+  --hull: #f5f9fb;
+  --plate: #ffffff;
+  --hover: #dde9ef;
+  --ink: #0c1d28;
+  --fg: #0f2836;
+  --dim: #405f70;
+  --cyan: #006a85;
+  --teal: #006b58;
+  --azure: #1d4fc4;
+  --amber: #8f4700;
+  --red: #b3243b;
+  --violet: #5b3fd6;
+  --edge: #4f8597;
+  --flt: #658d9c;
+  --line: rgb(0 106 133 / 0.28);
+  --line-2: rgb(0 106 133 / 0.14);
+  --grid: rgb(0 106 133 / 0.06);
+  --micro: rgb(64 95 112 / 0.78);
+  --glow: transparent;
+  --glow-2: transparent;
+  --glow-t: transparent;
+  --glow-a: transparent;
+  --sel-fill: rgb(0 106 133 / 0.07);
+  --on-cyan: #ffffff;   /* 6.2:1 */
+  --bloom: none;
+  --bloom-s: none;
 }
 
-/* Console island: re-declares the dark tokens so prompt/code blocks, their copy
-   buttons and focus rings are verified-dark in BOTH themes. --console-bg is kept
-   from the outer theme (#070B13 in dark, #0E1626 in light). */
+/* 2.2 Semantic aliases. Both themes resolve through the palette above. */
+:root {
+  /* shadcn/ui contract */
+  --background: var(--void);
+  --foreground: var(--ink);
+  --card: var(--hull);
+  --card-foreground: var(--ink);
+  --popover: var(--plate);
+  --popover-foreground: var(--ink);
+  --primary: var(--cyan);
+  --primary-foreground: var(--on-cyan);
+  --secondary: var(--plate);
+  --secondary-foreground: var(--fg);
+  --muted: var(--plate);
+  --muted-foreground: var(--dim);
+  --accent: var(--hover);
+  --accent-foreground: var(--fg);
+  --destructive: var(--red);
+  --destructive-foreground: var(--void);
+  --border: var(--line);           /* decorative hairline: NOT for control boundaries */
+  --input: var(--edge);            /* control boundary, >= 3:1 */
+  --ring: var(--cyan);
+  --chart-1: var(--cyan);
+  --chart-2: var(--azure);
+  --chart-3: var(--amber);
+  --chart-4: var(--teal);
+  --chart-5: var(--violet);
+  --sidebar: var(--hull);
+  --sidebar-foreground: var(--fg);
+  --sidebar-primary: var(--cyan);
+  --sidebar-primary-foreground: var(--on-cyan);
+  --sidebar-accent: var(--hover);
+  --sidebar-accent-foreground: var(--fg);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--cyan);
+
+  /* Surfaces */
+  --surface-0: var(--void);
+  --surface-1: var(--hull);        /* cards, panels */
+  --surface-2: var(--plate);       /* raised: popovers, inset wells, reading plate */
+  --surface-3: var(--hover);       /* hover / pressed only */
+  --hairline: var(--line);
+  --border-strong: var(--edge);
+
+  /* Text */
+  --fg-secondary: var(--dim);
+  --fg-muted: var(--dim);
+
+  /* Brand accents */
+  --signal: var(--cyan);
+  --signal-hover: color-mix(in oklab, var(--cyan) 85%, var(--ink));
+  --signal-foreground: var(--on-cyan);
+  --signal-soft: var(--sel-fill);
+  --ion: var(--azure);             /* agent labs */
+  --ion-foreground: var(--void);
+  --ion-soft: color-mix(in oklab, var(--azure) 10%, transparent);
+
+  /* Status (always paired with icon + word) */
+  --success: var(--teal);  --success-soft: color-mix(in oklab, var(--teal) 10%, transparent);
+  --warning: var(--amber); --warning-soft: color-mix(in oklab, var(--amber) 10%, transparent);
+  --danger: var(--red);    --danger-soft: color-mix(in oklab, var(--red) 10%, transparent);
+  --info: var(--azure);    --info-soft: color-mix(in oklab, var(--azure) 10%, transparent);
+
+  /* Mastery ladder (always paired with pip count + word) */
+  --mastery-0: var(--dim);   /* Not started  0/4 */
+  --mastery-1: var(--dim);   /* Attempted    1/4 */
+  --mastery-2: var(--azure); /* Familiar     2/4 */
+  --mastery-3: var(--cyan);  /* Proficient   3/4 */
+  --mastery-4: var(--teal);  /* Mastered     4/4 */
+  --mastery-4-soft: color-mix(in oklab, var(--teal) 10%, transparent);
+
+  /* Agent-lab "where" tags (always paired with [T]/[C]/[T/C] + icon + word) */
+  --where-t: var(--cyan);  --where-t-soft: var(--sel-fill);
+  --where-c: var(--azure); --where-c-soft: color-mix(in oklab, var(--azure) 10%, transparent);
+  --where-tc: var(--fg);
+
+  /* Diagram semantics: stroke + label, never fill-only */
+  --dx-input: var(--azure);
+  --dx-model: var(--violet);
+  --dx-tool: var(--teal);
+  --dx-context: var(--amber);
+  --dx-output: var(--cyan);
+  --dx-human: #f59ad3;
+
+  /* Console island (prompt/code blocks are dark in BOTH themes) */
+  --console-bg: #020810;
+
+  /* Elevation: a hairline plus, in night, a soft halo only on live things */
+  --elev-raised: 0 0 0 1px var(--line), 0 10px 28px -14px rgb(0 0 0 / 0.7);
+  --elev-overlay: 0 0 0 1px var(--line), 0 24px 64px -16px rgb(0 0 0 / 0.75);
+  --glow-signal: 0 0 0 1px var(--cyan), 0 0 18px var(--glow-2);
+  --glow-ion: 0 0 0 1px var(--azure), 0 0 18px rgb(90 162 255 / 0.25);
+  --grid-line: var(--grid);
+  --scrim: rgb(3 6 12 / 0.7);
+}
+:root.light {
+  --destructive-foreground: #ffffff;
+  --ion-foreground: #ffffff;
+  --dx-human: #a3287a;
+  --console-bg: #0a1622;
+  --elev-raised: 0 0 0 1px var(--line), 0 6px 16px -8px rgb(12 29 40 / 0.16);
+  --elev-overlay: 0 0 0 1px var(--line), 0 16px 40px -8px rgb(12 29 40 / 0.22);
+  --glow-signal: 0 0 0 1px var(--cyan);
+  --glow-ion: 0 0 0 1px var(--azure);
+  --scrim: rgb(12 29 40 / 0.45);
+}
+
+/* Console island: re-declares the night palette so prompt/code blocks, their
+   copy buttons and focus rings are verified-dark in BOTH themes. */
 .console {
   color-scheme: dark;
-  --foreground: #D8E3F2;
-  --fg: #D8E3F2;
-  --fg-secondary: #AAB7CC;
-  --fg-muted: #8D9AB2;
-  --muted-foreground: #8D9AB2;
-  --surface-2: #162033;
-  --surface-3: #1E2A40;
-  --secondary: #162033;
-  --secondary-foreground: #E6EDF7;
-  --accent: #1E2A40;
-  --accent-foreground: #E6EDF7;
-  --border: #243049;
-  --hairline: #243049;
-  --input: #6B7B9A;
-  --border-strong: #6B7B9A;
-  --ring: #7FEBF7;
-  --signal: #3DD6E8;
-  --signal-foreground: #04111A;
-  --ion: #B79CFF;
-  --success: #4ADE8B;
-  --warning: #FFA24C;
-  --danger: #FF6E7F;
-  --where-t: #B5E35A;
+  --ink: #e2eef5;
+  --fg: #cfe9f4;
+  --dim: #8eb3c6;
+  --cyan: #5fe6ff;
+  --teal: #37dcc0;
+  --azure: #5aa2ff;
+  --amber: #ffb648;
+  --red: #ff8595;
+  --edge: #2f86a3;
+  --plate: #0d1a28;
+  --hover: #11263a;
+  --line: rgb(95 230 255 / 0.22);
+  --on-cyan: #030a13;
+  --foreground: var(--ink);
+  --fg-secondary: var(--dim);
+  --fg-muted: var(--dim);
+  --muted-foreground: var(--dim);
+  --surface-2: var(--plate);
+  --surface-3: var(--hover);
+  --secondary: var(--plate);
+  --secondary-foreground: var(--fg);
+  --accent: var(--hover);
+  --accent-foreground: var(--fg);
+  --border: var(--line);
+  --hairline: var(--line);
+  --input: var(--edge);
+  --border-strong: var(--edge);
+  --ring: var(--cyan);
+  --signal: var(--cyan);
+  --signal-foreground: var(--on-cyan);
+  --ion: var(--azure);
+  --success: var(--teal);
+  --warning: var(--amber);
+  --danger: var(--red);
+  --where-t: var(--cyan);
   background-color: var(--console-bg);
   color: var(--fg);
 }
 
 /* --------------------------------------------------------------------------
    3. Map runtime tokens to Tailwind utilities (bg-*, text-*, border-*, ...)
+      Semantic names first (keep using these), then the HUD palette.
    -------------------------------------------------------------------------- */
 @theme inline {
   --color-background: var(--background);
@@ -441,13 +447,33 @@
   --shadow-glow-ion: var(--glow-ion);
 }
 
+/* HUD palette as Tailwind colours: bg-hull, text-dim, border-line, stroke-cyan ... */
+@theme inline {
+  --color-void: var(--void);
+  --color-hull: var(--hull);
+  --color-plate: var(--plate);
+  --color-hover: var(--hover);
+  --color-ink: var(--ink);
+  --color-dim: var(--dim);
+  --color-cyan: var(--cyan);
+  --color-teal: var(--teal);
+  --color-azure: var(--azure);
+  --color-amber: var(--amber);
+  --color-red: var(--red);
+  --color-edge: var(--edge);
+  --color-flt: var(--flt);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-sel: var(--sel-fill);
+  --color-on-cyan: var(--on-cyan);
+}
+
 /* --------------------------------------------------------------------------
    4. Base layer
    -------------------------------------------------------------------------- */
 @layer base {
   * {
     border-color: var(--border);
-    /* Full-strength ring. Do NOT use shadcn's default ring/50 (halves contrast). */
     outline-color: var(--ring);
   }
   html {
@@ -456,16 +482,19 @@
     scroll-padding-bottom: calc(var(--stepbar-h) + 1rem);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    background-color: var(--void);
+    scrollbar-color: var(--edge) var(--void);
   }
   body {
-    background-color: var(--background);
-    color: var(--foreground);
+    background-color: var(--void);
+    color: var(--fg);
     font-family: var(--font-sans);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
     font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
   }
   h1, h2, h3 {
     font-family: var(--font-display);
@@ -474,19 +503,32 @@
   }
   h4, h5, h6 { font-family: var(--font-sans); font-weight: 700; }
   p, li { text-wrap: pretty; }
-  code, kbd, samp, pre { font-family: var(--font-mono); font-variant-ligatures: none; }
+  code, samp, pre { font-family: var(--font-code); font-variant-ligatures: none; }
+  kbd {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.2;
+    padding: 0 0.3em;
+    border: 1px solid var(--edge);
+    color: var(--dim);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  a { text-underline-offset: 3px; }
+  input, textarea { caret-color: var(--cyan); }
 
-  /* One focus style everywhere: 2px ring, 2px offset gap (the gap is what
-     separates the ring from same-hue primary buttons). */
+  /* One focus style everywhere: 2px cyan ring at a 3px offset. */
   :focus-visible {
     outline: 2px solid var(--ring);
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
   :focus:not(:focus-visible) { outline: none; }
+  /* Headings and regions that take programmatic focus don't show the ring. */
+  :is(h1, h2, h3, [data-focus-quiet])[tabindex="-1"]:focus { outline: none; }
 
   ::selection {
-    background-color: color-mix(in oklab, var(--signal) 30%, transparent);
-    color: var(--foreground);
+    background-color: color-mix(in oklab, var(--cyan) 32%, transparent);
+    color: var(--ink);
   }
 
   [hidden] { display: none !important; }
@@ -497,26 +539,27 @@
 }
 
 /* --------------------------------------------------------------------------
-   5. Custom utilities
+   5. Custom utilities (Starboard v1 utilities, kept so phase-2 pages keep working)
    -------------------------------------------------------------------------- */
 
-/* HUD label: mono, uppercase, tracked. Section labels and metadata only:
-   never form labels, never sentences, never < 12px. */
+/* HUD label: Jura 700, uppercase, tracked. Panel titles, section labels and
+   metadata only: never form labels, never sentences, never < 12.5px. */
 @utility text-hud {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: var(--text-label);
   line-height: var(--text-label--line-height);
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: var(--tracking-hud);
   text-transform: uppercase;
-  font-variant-numeric: tabular-nums slashed-zero;
+  font-variant-numeric: tabular-nums;
   /* color is NOT set here: pair with text-fg-secondary (default) or a token */
 }
 
 /* Numeric readouts (cards due, minutes, scores) */
 @utility readout {
-  font-family: var(--font-display);
-  font-weight: 600;
+  font-family: var(--font-wide);
+  font-stretch: 112%;
+  font-weight: 300;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
   line-height: 1;
@@ -524,7 +567,7 @@
 
 @utility focus-ring {
   outline: 2px solid var(--ring);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 /* --- Chamfer (cut corners) ------------------------------------------------
@@ -782,44 +825,373 @@
 }
 
 /* --------------------------------------------------------------------------
-   6. Reduced motion: system preference OR in-app setting (html[data-motion])
-      html[data-motion="full"] lets the learner opt back in explicitly.
+   6. HUD primitives (DESIGN.md §4). Lines are 1px; glow only on live or
+      selected things; nothing glows, moves or sits on a grid behind reading text.
+   -------------------------------------------------------------------------- */
+
+/* Corner ticks: four 9px L-shaped cyan ticks on a pseudo-element. Decorative.
+   The element must not use ::after for anything else. */
+@utility hud-ticks {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    --_c: var(--tick-color, var(--cyan));
+    --_s: var(--tick-size, 9px);
+    background:
+      linear-gradient(var(--_c), var(--_c)) top left / var(--_s) 1px no-repeat,
+      linear-gradient(var(--_c), var(--_c)) top left / 1px var(--_s) no-repeat,
+      linear-gradient(var(--_c), var(--_c)) top right / var(--_s) 1px no-repeat,
+      linear-gradient(var(--_c), var(--_c)) top right / 1px var(--_s) no-repeat,
+      linear-gradient(var(--_c), var(--_c)) bottom left / var(--_s) 1px no-repeat,
+      linear-gradient(var(--_c), var(--_c)) bottom left / 1px var(--_s) no-repeat,
+      linear-gradient(var(--_c), var(--_c)) bottom right / var(--_s) 1px no-repeat,
+      linear-gradient(var(--_c), var(--_c)) bottom right / 1px var(--_s) no-repeat;
+    filter: drop-shadow(0 0 3px var(--glow));
+  }
+  @media (forced-colors: active) { &::after { display: none; } }
+}
+
+/* Grid texture: frames and decorative zones ONLY, never behind reading text. */
+@utility hud-grid {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+}
+
+/* Lit text and lit edges: live or selected states only. */
+@utility glow-text { text-shadow: 0 0 14px var(--glow), 0 0 2px var(--glow); }
+@utility glow-edge { box-shadow: 0 0 10px var(--glow); }
+
+/* Decorative micro-type (< 12px). Always aria-hidden. */
+@utility micro {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--micro);
+  text-transform: uppercase;
+  user-select: none;
+}
+
+/* Data: codes, counts, minutes. Never sentences. */
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* Wide display face (Saira): brand and screen titles. */
+@utility title-wide {
+  font-family: var(--font-wide);
+  font-stretch: 118%;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+}
+
+@layer components {
+  /* --- HUD panel: 1px --line border on --hull. `.hud-panel-lit` adds corner
+     ticks for the one thing to act on in a view. Title: .hud-title. */
+  .hud-panel {
+    position: relative;
+    background: var(--hull);
+    border: 1px solid var(--line);
+    padding: 1.25rem 1.25rem 1.375rem;
+  }
+  .hud-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--tracking-hud);
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+
+  /* --- Buttons (components/ui/button.tsx). The ::before is the charge layer:
+     add .is-charging to fill it left to right before an action. */
+  .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    white-space: nowrap;
+    border: 1px solid var(--cyan);
+    background: transparent;
+    color: var(--cyan);
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--dur-fast), box-shadow var(--dur-fast), color var(--dur-fast);
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, transparent, var(--glow) 70%, var(--cyan));
+    opacity: 0.55;
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+  }
+  .btn:hover { background: var(--sel-fill); box-shadow: 0 0 0 1px var(--cyan), 0 0 18px var(--glow-2), inset 0 0 14px var(--glow-2); }
+  .btn-solid { background: var(--cyan); color: var(--on-cyan); }
+  .btn-solid:hover { background: var(--cyan); box-shadow: 0 0 22px var(--glow), 0 0 2px var(--cyan); }
+  .btn-ghost { border-color: var(--edge); color: var(--fg); }
+  .btn-ghost:hover { border-color: var(--cyan); }
+  .btn-quiet { border-color: transparent; color: var(--dim); }
+  .btn-quiet:hover { color: var(--fg); background: var(--sel-fill); box-shadow: none; }
+  .btn-lab { border-color: var(--azure); color: var(--azure); }
+  .btn-lab::before { background: linear-gradient(90deg, transparent, var(--azure)); }
+  .btn-lab:hover { background: color-mix(in oklab, var(--azure) 10%, transparent); box-shadow: 0 0 0 1px var(--azure); }
+  .btn-sm { min-height: 2.25rem; padding: 0.375rem 0.875rem; font-size: 0.8125rem; letter-spacing: 0.08em; }
+  .btn-md { min-height: 2.75rem; padding: 0.625rem 1.25rem; font-size: 0.9375rem; }
+  .btn-lg { min-height: 3.25rem; padding: 0.75rem 1.75rem; font-size: 1rem; }
+  .btn svg { width: 1rem; height: 1rem; flex: none; }
+  /* Disabled never uses opacity: it swaps to a legible muted outline. */
+  .btn:disabled, .btn[aria-disabled="true"] {
+    cursor: not-allowed;
+    border-color: var(--line);
+    background: transparent;
+    color: var(--dim);
+    box-shadow: none;
+  }
+  .btn:active:not(:disabled) { translate: 0 1px; }
+
+  /* The charge: every primary action shares it (SPEC-NOTES §4). */
+  .is-charging::before { animation: hud-charge var(--dur-charge) var(--ease-hud) forwards; }
+
+  /* --- Chips: one word + icon, 1px currentColor border. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.1875rem 0.5625rem 0.1875rem 0.4375rem;
+    border: 1px solid currentColor;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .chip svg { width: 13px; height: 13px; flex: none; }
+  .chip-due { color: var(--amber); box-shadow: inset 0 0 10px var(--glow-a); }
+  .chip-signal { color: var(--cyan); }
+
+  /* --- Toggle (aria-pressed button with a switch glyph) */
+  .tog {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+    padding: 0.3125rem 0.625rem;
+    border: 1px solid var(--edge);
+    background: transparent;
+    color: var(--fg);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.84375rem;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+  }
+  .tog:hover { background: var(--sel-fill); }
+  .tog .sw { position: relative; width: 26px; height: 12px; border: 1px solid var(--edge); flex: none; }
+  .tog .sw::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 8px;
+    height: 6px;
+    background: var(--dim);
+    transition: transform var(--dur-base) var(--ease-hud), background-color var(--dur-base);
+  }
+  .tog[aria-pressed="true"] .sw { border-color: var(--cyan); }
+  .tog[aria-pressed="true"] .sw::after { transform: translateX(12px); background: var(--cyan); box-shadow: 0 0 6px var(--glow); }
+  .tog[aria-disabled="true"] { cursor: not-allowed; color: var(--dim); border-style: dashed; }
+
+  /* --- Mastery level bar: four skewed cells, filled to the level. */
+  .lvl { display: inline-flex; gap: 3px; }
+  .lvl i { display: block; width: 12px; height: 6px; border: 1px solid var(--edge); transform: skewX(-20deg); }
+  .lvl i.on { background: var(--cyan); border-color: var(--cyan); box-shadow: 0 0 5px var(--glow); }
+  .lvl.m4 i.on { background: var(--teal); border-color: var(--teal); box-shadow: 0 0 5px var(--glow-t); }
+
+  /* --- SVG instruments (components/ui/instruments.tsx) */
+  .gauge { display: grid; justify-items: center; text-align: center; gap: 0.25rem; }
+  .gauge svg { width: 100%; max-width: 5.5rem; aspect-ratio: 1; overflow: visible; }
+  .gauge .seg { fill: none; stroke: var(--line); stroke-width: 5; }
+  .gauge .seg.on { stroke: var(--cyan); filter: var(--bloom-s); }
+  .gauge.m4 .seg.on { stroke: var(--teal); }
+  .gauge .ring { fill: none; stroke: var(--line-2); stroke-width: 1; }
+  .gauge .tk { stroke: var(--micro); stroke-width: 1; }
+  .gauge .cv { font-family: var(--font-mono); font-size: 15px; fill: var(--fg); }
+  .gauge-name { font-weight: 700; font-size: 0.90625rem; color: var(--fg); line-height: 1.25; }
+  .gauge-level { font-size: 0.8125rem; color: var(--dim); line-height: 1.2; }
+
+  .sumring { display: grid; justify-items: center; gap: 0.25rem; text-align: center; }
+  .sumring svg { width: 8.5rem; height: 8.5rem; overflow: visible; }
+  .sumring .sg { fill: none; stroke: var(--line); stroke-width: 7; }
+  .sumring .sf { fill: none; stroke: var(--cyan); stroke-width: 7; filter: var(--bloom-s); }
+  .sumring .sf.m4 { stroke: var(--teal); }
+  .sumring .big { font-family: var(--font-wide); font-stretch: 112%; font-size: 28px; font-weight: 300; fill: var(--fg); }
+  .sumring .sm { font-family: var(--font-sans); font-size: 11.5px; fill: var(--dim); }
+
+  .wave { display: block; width: 100%; height: auto; overflow: visible; }
+  .wave .base { stroke: var(--line); stroke-width: 1; }
+  .wave .tr { fill: none; stroke: var(--cyan); stroke-width: 1.5; stroke-linejoin: round; filter: var(--bloom-s); }
+  .wave .area { fill: var(--cyan); opacity: 0.07; }
+  .wave .dl { font-family: var(--font-sans); font-size: 12px; fill: var(--dim); }
+  .wave .dl.td { fill: var(--cyan); font-weight: 700; }
+  .wave .mv { font-family: var(--font-mono); font-size: 11px; fill: var(--fg); }
+  .wave .today { stroke: var(--cyan); stroke-width: 1; stroke-dasharray: 2 3; opacity: 0.6; }
+  /* The dot rides the trace itself: offset-path is the same path data as .tr. */
+  .wave .rider {
+    fill: var(--cyan);
+    filter: var(--bloom-s);
+    offset-path: var(--wave-path);
+    offset-rotate: 0deg;
+    offset-distance: var(--today-at, 0%);
+  }
+  .wave .rider.amb { animation: wave-ride 5s linear infinite; }
+}
+
+/* --------------------------------------------------------------------------
+   App shell: the top bar (components/shell/site-header.tsx)
+   -------------------------------------------------------------------------- */
+@layer components {
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--void);
+    border-bottom: 1px solid var(--line-2);
+  }
+  .topbar-in {
+    max-width: var(--container-stage);
+    margin: 0 auto;
+    min-height: var(--header-h);
+    padding: 0.375rem 1rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+  .brand {
+    font-family: var(--font-wide);
+    font-stretch: 125%;
+    font-weight: 300;
+    font-size: 1.1875rem;
+    letter-spacing: var(--tracking-brand);
+    color: var(--fg);
+    text-decoration: none;
+    text-shadow: 0 0 12px var(--glow-2);
+    padding: 0.25rem 0;
+    white-space: nowrap;
+  }
+  .brand:hover { color: var(--cyan); }
+  .topbar-rail { flex: 1 1 60px; height: 14px; min-width: 24px; }
+  .crumbs { flex: 0 1 auto; min-width: 0; }
+  .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; font-size: 0.90625rem; color: var(--dim); white-space: nowrap; }
+  .crumbs li { flex: none; }
+  .crumbs li:last-child { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .crumbs li + li::before { content: "/"; margin: 0 0.5625rem; color: var(--edge); }
+  .crumbs [aria-current] { color: var(--fg); font-weight: 700; }
+  .crumbs a { color: var(--dim); text-decoration: none; }
+  .crumbs a:hover { color: var(--cyan); text-decoration: underline; }
+  .topbar-r { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-left: auto; }
+  .topbar-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid transparent;
+    color: var(--dim);
+  }
+  .topbar-icon:hover { color: var(--cyan); border-color: var(--edge); }
+  .due-link { text-decoration: none; min-height: 2.25rem; }
+  .due-link:hover { background: color-mix(in oklab, var(--amber) 12%, transparent); }
+
+  @media (max-width: 47.5rem) {
+    .topbar-rail { display: none; }
+    .crumbs { order: 3; flex-basis: 100%; }
+    .crumbs:has(li:only-child) { display: none; }
+    .topbar-r { gap: 0.375rem; }
+  }
+  @media (max-width: 35rem) {
+    .brand { font-size: 1rem; letter-spacing: 0.24em; }
+    .tog { min-height: 2.25rem; padding: 0.25rem 0.5rem; font-size: 0.8125rem; letter-spacing: 0.02em; }
+    .tog .sw { display: none; }
+    .tog[aria-pressed="true"] { background: var(--cyan); color: var(--on-cyan); border-color: var(--cyan); }
+    .back-kbd { display: none; }
+  }
+}
+
+@keyframes hud-charge { to { transform: scaleX(1); } }
+@keyframes hud-flash { 0% { box-shadow: 0 0 0 1px var(--cyan), 0 0 30px var(--glow); } 100% { box-shadow: none; } }
+@keyframes wave-ride { from { offset-distance: 0%; } 85%, to { offset-distance: var(--today-at, 100%); } }
+
+/* --------------------------------------------------------------------------
+   7. Motion policy. Motion stops when EITHER the system asks for reduced
+      motion OR the learner turns Motion off in the top bar (html[data-motion="off"],
+      set before first paint by the inline script in app/layout.tsx).
+      - Ambient loops are always the `.amb` class: they stop entirely.
+      - The boot sequence never runs.
+      - The charge becomes an instant fill; transitions collapse to ~0.
+      - Colour and opacity changes that carry state stay.
+      html.is-hidden (tab in the background) pauses ambient loops.
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  :root:not([data-motion="full"]) {
+  :root {
     --dur-instant: 0ms;
     --dur-fast: 0ms;
     --dur-base: 0ms;
     --dur-slow: 0ms;
     --dur-reveal: 0ms;
+    --dur-charge: 0ms;
   }
-  :root:not([data-motion="full"]) *,
-  :root:not([data-motion="full"]) *::before,
-  :root:not([data-motion="full"]) *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  .amb, .amb * { animation: none !important; }
+  .boot { display: none !important; }
 }
-:root[data-motion="reduced"] {
+:root[data-motion="off"] {
   --dur-instant: 0ms;
   --dur-fast: 0ms;
   --dur-base: 0ms;
   --dur-slow: 0ms;
   --dur-reveal: 0ms;
+  --dur-charge: 0ms;
 }
-:root[data-motion="reduced"] *,
-:root[data-motion="reduced"] *::before,
-:root[data-motion="reduced"] *::after {
+:root[data-motion="off"] *,
+:root[data-motion="off"] *::before,
+:root[data-motion="off"] *::after {
   animation-duration: 0.01ms !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
 }
+:root[data-motion="off"] :is(.amb, .amb *) { animation: none !important; }
+:root[data-motion="off"] .boot { display: none !important; }
+:root.is-hidden :is(.amb, .amb *) { animation-play-state: paused !important; }
 
 /* --------------------------------------------------------------------------
-   7. Third-party theming (React Flow, Sonner). Mermaid is themed in JS from
+   8. Third-party theming (React Flow, Sonner). Mermaid is themed in JS from
       the computed values of these same variables (see DESIGN.md §6.4).
    -------------------------------------------------------------------------- */
 @layer components {
