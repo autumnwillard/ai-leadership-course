@@ -1,5 +1,7 @@
 import "server-only";
-import { and, eq, inArray } from "drizzle-orm";
+import { createHash } from "node:crypto";
+import { cache } from "react";
+import { and, count, eq, inArray } from "drizzle-orm";
 import { connection } from "next/server";
 import { db, dbReady, schema } from "./db";
 import { getAllCards, getCourse, lessonKey } from "./content";
@@ -26,13 +28,9 @@ async function ready() {
   await dbReady();
 }
 
-/**
- * Makes the `cards` table match `content/modules/<id>/cards.yaml`. Cheap enough to run before
- * every queue read (one small SELECT; writes only when content changed), which keeps it
- * correct after content edits and DB resets without any cache to invalidate.
- */
-export async function syncCards(now = new Date()) {
-  const content: CardContent[] = (await getAllCards()).map((c) => ({
+/** The card content from `content/modules/<id>/cards.yaml`, in the shape the `cards` table stores. */
+async function cardContent(): Promise<CardContent[]> {
+  return (await getAllCards()).map((c) => ({
     id: c.id,
     source: `${c.moduleId}/cards.yaml`,
     front: c.prompt,
@@ -41,6 +39,16 @@ export async function syncCards(now = new Date()) {
     objectiveId: c.objective,
     lessonKey: lessonKey(c.moduleId, c.lesson),
   }));
+}
+
+/**
+ * Makes the `cards` table match `content/modules/<id>/cards.yaml`: inserts new cards, updates
+ * edited ones and retires removed ones. Inserts are insert-or-ignore on the primary key, so two
+ * syncs racing (e.g. two server instances in dev) can't duplicate or fail on a card.
+ * Most callers want `ensureCardsSynced`, which skips the work when nothing changed.
+ */
+export async function syncCards(now = new Date(), content?: CardContent[]) {
+  content ??= await cardContent();
   const stored = await db
     .select({
       id: schema.cards.id,
@@ -73,6 +81,40 @@ export async function syncCards(now = new Date()) {
   }
 }
 
+/**
+ * What this process last synced: a fingerprint of the card content and the table's row count
+ * afterwards. Content only changes on an edit (a new `getAllCards` result), and only a sync
+ * adds rows, so when both match there is nothing to do. The count catches the table being
+ * emptied or trimmed behind the app's back (a DB reset, the e2e tests).
+ */
+let lastSync: { fingerprint: string; rows: number } | undefined;
+/** Syncs run one at a time per process; concurrent callers wait for the one in flight. */
+let syncing: Promise<void> = Promise.resolve();
+
+const fingerprint = (content: CardContent[]) => createHash("sha1").update(JSON.stringify(content)).digest("hex");
+
+async function countCards() {
+  const [row] = await db.select({ n: count() }).from(schema.cards);
+  return row?.n ?? 0;
+}
+
+/**
+ * Brings the `cards` table up to date with the content, doing the full sync only when the
+ * content changed since this process last synced, or the table lost rows. Otherwise it costs
+ * one `count(*)`. Callers in one render share a single call (React `cache`).
+ */
+export const ensureCardsSynced = cache((): Promise<void> => {
+  const run = syncing.then(async () => {
+    const content = await cardContent();
+    const fp = fingerprint(content);
+    if (lastSync?.fingerprint === fp && lastSync.rows === (await countCards())) return;
+    await syncCards(new Date(), content);
+    lastSync = { fingerprint: fp, rows: await countCards() };
+  });
+  syncing = run.catch(() => {});
+  return run;
+});
+
 async function completedLessons() {
   const rows = await db
     .select({ key: schema.lessonProgress.lessonKey })
@@ -82,13 +124,13 @@ async function completedLessons() {
 }
 
 /** Cards due now, the next due time, and how many cards are unlocked at all. */
-export async function getReviewSummary() {
+export const getReviewSummary = cache(async () => {
   await ready();
+  await ensureCardsSynced();
   const now = new Date();
-  await syncCards(now);
   const [rows, done] = await Promise.all([db.select().from(schema.cards), completedLessons()]);
   return queueStats(rows, done, now);
-}
+});
 
 export type IntervalLabel = { short: string; long: string };
 export type ReviewItem = {
@@ -109,8 +151,8 @@ const labels = (iv: Record<Grade, number>) =>
 /** This session's cards, in order, with the interval each grade would give. */
 export async function getReviewQueue(): Promise<ReviewItem[]> {
   await ready();
+  await ensureCardsSynced();
   const now = new Date();
-  await syncCards(now);
   const [rows, done, course, s] = await Promise.all([
     db.select().from(schema.cards),
     completedLessons(),
@@ -177,8 +219,8 @@ export async function noteConfidentMiss(answer: {
 }) {
   if (!answer.objectiveId || !isConfidentMiss(answer)) return;
   await dbReady();
+  await ensureCardsSynced();
   const now = new Date();
-  await syncCards(now);
   const rows = await db
     .select({ id: schema.cards.id, due: schema.cards.due })
     .from(schema.cards)
