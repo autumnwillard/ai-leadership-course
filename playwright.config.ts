@@ -1,6 +1,7 @@
 import { defineConfig } from "@playwright/test";
 
-const PORT = 3419;
+// PW_PORT lets parallel worktrees run the suite side by side.
+const PORT = Number(process.env.PW_PORT ?? 3419);
 
 export default defineConfig({
   testDir: "tests/e2e",
