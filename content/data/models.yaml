@@ -1,6 +1,18 @@
 # Model tiers referenced by agent labs. Lessons name tiers, never specific models.
 # Re-verify examples on each content refresh (SPEC §3.5).
-verified: "2026-11-04"
+#
+# Checked 2026-11-05 against https://platform.claude.com/docs/en/about-claude/models/overview
+# and https://developers.openai.com/api/docs/models. Prices are $/M input / output tokens.
+#   Claude Fable 5.1   $10 / $50   "demanding reasoning and long-horizon agentic work" (Mythos 5.1 = gated twin)
+#   Claude Opus 5.5    $4 / $20    Anthropic: "start with Claude Opus 5.5 for most workloads"
+#   Claude Sonnet 5.5  $2 / $10    "the best combination of speed and intelligence"
+#   Claude Haiku 5.5   from $0.10 / $0.50   high-volume, latency-sensitive work
+# Other vendors, same tiers: frontier GPT-6 Astra ($10/$50), Gemini 4 Argon;
+# workhorse GPT-6.1 Sol ($2/$10); fast GPT-6.1 Terra ($1/$5), GPT-6 Luna ($0.10/$0.50).
+# Change from 2026-11-04: Fable 5.1 (released 2026-09-01) is the top generally available
+# Claude model, so it is the frontier example; Opus 5.5 moves to workhorse per Anthropic's
+# "most workloads" guidance (Claude Code's cost docs still default coding to Sonnet).
+verified: "2026-11-05"
 tiers:
   any:
     label: "Any model"
@@ -13,8 +25,8 @@ tiers:
   workhorse:
     label: "Workhorse tier"
     description: "The everyday default for most real work."
-    examples: ["Claude Sonnet 5.5"]
+    examples: ["Claude Opus 5.5", "Claude Sonnet 5.5"]
   frontier:
     label: "Frontier tier"
     description: "Strongest reasoning for long, multi-step or ambiguous work. Slower and costlier."
-    examples: ["Claude Opus 5.5"]
+    examples: ["Claude Fable 5.1"]
