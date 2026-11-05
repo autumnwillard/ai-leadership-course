@@ -52,6 +52,45 @@ export type GlossaryEntry = GlossaryTerm & {
 };
 
 /**
+ * The glossary page's client data: what search, grouping and the entry need, without the
+ * duplicated fields of `GlossaryEntry` (raw `related`/`lessons` refs next to their resolved
+ * forms). Related terms are ids (the client looks up their names) and lesson links are
+ * indexes into one shared list, since many terms link to the same lessons. The page's RSC
+ * payload carries this twice (static shell plus the streamed render), so size counts.
+ */
+export type GlossaryBrowserEntry = Pick<GlossaryEntry, "id" | "term" | "aliases" | "category" | "short" | "long"> & {
+  related: string[];
+  lessons: number[];
+};
+export type GlossaryBrowserData = { entries: GlossaryBrowserEntry[]; lessons: ResolvedLesson[] };
+
+export function toBrowserData(entries: GlossaryEntry[]): GlossaryBrowserData {
+  const lessons: ResolvedLesson[] = [];
+  const index = new Map<string, number>();
+  const lessonIndex = (l: ResolvedLesson) => {
+    let i = index.get(l.href);
+    if (i === undefined) {
+      i = lessons.push(l) - 1;
+      index.set(l.href, i);
+    }
+    return i;
+  };
+  return {
+    entries: entries.map((e) => ({
+      id: e.id,
+      term: e.term,
+      aliases: e.aliases,
+      category: e.category,
+      short: e.short,
+      long: e.long,
+      related: e.relatedTerms.map((r) => r.id),
+      lessons: e.lessonLinks.map(lessonIndex),
+    })),
+    lessons,
+  };
+}
+
+/**
  * Loads and validates content/data/glossary.yaml. Throws on schema errors,
  * duplicate ids, unknown `related` ids and lesson refs that aren't in the course,
  * so broken references fail the dev server and the build.

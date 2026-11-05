@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CATEGORIES, getGlossary } from "@/lib/glossary";
+import { CATEGORIES, getGlossary, toBrowserData } from "@/lib/glossary";
 import { GlossaryBrowser } from "@/components/glossary/glossary-browser";
 
 export const metadata: Metadata = { title: "Glossary" };
@@ -14,7 +14,7 @@ export default async function GlossaryPage() {
         {entries.length} terms in plain English, with why each one matters when you lead AI work. Product features
         were checked against official docs on {verified}.
       </p>
-      <GlossaryBrowser entries={entries} categories={CATEGORIES} />
+      <GlossaryBrowser {...toBrowserData(entries)} categories={CATEGORIES} />
     </div>
   );
 }

@@ -3,7 +3,7 @@
 import { useDeferredValue, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Search, X } from "lucide-react";
-import type { GlossaryCategory, GlossaryEntry } from "@/lib/glossary";
+import type { GlossaryBrowserData, GlossaryBrowserEntry as GlossaryEntry, GlossaryCategory, ResolvedLesson } from "@/lib/glossary";
 
 type Mode = "az" | "category";
 
@@ -18,9 +18,9 @@ const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g
 /** Searchable glossary (DESIGN §5.8): A–Z or by category, deep links via #id. */
 export function GlossaryBrowser({
   entries,
+  lessons,
   categories,
-}: {
-  entries: GlossaryEntry[];
+}: GlossaryBrowserData & {
   categories: Record<GlossaryCategory, string>;
 }) {
   const [query, setQuery] = useState("");
@@ -28,6 +28,7 @@ export function GlossaryBrowser({
   const deferred = useDeferredValue(query);
   const target = useSyncExternalStore(subscribeHash, readHash, () => "");
 
+  const terms = useMemo(() => new Map(entries.map((e) => [e.id, e.term])), [entries]);
   const haystacks = useMemo(
     () => new Map(entries.map((e) => [e.id, norm([e.term, ...e.aliases, e.short].join(" \u0000 "))])),
     [entries],
@@ -145,7 +146,14 @@ export function GlossaryBrowser({
             </h2>
             <div className="mt-2 divide-y divide-border">
               {g.items.map((e) => (
-                <GlossaryItem key={e.id} entry={e} active={e.id === target} categoryLabel={categories[e.category]} />
+                <GlossaryItem
+                  key={e.id}
+                  entry={e}
+                  active={e.id === target}
+                  categoryLabel={categories[e.category]}
+                  terms={terms}
+                  lessons={lessons}
+                />
               ))}
             </div>
           </section>
@@ -159,11 +167,17 @@ function GlossaryItem({
   entry: e,
   active,
   categoryLabel,
+  terms,
+  lessons,
 }: {
   entry: GlossaryEntry;
   active: boolean;
   categoryLabel: string;
+  terms: Map<string, string>;
+  lessons: ResolvedLesson[];
 }) {
+  const relatedTerms = e.related.map((id) => ({ id, term: terms.get(id) ?? id }));
+  const lessonLinks = e.lessons.map((i) => lessons[i]);
   return (
     <article
       id={e.id}
@@ -190,13 +204,13 @@ function GlossaryItem({
       )}
       <p className="mt-3 max-w-reading text-body font-semibold">{e.short}</p>
       <p className="mt-2 max-w-reading text-body text-fg-secondary">{e.long}</p>
-      {(e.relatedTerms.length > 0 || e.lessonLinks.length > 0) && (
+      {(relatedTerms.length > 0 || lessonLinks.length > 0) && (
         <dl className="mt-3 grid gap-x-3 gap-y-1 text-ui sm:grid-cols-[auto_1fr]">
-          {e.relatedTerms.length > 0 && (
+          {relatedTerms.length > 0 && (
             <>
               <dt className="text-fg-secondary">Related</dt>
               <dd>
-                {e.relatedTerms.map((r, i) => (
+                {relatedTerms.map((r, i) => (
                   <span key={r.id}>
                     {i > 0 && ", "}
                     <a href={`#${r.id}`} className="text-signal underline underline-offset-2 hover:decoration-2">
@@ -207,11 +221,11 @@ function GlossaryItem({
               </dd>
             </>
           )}
-          {e.lessonLinks.length > 0 && (
+          {lessonLinks.length > 0 && (
             <>
               <dt className="text-fg-secondary">Taught in</dt>
               <dd>
-                {e.lessonLinks.map((l, i) => (
+                {lessonLinks.map((l, i) => (
                   <span key={l.href}>
                     {i > 0 && " · "}
                     <Link href={l.href} className="text-signal underline underline-offset-2 hover:decoration-2">
