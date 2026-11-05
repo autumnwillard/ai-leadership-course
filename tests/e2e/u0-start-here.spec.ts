@@ -18,7 +18,10 @@ const diagnostic = parse(readFileSync("content/modules/u0-start-here/diagnostic.
 const N = diagnostic.questions.length;
 
 async function setTheme(page: Page, theme: "dark" | "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
+  await page.addInitScript((t) => {
+    localStorage.setItem("theme", t);
+    sessionStorage.setItem("sb-boot", "1"); // the home boot sequence has its own spec
+  }, theme);
 }
 
 async function expectNoAxeViolations(page: Page) {
@@ -220,7 +223,8 @@ test("U0.2 diagnostic: keyboard, recommendations, no mastery, badges on map and 
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/u0-map-badges-dark.png`, fullPage: true });
 
   await page.goto("/");
-  const panel = page.locator("section", { has: page.getByRole("heading", { name: "Diagnostic" }) });
+  await page.getByRole("navigation", { name: "Main menu" }).getByRole("link", { name: /^Progress/ }).focus();
+  const panel = page.getByRole("region", { name: "Progress" });
   await expect(panel.getByRole("link", { name: /U1 Agent craft/ })).toBeVisible(NAV);
   await expect(panel).toContainText("J1");
   await expectNoAxeViolations(page);
@@ -244,6 +248,7 @@ test("U0.2 diagnostic and its badges pass axe in light theme", async ({ page }) 
   await expectNoAxeViolations(page);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/u0-map-badges-light.png`, fullPage: true });
   await page.goto("/");
-  await expect(page.locator("section", { has: page.getByRole("heading", { name: "Diagnostic" }) })).toBeVisible(NAV);
+  await page.getByRole("navigation", { name: "Main menu" }).getByRole("link", { name: /^Progress/ }).focus();
+  await expect(page.getByRole("region", { name: "Progress" }).getByRole("heading", { name: "Diagnostic" })).toBeVisible(NAV);
   await expectNoAxeViolations(page);
 });

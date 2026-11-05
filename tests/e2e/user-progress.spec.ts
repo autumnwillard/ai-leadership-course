@@ -30,7 +30,10 @@ const NAV = { timeout: 60_000 };
 test.describe.configure({ timeout: 300_000 });
 
 async function setTheme(page: Page, theme: "dark" | "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
+  await page.addInitScript((t) => {
+    localStorage.setItem("theme", t);
+    sessionStorage.setItem("sb-boot", "1"); // the home boot sequence has its own spec
+  }, theme);
 }
 
 async function expectNoAxeViolations(page: Page) {
@@ -159,9 +162,12 @@ test("the module quiz runs end to end, and mastery shows on the module page and 
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/module-mastery-dark.png`, fullPage: true });
 
   await page.goto("/");
-  const panel = page.locator("section", { has: page.getByRole("heading", { name: "Objectives" }) });
-  await expect(panel).toContainText(/4 of \d+ proficient\+/, NAV);
-  await expect(panel.getByRole("link", { name: /Practice u1\./ }).first()).toBeVisible();
+  await page.getByRole("navigation", { name: "Main menu" }).getByRole("link", { name: /^Progress/ }).focus();
+  await expect(page.getByRole("region", { name: "Progress" })).toContainText(/4 of \d+ objectives\s+Proficient\+/, NAV);
+  // The deck shows the U1 gauges and links to the quiz.
+  const deck = page.getByRole("region", { name: /U1 Agent craft mastery/ });
+  await expect(deck.getByRole("link", { name: "U1 quiz" })).toBeVisible();
+  await expect(deck.getByRole("listitem").filter({ hasText: "Brief" })).toContainText("Proficient");
   await expectNoAxeViolations(page);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/dashboard-mastery-dark.png`, fullPage: true });
 });

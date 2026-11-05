@@ -16,10 +16,10 @@ export default async function Home() {
   return (
     <div className="home">
       <h1 className="sr-only">Starboard: mission control</h1>
+      <BootSequence nodes={lessons.length} labs={labs.length} />
       <Suspense fallback={<HomeSkeleton />}>
         <HomeStage />
       </Suspense>
-      <BootSequence nodes={lessons.length} labs={labs.length} />
     </div>
   );
 }

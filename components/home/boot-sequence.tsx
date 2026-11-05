@@ -5,6 +5,7 @@ import { bootSeen, markBootSeen, motionOK } from "@/lib/prefs";
 import { sfx } from "@/lib/sound";
 
 const BOOT_MS = 1500;
+let leaving: number | undefined;
 
 /**
  * The home boot sequence (DESIGN.md §6.3): a cyan line draws across the stage, then the menu,
@@ -18,17 +19,24 @@ const BOOT_MS = 1500;
 export function BootSequence({ nodes, labs }: { nodes: number; labs: number }) {
   useEffect(() => {
     const html = document.documentElement;
+    // A remount right after an unmount (React's dev double-invoke) keeps the boot going.
+    window.clearTimeout(leaving);
     if (!html.classList.contains("boot-pending")) {
       if (bootSeen() || !motionOK()) return;
       html.classList.add("boot-pending");
     }
-    markBootSeen();
-    sfx.boot();
-    const end = () => {
+    if (!bootSeen()) {
+      markBootSeen();
+      sfx.boot();
+    }
+    const detach = () => {
       window.clearTimeout(timer);
-      html.classList.remove("boot-pending");
       document.removeEventListener("keydown", onKey, true);
       document.removeEventListener("pointerdown", end, true);
+    };
+    const end = () => {
+      detach();
+      html.classList.remove("boot-pending");
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Tab") return; // let keyboard users reach the Skip button
@@ -38,7 +46,11 @@ export function BootSequence({ nodes, labs }: { nodes: number; labs: number }) {
     const timer = window.setTimeout(end, BOOT_MS);
     document.addEventListener("keydown", onKey, true);
     document.addEventListener("pointerdown", end, true);
-    return end;
+    return () => {
+      detach();
+      // Leaving home mid-boot: end it, unless this is an immediate remount.
+      leaving = window.setTimeout(() => html.classList.remove("boot-pending"), 0);
+    };
   }, []);
 
   return (

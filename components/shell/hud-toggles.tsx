@@ -80,12 +80,12 @@ export function HudToggles() {
       >
         <span className="sw" aria-hidden="true" />
         Motion
-        {motion === "system-off" && (
-          <span id="motion-why" className="sr-only">
-            Off because your system asks for reduced motion
-          </span>
-        )}
       </button>
+      {motion === "system-off" && (
+        <span id="motion-why" className="sr-only">
+          Off because your system asks for reduced motion
+        </span>
+      )}
     </>
   );
 }
