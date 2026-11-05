@@ -25,3 +25,21 @@ export function splitSteps(Content: (props: object) => ReactNode): ReactNode[] {
   if (current.length) steps.push(current);
   return steps.map((s, i) => <div key={i}>{s}</div>);
 }
+
+/**
+ * Ids of every check-like element (`<Check>`, `<Predict>`: props `id`, `question`, `options`)
+ * in a rendered tree, so their saved answers can be loaded without knowing the components.
+ */
+export function collectCheckIds(nodes: ReactNode): string[] {
+  const ids: string[] = [];
+  const walk = (node: ReactNode) => {
+    Children.forEach(node, (child) => {
+      if (!isValidElement<{ id?: unknown; question?: unknown; options?: unknown; children?: ReactNode }>(child)) return;
+      const { id, question, options, children } = child.props;
+      if (typeof id === "string" && typeof question === "string" && Array.isArray(options)) ids.push(id);
+      walk(children);
+    });
+  };
+  walk(nodes);
+  return ids;
+}

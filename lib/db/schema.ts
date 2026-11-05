@@ -1,4 +1,4 @@
-import { integer, real, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { index, integer, real, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 /** One row per lesson the learner has opened. `lessonKey` is "<module>/<slug>". */
 export const lessonProgress = sqliteTable("lesson_progress", {
@@ -9,17 +9,28 @@ export const lessonProgress = sqliteTable("lesson_progress", {
   completedAt: integer("completed_at", { mode: "timestamp_ms" }),
 });
 
-/** Every answer to a check, quiz item or capstone rubric row. */
-export const attempts = sqliteTable("attempts", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
-  itemId: text("item_id").notNull(),
-  objectiveId: text("objective_id"),
-  source: text("source", { enum: ["check", "predict", "quiz", "lab", "capstone"] }).notNull(),
-  correct: integer("correct", { mode: "boolean" }),
-  confidence: text("confidence", { enum: ["guess", "unsure", "sure"] }),
-  answer: text("answer", { mode: "json" }),
-  at: integer("at", { mode: "timestamp_ms" }).notNull(),
-});
+/**
+ * Every answer to a check, quiz item, review card or capstone rubric row.
+ * Quiz answers store `{ run, value }` in `answer`, where `run` groups one pass through the quiz.
+ */
+export const attempts = sqliteTable(
+  "attempts",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    itemId: text("item_id").notNull(),
+    objectiveId: text("objective_id"),
+    source: text("source", { enum: ["check", "predict", "quiz", "lab", "review", "capstone"] }).notNull(),
+    correct: integer("correct", { mode: "boolean" }),
+    confidence: text("confidence", { enum: ["guess", "unsure", "sure"] }),
+    answer: text("answer", { mode: "json" }),
+    at: integer("at", { mode: "timestamp_ms" }).notNull(),
+  },
+  (t) => [
+    // Latest answer per check item (restoring checks), and evidence per objective (mastery).
+    index("attempts_item_at_idx").on(t.itemId, t.at),
+    index("attempts_objective_idx").on(t.objectiveId),
+  ],
+);
 
 export const mastery = sqliteTable("mastery", {
   objectiveId: text("objective_id").primaryKey(),

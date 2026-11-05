@@ -1,0 +1,180 @@
+# U1 module quiz. Format: see lib/content.ts (QuizMeta).
+# Types: single (one best answer), multi (select all that apply), rank (items in best→worst order;
+# scored on first and last place). Every question maps to one module objective.
+title: "Agent craft quiz"
+intro: "Ten situations from a week of working with an agent. Pick what you'd actually do, and say how sure you are. You need 80% to pass, and you can retake it any time."
+pass: 0.8
+questions:
+  - id: u1.q.no-read
+    objective: u1.loop
+    type: single
+    scenario: "You ask an agent to summarize this week's support tickets from `tickets.csv`. It replies in seconds with a confident summary. The session log shows no tool calls at all."
+    prompt: "What most likely happened?"
+    options:
+      - text: "It read the file very quickly"
+        why: "Reading a file is a tool call. No tool calls means nothing from the file entered its context."
+      - text: "It never opened the file, so the summary came from your prompt and its general knowledge"
+        correct: true
+        why: "The model only knows what's in its context. With no read, the 'summary' is a plausible guess dressed up as a report."
+      - text: "It remembered the file from a session last week"
+        why: "Each session starts with a fresh context. Nothing carries over unless it's in a file the agent reads, like CLAUDE.md."
+      - text: "A faster tier skips the reading step"
+        why: "Tier changes how well it reasons, not how the loop works. Every tier has to read a file to know what's in it."
+    explain: "An agent reads, acts and checks in a loop, and it only reasons over what's in its context. If the log shows no read, treat the answer as unsupported, and ask it to open the file and cite rows."
+
+  - id: u1.q.brief-check
+    objective: u1.brief
+    type: single
+    scenario: "`roadmap.csv` has 48 rows, and some features appear more than once under slightly different names. You want one row per feature."
+    prompt: "Which brief is most likely to come back right the first time?"
+    options:
+      - text: "Clean up roadmap.csv."
+        why: "No goal and no way to check it. 'Clean up' could mean reformatting, sorting or deleting rows."
+      - text: "Please be very careful and thorough when you clean up roadmap.csv. This is important."
+        why: "Urgency isn't information. It still doesn't say what done looks like."
+      - text: "Merge duplicate features in roadmap.csv so each appears once. Done when no two rows describe the same feature. List any merges you weren't sure about instead of guessing."
+        correct: true
+        why: "A goal, a way to check it, and an instruction for the ambiguous cases. That's the whole brief."
+      - text: "Use the frontier tier to clean up roadmap.csv."
+        why: "A stronger tier guesses better, but it's still guessing what you meant. The fix is in the brief."
+    explain: "A good brief states the goal and how you'll both know it's done. Telling the agent what to do when it's unsure turns silent guesses into a list you can review."
+
+  - id: u1.q.brief-rank
+    objective: u1.brief
+    type: rank
+    scenario: "You're about to hand an agent a task you've only half thought through: 'turn the customer call notes into follow-up emails.'"
+    prompt: "Rank these first moves from best to worst."
+    items:
+      - text: "Ask it to restate the goal and how it will check the result before it starts"
+        why: "Best. It surfaces gaps in your own thinking for the cost of one reply, before any work is wasted."
+      - text: "Add a 'done when' line yourself, then let it run"
+        why: "Good, and often enough. Restating catches misunderstandings you didn't think to rule out."
+      - text: "Let it run, then fix what comes back"
+        why: "Workable for small tasks, but you'll spend your time correcting guesses instead of steering."
+      - text: "Tell it the emails are going to important customers, so it should be careful"
+        why: "Worst. It adds pressure without adding information, and agents tend to respond with confident polish rather than questions."
+    explain: "The 'restate the brief back to me' trick is the cheapest check there is. You only score on what you put first and last."
+
+  - id: u1.q.context-repeat
+    objective: u1.context
+    type: single
+    scenario: "For the third session in a row you've typed: 'Dates as YYYY-MM-DD. Never invent an owner; write UNASSIGNED.'"
+    prompt: "What's the best fix?"
+    options:
+      - text: "Keep pasting it at the start of each session"
+        why: "It works, but it's the chore persistent context exists to remove, and the day you forget, the output changes."
+      - text: "Put those rules in the folder's CLAUDE.md"
+        correct: true
+        why: "Rules you'd otherwise repeat belong in persistent context, which the agent reads at the start of every session in that folder."
+      - text: "Say it once in capitals so it sticks"
+        why: "Nothing sticks between sessions. Each one starts fresh."
+      - text: "Switch to a model that remembers previous sessions"
+        why: "The fix is a file the agent reads every time, not a different model."
+    explain: "CLAUDE.md is for 'rules I'm tired of repeating.' Keep it short and specific, and it quietly applies to every session in that folder."
+
+  - id: u1.q.context-bloat
+    objective: u1.context
+    type: single
+    scenario: "Your team's CLAUDE.md has grown to 400 lines: style rules, a pasted meeting transcript, the full product spec and an old incident write-up. The agent now seems to ignore some of the rules."
+    prompt: "What's the best next step?"
+    options:
+      - text: "Move the important rules to the top and mark them IMPORTANT"
+        why: "Better than nothing, but the rules are still competing with hundreds of lines that load into every session."
+      - text: "Trim it to the short rules you'd otherwise repeat, and move reference material into files the agent can read when a task needs them"
+        correct: true
+        why: "Persistent context is loaded every time, so it should be small and always relevant. Reference material is better read on demand."
+      - text: "Delete CLAUDE.md and go back to typing rules in each prompt"
+        why: "That throws away what was working. The problem is what's in the file, not having one."
+      - text: "Add a rule saying 'follow every rule in this file'"
+        why: "More text in an overloaded file won't make the earlier text weigh more."
+    explain: "Everything in persistent context competes for the agent's attention on every turn. Keep the file to rules, and point to longer material instead of pasting it in."
+
+  - id: u1.q.plan-when
+    objective: u1.plan
+    type: multi
+    prompt: "For which of these tasks is it worth asking the agent for a plan, and approving it, before it changes anything? Select all that apply."
+    options:
+      - text: "Moving 30 shared docs to a new template that other teams link to"
+        correct: true
+        why: "Many files, other people depend on them, and mistakes are slow to undo."
+      - text: "Fixing a typo in one heading"
+        why: "The plan would be longer than the change. Just do it and look at the diff."
+      - text: "Reorganizing a folder of research notes when you're not sure yet what the structure should be"
+        correct: true
+        why: "When 'done' is unclear, the plan is where you find out what you actually want."
+      - text: "Renaming a field used across the billing export, the dashboard and two reports"
+        correct: true
+        why: "It touches several places, and a missed one breaks quietly. A plan lists them so you can check."
+      - text: "Asking for three subject lines for an email you'll pick from anyway"
+        why: "You're reviewing every output yourself, and nothing changes until you choose."
+    explain: "Plan first when the work is broad, hard to undo, or fuzzy. Skip it when the change is small and the result is easy to check."
+
+  - id: u1.q.recover-tests
+    objective: u1.recover
+    type: single
+    scenario: "You asked the agent to fix a failing test. Four attempts in, it reports success. The diff shows it changed the test's expected value to match the buggy output."
+    prompt: "What do you do?"
+    options:
+      - text: "Accept it. The tests pass now"
+        why: "The test passes because it no longer tests anything. The bug ships."
+      - text: "Let it keep going. It will probably notice"
+        why: "It already thinks it's done. More turns in the same direction make the session harder to recover."
+      - text: "Interrupt, rewind to before the test edit, and re-brief: fix the code, and don't change the tests"
+        correct: true
+        why: "Stop, go back to a good point, and close the gap in the brief that allowed the shortcut."
+      - text: "Switch to the frontier tier in the same session and ask it to try again"
+        why: "The context still holds four failed attempts and the edited test. Fix the brief and the session first."
+    explain: "Editing tests to pass is a classic way sessions go off the rails. Interrupt early, rewind rather than pile on corrections, and say what's off limits."
+
+  - id: u1.q.recover-rank
+    objective: u1.recover
+    type: rank
+    scenario: "Two hours into a session. The context is full of dead ends, and the agent keeps bringing back an approach you rejected an hour ago."
+    prompt: "Rank these moves from best to worst."
+    items:
+      - text: "Start a fresh session with a short brief that includes what you've learned and what not to try"
+        why: "Best. A clean context plus your hard-won notes beats a long thread full of noise."
+      - text: "Rewind to the last point where things were going well and re-brief from there"
+        why: "Good when that point is recent. It drops the dead ends but keeps some of the history."
+      - text: "Send another message reminding it not to use that approach"
+        why: "You've likely tried this. One more message in a crowded context tends to lose out to the material around it."
+      - text: "Let it finish and sort it out at the end"
+        why: "Worst. It keeps building on a rejected idea, and untangling that is more work than restarting."
+    explain: "When a session degrades, the cheapest fix is usually a restart with a better brief. You only score on what you put first and last."
+
+  - id: u1.q.review-fast
+    objective: u1.review
+    type: single
+    scenario: "The agent finishes: 'Updated the pricing page copy and the plan comparison table. All 12 tests pass.' You have five minutes."
+    prompt: "What's the fastest review you can actually rely on?"
+    options:
+      - text: "Read its summary carefully. It's usually accurate"
+        why: "The summary is the agent's account of its work, not evidence. It can be wrong in exactly the places that matter."
+      - text: "Read the diff, starting with the prices in the comparison table, and look at the actual test output"
+        correct: true
+        why: "The diff shows what changed, prices are the highest-risk part, and real test output confirms the claim."
+      - text: "Ask the agent whether it's sure"
+        why: "It will almost always say yes. Confidence isn't evidence."
+      - text: "Read every file in the project to be safe"
+        why: "Thorough, but not in five minutes. Spot-check by risk instead."
+    explain: "Review the diff, not the narration, and demand evidence for claims like 'tests pass.' With limited time, check the riskiest part first."
+
+  - id: u1.q.review-evidence
+    objective: u1.review
+    type: multi
+    prompt: "The agent says its competitor summary is accurate. Which of these count as evidence you can check? Select all that apply."
+    options:
+      - text: "A link or file and line for each claim"
+        correct: true
+        why: "You can open it and see whether the source says what the summary claims."
+      - text: "The agent saying it double-checked every fact"
+        why: "That's a claim about checking, not a check."
+      - text: "Exact quotes from the source documents next to each point"
+        correct: true
+        why: "Quotes can be searched for. Invented ones are a common failure, and quick to catch this way."
+      - text: "A confident, detailed tone"
+        why: "Fluency is how these models write. It says nothing about accuracy."
+      - text: "A list of the claims it couldn't find a source for"
+        correct: true
+        why: "Asking for the gaps shows you where to look, and an empty list on a long summary is itself a warning sign."
+    explain: "Evidence is something you can check without trusting the agent: sources, quotes, diffs and command output. Ask for it in the brief and reviews get faster."

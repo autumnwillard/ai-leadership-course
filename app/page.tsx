@@ -1,8 +1,16 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { getAllLabs, getAllLessons, getCourse, lessonKey } from "@/lib/content";
-import { getCompletedLabIds, getLastOpenedLesson, getLessonProgressMap, getRecentActivity } from "@/lib/progress";
+import { getAllLabs, getAllLessons, getCourse, getQuizModuleIds, lessonKey, type Course } from "@/lib/content";
+import {
+  getCompletedLabIds,
+  getLastOpenedLesson,
+  getLessonProgressMap,
+  getMasteryMap,
+  getRecentActivity,
+} from "@/lib/progress";
+import { LEVELS, levelCounts, type MasteryResult } from "@/lib/mastery";
+import { MasteryIndicator, MasteryPips } from "@/components/course/mastery-indicator";
 import { Panel } from "@/components/ui/panel";
 import { LabTag } from "@/components/course/lab-tag";
 import { buttonClass } from "@/components/ui/button";
@@ -25,7 +33,7 @@ export default async function Dashboard() {
 }
 
 async function Status() {
-  const [course, lessons, labs, progress, last, doneLabs, activity] = await Promise.all([
+  const [course, lessons, labs, progress, last, doneLabs, activity, mastery, quizModules] = await Promise.all([
     getCourse(),
     getAllLessons(),
     getAllLabs(),
@@ -33,6 +41,8 @@ async function Status() {
     getLastOpenedLesson(),
     getCompletedLabIds(),
     getRecentActivity(7),
+    getMasteryMap(),
+    getQuizModuleIds(),
   ]);
 
   const key = (l: (typeof lessons)[number]) => lessonKey(l.module.id, l.lesson.slug);
@@ -118,6 +128,65 @@ async function Status() {
           Open course map <ArrowRight aria-hidden className="size-4" />
         </Link>
       </Panel>
+
+      <MasterySummary course={course} mastery={mastery} quizModules={new Set(quizModules)} />
     </div>
+  );
+}
+
+function MasterySummary({
+  course,
+  mastery,
+  quizModules,
+}: {
+  course: Course;
+  mastery: Record<string, MasteryResult>;
+  quizModules: Set<string>;
+}) {
+  const objectives = Object.values(course.moduleMap).flatMap((m) => m.objectives.map((o) => ({ ...o, module: m })));
+  const counts = levelCounts(objectives.map((o) => mastery[o.id].level));
+  const proficientPlus = counts[3] + counts[4];
+  const weakest = objectives
+    .filter((o) => mastery[o.id].level > 0 && (mastery[o.id].level < 3 || mastery[o.id].checkDue))
+    .sort((a, b) => mastery[a.id].level - mastery[b.id].level || mastery[a.id].score - mastery[b.id].score)
+    .slice(0, 3);
+
+  return (
+    <Panel label="Objectives" meta={`${proficientPlus} of ${objectives.length} proficient+`}>
+      <ul className="space-y-2" aria-label="Objectives by mastery level">
+        {([4, 3, 2, 1, 0] as const).map((level) => (
+          <li key={level} className="flex items-center gap-3 text-ui">
+            <MasteryPips level={level} />
+            <span className="flex-1">{LEVELS[level]}</span>
+            <span className="font-mono tabular-nums text-fg-secondary">{counts[level]}</span>
+          </li>
+        ))}
+      </ul>
+      {weakest.length > 0 && (
+        <>
+          <h3 className="mb-2 mt-5 border-t border-border pt-4 text-hud text-fg-secondary">Practice next</h3>
+          <ul className="space-y-3">
+            {weakest.map((o) => (
+              <li key={o.id}>
+                <p className="text-ui">
+                  <span className="mr-2 font-mono text-fg-muted">{o.id}</span>
+                  {o.text}
+                </p>
+                <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+                  <MasteryIndicator level={mastery[o.id].level} checkDue={mastery[o.id].checkDue} variant="chip" />
+                  <Link
+                    href={quizModules.has(o.module.id) ? `/m/${o.module.id}/quiz` : `/m/${o.module.id}`}
+                    className={buttonClass("ghost", "sm")}
+                    aria-label={`Practice ${o.id}`}
+                  >
+                    Practice
+                  </Link>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </Panel>
   );
 }

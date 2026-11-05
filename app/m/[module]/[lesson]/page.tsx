@@ -4,8 +4,8 @@ import { Suspense, type ReactNode } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getAllLessons, getLesson, lessonKey } from "@/lib/content";
-import { getLessonProgress } from "@/lib/progress";
-import { splitSteps } from "@/lib/split-steps";
+import { getLatestAttempts, getLessonProgress } from "@/lib/progress";
+import { collectCheckIds, splitSteps } from "@/lib/split-steps";
 import { LessonShell } from "@/components/lesson/lesson-shell";
 import { LabTag } from "@/components/course/lab-tag";
 
@@ -96,7 +96,10 @@ async function LessonWithProgress({
   steps: ReactNode[];
   next?: { href: string; title: string };
 }) {
-  const progress = await getLessonProgress(lessonKeyValue);
+  const [progress, savedAnswers] = await Promise.all([
+    getLessonProgress(lessonKeyValue),
+    getLatestAttempts(collectCheckIds(steps)),
+  ]);
   return (
     <LessonShell
       lessonKey={lessonKeyValue}
@@ -104,6 +107,7 @@ async function LessonWithProgress({
       initialStep={progress?.step ?? 0}
       completed={progress?.status === "completed"}
       next={next}
+      savedAnswers={savedAnswers}
     />
   );
 }
