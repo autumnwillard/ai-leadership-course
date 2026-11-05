@@ -51,12 +51,11 @@ export function summarizeRun(
   const byObjective = new Map<string, ObjectiveScore>();
   let correct = 0;
   for (const q of questions) {
+    if (results[q.id]) correct++;
+    if (!q.objective) continue;
     const row = byObjective.get(q.objective) ?? { objective: q.objective, correct: 0, total: 0 };
     row.total++;
-    if (results[q.id]) {
-      row.correct++;
-      correct++;
-    }
+    if (results[q.id]) row.correct++;
     byObjective.set(q.objective, row);
   }
   const total = questions.length;

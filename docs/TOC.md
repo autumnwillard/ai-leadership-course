@@ -14,7 +14,7 @@
 
 # Shared: Use (4.5 h)
 
-### U0. Start here (0.25 h)
+### U0. Start here (0.33 h)
 1. **What changed in the last 6 months.** A skimmable timeline of models, agents, adoption and regulation.
 2. **Diagnostic.** 12 "what would you do?" scenarios. It recommends modules to skip.
 

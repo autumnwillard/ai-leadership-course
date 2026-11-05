@@ -13,6 +13,8 @@ export const lessonProgress = sqliteTable("lesson_progress", {
  * Every answer to a check, quiz item, review card or capstone rubric row.
  * Quiz answers store `{ run, value }` in `answer`, where `run` groups one pass through the quiz.
  * Scenario runs store `{ run, picks, ending }`, one row per scenario objective (lib/scenarios.ts).
+ * Diagnostic answers (U0) use the quiz shape with source "diagnostic" and no objective, so they
+ * never count toward mastery.
  */
 export const attempts = sqliteTable(
   "attempts",
@@ -20,7 +22,7 @@ export const attempts = sqliteTable(
     id: integer("id").primaryKey({ autoIncrement: true }),
     itemId: text("item_id").notNull(),
     objectiveId: text("objective_id"),
-    source: text("source", { enum: ["check", "predict", "quiz", "lab", "review", "capstone", "scenario"] }).notNull(),
+    source: text("source", { enum: ["check", "predict", "quiz", "diagnostic", "lab", "review", "capstone", "scenario"] }).notNull(),
     correct: integer("correct", { mode: "boolean" }),
     confidence: text("confidence", { enum: ["guess", "unsure", "sure"] }),
     answer: text("answer", { mode: "json" }),

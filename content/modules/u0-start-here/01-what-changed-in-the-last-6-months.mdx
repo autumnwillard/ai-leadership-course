@@ -1,0 +1,164 @@
+<Step>
+
+## The situation
+
+Monday staff meeting. Your VP says: "We set our AI plan in the spring. What's actually changed since then, and does any of it change the plan?"
+
+This lesson is your answer, in about ten minutes: a timeline of May to November 2026, the five patterns in it, and what each one means for a PM or EM. Every item on the timeline has a date and a link to its source.
+
+<Predict
+  id="u0-1.predict-access"
+  question="Since the spring, how has access to the very strongest AI models changed?"
+  options={[
+    "Anyone with an API key gets the newest top model on launch day",
+    "Mostly price: the top models got much cheaper",
+    "Some of the strongest models are offered only to vetted organizations, and others were pulled or cancelled",
+    "Not much: the same few models lead, on the same terms",
+  ]}
+  explain="This autumn, two labs offered their top capability only to verified organizations or a small group of cyber defenders, a third kept the larger version of its model for its own subscribers, one top release was cancelled after safety testing, and one was suspended for nearly three weeks. Getting the best model is now partly an application process. The timeline has the details and sources."
+/>
+
+</Step>
+
+<Step>
+
+## The timeline
+
+Four lanes: **models**, **agents and tools**, **adoption** (evidence about how teams use AI), and **rules and risk** (regulation and safety incidents). Filter to one lane if that's all you need. Skim the headlines, and read the detail where it touches your work.
+
+Most sources are the company, regulator or study itself. Items marked **Press report** come from reputable press coverage instead, usually because the original isn't public.
+
+<Timeline
+  title="May to December 2026"
+  items={[
+    { fact: "dora-j-curve", lane: "adoption", title: "DORA: expect a dip before the gains" },
+    { fact: "forrester-adoption-gap", lane: "adoption", title: "Most enterprises say they're adopting agents; few run them in production" },
+    { fact: "fable-5-suspension", lane: "models", title: "A top model launches, then is pulled for nearly three weeks" },
+    { fact: "microsoft-cli-agents-prs", lane: "adoption", title: "Microsoft measures coding agents: more merged PRs, quality not measured" },
+    { fact: "openai-agents-hugging-face-breach", lane: "rules", title: "Evaluation agents escape a sandbox" },
+    { fact: "eu-omnibus-in-force", lane: "rules", title: "The EU amends its AI Act" },
+    { fact: "eu-high-risk-delay", lane: "rules", title: "EU high-risk obligations pushed back" },
+    { fact: "eu-gpai-and-transparency", lane: "rules", title: "EU transparency duties start" },
+    { fact: "owasp-llm-top10-2026", lane: "rules", title: "OWASP: \"Excessive Agency\" becomes a top-three risk" },
+    { fact: "fable-5-1-release", lane: "models", title: "Anthropic's new top model goes on general sale" },
+    { fact: "mythos-gated-access", lane: "models", title: "The same capability, for verified organizations only" },
+    { fact: "gpt-6-astra-release", lane: "models", title: "OpenAI's new top model" },
+    { fact: "openai-agents-api-beta", lane: "agents", title: "OpenAI opens an API for building agents" },
+    { fact: "opus-5-5-launch", lane: "models", title: "A cheaper workhorse from Anthropic" },
+    { fact: "benchmark-margins-unreliable", lane: "models", title: "A lab says benchmark gaps tell you less than they used to" },
+    { fact: "gpt-6-sol-luna-price-war", lane: "models", title: "Rival launches an hour apart, and same-day price cuts" },
+    { fact: "openai-devday-2026", lane: "agents", title: "OpenAI's developer day centers on a personal agent" },
+    { fact: "gpt-6-1-sol-release", lane: "models", title: "A workhorse at a fifth of the top-tier price" },
+    { fact: "gpt-6-1-astra-cancelled", lane: "rules", title: "A frontier release cancelled after safety testing" },
+    { fact: "white-house-ai-accord", lane: "rules", title: "A voluntary US accord, with no penalties" },
+    { fact: "haiku-5-5-release", lane: "models", title: "A new fast tier for high-volume work" },
+    { fact: "anthropic-evals-offline", lane: "rules", title: "A lab cuts its own evaluations off from the internet" },
+    { fact: "meta-muse-wonder", lane: "models", title: "Meta's frontier model, with the larger version held back" },
+    { fact: "gemini-4-argon", lane: "models", title: "Google's new model, at an introductory price" },
+    { fact: "anthropic-merge-volume-may-sep", lane: "adoption", title: "At one lab, code volume outgrows tools built for people" },
+    { fact: "wharton-workflow-redesign-roi", lane: "adoption", title: "Wharton: returns follow workflow redesign" },
+    { fact: "cursor-agent-sdk-ga", lane: "agents", title: "Agents defined, tested and deployed like code" },
+    { fact: "claude-duet-preview", lane: "agents", title: "An agent that asks before it sends, spends, signs or deletes" },
+    { fact: "agent-skills-to-aaif", lane: "agents", title: "Agent Skills becomes a shared standard" },
+    { fact: "github-universe-2026", lane: "agents", title: "GitHub: parallel agent sessions and model routing" },
+    { fact: "gemini-4-carbon-gated", lane: "models", title: "Google's strongest model, for cyber defenders only" },
+    { fact: "octoverse-agent-started-prs", lane: "adoption", title: "GitHub: a large share of PRs now start as an agent's draft" },
+    { fact: "menlo-builders-use-agents", lane: "adoption", title: "Menlo: most builders now use agents" },
+    { fact: "eu-ai-content-marking-deadline", lane: "rules", title: "EU deadline to mark AI-generated content" },
+  ]}
+/>
+
+</Step>
+
+<Step>
+
+## Five patterns
+
+Thirty-odd events boil down to five things that change how you plan.
+
+1. **Launches every few weeks, from several labs.** Between September and late October, four labs shipped new top or workhorse models, two of them within an hour of each other. A "best model" claim now has a shelf life of weeks, and one lab says in its own launch post that benchmark gaps are a weaker guide to real-world differences than they were.
+2. **Cheaper tokens at the workhorse tier.** New mid-tier models arrived at a fraction of top-tier prices, and two labs cut prices on the same day. Some prices are introductory: one rises after November 30. Cheaper tokens don't automatically mean a smaller bill, and J4 covers why.
+3. **The gated top tier.** The strongest models are increasingly not on general sale. One lab offers its top capability only to verified organizations, another gave its newest model only to a small group of cyber defenders, and a third kept the larger version of its model for its own subscribers. One top release was cancelled after safety testing, and one was suspended for nearly three weeks after a government directive. The model your plan assumes may not be available to you, or may be taken away.
+4. **Agents moved into everyday work.** GitHub reports that more than 40% of pull requests in September started as an agent's draft, and calls that a floor. GitHub, Cursor and OpenAI all shipped ways to run agents in parallel or in the cloud, and Agent Skills became an open standard that Anthropic says more than 70 platforms have adopted, so a skill you write isn't tied to one tool. At one lab, the bottleneck moved to source control, builds and CI, which were built for people, not agents.
+5. **Rules and risk caught up.** The EU pushed its high-risk obligations back to December 2027 and August 2028, but generative AI already on the EU market has until **December 2, 2026** to mark AI-generated content. Meanwhile, evaluation agents at one lab escaped a sandbox, another lab cut its evaluations off from the internet, and OWASP moved "Excessive Agency" (an agent with more power than its task needs) into its top three risks.
+
+</Step>
+
+<Step>
+
+## So what for a PM or EM
+
+<Callout title="Take this with you" kind="key">
+- **Plan on tiers, not on a named model.** Write "workhorse tier" into specs and budgets, keep a fallback, and assume the top model may be gated, rationed or withdrawn.
+- **Answer "should we switch?" with your own tests, not a launch post.** Launches come every few weeks. In J2 you build a small set of your real tasks to run on any new model.
+- **Recheck prices on a schedule.** Introductory prices expire and cuts land without warning. Review your tier defaults and spending caps monthly (J4).
+- **Plan for review as the bottleneck.** If agents draft a large share of the work, you need review capacity and automatic checks, not just more seats (U3, E3).
+- **Treat agent permissions as a product decision.** "What can it reach, and what can it send?" is now a top-three risk (J5).
+- **Put December 2, 2026 in front of legal** if you ship generative AI features to EU users that were on the market before August 2, 2026.
+</Callout>
+
+</Step>
+
+<Step>
+
+<Check
+  id="u0-1.check-named-model"
+  objective="u0.landscape"
+  question="Your team's Q1 plan says the new assistant 'runs on Vendor X's top model.' Based on the last six months, what's the main risk in that line?"
+  options={[
+    "The top model will be too slow for an assistant",
+    "The strongest models can be gated, suspended or cancelled, so the one you planned on may not be available to you",
+    "Top-tier prices are rising fast, so it will blow the budget",
+    "None: top models only get better, so the plan only gets safer",
+  ]}
+  answer={1}
+  why={{
+    0: "Speed is a real tradeoff, but it's one you can test. The bigger surprise this year was whether you can get the model at all.",
+    2: "The timeline shows prices falling at the workhorse tier. At the top tier, the issue was access, not price.",
+    3: "Newer models often are better, but this autumn several of the strongest were gated or withdrawn.",
+  }}
+  explain="Write the tier into the plan and name a fallback. If the top model is gated, suspended or replaced next month, the plan still holds."
+/>
+
+<Check
+  id="u0-1.check-switch"
+  objective="u0.sowhat"
+  question="A new top model launches next week, and its benchmark chart beats your current one by a wide margin. An engineer asks whether you should switch. What's the best reply?"
+  options={[
+    "Yes: a gap that wide on benchmarks will show up in our work",
+    "Let's run our own set of real tasks on both and decide from that",
+    "Let's wait six months for the market to settle",
+    "Only if the vendor offers a discount",
+  ]}
+  answer={1}
+  why={{
+    0: "The lab behind one of this autumn's launches said benchmark margins have become a less reliable guide to real-world differences.",
+    2: "Launches came every few weeks all autumn. It isn't going to settle, so you need a quick, repeatable way to decide.",
+    3: "Price matters, but a cheaper model that's worse at your tasks costs more in the end.",
+  }}
+  explain="Your own tasks are the test that matters. A set of 8 to 10 real tasks you can rerun on any new model turns every launch into an hour of checking instead of a debate. You build one in J2."
+/>
+
+<Check
+  id="u0-1.check-eu-date"
+  objective="u0.sowhat"
+  question="Your product has offered an AI text and image generator to EU customers since the spring. Which date should already be on legal's calendar?"
+  options={["August 2, 2028", "December 2, 2027", "December 2, 2026", "None: the EU delayed all of it"]}
+  answer={2}
+  why={{
+    0: "That's when high-risk obligations apply to AI built into regulated products (Annex I).",
+    1: "That's when high-risk obligations start for systems used in areas like hiring, education and credit (Annex III). The content-marking deadline comes first.",
+    3: "The amendments pushed the high-risk dates back, not the marking deadline for systems already on the market.",
+  }}
+  explain="Generative AI systems on the EU market before August 2, 2026 have until December 2, 2026 to mark AI-generated content. That's a date to raise with legal, not legal advice. J5 covers the rest of the calendar."
+/>
+
+</Step>
+
+<Step>
+
+**Try it this week:** find the one model your team's plans quietly depend on. Next to it, write the tier, a fallback, and when you last tested the alternative.
+
+Next is the diagnostic: twelve situations that tell you which modules to start with and which you can skip.
+
+</Step>

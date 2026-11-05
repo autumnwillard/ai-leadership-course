@@ -3,6 +3,8 @@
 #   primary   = the vendor, regulator, original report or the person's own post
 #   press     = reputable press or an expert's reporting, not the original
 #   secondary = aggregator / unconfirmed; do not state as fact in lesson copy
+# `date` is when the source was published. `eventDate` (optional, YYYY-MM-DD or YYYY-MM) is when
+# the thing in the claim happened or falls due, if different; timelines use it.
 # Run `npm run facts:stale` to list facts older than N days or still secondary.
 # Background and corrections: docs/research/fact-check.md
 
@@ -25,6 +27,7 @@
   source: https://simonw.substack.com/p/2026-in-llms-so-far
   sourceTitle: 'Simon Willison, "2026 in LLMs (so far)"'
   date: "2026-09-28"
+  eventDate: "2026-06-09"
   checked: "2026-11-05"
   confidence: press
   notes: 'Pre-window context for the timeline. Willison says Fable was unavailable for about 18 of the following 30 days.'
@@ -35,6 +38,7 @@
   source: https://www.nbcnews.com/tech/tech-news/openai-report-says-network-was-hacked-rogue-ai-agents-rcna594590
   sourceTitle: 'NBC News / Reuters, "OpenAI report says network was hacked by rogue AI agents"'
   date: "2026-08-26"
+  eventDate: "2026-07"
   checked: "2026-11-05"
   confidence: press
   notes: 'Hugging Face disclosed on Jul 16; OpenAI admitted responsibility Jul 21; full report Aug 26. openai.com blocks automated fetch, so the report itself was not read.'
@@ -113,6 +117,7 @@
   source: https://simonw.substack.com/p/2026-in-llms-so-far
   sourceTitle: 'Simon Willison, "2026 in LLMs (so far)"'
   date: "2026-09-28"
+  eventDate: "2026-09-22"
   checked: "2026-11-05"
   confidence: press
   notes: 'Release date confirmed in the OpenAI API changelog (primary). Willison reports Sol and Luna were half the price of GPT-5.6.'
@@ -161,6 +166,7 @@
   source: https://www.aljazeera.com/news/2026/9/30/how-does-trumps-white-house-ai-accord-work
   sourceTitle: 'Al Jazeera, "How does Trump''s White House AI accord work?"'
   date: "2026-09-30"
+  eventDate: "2026-09-29"
   checked: "2026-11-05"
   confidence: press
   notes: 'Formal name reported as "White House Accord on Super Intelligence". The signatory list varies across outlets; xAI''s participation is unconfirmed.'
@@ -286,6 +292,7 @@
   source: https://www.techspot.com/news/112784-spacex-acquires-ai-coding-startup-cursor-60-billion.html
   sourceTitle: 'TechSpot, "SpaceX acquires AI coding startup Cursor for $60 billion"'
   date: "2026-08-14"
+  eventDate: "2026-08"
   checked: "2026-11-05"
   confidence: press
   notes: 'Announced Jun 16, 2026. Reports disagree on the close (Aug 14 vs Aug 15). No SpaceX filing was read.'
@@ -717,6 +724,7 @@
   source: https://blog.modelcontextprotocol.io/posts/mcp-roadmap/
   sourceTitle: 'MCP blog, roadmap post'
   date: "2026-08-22"
+  eventDate: "2026-07-28"
   checked: "2026-11-05"
   confidence: primary
   notes: 'The release also deprecated some features; the post does not list them.'
@@ -808,6 +816,7 @@
   source: https://artificialintelligenceact.eu/article/113/
   sourceTitle: 'EU AI Act Article 113 (AI Act Explorer)'
   date: "2026-07-27"
+  eventDate: "2026-08-02"
   checked: "2026-11-05"
   confidence: primary
   notes: 'Corrects the research docs, which put GPAI obligations on the Aug 2026 schedule. Commission fining powers for GPAI start Aug 2, 2026.'
@@ -818,6 +827,7 @@
   source: https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/
   sourceTitle: 'Regulation (EU) 2026/1744 text (AI Act Explorer)'
   date: "2026-07-27"
+  eventDate: "2026-12-02"
   checked: "2026-11-05"
   confidence: primary
   notes: 'Art. 111(4) and Art. 113(a) as amended. Exact scope of the new Art. 5 bans was taken from law-firm summaries.'
@@ -828,6 +838,7 @@
   source: https://genai.owasp.org/2026/09/01/owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members/
   sourceTitle: 'OWASP GenAI Security Project press release'
   date: "2026-09-01"
+  eventDate: "2026-08-03"
   checked: "2026-11-05"
   confidence: primary
   notes: 'Resource page dated Aug 3 (https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/). "Prompt injection stays #1" and the renamed LLM08 come from secondary coverage (Invicti, CSA); the PDF was not read. genai.owasp.org/llm-top-10/ still shows the 2025 list - don''t link it as the 2026 list.'

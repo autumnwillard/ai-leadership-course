@@ -6,14 +6,22 @@ import { ArrowDown, ArrowRight, ArrowUp, CircleCheck, CircleX, RotateCcw, Square
 import type { QuizQuestion } from "@/lib/content";
 import { gradeQuestion, initialRankOrder, summarizeRun, type QuizAnswer } from "@/lib/quiz";
 import { LEVELS, type Level } from "@/lib/mastery";
-import { recordQuizAnswer } from "@/app/actions";
+import { recordDiagnosticAnswer, recordQuizAnswer } from "@/app/actions";
 import { Button, buttonClass } from "@/components/ui/button";
 import { ConfidencePicker, type Confidence } from "@/components/lesson/confidence";
 import { MasteryIndicator } from "@/components/course/mastery-indicator";
+import { DiagnosticRecommendation, type ModuleInfo } from "./diagnostic-recommendation";
 
 export type ObjectiveMastery = Record<string, { level: Level; checkDue: boolean }>;
 
 type Props = {
+  /**
+   * "diagnostic" (U0): no pass mark or objectives; answers are recorded as diagnostic attempts,
+   * which don't count toward mastery, and results recommend modules from each question's `informs`.
+   */
+  mode?: "quiz" | "diagnostic";
+  /** Diagnostic only: every module in course order, for the recommendation. */
+  modules?: ModuleInfo[];
   moduleId: string;
   intro?: string;
   pass: number;
@@ -30,7 +38,9 @@ const LETTERS = "ABCDEFGH";
 
 /** One question at a time, immediate feedback, then a results screen (DESIGN §5.5, §5.9). */
 export function QuizRunner(props: Props) {
-  const { moduleId, intro, pass, questions, objectives, mastery, lastRun } = props;
+  const { mode = "quiz", modules = [], moduleId, intro, pass, questions, objectives, mastery, lastRun } = props;
+  const diagnostic = mode === "diagnostic";
+  const noun = diagnostic ? "diagnostic" : "quiz";
   const [phase, setPhase] = useState<"intro" | "question" | "results">("intro");
   const [run, setRun] = useState("");
   const [index, setIndex] = useState(0);
@@ -71,10 +81,12 @@ export function QuizRunner(props: Props) {
             <dt className="text-hud text-fg-secondary">Questions</dt>
             <dd className="readout text-h3">{questions.length}</dd>
           </div>
-          <div>
-            <dt className="text-hud text-fg-secondary">Pass mark</dt>
-            <dd className="readout text-h3">{Math.round(pass * 100)}%</dd>
-          </div>
+          {!diagnostic && (
+            <div>
+              <dt className="text-hud text-fg-secondary">Pass mark</dt>
+              <dd className="readout text-h3">{Math.round(pass * 100)}%</dd>
+            </div>
+          )}
           {lastRun && (
             <div>
               <dt className="text-hud text-fg-secondary">Last result</dt>
@@ -86,7 +98,7 @@ export function QuizRunner(props: Props) {
         </dl>
         <p className="mt-4 text-ui text-fg-secondary">Untimed. One question at a time, with feedback after each.</p>
         <Button size="lg" className="mt-6" onClick={start}>
-          {lastRun ? "Retake quiz" : "Start quiz"} <ArrowRight aria-hidden className="size-4" />
+          {lastRun ? `Retake ${noun}` : `Start ${noun}`} <ArrowRight aria-hidden className="size-4" />
         </Button>
       </section>
     );
@@ -100,6 +112,30 @@ export function QuizRunner(props: Props) {
     );
     const pct = Math.round((summary.correct / summary.total) * 100);
     const objectiveText = new Map(objectives.map((o) => [o.id, o.text]));
+    if (diagnostic) {
+      return (
+        <section aria-labelledby="quiz-results" className="space-y-6">
+          <DiagnosticRecommendation
+            headingRef={headingRef}
+            headingId="quiz-results"
+            modules={modules}
+            questions={questions.map((q) => ({ id: q.id, informs: q.informs ?? [] }))}
+            answers={results}
+            correct={summary.correct}
+            total={summary.total}
+          />
+          <AnswerList questions={questions} results={results} />
+          <div className="flex flex-wrap gap-3">
+            <Button onClick={start}>
+              <RotateCcw aria-hidden className="size-4" /> Retake diagnostic
+            </Button>
+            <Link href="/map" className={buttonClass("secondary", "md")}>
+              Open course map
+            </Link>
+          </div>
+        </section>
+      );
+    }
     return (
       <section aria-labelledby="quiz-results" className="space-y-6">
         <div className="chamfer chamfer-lg p-6 sm:p-8">
@@ -177,36 +213,7 @@ export function QuizRunner(props: Props) {
           </table>
         </div>
 
-        <div className="chamfer p-6">
-          <h3 className="mb-4 border-b border-border pb-3 font-sans text-hud font-medium text-fg-secondary">
-            Your answers
-          </h3>
-          <ol className="space-y-2">
-            {questions.map((q, i) => {
-              const r = results[q.id];
-              return (
-                <li key={q.id} className="flex items-start gap-3 text-ui">
-                  <span aria-hidden className="font-mono text-fg-muted">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  {r?.correct ? (
-                    <CircleCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-success" />
-                  ) : (
-                    <CircleX aria-hidden className="mt-0.5 size-4 shrink-0 text-danger" />
-                  )}
-                  <span className="flex-1">
-                    <span className="font-semibold">{r?.correct ? "Correct" : "Missed"}</span>
-                    {r?.confidence === "sure" && !r.correct && (
-                      <span className="text-fg-secondary"> (with confidence)</span>
-                    )}
-                    <span className="text-fg-secondary"> · </span>
-                    {q.prompt}
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
-        </div>
+        <AnswerList questions={questions} results={results} />
 
         <div className="flex flex-wrap gap-3">
           <Button onClick={start}>
@@ -227,7 +234,7 @@ export function QuizRunner(props: Props) {
         <h2 id="quiz-question-heading" ref={headingRef} tabIndex={-1} className="text-hud text-fg-secondary outline-none">
           Question {index + 1} of {questions.length}
         </h2>
-        <span className="text-hud text-fg-muted">Obj · {q.objective}</span>
+        {q.objective && <span className="text-hud text-fg-muted">Obj · {q.objective}</span>}
       </div>
       <div aria-hidden className="mb-6 flex gap-1">
         {questions.map((x, i) => (
@@ -245,11 +252,48 @@ export function QuizRunner(props: Props) {
         onAnswer={(value, confidence) => {
           const correct = gradeQuestion(q, value);
           setResults((r) => ({ ...r, [q.id]: { value, confidence, correct } }));
-          return recordQuizAnswer({ moduleId, questionId: q.id, run, value, confidence });
+          return diagnostic
+            ? recordDiagnosticAnswer({ questionId: q.id, run, value, confidence })
+            : recordQuizAnswer({ moduleId, questionId: q.id, run, value, confidence });
         }}
         onNext={next}
       />
     </section>
+  );
+}
+
+function AnswerList({ questions, results }: { questions: QuizQuestion[]; results: Record<string, Result> }) {
+  return (
+    <div className="chamfer p-6">
+      <h3 className="mb-4 border-b border-border pb-3 font-sans text-hud font-medium text-fg-secondary">
+        Your answers
+      </h3>
+      <ol className="space-y-2">
+        {questions.map((q, i) => {
+          const r = results[q.id];
+          return (
+            <li key={q.id} className="flex items-start gap-3 text-ui">
+              <span aria-hidden className="font-mono text-fg-muted">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              {r?.correct ? (
+                <CircleCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-success" />
+              ) : (
+                <CircleX aria-hidden className="mt-0.5 size-4 shrink-0 text-danger" />
+              )}
+              <span className="flex-1">
+                <span className="font-semibold">{r?.correct ? "Correct" : "Missed"}</span>
+                {r?.confidence === "sure" && !r.correct && (
+                  <span className="text-fg-secondary"> (with confidence)</span>
+                )}
+                <span className="text-fg-secondary"> · </span>
+                {q.prompt}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }
 

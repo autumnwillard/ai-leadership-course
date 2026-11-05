@@ -7,6 +7,8 @@ import { AgentLab, Prompt, LookFor, Trap } from "@/components/lesson/agent-lab";
 import { Compare, Side } from "@/components/lesson/compare";
 import { Scenario } from "@/components/lesson/scenario";
 import { Term } from "@/components/glossary/term";
+import { Timeline } from "@/components/lesson/timeline";
+import { Diagnostic } from "@/components/quiz/diagnostic";
 
 const components: MDXComponents = {
   Step,
@@ -21,6 +23,8 @@ const components: MDXComponents = {
   Side,
   Scenario,
   Term,
+  Timeline,
+  Diagnostic,
 };
 
 export function useMDXComponents(): MDXComponents {
