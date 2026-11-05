@@ -20,3 +20,4 @@ Teaches PMs and EMs to *use* AI, judge it, and lead adoption — not to build mo
 - Only one `next dev` may run per directory. Use the port you were assigned, `PW_PORT=<port> npm run test:e2e` for tests, and kill only processes you started, by PID (never `pkill -f 'next dev'`).
 - Tests use `data/test.db`; never touch `data/course.db` (the learner's real progress).
 - Stay in your assigned files; keep edits to shared files (`mdx-components.tsx`, `lib/content.ts`, `app/actions.ts`, `smoke.spec.ts`, `globals.css`) minimal.
+- Before you report back, stop everything you started in the background (dev servers, test runs, watchers). Never hand back while a background task is still running: it keeps the agent alive after its work is done. The full e2e suite takes ~15 min; run focused specs while iterating and the full suite once at the end, in the foreground.
