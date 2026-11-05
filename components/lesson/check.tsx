@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, useTransition } from "react";
-import { CircleCheck, CircleX } from "lucide-react";
+import { CircleCheck, CircleX, RotateCcw } from "lucide-react";
 import { recordAttempt } from "@/app/actions";
 import { Button } from "@/components/ui/button";
-
-type Confidence = "guess" | "unsure" | "sure";
+import { ConfidencePicker, confidenceLabel, type Confidence } from "./confidence";
+import { useSavedAnswer } from "./saved-answers";
 
 type Props = {
   id: string;
@@ -22,31 +22,39 @@ type Props = {
 };
 
 const LETTERS = "ABCDEFGH";
-const CONFIDENCE: { value: Confidence; label: string }[] = [
-  { value: "guess", label: "Guess" },
-  { value: "unsure", label: "Unsure" },
-  { value: "sure", label: "Sure" },
-];
 
-/** Check card (DESIGN §5.5). Graded checks ask for confidence; predictions don't. */
+/**
+ * Check card (DESIGN §5.5). Graded checks ask for confidence; predictions don't.
+ * A revisited lesson shows the latest saved answer; "Try again" records a new attempt.
+ */
 export function Check({ id, question, options, answer, explain, why, objective, predict }: Props) {
-  const [picked, setPicked] = useState<number | null>(null);
-  const [confidence, setConfidence] = useState<Confidence | null>(null);
-  const [submitted, setSubmitted] = useState(false);
+  const saved = useSavedAnswer(id);
+  const savedPick = typeof saved?.answer === "number" && saved.answer < options.length ? saved.answer : null;
+  const [picked, setPicked] = useState<number | null>(savedPick);
+  const [confidence, setConfidence] = useState<Confidence | null>(savedPick !== null ? (saved?.confidence ?? null) : null);
+  const [submitted, setSubmitted] = useState(savedPick !== null);
+  const [restored, setRestored] = useState(savedPick !== null);
   const [, startTransition] = useTransition();
   const name = useId();
   const feedbackRef = useRef<HTMLHeadingElement>(null);
+  const firstOptionRef = useRef<HTMLInputElement>(null);
+  // Focus moves only in response to the learner, never on first load of a restored answer.
+  const focusTarget = useRef<"feedback" | "options" | null>(null);
   const graded = answer !== undefined && !predict;
   const correct = graded ? picked === answer : null;
   const ready = picked !== null && (!graded || confidence !== null);
 
   useEffect(() => {
-    if (submitted) feedbackRef.current?.focus();
+    if (focusTarget.current === "feedback" && submitted) feedbackRef.current?.focus();
+    if (focusTarget.current === "options" && !submitted) firstOptionRef.current?.focus();
+    focusTarget.current = null;
   }, [submitted]);
 
   function submit() {
     if (!ready) return;
+    focusTarget.current = "feedback";
     setSubmitted(true);
+    setRestored(false);
     startTransition(() =>
       recordAttempt({
         itemId: id,
@@ -57,6 +65,14 @@ export function Check({ id, question, options, answer, explain, why, objective, 
         answer: picked,
       }),
     );
+  }
+
+  function retry() {
+    focusTarget.current = "options";
+    setPicked(null);
+    setConfidence(null);
+    setSubmitted(false);
+    setRestored(false);
   }
 
   return (
@@ -74,6 +90,7 @@ export function Check({ id, question, options, answer, explain, why, objective, 
         {options.map((opt, i) => {
           const isAnswer = submitted && graded && i === answer;
           const isWrongPick = submitted && graded && i === picked && i !== answer;
+          const isPrediction = submitted && !graded && i === picked;
           const state = isAnswer
             ? "border-2 border-success bg-success-soft"
             : isWrongPick
@@ -87,6 +104,7 @@ export function Check({ id, question, options, answer, explain, why, objective, 
               className={`flex min-h-12 items-start gap-3 rounded-md p-3 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring ${state} ${submitted ? "" : "cursor-pointer"}`}
             >
               <input
+                ref={i === 0 ? firstOptionRef : undefined}
                 type="radio"
                 name={name}
                 className="sr-only"
@@ -101,12 +119,15 @@ export function Check({ id, question, options, answer, explain, why, objective, 
                 {opt}
                 {isAnswer && (
                   <span className="ml-2 inline-flex items-center gap-1 font-semibold text-success">
-                    <CircleCheck aria-hidden className="size-4" /> Best answer
+                    <CircleCheck aria-hidden className="size-4" /> {i === picked ? "Your answer · Best answer" : "Best answer"}
                   </span>
                 )}
-                {isWrongPick && (
-                  <span className="ml-2 inline-flex items-center gap-1 font-semibold text-danger">
-                    <CircleX aria-hidden className="size-4" /> Your answer
+                {(isWrongPick || isPrediction) && (
+                  <span
+                    className={`ml-2 inline-flex items-center gap-1 font-semibold ${isWrongPick ? "text-danger" : "text-foreground"}`}
+                  >
+                    {isWrongPick && <CircleX aria-hidden className="size-4" />}
+                    {predict ? "Your prediction" : "Your answer"}
                   </span>
                 )}
                 {submitted && why?.[i] && <span className="mt-1 block text-ui text-fg-secondary">{why[i]}</span>}
@@ -118,30 +139,7 @@ export function Check({ id, question, options, answer, explain, why, objective, 
 
       {!submitted ? (
         <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-          {graded ? (
-            <div role="radiogroup" aria-label="How confident are you?" className="flex items-center gap-2">
-              <span className="text-hud text-fg-secondary">Confidence</span>
-              {CONFIDENCE.map((c) => (
-                <label
-                  key={c.value}
-                  className={`flex min-h-8 cursor-pointer items-center rounded-md border px-3 text-ui has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring ${
-                    confidence === c.value ? "border-signal bg-signal-soft font-semibold" : "border-input bg-surface-2"
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name={`${name}-confidence`}
-                    className="sr-only"
-                    checked={confidence === c.value}
-                    onChange={() => setConfidence(c.value)}
-                  />
-                  {c.label}
-                </label>
-              ))}
-            </div>
-          ) : (
-            <span />
-          )}
+          {graded ? <ConfidencePicker name={`${name}-confidence`} value={confidence} onChange={setConfidence} /> : <span />}
           <Button onClick={submit} disabled={!ready}>
             {predict ? "Lock in prediction" : "Check answer"}
           </Button>
@@ -150,6 +148,11 @@ export function Check({ id, question, options, answer, explain, why, objective, 
         <div
           className={`mt-5 border-l-[3px] pl-4 ${graded ? (correct ? "border-success" : "border-danger") : "border-signal"}`}
         >
+          {restored && (
+            <p className="mb-1 text-hud text-fg-secondary">
+              Saved answer{graded && confidenceLabel(confidence) ? ` · ${confidenceLabel(confidence)}` : ""}
+            </p>
+          )}
           <h4 ref={feedbackRef} tabIndex={-1} className="flex items-center gap-2 outline-none">
             {graded ? (
               correct ? (
@@ -166,6 +169,11 @@ export function Check({ id, question, options, answer, explain, why, objective, 
             )}
           </h4>
           {explain && <p className="mt-1 text-prose leading-relaxed">{explain}</p>}
+          {graded && (
+            <Button variant="secondary" size="sm" className="mt-4" onClick={retry}>
+              <RotateCcw aria-hidden className="size-4" /> Try again
+            </Button>
+          )}
         </div>
       )}
     </fieldset>

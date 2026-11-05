@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, CircleCheck, CornerDownLeft } from "lucide-react";
 import { saveLessonStep } from "@/app/actions";
 import { Button, buttonClass } from "@/components/ui/button";
+import { SavedAnswersProvider, type SavedAnswer } from "./saved-answers";
 
 /** Stepped reveal (DESIGN §5.4): one step at a time, progress saved as you go. */
 export function LessonShell({
@@ -13,12 +14,15 @@ export function LessonShell({
   initialStep,
   completed,
   next,
+  savedAnswers = {},
 }: {
   lessonKey: string;
   steps: ReactNode[];
   initialStep: number;
   completed: boolean;
   next?: { href: string; title: string };
+  /** Latest answer per check/predict id, restored when the lesson is revisited. */
+  savedAnswers?: Record<string, SavedAnswer>;
 }) {
   const last = steps.length - 1;
   const [revealed, setRevealed] = useState(completed ? last : Math.min(initialStep, last));
@@ -52,6 +56,7 @@ export function LessonShell({
 
   return (
     <div className="pb-[calc(var(--stepbar-h)+2rem)]">
+      <SavedAnswersProvider value={savedAnswers}>
       {steps.slice(0, revealed + 1).map((step, i) => (
         <Fragment key={i}>
           {i > 0 && (
@@ -73,6 +78,7 @@ export function LessonShell({
           </section>
         </Fragment>
       ))}
+      </SavedAnswersProvider>
 
       {revealed < last && (
         <div aria-hidden className="mt-10 space-y-2">

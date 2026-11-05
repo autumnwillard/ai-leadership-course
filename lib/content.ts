@@ -1,4 +1,5 @@
 import "server-only";
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { parse } from "yaml";
@@ -70,6 +71,52 @@ const TierData = z.object({
   verified: z.string(),
 });
 
+const QuizOption = z.object({
+  text: z.string(),
+  correct: z.boolean().default(false),
+  /** Why this option is right, or why it's tempting but wrong. */
+  why: z.string().optional(),
+});
+
+const QuizBase = {
+  /** Stable id; attempts are recorded against it. */
+  id: z.string().regex(/^[a-z0-9][a-z0-9.-]*$/, "use lowercase letters, digits, dots and dashes"),
+  /** The module objective this question assesses. */
+  objective: z.string(),
+  /** Optional situation shown above the question. */
+  scenario: z.string().optional(),
+  prompt: z.string(),
+  /** Shown after answering, whatever the answer. */
+  explain: z.string(),
+};
+
+const QuizQuestion = z.discriminatedUnion("type", [
+  /** Single best answer. Exactly one option is correct. */
+  z
+    .object({ ...QuizBase, type: z.literal("single"), options: z.array(QuizOption).min(2).max(6) })
+    .refine((q) => q.options.filter((o) => o.correct).length === 1, "a single question needs exactly one correct option"),
+  /** Select all that apply. Correct only when the chosen set matches exactly. */
+  z
+    .object({ ...QuizBase, type: z.literal("multi"), options: z.array(QuizOption).min(3).max(8) })
+    .refine((q) => q.options.some((o) => o.correct), "a multi question needs at least one correct option"),
+  /** Best-to-worst ranking. `items` are authored in the correct order; scored on first and last place. */
+  z.object({
+    ...QuizBase,
+    type: z.literal("rank"),
+    items: z.array(z.object({ text: z.string(), why: z.string().optional() })).min(3).max(6),
+  }),
+]);
+
+const QuizMeta = z.object({
+  title: z.string().default("Module quiz"),
+  intro: z.string().optional(),
+  /** Share of questions needed to pass (SPEC §4.3: 80%). */
+  pass: z.number().min(0).max(1).default(0.8),
+  questions: z.array(QuizQuestion).min(1),
+});
+
+export type QuizQuestion = z.infer<typeof QuizQuestion>;
+export type Quiz = z.infer<typeof QuizMeta>;
 export type LabMeta = z.infer<typeof LabMeta>;
 export type LessonMeta = z.infer<typeof LessonMeta>;
 export type ModuleMeta = z.infer<typeof ModuleMeta>;
@@ -124,6 +171,34 @@ export async function getAllLabs() {
   return (await getAllLessons()).flatMap(({ module, lesson }) =>
     lesson.lab ? [{ module, lesson, lab: lesson.lab }] : [],
   );
+}
+
+/** The module quiz from `content/modules/<id>/quiz.yaml`, or undefined if the module has none. */
+export async function getQuiz(moduleId: string): Promise<Quiz | undefined> {
+  "use cache";
+  const mod = await getModule(moduleId);
+  if (!mod) return undefined;
+  const rel = `modules/${moduleId}/quiz.yaml`;
+  if (!existsSync(path.join(CONTENT_DIR, rel))) return undefined;
+  const quiz = await readYaml(rel, QuizMeta);
+  const objectives = new Set(mod.objectives.map((o) => o.id));
+  const seen = new Set<string>();
+  for (const q of quiz.questions) {
+    if (!objectives.has(q.objective)) {
+      throw new Error(`content/${rel}: question "${q.id}" uses unknown objective "${q.objective}"`);
+    }
+    if (seen.has(q.id)) throw new Error(`content/${rel}: duplicate question id "${q.id}"`);
+    seen.add(q.id);
+  }
+  return quiz;
+}
+
+/** Ids of modules that have a quiz, in course order. */
+export async function getQuizModuleIds() {
+  const course = await getCourse();
+  const ids = course.blocks.flatMap((b) => b.modules);
+  const quizzes = await Promise.all(ids.map((id) => getQuiz(id)));
+  return ids.filter((_, i) => quizzes[i]);
 }
 
 export async function getTiers() {

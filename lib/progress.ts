@@ -1,7 +1,9 @@
 import "server-only";
-import { desc, eq, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNotNull, sql } from "drizzle-orm";
 import { connection } from "next/server";
 import { db, dbReady, schema } from "./db";
+import { getAllLabs, getCourse } from "./content";
+import { computeMastery, labEvidence, type Evidence, type MasteryResult } from "./mastery";
 
 /** Progress reads are per-request: opt out of prerendering, then make sure the DB is migrated. */
 async function ready() {
@@ -56,6 +58,98 @@ export async function getCompletedLabIds() {
 export async function getRecentActivity(days = 7) {
   await ready();
   return db.select().from(schema.activity).orderBy(desc(schema.activity.date)).limit(days);
+}
+
+export type SavedAttempt = {
+  answer: unknown;
+  correct: boolean | null;
+  confidence: "guess" | "unsure" | "sure" | null;
+  at: Date;
+};
+
+/** The most recent answer for each of the given check/predict items. */
+export async function getLatestAttempts(itemIds: string[]): Promise<Record<string, SavedAttempt>> {
+  await ready();
+  if (!itemIds.length) return {};
+  const rows = await db
+    .select()
+    .from(schema.attempts)
+    .where(and(inArray(schema.attempts.itemId, itemIds), inArray(schema.attempts.source, ["check", "predict"])))
+    .orderBy(asc(schema.attempts.at), asc(schema.attempts.id));
+  const latest: Record<string, SavedAttempt> = {};
+  for (const r of rows) {
+    latest[r.itemId] = { answer: r.answer, correct: r.correct, confidence: r.confidence, at: r.at };
+  }
+  return latest;
+}
+
+/**
+ * Mastery for every objective in the course, computed from the attempt log on read (see
+ * lib/mastery.ts for why). Lab check-backs count toward the objectives their lesson lists.
+ */
+export async function getMasteryMap(at?: Date): Promise<Record<string, MasteryResult>> {
+  await ready(); // before reading the clock, so it isn't read during prerendering
+  const now = at ?? new Date();
+  const [course, labs, rows, reflections] = await Promise.all([
+    getCourse(),
+    getAllLabs(),
+    db
+      .select()
+      .from(schema.attempts)
+      .where(
+        and(
+          isNotNull(schema.attempts.objectiveId),
+          isNotNull(schema.attempts.correct),
+          inArray(schema.attempts.source, ["check", "quiz", "review"]),
+        ),
+      ),
+    db.select().from(schema.labReflections),
+  ]);
+
+  const evidence: Record<string, Evidence[]> = {};
+  const add = (objective: string, e: Evidence) => (evidence[objective] ??= []).push(e);
+  for (const r of rows) {
+    add(r.objectiveId!, {
+      at: r.at,
+      correct: r.correct!,
+      confidence: r.confidence,
+      source: r.source as Evidence["source"],
+    });
+  }
+  const labObjectives = new Map(labs.map((l) => [l.lab.id, l.lesson.objectives]));
+  for (const r of reflections) {
+    const e = labEvidence(r.outcome, r.at);
+    if (e) for (const o of labObjectives.get(r.labId) ?? []) add(o, e);
+  }
+
+  const out: Record<string, MasteryResult> = {};
+  for (const m of Object.values(course.moduleMap)) {
+    for (const o of m.objectives) out[o.id] = computeMastery(evidence[o.id] ?? [], now);
+  }
+  return out;
+}
+
+export type QuizRunSummary = { run: string; correct: number; answered: number; at: Date };
+
+/** Past runs through a quiz, most recent first, from attempts tagged with a run id. */
+export async function getQuizRuns(questionIds: string[]): Promise<QuizRunSummary[]> {
+  await ready();
+  if (!questionIds.length) return [];
+  const rows = await db
+    .select()
+    .from(schema.attempts)
+    .where(and(eq(schema.attempts.source, "quiz"), inArray(schema.attempts.itemId, questionIds)));
+  const runs = new Map<string, QuizRunSummary>();
+  for (const r of rows) {
+    const run = (r.answer as { run?: string } | null)?.run;
+    if (!run) continue;
+    const s = runs.get(run) ?? { run, correct: 0, answered: 0, at: r.at };
+    s.answered++;
+    if (r.correct) s.correct++;
+    if (r.at > s.at) s.at = r.at;
+    runs.set(run, s);
+  }
+  return [...runs.values()].sort((a, b) => b.at.getTime() - a.at.getTime());
 }
 
 export async function bumpActivity(items = 1) {

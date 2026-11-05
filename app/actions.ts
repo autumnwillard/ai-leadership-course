@@ -4,6 +4,8 @@ import { refresh } from "next/cache";
 import { eq } from "drizzle-orm";
 import { db, dbReady, schema } from "@/lib/db";
 import { bumpActivity } from "@/lib/progress";
+import { getQuiz } from "@/lib/content";
+import { gradeQuestion, type QuizAnswer } from "@/lib/quiz";
 
 export async function saveLessonStep(lessonKey: string, step: number, completed: boolean) {
   await dbReady();
@@ -47,6 +49,35 @@ export async function recordAttempt(input: {
   await dbReady();
   await db.insert(schema.attempts).values({ ...input, at: new Date() });
   await bumpActivity();
+  refresh();
+}
+
+/** Grades one quiz answer on the server (content is the source of truth) and records it. */
+export async function recordQuizAnswer(input: {
+  moduleId: string;
+  questionId: string;
+  /** Groups the answers from one pass through the quiz. */
+  run: string;
+  value: QuizAnswer;
+  confidence: "guess" | "unsure" | "sure";
+}) {
+  const quiz = await getQuiz(input.moduleId);
+  const q = quiz?.questions.find((x) => x.id === input.questionId);
+  if (!q) throw new Error(`Unknown quiz question ${input.moduleId}/${input.questionId}`);
+  const correct = gradeQuestion(q, input.value);
+  await dbReady();
+  await db.insert(schema.attempts).values({
+    itemId: q.id,
+    objectiveId: q.objective,
+    source: "quiz",
+    correct,
+    confidence: input.confidence,
+    answer: { run: input.run, value: input.value },
+    at: new Date(),
+  });
+  await bumpActivity();
+  refresh();
+  return { correct };
 }
 
 export async function saveLabReflection(input: {
