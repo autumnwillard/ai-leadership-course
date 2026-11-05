@@ -8,6 +8,7 @@ const PAGES = [
   "/labs",
   "/m/u1-agent-craft",
   "/m/u1-agent-craft/01-the-agent-loop-felt",
+  "/glossary",
 ];
 
 async function setTheme(page: Page, theme: "dark" | "light") {
@@ -32,6 +33,8 @@ for (const theme of ["dark", "light"] as const) {
       test(`renders ${path} without errors or axe violations`, async ({
         page,
       }) => {
+        // The glossary is one long page; axe needs longer than the default 30s under load.
+        if (path === "/glossary") test.slow();
         const errors: string[] = [];
         page.on("pageerror", (e) => errors.push(e.message));
         page.on(
@@ -47,6 +50,8 @@ for (const theme of ["dark", "light"] as const) {
           await page.screenshot({
             path: `${SHOTS}/${theme}${path.replaceAll("/", "_") || "_home"}.png`,
             fullPage: true,
+            // The default caret: "hide" restyles inputs and can race hydration (/glossary has a search field).
+            caret: "initial",
           });
         await expectNoAxeViolations(page);
         expect(errors).toEqual([]);
@@ -58,7 +63,7 @@ for (const theme of ["dark", "light"] as const) {
 test("a lesson can be completed end to end, and progress persists", async ({
   page,
 }) => {
-  test.setTimeout(60_000); // several cold page compiles under `next dev`
+  test.slow(); // Cold `next dev` compiles plus a full-page axe run.
   const theme = "dark";
   await setTheme(page, theme);
   await page.goto("/m/u1-agent-craft/01-the-agent-loop-felt");

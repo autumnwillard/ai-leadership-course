@@ -4,6 +4,7 @@ import { Step } from "@/components/lesson/step";
 import { Check } from "@/components/lesson/check";
 import { Callout } from "@/components/lesson/callout";
 import { AgentLab, Prompt, LookFor } from "@/components/lesson/agent-lab";
+import { Term } from "@/components/glossary/term";
 
 const components: MDXComponents = {
   Step,
@@ -13,6 +14,7 @@ const components: MDXComponents = {
   AgentLab,
   Prompt,
   LookFor,
+  Term,
 };
 
 export function useMDXComponents(): MDXComponents {

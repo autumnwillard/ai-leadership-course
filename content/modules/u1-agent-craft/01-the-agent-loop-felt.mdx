@@ -2,7 +2,7 @@
 
 ## The situation
 
-It's Monday. Three sets of meeting notes from last week are sitting in a folder, and you need one clean list of action items before your 10:00. You hand it to an agent.
+It's Monday. Three sets of meeting notes from last week are sitting in a folder, and you need one clean list of action items before your 10:00. You hand it to an <Term id="agent">agent</Term>.
 
 You've probably done something like this before. This time, watch *how* the agent does it, not just what it hands back. Everything else in this module builds on that picture.
 
@@ -31,7 +31,7 @@ You've probably done something like this before. This time, watch *how* the agen
   text={`Read the meeting notes in notes/ and write action-items.md: one table with columns Action, Owner, Due, Source file. Only include what's actually in the notes.`}
 />
 
-While it works, don't intervene. Watch for each time it **reads** something, **runs** something, or **writes** something. Those are tool calls.
+While it works, don't intervene. Watch for each time it **reads** something, **runs** something, or **writes** something. Those are <Term id="tool-use">tool calls</Term>.
 
 <Prompt
   label="Prompt 2: in a fresh session"
@@ -55,17 +55,17 @@ Exit, start `claude` again in the same folder, and run Prompt 2. Then compare th
 
 ## What you just watched: the loop
 
-An agent is a **model + tools + a loop**. Each turn of the loop looks like this:
+An agent is a **model + tools + a loop**. Each turn of the <Term id="agent-loop">loop</Term> looks like this:
 
-1. **Read the context.** That's everything in front of the model right now: your prompt, the folder's `CLAUDE.md`, and every file and tool result so far.
+1. **Read the context.** That's everything in front of the model right now: your prompt, the folder's <Term id="claude-md">`CLAUDE.md`</Term>, and every file and tool result so far.
 2. **Decide the next action.** Read a file, run a command, write a file, or stop and answer.
-3. **Act.** The harness (Claude Code here) runs that tool.
+3. **Act.** The <Term id="harness">harness</Term> (Claude Code here) runs that tool.
 4. **Observe.** The result is added to the context, and the loop goes around again.
 
 It stops when the model decides it's done, which is not the same as being *right*.
 
 <Callout title="Context is the whole game" kind="key">
-The model only knows what's in its context window this turn. It didn't "know" about Northwind Dental until it opened that file. That's why giving it the right material matters more than clever wording, and it's what U1.3 is about. In Claude Code, `/context` shows what's using the window right now.
+The model only knows what's in its <Term id="context-window">context window</Term> this turn. It didn't "know" about Northwind Dental until it opened that file. That's why giving it the right material matters more than clever wording, and it's what U1.3 is about. In Claude Code, `/context` shows what's using the window right now.
 </Callout>
 
 </Step>
@@ -74,7 +74,7 @@ The model only knows what's in its context window this turn. It didn't "know" ab
 
 ## Why your two runs differed
 
-The model picks each next step by likelihood, not by a fixed rule. So the same prompt on the same files can take a different path and produce a different list. That's especially true where the notes are ambiguous, like an owner of "someone."
+The model picks each next step by likelihood, not by a fixed rule. So the same prompt on the same files can take a different path and produce a different list. This run-to-run variation is called <Term id="non-determinism">non-determinism</Term>. It's especially true where the notes are ambiguous, like an owner of "someone."
 
 That has two practical consequences:
 

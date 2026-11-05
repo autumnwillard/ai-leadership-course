@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
+import { CATEGORIES, getGlossary } from "@/lib/glossary";
+import { GlossaryBrowser } from "@/components/glossary/glossary-browser";
 
 export const metadata: Metadata = { title: "Glossary" };
 
-export default function GlossaryPage() {
+export default async function GlossaryPage() {
+  const { entries, verified } = await getGlossary();
   return (
     <div className="mx-auto max-w-3xl">
-      <h1 className="text-h1">Glossary</h1>
-      <p className="mt-2 text-fg-secondary">Coming soon: Glossary with hover popovers (build phase 5).</p>
+      <p className="text-hud text-fg-secondary">Reference</p>
+      <h1 className="mt-1 text-h1">Glossary</h1>
+      <p className="mt-2 max-w-reading text-fg-secondary">
+        {entries.length} terms in plain English, with why each one matters when you lead AI work. Product features
+        were checked against official docs on {verified}.
+      </p>
+      <GlossaryBrowser entries={entries} categories={CATEGORIES} />
     </div>
   );
 }
