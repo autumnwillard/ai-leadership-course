@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Agent worktrees are full repo copies.
     ".claude/**",
+    // Design reference: the demo's raw HTML/JS parts, not app code.
+    "docs/design/reference/**",
   ]),
 ]);
 
