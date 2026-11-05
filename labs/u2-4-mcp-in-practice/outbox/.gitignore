@@ -1,0 +1,4 @@
+# Files the agent saves here during the lab. Delete them when you clean up.
+*
+!README.md
+!.gitignore

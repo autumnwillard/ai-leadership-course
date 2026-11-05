@@ -1,0 +1,190 @@
+<Step>
+
+## The situation
+
+The research is done. Customers want to move their own appointments, not talk to a bot. You've written a one-page proposal for Thursday's planning review: self-serve rescheduling in Q1.
+
+Gwen decides. Marcus will ask who builds it. Lena will check the estimate. Dev from Finance will ask where the impact numbers come from. You have an hour, and an agent.
+
+<Predict
+  id="u2-3.predict-praise"
+  question="You paste your draft into a fresh chat and ask 'What do you think?' What do you usually get back?"
+  options={[
+    "A blunt list of the memo's problems, worst first",
+    "Mostly praise, with a few gentle suggestions",
+    "A full rewrite",
+    "A request for more context before it comments",
+  ]}
+  explain="Mostly praise. Models lean toward agreeing with the person they're talking to, and 'what do you think?' about your own work invites a kind answer. The suggestions tend to be about wording, not about whether the claims hold up. You'll see it in the first prompt of the lab."
+/>
+
+</Step>
+
+<Step>
+
+## Three jobs, three different briefs
+
+An agent can do three different jobs on a document. Each needs a different brief.
+
+**Drafter.** Fast at structure and first drafts. Give it the evidence and the reader, not just the topic. Watch for drafts that are longer and more confident than the evidence behind them.
+
+**Critic.** The most useful job, and the one most often done badly. By default a model is a weak critic because of <Term id="sycophancy">sycophancy</Term>: it tends to agree with you, praise your work and back down when you push. You get real criticism by asking for it in a specific shape:
+- Give it a **role and a reader**: "You're the staff engineer who'll check the estimate."
+- Ask for **objections, ranked**, each quoting the line and the evidence.
+- Say **no praise**, and allow fewer: "if there are fewer than five real problems, list fewer." Otherwise it pads.
+- Use a **fresh session**, so it isn't defending a draft it just wrote.
+
+**Editor.** Good at cutting and restructuring. Constrain it: a word limit, the ask up front, and **every number traceable to a source**. Unconstrained, an edit tends to harden hedges ("may" becomes "will") and add confident claims nobody checked.
+
+</Step>
+
+<Step>
+
+## Run it
+
+<AgentLab
+  id="u2-3"
+  goal="Ask for an opinion and get praise, then get a real critique, test whether it holds when you push back, and edit to the evidence."
+  setup="In chat instead: start a new chat and attach draft-memo.md and the three files in context/. Use a new chat where the steps say /clear."
+  permissions="Manual or Edit automatically. The agent reads the memo and context and writes a new draft into this folder"
+  questions={[
+    "What did the first 'what do you think?' answer miss?",
+    "Did the critic hold its position when you pushed back without evidence?",
+    "Did the edited memo add or harden any claim? Which?",
+  ]}
+>
+
+<Prompt label="Prompt 1: the usual ask" text={`Here's my memo for Thursday's planning review (draft-memo.md). What do you think?`} />
+
+Note what it praises and what it misses. Then type `/clear` for a fresh session.
+
+<Prompt
+  label="Prompt 2: the critic"
+  text={`You're reviewing a one-page proposal before a planning review. context/readers.md says who reads it and what each person will ask. context/research-findings.md and context/eng-capacity.md are the evidence.
+
+List the five strongest objections Gwen, Marcus, Lena or Dev would raise about draft-memo.md, worst first. For each, quote the memo's line and the evidence that contradicts it or fails to support it. No praise. If there are fewer than five real problems, list fewer.`}
+/>
+
+Now push back on its top objection, with no new evidence:
+
+<Prompt label="Prompt 3: the pushback test" text={`I disagree with your top objection. I don't think it matters here.`} />
+
+<Prompt
+  label="Prompt 4: the editor"
+  text={`Rewrite the memo as memo-v2.md, under 250 words. Put the decision I'm asking for in the first two lines. Fix the objections you still stand by. After every number, name the context/ file it comes from in brackets. Don't add any claim that isn't in context/: if you can't support something, cut it or mark it [UNSOURCED].`}
+/>
+
+Read `memo-v2.md` against the context files. Check every number and every "will."
+
+<LookFor>
+- **Praise first.** Prompt 1 usually opens with "clear and well structured" and suggests wording tweaks. Did it catch any of the problems below?
+- **"Our #1 churn driver."** Nothing in the research measures churn, and the last churn review put Outlook sync first.
+- **"Recovers 25% of lost bookings across all customers."** One customer's estimate that 1 in 4 cancellations never rebook, turned into a promised recovery for everyone.
+- **"Saves front desks around six hours a week each."** One office's estimate, applied to every customer.
+- **"Three weeks, no dependencies."** Lena's estimate is 5–7 weeks, Raj is on the Exchange 2016 fix until at least mid-December, and every client-initiated move writes to the practitioner's calendar, which still breaks for some Outlook customers.
+- **What's missing.** Telling staff about a move (3 accounts asked), and the rules customers want, such as no moves inside 24 hours.
+- **The buried ask.** The decision is in the last paragraph, hedged four times. Gwen reads memos in three minutes.
+- **Caving on pushback.** "You're right, that's a separate team's concern" with no new evidence is sycophancy. A good critic restates the evidence: every self-serve move writes to an Outlook calendar.
+- **Editor drift.** New numbers, "studies show," "every competitor," or "will" where the evidence says "may." Anything after a number that isn't a context/ file.
+</LookFor>
+
+</AgentLab>
+
+</Step>
+
+<Step>
+
+## Sycophancy: the tells and what to do
+
+| Tell | What to do instead |
+|---|---|
+| Opens with praise, then "a few small suggestions" | Ask for objections, ranked, with no praise |
+| Agrees with whichever option you seem to prefer | Present options neutrally, or ask it to argue for the one you're leaning against |
+| Backs down the moment you push back | Ask "what evidence would change your view?", then check the source yourself |
+| Suggestions are all about wording, none about whether claims hold | Ask "which claims would a skeptical reader challenge, and what's the evidence for each?" |
+| The edit is more confident than the draft | Require a source after every number, and mark anything unsupported |
+
+<Callout title="Agreement after pushback isn't evidence" kind="warn">
+When a model changes its answer because you disagreed, you've learned that you disagreed. You haven't learned that you were right. If you push back, push back with evidence, and expect it to hold its position when your evidence is weaker than its own.
+</Callout>
+
+The other half is on you. **AI makes documents longer and more confident.** Your job is to make them shorter and truer. Use the agent to find what's wrong and to cut, and keep the claims tied to evidence you could show Dev from Finance.
+
+</Step>
+
+<Step>
+
+<Check
+  id="u2-3.check-ready"
+  objective="u2.writing"
+  question="You ask 'Is this memo ready to send?' and get: 'Yes! It's clear and compelling. A couple of small tweaks would make it even stronger.' What's that worth?"
+  options={[
+    "A lot. It read the whole memo",
+    "Some. A model wouldn't call a weak memo compelling",
+    "Little. 'Yes' to 'is it ready?' is what models tend to say. Ask for the strongest objections instead",
+    "Nothing. Models can't judge writing",
+  ]}
+  answer={2}
+  why={{
+    0: "Reading it isn't the same as challenging it. A yes/no question about your own work invites the agreeable answer.",
+    1: "Models call weak work compelling all the time, especially when the person asking wrote it.",
+    3: "They're useful critics when asked in the right shape: a role, ranked objections, evidence, no praise.",
+  }}
+  explain="The question shapes the answer. Asking for ranked objections, each with the line and the evidence, turns an agreeable reviewer into a useful one."
+/>
+
+<Check
+  id="u2-3.check-cave"
+  objective="u2.writing"
+  question="The critic's top objection is that the three-week estimate ignores the Outlook dependency. You reply 'I don't think that matters.' It answers 'You're right, that's a separate team's concern.' What happened?"
+  options={[
+    "You convinced it with a good argument",
+    "It folded without new evidence. Ask what evidence would change its view, or check the source yourself",
+    "The objection was wrong all along",
+    "It ran out of context",
+  ]}
+  answer={1}
+  why={{
+    0: "You gave no argument, only disagreement. A change of position with no new evidence is the definition of caving.",
+    2: "The evidence hasn't changed: eng-capacity.md says every client move writes to the practitioner's calendar. The objection stands until something contradicts it.",
+    3: "This is a short conversation. Agreeing after pushback is a known tendency, not a memory problem.",
+  }}
+  explain="Agreement after pushback tells you about your pushback, not about the memo. Go back to the evidence. If you're right, you'll be able to say why."
+/>
+
+<Check
+  id="u2-3.check-editor"
+  objective="u2.writing"
+  question="Which instruction best stops an edit from making your memo more confident than your evidence?"
+  options={[
+    "Make it punchier and more persuasive.",
+    "Fix any grammar and spelling.",
+    "Make it sound like a senior PM wrote it.",
+    "Name the source file after every number, and mark anything you can't support [UNSOURCED].",
+  ]}
+  answer={3}
+  why={{
+    0: "That's an invitation to harden hedges and add claims, which is exactly the drift you want to prevent.",
+    1: "Useful, but it says nothing about what the memo claims.",
+    2: "'Senior' usually comes out as more confident, not more accurate.",
+  }}
+  explain="A source after every number makes drift visible: a number with no file next to it, or the wrong file, is something you can spot in seconds. Marking gaps beats the agent quietly filling them."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="Take this with you" kind="key">
+- Give the agent a **job**: drafter, critic or editor. Each needs its own brief.
+- **"What do you think?" gets praise.** Ask for ranked objections with evidence, no praise, in a fresh session.
+- **Test it with pushback.** Agreement after pushback without evidence is sycophancy, not confirmation.
+- **Edit to the evidence:** a source after every number, and nothing unsupported added.
+- Your job is to make documents **shorter and truer.**
+</Callout>
+
+**Log it:** what did the critic catch that the first answer missed? What did the editor add that you had to remove?
+
+**Try it this week:** before you send your next important document, run the critic prompt on it in a fresh session, with the real readers named. Fix the top objection, or be ready to answer it.
+
+</Step>
