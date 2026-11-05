@@ -22,7 +22,11 @@ function ActiveNav() {
 
 function NavLinks({ pathname }: { pathname: string | null }) {
   return (
-    <nav aria-label="Main" className="flex gap-1 overflow-x-auto">
+    // The nav fills the header's height so nothing inside it (active bar, focus
+    // ring) overflows vertically: overflow-x:auto forces overflow-y to auto too,
+    // and any overflow there becomes a vertical scrollbar and clips the ring.
+    // px-1 leaves room for the first/last item's focus ring inside the scroller.
+    <nav aria-label="Main" className="flex gap-1 self-stretch overflow-x-auto px-1">
       {NAV.map(({ href, label, Icon }) => {
         const active = pathname !== null && (href === "/" ? pathname === "/" : pathname.startsWith(href));
         return (
@@ -30,14 +34,21 @@ function NavLinks({ pathname }: { pathname: string | null }) {
             key={href}
             href={href}
             aria-current={active ? "page" : undefined}
-            className={`relative flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-ui ${
-              active ? "text-foreground" : "text-fg-secondary hover:bg-surface-3 hover:text-foreground"
+            className={`group relative flex items-center whitespace-nowrap text-ui focus-visible:outline-none ${
+              active ? "text-foreground" : "text-fg-secondary hover:text-foreground"
             }`}
           >
-            <Icon aria-hidden className="size-4" />
-            <span className="hidden sm:inline">{label}</span>
-            <span className="sr-only sm:hidden">{label}</span>
-            {active && <span aria-hidden className="absolute inset-x-3 -bottom-[11px] h-0.5 bg-signal" />}
+            {/* The visible pill carries hover and the focus ring (2px, offset 2px). */}
+            <span
+              className={`flex min-h-9 items-center gap-1.5 rounded-md px-3 group-focus-visible:focus-ring ${
+                active ? "" : "group-hover:bg-surface-3"
+              }`}
+            >
+              <Icon aria-hidden className="size-4" />
+              <span className="hidden sm:inline">{label}</span>
+              <span className="sr-only sm:hidden">{label}</span>
+            </span>
+            {active && <span aria-hidden className="absolute inset-x-3 bottom-0 h-0.5 bg-signal" />}
           </Link>
         );
       })}
