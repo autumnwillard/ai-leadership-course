@@ -218,7 +218,7 @@ main:has(> .home) { max-width: var(--container-stage); padding-top: 1rem; paddin
 .deck-m .deck-h { grid-column: 1 / -1; }
 .sumring p { margin: 0; font-size: 0.875rem; color: var(--dim); }
 .sumring p b { color: var(--fg); }
-.sumring a { color: var(--cyan); }
+.sumring a { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
 .deck .gauges { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr)); gap: 0.875rem 0.5rem; }
 .deck .gauge svg { max-width: 5rem; }
 .deck-big { margin: 0; font-family: var(--font-wide); font-weight: 300; font-size: 1.625rem; color: var(--fg); }

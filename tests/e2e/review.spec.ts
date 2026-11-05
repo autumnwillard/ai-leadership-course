@@ -139,7 +139,7 @@ test("completing a lesson unlocks its cards; reviewing them by keyboard updates 
     const text = (await prompt.textContent()) ?? "";
     expect(prompts.has(text)).toBe(true);
     // The confident miss put every u1.review card first, flagged.
-    await expect(page.getByText("Missed with confidence")).toBeVisible();
+    await expect(page.getByText("Missed with confidence", { exact: true })).toBeVisible();
 
     await page.keyboard.press("Space");
     const answerHeading = page.getByRole("heading", { name: "Model answer" });
@@ -199,7 +199,7 @@ test("a card that comes due later shows up again; Again repeats it in the sessio
   await page.goto("/review");
   const prompt = page.getByRole("heading", { name: cards[0].prompt });
   await expect(prompt).toBeFocused(NAV);
-  await expect(page.getByText("Missed with confidence")).toHaveCount(0);
+  await expect(page.getByText("Missed with confidence", { exact: true })).toHaveCount(0);
   await expectNoAxeViolations(page);
 
   // Typing an answer doesn't trigger shortcuts.
