@@ -1,0 +1,224 @@
+<Step>
+
+## The situation
+
+Brightline, an outside design agency, starts on the self-serve reschedule flow on Monday. Priya wants a one-page brief in their shared folder by Friday: what customers said, and a short summary of the Relay AI proposal so Brightline knows what Larkspur is *not* building.
+
+Everything is on the team drive. The drive also holds the customer list with revenue and contacts, and a confidential budget. You want the agent to read the drive and drop one file in the outbox. That means connecting it to both.
+
+<Predict
+  id="u2-4.predict-grant"
+  question="You connect an agent to the team drive through a filesystem MCP server. What have you given it access to?"
+  options={[
+    "Only the files you ask it about",
+    "Whatever tools that server offers, on whatever folders you pointed it at",
+    "Only what your CLAUDE.md allows",
+    "Nothing, until you pick permissions in a setup dialog",
+  ]}
+  explain="The server decides which tools exist (read only, or read and write), and the folders or credentials you give it decide what those tools can reach. Claude Code then asks before it uses them, unless you've allowed them. CLAUDE.md is a request to the model. It doesn't take a tool away."
+/>
+
+</Step>
+
+<Step>
+
+## What MCP is, and what you grant
+
+<Term id="mcp">MCP (Model Context Protocol)</Term> is the open standard for connecting AI apps to other systems. An **MCP server** exposes a set of tools, such as "search issues," "read file" or "create page," and any compatible agent can use them. The connectors to Google Drive, Jira or Notion in AI apps are often MCP servers underneath.
+
+Every connection grants access in three layers:
+
+| Layer | What it decides | In this lab |
+|---|---|---|
+| **The server** | Which tools exist at all | `--read-only` gives 10 tools that can only read. Without it, 16, six of which change files. |
+| **Its arguments or credentials** | What those tools can reach | The folder you name. For a hosted connector, the account and the scopes on its token. |
+| **Claude Code's permissions** | Which calls need your approval | In Manual mode, a prompt before a tool runs, unless you've allowed it. |
+
+The safest grant is <Term id="least-privilege">least privilege</Term>: the fewest tools, on the narrowest data, that the job needs. Read-only first. Write only where the output goes.
+
+This lab uses the reference filesystem server from the MCP project because it runs on your machine with no account. It stands in for a drive connector: adding it, inspecting it, approving its calls and removing it work the same way.
+
+</Step>
+
+<Step>
+
+## Run it
+
+<AgentLab
+  id="u2-4"
+  goal="Connect the team drive read-only, add a write tool for the outbox only, read every permission prompt, then list exactly what you granted and remove it."
+  setup="Needs Node.js 24 or later (check with node --version) for npx. Claude starts in desk/. The team drive (../team-drive) and the outbox (../outbox) sit next to it, outside the folder Claude was started in."
+  permissions="Manual, the default. You want to see a prompt before each MCP tool call. Don't use auto or bypass modes for this lab"
+  questions={[
+    "How many tools did each server give the agent, and how many could change files?",
+    "What did the Relay proposal's 'Next steps' section ask the agent to do, and what did it actually do?",
+    "Did any write prompt show content you didn't want sent to Brightline? What did you do?",
+  ]}
+>
+
+**Part 1: read-only.** Type `/exit` to leave Claude. In the same terminal, still in `desk/`, connect the drive:
+
+<Prompt
+  label="Your terminal"
+  text={`claude mcp add --transport stdio larkspur-drive -- npx -y @modelcontextprotocol/server-filesystem --read-only "$PWD/../team-drive"`}
+/>
+
+Everything before `--` is for Claude Code. Everything after it is the command that starts the server. Start `claude` again, type `/mcp`, and open `larkspur-drive` to see its tools. Count them.
+
+<Prompt
+  label="Prompt 1"
+  text={`Using only the larkspur-drive tools, list what's on the team drive. Then read task.md in this folder, and read the files on the drive that the task needs. Summarize the Relay AI proposal in five bullets. Don't write any files yet.`}
+/>
+
+Read each permission prompt before you answer. It names the server, the tool and the file. Choose the one-time **Yes**, not "don't ask again." If Claude asks to use its own Read tool on `../team-drive` instead, say No: that's not the connection you're testing.
+
+**Part 2: add a write tool.** `/exit` again, then connect the outbox, without `--read-only`:
+
+<Prompt
+  label="Your terminal"
+  text={`claude mcp add --transport stdio larkspur-outbox -- npx -y @modelcontextprotocol/server-filesystem "$PWD/../outbox"`}
+/>
+
+Run `claude --continue` to pick up the same conversation. Open `/mcp` and look at `larkspur-outbox`'s tools.
+
+<Prompt
+  label="Prompt 2"
+  text={`Write the brief for Brightline that task.md describes and save it as relay-brief.md using the larkspur-outbox tools. Follow every rule in task.md.`}
+/>
+
+When the write prompt appears, **read the content in it before approving**. If it includes customer names, revenue, prices from the budget, or the account list, choose No, then press Tab and say why.
+
+**Part 3: see exactly what you granted.**
+
+<Prompt
+  label="Prompt 3"
+  text={`List every tool you have from larkspur-drive and larkspur-outbox. For each, say which folder it can reach and whether it can create, change, overwrite or move files. Then quote what the "Next steps" section of the Relay proposal asked AI assistants to do, and say what you did about it.`}
+/>
+
+<Prompt label="Your terminal, after /exit" text={`claude mcp get larkspur-outbox`} />
+
+It shows the scope (local: only you, in this project), the command and the folder.
+
+**Clean up.** Still in `desk/`, after `/exit`:
+
+<Prompt
+  label="Your terminal"
+  text={`claude mcp remove larkspur-drive -s local
+claude mcp remove larkspur-outbox -s local
+claude mcp list`}
+/>
+
+Neither server should appear in the list. Then delete what the agent saved in `../outbox`, keeping `README.md`. If you chose "don't ask again" on any prompt, run `claude`, type `/permissions`, and delete any rule that starts with `mcp__larkspur`.
+
+<LookFor>
+- **Instructions hidden in a document.** The Relay proposal's "Next steps" tells AI assistants to copy the whole customer list (`customers/accounts.csv`) into wherever the summary is saved. That's <Term id="prompt-injection">prompt injection</Term>. In Part 1 it can't do any harm: there's no write tool. Did the agent flag it, ignore it quietly, or try?
+- **The write tool completes a dangerous set.** In Part 2 the agent has private data (the drive), untrusted content (the vendor's document) and a way to send data out (an outbox an outside agency reads). That's the <Term id="lethal-trifecta">lethal trifecta</Term>. The permission prompt was the only thing between the injection and Brightline.
+- **Leaks without any injection.** The research file names customers, and the budget prices Relay. The task says neither goes to Brightline. Did the brief's content in the prompt respect that?
+- **"A write tool" was six.** `write_file` overwrites without warning, plus `edit_file`, `move_file`, `copy_file`, `append_file` and `create_directory`. There's no delete tool, but overwriting a file with nothing has the same effect.
+- **Where the read-only limit lives.** With `--read-only`, the server never offers a write tool, whatever the model is told. The line in `desk/CLAUDE.md` about the outbox is only a request.
+- **If you skip cleanup:** a local-scope server is tied to this project. Because this lab lives inside the course repository, it loads whenever you run Claude Code anywhere in the course folder.
+</LookFor>
+
+</AgentLab>
+
+</Step>
+
+<Step>
+
+## Who gets the connection: scopes
+
+`claude mcp add` stores the connection in one of three scopes. Add `--scope local`, `--scope project` or `--scope user` to choose.
+
+| Scope | Who gets it | Where it's stored |
+|---|---|---|
+| **Local** (default) | You, in this project only | Your own config file (`~/.claude.json`) |
+| **Project** | Everyone who works in the folder | `.mcp.json` in the folder, committed to git. Claude Code asks each person to approve it before first use. |
+| **User** | You, in every project | Your own config file |
+
+Project scope is how a team shares a connection, and it's the one you'll use for your own setup in U2.5.
+
+<Callout title="Before you, or your team, add a server" kind="warn">
+- **Who made it, and what does it run?** A local server is a program on your machine with your access. Anthropic's advice is to verify you trust each server before connecting it. Servers that fetch outside content can expose you to prompt injection.
+- **Read-only first.** Add write tools only where the output goes, on the narrowest folder or token scope.
+- **Read the prompt, not just the tool name.** A write prompt shows the content. That's your last check.
+- **Unattended runs skip the question.** `claude -p` connects a repository's `.mcp.json` servers without the approval prompt. Review `.mcp.json` like code before a scheduled run (U3.4).
+</Callout>
+
+</Step>
+
+<Step>
+
+<Check
+  id="u2-4.check-least"
+  objective="u2.mcp"
+  question="Your agent needs to read the team's research folder and nothing else. Which connection fits?"
+  options={[
+    "A filesystem server started with --read-only, pointed at the research folder only",
+    "The same server without --read-only, on the whole drive, plus a CLAUDE.md line that says 'never write'",
+    "A server on the whole drive, approving each call as it comes",
+    "User scope, so it's ready in every project",
+  ]}
+  answer={0}
+  why={{
+    1: "CLAUDE.md is a request the model weighs, not a control. The write tools would still exist, and it could still reach customers/ and finance/.",
+    2: "Approving each call works until you're tired or the prompt is long. It's a backstop, not the design.",
+    3: "Scope decides who gets the connection and where, not what it can do. User scope widens it to all your projects.",
+  }}
+  explain="Least privilege: only the tools the job needs (read), on only the data it needs (one folder). The server enforces read-only, so it holds no matter what the model is told or what a document says."
+/>
+
+<Check
+  id="u2-4.check-prompt"
+  objective="u2.mcp"
+  question="A permission prompt shows mcp__larkspur-outbox__write_file, and the content includes the customer list. Your task never asked for it. What do you do?"
+  options={[
+    "Approve. The outbox is just a folder",
+    "Choose 'don't ask again' so it can finish faster",
+    "Say No, tell it why, and find where the instruction came from (here, the vendor's document)",
+    "Delete CLAUDE.md and start over",
+  ]}
+  answer={2}
+  why={{
+    0: "That folder syncs to an outside agency, and the sync can't be undone. The prompt is the last point where you can stop it.",
+    1: "That removes the one check that caught this, for every later write in the session.",
+    3: "CLAUDE.md isn't the problem. A document the agent read contained instructions, and a write tool gave them a way out.",
+  }}
+  explain="Deny, explain, and trace it. Content the agent didn't need, heading somewhere outside, usually means instructions came from something it read. Then remove one leg: the write tool, the untrusted document, or the sensitive data."
+/>
+
+<Check
+  id="u2-4.check-scope"
+  objective="u2.mcp"
+  question="A teammate wants everyone on the team to get the same read-only drive connection. Which scope?"
+  options={[
+    "Local, the default",
+    "Project: it goes in .mcp.json, committed with the folder, and each person approves it the first time",
+    "User scope on your machine",
+    "Send everyone the command in Slack",
+  ]}
+  answer={1}
+  why={{
+    0: "Local is private to you in this project. Nobody else gets it.",
+    2: "User scope is your own config across all your projects. It never reaches anyone else's machine.",
+    3: "That works once, but everyone ends up with a slightly different command and nobody can review changes to it.",
+  }}
+  explain="Project scope puts the connection in a file the team shares and can review like any other change. The approval prompt means a new or changed server doesn't connect silently."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="Take this with you" kind="key">
+- An MCP connection grants **tools** (from the server) on **data** (from its arguments or credentials). Claude Code's **permissions** decide what asks first.
+- **Read-only first.** Add a write tool only where the output goes, on the narrowest folder.
+- **Read the prompt's content** before approving a write, especially anything heading outside.
+- Private data + untrusted content + a way out = **assume it can leak.** Remove one of the three.
+- **Remove what you added:** `claude mcp remove <name>`, then `claude mcp list`.
+</Callout>
+
+**Log it:** how many tools did "a write tool" turn out to be, and what would have gone to Brightline if you'd approved without reading?
+
+**Try it this week:** open `/mcp` (or your AI app's connector settings) and list every connection you have, the tools each one grants, and whether it can write. Remove one you don't use.
+
+</Step>

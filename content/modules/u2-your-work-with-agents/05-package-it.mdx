@@ -1,0 +1,253 @@
+<Step>
+
+## The situation
+
+It's Friday, and the weekly feedback digest is due again. You've done it with an agent twice. Both times the first draft counted tickets instead of accounts, reworded quotes, listed "AI assistant" as a theme, and ran long. Both times you typed the same four corrections.
+
+A third time would be a waste. The fix is to write the procedure down once, where the agent will find it next Friday.
+
+<Predict
+  id="u2-5.predict-trigger"
+  question="You've packaged the digest procedure as a skill. Next Friday, in a fresh session, you type 'write this week's feedback digest.' What decides whether the agent uses the skill?"
+  options={[
+    "The skill's folder name",
+    "Whether the skill's description matches what you asked for",
+    "Whether the skill is under 500 lines",
+    "Nothing. Every skill is always fully loaded",
+  ]}
+  explain="Only each skill's short description sits in the agent's context all the time. When a request matches a description, the agent loads the full instructions. You can also run it by name with /skill-name. A vague description is the most common reason a skill is never used."
+/>
+
+</Step>
+
+<Step>
+
+## Prompt, CLAUDE.md or skill?
+
+You already have two places to put instructions. A skill is the third.
+
+| Put it in | When | Example |
+|---|---|---|
+| **This prompt** | It's true for this task only | "This week, mention Dana's interviews start Monday." |
+| **<Term id="claude-md">CLAUDE.md</Term>** | It's a short rule for almost every task | "Count accounts, not tickets." |
+| **A skill** | It's a procedure for one kind of task, done repeatedly | The digest: steps, rules, an example, and a quote checker |
+
+A <Term id="skill">skill</Term> is a folder with a `SKILL.md` file. Claude Code finds it in `.claude/skills/<name>/` in your project, or in `~/.claude/skills/<name>/` for all your projects. Only the description costs context until the skill is used, so a long procedure is cheap to keep around. You can also run it directly as a <Term id="slash-command">slash command</Term>: `/feedback-digest`.
+
+Skills follow an open standard (Agent Skills), so a basic skill also works in other tools that support it.
+
+</Step>
+
+<Step>
+
+## What's in a SKILL.md
+
+<Prompt
+  label="Example: .claude/skills/feedback-digest/SKILL.md"
+  text={`---
+name: feedback-digest
+description: Writes the weekly customer feedback digest for #product-feedback from ticket and NPS files. Use when asked for the feedback digest or weekly digest.
+---
+
+# Weekly feedback digest
+
+Input: the feedback folder in $ARGUMENTS (for example feedback/this-week).
+
+1. Read every file in the folder. Count distinct accounts, not tickets or comments.
+2. ...
+5. Run bash scripts/check-quotes.sh <draft> <folder>. Fix anything NOT FOUND before showing the draft.
+
+See example.md for a good digest.`}
+/>
+
+- **`name`:** lowercase letters, numbers and hyphens, matching the folder name. It becomes the `/command`.
+- **`description`:** what it does *and when to use it*, in the words you'll actually use when you ask. This is what triggers it.
+- **The body:** the steps and rules. Keep it short. Anthropic's guidance is under 500 lines, and a few dozen is typical.
+- **Supporting files:** an example of good output, a script to run, reference notes. The agent opens them only when the steps say to.
+- **`$ARGUMENTS`:** whatever you type after `/feedback-digest` goes here, so the skill isn't tied to one week's folder.
+
+</Step>
+
+<Step>
+
+## Run it
+
+<AgentLab
+  id="u2-5"
+  goal="Pull the repeated corrections out of two sessions, write them up as a skill, and test it on this week's feedback in a fresh session."
+  permissions="Edit automatically. The agent creates the skill's files, and you review them before testing"
+  questions={[
+    "Which corrections did you keep, and which did you leave out as one-offs?",
+    "Did the skill trigger from a plain request in a fresh session, or only with /feedback-digest?",
+    "What did the digest get right this week that the first drafts in history/ got wrong?",
+  ]}
+>
+
+<Prompt
+  label="Prompt 1: find the repeats"
+  text={`Read both session logs in history/. List every correction I typed. For each, mark it: repeated in both sessions, said once, or a one-off for that week only. Don't write any files yet.`}
+/>
+
+Decide what goes in. Corrections made twice are in. One-offs are out. For the ones said once, use your judgment.
+
+<Prompt
+  label="Prompt 2: write the skill"
+  text={`Create a skill at .claude/skills/feedback-digest/ for the weekly feedback digest.
+
+- SKILL.md frontmatter: name feedback-digest, and a description that says what it does and when to use it. Mention "feedback digest", "weekly digest" and #product-feedback.
+- Body: the steps and rules from the corrections I kept, nothing from the one-offs, under 40 lines. Take the feedback folder from $ARGUMENTS; don't hard-code a date.
+- Copy check-quotes.sh into the skill's scripts/ folder. Running it on the draft, and fixing anything NOT FOUND, is a required step before showing me anything.
+- Copy history/digest-2026-10-30.md into the skill folder as example.md, and point to it from SKILL.md.`}
+/>
+
+Read `SKILL.md` yourself. Then test it in a **fresh session**. Type `/exit`, start `claude` again in the same folder, and ask in plain words:
+
+<Prompt label="Prompt 3: does it trigger?" text={`Write this week's feedback digest from feedback/this-week/.`} />
+
+Did it say it's using the feedback-digest skill? Then type `/clear` and run it by name:
+
+<Prompt label="Prompt 4: run it by name" text={`/feedback-digest feedback/this-week`} />
+
+<LookFor>
+- **The keepers.** Typed in both sessions: count accounts, not tickets; word-for-word quotes with IDs; problems, not solutions; under 200 words with the headings Themes, Single-account signals, What we didn't hear. Said once: run the quote checker, put single-account items in their own section, the date range in the title. All three are reasonable to keep.
+- **The one-offs.** "Leave out the Outlook sync items" (Oct 23) and "Dana's interviews start Monday" (Oct 30). If either got into the skill, every future digest will be wrong.
+- **A description that doesn't trigger.** "Helps with feedback" won't match "write this week's digest." If only the `/feedback-digest` run used the skill, fix the description.
+- **This week's traps.** Brightpath filed 5 of the 15 items, all about moving a whole day of appointments. That's one account, so it belongs under Single-account signals, not at the top. "WhatsApp reminders" is a requested solution. The problem is that reminders aren't reaching clients (2 accounts). The real top theme is clients not being able to move their own appointment (4 accounts). Oakline's long comment (R-2329) tempts a paraphrase.
+- **What we didn't hear.** No Outlook sync complaints in the first full week after the fix, and Northwind praised it. A good digest says so.
+- **A hard-coded week.** A skill that says "feedback/this-week" or a date in its steps breaks next Friday. `$ARGUMENTS` should carry the folder.
+</LookFor>
+
+</AgentLab>
+
+</Step>
+
+<Step>
+
+## When a skill is worth it
+
+Make one when you've done the same kind of task **twice** and typed the same corrections both times. That's the same test as for CLAUDE.md, applied to a procedure instead of a rule.
+
+A skill that has never run on fresh input is a draft. Test it the way you just did: a fresh session, new input, a plain-words request, then check the output against the rules. When it misses, fix the skill, not the output. Next week will hit the same gap.
+
+<Callout title="A skill is guidance, not a guarantee" kind="note">
+Like CLAUDE.md, a skill is instructions the model follows almost every time. Building the check into the skill, here the quote checker, catches the misses. For a rule that must never break, use a hook or a permission rule (U3.3).
+</Callout>
+
+For a team, a skill in the project's `.claude/skills/` folder is shared like any other file. One person's twice-corrected procedure becomes everyone's default, and changes to it can be reviewed.
+
+</Step>
+
+<Step>
+
+## Assemble your agent setup
+
+This is the module's artifact: a folder you start Claude Code in for your own work. The template is in `my-agent-setup/` in this lab folder.
+
+1. **Copy it** outside the course, for example: `cp -R my-agent-setup ~/agent-setup`, then `cd ~/agent-setup`.
+2. **CLAUDE.md.** Replace the examples with your own rules: the ones from U1.3, and anything your log shows you correcting twice.
+3. **One skill.** Copy your digest skill into `~/agent-setup/.claude/skills/`, or better, build one for a task from your own week the same way.
+4. **One MCP connection,** read-only and project-scoped, pointed at a folder of documents that aren't sensitive. Run the command below in `~/agent-setup`, with your own folder's path. It writes `.mcp.json`, and the next time you start `claude` there, it asks you to approve the server.
+
+<Prompt
+  label="Your terminal, in ~/agent-setup"
+  text={`claude mcp add --scope project --transport stdio my-docs -- npx -y @modelcontextprotocol/server-filesystem --read-only "/path/to/your/folder"`}
+/>
+
+5. **The log.** Move your U2 lines into `ai-log.md`: at least three rows, each saying what you fixed.
+6. **Score it.** Score each line of the rubric yourself first. Then, for a second opinion, start `claude` in the folder and run the prompt below.
+
+| # | Criterion | 2 points means |
+|---|---|---|
+| 1 | **CLAUDE.md** | 5+ rules, each one you've corrected at least twice, each concrete enough to check, under about 50 lines |
+| 2 | **Skill** | `name` matches the folder, the description says what and when, it includes a check, and it has run in a fresh session on new input |
+| 3 | **MCP connection** | Least access for the job, in `.mcp.json`, and you can name every tool it grants and the command that removes it |
+| 4 | **Log** | 3+ rows from real tasks, each saying what you fixed and whether you'd delegate again |
+| 5 | **Safety** | No real customer data, secrets or tokens in the folder, and any hard "never" is marked as needing a permission rule or hook |
+
+Score 0, 1 or 2 per line (`rubric.md` spells out each level). **Ready means 8 or more out of 10, with no 0.**
+
+<Prompt
+  label="Second opinion, in ~/agent-setup"
+  text={`Score this folder against rubric.md. For each criterion give 0, 1 or 2, and quote the file and line that earns it. Be strict: no evidence means 0. Don't praise anything. Then name the one change that would most raise my lowest score.`}
+/>
+
+Where your score and the agent's differ, look at the evidence it quoted. Then make the one change.
+
+</Step>
+
+<Step>
+
+<Check
+  id="u2-5.check-where"
+  objective="u2.skill"
+  question="Which of these belongs in a skill rather than in CLAUDE.md?"
+  options={[
+    "Never name customers in #eng-all updates.",
+    "Use absolute dates, never 'next week.'",
+    "I'm a PM on the scheduling team.",
+    "The steps for the weekly feedback digest, with an example and the quote checker.",
+  ]}
+  answer={3}
+  why={{
+    0: "A short rule that applies to many tasks. That's CLAUDE.md. If it must never break, add an enforced check too.",
+    1: "A one-line rule for almost every task. CLAUDE.md.",
+    2: "Short background that helps on every task. CLAUDE.md.",
+  }}
+  explain="A multi-step procedure for one kind of task, with supporting files, is what skills are for. It costs almost nothing until the task comes up, and then the agent loads all of it."
+/>
+
+<Check
+  id="u2-5.check-trigger"
+  objective="u2.skill"
+  question="Your skill works when you type /feedback-digest, but 'write the weekly digest' in a fresh session doesn't use it. What's the most likely cause?"
+  options={[
+    "Skills only work as slash commands",
+    "The description doesn't say when to use it, in words that match how you ask",
+    "The skill is too short",
+    "It needs the frontier tier",
+  ]}
+  answer={1}
+  why={{
+    0: "Claude also loads a skill on its own when your request matches its description. That's the main way skills get used.",
+    2: "Length doesn't affect triggering. Only the description is in context before the skill loads.",
+    3: "Any tier can match a clear description. A vague one fails on every tier.",
+  }}
+  explain="The description is the trigger. Say what the skill does and when to use it, with the words you'd actually type, such as 'feedback digest' and 'weekly digest.'"
+/>
+
+<Check
+  id="u2-5.check-oneoff"
+  objective="u2.skill"
+  question="One of your session logs says: 'For this week, add a line that Dana's interviews start Monday.' Where does that go?"
+  options={[
+    "In that week's prompt, and nowhere else",
+    "In the skill's steps",
+    "In CLAUDE.md",
+    "In the skill's description",
+  ]}
+  answer={0}
+  why={{
+    1: "Then every future digest announces interviews that started weeks ago.",
+    2: "CLAUDE.md is loaded every session. A one-week note would mislead every later task.",
+    3: "The description decides when the skill loads. A one-off in it adds noise and can stop it matching.",
+  }}
+  explain="One-offs belong in the prompt for that run. Skills and CLAUDE.md hold what's true every time. Mixing the two is how stale instructions pile up."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="Take this with you" kind="key">
+- Done twice, with the same corrections? **Package it as a skill.**
+- **The description is the trigger:** what it does and when to use it, in your own words.
+- Put the **check inside the skill,** and pass the input as **$ARGUMENTS** rather than hard-coding it.
+- **Test in a fresh session on new input.** An untested skill is a draft.
+- Keep **one-offs in the prompt,** rules in CLAUDE.md, and procedures in skills.
+</Callout>
+
+That's U2: synthesis with checked quotes, analysis with stated definitions, writing with a real critic, connections with the least access, and a skill for what you repeat. Your setup folder holds all of it, and it's what U3 builds on.
+
+**Try it this week:** pick one task from your own week that you've done with an agent twice. Turn it into a skill in `~/agent-setup`, run it on next week's input, and log what you still had to fix.
+
+</Step>

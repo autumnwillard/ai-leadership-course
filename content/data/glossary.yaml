@@ -269,7 +269,7 @@ terms:
       For a team, a committed CLAUDE.md is a shared asset that makes everyone's agent start from the same playbook.
       It is context, not enforcement: the model usually follows it, but anything that must always happen belongs in a hook or permission rule.
     related: [agents-md, context-window, hooks, skill]
-    lessons: [u1-agent-craft/03-context-that-persists, l1-leading-adoption/03-ship-the-shared-asset]
+    lessons: [u1-agent-craft/03-context-that-persists, l1-leading-adoption/03-ship-the-shared-asset, u2-your-work-with-agents/05-package-it]
 
   - id: agents-md
     term: AGENTS.md
@@ -536,6 +536,18 @@ terms:
     related: [eval, golden-set, acceptance-criteria]
     lessons: [p3-shipping-ai-features/03-read-the-outputs]
 
+  - id: cohort
+    term: Cohort
+    aliases: [cohort definition, cohort analysis]
+    category: evaluation
+    short: A group of accounts or users sharing a starting point or experience, such as their signup week or the onboarding they got.
+    long: >-
+      Comparing cohorts is how teams ask whether a change moved a metric, so who is in each cohort decides the answer.
+      Splitting by calendar date when a change rolled out gradually, or mixing in accounts that never saw the change, can manufacture an effect that isn't there.
+      When an agent or analyst reports a cohort comparison, ask for the population, the split and the count behind each rate before reading the result.
+    related: [goodharts-law, eval]
+    lessons: [u2-your-work-with-agents/02-data-analysis]
+
   - id: acceptance-criteria
     term: Acceptance criteria
     aliases: [acceptance checks, definition of done, pass/fail checks]
@@ -595,7 +607,7 @@ terms:
       Any agent that reads untrusted content and can take actions is exposed, which is why tool permissions matter so much.
       There is no complete fix today; filters reduce it, and limiting what a compromised agent could do is the real defense.
     related: [lethal-trifecta, least-privilege, guardrails, sandbox]
-    lessons: [j5-risk-and-governance/01-inject-your-own-agent]
+    lessons: [j5-risk-and-governance/01-inject-your-own-agent, u2-your-work-with-agents/04-mcp-in-practice]
 
   - id: lethal-trifecta
     term: Lethal trifecta
@@ -607,7 +619,7 @@ terms:
       Removing any one leg, such as blocking outbound access or keeping untrusted content away, breaks the attack.
       Each leg can look harmless on its own, which is why it is easy to assemble by accident while connecting tools.
     related: [prompt-injection, mcp, least-privilege]
-    lessons: [j5-risk-and-governance/01-inject-your-own-agent]
+    lessons: [j5-risk-and-governance/01-inject-your-own-agent, u2-your-work-with-agents/04-mcp-in-practice]
 
   - id: guardrails
     term: Guardrails
@@ -631,7 +643,7 @@ terms:
       In practice: read-only connections first, scoped tokens, no production credentials, and approval for writes.
       Convenience pushes the other way, so least privilege needs to be a default, not a reminder.
     related: [permission-mode, sandbox, secrets, mcp]
-    lessons: [j5-risk-and-governance/02-permissions-and-sandboxing-you-should-demand, e3-review-quality-and-security/04-agent-security-controls]
+    lessons: [j5-risk-and-governance/02-permissions-and-sandboxing-you-should-demand, e3-review-quality-and-security/04-agent-security-controls, u2-your-work-with-agents/04-mcp-in-practice]
 
   - id: sandbox
     term: Sandbox

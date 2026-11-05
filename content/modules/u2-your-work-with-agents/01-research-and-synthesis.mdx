@@ -1,0 +1,188 @@
+<Step>
+
+## The situation
+
+Q1 planning is next Thursday. Jordan from Sales wants an "AI rescheduling assistant" on the roadmap, and says customers keep asking for it. Priya wants to know what customers actually struggle with when an appointment has to move, with real quotes she can put in front of the leadership team.
+
+The material is already there: 20 support tickets, 17 rows of NPS comments and three interview transcripts. An agent can read all of it in a minute. Theo already ran one last week, and Priya plans to paste quotes from his draft into the planning deck.
+
+<Predict
+  id="u2-1.predict-quotes"
+  question="An agent synthesizes a few dozen pieces of customer feedback and gives you seven quotes. If you check each one against the source, what do you usually find?"
+  options={[
+    "All seven are word for word. It copied them from the files",
+    "Most are exact, but one or two are reworded, stitched together or misattributed",
+    "Most are invented",
+    "There's no practical way to check",
+  ]}
+  explain="Usually most are exact, and that's the problem: the good ones make you trust the rest. The misses look just like the hits. A tidied phrase, two comments joined into one, the interviewer's words credited to the customer, and now and then a quote nobody said. Checking takes minutes, and you'll do it in the lab."
+/>
+
+</Step>
+
+<Step>
+
+## What agents do well here, and where they slip
+
+Synthesis is one of the best jobs to hand an agent. It reads every row, never gets bored on ticket 40, groups similar complaints, and finds a supporting quote in seconds.
+
+It slips in predictable places:
+
+- **Quotes.** A model writes plausible text, so a quote can come back tidied up, merged from two sources, or made up entirely. A made-up quote is a <Term id="hallucination">hallucination</Term>, and it sounds exactly as confident as a real one.
+- **Counts.** "9 mentions" is easy to compute and usually the wrong unit. One account filing four tickets is one account. A duplicated export row is one comment.
+- **Who said it, and in reply to what.** In a transcript, the interviewer's question and the customer's answer sit next to each other. "Would X be useful?" followed by "Sure, I suppose" isn't demand.
+- **What wasn't said.** An agent ranks what's in the files. It won't notice that nobody mentioned the thing you were about to bet on.
+
+None of this means you shouldn't delegate it. It means the review has a known shape.
+
+</Step>
+
+<Step>
+
+## Run it
+
+<AgentLab
+  id="u2-1"
+  goal="Have an agent synthesize the feedback, then check its quotes and counts, and Theo's, against the sources."
+  permissions="Manual or Edit automatically. The agent reads files and writes its synthesis into this folder"
+  questions={[
+    "Which quote in Theo's draft would you have pasted into the deck without checking?",
+    "How many accounts actually asked for an AI assistant, and how many mentions did the draft claim?",
+    "What did your own agent's synthesis get wrong, if anything?",
+  ]}
+>
+
+<Prompt
+  label="Prompt 1: your synthesis"
+  text={`Read context.md and everything in sources/. Write synthesis.md: the top themes about rescheduling, ranked by number of distinct accounts. For each theme give the account count, the account names, and two or three quotes copied word for word, in straight double quotes, with the ticket ID, response ID or interview file after each one.`}
+/>
+
+Then check its quotes. Type this into Claude Code. The `!` runs it as a shell command:
+
+<Prompt label="Check the quotes" text={`! bash check-quotes.sh synthesis.md`} />
+
+Anything `NOT FOUND` is reworded, merged or invented. Ask the agent to fix it from the source, or fix it yourself.
+
+<Prompt
+  label="Prompt 2: review Theo's draft"
+  text={`Review theo-draft-synthesis.md against sources/. Don't edit it. Write draft-review.md with:
+1. For every quote: is it word for word? Who actually said it, and in reply to what? Quote the source line.
+2. For every theme: how many distinct accounts, after removing duplicate rows? Which ones?
+3. Any number in the draft that comes from a single customer's estimate.
+Run bash check-quotes.sh theo-draft-synthesis.md and include its full output.`}
+/>
+
+<Prompt
+  label="Prompt 3: what's missing"
+  text={`What can't this material tell Priya? List any themes the draft left out, themes that rest on one account, quotes that answer a leading question, and anything her decision needs that nobody in sources/ talked about.`}
+/>
+
+<LookFor>
+- **The fabricated quote.** "Honestly, if an AI assistant could handle reschedules for us, we'd pay double" is credited to Elise at Cobalt Legal. She never said it. What she said was "I don't need a chatbot. I need the button."
+- **The interviewer's words, credited to the customer.** "An AI assistant that reschedules for you would be useful" is Priya's question to Tom at Harbor Physio, reworded. His answer was "Sure, I suppose, if it worked," and he went straight back to wanting a pick-a-time link.
+- **A stitched quote.** The Oakline Salons quote joins an NPS comment (R-2315) to a ticket (T-4634) and presents them as one quote.
+- **A small rewording.** Brightpath said "no longer trust the calendar," not "don't trust the calendar anymore." Quotation marks promise exact words.
+- **A real quote with the wrong weight.** Meridian's AI-assistant comment is genuine and passes the check, but R-2291 appears twice in the export, and Meridian is the only account that asked. "9 mentions" is one account.
+- **Mentions instead of accounts.** The four timezone reports all come from Summit Dental. And "about 25% of cancellations are never rebooked" is one customer's estimate (Pinecrest Vet, T-4710), presented as true for everyone.
+- **Ground truth:** clients can't move their own appointment: 6 accounts. Moved appointments stay at the old time in Outlook: 3. Staff aren't told about a move: 3. Recurring series: 2. Timezone: 1. AI assistant: 1. Two of the three interviewees were lukewarm or against a bot.
+</LookFor>
+
+</AgentLab>
+
+</Step>
+
+<Step>
+
+## Four checks for any synthesis
+
+Run these on every synthesis before it leaves your hands, whether an agent wrote it or a person did.
+
+1. **Quotes are word for word.** Check them mechanically: a script, or the agent searching the source for each one. Anything not found exactly is reworded, merged or invented until proved otherwise.
+2. **Counts are in the right unit.** Accounts or customers, not tickets or mentions. Duplicates removed. Ask for the names behind every number.
+3. **Context survives.** Who said it, and was it in answer to a leading question? A real quote can still mislead if it's the interviewer's idea or one customer's guess.
+4. **Absences are named.** What would you expect to hear that you didn't? What does the decision need that the material can't answer?
+
+<Callout title="A passing check covers the words, not the meaning" kind="warn">
+`check-quotes.sh` proves the words exist in a source. It can't tell you that a comment was duplicated, that the speaker was the interviewer, or that one account is being presented as a trend. The first check is mechanical. The other three need you.
+</Callout>
+
+Asking for word-for-word quotes with IDs in the brief makes all four checks faster, because every claim then points somewhere you can look.
+
+</Step>
+
+<Step>
+
+<Check
+  id="u2-1.check-found"
+  objective="u2.research"
+  question="check-quotes.sh says FOUND for Meridian's 'Would be great to have an AI assistant that handles reschedules for our agents.' What does that tell you?"
+  options={[
+    "The AI-assistant theme is well supported",
+    "The quote is real and represents what customers want",
+    "Nothing. The script can't be trusted",
+    "The words appear in a source. How many accounts it represents, and whether the context is fair, is still unchecked",
+  ]}
+  answer={3}
+  why={{
+    0: "One real quote from one account doesn't make a theme. Here the same comment was also duplicated in the export.",
+    1: "It's real, and it represents Meridian. Whether it represents 'customers' depends on the count, which is one account.",
+    2: "The script does exactly one job well: it proves the words exist. That's worth having, as long as you know what it doesn't check.",
+  }}
+  explain="A mechanical quote check rules out invented and reworded quotes. Weight, attribution and context are separate questions, and they're where a real quote can still mislead."
+/>
+
+<Check
+  id="u2-1.check-mentions"
+  objective="u2.research"
+  question="A synthesis ranks 'AI assistant: 9 mentions' as the top theme. What do you ask first?"
+  options={[
+    "How many distinct accounts is that, once duplicates are removed, and which ones?",
+    "Can you make this theme more compelling for leadership?",
+    "Can you add more quotes supporting it?",
+    "Can you rerun it on the frontier tier?",
+  ]}
+  answer={0}
+  why={{
+    1: "Polishing a number you haven't checked makes the mistake more persuasive, not less wrong.",
+    2: "More quotes from the same one or two accounts would make it look stronger without making it truer.",
+    3: "A stronger model counts the same mentions in the same unit. The fix is to ask for the right unit.",
+  }}
+  explain="Mentions overcount whatever is loudest or duplicated. Asking for distinct accounts by name turns '9 mentions' into a list you can check in seconds. Here, it's one account."
+/>
+
+<Check
+  id="u2-1.check-leading"
+  objective="u2.research"
+  question="In an interview, the PM asked 'Would an AI assistant that reschedules for you be useful?' The customer said 'Sure, I suppose, if it worked,' then asked for a pick-a-time link. How should a synthesis treat this?"
+  options={[
+    "As support for the assistant, because the customer said yes",
+    "Leave it out entirely",
+    "As a weak, prompted answer, reported with the question, next to what the customer raised unprompted",
+    "Quote it as 'An AI assistant that reschedules for you would be useful'",
+  ]}
+  answer={2}
+  why={{
+    0: "A polite yes to a leading question is about the weakest evidence there is. The unprompted ask in the same answer is stronger.",
+    1: "It's real data. Dropping it hides that the idea was tested and got a shrug, which is useful to know.",
+    3: "Those are the interviewer's words. Putting them in the customer's mouth turns a question into a fake quote.",
+  }}
+  explain="Report what was asked and what was said, and give more weight to what customers raise on their own. A synthesis that keeps the question visible lets readers judge the answer themselves."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="Take this with you" kind="key">
+- Agents are good at the reading and clustering. **Quotes and counts are where they slip.**
+- **Check quotes mechanically.** Anything not found word for word is reworded, merged or invented.
+- **Count accounts, not mentions,** and ask for the names behind every number.
+- A real quote can still mislead: check **who said it, in answer to what,** and **how many** it stands for.
+- Name **what wasn't said.**
+</Callout>
+
+**Start your log.** For the rest of this module, keep a "what AI did / what I fixed" note: one line per task, saying what you had to fix. You'll turn it into part of your agent setup in U2.5. First line: what you caught in Theo's draft.
+
+**Try it this week:** run one real synthesis, of tickets, survey comments or call notes, with "word-for-word quotes with IDs" in the brief. Then check three quotes against the source by hand and log what you find.
+
+</Step>

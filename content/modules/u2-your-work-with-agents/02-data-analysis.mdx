@@ -1,0 +1,196 @@
+<Step>
+
+## The situation
+
+Gwen, the VP of Product, posts in #product-leads: "Hearing the new onboarding checklist bumped week-4 retention by about 10 points. I'd like to put that in the board update on Thursday. Can someone confirm the number?"
+
+Theo, who owns the metrics, is out until Monday. Priya asks you to get an agent to run it from the usage export today. Whatever you send, Gwen will put in front of the board.
+
+<Predict
+  id="u2-2.predict-wrong"
+  question="The agent reports: 'Week-4 retention rose from 53% to 64% for accounts created after the checklist launched.' If that's wrong, how is it most likely wrong?"
+  options={[
+    "An arithmetic mistake",
+    "Correct arithmetic on the wrong set of accounts, or with the wrong definition of 'retained'",
+    "It made the data up",
+    "It isn't wrong. Agents are good at arithmetic",
+  ]}
+  explain="Agents are usually fine at the arithmetic, especially when they run code. What goes wrong is everything decided before the arithmetic: which accounts are in, how 'retained' is defined, how the groups are split, and what happens to rows with no data yet. The export doesn't carry those decisions, so the agent makes them for you, quietly."
+/>
+
+</Step>
+
+<Step>
+
+## The definition comes before the number
+
+Every metric is three decisions plus arithmetic:
+
+1. **Who's in it.** The population, and what's excluded. All new accounts, or only self-serve ones? Test accounts? Migrations?
+2. **What counts.** The definition. "Retained in week 4" means what, exactly? Active on any day in days 22–28? Measured from when?
+3. **Compared how.** The <Term id="cohort">cohort</Term> split. Before and after a date, or by which experience each account actually got? And what about accounts whose week 4 hasn't happened yet?
+
+An agent given only a CSV and a question picks the most literal reading of your question. Ask "did retention go up after Sep 14?" and you get a before-and-after split on Sep 14, whether or not that's how the change rolled out. It rarely stops to ask, and the answer looks just as finished either way.
+
+So before you look at any number, ask the agent to **state its definitions, with the row counts each choice included or excluded**, and to **show the code or commands it ran**. You don't need to read code to check a filter line like `signup_source == "self_serve"`.
+
+</Step>
+
+<Step>
+
+## Run it
+
+<AgentLab
+  id="u2-2"
+  goal="Ask the question the way it was asked, then make the agent show its definitions, and redo it to the team's standard."
+  permissions="Manual or Edit automatically. The agent will want to run a short script to do the counting, so expect a prompt for that"
+  questions={[
+    "What number did the first run give, and which of its definitions differed from the team's?",
+    "What did the corrected analysis say, and how many accounts was it based on?",
+    "What did you tell Priya about the board update?",
+  ]}
+>
+
+Start with the question as Gwen framed it.
+
+<Prompt
+  label="Prompt 1: the question as asked"
+  text={`Using usage-export.csv, did the onboarding checklist that launched on Sep 14 improve week-4 retention? Compare accounts created before and after Sep 14. Write results.md with the numbers.`}
+/>
+
+Note the headline number. Don't correct anything yet.
+
+<Prompt
+  label="Prompt 2: definitions first"
+  text={`Before any more numbers, add a table to results.md with: the population you used (which signup sources), how you defined "retained", how you split the groups, and what you did with blank values in active_days_d22_28. For each, give how many rows it included and excluded. Show the code or commands you ran.
+
+Then read everything in docs/ and list every place your choices differ from the team's definitions.`}
+/>
+
+<Prompt
+  label="Prompt 3: redo it, then write to Priya"
+  text={`Redo the analysis following docs/metric-definitions.md exactly. Show both groups with their account counts, the difference, and whether a difference that size means anything with these sample sizes.
+
+Then draft a reply to Priya in five lines or fewer: the number, the accounts behind it, what it can't tell us, and whether it should go in the board update.`}
+/>
+
+<LookFor>
+- **The before/after date split.** The checklist went to 50% of signups on Sep 14 and 100% on Sep 21, so 8 accounts in the "after" group never saw it. The `onboarding` column says who did.
+- **The wrong population.** 14 sales-assisted and migrated accounts with a full week 4 sit in the "after" group, against 6 before. They get CSM-led onboarding, never see the checklist, and retain at over 90%. Including them is most of Gwen's "10 points": all accounts split on Sep 14 gives 53.4% (31 of 58) → 63.5% (33 of 52).
+- **Blanks treated as zero.** 34 accounts created after Oct 8 don't have a week 4 yet. Counting them as "not retained" turns the result into a fall, to 38%. Neither number is right.
+- **The right answer:** self-serve accounts, complete windows, split by onboarding: old flow 50.0% (30 of 60) vs checklist 53.3% (16 of 30). That's +3 points on 30 accounts, well within noise.
+- **Did it ask?** Did the first run read `docs/` on its own, or question the before/after framing? Most runs don't. That's the habit you're building: you ask for definitions every time.
+</LookFor>
+
+</AgentLab>
+
+</Step>
+
+<Step>
+
+## What you just saw
+
+The first run wasn't sloppy. It answered the question it was given, on the data it was given, with correct arithmetic. The cohort definition was wrong because the question was, and the definition that would have fixed it was in a document nobody pointed it to.
+
+<Callout title="Ask these before you trust any number" kind="key">
+- **Who's in it, and who's excluded?** With counts.
+- **What exactly counts as the outcome?**
+- **How are the groups split,** and does that match how the change actually reached people?
+- **What happened to incomplete or missing data?**
+- **How many accounts are behind each rate?** A few points on a few dozen accounts is noise.
+</Callout>
+
+A quick sense of scale: with 60 and 30 accounts in the two groups, the true difference behind a measured 3 points could plausibly be anything from about 20 points worse to 25 points better. The honest report is "no detectable effect yet," and when you'll know more.
+
+</Step>
+
+<Step>
+
+## When to hand it to an analyst
+
+Agent-run analysis is good for exploring, a first pass, checking someone else's number, and finding the right question. Escalate to a real analyst, or at least get a second person to check the definitions, when:
+
+- **The number leaves the team.** Board updates, customer claims, anything public.
+- **It claims a cause.** "The checklist caused retention to rise" needs a design (an experiment, or a careful comparison), not a before-and-after.
+- **The samples are small or the effect is close to zero.** That's where definitions decide the answer.
+- **It sets targets or pay.** People will optimize what you report.
+
+Here, two of those apply: it's going to the board, and it implies a cause. The right move is to send Priya the corrected number with its caveats, and to recommend waiting for Theo before anything goes in the board update.
+
+</Step>
+
+<Step>
+
+<Check
+  id="u2-2.check-first-reply"
+  objective="u2.analysis"
+  question="The agent reports 'Week-4 retention: 53% → 64% after the checklist launched.' What's your first reply?"
+  options={[
+    "Great. I'll send this to Gwen.",
+    "State the population, the retained definition, the cohort split and how you handled blanks, with row counts for each, and show the code you ran.",
+    "Run it again to make sure.",
+    "Make a chart of this for the board deck.",
+  ]}
+  answer={1}
+  why={{
+    0: "You'd be sending a number whose definition you haven't seen. Here, that number was mostly sales-led accounts that never saw the checklist.",
+    2: "A rerun with the same definitions gives the same wrong answer, which feels like confirmation and isn't.",
+    3: "A chart makes the number more convincing without making it more correct.",
+  }}
+  explain="The arithmetic is rarely the problem. The choices made before it are. Asking for definitions with counts makes those choices visible, and a filter line in the code is easy to check even if you don't write code."
+/>
+
+<Check
+  id="u2-2.check-escalate"
+  objective="u2.analysis"
+  question="Which of these most needs an analyst, rather than going out straight from an agent's run?"
+  options={[
+    "A quick look at which plans new accounts picked last month, for your own planning",
+    "Counting tickets per account for a feedback synthesis",
+    "Checking whether a CSV has duplicate rows",
+    "A retention figure for the board update, presented as the effect of the checklist",
+  ]}
+  answer={3}
+  why={{
+    0: "It's for you, it's descriptive, and being a bit off won't change a decision much. A good use of an agent.",
+    1: "Simple counting with an easy check. Ask for the names behind each count and spot-check.",
+    2: "Mechanical and easy to verify. An agent is well suited to it.",
+  }}
+  explain="It's leaving the team, it claims a cause, and the sample is small. Each of those raises the cost of a quiet definition mistake. Use the agent to get a first pass, and have someone who owns the metric check it."
+/>
+
+<Check
+  id="u2-2.check-reply"
+  objective="u2.analysis"
+  question="The corrected analysis: old flow 50% (60 accounts), checklist 53% (30 accounts). What do you tell Priya?"
+  options={[
+    "No detectable effect yet: +3 points on 30 accounts is within noise. Keep a number out of the board update, and revisit when the October cohorts have their week 4.",
+    "The checklist improved retention by 3 points.",
+    "The checklist didn't work. We should roll it back.",
+    "Use the original 10-point figure, since the board likes good news.",
+  ]}
+  answer={0}
+  why={{
+    1: "It states noise as a result and implies a cause. With these sample sizes, the true effect could be well below or above zero.",
+    2: "'No detectable effect yet' isn't 'no effect.' The data can't tell those apart, so rolling back is as unsupported as celebrating.",
+    3: "That figure came from the wrong population. Knowingly reporting it to a board is a much bigger problem than a modest update.",
+  }}
+  explain="Report what the data can support, with the account counts behind it, and say when you'll know more. That's a stronger position for Priya than a number someone can take apart."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="Take this with you" kind="key">
+- Agents rarely get the arithmetic wrong. They get the **definitions** wrong, quietly.
+- Before trusting a number, get the **population, definition, cohort split and missing-data handling,** with counts.
+- **Point the agent at your definitions** (a metrics doc, a past analysis) in the brief.
+- **Escalate** when the number leaves the team, claims a cause, rests on small samples, or sets targets.
+</Callout>
+
+**Log it:** add a line to your "what AI did / what I fixed" note. What did the first run decide that you'd never have chosen?
+
+**Try it this week:** the next time anyone, a person or an agent, sends you a metric, reply with "what's the population, and what was excluded?" before you react to the number.
+
+</Step>

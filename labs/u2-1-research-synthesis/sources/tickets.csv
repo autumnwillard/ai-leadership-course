@@ -1,0 +1,21 @@
+ticket_id,opened,account,plan,summary
+T-4602,2026-09-03,Cobalt Legal,Team,Clients can only cancel from the confirmation email. They call reception to move a consultation instead.
+T-4609,2026-09-07,Summit Dental,Team,Reschedule screen shows times in UTC for patients booking from another state
+T-4615,2026-09-09,Harbor Physio,Team,Patient moved her appointment and the physio was never told. Showed up to an empty room.
+T-4621,2026-09-11,Summit Dental,Team,Same timezone problem as T-4609. Patient picked 9am and got 2pm.
+T-4630,2026-09-15,Juniper Tutoring,Starter,Moving one lesson in a weekly series moves every lesson in the series
+T-4634,2026-09-16,Oakline Salons,Team,Is there a way for clients to pick a new time themselves? Front desk spends mornings on the phone.
+T-4641,2026-09-21,Northwind Dental,Starter,Rescheduled appointment still shows at the old time in Outlook. Old slot stays blocked.
+T-4648,2026-09-24,Pinecrest Vet,Team,Pet owners want a reschedule link in the reminder text. Right now the link only cancels.
+T-4655,2026-09-28,Summit Dental,Team,Timezone issue again on the reschedule page. Third ticket about this.
+T-4660,2026-09-30,Brightpath Clinics,Business,When a patient is moved to another location the old Outlook event is not removed
+T-4668,2026-10-02,Tidewater Yoga,Starter,Can't move a single class in a recurring booking without cancelling the whole series
+T-4673,2026-10-05,Harbor Physio,Team,Please add a self-serve reschedule option. Patients cancel and then forget to rebook.
+T-4679,2026-10-08,Oakline Salons,Team,Stylist not notified when a client moves their appointment to another day
+T-4684,2026-10-12,Cobalt Legal,Team,Partners want clients to choose a new slot from the reminder email without calling us
+T-4690,2026-10-14,Maple Street Physio,Team,Cancel-and-rebook loses the intake form. Patient had to fill it in again.
+T-4697,2026-10-19,Juniper Tutoring,Starter,Parents ask for a reschedule button. Cancelling and rebooking loses their regular slot.
+T-4703,2026-10-21,Northwind Dental,Starter,Moved appointment shows twice in Outlook. Front desk double-booked.
+T-4710,2026-10-26,Pinecrest Vet,Team,Clients who cancel to reschedule often don't rebook. About 1 in 4 never comes back.
+T-4716,2026-10-28,Meridian Realty,Business,Agents want to move showings from their phone. Mobile reschedule takes six taps.
+T-4722,2026-10-30,Oakline Salons,Team,Following up on T-4634. Any update on clients rescheduling themselves?
