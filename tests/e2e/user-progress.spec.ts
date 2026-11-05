@@ -1,10 +1,19 @@
 import { readFileSync } from "node:fs";
+import { createClient } from "@libsql/client";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { parse } from "yaml";
 
-// Runs after smoke.spec.ts (files run in name order, one worker, shared test DB),
-// so it copes with lesson 1 being complete already, or not.
+// Runs after smoke.spec.ts and u1-lessons.spec.ts (files run in name order, one
+// worker, shared test DB), so it copes with lesson 1 being complete already, or not.
+// The mastery assertions need a known baseline, though: earlier specs answer checks
+// on every U1 objective, so this file starts by clearing the answer log. Mastery is
+// computed from that log on every request, so nothing else needs resetting.
+test.beforeAll(async () => {
+  const db = createClient({ url: "file:data/test.db" });
+  await db.execute("DELETE FROM attempts");
+  db.close();
+});
 
 const SHOTS = process.env.SHOT_DIR;
 const LESSON = "/m/u1-agent-craft/01-the-agent-loop-felt";

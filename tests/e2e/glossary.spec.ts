@@ -105,12 +105,14 @@ test.describe("glossary term popover", () => {
   });
 
   test("links to the full entry, which is highlighted and focused", async ({ page }) => {
+    test.slow(); // The click is the first visit to /glossary, which compiles it under `next dev`.
     await page.goto(LESSON);
     await trigger(page, "agent").click();
     await popover(page, "Agent").getByRole("link", { name: /Open in glossary/ }).click();
-    await expect(page).toHaveURL(/\/glossary#agent$/);
+    // A client-side navigation that waits on that compile: well over the default 5s on a cold cache.
+    await expect(page).toHaveURL(/\/glossary#agent$/, { timeout: 60_000 });
     const entry = page.locator("article#agent");
-    await expect(entry).toHaveAttribute("data-target", "true");
+    await expect(entry).toHaveAttribute("data-target", "true", { timeout: 60_000 });
     await expect(entry).toBeFocused();
     await expect(entry).toBeInViewport();
     await expect(entry.getByText("Linked term")).toBeVisible();
