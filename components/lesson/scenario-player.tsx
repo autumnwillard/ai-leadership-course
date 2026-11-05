@@ -33,7 +33,7 @@ import {
   type Scenario,
   type ScenarioArtifact,
   type Step,
-} from "@/lib/scenarios";
+} from "@/lib/scenarios-core";
 import { InlineText } from "./inline-text";
 
 const GRADE: Record<Grade, { label: string; Icon: typeof CircleCheck; text: string; bar: string }> = {
