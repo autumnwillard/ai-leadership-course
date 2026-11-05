@@ -1,5 +1,7 @@
 # Curriculum Research: Engineering Leadership Track
 
+> **Fact-checked 2026-11-05.** Some claims here are wrong or unverified. See [fact-check.md](fact-check.md), and cite [`content/data/facts.yaml`](../../content/data/facts.yaml) in lessons, not this file.
+
 > Status: research draft, 2026-11-04. Revised the same day to a "using AI, not building AI" direction: application-heavy, situation-based modules. Feeds SPEC.md §4 (Curriculum).
 > Sibling doc: `curriculum-product.md` (PM track). Modules marked **[shared]** are intended to be co-owned with the PM track so the learner doesn't sit through them twice.
 

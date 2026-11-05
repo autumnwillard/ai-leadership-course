@@ -1,5 +1,7 @@
 # AI Landscape & Expert Voices (Aug–Nov 2026)
 
+> **Fact-checked 2026-11-05.** Some claims here are wrong or unverified. See [fact-check.md](fact-check.md), and cite [`content/data/facts.yaml`](../../content/data/facts.yaml) in lessons, not this file.
+
 > Research date: **2026-11-04**. Scope: sources published roughly **Aug 1 – Nov 4, 2026**.
 > Course lens (per coordinator): the course is about **using** AI, not building it. Voices are ranked by how useful they are to a PM/EM who is adopting AI tools, running teams and making decisions. Researchers and lab CEOs are kept because they shape the conversation, and each entry says why they matter to someone *applying* AI.
 >

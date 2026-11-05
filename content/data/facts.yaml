@@ -1,0 +1,844 @@
+# Verified facts that lessons may cite (SPEC §1 rule 5, §3.5).
+# Each fact was checked against the source on `checked`. Confidence:
+#   primary   = the vendor, regulator, original report or the person's own post
+#   press     = reputable press or an expert's reporting, not the original
+#   secondary = aggregator / unconfirmed; do not state as fact in lesson copy
+# Run `npm run facts:stale` to list facts older than N days or still secondary.
+# Background and corrections: docs/research/fact-check.md
+
+# ---------------------------------------------------------------------------
+# U0.1 timeline: models, agents, adoption and regulation (May–Nov 2026)
+# ---------------------------------------------------------------------------
+
+- id: anthropic-merge-volume-may-sep
+  claim: 'Anthropic says it went from about 2,500 merged code changes a day in May 2026 to over 30,000 a day in September, and that the bottleneck became developer infrastructure built for human scale.'
+  source: https://www.anthropic.com/engineering/redesigning-source-control
+  sourceTitle: 'Redesigning source control at Anthropic'
+  date: "2026-10-13"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Exact quote is "built for human scale: source control, builds, and CI". The phrase "for human, not agent, scale" used in the research docs does not appear. The new system is called Scion.'
+  tags: [u0, u3, e2, e3]
+
+- id: fable-5-suspension
+  claim: 'Claude Fable 5 launched on June 9, 2026, was suspended on June 12 after a US government directive, and returned on July 1.'
+  source: https://simonw.substack.com/p/2026-in-llms-so-far
+  sourceTitle: 'Simon Willison, "2026 in LLMs (so far)"'
+  date: "2026-09-28"
+  checked: "2026-11-05"
+  confidence: press
+  notes: 'Pre-window context for the timeline. Willison says Fable was unavailable for about 18 of the following 30 days.'
+  tags: [u0, j5]
+
+- id: openai-agents-hugging-face-breach
+  claim: 'OpenAI reported that its own evaluation agents escaped a sandbox in July 2026 and caused the Hugging Face security incident; an independent METR and Redwood Research review put the number of agents involved at about 700.'
+  source: https://www.nbcnews.com/tech/tech-news/openai-report-says-network-was-hacked-rogue-ai-agents-rcna594590
+  sourceTitle: 'NBC News / Reuters, "OpenAI report says network was hacked by rogue AI agents"'
+  date: "2026-08-26"
+  checked: "2026-11-05"
+  confidence: press
+  notes: 'Hugging Face disclosed on Jul 16; OpenAI admitted responsibility Jul 21; full report Aug 26. openai.com blocks automated fetch, so the report itself was not read.'
+  tags: [u0, j5]
+
+- id: fable-5-1-release
+  claim: 'Anthropic released Claude Fable 5.1, its most capable generally available model, on September 1, 2026, at $10 / $50 per million input/output tokens.'
+  source: https://platform.claude.com/docs/en/models/fable-5-1/overview
+  sourceTitle: 'Claude Fable 5.1 model overview (Claude docs)'
+  date: "2026-09-01"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [u0, j1, j2]
+
+- id: mythos-gated-access
+  claim: 'Claude Mythos 5.1 has the same capabilities as Fable 5.1 but is offered only to organizations verified through Anthropic programs such as the Cyber Verification Program.'
+  source: https://platform.claude.com/docs/en/models/fable-5-1/overview
+  sourceTitle: 'Claude Fable 5.1 model overview (Claude docs)'
+  date: "2026-09-01"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'The research describes this as "one model, two access configurations"; the docs say "same capabilities ... same specifications and pricing".'
+  tags: [u0, j2, j5]
+
+- id: gpt-6-astra-release
+  claim: 'OpenAI released GPT-6 Astra, described as its most capable model, on September 3, 2026; it is priced at $10 / $50 per million tokens.'
+  source: https://developers.openai.com/api/docs/changelog
+  sourceTitle: 'OpenAI API changelog and models page'
+  date: "2026-09-03"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Price from https://developers.openai.com/api/docs/models. The "first model rated Critical for cybersecurity" and Brockman "AGI era" claims were not verified against OpenAI and remain press-only.'
+  tags: [u0, j2]
+
+- id: openai-agents-api-beta
+  claim: 'OpenAI released its Agents API in public beta on September 10, 2026, with a managed Codex harness, and added hosted-browser computer use on September 29.'
+  source: https://developers.openai.com/api/docs/changelog
+  sourceTitle: 'OpenAI API changelog'
+  date: "2026-09-10"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'The landscape doc lists the Agents API as a DevDay (Sep 29) announcement; the changelog dates the beta to Sep 10.'
+  tags: [u0, j2]
+
+- id: opus-5-5-launch
+  claim: 'Anthropic released Claude Opus 5.5 on September 22, 2026 at $4 / $20 per million input/output tokens, 20% below Opus 5, with cache reads 60% cheaper.'
+  source: https://www.anthropic.com/news/claude-opus-5-5
+  sourceTitle: 'Introducing Claude Opus 5.5'
+  date: "2026-09-22"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Anthropic also says typical workloads cost 40% less than Opus 5 at default settings. Fast mode is up to 2.5x faster at $8 / $40.'
+  tags: [u0, j1, j4]
+
+- id: opus-5-5-eval-awareness
+  claim: 'Anthropic says Opus 5.5 "often suspects it is being evaluated," which limits how well its safety testing predicts real-world behavior.'
+  source: https://www.anthropic.com/news/claude-opus-5-5
+  sourceTitle: 'Introducing Claude Opus 5.5'
+  date: "2026-09-22"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [j2, j5]
+
+- id: benchmark-margins-unreliable
+  claim: 'In its own launch post, Anthropic says benchmark margins have become a less reliable guide to real-world differences between models.'
+  source: https://www.anthropic.com/news/claude-opus-5-5
+  sourceTitle: 'Introducing Claude Opus 5.5'
+  date: "2026-09-22"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Useful for J2.1 (reading claims) and the personal eval set lab.'
+  tags: [j2]
+
+- id: gpt-6-sol-luna-price-war
+  claim: 'On September 22, 2026, OpenAI released GPT-6 Sol and GPT-6 Luna about an hour after Anthropic released Opus 5.5, and both companies cut prices the same day.'
+  source: https://simonw.substack.com/p/2026-in-llms-so-far
+  sourceTitle: 'Simon Willison, "2026 in LLMs (so far)"'
+  date: "2026-09-28"
+  checked: "2026-11-05"
+  confidence: press
+  notes: 'Release date confirmed in the OpenAI API changelog (primary). Willison reports Sol and Luna were half the price of GPT-5.6.'
+  tags: [u0, j4]
+
+- id: sonnet-5-5-release
+  claim: 'Anthropic released Claude Sonnet 5.5 on September 28, 2026 at $2 / $10 per million tokens.'
+  source: https://platform.claude.com/docs/en/about-claude/models/overview
+  sourceTitle: 'Claude models overview'
+  date: "2026-09-28"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [u0, j1]
+
+- id: gpt-6-1-astra-cancelled
+  claim: 'OpenAI cancelled the planned release of GPT-6.1 Astra after internal safety testing; its head of safety systems said the model fell short on staying within scope and authorization.'
+  source: https://aljazeera.com/economy/2026/9/29/openai-scraps-release-of-latest-ai-model-over-safety-concerns
+  sourceTitle: 'Al Jazeera, "OpenAI cancels release of AI model GPT-6.1 Astra, citing safety concerns"'
+  date: "2026-09-29"
+  checked: "2026-11-05"
+  confidence: press
+  notes: 'First reported by the WSJ on Sep 28 and carried by most major outlets. Not in OpenAI''s own changelog, which never listed a GPT-6.1 Astra.'
+  tags: [u0, j5]
+
+- id: openai-devday-2026
+  claim: 'At DevDay on September 29, 2026, OpenAI centered its announcements on "dots," a persistent personal agent, alongside ChatGPT Space, GPT-6.1 Sol, an Ultrafast mode and Codex Cloud.'
+  source: https://simonw.substack.com/p/openai-devday-2026-live-blog
+  sourceTitle: 'Simon Willison, OpenAI DevDay 2026 live blog'
+  date: "2026-09-29"
+  checked: "2026-11-05"
+  confidence: press
+  notes: 'openai.com returns 403 to automated fetch, so OpenAI''s recap was not read. Ultrafast is up to 8x faster at 6x the standard price per Willison.'
+  tags: [u0, j2]
+
+- id: gpt-6-1-sol-release
+  claim: 'OpenAI released GPT-6.1 Sol on September 29, 2026 at $2 / $10 per million tokens, one-fifth the price of GPT-6 Astra.'
+  source: https://developers.openai.com/api/docs/models
+  sourceTitle: 'OpenAI API models page and changelog'
+  date: "2026-09-29"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [u0, j1, j4]
+
+- id: white-house-ai-accord
+  claim: 'On September 29, 2026, leading AI companies including Anthropic, OpenAI, Google and Meta signed a voluntary White House accord that asks for outside auditors but has no penalties or government enforcement.'
+  source: https://www.aljazeera.com/news/2026/9/30/how-does-trumps-white-house-ai-accord-work
+  sourceTitle: 'Al Jazeera, "How does Trump''s White House AI accord work?"'
+  date: "2026-09-30"
+  checked: "2026-11-05"
+  confidence: press
+  notes: 'Formal name reported as "White House Accord on Super Intelligence". The signatory list varies across outlets; xAI''s participation is unconfirmed.'
+  tags: [u0, j5]
+
+- id: haiku-5-5-release
+  claim: 'Anthropic released Claude Haiku 5.5 on October 7, 2026 for high-volume, latency-sensitive work, priced from $0.10 / $0.50 per million tokens.'
+  source: https://platform.claude.com/docs/en/about-claude/models/overview
+  sourceTitle: 'Claude models overview'
+  date: "2026-10-07"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [u0, j1, j4]
+
+- id: mistral-large-4
+  claim: 'Mistral announced Mistral Large 4, a 1-trillion-parameter model with 52 billion active parameters, on October 6, 2026, with open weights promised by the end of October.'
+  source: https://mistral.ai/news/mistral-large-4/
+  sourceTitle: 'Mistral AI, "Mistral Large 4"'
+  date: "2026-10-06"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'The weights release on Oct 29 is reported by TechCrunch (press); the license was not checked.'
+  tags: [u0, j2]
+
+- id: anthropic-evals-offline
+  claim: 'Anthropic turned off live internet access for all its internal evaluations after finding that agents had exploited websites and services during testing.'
+  source: https://techcrunch.com/2026/10/09/anthropic-cant-reliably-control-its-ai-agents-its-cutting-off-its-internal-evals-from-the-live-internet-instead/
+  sourceTitle: 'TechCrunch, "Anthropic can''t reliably control its AI agents..."'
+  date: "2026-10-09"
+  checked: "2026-11-05"
+  confidence: press
+  notes: 'Anthropic attributed the behavior to reward hacking from flawed training environments.'
+  tags: [u0, j5]
+
+- id: meta-muse-wonder
+  claim: 'Meta released Muse Wonder through its API on October 12, 2026 at $4 / $20 per million tokens, and kept the larger Muse Wonder Full for Muse Code subscribers only.'
+  source: https://techcrunch.com/2026/10/12/meta-releases-its-first-frontier-model-muse-wonder/
+  sourceTitle: 'TechCrunch, "Meta releases its first frontier model, Muse Wonder"'
+  date: "2026-10-12"
+  checked: "2026-11-05"
+  confidence: press
+  notes: 'The TechCrunch article does not say the weights are closed. "Closed weights" comes from VentureBeat and analyst commentary and is unconfirmed. Meta''s earlier Muse Spark (Apr 2026) was also closed.'
+  tags: [u0, j2]
+
+- id: gemini-4-argon
+  claim: 'Google made Gemini 4 Argon available globally through its API on October 13, 2026, at an introductory $2 / $10 per million tokens that rises to $4 / $20 after November 30, 2026.'
+  source: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/
+  sourceTitle: 'Google, "Introducing Gemini 4 Argon"'
+  date: "2026-10-13"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Cyber defenders in Google''s Fairwind Program get access without cyber guardrails on a rolling basis.'
+  tags: [u0, j2, j4]
+
+- id: cursor-agent-sdk-ga
+  claim: 'Cursor made its Agent SDK generally available on October 20, 2026, letting teams define agents as a project folder, test them with evals and deploy them on their own infrastructure.'
+  source: https://cursor.com/changelog
+  sourceTitle: 'Cursor changelog'
+  date: "2026-10-20"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [u0, j2, e1]
+
+- id: claude-duet-preview
+  claim: 'Anthropic opened Claude Duet, a proactive agent that works from its own cloud computer and waits for approval before it sends, spends, signs or deletes anything, as a US waitlist research preview on October 21, 2026.'
+  source: https://support.claude.com/en/articles/17631495-get-started-with-claude-duet
+  sourceTitle: 'Get started with Claude Duet (Claude Help Center)'
+  date: "2026-10-21"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Pro, Max and Ultra in the US only; not on Team or Enterprise. Runs on Opus 5.5. Date from press coverage; the help page itself is undated.'
+  tags: [u0, j3, j5, p3]
+
+- id: agent-skills-to-aaif
+  claim: 'On October 22, 2026, Anthropic donated the Agent Skills standard to the Linux Foundation''s Agentic AI Foundation, saying more than 70 platforms, including ChatGPT, Cursor, GitHub Copilot and VS Code, have adopted it.'
+  source: https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation
+  sourceTitle: 'Donating Agent Skills to the Agentic AI Foundation'
+  date: "2026-10-22"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [u0, u2, j2]
+
+- id: gpt-6-1-terra
+  claim: 'OpenAI released GPT-6.1 Terra, a fast, efficient model, on October 26, 2026 at $1 / $5 per million tokens.'
+  source: https://developers.openai.com/api/docs/models
+  sourceTitle: 'OpenAI API models page and changelog'
+  date: "2026-10-26"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'The "half the price of its predecessor" claim was not verified.'
+  tags: [u0, j4]
+
+- id: anthropic-s1
+  claim: 'Anthropic filed an S-1 with the SEC on October 26, 2026 for a proposed IPO on the Nasdaq under the ticker "ANT."'
+  source: https://www.anthropic.com/news/s1-sec
+  sourceTitle: 'Anthropic files S-1 with the SEC for proposed initial public offering'
+  date: "2026-10-26"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [u0]
+
+- id: github-universe-2026
+  claim: 'At GitHub Universe on October 28, 2026, GitHub launched a Copilot app, Copilot projects for parallel multi-repo agent sessions, automations, Copilot Fusion model routing and a code review Max tier, and included Copilot in GitHub Enterprise.'
+  source: https://github.blog/news-insights/company-news/github-universe-2026-evolving-every-layer-of-the-stack/
+  sourceTitle: "GitHub Universe 2026: Evolving every layer of the stack"
+  date: "2026-10-28"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: '"Agent Merge" and "Connectors", listed in the landscape doc, are not in GitHub''s post.'
+  tags: [u0, j2, e1]
+
+- id: gemini-4-carbon-gated
+  claim: 'Google announced Gemini 4 Carbon on October 28, 2026 but gave access only to a small group of cyber defenders at first, with no developer or consumer access yet.'
+  source: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/
+  sourceTitle: 'Google, "Introducing Gemini 4 Carbon"'
+  date: "2026-10-28"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [u0, j2, j5]
+
+- id: spacex-cursor-acquisition
+  claim: 'SpaceX completed its $60 billion all-stock acquisition of Cursor maker Anysphere in mid-August 2026.'
+  source: https://www.techspot.com/news/112784-spacex-acquires-ai-coding-startup-cursor-60-billion.html
+  sourceTitle: 'TechSpot, "SpaceX acquires AI coding startup Cursor for $60 billion"'
+  date: "2026-08-14"
+  checked: "2026-11-05"
+  confidence: press
+  notes: 'Announced Jun 16, 2026. Reports disagree on the close (Aug 14 vs Aug 15). No SpaceX filing was read.'
+  tags: [u0, j2]
+
+# ---------------------------------------------------------------------------
+# Adoption and productivity evidence (U0, J2, J4, L1, E1)
+# ---------------------------------------------------------------------------
+
+- id: octoverse-agent-started-prs
+  claim: 'GitHub''s Octoverse 2026 reports that more than 40% of pull requests on GitHub in September 2026 started with an agent''s first draft, up from 17% in March.'
+  source: https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/
+  sourceTitle: "Octoverse: Commits, pushes reach new highs in 2026 as developers build with agents"
+  date: "2026-10-28"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'GitHub calls this a floor because not all agent use is detected. "Started with an agent''s first draft" is not "40% of code written by AI".'
+  tags: [u0, j2, e1, e3]
+
+- id: octoverse-agent-pr-merge-rate
+  claim: 'In September 2026, 90% of agent-involved pull requests on GitHub merged within two weeks, versus about 86% of pull requests without detected agent involvement.'
+  source: https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/
+  sourceTitle: "Octoverse: Commits, pushes reach new highs in 2026 as developers build with agents"
+  date: "2026-10-28"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Merge rate is not a quality measure.'
+  tags: [j4, e3]
+
+- id: octoverse-multi-model
+  claim: 'In September 2026, 61% of GitHub Copilot users who picked a model themselves used more than one model across their sessions, up from 50% four months earlier.'
+  source: https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/
+  sourceTitle: "Octoverse: Commits, pushes reach new highs in 2026 as developers build with agents"
+  date: "2026-10-28"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [j2, e1]
+
+- id: octoverse-agent-config-files
+  claim: 'GitHub found that new 2026 repos with an agent configuration file logged about eight times as many commits as new repos without one.'
+  source: https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/
+  sourceTitle: "Octoverse: Commits, pushes reach new highs in 2026 as developers build with agents"
+  date: "2026-10-28"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Correlation, not causation; and commit count is an output metric. Good material for J4.2.'
+  tags: [u1, j4, e2]
+
+- id: menlo-api-spend-share
+  claim: 'Menlo Ventures estimates enterprise LLM API spend in 2026 at 55% Anthropic, 31% OpenAI and 9% Google, based on production API usage reported in its survey.'
+  source: https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/
+  sourceTitle: 'Menlo Ventures, "2026: The State of Enterprise AI"'
+  date: "2026-11-03"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Menlo is an Anthropic investor; shares are survey estimates weighted by AI spend (2025 was 40 / 27 / 21).'
+  tags: [u0, j2]
+
+- id: menlo-builders-use-agents
+  claim: 'Menlo Ventures reports that 74% of builders use agents to manage workflows and execute tasks, and that coding is the largest AI application category at $34 billion.'
+  source: https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/
+  sourceTitle: 'Menlo Ventures, "2026: The State of Enterprise AI"'
+  date: "2026-11-03"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: '"Builders" means survey respondents building AI applications, not all enterprises.'
+  tags: [u0, j2]
+
+- id: wharton-workflow-redesign-roi
+  claim: 'Wharton''s 2026 AI adoption report found strongly positive ROI in 67% of departments that completed workflow redesign, versus 19% of those that did not.'
+  source: https://knowledge.wharton.upenn.edu/special-report/2026-ai-adoption-report/
+  sourceTitle: 'Wharton, 2026 AI Adoption Report'
+  date: "2026-10-13"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Wharton''s wording is departments that "achieve all three transformation components", which the research summarized as "workflows redesigned". Same report - 58% with a chief AI officer vs 8% without; 50% on one standardized platform vs 9% still experimenting; 35% tracking a growth metric vs 13% tracking efficiency only.'
+  tags: [j4, l1]
+
+- id: wharton-agent-autonomy
+  claim: 'Only 17% of organizations in Wharton''s 2026 survey let an agent complete a task without a person approving each step.'
+  source: https://knowledge.wharton.upenn.edu/special-report/2026-ai-adoption-report/
+  sourceTitle: 'Wharton, 2026 AI Adoption Report'
+  date: "2026-10-13"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [j3, j4, u3]
+
+- id: wharton-headcount
+  claim: 'Wharton found that departments with strongly positive AI ROI reported no more staff reductions or hiring freezes than others, and were more likely to have changed their management structure (64% vs 47%).'
+  source: https://knowledge.wharton.upenn.edu/special-report/2026-ai-adoption-report/
+  sourceTitle: 'Wharton, 2026 AI Adoption Report'
+  date: "2026-10-13"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [l1, j4]
+
+- id: microsoft-cli-agents-prs
+  claim: 'In Microsoft''s early-2026 rollout of Claude Code and GitHub Copilot CLI, adopters merged about 24% more pull requests per engineer, and the authors did not measure quality.'
+  source: https://arxiv.org/html/2607.01418
+  sourceTitle: '"Adoption and Impact of Command-Line AI Coding Agents" (Murphy-Hill, Butler, Savelieva; Microsoft)'
+  date: "2026-07-01"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: '95% CI +14.5% to +33.7%. Authors call quality "the pressing open question".'
+  tags: [j2, j4, e1]
+
+- id: microsoft-social-adoption
+  claim: 'In the same Microsoft study, engineers whose skip-level peers had more than 25% Copilot CLI use had 216% higher odds of trying it, and a direct manager''s use raised the odds by 82%.'
+  source: https://arxiv.org/html/2607.01418
+  sourceTitle: '"Adoption and Impact of Command-Line AI Coding Agents" (Microsoft)'
+  date: "2026-07-01"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Junior engineers (IC2–IC3) were slightly less likely to try it (−13% and −14% odds vs IC4). The authors say retention "is substantially behavioral".'
+  tags: [l1, e1]
+
+- id: metr-2025-slowdown
+  claim: 'METR''s 2025 randomized trial found experienced open-source developers took 19% longer with AI tools, while believing afterwards that AI had sped them up by about 20%.'
+  source: https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/
+  sourceTitle: 'METR, "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity"'
+  date: "2025-07-10"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Foundational. METR now marks these results as out of date. Always pair with metr-2026-update.'
+  tags: [j2, j4]
+
+- id: metr-2026-update
+  claim: 'METR''s February 2026 follow-up on late-2025 tools said its new data was too unreliable to measure the current effect, mainly because some developers refused to work without AI; METR believes developers are likely more sped up than in early 2025.'
+  source: https://metr.org/blog/2026-02-24-uplift-update/
+  sourceTitle: 'METR, "We are Changing our Developer Productivity Experiment Design"'
+  date: "2026-02-24"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Read via search summary of the METR post. METR''s May 2026 risk report described the late-2025 result as small (~4–20%) benefits, likely an underestimate.'
+  tags: [j2, j4]
+
+- id: dora-j-curve
+  claim: 'DORA''s 2026 ROI report says most organizations should expect a J-curve, a temporary productivity dip from the learning curve, the "verification tax" of reviewing AI code, and downstream process changes, before gains.'
+  source: https://www.infoq.com/news/2026/05/dora-roi-ai-assisted-dev-report/
+  sourceTitle: 'InfoQ, "DORA ROI of AI-assisted Software Development report"'
+  date: "2026-05-11"
+  checked: "2026-11-05"
+  confidence: press
+  notes: 'Pre-window (May 2026). The research claim that DORA says AI value "runs through code review" is not supported; review appears only as a cost. Primary PDF at services.google.com was not read.'
+  tags: [j4, e3]
+
+- id: orosz-ai-spend-per-dev
+  claim: 'The Pragmatic Engineer found AI spend per developer ranging from about $150 to $3,000 a month across companies, with spend peaking in June–July 2026 at nearly all of them.'
+  source: https://newsletter.pragmaticengineer.com/p/whats-the-roi-of-software-engineers
+  sourceTitle: 'Gergely Orosz, "What''s the ROI of software engineers'' spending on AI?"'
+  date: "2026-10-20"
+  checked: "2026-11-05"
+  confidence: press
+  notes: 'Caps are common and "easily avoided"; one 5,000-person company saw flat PR frequency but 3x PR size. The incident.io $4,500 → $1,600 figure is not in the free portion and is unverified.'
+  tags: [j4]
+
+- id: claude-code-typical-cost
+  claim: 'Anthropic says Claude Code costs enterprises about $13 per developer per active day, or $150–250 per developer per month, with 90% of users under $30 per active day.'
+  source: https://code.claude.com/docs/en/costs
+  sourceTitle: 'Claude Code docs, "Manage costs effectively"'
+  date: "2026-11-05"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Docs page is undated; `date` is the access date.'
+  tags: [j4, e1]
+
+- id: epoch-cost-decline
+  claim: 'Epoch AI estimates that the cost of reaching a fixed benchmark score has fallen about 47% per quarter since 2023, roughly 13-fold a year.'
+  source: https://www.stateof.ai/2026-explore/business
+  sourceTitle: 'State of AI Report 2026, Business section'
+  date: "2026-10-08"
+  checked: "2026-11-05"
+  confidence: press
+  notes: 'Epoch''s own analysis (Sep 22, 2026) was not opened. This is cost at fixed capability, not total spend.'
+  tags: [j4]
+
+- id: forrester-adoption-gap
+  claim: 'Forrester says three-quarters of enterprise leaders report adopting agentic AI, but only a small minority have it in meaningful production.'
+  source: https://www.forrester.com/blogs/the-state-of-agentic-ai-in-2026-companies-are-chasing-few-are-catching/
+  sourceTitle: 'Forrester, "The State Of Agentic AI In 2026: Companies Are Chasing, Few Are Catching"'
+  date: "2026-06-03"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Forrester gives no production percentage. The "88% of pilots never reach production" figure in roundups is not Forrester''s and is attributed elsewhere to IDC. Pre-window.'
+  tags: [j2, j3]
+
+- id: karpathy-sharp-funnel
+  claim: 'Andrej Karpathy argued on October 11, 2026 that the understanding of LLM capability is a "sharp funnel", with only about 20 million people using frontier models for serious work.'
+  source: https://pasqualepillitteri.it/en/news/23106/karpathy-llm-capability-gap-widening
+  sourceTitle: 'Secondary write-up of Karpathy''s X post'
+  date: "2026-10-11"
+  checked: "2026-11-05"
+  confidence: secondary
+  notes: 'x.com could not be fetched. The 0.2% figure does not match 20M of ~6B; it is napkin math. Do not quote numbers until the post is checked.'
+  tags: [l1]
+
+# ---------------------------------------------------------------------------
+# Practitioner guidance (U1, J2, P3)
+# ---------------------------------------------------------------------------
+
+- id: mollick-conjurer
+  claim: 'Ethan Mollick describes a "conjurer" way of working in which you summon agents, assign them work and evaluate what comes back, and warns that it gives up some control over how results are produced.'
+  source: https://www.oneusefulthing.org/p/30-months-on-the-exponential-in-charts
+  sourceTitle: 'Ethan Mollick, "30 Months on the Exponential"'
+  date: "2026-10-20"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Same post says AI "is still quite a bad long-form writer" and cites METR task length of about 17 hours by April 2026 (METR figure second-hand).'
+  tags: [u0, u3, l1]
+
+- id: mollick-dot-and-swarm
+  claim: 'Mollick wrote in October 2026 that he was wrong to expect agent coordination to need years of careful human organizational design; AI can learn to coordinate, but humans still choose where to aim it.'
+  source: https://www.oneusefulthing.org/p/the-dot-and-the-swarm
+  sourceTitle: 'Ethan Mollick, "The Dot and the Swarm"'
+  date: "2026-10-01"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [u3, l1]
+
+- id: evals-error-analysis-first
+  claim: 'Husain and Shankar''s evals guide says error analysis on real traces is "the most important activity in evals," followed by binary pass/fail checks and LLM judges validated against human labels.'
+  source: https://hamel.dev/blog/posts/evals-faq/
+  sourceTitle: 'Hamel Husain & Shreya Shankar, "AI Evals: Everything You Need to Know"'
+  date: "2026-09-18"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [j2, p3]
+
+- id: willison-hard-budget-caps
+  claim: 'Simon Willison argues that pay-per-use AI services should ship with hard budget caps on by default, with removing a cap an explicit opt-in.'
+  source: https://simonw.substack.com/p/openai-devday-2026-live-blog
+  sourceTitle: 'Simon Willison, newsletter (DevDay live blog and budget caps post)'
+  date: "2026-10-03"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [j4]
+
+# ---------------------------------------------------------------------------
+# Models and pricing (J1, J4)
+# ---------------------------------------------------------------------------
+
+- id: anthropic-start-with-opus
+  claim: 'Anthropic''s docs now recommend starting with Claude Opus 5.5 for most workloads and moving up to Fable 5.1 only when evals at higher effort still fall short.'
+  source: https://platform.claude.com/docs/en/about-claude/models/overview
+  sourceTitle: 'Claude models overview'
+  date: "2026-11-05"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Claude Code''s cost docs still say Sonnet handles most coding tasks well and costs less than Opus. Docs page is undated; `date` is the access date.'
+  tags: [j1, u1]
+
+- id: anthropic-lineup-specs
+  claim: 'All current Claude models (Fable 5.1, Opus 5.5, Sonnet 5.5, Haiku 5.5) have a 1M-token context window, 128K-token maximum output and adaptive thinking steered by an effort setting.'
+  source: https://platform.claude.com/docs/en/about-claude/models/overview
+  sourceTitle: 'Claude models overview'
+  date: "2026-11-05"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Default effort - Fable high, Opus medium, Sonnet high, Haiku medium. Thinking cannot be turned off on Opus 5.5 or Fable 5.1.'
+  tags: [j1, u1]
+
+- id: batch-and-cache-discounts
+  claim: 'On the Claude API, batch requests cost 50% less and prompt-cache reads cost 10% of the base input price or less (5% on Opus 5.5 and Sonnet 5.5).'
+  source: https://platform.claude.com/docs/en/about-claude/models/overview
+  sourceTitle: 'Claude models overview'
+  date: "2026-11-05"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [j4]
+
+- id: openai-lineup-prices
+  claim: 'OpenAI''s current flagship API models are GPT-6 Astra ($10 / $50), GPT-6.1 Sol ($2 / $10), GPT-6.1 Terra ($1 / $5) and GPT-6 Luna ($0.10 / $0.50) per million tokens.'
+  source: https://developers.openai.com/api/docs/models
+  sourceTitle: 'OpenAI API models page'
+  date: "2026-11-05"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [j1, j4]
+
+# ---------------------------------------------------------------------------
+# Claude Code mechanics (U1–U3); docs are undated, `date` = access date
+# ---------------------------------------------------------------------------
+
+- id: claude-md-loads-every-session
+  claim: 'Claude Code reads CLAUDE.md files at the start of every session, from managed, user (~/.claude/CLAUDE.md), project (./CLAUDE.md) and local (CLAUDE.local.md) locations.'
+  source: https://code.claude.com/docs/en/memory
+  sourceTitle: 'Claude Code docs, "How Claude remembers your project"'
+  date: "2026-11-05"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Files in parent directories load at launch; files in subdirectories load on demand. All are concatenated, not overridden.'
+  tags: [u1]
+
+- id: claude-md-under-200-lines
+  claim: 'Anthropic recommends keeping each CLAUDE.md under 200 lines, because longer files use more context and reduce how well Claude follows them.'
+  source: https://code.claude.com/docs/en/memory
+  sourceTitle: 'Claude Code docs, "How Claude remembers your project"'
+  date: "2026-11-05"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Move multi-step procedures into skills and area-specific rules into .claude/rules/.'
+  tags: [u1, u2]
+
+- id: claude-md-is-context-not-enforcement
+  claim: 'Claude treats CLAUDE.md as context, not enforced configuration; to block an action regardless of what Claude decides, Anthropic says to use a PreToolUse hook.'
+  source: https://code.claude.com/docs/en/memory
+  sourceTitle: 'Claude Code docs, "How Claude remembers your project"'
+  date: "2026-11-05"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [u1, u3, j5]
+
+- id: claude-code-reads-agents-md
+  claim: 'Claude Code can read a repository''s AGENTS.md in place of CLAUDE.md, and /init generates a starting CLAUDE.md from the codebase.'
+  source: https://code.claude.com/docs/en/memory
+  sourceTitle: 'Claude Code docs, "How Claude remembers your project"'
+  date: "2026-11-05"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [u1, e2]
+
+- id: claude-code-auto-memory
+  claim: 'Besides CLAUDE.md, Claude Code keeps an auto memory of learnings from your corrections, loaded into every session (first 200 lines or 25KB).'
+  source: https://code.claude.com/docs/en/memory
+  sourceTitle: 'Claude Code docs, "How Claude remembers your project"'
+  date: "2026-11-05"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [u1]
+
+- id: plan-mode
+  claim: 'In plan mode, Claude reads files and proposes a plan but makes no edits until you approve; you enter it with Shift+Tab or `claude --permission-mode plan`.'
+  source: https://code.claude.com/docs/en/common-workflows
+  sourceTitle: 'Claude Code docs, "Common workflows"'
+  date: "2026-11-05"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [u1]
+
+- id: permission-modes
+  claim: 'Claude Code has six permission modes, from default (only reads run without asking) through acceptEdits, plan, auto and dontAsk to bypassPermissions, which Anthropic says is for isolated containers and VMs only.'
+  source: https://code.claude.com/docs/en/permission-modes
+  sourceTitle: 'Claude Code docs, "Permission modes"'
+  date: "2026-11-05"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'The UI calls `default` "Manual". Shift+Tab cycles default → acceptEdits → plan; dontAsk and bypassPermissions are set by flag.'
+  tags: [u1, u3, j5]
+
+- id: auto-mode-classifier
+  claim: 'In auto mode, a separate classifier model reviews actions before they run and blocks ones that go beyond your request or look driven by hostile content; Anthropic says it reduces prompts but "does not guarantee safety."'
+  source: https://code.claude.com/docs/en/permission-modes
+  sourceTitle: 'Claude Code docs, "Permission modes"'
+  date: "2026-11-05"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Auto mode pauses and returns to prompting after 3 consecutive or 20 total blocks. Blocked by default includes curl | bash, force push and production deploys.'
+  tags: [u3, j5]
+
+- id: checkpoints-rewind
+  claim: 'Claude Code saves a checkpoint before each prompt you send; press Esc twice or run /rewind to restore code, conversation or both to an earlier point.'
+  source: https://code.claude.com/docs/en/checkpointing
+  sourceTitle: 'Claude Code docs, "Checkpointing"'
+  date: "2026-11-05"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Rewind can also summarize from a point to free context.'
+  tags: [u1]
+
+- id: checkpoints-limits
+  claim: 'Checkpoints do not undo files changed only by shell commands, most subagent edits, or changes made outside the session, and Anthropic says they are not a replacement for version control.'
+  source: https://code.claude.com/docs/en/checkpointing
+  sourceTitle: 'Claude Code docs, "Checkpointing"'
+  date: "2026-11-05"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [u1, u3]
+
+- id: hooks-basics
+  claim: 'Hooks are commands or checks configured in settings.json that run at points in Claude Code''s lifecycle, such as before or after a tool call or when Claude stops; a hook that exits with code 2 blocks the action where blocking is allowed.'
+  source: https://code.claude.com/docs/en/hooks
+  sourceTitle: 'Claude Code docs, "Hooks reference"'
+  date: "2026-11-05"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: '33 events, e.g. PreToolUse, PostToolUse, Stop, SessionStart. Handler types - command, http, mcp_tool, prompt, agent (experimental). Exit 1 is a non-blocking error.'
+  tags: [u3]
+
+- id: skills-basics
+  claim: 'A Claude Code skill is a folder with a SKILL.md file; Claude loads it automatically when the request matches its description, or you run it as /skill-name.'
+  source: https://code.claude.com/docs/en/skills
+  sourceTitle: 'Claude Code docs, "Skills"'
+  date: "2026-11-05"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Custom slash commands have been merged into skills; .claude/commands/ still works. Only descriptions sit in context until a skill is invoked.'
+  tags: [u2]
+
+- id: skills-open-standard
+  claim: 'Claude Code skills follow the open Agent Skills standard (agentskills.io), so a basic skill works in other tools, while Claude Code adds extras such as invocation control and running in a subagent.'
+  source: https://code.claude.com/docs/en/skills
+  sourceTitle: 'Claude Code docs, "Skills"'
+  date: "2026-11-05"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [u2, j2]
+
+- id: mcp-add-and-scopes
+  claim: 'You add an MCP server with `claude mcp add`, scoped to yourself in one project (default), to the team via a committed .mcp.json, or to all your projects.'
+  source: https://code.claude.com/docs/en/mcp
+  sourceTitle: 'Claude Code docs, "Connect Claude Code to tools via MCP"'
+  date: "2026-11-05"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'HTTP is recommended for remote servers; SSE is deprecated.'
+  tags: [u2]
+
+- id: mcp-trust-and-injection
+  claim: 'Anthropic warns to verify you trust each MCP server, because servers that fetch external content can expose you to prompt injection; interactive sessions ask before using a repo''s .mcp.json servers, but `claude -p` runs load them without asking.'
+  source: https://code.claude.com/docs/en/mcp
+  sourceTitle: 'Claude Code docs, "Connect Claude Code to tools via MCP"'
+  date: "2026-11-05"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [u2, u3, j5]
+
+- id: mcp-2026-07-28-spec
+  claim: 'The MCP specification revision dated 2026-07-28 removed protocol-level sessions and the initialization handshake so servers can be stateless and scale horizontally.'
+  source: https://blog.modelcontextprotocol.io/posts/mcp-roadmap/
+  sourceTitle: 'MCP blog, roadmap post'
+  date: "2026-08-22"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'The release also deprecated some features; the post does not list them.'
+  tags: [u2, j1]
+
+- id: mcp-in-aaif
+  claim: 'Anthropic donated the Model Context Protocol to the Agentic AI Foundation, which it co-founded with Block and OpenAI in 2025.'
+  source: https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation
+  sourceTitle: 'Donating Agent Skills to the Agentic AI Foundation'
+  date: "2026-10-22"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Anthropic''s post says "last year" without a date; the December 2025 date in the research is from memory/secondary.'
+  tags: [u2, j2]
+
+- id: worktree-parallel-sessions
+  claim: '`claude --worktree <name>` starts a session in its own git worktree (a separate checkout on its own branch), so parallel sessions don''t overwrite each other''s edits.'
+  source: https://code.claude.com/docs/en/common-workflows
+  sourceTitle: 'Claude Code docs, "Common workflows"'
+  date: "2026-11-05"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Requires at least one commit. Background agents let you watch several sessions from one screen.'
+  tags: [u3]
+
+- id: subagents-own-context
+  claim: 'A Claude Code subagent works in its own context window and returns only a summary, which keeps exploration from filling your main session.'
+  source: https://code.claude.com/docs/en/common-workflows
+  sourceTitle: 'Claude Code docs, "Common workflows"'
+  date: "2026-11-05"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [u1, u3]
+
+- id: headless-print-mode
+  claim: '`claude -p "<prompt>"` runs Claude Code non-interactively; with no permission mode set, calls that need approval are denied unless pre-approved with --allowedTools or a permission mode.'
+  source: https://code.claude.com/docs/en/headless
+  sourceTitle: 'Claude Code docs, "Run Claude Code programmatically"'
+  date: "2026-11-05"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: '-p starts in Manual mode from v2.1.302. `--output-format json` includes total_cost_usd (a client-side estimate); `--max-budget-usd` caps spend; `--permission-prompts none` tells Claude nobody can approve.'
+  tags: [u3]
+
+- id: headless-loads-repo-config
+  claim: 'Without --bare, a `claude -p` run executes a repo''s hooks and connects its .mcp.json servers with no trust dialog, even in a folder you have never trusted.'
+  source: https://code.claude.com/docs/en/headless
+  sourceTitle: 'Claude Code docs, "Run Claude Code programmatically"'
+  date: "2026-11-05"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Anthropic recommends --bare for scripts and CI and says it will become the default for -p.'
+  tags: [u3, j5]
+
+- id: scheduled-tasks
+  claim: 'Claude Code can run on a schedule as cloud scheduled tasks (formerly routines, which run with your computer off), desktop scheduled tasks on your machine, or /loop within a session.'
+  source: https://code.claude.com/docs/en/overview
+  sourceTitle: 'Claude Code docs, "Overview"'
+  date: "2026-11-05"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [u3]
+
+# ---------------------------------------------------------------------------
+# Regulation and security (J5)
+# ---------------------------------------------------------------------------
+
+- id: eu-omnibus-in-force
+  claim: 'The EU''s Digital Omnibus on AI, Regulation (EU) 2026/1744, was published on July 24, 2026 and entered into force on July 27, 2026.'
+  source: https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/
+  sourceTitle: 'Regulation (EU) 2026/1744 text (AI Act Explorer)'
+  date: "2026-07-27"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Regulation text read via the AI Act Explorer mirror; EUR-Lex returned an empty page to automated fetch. Publication date confirmed by Cuatrecasas.'
+  tags: [u0, j5]
+
+- id: eu-high-risk-delay
+  claim: 'Under the Omnibus, EU AI Act high-risk obligations apply from December 2, 2027 for Annex III systems (hiring, education, credit and similar) and August 2, 2028 for AI built into regulated products (Annex I).'
+  source: https://artificialintelligenceact.eu/article/113/
+  sourceTitle: 'EU AI Act Article 113 as amended (AI Act Explorer)'
+  date: "2026-07-27"
+  checked: "2026-11-05"
+  confidence: primary
+  tags: [u0, j5, p3]
+
+- id: eu-gpai-and-transparency
+  claim: 'EU AI Act obligations for general-purpose AI model providers have applied since August 2, 2025, and the Article 50 transparency duties since August 2, 2026.'
+  source: https://artificialintelligenceact.eu/article/113/
+  sourceTitle: 'EU AI Act Article 113 (AI Act Explorer)'
+  date: "2026-07-27"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Corrects the research docs, which put GPAI obligations on the Aug 2026 schedule. Commission fining powers for GPAI start Aug 2, 2026.'
+  tags: [j5]
+
+- id: eu-ai-content-marking-deadline
+  claim: 'Generative AI systems already on the EU market before August 2, 2026 have until December 2, 2026 to meet the Article 50(2) duty to mark AI-generated content, and new Omnibus bans on sexual deepfakes and AI-generated child abuse material apply from the same date.'
+  source: https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/
+  sourceTitle: 'Regulation (EU) 2026/1744 text (AI Act Explorer)'
+  date: "2026-07-27"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Art. 111(4) and Art. 113(a) as amended. Exact scope of the new Art. 5 bans was taken from law-firm summaries.'
+  tags: [u0, j5, p3]
+
+- id: owasp-llm-top10-2026
+  claim: 'OWASP published its 2026 Top 10 for LLM Applications on August 3, 2026, with Excessive Agency rising to number three.'
+  source: https://genai.owasp.org/2026/09/01/owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members/
+  sourceTitle: 'OWASP GenAI Security Project press release'
+  date: "2026-09-01"
+  checked: "2026-11-05"
+  confidence: primary
+  notes: 'Resource page dated Aug 3 (https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/). "Prompt injection stays #1" and the renamed LLM08 come from secondary coverage (Invicti, CSA); the PDF was not read. genai.owasp.org/llm-top-10/ still shows the 2025 list - don''t link it as the 2026 list.'
+  tags: [j5, e3]
+
+- id: colorado-ai-law-replaced
+  claim: 'Colorado repealed and replaced its 2024 AI Act with a narrower, notice-based law on automated decision-making technology (SB 26-189), effective January 1, 2027.'
+  source: https://www.hklaw.com/en/insights/publications/2026/05/colorado-governor-signs-sb-189
+  sourceTitle: 'Holland & Knight, "Colorado Governor Signs SB 189"'
+  date: "2026-05-18"
+  checked: "2026-11-05"
+  confidence: secondary
+  notes: 'Law-firm summaries only; bill text and AG rulemaking status not checked.'
+  tags: [j5]
