@@ -1,26 +1,18 @@
-import { CheckCircle2, Circle, CircleDot } from "lucide-react";
-
 export type Status = "not-started" | "started" | "completed";
 
+const STATUS = {
+  completed: { label: "Completed", cls: "text-success", icon: "glyph-circle-check" },
+  started: { label: "In progress", cls: "text-signal", icon: "glyph-circle-dot" },
+  "not-started": { label: "Not started", cls: "text-mastery-0", icon: "glyph-circle" },
+} as const;
+
+/** Lesson status marker. A CSS mask glyph, not lucide-react: /map shows one per lesson (globals.css). */
 export function LessonStatus({ status }: { status: Status }) {
-  if (status === "completed")
-    return (
-      <span className="text-success" title="Completed">
-        <CheckCircle2 aria-hidden className="size-4" />
-        <span className="sr-only">Completed</span>
-      </span>
-    );
-  if (status === "started")
-    return (
-      <span className="text-signal" title="In progress">
-        <CircleDot aria-hidden className="size-4" />
-        <span className="sr-only">In progress</span>
-      </span>
-    );
+  const { label, cls, icon } = STATUS[status];
   return (
-    <span className="text-mastery-0" title="Not started">
-      <Circle aria-hidden className="size-4" />
-      <span className="sr-only">Not started</span>
+    <span className={`${cls} flex`} title={label}>
+      <span aria-hidden className={`glyph size-4 ${icon}`} />
+      <span className="sr-only">{label}</span>
     </span>
   );
 }
