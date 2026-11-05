@@ -4,7 +4,11 @@ title: "Should this be AI? Judging proposals"
 block: judge
 hours: 1.0
 summary: ""
-objectives: []
+objectives:
+  - id: j3.ask
+    text: "Ask for the evidence a credible AI proposal needs: results on real cases by type, the cost of being wrong, and who catches errors."
+  - id: j3.scope
+    text: "Approve with conditions or scope a proposal down to where the evidence is strong, instead of a flat yes or no."
 lessons:
   - slug: 01-ai-not-ai-ai-human
     title: "AI / not AI / AI + human"
@@ -22,6 +26,7 @@ lessons:
     title: "What a credible plan contains"
     summary: "Review three proposals: approve, approve with conditions, or send back."
     minutes: 10
+    objectives: [j3.ask, j3.scope]
   - slug: 05-build-compose-or-buy
     title: "Build, compose or buy"
     summary: "→ decide using a vendor quote, an internal estimate and data constraints."

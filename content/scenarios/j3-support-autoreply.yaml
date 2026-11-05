@@ -1,0 +1,345 @@
+# Scenario: the support auto-reply pitch (J3.4 "What a credible plan contains").
+# Format: lib/scenarios.ts. Fictional company and people; all numbers are part of the story.
+id: j3-support-autoreply
+title: "The support auto-reply pitch"
+module: j3-should-this-be-ai-judging-proposals
+intro: >-
+  You run product for Larkspur, a B2B scheduling app. Your support-tools team wants to put
+  AI on the support inbox. You decide what to ask, what to approve, what to scope down and
+  what to kill. Each call moves the meters below.
+objectives: [j3.ask, j3.scope]
+
+meters:
+  - id: trust
+    label: Team trust
+    start: 50
+    better: higher
+  - id: risk
+    label: Customer risk
+    start: 30
+    better: lower
+  - id: cost
+    label: Monthly spend
+    start: 20
+    better: lower
+  - id: value
+    label: Support time saved
+    start: 0
+    better: higher
+
+start: pitch
+
+nodes:
+  pitch:
+    title: "The pitch"
+    from: "Dana · Engineering manager, Support Tools"
+    situation: |
+      Dana's team has been prototyping for two weeks. The demo was good: you watched the
+      agent read a ticket, look up the help center and write a friendly, correct reply.
+
+      Dana wants a yes this week so they can ship before the holiday rush.
+    objective: j3.ask
+    artifacts:
+      - kind: email
+        title: "Proposal: AI auto-replies for support"
+        meta:
+          From: "Dana Okafor"
+          To: "You"
+          Subject: "Proposal: AI auto-replies for support"
+        body: |
+          We want to put an AI agent on the support inbox. It reads each new ticket,
+          writes the reply and sends it.
+
+          - In our demo it answered 9 of 10 sample tickets correctly.
+          - Expected impact: auto-resolve 60% of tickets, first response from 9 hours
+            to under 2 minutes.
+          - Cost: about $1,800 a month on the workhorse tier.
+          - Plan: ship to all customers in three weeks.
+
+          Can we get a yes by Friday?
+      - kind: dashboard
+        title: "Support dashboard · last 90 days"
+        table:
+          columns: ["Ticket type", "Share", "Notes"]
+          rows:
+            - ["How-to and setup", "46%", "Mostly answered from the help center"]
+            - ["Sync bugs (Outlook, Google)", "24%", "Often need an engineer"]
+            - ["Billing and refunds", "22%", "Refunds follow a written policy"]
+            - ["Other", "8%", ""]
+            - ["All tickets", "3,900 a month", "Median first response: 9 h 10 min"]
+    choices:
+      - id: approve
+        text: "Approve it as pitched. The demo was convincing and the support queue is hurting."
+        to: launched
+        grade: poor
+        effects: { trust: 10, risk: 30, cost: 10 }
+        rationale: >-
+          The demo was 10 tickets the team picked. Nothing in the pitch says how it does on
+          real tickets, what it does when it's wrong, or who sees a bad reply before a
+          customer does. Approving on a demo hands the testing to your customers.
+      - id: ask
+        text: "Ask for evidence first: results on a few hundred real past tickets, by ticket type, graded by support leads, and what happens when a reply is wrong."
+        to: evidence
+        grade: good
+        expert: true
+        effects: { trust: -5, risk: -10 }
+        rationale: >-
+          This is the credible-plan test: a baseline, a test on real cases, and the cost of
+          being wrong. Breaking results down by ticket type matters because the mix is
+          uneven: a model that's great at how-to questions can still be bad at refunds. It
+          costs a week, and Dana's team is a little frustrated, which is fine.
+      - id: frontier
+        text: "Approve it, but on the frontier tier, so quality is as high as possible."
+        to: launched
+        grade: poor
+        effects: { trust: 10, risk: 25, cost: 30 }
+        rationale: >-
+          A bigger model doesn't answer the questions the pitch skips: how good is it on
+          real tickets, and who catches the bad replies? You've raised the bill and still
+          have no evidence. Pick the tier after you know where the errors are.
+      - id: kill
+        text: "Turn it down. Customer support is too risky for AI."
+        to: fizzled
+        grade: poor
+        effects: { trust: -25 }
+        rationale: >-
+          Saying no without asking anything is as untested as saying yes. Nearly half the
+          tickets are how-to questions answered from the help center, which is a good fit
+          for AI drafts with a human sending them. A blanket no also teaches the team not to
+          bring you ideas.
+
+  evidence:
+    title: "The numbers come back"
+    from: "Dana · Engineering manager, Support Tools"
+    situation: |
+      A week later Dana's team has run the agent on 200 real tickets from September. Two
+      support leads graded every reply as usable as-is, needs edits, or wrong.
+
+      Dana's summary: "76% usable overall. That beats the 70% we said we'd need. Can we ship?"
+    objective: j3.scope
+    artifacts:
+      - kind: dashboard
+        title: "Offline test · 200 September tickets"
+        table:
+          columns: ["Ticket type", "Usable as-is", "Wrong", "What went wrong"]
+          rows:
+            - ["How-to and setup (92)", "92%", "1%", "One outdated menu name"]
+            - ["Billing and refunds (44)", "61%", "14%", "4 replies promised refunds outside policy"]
+            - ["Sync bugs (48)", "48%", "23%", "Suggested settings that don't exist"]
+            - ["Other (16)", "56%", "12%", ""]
+            - ["All (200)", "76%", "9%", ""]
+    choices:
+      - id: ship-all
+        text: "Approve auto-send for every ticket type. 76% clears the bar the team set."
+        to: launched
+        grade: poor
+        effects: { trust: 10, risk: 25, cost: 10 }
+        rationale: >-
+          The average hides the problem. How-to is excellent; billing and sync bugs are
+          wrong one time in five or worse, and a wrong refund promise costs real money.
+          Approve per ticket type, not on the overall number.
+      - id: scope
+        text: "Approve AI drafts for how-to tickets only, with an agent reviewing each draft before it's sent. Billing and sync bugs stay fully human for now."
+        to: pilot
+        grade: good
+        expert: true
+        effects: { trust: 5, risk: -5, value: 20 }
+        rationale: >-
+          Scope down to where the evidence is strong, and keep a human between the draft and
+          the customer while you learn. That still covers nearly half of all tickets. It's
+          approve-with-conditions, not yes or no.
+      - id: perfect
+        text: "Send it back. Nothing ships until every ticket type is at 95% usable."
+        to: fizzled
+        grade: poor
+        effects: { trust: -15 }
+        rationale: >-
+          A single bar for every ticket type ignores what the test showed: how-to is ready
+          now for drafts with review. Holding it back for refund tickets wastes the part
+          that works, and the team will spend months tuning the hardest category.
+
+  launched:
+    title: "Two weeks after launch"
+    from: "Sam · Support lead"
+    situation: |
+      Auto-send went live for all tickets. First response time dropped to under two minutes.
+
+      Then Sam forwards an escalation, and says there are "a few more like this." Dana
+      proposes a fix: one extra line in the agent's instructions.
+    artifacts:
+      - kind: email
+        title: "Escalation from Brightpath Clinics"
+        meta:
+          From: "Office manager, Brightpath Clinics"
+          To: "support@larkspur.example"
+          Subject: "Re: Refund for our annual plan"
+        body: |
+          Your support reply on Tuesday said we'd get a full refund for the rest of our
+          annual plan if we cancelled this month. Now billing says that's not your policy.
+
+          We've already told our board. Which one is true?
+      - kind: diff
+        title: "Dana's proposed fix · agent instructions"
+        body: |2
+            You are Larkspur's support assistant. Answer using the help center.
+          + Never promise refunds, credits or discounts.
+            Be friendly and concise.
+    choices:
+      - id: rollback
+        text: "Turn off auto-send today. Switch to drafts that an agent reviews, for how-to tickets only, and run the real-ticket test you skipped before widening anything."
+        to: pilot
+        grade: good
+        expert: true
+        effects: { trust: -5, risk: -25, value: 10 }
+        rationale: >-
+          Stop the harm first, then fall back to a version you can measure. A human between
+          the draft and the customer catches the next bad promise. The test tells you where
+          the model is actually good before you widen it again.
+      - id: patch
+        text: "Ship Dana's one-line fix and keep auto-send on."
+        to: incident
+        grade: poor
+        effects: { trust: 5, risk: 20 }
+        rationale: >-
+          An instruction lowers the odds; it doesn't make them zero, and you have no test to
+          tell you how much it helped. The refund promise is one failure you happened to see.
+          The sync-bug replies are failing too, and nobody is reading them.
+      - id: kill-it
+        text: "Shut the whole project down."
+        to: fizzled
+        grade: ok
+        effects: { trust: -20, risk: -25, value: -10 }
+        rationale: >-
+          This stops the harm, which is the first priority. But it throws away the part that
+          probably works (how-to questions) without finding out. Rolling back to reviewed
+          drafts gets the same safety and keeps the learning.
+
+  pilot:
+    title: "Approve with conditions"
+    from: "Dana · Engineering manager, Support Tools"
+    situation: |
+      The pilot is agreed: AI drafts for how-to tickets, an agent reviews every draft before
+      it goes out. Dana asks what you want in the approval note so the team can start Monday.
+    objective: j3.ask
+    choices:
+      - id: conditions
+        text: "One owner (Dana). A weekly number: how often agents send drafts unchanged, edit them, or throw them away. A stop rule: pause if discards pass 30% or any reply shows another customer's data. Ticket data only goes to the approved vendor."
+        to: running
+        grade: good
+        expert: true
+        effects: { trust: 5, risk: -10, cost: 5, value: 10 }
+        rationale: >-
+          An owner, a measure, a stop rule and a data boundary. That's what turns "let's try
+          it" into something you can judge in a month. The edit and discard rates are cheap
+          to collect because agents already touch every draft.
+      - id: no-conditions
+        text: "No conditions needed. A human reviews every draft, so it's safe. Check in at the quarterly review."
+        to: fizzled
+        grade: poor
+        effects: { trust: 5, value: 5 }
+        rationale: >-
+          Review makes it safer, but without a measure you won't know if it's helping. Drafts
+          that need heavy edits can quietly cost agents more time than they save, and by the
+          quarterly review nobody can say whether to expand it or stop.
+      - id: ninety-nine
+        text: "Agents only see drafts once 99% of them are usable as-is in testing."
+        to: fizzled
+        grade: poor
+        effects: { trust: -15 }
+        rationale: >-
+          That bar suits auto-send, not drafts a human reviews. A draft that needs a small
+          edit still saves time. Setting the wrong bar keeps a working idea in testing
+          indefinitely.
+
+  running:
+    title: "Four weeks into the pilot"
+    from: "Dana · Engineering manager, Support Tools"
+    situation: |
+      The weekly numbers have held steady for a month. Dana's message: "This is working.
+      Let's turn on auto-send for billing next. That's where agents hate the volume."
+    objective: j3.scope
+    artifacts:
+      - kind: dashboard
+        title: "Pilot · how-to tickets, weeks 1–4"
+        table:
+          columns: ["Measure", "Before", "Pilot"]
+          rows:
+            - ["Drafts sent unchanged", "–", "64%"]
+            - ["Drafts edited, then sent", "–", "28%"]
+            - ["Drafts thrown away", "–", "8%"]
+            - ["Median handling time", "11 min", "6 min"]
+            - ["Customer satisfaction (1–5)", "4.5", "4.5"]
+            - ["Incidents", "–", "0"]
+    choices:
+      - id: billing-autosend
+        text: "Approve auto-send for billing tickets. The pilot proved the approach."
+        to: incident
+        grade: poor
+        effects: { trust: 10, risk: 30, value: 10 }
+        rationale: >-
+          The pilot proved drafts with review on how-to tickets. It says nothing about
+          billing, which tested worst for wrong answers, and nothing about auto-send. That's
+          two untested changes at once, on the tickets where mistakes cost money.
+      - id: widen-carefully
+        text: "Roll drafts with review out to every agent for how-to tickets. Run the real-ticket test on billing before deciding anything there. Keep auto-send off."
+        to: scaled
+        grade: good
+        expert: true
+        effects: { trust: 5, risk: -5, cost: 5, value: 25 }
+        rationale: >-
+          Widen what the evidence supports, and test the next step before taking it. Billing
+          might earn drafts with review later; auto-send needs a much higher bar. Dana gets
+          a clear route to yes, which keeps the team bringing you proposals.
+      - id: stop-pilot
+        text: "End the pilot. Five minutes a ticket isn't worth the spend."
+        to: fizzled
+        grade: poor
+        effects: { trust: -20, cost: -10, value: -20 }
+        rationale: >-
+          Do the arithmetic: about 1,800 how-to tickets a month (46% of 3,900) times five
+          minutes saved is roughly 150 agent hours a month, against about $1,800 of spend.
+          Small savings per task add up at volume.
+
+  incident:
+    title: "The incident"
+    situation: |
+      A month later, finance finds 31 replies that promised refunds or credits outside
+      policy. Honoring them costs more than a year of the AI spend. Legal asks who approved
+      auto-send, and on what evidence. The project is frozen while support re-reads every
+      AI reply sent so far.
+    ending:
+      rating: bad
+      debrief: >-
+        Each yes was reasonable on its own: a good demo, a good average, a quick fix. None
+        of them asked what a credible plan needs: results on real cases broken down by type,
+        the cost of being wrong, and who catches the error before the customer does. The
+        failure was in the approval, not the model.
+
+  fizzled:
+    title: "Three months later"
+    situation: |
+      Support is no better off. Response times are back to nine hours, and the support-tools
+      team has moved on. Two agents have started pasting tickets into a personal chat
+      assistant to draft replies, which nobody approved.
+    ending:
+      rating: mixed
+      debrief: >-
+        No incident, but no value either. Whether it was a blanket no, a bar nobody could
+        clear, or a pilot without a measure, the result is the same: nobody learned whether
+        the good part worked, and the need didn't go away. It went to unapproved tools.
+
+  scaled:
+    title: "One quarter later"
+    situation: |
+      Every agent uses AI drafts for how-to tickets. Handling time on those tickets has
+      roughly halved, and satisfaction is unchanged. The billing test came back mixed, so
+      billing got drafts with review for three simple ticket types only. Dana's team is
+      writing up a proposal for sync bugs, with a test plan attached.
+    ending:
+      rating: good
+      demonstrates: [j3.ask, j3.scope]
+      debrief: >-
+        You asked for evidence before approving, approved where it was strong, and attached
+        an owner, a measure and a stop rule. The team got to yes faster than a "no" would
+        have allowed, and safer than a "yes" would have. Their next proposal arrived with
+        the test plan already in it.

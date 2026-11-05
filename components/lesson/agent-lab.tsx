@@ -1,10 +1,11 @@
 import path from "node:path";
 import type { ReactNode } from "react";
-import { Cpu, FlaskConical, Gauge, ListChecks, MonitorSmartphone, ShieldCheck, Timer } from "lucide-react";
+import { Cpu, FlaskConical, Gauge, ListChecks, MonitorSmartphone, ShieldCheck, Timer, TriangleExclamationPoint } from "lucide-react";
 import { getAllLabs, getTiers, type LabMeta } from "@/lib/content";
 import { LabTag } from "@/components/course/lab-tag";
 import { CopyBlock } from "./copy-block";
 import { CheckBack } from "./check-back";
+import { InlineText } from "./inline-text";
 
 const WHERE_VALUE: Record<LabMeta["where"], string> = {
   terminal: "Terminal (Claude Code)",
@@ -36,8 +37,8 @@ export async function AgentLab({
   id: string;
   /** One-line goal under the title. */
   goal?: string;
-  /** Extra setup steps shown after the folder command. */
-  setup?: string;
+  /** Extra setup steps shown after the folder command. A string may use `backticks` for code. */
+  setup?: ReactNode;
   /** Recommended permission mode for terminal labs. */
   permissions?: string;
   questions?: string[];
@@ -110,7 +111,11 @@ export async function AgentLab({
         {(folderCmd || setup) && (
           <LabSection n={1} title="Setup">
             {folderCmd && <CopyBlock label="Setup · shell" text={folderCmd} shell />}
-            {setup && <p className="mt-2">{setup}</p>}
+            {setup && (
+              <div className="mt-2 max-w-[65ch] [&_code]:rounded-sm [&_code]:bg-surface-2 [&_code]:px-1 [&_code]:font-mono [&_code]:text-[0.9em]">
+                <InlineText>{setup}</InlineText>
+              </div>
+            )}
           </LabSection>
         )}
 
@@ -188,9 +193,26 @@ export function LookFor({ children }: { children: ReactNode }) {
         <ListChecks aria-hidden className="size-4 text-ion" />
         <span className="text-hud text-fg-secondary">What to look for</span>
       </h4>
-      <div className="max-w-[65ch] [&_li]:ml-5 [&_li]:list-disc [&_li]:marker:text-fg-muted [&_li+li]:mt-1.5">
+      <div className="max-w-[65ch] [&_li]:ml-5 [&_li]:list-disc [&_li]:marker:text-fg-muted [&_li+li]:mt-1.5 [&_li:has([data-trap])]:list-none [&_li:has([data-trap])]:rounded-md [&_li:has([data-trap])]:bg-warning-soft [&_li:has([data-trap])]:px-3 [&_li:has([data-trap])]:py-2">
         {children}
       </div>
     </div>
+  );
+}
+
+/**
+ * Marks a planted trap inside a <LookFor> list item (DESIGN §5.6): warning icon, the label
+ * "Planted trap" and a warning-tinted row, so it never relies on color alone.
+ * Use `- <Trap /> **What's wrong.** Detail` or wrap the item text: `- <Trap>text</Trap>`.
+ */
+export function Trap({ children }: { children?: ReactNode }) {
+  return (
+    <>
+      <span data-trap className="mr-2 inline-flex items-center gap-1 align-baseline text-hud text-warning">
+        <TriangleExclamationPoint aria-hidden className="size-3.5 self-center" /> Planted trap
+        <span className="sr-only">:</span>
+      </span>
+      {children}
+    </>
   );
 }

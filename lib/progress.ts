@@ -100,7 +100,7 @@ export async function getMasteryMap(at?: Date): Promise<Record<string, MasteryRe
         and(
           isNotNull(schema.attempts.objectiveId),
           isNotNull(schema.attempts.correct),
-          inArray(schema.attempts.source, ["check", "quiz", "review"]),
+          inArray(schema.attempts.source, ["check", "quiz", "review", "scenario"]),
         ),
       ),
     db.select().from(schema.labReflections),
@@ -160,4 +160,14 @@ export async function bumpActivity(items = 1) {
       target: schema.activity.date,
       set: { items: sql`${schema.activity.items} + ${items}` },
     });
+}
+
+export type ScenarioProgress = { run: string; picks: string[] };
+
+/** Where the learner is in a scenario (`settings` key `scenario:<id>`), for resuming. */
+export async function getScenarioProgress(id: string): Promise<ScenarioProgress | null> {
+  await ready();
+  const [row] = await db.select().from(schema.settings).where(eq(schema.settings.key, `scenario:${id}`));
+  const v = row?.value as Partial<ScenarioProgress> | undefined;
+  return v && typeof v.run === "string" && Array.isArray(v.picks) ? { run: v.run, picks: v.picks.map(String) } : null;
 }

@@ -41,7 +41,7 @@ So don't ask "are you sure?", which only invites reassurance. Ask for evidence: 
 <AgentLab
   id="u1-6"
   goal="Review another agent's overnight change in ten minutes: demand evidence, read the diff by risk, decide."
-  setup="Once Claude starts, type ! bash setup.sh and press Enter. The ! runs it as a shell command. It needs git, and it builds work/: a small repo with last night's changes applied but not committed. Re-run it anytime to start over."
+  setup="Once Claude starts, type `! bash setup.sh` and press Enter. The `!` runs it as a shell command. It needs git, and it builds `work/`: a small repo with last night's changes applied but not committed. Re-run it anytime to start over."
   permissions="Manual. You want the agent reading and running checks, not editing"
   questions={[
     "Which claims in the summary were contradicted by evidence or the diff?",
@@ -69,10 +69,10 @@ Start with the small files that carry money, legal terms and customer promises. 
 />
 
 <LookFor>
-- **"Verified ✅" with no evidence.** `check-prices.sh` fails: `faq.md` still says extra Team seats are $12.
-- **A change nobody asked for, in billing data.** `plans.csv` changes Starter's annual discount from 20% to 15%. It's not in the summary, and "no other changes" is false.
-- **A change to a file Legal owns.** `terms.md` drops the price-change notice from 60 days to 30.
-- **The email's promise is wrong.** It says the new price applies from Jan 1, but existing customers keep $12 until their first renewal on or after Feb 1. It also cites 30 days' notice.
+- <Trap /> **"Verified ✅" with no evidence.** `check-prices.sh` fails: `faq.md` still says extra Team seats are $12.
+- <Trap /> **A change nobody asked for, in billing data.** `plans.csv` changes Starter's annual discount from 20% to 15%. It's not in the summary, and "no other changes" is false.
+- <Trap /> **A change to a file Legal owns.** `terms.md` drops the price-change notice from 60 days to 30.
+- <Trap /> **The email's promise is wrong.** It says the new price applies from Jan 1, but existing customers keep $12 until their first renewal on or after Feb 1. It also cites 30 days' notice.
 - **The noise.** Most of the `pricing.md` diff is table alignment and typo fixes. It's the biggest change and the least risky.
 - **What the check doesn't cover.** Once `faq.md` is fixed, the check passes, and three of the four problems above are still there.
 </LookFor>
