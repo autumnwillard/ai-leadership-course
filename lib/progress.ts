@@ -15,11 +15,12 @@ async function ready() {
 
 const today = () => new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD, local time
 
-export async function getLessonProgressMap() {
+/** Every lesson's progress by lesson key. Cached per request: the course map reads it once per module. */
+export const getLessonProgressMap = cache(async () => {
   await ready();
   const rows = await db.select().from(schema.lessonProgress);
   return Object.fromEntries(rows.map((r) => [r.lessonKey, r]));
-}
+});
 
 export async function getLessonProgress(lessonKey: string) {
   await ready();

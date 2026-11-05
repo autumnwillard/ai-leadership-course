@@ -18,7 +18,7 @@ export default async function LabsPage() {
         {labs.length} hands-on labs you run in your own agent. Each lab card says where to run it, and calls out
         model tier and effort only when they matter.
       </p>
-      <Suspense fallback={<LabList labs={labs} done={new Set()} />}>
+      <Suspense fallback={<div aria-hidden className="chamfer mt-8" style={{ height: `${labs.length * 3}rem` }} />}>
         <LabListWithProgress labs={labs} />
       </Suspense>
     </div>

@@ -43,7 +43,7 @@ export default async function MapPage() {
                       <DiagnosticBadge moduleId={m.id} />
                     </Suspense>
                   </p>
-                  <Suspense fallback={<LessonList module={m} progress={{}} />}>
+                  <Suspense fallback={<ListSkeleton rows={m.lessons.length} />}>
                     <LessonListWithProgress module={m} />
                   </Suspense>
                 </article>
@@ -56,6 +56,22 @@ export default async function MapPage() {
   );
 }
 
+/**
+ * Holds the lesson list's place in the static shell until progress streams in. One element
+ * instead of a second full list, which kept /map's render and HTML twice as heavy.
+ */
+function ListSkeleton({ rows }: { rows: number }) {
+  // Each row is min-h-9 (2.25rem) with space-y-0.5 (0.125rem) between rows.
+  return (
+    <div
+      aria-hidden
+      className="rounded-md bg-surface-2"
+      style={{ height: `calc(${rows} * 2.25rem + ${Math.max(rows - 1, 0)} * 0.125rem)` }}
+    />
+  );
+}
+
+/** Every module's list awaits the same per-request progress read (`getLessonProgressMap` is cached). */
 async function LessonListWithProgress({ module }: { module: Parameters<typeof LessonList>[0]["module"] }) {
   const progress = await getLessonProgressMap();
   return <LessonList module={module} progress={progress} />;
