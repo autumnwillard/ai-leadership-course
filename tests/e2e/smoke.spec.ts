@@ -58,6 +58,7 @@ for (const theme of ["dark", "light"] as const) {
 test("a lesson can be completed end to end, and progress persists", async ({
   page,
 }) => {
+  test.setTimeout(60_000); // several cold page compiles under `next dev`
   const theme = "dark";
   await setTheme(page, theme);
   await page.goto("/m/u1-agent-craft/01-the-agent-loop-felt");

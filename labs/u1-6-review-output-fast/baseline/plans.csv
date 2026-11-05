@@ -1,0 +1,4 @@
+plan,price_per_seat_month_usd,annual_discount_pct,max_seats
+Starter,8,20,5
+Team,12,20,50
+Business,24,20,unlimited

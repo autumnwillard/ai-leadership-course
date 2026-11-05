@@ -1,0 +1,9 @@
+# Lab U1.6: Review output fast
+
+This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
+
+- "Larkspur" is a B2B scheduling app that is raising its Team plan price.
+- `work/` is its own small git repository (created by `setup.sh`). It holds the pricing pages, with another agent's overnight changes applied but not committed. Run git commands against it with `git -C work …`.
+- `work/change-request.md` is what was asked for. `agent-summary.md` is what the overnight agent says it did.
+- `baseline/` and `agent-run/` are the lab's source files. Don't edit them.
+- Only read and write files inside this folder.

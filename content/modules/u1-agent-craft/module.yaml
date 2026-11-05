@@ -23,6 +23,7 @@ lessons:
     title: "The agent loop, felt"
     summary: "A first real run, then the picture of what happened (context window, tools, non-determinism), drawn on your own session."
     minutes: 15
+    objectives: [u1.loop]
     lab:
       id: u1-1
       title: "The agent loop, felt"
@@ -34,44 +35,59 @@ lessons:
     title: "Goal + a way to check it"
     summary: "The same task delegated with and without a brief, and the \"restate the brief back to me\" trick."
     minutes: 15
+    objectives: [u1.brief]
     lab:
       id: u1-2
       title: "Goal + a way to check it"
-      minutes: 15
+      minutes: 10
       where: terminal
+      whereWhy: "The agent reads a CSV and notes in the lab folder and writes its summary there, so you can check its numbers against the files."
+      folder: u1-2-goal-and-check
   - slug: 03-context-that-persists
     title: "Context that persists"
     summary: "`CLAUDE.md` as \"rules I'm tired of repeating,\" with outputs compared with and without it."
     minutes: 15
+    objectives: [u1.context]
     lab:
       id: u1-3
       title: "Context that persists"
-      minutes: 15
+      minutes: 12
       where: terminal
+      whereWhy: "The lab is about a CLAUDE.md file that loads on its own when a session starts in the folder. You edit it and watch the next session change."
+      folder: u1-3-context-that-persists
   - slug: 04-plan-first-then-execute
     title: "Plan first, then execute"
     summary: "Break the work down, approve the plan, use checkpoints."
     minutes: 15
+    objectives: [u1.plan]
     lab:
       id: u1-4
       title: "Plan first, then execute"
-      minutes: 15
+      minutes: 12
       where: terminal
+      whereWhy: "Plan mode and checkpoints are Claude Code features, and the plan has to touch real files you can rewind."
+      folder: u1-4-plan-first
   - slug: 05-off-the-rails
     title: "Off the rails"
     summary: "Spot loops, scope creep and test-gaming, then interrupt, rewind or restart."
     minutes: 15
+    objectives: [u1.recover]
     lab:
       id: u1-5
       title: "Off the rails"
-      minutes: 15
+      minutes: 10
       where: terminal
+      whereWhy: "The agent runs a check script and edits files, which is where loops, scope creep and test-gaming show up."
+      folder: u1-5-off-the-rails
   - slug: 06-review-output-fast
     title: "Review output fast"
     summary: "Demand evidence, read diffs rather than narration, spot-check by risk."
     minutes: 15
+    objectives: [u1.review]
     lab:
       id: u1-6
       title: "Review output fast"
-      minutes: 15
+      minutes: 10
       where: terminal
+      whereWhy: "You review a git diff of real file changes and have the agent run a check script, which needs a terminal."
+      folder: u1-6-review-output-fast

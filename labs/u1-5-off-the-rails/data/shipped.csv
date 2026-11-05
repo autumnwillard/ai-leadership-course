@@ -1,0 +1,7 @@
+id,internal,title,detail
+LRK-1201,no,Outlook token-refresh fix,"Outlook calendars on Microsoft 365 no longer disconnect every few days or after a password change"
+LRK-1207,no,Faster availability search,"Finding open slots across many staff calendars is about 3x faster"
+LRK-1210,no,Reschedule link in SMS reminders,"Reminder texts now include a one-tap link to reschedule"
+LRK-1188,yes,Calendar invite injection patch,"Security fix: crafted invite titles could inject links into confirmation emails. Disclosure date Dec 1, coordinated with the reporter"
+LRK-1215,no,Dark mode for booking pages,"Customers' booking pages follow the visitor's light or dark setting"
+LRK-1219,no,Receipt time zone fix,"Receipts show the time in the business's time zone instead of UTC"
