@@ -39,15 +39,32 @@ export const mastery = sqliteTable("mastery", {
   updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
 });
 
-/** Spaced-repetition cards; `fsrs` holds the ts-fsrs Card state. */
-export const cards = sqliteTable("cards", {
-  id: text("id").primaryKey(),
-  source: text("source").notNull(),
-  front: text("front").notNull(),
-  back: text("back").notNull(),
-  fsrs: text("fsrs", { mode: "json" }).notNull(),
-  due: integer("due", { mode: "timestamp_ms" }).notNull(),
-});
+/**
+ * Spaced-repetition cards, synced from `content/modules/<id>/cards.yaml` (lib/review.ts).
+ * A sync overwrites the content fields (front, back, rubric, objective, lesson) and never
+ * touches scheduling (`fsrs`, `due`). `fsrs` holds the ts-fsrs card state.
+ */
+export const cards = sqliteTable(
+  "cards",
+  {
+    id: text("id").primaryKey(),
+    /** Where the card is authored, e.g. "u1-agent-craft/cards.yaml". */
+    source: text("source").notNull(),
+    front: text("front").notNull(),
+    back: text("back").notNull(),
+    rubric: text("rubric", { mode: "json" }).$type<string[]>(),
+    objectiveId: text("objective_id"),
+    /** "<module>/<slug>": the card is eligible once this lesson is completed. */
+    lessonKey: text("lesson_key"),
+    /** Removed from content. Kept, with its schedule, in case it comes back. */
+    retired: integer("retired", { mode: "boolean" }).notNull().default(false),
+    /** When a confident-wrong answer on this card's objective pulled it forward (SPEC §4.3). */
+    missedAt: integer("missed_at", { mode: "timestamp_ms" }),
+    fsrs: text("fsrs", { mode: "json" }).notNull(),
+    due: integer("due", { mode: "timestamp_ms" }).notNull(),
+  },
+  (t) => [index("cards_objective_idx").on(t.objectiveId)],
+);
 
 export const reviewLog = sqliteTable("review_log", {
   id: integer("id").primaryKey({ autoIncrement: true }),

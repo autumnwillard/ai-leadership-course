@@ -15,6 +15,13 @@
       "when": 1793888525533,
       "tag": "0001_attempts_indexes",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1793899205423,
+      "tag": "0002_faulty_vengeance",
+      "breakpoints": true
     }
   ]
 }

@@ -20,6 +20,7 @@ The app never calls an AI model. Agent labs give instructions to run in your own
 - `content/course.yaml`: block and module order.
 - `content/modules/<module>/module.yaml`: module metadata, objectives, lessons, and lab metadata (where, model tier, effort, folder).
 - `content/modules/<module>/<lesson-slug>.mdx`: lesson body. Split into revealable steps with `<Step>`. Components: `<Predict>`, `<Check>`, `<Callout>`, `<AgentLab id>` with `<Prompt>` and `<LookFor>`.
+- `content/modules/<module>/cards.yaml`: review cards (format in `lib/content.ts`, `CardsMeta`). Each card is a situation with a model answer and a short rubric, mapped to one objective and one lesson; it joins the review queue once that lesson is completed. Keep ids stable: edits to the text keep the card's schedule, a new id starts it over, and a removed card is retired.
 - `content/data/models.yaml`: model tiers. Lessons name tiers, never specific models.
 
 Lessons without an `.mdx` file show as "Not written yet."

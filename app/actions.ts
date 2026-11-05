@@ -8,6 +8,8 @@ import { getQuiz } from "@/lib/content";
 import { gradeQuestion, type QuizAnswer } from "@/lib/quiz";
 import { getScenario } from "@/lib/scenario-loader";
 import { replay, scoreRun } from "@/lib/scenarios";
+import { applyReview, noteConfidentMiss } from "@/lib/review";
+import type { Grade } from "@/lib/srs";
 
 export async function saveLessonStep(lessonKey: string, step: number, completed: boolean) {
   await dbReady();
@@ -50,6 +52,7 @@ export async function recordAttempt(input: {
 }) {
   await dbReady();
   await db.insert(schema.attempts).values({ ...input, at: new Date() });
+  await noteConfidentMiss(input); // wrong + "Sure" pulls that objective's review cards forward
   await bumpActivity();
   refresh();
 }
@@ -77,9 +80,19 @@ export async function recordQuizAnswer(input: {
     answer: { run: input.run, value: input.value },
     at: new Date(),
   });
+  await noteConfidentMiss({ objectiveId: q.objective, correct, confidence: input.confidence });
   await bumpActivity();
   refresh();
   return { correct };
+}
+
+/** Self-grade for a review card: FSRS reschedules it, and it counts as a `review` attempt. */
+export async function gradeReview(input: { cardId: string; grade: Grade }) {
+  if (![1, 2, 3, 4].includes(input.grade)) throw new Error(`Invalid grade ${input.grade}`);
+  const result = await applyReview(input.cardId, input.grade);
+  await bumpActivity();
+  refresh();
+  return result;
 }
 
 export async function saveLabReflection(input: {

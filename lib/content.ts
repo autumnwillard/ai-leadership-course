@@ -115,6 +115,25 @@ const QuizMeta = z.object({
   questions: z.array(QuizQuestion).min(1),
 });
 
+/** Review cards (SPEC §4.4): situational prompts, self-graded against a model answer. */
+const CardsMeta = z.object({
+  cards: z.array(
+    z.object({
+      /** Stable id; the card's schedule is keyed on it. */
+      id: z.string().regex(/^[a-z0-9][a-z0-9.-]*$/, "use lowercase letters, digits, dots and dashes"),
+      /** Lesson slug in this module. The card is reviewable once that lesson is completed. */
+      lesson: z.string(),
+      objective: z.string(),
+      prompt: z.string(),
+      answer: z.string(),
+      /** What a good answer includes, for self-grading. */
+      rubric: z.array(z.string()).min(1).max(5),
+    }),
+  ),
+});
+
+export type ReviewCardContent = z.infer<typeof CardsMeta>["cards"][number] & { moduleId: string };
+
 export type QuizQuestion = z.infer<typeof QuizQuestion>;
 export type Quiz = z.infer<typeof QuizMeta>;
 export type LabMeta = z.infer<typeof LabMeta>;
@@ -199,6 +218,29 @@ export async function getQuizModuleIds() {
   const ids = course.blocks.flatMap((b) => b.modules);
   const quizzes = await Promise.all(ids.map((id) => getQuiz(id)));
   return ids.filter((_, i) => quizzes[i]);
+}
+
+/** Every review card in the course, from `content/modules/<id>/cards.yaml`, validated. */
+export async function getAllCards(): Promise<ReviewCardContent[]> {
+  "use cache";
+  const course = await getCourse();
+  const out: ReviewCardContent[] = [];
+  const seen = new Set<string>();
+  for (const id of course.blocks.flatMap((b) => b.modules)) {
+    const rel = `modules/${id}/cards.yaml`;
+    if (!existsSync(path.join(CONTENT_DIR, rel))) continue;
+    const mod = course.moduleMap[id];
+    const objectives = new Set(mod.objectives.map((o) => o.id));
+    const lessons = new Set(mod.lessons.map((l) => l.slug));
+    for (const c of (await readYaml(rel, CardsMeta)).cards) {
+      if (!objectives.has(c.objective)) throw new Error(`content/${rel}: card "${c.id}" uses unknown objective "${c.objective}"`);
+      if (!lessons.has(c.lesson)) throw new Error(`content/${rel}: card "${c.id}" uses unknown lesson "${c.lesson}"`);
+      if (seen.has(c.id)) throw new Error(`content/${rel}: duplicate card id "${c.id}"`);
+      seen.add(c.id);
+      out.push({ ...c, moduleId: id });
+    }
+  }
+  return out;
 }
 
 export async function getTiers() {

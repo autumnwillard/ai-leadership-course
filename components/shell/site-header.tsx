@@ -3,6 +3,13 @@ import Link from "next/link";
 import { Settings } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
 import { MainNav } from "./main-nav";
+import { getReviewSummary } from "@/lib/review";
+
+/** The nav with the "cards due" count on Review. Reads the DB, so it streams in. */
+async function MainNavWithReviews() {
+  const { due } = await getReviewSummary();
+  return <MainNav reviewsDue={due} />;
+}
 
 export function SiteHeader() {
   return (
@@ -15,7 +22,7 @@ export function SiteHeader() {
           AI Leadership
         </Link>
         <Suspense fallback={<MainNav pathname={null} />}>
-          <MainNav />
+          <MainNavWithReviews />
         </Suspense>
         <div className="ml-auto flex items-center gap-1">
           <ThemeToggle />
