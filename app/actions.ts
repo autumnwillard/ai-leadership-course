@@ -1,11 +1,13 @@
 "use server";
 
 import { refresh } from "next/cache";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { db, dbReady, schema } from "@/lib/db";
 import { bumpActivity } from "@/lib/progress";
 import { getQuiz } from "@/lib/content";
 import { gradeQuestion, type QuizAnswer } from "@/lib/quiz";
+import { getScenario } from "@/lib/scenario-loader";
+import { replay, scoreRun } from "@/lib/scenarios";
 
 export async function saveLessonStep(lessonKey: string, step: number, completed: boolean) {
   await dbReady();
@@ -89,4 +91,45 @@ export async function saveLabReflection(input: {
   await db.insert(schema.labReflections).values({ ...input, at: new Date() });
   await bumpActivity();
   refresh();
+}
+
+/** Saves where the learner is in a scenario so it can be resumed. An empty path restarts it. */
+export async function saveScenarioProgress(input: { scenarioId: string; run: string; picks: string[] }) {
+  const { scenario } = await getScenario(input.scenarioId);
+  const picks = replay(scenario, input.picks).picks;
+  await dbReady();
+  const key = `scenario:${scenario.id}`;
+  const value = { run: input.run, picks };
+  await db.insert(schema.settings).values({ key, value }).onConflictDoUpdate({ target: schema.settings.key, set: { value } });
+}
+
+/**
+ * Scores a finished scenario run on the server (content is the source of truth) and records
+ * one attempt per scenario objective (rule: `scoreRun` in lib/scenarios.ts).
+ */
+export async function finishScenario(input: { scenarioId: string; run: string; picks: string[] }) {
+  const { scenario } = await getScenario(input.scenarioId);
+  const score = scoreRun(scenario, input.picks);
+  if (!score) throw new Error(`Scenario ${input.scenarioId}: the path doesn't reach an ending`);
+  await saveScenarioProgress(input);
+  // One record per run, even if the finish is sent twice.
+  const prior = await db
+    .select({ answer: schema.attempts.answer })
+    .from(schema.attempts)
+    .where(and(eq(schema.attempts.itemId, scenario.id), eq(schema.attempts.source, "scenario")));
+  if (prior.some((r) => (r.answer as { run?: string } | null)?.run === input.run)) return score;
+  const at = new Date();
+  await db.insert(schema.attempts).values(
+    score.objectives.map((o) => ({
+      itemId: scenario.id,
+      objectiveId: o.objective,
+      source: "scenario" as const,
+      correct: o.correct,
+      answer: { run: input.run, picks: input.picks, ending: score.ending },
+      at,
+    })),
+  );
+  await bumpActivity();
+  refresh();
+  return score;
 }

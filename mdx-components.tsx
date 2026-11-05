@@ -3,7 +3,9 @@ import type { MDXComponents } from "mdx/types";
 import { Step } from "@/components/lesson/step";
 import { Check } from "@/components/lesson/check";
 import { Callout } from "@/components/lesson/callout";
-import { AgentLab, Prompt, LookFor } from "@/components/lesson/agent-lab";
+import { AgentLab, Prompt, LookFor, Trap } from "@/components/lesson/agent-lab";
+import { Compare, Side } from "@/components/lesson/compare";
+import { Scenario } from "@/components/lesson/scenario";
 import { Term } from "@/components/glossary/term";
 
 const components: MDXComponents = {
@@ -14,6 +16,10 @@ const components: MDXComponents = {
   AgentLab,
   Prompt,
   LookFor,
+  Trap,
+  Compare,
+  Side,
+  Scenario,
   Term,
 };
 

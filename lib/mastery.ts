@@ -29,7 +29,7 @@ export type Level = 0 | 1 | 2 | 3 | 4;
 export type LevelName = (typeof LEVELS)[Level];
 
 export type Confidence = "guess" | "unsure" | "sure";
-export type EvidenceSource = "check" | "quiz" | "lab" | "review";
+export type EvidenceSource = "check" | "quiz" | "lab" | "review" | "scenario";
 
 export type Evidence = {
   at: Date;
@@ -57,7 +57,7 @@ export type MasteryResult = {
 
 export const MASTERY_RULES = {
   /** How much each source counts, in quiz-answer units. */
-  sourceWeight: { quiz: 1, review: 1, check: 0.75, lab: 0.5 } satisfies Record<EvidenceSource, number>,
+  sourceWeight: { quiz: 1, review: 1, scenario: 1, check: 0.75, lab: 0.5 } satisfies Record<EvidenceSource, number>,
   /** Credit for a correct answer by confidence. */
   correctCredit: { guess: 0.5, unsure: 0.9, sure: 1 } satisfies Record<Confidence, number>,
   /** Denominator multiplier for a wrong answer by confidence. */
