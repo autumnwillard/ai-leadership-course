@@ -46,6 +46,8 @@ export function GameMenu({
     sel.style.transform = `translate(${r.left - n.left}px, ${r.top - n.top}px)`;
     sel.style.width = `${r.width}px`;
     sel.style.height = `${r.height}px`;
+    // Slide only after the first placement, so the bracket doesn't grow in from nothing.
+    if (!sel.dataset.placed) requestAnimationFrame(() => (sel.dataset.placed = ""));
   }, [active]);
 
   useLayoutEffect(place, [place]);

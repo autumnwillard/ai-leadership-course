@@ -28,11 +28,18 @@ describe("wave", () => {
     expect(w.peaks[1]![1]).toBeLessThan(w.peaks[0]![1]); // y grows downward
   });
 
-  it("is one path the rider can follow, and today sits part-way along it", () => {
-    expect(w.d.startsWith("M")).toBe(true);
+  it("ends the trace at today and leaves the rest of the week as a dashed future", () => {
     expect(w.d.split("L")).toHaveLength(w.points.length);
-    expect(w.todayAt).toBeGreaterThan(0.4);
-    expect(w.todayAt).toBeLessThan(0.9);
+    expect(w.points.at(-1)![0]).toBeCloseTo(w.xs[3] + 12); // the end of Thursday's spike
+    expect(w.future).toBe(`M${w.points.at(-1)![0]} 78L296 78`);
+  });
+
+  it("gives the rider a prefix of the trace that rests on today's peak", () => {
+    expect(w.d.startsWith(w.rider)).toBe(true);
+    const tip = w.rider.split("L").at(-1);
+    expect(tip).toBe(`${w.peaks[3]![0]} ${Math.round(w.peaks[3]![1] * 100) / 100}`);
+    expect(w.todayAt).toBeGreaterThan(0.6);
+    expect(w.todayAt).toBeLessThan(1);
   });
 
   it("describes the week in words", () => {

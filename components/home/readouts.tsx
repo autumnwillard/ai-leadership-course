@@ -103,16 +103,32 @@ function Continue({ m }: { m: HomeModel }) {
         <span className="num">{n.code}</span> {n.title}
       </p>
       <p>{n.summary}</p>
+      {n.started && (
+        <div className="read-steps" aria-hidden="true">
+          {Array.from({ length: n.steps }, (_, i) => (
+            <i key={i} className={i + 1 < n.step ? "on" : i + 1 === n.step ? "now" : undefined} />
+          ))}
+        </div>
+      )}
       <div className="read-row">
         <span>
-          {n.moduleCode} {n.moduleTitle}
+          {n.started ? (
+            <>
+              Step <span className="num">{n.step}</span> of <span className="num">{n.steps}</span>
+            </>
+          ) : (
+            <>
+              {n.moduleCode} {n.moduleTitle}
+            </>
+          )}
         </span>
-        <span className="num">~{n.minutes} min</span>
+        <span className="num">{n.started ? `~${n.minutesLeft} min left` : `~${n.minutes} min`}</span>
       </div>
       {n.lab && (
-        <div className="read-row">
-          <LabTag where={n.lab.where} />
-          <span>agent lab</span>
+        <div className="read-row read-lab">
+          <span>
+            Agent lab · <LabTag where={n.lab.where} />
+          </span>
         </div>
       )}
       <Go href={n.href}>{m.state === "new" ? "Begin" : n.started ? "Resume" : "Start"}</Go>
@@ -237,7 +253,7 @@ export function readouts(m: HomeModel): Record<string, ReactNode> {
           {m.focus?.quiz
             ? `${m.focus.code} quiz ${m.focus.quiz.correct}/${m.focus.quiz.answered}${m.focus.quiz.passed ? ", passed" : ""}. `
             : ""}
-          Rhythm this week: {m.rhythm.active} of {m.rhythm.goal} sessions.
+          Rhythm this week: {m.rhythm.active} of {m.rhythm.goal} active days.
         </p>
         <DiagnosticLine d={m.diagnostic} />
         <Go href="#deck" solid={false}>

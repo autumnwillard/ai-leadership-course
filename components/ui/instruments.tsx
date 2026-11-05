@@ -76,15 +76,18 @@ export function SummaryRing({ levels, value, unit, label }: { levels: Level[]; v
 export function Waveform({ days, id = "wave" }: { days: RhythmDay[]; id?: string }) {
   const w = wave(days);
   const todayIdx = days.findIndex((d) => d.today);
-  const style = { "--wave-path": `path("${w.d}")`, "--today-at": `${(w.todayAt * 100).toFixed(2)}%` } as CSSProperties;
+  // The rider's path is the trace up to today's resting point, so it ends (and rests) on today.
+  const style = { "--wave-path": `path("${w.rider}")`, "--today-at": "100%" } as CSSProperties;
+  const last = w.points[w.points.length - 1];
   return (
     <svg className="wave" viewBox={`0 0 ${w.width} ${w.height}`} role="img" aria-labelledby={`${id}-t`}>
       <title id={`${id}-t`}>{describeWeek(days)}</title>
       <g aria-hidden="true">
         <line className="base" x1="4" y1={w.baseline} x2={w.width - 4} y2={w.baseline} />
         {todayIdx >= 0 && <line className="today" x1={w.xs[todayIdx]} y1="12" x2={w.xs[todayIdx]} y2={w.baseline + 12} />}
-        <path className="area" d={`${w.d}L${w.width - 4} ${w.height - 20}L4 ${w.height - 20}Z`} />
+        <path className="area" d={`${w.d}L${last[0]} ${w.height - 20}L4 ${w.height - 20}Z`} />
         <path className="tr" d={w.d} />
+        {w.future && <path className="fut" d={w.future} />}
         {days.map((d, i) => (
           <g key={d.date}>
             <text className={`dl${d.today ? " td" : ""}`} x={w.xs[i]} y={w.height - 4} textAnchor="middle">

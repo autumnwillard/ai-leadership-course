@@ -1,6 +1,8 @@
 import "server-only";
 import { cache } from "react";
 import { connection } from "next/server";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { getAllLessons, getCourse, getQuiz, lessonKey, type LabMeta } from "./content";
 import { getGlossary } from "./glossary";
 import { layoutBrain, type BrainLayout } from "./brain-layout";
@@ -42,8 +44,8 @@ export type HomeModel = {
   state: "new" | "active" | "module-done" | "course-done";
   total: number;
   done: number;
-  /** The lesson Continue opens, and whether it was already started. */
-  next: (HomeLesson & { started: boolean }) | null;
+  /** The lesson Continue opens, whether it was started, and where in it the learner is. */
+  next: (HomeLesson & { started: boolean; step: number; steps: number; minutesLeft: number }) | null;
   /** Set when the learner just finished every lesson of a module. */
   finished?: { code: string; title: string; href: string; quizHref?: string; quizPassed: boolean };
   blocks: { id: string; title: string; done: number; total: number }[];
@@ -84,6 +86,17 @@ export const objectiveName = (id: string) => {
   const s = id.split(".").pop() ?? id;
   return NAME_FIXES[s] ?? s.charAt(0).toUpperCase() + s.slice(1).replace(/-/g, " ");
 };
+
+/** How many steps a lesson has: its top-level <Step> blocks (lib/split-steps.tsx splits the same way). */
+async function stepCount(moduleId: string, slug: string): Promise<number> {
+  "use cache";
+  try {
+    const src = await readFile(path.join(process.cwd(), "content", "modules", moduleId, `${slug}.mdx`), "utf8");
+    return Math.max(1, (src.match(/^<Step\b/gm) ?? []).length);
+  } catch {
+    return 1;
+  }
+}
 
 /** The brain layout depends only on the course content: compute it once per content version. */
 async function brainLayout(): Promise<BrainLayout> {
@@ -175,6 +188,15 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
     };
   }
 
+  // Step progress: `step` is the index of the furthest step revealed (0-based).
+  const withSteps = async (l: (typeof lessons)[number]) => {
+    const steps = await stepCount(l.module.id, l.lesson.slug);
+    const isStarted = !!started && l === started;
+    const step = isStarted ? Math.min(steps, (progress[key(l)]?.step ?? 0) + 1) : 0;
+    const left = isStarted ? Math.max(1, Math.round((l.lesson.minutes * (steps - step + 1)) / steps)) : l.lesson.minutes;
+    return { ...toLesson(l), started: isStarted, step, steps, minutesLeft: left };
+  };
+
   const labLessons = lessons.filter((l) => l.lesson.lab);
   const nextLab = labLessons.find((l) => !doneLabs.has(l.lesson.lab!.id) && !isDone(key(l))) ?? labLessons.find((l) => !doneLabs.has(l.lesson.lab!.id));
 
@@ -192,7 +214,7 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
     state,
     total: lessons.length,
     done: doneKeys.length,
-    next: nextLesson ? { ...toLesson(nextLesson), started: !!started && nextLesson === started } : null,
+    next: nextLesson ? await withSteps(nextLesson) : null,
     finished,
     blocks: course.blocks.map((b) => {
       const keys = b.modules.flatMap((id) => course.moduleMap[id].lessons.map((l) => lessonKey(id, l.slug)));

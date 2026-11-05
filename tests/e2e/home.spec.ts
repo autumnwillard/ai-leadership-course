@@ -251,7 +251,7 @@ test("with reduced motion: no boot, no ambient loops, and the rhythm dot rests a
   expect(state.pulseAnims).toBe(0);
   expect(state.dx).toBeLessThan(1.5);
   expect(state.dy).toBeLessThan(1.5);
-  expect(state.nearToday).toBeLessThan(24); // at the end of today's spike, 12 units past its centre
+  expect(state.nearToday).toBeLessThan(8); // on today's peak, by the dashed today line
   await context.close();
 });
 

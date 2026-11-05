@@ -57,8 +57,10 @@ export function BrainNetwork({ brain, blocks, id }: { brain: HomeModel["brain"];
       <circle key={n.key} className={cls(n)} cx={n.x} cy={n.y} r="6" />
     );
 
+  // One due triangle per module, on its first due lesson: a chain of due lessons stays readable.
+  const dueModules = new Set<string>();
   const dueMarks = layout.nodes
-    .filter((n) => due.has(n.key))
+    .filter((n) => due.has(n.key) && !dueModules.has(n.module) && dueModules.add(n.module))
     .map((n) => `M${n.x + 11} ${n.y - 21}l8 13h-16z`)
     .join("");
 

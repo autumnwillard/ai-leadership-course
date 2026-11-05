@@ -77,7 +77,12 @@ function menuItems(m: HomeModel): MenuItem[] {
             status: n ? (
               <>
                 <Num>{n.code}</Num> {n.title}
-                {n.started ? " · in progress" : ""}
+                {n.started && (
+                  <>
+                    {" "}
+                    · step <Num>{n.step}</Num> of <Num>{n.steps}</Num>
+                  </>
+                )}
               </>
             ) : (
               "Open the course map"
@@ -157,10 +162,10 @@ function menuItems(m: HomeModel): MenuItem[] {
               ·{" "}
             </>
           )}
-          rhythm{" "}
           <Num>
             {m.rhythm.active}/{m.rhythm.goal}
-          </Num>
+          </Num>{" "}
+          active days
         </>
       ),
     },

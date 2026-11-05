@@ -73,7 +73,8 @@ main:has(> .home) { max-width: var(--container-stage); padding-top: 1rem; paddin
 .gm-status .num { font-size: 0.875rem; }
 .gm-item.on .gm-label { color: var(--cyan); font-weight: 600; letter-spacing: 0.09em; text-shadow: 0 0 14px var(--glow), 0 0 2px var(--glow); }
 .gm-item.on .gm-status { color: var(--fg); }
-.gm-item:focus-visible { outline: none; }
+/* Keyboard focus keeps the standard 2px ring (inset: the item clips overflow), whatever the pointer selects. */
+.gm-item:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
 .gm-item:focus-visible .gm-label { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 /* The bracket carries the visible focus indicator: brighter and thicker when it's keyboard focus. */
 .gm-menu:has(.gm-item:focus-visible) .gm-sel i { border-width: 2px; }
@@ -85,6 +86,7 @@ main:has(> .home) { max-width: var(--container-stage); padding-top: 1rem; paddin
   pointer-events: none;
   transition: transform var(--dur-slow) var(--ease-hud), height var(--dur-slow) var(--ease-hud), width var(--dur-slow) var(--ease-hud);
 }
+.gm-sel:not([data-placed]) { transition: none; }
 .gm-sel::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--sel-fill), transparent 85%); }
 .gm-sel i { position: absolute; top: 0; bottom: 0; width: 12px; border: 1px solid var(--cyan); filter: drop-shadow(0 0 4px var(--glow)); }
 .gm-sel i:first-child { left: 0; border-right: 0; }
@@ -154,6 +156,7 @@ main:has(> .home) { max-width: var(--container-stage); padding-top: 1rem; paddin
 .brain .pulse.p2 { animation-delay: 1.3s; }
 .brain .due-m { fill: none; stroke: var(--amber); stroke-width: 2; stroke-linejoin: round; opacity: 0.9; transition: opacity var(--dur-slow); }
 .brain .rg { opacity: 0; transition: opacity 400ms var(--ease-hud); }
+:root.light .brain .rg { display: none; } /* daylight is printed ink: no halos; labels and strokes carry the highlight */
 .brain .rl {
   font-family: var(--font-display);
   font-weight: 600;
@@ -250,6 +253,15 @@ main:has(> .home) { max-width: var(--container-stage); padding-top: 1rem; paddin
 @media (max-width: 75rem) {
   .home-stage { grid-template-columns: minmax(17rem, 21rem) minmax(0, 1fr) 17.5rem; }
   .brain-legend { right: 19rem; }
+}
+/* Between tablet and desktop the brain needs the width: the readout moves under it. */
+@media (max-width: 75rem) and (min-width: 53.8125rem) {
+  .home-stage { grid-template-columns: minmax(17rem, 21rem) minmax(0, 1fr); grid-template-rows: auto auto; }
+  .gm-read { grid-column: 2; grid-row: 2; margin: 0 1.25rem 3rem 0; }
+  .brain { width: 100%; margin-inline: 0; }
+  .brain-legend { right: auto; left: 1.5rem; }
+}
+@media (max-width: 75rem) {
   .deck { grid-template-columns: minmax(0, 1fr); }
   .deck-r { margin-top: 1.25rem; }
 }
@@ -266,5 +278,8 @@ main:has(> .home) { max-width: var(--container-stage); padding-top: 1rem; paddin
   .deck .gauges { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   /* Region labels move to two rows above and below the brain, and grow to stay legible. */
   .brain .rl { font-size: 40px; letter-spacing: 0.08em; transform: translate(var(--mx), var(--my)); }
+  /* Marks scale up so shape (dot, ring, diamond, triangle) still reads at phone size. */
+  .brain .nd, .brain .lock { transform-box: fill-box; transform-origin: center; transform: scale(1.7); stroke-width: 2.4; }
+  .brain .due-m { stroke-width: 3.4; }
   .brain .cur-code { font-size: 34px; }
 }

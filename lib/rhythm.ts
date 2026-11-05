@@ -33,20 +33,28 @@ export type Wave = {
   width: number;
   height: number;
   baseline: number;
-  /** The trace, as straight segments: the same data drives the path and the rider's offset-path. */
+  /** The trace from Monday to the end of today. */
   d: string;
+  /** The rest of the week, still to come: drawn as a dashed baseline, not as recorded zeros. */
+  future: string | null;
+  /** The rider's path: the trace up to today's resting point (today's peak, or its ripple). Same geometry as `d`. */
+  rider: string;
   points: [number, number][];
   /** Where each day sits on the x axis. */
   xs: number[];
   /** Spike tip per day (null on quiet days), for the value labels. */
   peaks: ([number, number] | null)[];
-  /** How far along the trace "today" is, 0–1 (the end of today's spike). */
+  /** How far along the trace today's resting point is, 0–1. */
   todayAt: number;
 };
 
+const r2 = (n: number) => Math.round(n * 100) / 100;
+const toPath = (pts: [number, number][]) => "M" + pts.map(([x, y]) => `${x} ${y}`).join("L");
+const lengthOf = (pts: [number, number][]) => pts.slice(1).reduce((L, p, i) => L + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0);
+
 /**
  * The waveform: flat baseline, an ECG-like spike on each active day sized by its activity,
- * a small ripple on quiet past days and a flat line for days still to come.
+ * a small ripple on quiet past days, and nothing recorded yet for days still to come.
  */
 export function wave(days: RhythmDay[], width = 300, height = 118): Wave {
   const base = 78, x0 = 22, dx = (width - 44) / 6;
@@ -54,39 +62,43 @@ export function wave(days: RhythmDay[], width = 300, height = 118): Wave {
   const pts: [number, number][] = [[4, base]];
   const xs: number[] = [];
   const peaks: ([number, number] | null)[] = [];
-  let todayEnd = -1;
+  let rest = -1;
   days.forEach((day, i) => {
     const x = x0 + i * dx;
     xs.push(x);
+    if (day.future) {
+      peaks.push(null);
+      return;
+    }
     if (day.items > 0) {
       const h = 14 + (day.items / max) * 48;
       pts.push([x - 12, base], [x - 6, base + 4], [x - 2, base - h], [x + 3, base + 8], [x + 8, base - 6], [x + 12, base]);
       peaks.push([x - 2, base - h]);
+      if (day.today) rest = pts.length - 4; // the peak
     } else {
-      if (!day.future) pts.push([x - 6, base], [x - 3, base - 1.5], [x, base + 1], [x + 3, base]);
+      pts.push([x - 6, base], [x - 3, base - 1.5], [x, base + 1], [x + 3, base]);
       peaks.push(null);
+      if (day.today) rest = pts.length - 2; // the ripple's centre
     }
-    if (day.today) todayEnd = pts.length - 1;
   });
-  pts.push([width - 4, base]);
-  const r = (n: number) => Math.round(n * 100) / 100;
-  const points = pts.map(([x, y]) => [r(x), r(y)] as [number, number]);
-  let total = 0;
-  let atToday = 0;
-  for (let i = 1; i < points.length; i++) {
-    total += Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]);
-    if (i === todayEnd) atToday = total;
-  }
-  if (todayEnd < 0) atToday = total;
+  const points = pts.map(([x, y]) => [r2(x), r2(y)] as [number, number]);
+  const lastPast = points[points.length - 1];
+  const hasFuture = days.some((d) => d.future);
+  if (!hasFuture) points.push([width - 4, base]);
+  if (rest < 0) rest = points.length - 1;
+  const total = lengthOf(points);
+  const riderPts = points.slice(0, rest + 1);
   return {
     width,
     height,
     baseline: base,
-    d: "M" + points.map(([x, y]) => `${x} ${y}`).join("L"),
+    d: toPath(points),
+    future: hasFuture ? `M${lastPast[0]} ${base}L${width - 4} ${base}` : null,
+    rider: toPath(riderPts),
     points,
     xs,
     peaks,
-    todayAt: total ? atToday / total : 0,
+    todayAt: total ? lengthOf(riderPts) / total : 0,
   };
 }
 

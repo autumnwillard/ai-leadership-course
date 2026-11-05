@@ -60,13 +60,13 @@ export function InstrumentDeck({ m }: { m: HomeModel }) {
       <div className="deck-r">
         <h2 className="deck-h">Weekly rhythm</h2>
         <p className="deck-big">
-          <b className="num">{r.active}</b> of <span className="num">{r.goal}</span> sessions
+          <b className="num">{r.active}</b> of <span className="num">{r.goal}</span> active days
         </p>
         <p className="deck-s">
           {r.items ? (
             <>
-              <span className="num">{r.items}</span> {r.items === 1 ? "activity" : "activities"} this week · goal {r.goal} active days, no
-              streaks
+              <span className="num">{r.items}</span> {r.items === 1 ? "activity" : "activities"} this week. Each spike is one day&apos;s
+              steps, checks, labs and reviews. No streaks.
             </>
           ) : (
             "No sessions yet this week. Any lesson step, check or review counts."
