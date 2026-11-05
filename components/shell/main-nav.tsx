@@ -12,15 +12,19 @@ const NAV = [
   { href: "/glossary", label: "Glossary", Icon: BookA },
 ];
 
-export function MainNav(props: { pathname?: string | null }) {
-  return "pathname" in props ? <NavLinks pathname={props.pathname ?? null} /> : <ActiveNav />;
+export function MainNav(props: { pathname?: string | null; reviewsDue?: number }) {
+  return "pathname" in props ? (
+    <NavLinks pathname={props.pathname ?? null} />
+  ) : (
+    <ActiveNav reviewsDue={props.reviewsDue} />
+  );
 }
 
-function ActiveNav() {
-  return <NavLinks pathname={usePathname()} />;
+function ActiveNav({ reviewsDue }: { reviewsDue?: number }) {
+  return <NavLinks pathname={usePathname()} reviewsDue={reviewsDue} />;
 }
 
-function NavLinks({ pathname }: { pathname: string | null }) {
+function NavLinks({ pathname, reviewsDue = 0 }: { pathname: string | null; reviewsDue?: number }) {
   return (
     // The nav fills the header's height so nothing inside it (active bar, focus
     // ring) overflows vertically: overflow-x:auto forces overflow-y to auto too,
@@ -47,6 +51,12 @@ function NavLinks({ pathname }: { pathname: string | null }) {
               <Icon aria-hidden className="size-4" />
               <span className="hidden sm:inline">{label}</span>
               <span className="sr-only sm:hidden">{label}</span>
+              {href === "/review" && reviewsDue > 0 && (
+                <span className="rounded-sm bg-primary px-1.5 font-mono text-caption tabular-nums text-primary-foreground">
+                  {reviewsDue}
+                  <span className="sr-only"> {reviewsDue === 1 ? "card" : "cards"} due</span>
+                </span>
+              )}
             </span>
             {active && <span aria-hidden className="absolute inset-x-3 bottom-0 h-0.5 bg-signal" />}
           </Link>

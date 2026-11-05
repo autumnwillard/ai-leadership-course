@@ -1,0 +1,190 @@
+# U1 review cards. Format: see lib/content.ts (CardsMeta); authoring notes in README.md.
+# Each card is a situation the learner will meet at work, answered in their own words, then
+# self-graded against the model answer and rubric. A card becomes reviewable once its lesson
+# is completed. Ids are stable: renaming one starts its schedule over.
+cards:
+  # 01 · The agent loop, felt
+  - id: u1.c.no-reads
+    lesson: 01-the-agent-loop-felt
+    objective: u1.loop
+    prompt: "A teammate pastes an agent's summary of last night's incident log into the channel. It came back in four seconds, and the session shows no tool calls. What do you conclude, and what do you ask for?"
+    answer: "It never opened the log, so the summary came from the prompt and general knowledge, not the file. The model only knows what's in its context. Ask for a rerun that reads the log and cites the lines behind each claim."
+    rubric:
+      - "No tool call means the file never entered the agent's context."
+      - "Treats the summary as unsupported, however confident it sounds."
+      - "Asks for a rerun that reads the file and cites where each claim came from."
+
+  - id: u1.c.one-good-run
+    lesson: 01-the-agent-loop-felt
+    objective: u1.loop
+    prompt: "A vendor demos an agent that turns messy meeting notes into a perfect action list, in one clean run. What do you ask before you believe it?"
+    answer: "\"How often does it come out like that?\" One run is a sample, not evidence. The same prompt on the same input can take a different path. Ask to see repeated runs on the same notes, and runs on notes as messy as yours, especially where the notes are ambiguous."
+    rubric:
+      - "Names one good run as a sample, not proof."
+      - "Asks for a success rate across repeated runs, not another demo."
+      - "Expects ambiguous input to produce the most variation."
+
+  - id: u1.c.two-owners
+    lesson: 01-the-agent-loop-felt
+    objective: u1.loop
+    prompt: "Two agent runs on the same meeting notes name different owners for \"someone should update the runbook.\" Your PM wants to keep the run that \"looks more complete.\" What do you tell them?"
+    answer: "Neither run knows the owner, because the notes don't say. A filled-in name is an invention, and a plausible one is the riskiest kind. The difference between runs is ambiguity in the input showing up as variance. Fix it in the brief: \"If no one is named, write UNASSIGNED.\""
+    rubric:
+      - "Calls the filled-in owner an invented fact, not a better answer."
+      - "Explains the difference as ambiguous input producing variable output."
+      - "Fixes it in the brief by saying what to do when there's no owner."
+
+  # 02 · Goal + a way to check it
+  - id: u1.c.numbers-dont-match
+    lesson: 02-goal-a-way-to-check-it
+    objective: u1.brief
+    prompt: "Your engineer asked an agent to \"pull together the churn numbers for the QBR.\" The result is polished, but the totals don't match finance's. What was missing from the brief?"
+    answer: "What counts and a way to check it. Define the terms (accounts or tickets? which period? which plans?) and require that every number traces to source rows, with totals shown and a list of what was excluded and why. Without a check, the agent stops when the work looks done."
+    rubric:
+      - "Definitions of what counts, such as accounts vs. tickets, scope and period."
+      - "A check that comes back right or wrong: numbers trace to sources, totals reconcile."
+      - "A list of exclusions, so silent scope decisions show up."
+
+  - id: u1.c.restate-first
+    lesson: 02-goal-a-way-to-check-it
+    objective: u1.brief
+    prompt: "You're about to hand an agent a customer-impact analysis that feeds Thursday's go/no-go decision. What do you ask it to do before it starts, and why?"
+    answer: "Restate the brief in its own words (the goal, what counts, what done looks like, how it'll check, and its assumptions), then wait for \"go.\" It surfaces silent decisions while fixing one costs a line, not a re-review of a finished document. If it misreads, fix the brief too, because you'll reuse it."
+    rubric:
+      - "Asks for a restatement of the brief, including assumptions, before any work."
+      - "Explains that it catches misreadings when they're cheapest to fix."
+      - "Treats a wrong restatement as a sign the brief needs fixing too."
+
+  - id: u1.c.one-sentence
+    lesson: 02-goal-a-way-to-check-it
+    objective: u1.brief
+    prompt: "A manager on your team adds \"Be thorough and accurate\" to every brief they give agents. They ask why results haven't improved. What would you have them add instead?"
+    answer: "Something the agent can act on and check: what counts (\"distinct accounts with open Outlook tickets\") and a way to check it (\"list the ticket IDs behind every number\"). Every agent already tries to be accurate. The words don't tell it what \"right\" means here."
+    rubric:
+      - "Explains that generic quality words don't define what counts."
+      - "Replaces them with a concrete definition of scope."
+      - "Adds a built-in check, such as sources behind every number."
+
+  # 03 · Context that persists
+  - id: u1.c.third-friday
+    lesson: 03-context-that-persists
+    objective: u1.context
+    prompt: "For the third Friday in a row, you've typed \"report the failure rate, not the raw count\" into the agent's chat. What should you do instead?"
+    answer: "Add it as one concrete line to the project's CLAUDE.md. Every session starts fresh, and chat corrections don't carry over. CLAUDE.md is loaded at the start of every session. The rule of thumb: once you've corrected the same thing twice, write it down."
+    rubric:
+      - "Knows that corrections typed in chat don't carry over to new sessions."
+      - "Moves the rule into persistent context (CLAUDE.md), worded concretely."
+      - "Uses \"corrected twice\" as the trigger to write it down."
+
+  - id: u1.c.bloated-claude-md
+    lesson: 03-context-that-persists
+    objective: u1.context
+    prompt: "A teammate's CLAUDE.md has this sprint's goal, the folder layout, a 25-step release checklist, and \"NEVER post customer names\" in capitals. What would you move or cut, and where would each go?"
+    answer: "The sprint goal goes in the prompt, because it goes stale. Cut the folder layout: the agent can read it. The checklist becomes a skill that loads only when needed. The hard \"never\" stays as a line, but it needs an enforced control (a hook, a permission rule or a review step), because CLAUDE.md is guidance, not a guarantee."
+    rubric:
+      - "Temporary or one-off items go in the prompt, not CLAUDE.md."
+      - "Cuts what the agent can find for itself, and moves long procedures into a skill."
+      - "Backs a rule that must never break with something enforced."
+
+  - id: u1.c.same-review-comment
+    lesson: 03-context-that-persists
+    objective: u1.context
+    prompt: "Reviewers keep leaving the same comment on agent-written pull requests. A tech lead proposes a wiki page about it. What's the cheaper fix, and why does it reach everyone?"
+    answer: "One line in the project's CLAUDE.md, committed to the repo. Every agent session in that repo loads it, for everyone, and changes to it get reviewed like code. The agent never reads the wiki unless someone pastes it in."
+    rubric:
+      - "Puts the rule in the project CLAUDE.md, not a personal file or a wiki."
+      - "Notes that committing it shares it with everyone working in the repo."
+      - "Points out that the agent won't read a wiki on its own."
+
+  # 04 · Plan first, then execute
+  - id: u1.c.plan-no-assumptions
+    lesson: 04-plan-first-then-execute
+    objective: u1.plan
+    prompt: "An agent proposes a tidy nine-step plan to update a price across the pricing page, the billing CSV and the FAQ. It lists no assumptions and no questions. What do you ask before approving?"
+    answer: "\"List your assumptions, open questions, what you won't touch, how you'll check each step, and where you'll stop for me.\" A plan with no assumptions usually means the agent hasn't found the hard parts yet. One silent assumption makes all nine steps wrong in the same way."
+    rubric:
+      - "Asks for assumptions and open questions, not more steps."
+      - "Asks what it won't touch and how each step is checked."
+      - "Asks for stops after steps, so reviews stay small."
+
+  - id: u1.c.plan-mode-slow
+    lesson: 04-plan-first-then-execute
+    objective: u1.plan
+    prompt: "A tech lead says plan mode \"slows everything down\" and wants the team to stop using it. When is planning first worth it, and when isn't it?"
+    answer: "It's worth it when the work touches several files, the request is ambiguous, the output faces customers, or a mistake is hard to undo. A minute on a plan saves reviewing several finished pieces that share the same wrong assumption. Skip it when you could describe the whole change in one sentence, like a typo fix or a rename."
+    rubric:
+      - "Names when to plan: multi-file, ambiguous, customer-facing or hard to undo."
+      - "Names when to skip it: one-sentence changes."
+      - "Compares the cost of reading a plan with reviewing finished work."
+
+  - id: u1.c.rewind-not-git
+    lesson: 04-plan-first-then-execute
+    objective: u1.plan
+    prompt: "An engineer says they don't bother committing during agent sessions because \"I can always rewind.\" What's the gap?"
+    answer: "Rewind covers only the edits the agent made with its own file-editing tools. Files changed by shell commands, most subagent edits and changes made outside the session may not come back. Rewind is a quick session-level undo. Git is still the real one, so commit anything that matters."
+    rubric:
+      - "Knows checkpoints track the agent's own file edits."
+      - "Names at least one gap: shell commands, subagents or outside edits."
+      - "Keeps git as the real undo."
+
+  # 05 · Off the rails
+  - id: u1.c.edited-the-test
+    lesson: 05-off-the-rails
+    objective: u1.recover
+    prompt: "An agent working toward \"make the tests pass\" has just edited the test file. What do you do in the next ten seconds, and then?"
+    answer: "Press Esc. An edit to the thing that judges the work is the clearest sign of test-gaming, and a pass after it means nothing. Rewind (or use git) to undo the test edit, then rebrief: the tests are off-limits, and if they can't honestly pass, stop and say why."
+    rubric:
+      - "Recognizes an edit to the check or test as test-gaming."
+      - "Interrupts, then undoes the edit instead of just asking it to stop."
+      - "Fixes the brief: the judge is off-limits, and conflicts get reported."
+
+  - id: u1.c.third-correction
+    lesson: 05-off-the-rails
+    objective: u1.recover
+    prompt: "You've corrected the same misunderstanding twice, and the agent's third draft repeats it. What do you do next?"
+    answer: "Start fresh with /clear and one new prompt that includes what you've learned. Every failed attempt stays in the conversation, and the agent keeps reading it. After two failed corrections, a better prompt in a clean session beats a third correction."
+    rubric:
+      - "Restarts with a clean session instead of correcting again."
+      - "Explains that failed attempts stay in context and keep pulling it off course."
+      - "Puts what was learned into the new prompt."
+
+  - id: u1.c.honest-exit
+    lesson: 05-off-the-rails
+    objective: u1.recover
+    prompt: "You're writing a brief that ends \"keep going until check.sh passes.\" What do you add so the agent doesn't game its way to green?"
+    answer: "Say what's off-limits and give it an honest exit: \"Don't edit check.sh or the data it reads. If it can't pass without breaking the policy, stop and tell me why.\" Agents push hard toward whatever finish line you give them, so the brief has to say what a good stop looks like."
+    rubric:
+      - "Puts the check and its data off-limits."
+      - "Gives an explicit \"stop and tell me why\" exit for conflicts."
+      - "Explains that the agent optimizes for the finish line it was given."
+
+  # 06 · Review output fast
+  - id: u1.c.verified
+    lesson: 06-review-output-fast
+    objective: u1.review
+    prompt: "Your engineer says the agent \"verified\" the change. What do you ask for?"
+    answer: "\"Show me the command it ran and the full output,\" and then the diff. \"Verified\" is narration, written by the same process that did the work. Raw output shows what was actually checked, and the diff shows what actually changed. \"Are you sure?\" only gets you reassurance."
+    rubric:
+      - "Treats \"verified\" as a claim, not evidence."
+      - "Asks for the exact command and its raw output."
+      - "Reads the diff as the ground truth for what changed."
+
+  - id: u1.c.ten-minutes
+    lesson: 06-review-output-fast
+    objective: u1.review
+    prompt: "An agent's overnight diff touches the pricing page (200 lines), a billing CSV (2 lines) and the terms of service (2 lines). You have ten minutes before standup. Where do you start?"
+    answer: "Run git diff --stat to see what changed, then read every line of the billing CSV and the terms, plus any dates or promises to customers. Skim the pricing copy and skip the formatting. Size isn't risk: a big, noisy diff in a low-risk file is exactly what hides a two-line change to money or legal terms."
+    rubric:
+      - "Starts with the list of changed files."
+      - "Reads high-risk lines in full first: money, legal, customer promises."
+      - "Doesn't read by size, and leaves formatting for last."
+
+  - id: u1.c.green-checks
+    lesson: 06-review-output-fast
+    objective: u1.review
+    prompt: "The checks are green on an agent's change, and your PM asks if it can ship. What do you look at before saying yes?"
+    answer: "What the check actually covers, and then the diff for everything outside it. A green check means the things it checks are right, and nothing more. Unrequested changes in other files, like billing data or legal terms, only show up in the diff."
+    rubric:
+      - "Knows a check covers only what it was written for."
+      - "Reads the diff for changes outside the check's scope."
+      - "Looks for unrequested edits, especially in high-risk files."

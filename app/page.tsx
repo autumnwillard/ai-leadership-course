@@ -14,6 +14,8 @@ import { MasteryIndicator, MasteryPips } from "@/components/course/mastery-indic
 import { Panel } from "@/components/ui/panel";
 import { LabTag } from "@/components/course/lab-tag";
 import { buttonClass } from "@/components/ui/button";
+import { ReviewPanel } from "@/components/review/review-panel";
+import { getReviewSummary } from "@/lib/review";
 
 export default async function Dashboard() {
   const course = await getCourse();
@@ -33,7 +35,7 @@ export default async function Dashboard() {
 }
 
 async function Status() {
-  const [course, lessons, labs, progress, last, doneLabs, activity, mastery, quizModules] = await Promise.all([
+  const [course, lessons, labs, progress, last, doneLabs, activity, mastery, quizModules, review] = await Promise.all([
     getCourse(),
     getAllLessons(),
     getAllLabs(),
@@ -43,6 +45,7 @@ async function Status() {
     getRecentActivity(7),
     getMasteryMap(),
     getQuizModuleIds(),
+    getReviewSummary(),
   ]);
 
   const key = (l: (typeof lessons)[number]) => lessonKey(l.module.id, l.lesson.slug);
@@ -84,6 +87,8 @@ async function Status() {
           <span className="text-hud text-fg-secondary"> / {labs.length} labs</span>
         </p>
       </Panel>
+
+      <ReviewPanel {...review} />
 
       {nextLab && (
         <Panel label="Next lab" meta={nextLab.module.code}>

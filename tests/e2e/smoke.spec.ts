@@ -9,6 +9,7 @@ const PAGES = [
   "/m/u1-agent-craft",
   "/m/u1-agent-craft/01-the-agent-loop-felt",
   "/glossary",
+  "/review",
 ];
 
 async function setTheme(page: Page, theme: "dark" | "light") {
