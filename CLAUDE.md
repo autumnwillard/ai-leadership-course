@@ -17,6 +17,7 @@ Teaches PMs and EMs to *use* AI, judge it, and lead adoption — not to build mo
 
 ## Parallel agents
 - Work in a worktree on your own branch; the coordinator merges. Commit with the `Co-Authored-By` trailer.
+- Worktrees live **outside** the repo, at `/home/autumn/repos/ai-leadership-course-wt/<name>` (e.g. `git worktree add ../ai-leadership-course-wt/<name> -b <branch>`), never under `.claude/worktrees/` or anywhere else inside the repo. The learner's `next dev` watches the whole repo tree and Turbopack can't exclude a folder, so an `npm ci` or test DB inside the repo stalls their server for up to 30 s at a time (`docs/perf-analysis.md`).
 - Only one `next dev` may run per directory. Use the port you were assigned, `PW_PORT=<port> npm run test:e2e` for tests, and kill only processes you started, by PID (never `pkill -f 'next dev'`).
 - Tests use `data/test.db`; never touch `data/course.db` (the learner's real progress).
 - Stay in your assigned files; keep edits to shared files (`mdx-components.tsx`, `lib/content.ts`, `app/actions.ts`, `smoke.spec.ts`, `globals.css`) minimal.

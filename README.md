@@ -6,8 +6,14 @@ Interactive, local-first course on using, judging and leading with AI, for produ
 
 ```sh
 npm install
-npm run dev        # http://localhost:3000
+npm run serve      # take the course: production build + server, http://localhost:3000
+npm run dev        # author content: dev server with hot reload, http://localhost:3000
 ```
+
+- **`npm run serve`** is for learning. Pages load in about 0.1–0.5 s instead of 1–5 s under `next dev`, and the server uses about a tenth of the memory. It serves what was built: after you change content or code, stop it and run `npm run serve` again. A rebuild takes about 2–2.5 minutes (most of it is the TypeScript check). If nothing changed since the last build, `npm start` restarts the server without rebuilding.
+- **`npm run dev`** is for writing lessons and changing the app: edits show up on save, but every page renders several times slower, because React's dev mode does extra debugging work on each request.
+
+Both use port 3000, so run one at a time. They share the same database, so your progress carries across.
 
 Progress is stored locally in `data/course.db` (SQLite, gitignored). The database is created and migrated automatically on first request.
 
