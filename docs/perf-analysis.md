@@ -231,6 +231,62 @@ Suggested order: P0 items first, since they are configuration and need no app ch
 - **`motion`.** It is listed in `package.json` but not imported anywhere, so it never ships. You can remove the dependency for tidiness; it has no runtime impact.
 - **Popovers and the lesson shell.** Both use the native Popover API and light effects, with no measurable cost.
 
+## 6. After the fixes (branch `perf-fixes`)
+
+Measured 2026-11-05 in a worktree outside the repo (`../ai-leadership-course-wt/perf`), with a copy of `data/course.db`, by the same method as §1.1: a Node `fetch` loop that reads the full body, 6 passes over the routes and then 4 more, against a fresh `next dev` (:3471) and `next build` + `next start` (:3472). "Before" was measured in the same session on the base commit (`75bbc36`), so both columns saw the same machine load (1-min load average 3.8–7). Ranges are warm requests, full body, in ms.
+
+### 6.1 What changed
+
+| §3 item | Done | Notes |
+|---|---|---|
+| P0 production server | `npm run serve` (`next build && next start -p 3000`); README explains serve against dev, the shared DB and the ~2 min rebuild | `npm start` restarts without rebuilding. |
+| P0 worktrees outside the repo | CLAUDE.md "Parallel agents" now requires `/home/autumn/repos/ai-leadership-course-wt/<name>` | Whoever creates the worktrees must follow it; nothing in the repo creates them. |
+| P1 `/map` | Lesson lists render once; each module's fallback is one placeholder `div` sized to its list; `getLessonProgressMap` is cached per request (17 queries → 1). `/labs` gets the same placeholder fallback. | The `/m/[module]` objective fallback was left as is: 2–6 rows. |
+| P1 review dedupe | `ensureCardsSynced` keeps a per-process fingerprint of the card content plus the `cards` row count and does the full sync only when either changed (content edit, DB reset, e2e `DELETE FROM cards`). Syncs are serialized per process; inserts stay insert-or-ignore on the primary key, so two server instances can't duplicate a card. `getReviewSummary` is cached per request, so the header's due count and the page share one result. | A no-op sync now costs one `count(*)`. |
+| P1 zod out of the client | `lib/scenarios-core.ts` (types, validation, replay, scoring; no zod) and `lib/scenarios.ts` (schema, `parseScenario`, re-exports the core, compile-time check that the schema output equals the core types). `scenario-player.tsx` imports the core. No other client component reached zod. | |
+| P2 `/glossary` props | The client gets id, term, aliases, category, short, long, related ids (names looked up client-side) and indexes into one shared lesson-link list, instead of full `GlossaryEntry` objects with raw refs next to their resolved forms. | See 6.4 for why the entries are not server-rendered. |
+| P2 status icons | `LessonStatus` and `LabTag` draw lucide's shapes with a CSS mask (`glyph` utility in `globals.css`): one empty element instead of an `<svg>` with 1–4 children. Pixel-identical in both themes; `CanvasText` in forced-colors mode. | |
+| P3 MDX static import map | Skipped | See 6.4. |
+| P3 `reactDebugChannel: false` | Left off | See 6.4. |
+| P3 font preload | Skipped | Fontsource files are hashed through the CSS, so a preload needs build-time URL plumbing for a small LCP gain on already-fast prod pages. |
+
+### 6.2 Server response time per route (ms, full body)
+
+| Route | Dev before | Dev after | Prod before | Prod after |
+|---|---|---|---|---|
+| `/` | 2 370–2 440 | 2 290–2 540 | 230–310 | 190–250 |
+| `/map` | 4 660–5 160 | 3 020–3 420 | 470–650 | 250–320 |
+| `/review` | 760–980 | 710–890 | 170–210 | 140–200 |
+| `/glossary` | 1 390–1 510 | 1 380–1 610 | 250–280 | 210–300 |
+| `/m/u1-agent-craft` | 1 280–1 480 | 1 260–1 480 | 210–280 | 190–220 |
+| U1 lesson (`01-the-agent-loop-felt`) | 2 230–2 500 | 2 220–2 460 | 240–290 | 210–260 |
+| U2 lesson (`03-writing`) | 2 020–2 220 | 2 010–2 620 | 220–240 | 190–260 |
+| First lesson after a dev restart (cold, includes compile) | 25 600 | 21 100 | | |
+
+Prod CPU per request (10 sequential requests, `/proc/<pid>/stat`): `/map` 269 ms (was 798 in §1.2), `/` 214, `/review` 157, `/glossary` 192, U1 lesson 289. Prod RSS 0.32–0.35 GB.
+
+**The day-to-day change is `npm run serve`:** every page in 0.15–0.32 s, against 0.7–3.4 s in dev after the fixes.
+
+### 6.3 Payload
+
+| | Before | After |
+|---|---|---|
+| `/map` prod HTML / RSC flight | 411 KB / 266 KB | 168 KB / 105 KB |
+| `/map` dev HTML | 358 KB | 183 KB |
+| `/glossary` prod HTML / flight | 359 KB / 185 KB | 303 KB / 130 KB |
+| `/glossary` dev HTML / flight | 272 KB / 97 KB | 245 KB / 70 KB |
+| Lesson first-load JS (raw / gzip) | 724 KB / 222 KB (§1.6) | 645 KB / 198 KB, no zod |
+| Other routes' first-load JS | 577–591 KB / 179–183 KB | unchanged |
+
+### 6.4 Findings and decisions
+
+- **Dev is still bound by React's dev machinery, not app code.** A CPU profile of 11 dev requests to `/` after the fixes: app chunks took under 0.5 s of 37 s; the rest is owner-stack capture, fake JSX call sites, source-map lookups and module loading in `next/dist/compiled`. `/` does very little app work and still takes about 2 s in dev. That is why `/`, `/glossary` and the lessons barely moved in dev while `/map`, which had twice the elements it needed, dropped by a third.
+- **`reactDebugChannel` stays off.** It measured −25 % on heavy dev pages (§1.3), but it is undocumented and weakens dev error and owner-stack information, which is what dev mode is for. With `npm run serve` for learning, dev is only for authoring, where 1–3 s per page is tolerable.
+- **Lucide icons cost elements, not client boundaries.** Swapping the lucide components for plain inline `<svg>` with the same shapes did not change dev `/map` (3.4 s). Removing the icons entirely gave 2.7 s, and the CSS-mask glyphs gave 3.0–3.1 s.
+- **Why `/glossary` still sends the long text to the client.** Anything a server component renders also goes into the RSC payload, and the page's payload is sent twice (the prerendered shell's tree plus the streamed render, a cacheComponents/PPR behaviour of this Next version). Server-rendering the 76 entries would have moved `long`, the related links and the lesson links from compact props into element trees with class names, which is larger than the data. Removing the duplicated fields cut the props from 81 KB to 55 KB per copy. The rest of the gap to the doc's estimate is that double payload.
+- **The MDX static import map was not worth it.** Importing one lesson statically (the best case for a generated map) cut the first lesson after a dev restart from 21.6 s to 19.8 s. Most of that request is `generate-params` (7.3 s, a fresh worker loading the course) and compiling the lesson components, which a map does not change. It would add a generated file that must stay in sync with the content.
+- The zod split saved 79 KB raw / 24 KB gzip on lesson pages, less than §1.6's 140 / 41 KB estimate. zod is gone from every client chunk; the remaining difference to other routes is the lesson components themselves.
+
 ## Appendix: method
 
 - Route timings came from a Node `fetch` loop that reads the full body: 5 runs on :3000 and :3461, 6 on :3462. CPU/wall came from `/proc/<pid>/stat` utime+stime around N sequential requests.
