@@ -1,28 +1,30 @@
 import type { ButtonHTMLAttributes } from "react";
 
-type Variant = "primary" | "lab" | "secondary" | "ghost";
+/**
+ * HUD buttons (DESIGN.md §4.1): 1px line, uppercase Jura, square corners. Use `buttonClass`
+ * on a <Link> for navigation and <Button> for actions.
+ * - primary: solid cyan, the one main action in a view
+ * - secondary: cyan outline
+ * - ghost: --edge outline, quiet actions (Back, Retake)
+ * - quiet: no border, for inline/tertiary actions
+ * - lab: azure outline, agent-lab actions
+ * Add `is-charging` for the charge fill before an action fires (components/ui/charge.ts).
+ */
+type Variant = "primary" | "secondary" | "ghost" | "quiet" | "lab";
 type Size = "sm" | "md" | "lg";
 
 const VARIANTS: Record<Variant, string> = {
-  primary:
-    "chamfer chamfer-sm [--chamfer-fill:var(--primary)] [--chamfer-edge:var(--primary)] text-primary-foreground font-semibold hover:[--chamfer-fill:var(--signal-hover)] dark:hover:shadow-glow-signal",
-  lab: "chamfer chamfer-sm [--chamfer-fill:var(--ion)] [--chamfer-edge:var(--ion)] text-ion-foreground font-semibold dark:hover:shadow-glow-ion",
-  secondary: "rounded-md border border-input bg-secondary text-secondary-foreground hover:bg-surface-3",
-  ghost: "rounded-md text-fg-secondary hover:bg-surface-3 hover:text-foreground",
+  primary: "btn-solid",
+  secondary: "",
+  ghost: "btn-ghost",
+  quiet: "btn-quiet",
+  lab: "btn-lab",
 };
 
-// Disabled never uses opacity (DESIGN §5.12): it swaps to a legible muted fill.
-const DISABLED =
-  "disabled:cursor-not-allowed disabled:text-fg-muted disabled:[--chamfer-fill:var(--surface-2)] disabled:[--chamfer-edge:var(--border)] disabled:shadow-none";
-
-const SIZES: Record<Size, string> = {
-  sm: "min-h-8 px-3 text-ui",
-  md: "min-h-10 px-4 text-ui",
-  lg: "min-h-12 px-6 text-body",
-};
+const SIZES: Record<Size, string> = { sm: "btn-sm", md: "btn-md", lg: "btn-lg" };
 
 export function buttonClass(variant: Variant = "primary", size: Size = "md", extra = "") {
-  return `inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors active:translate-y-px ${VARIANTS[variant]} ${SIZES[size]} ${DISABLED} ${extra}`;
+  return `btn ${VARIANTS[variant]} ${SIZES[size]} ${extra}`.trim();
 }
 
 export function Button({

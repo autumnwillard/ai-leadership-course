@@ -4,7 +4,7 @@ import type { LabMeta } from "@/lib/content";
 const TAGS = {
   terminal: { code: "T", word: "Terminal", icon: "glyph-square-terminal", cls: "border-where-t text-where-t" },
   chat: { code: "C", word: "Chat", icon: "glyph-message-square-text", cls: "border-where-c text-where-c" },
-  either: { code: "T/C", word: "Either", icon: "glyph-arrow-left-right", cls: "border-where-tc text-where-tc" },
+  either: { code: "T/C", word: "Terminal or chat", icon: "glyph-arrow-left-right", cls: "border-where-tc text-where-tc" },
 } as const;
 
 /** Agent-lab "where" chip (DESIGN §2.5): outlined, bracketed, icon + code + word. */

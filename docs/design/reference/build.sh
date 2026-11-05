@@ -1,0 +1,1 @@
+cd "$(dirname "$0")" && cat 01-head.html 02-base.css 03-shell.css 03-home.css 03-map.css 04-lesson.css 05-body.html 06-data.js 07-home.js 07-map.js 07-review.js 08-lesson.js 09-shell.js > ../starboard-demo.html && wc -c ../starboard-demo.html

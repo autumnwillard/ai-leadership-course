@@ -129,7 +129,14 @@ export const getReviewSummary = cache(async () => {
   await ensureCardsSynced();
   const now = new Date();
   const [rows, done] = await Promise.all([db.select().from(schema.cards), completedLessons()]);
-  return queueStats(rows, done, now);
+  const due = selectDue(rows, done, now, Infinity);
+  return {
+    ...queueStats(rows, done, now),
+    /** Lessons with a card due now (the home network marks them). */
+    dueLessons: [...new Set(due.map((r) => r.lessonKey ?? ""))].filter(Boolean),
+    /** The first few due cards in session order, for the home readout. */
+    upNext: due.slice(0, 3).map((r) => ({ id: r.id, prompt: r.front, lessonKey: r.lessonKey ?? "", missed: r.missedAt !== null })),
+  };
 });
 
 export type IntervalLabel = { short: string; long: string };

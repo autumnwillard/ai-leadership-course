@@ -1,0 +1,53 @@
+/**
+ * Per-device HUD preferences (DESIGN.md §6): Motion and Sound. They live in localStorage
+ * because they describe this browser, not the learner's progress. The inline script in
+ * app/layout.tsx applies Motion before first paint; these helpers keep it in sync after.
+ *
+ * Client-only: every function touches `window` and is safe to call only in effects/handlers.
+ */
+
+export const MOTION_KEY = "sb-motion"; // "off" | absent
+export const SOUND_KEY = "sb-sound"; // "on" | absent (Sound is off by default)
+export const BOOT_KEY = "sb-boot"; // sessionStorage: "1" once the boot ran this session
+
+function read(store: "local" | "session", key: string): string | null {
+  try {
+    return (store === "local" ? localStorage : sessionStorage).getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function write(store: "local" | "session", key: string, value: string | null) {
+  try {
+    const s = store === "local" ? localStorage : sessionStorage;
+    if (value === null) s.removeItem(key);
+    else s.setItem(key, value);
+  } catch {
+    // Storage blocked (private mode): the preference lasts for this page only.
+  }
+}
+
+export const systemReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** True when animation is allowed: the system doesn't ask for less and Motion is on. */
+export const motionOK = () => !systemReducedMotion() && document.documentElement.dataset.motion !== "off";
+
+export function setMotion(on: boolean) {
+  if (on) delete document.documentElement.dataset.motion;
+  else document.documentElement.dataset.motion = "off";
+  write("local", MOTION_KEY, on ? null : "off");
+}
+
+export const soundPref = () => read("local", SOUND_KEY) === "on";
+export const setSoundPref = (on: boolean) => write("local", SOUND_KEY, on ? "on" : null);
+
+export const bootSeen = () => read("session", BOOT_KEY) === "1";
+export const markBootSeen = () => write("session", BOOT_KEY, "1");
+
+/**
+ * Runs before first paint (inlined in <head> by app/layout.tsx): applies Motion off, and flags
+ * the home boot sequence when it should play (home, first time this session, motion allowed).
+ * Keep it dependency-free and in sync with the keys above.
+ */
+export const PREFS_SCRIPT = `(function(){try{var d=document.documentElement,m=localStorage.getItem("${MOTION_KEY}");if(m==="off")d.dataset.motion="off";if(location.pathname==="/"&&m!=="off"&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&sessionStorage.getItem("${BOOT_KEY}")!=="1")d.classList.add("boot-pending")}catch(e){}})()`;

@@ -1,37 +1,60 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { Settings } from "lucide-react";
-import { ThemeToggle } from "./theme-toggle";
-import { MainNav } from "./main-nav";
+import { getCourse } from "@/lib/content";
 import { getReviewSummary } from "@/lib/review";
+import { Crumbs, type CrumbIndex } from "./crumbs";
+import { HudToggles } from "./hud-toggles";
+import { Icon } from "@/components/ui/icon";
 
-/** The nav with the "cards due" count on Review. Reads the DB, so it streams in. */
-async function MainNavWithReviews() {
-  const { due } = await getReviewSummary();
-  return <MainNav reviewsDue={due} />;
+async function crumbIndex(): Promise<CrumbIndex> {
+  const course = await getCourse();
+  return Object.fromEntries(
+    Object.values(course.moduleMap).map((m) => [
+      m.id,
+      [m.code, m.title, Object.fromEntries(m.lessons.map((l, i) => [l.slug, `${m.code}.${i + 1} ${l.title}`]))],
+    ]),
+  );
 }
 
+async function CrumbsWithIndex() {
+  return <Crumbs index={await crumbIndex()} />;
+}
+
+/** The reviews-due count, linking to the queue. Reads the DB, so it streams in. Hidden at zero. */
+async function ReviewsDue() {
+  const { due } = await getReviewSummary();
+  if (!due) return null;
+  return (
+    <Link href="/review" className="chip chip-due due-link">
+      <Icon name="due" />
+      <span className="sr-only">Review: </span>
+      <span className="num">{due}</span> due
+    </Link>
+  );
+}
+
+/** The HUD top bar (DESIGN.md §5.1): brand, rail, breadcrumbs, Back/Esc, reviews due, toggles, Settings. */
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 h-(--header-h) border-b border-border bg-surface-1">
-      <div className="mx-auto flex h-full max-w-6xl items-center gap-6 px-4">
-        <Link href="/" className="flex items-center gap-2 font-display text-ui font-semibold uppercase tracking-[0.04em]">
-          <svg aria-hidden viewBox="0 0 16 16" className="size-4 text-signal">
-            <path d="M8 1 L13 6 L15 8 L8 15 L1 8 Z" fill="currentColor" />
-          </svg>
-          AI Leadership
+    <header className="topbar">
+      <div className="topbar-in">
+        <Link href="/" className="brand" aria-label="Starboard home">
+          STARBOARD
         </Link>
-        <Suspense fallback={<MainNav pathname={null} />}>
-          <MainNavWithReviews />
+        <svg className="topbar-rail" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 14">
+          <path d="M0 7H150L158 1H242L250 7H400" fill="none" stroke="var(--line)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          <path d="M158 1H242" stroke="var(--cyan)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        </svg>
+        <Suspense fallback={null}>
+          <CrumbsWithIndex />
         </Suspense>
-        <div className="ml-auto flex items-center gap-1">
-          <ThemeToggle />
-          <Link
-            href="/settings"
-            aria-label="Settings"
-            className="flex size-9 items-center justify-center rounded-md text-fg-secondary hover:bg-surface-3 hover:text-foreground"
-          >
-            <Settings aria-hidden className="size-[18px]" />
+        <div className="topbar-r">
+          <Suspense fallback={null}>
+            <ReviewsDue />
+          </Suspense>
+          <HudToggles />
+          <Link href="/settings" aria-label="Settings" className="topbar-icon">
+            <Icon name="settings" className="size-[18px]" />
           </Link>
         </div>
       </div>

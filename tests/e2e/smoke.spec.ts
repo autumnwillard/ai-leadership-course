@@ -17,7 +17,10 @@ const PAGES = [
 ];
 
 async function setTheme(page: Page, theme: "dark" | "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
+  await page.addInitScript((t) => {
+    localStorage.setItem("theme", t);
+    sessionStorage.setItem("sb-boot", "1"); // the home boot sequence has its own spec
+  }, theme);
 }
 
 async function expectNoAxeViolations(page: Page) {
@@ -117,12 +120,14 @@ test("a lesson can be completed end to end, and progress persists", async ({
     });
 
   await page.goto("/");
-  await expect(page.locator("#main").getByText("/ 74 lessons")).toBeVisible();
+  const missions = page
+    .getByRole("navigation", { name: "Main menu" })
+    .getByRole("link", { name: /^Missions/ });
+  await expect(missions).toContainText("1/74");
+  await missions.focus();
   await expect(
-    page
-      .locator("#main")
-      .getByRole("progressbar", { name: /Use: 1 of 18 lessons/ }),
-  ).toBeVisible();
+    page.getByRole("region", { name: "Missions" }).getByRole("listitem").filter({ hasText: "Use" }),
+  ).toContainText("1/18");
   await page.goto("/labs");
   await expect(
     page.getByRole("link", { name: /The agent loop, felt.*Done/ }),

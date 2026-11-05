@@ -1,0 +1,286 @@
+import { createClient } from "@libsql/client";
+import { expect, test, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+// Home (DESIGN.md §5.2–5.3): the game menu, its readouts and the brain network, the boot
+// sequence, reduced motion, the weekly-rhythm rider, the empty and finished-module states,
+// and axe in both themes.
+//
+// Specs share one test DB and run in file-name order. This one runs before any spec creates
+// progress, so the learner starts brand new; it removes everything it seeds afterwards.
+
+const SHOTS = process.env.SHOT_DIR;
+const NAV = { timeout: 60_000 };
+const U0 = ["u0-start-here/01-what-changed-in-the-last-6-months", "u0-start-here/02-diagnostic"];
+
+async function sql(statements: { sql: string; args?: (string | number)[] }[]) {
+  const db = createClient({ url: "file:data/test.db" });
+  try {
+    for (const s of statements) await db.execute(s);
+  } finally {
+    db.close();
+  }
+}
+
+/** This week's Monday to today, as YYYY-MM-DD local dates. */
+function thisWeek() {
+  const now = new Date();
+  const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+  const out: string[] = [];
+  for (let d = new Date(monday); d <= now; d.setDate(d.getDate() + 1)) out.push(d.toLocaleDateString("en-CA"));
+  return out;
+}
+
+const cleanup = () =>
+  sql([
+    { sql: `DELETE FROM lesson_progress WHERE lesson_key IN (${U0.map(() => "?").join(",")})`, args: U0 },
+    { sql: "DELETE FROM activity" },
+  ]).catch(() => {}); // tables may not exist before the first request
+
+test.afterAll(cleanup);
+test.describe.configure({ mode: "serial", timeout: 120_000 });
+
+async function open(page: Page, { theme = "dark", boot = false }: { theme?: "dark" | "light"; boot?: boolean } = {}) {
+  await page.addInitScript(
+    ([t, b]) => {
+      localStorage.setItem("theme", t as string);
+      if (!b) sessionStorage.setItem("sb-boot", "1");
+    },
+    [theme, boot] as const,
+  );
+  await page.goto("/");
+  await expect(menu(page)).toBeVisible(NAV);
+}
+
+const menu = (page: Page) => page.getByRole("navigation", { name: "Main menu" });
+const item = (page: Page, name: string) => menu(page).getByRole("link", { name: new RegExp(`^${name}`) });
+const readout = (page: Page) => page.locator("section.gm-read");
+
+async function expectNoAxeViolations(page: Page) {
+  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+  expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+}
+
+test("a brand-new learner gets a Start command, the first lesson and empty instruments", async ({ page }) => {
+  await open(page);
+  await expect(item(page, "Start")).toContainText("U0.1");
+  await expect(readout(page).getByRole("heading", { name: "First mission" })).toBeVisible();
+  await expect(readout(page).getByRole("link", { name: /Begin/ })).toHaveAttribute("href", `/m/${U0[0]}`);
+  await expect(readout(page).getByRole("link", { name: "Take the diagnostic" })).toBeVisible();
+  await expect(item(page, "Missions")).toContainText("0/74");
+  await expect(item(page, "Review")).toContainText("Unlocks as you finish lessons");
+  await expect(page.locator("#deck")).toContainText("No sessions yet this week");
+  await expect(page.getByRole("img", { name: /Course network shaped like a brain: 74 lessons/ })).toBeVisible();
+  // Nothing is lit yet; the first lesson is the current node.
+  await expect(page.locator(".brain .nd.done")).toHaveCount(0);
+  await expect(page.locator(".brain .cur-code")).toHaveText("U0.1");
+});
+
+test("the menu works by keyboard: arrows move, the bracket and readout follow, Enter goes", async ({ page }) => {
+  await open(page);
+  const brain = page.locator("svg.brain");
+  await item(page, "Start").focus();
+  await expect(item(page, "Start")).toHaveClass(/\bon\b/);
+  await expect(brain).toHaveAttribute("data-hl", "continue");
+
+  await page.keyboard.press("ArrowDown");
+  await expect(item(page, "Missions")).toBeFocused();
+  await expect(item(page, "Missions")).toHaveClass(/\bon\b/);
+  await expect(readout(page).getByRole("heading", { name: "Missions" })).toBeVisible();
+  await expect(brain).toHaveAttribute("data-hl", "missions");
+
+  // The bracket slides to the selected item.
+  const sel = page.locator(".gm-sel");
+  await expect
+    .poll(async () => {
+      const [a, b] = await Promise.all([sel.boundingBox(), item(page, "Missions").boundingBox()]);
+      return a && b ? Math.abs(a.y - b.y) : 99;
+    })
+    .toBeLessThan(2);
+
+  await page.keyboard.press("ArrowDown");
+  await expect(item(page, "Labs")).toBeFocused();
+  await expect(brain).toHaveAttribute("data-hl", "labs");
+  await page.keyboard.press("End");
+  await expect(item(page, "Progress")).toBeFocused();
+  await page.keyboard.press("ArrowDown"); // wraps
+  await expect(item(page, "Start")).toBeFocused();
+  await page.keyboard.press("ArrowUp"); // wraps back
+  await expect(item(page, "Progress")).toBeFocused();
+  await page.keyboard.press("Home");
+  await expect(item(page, "Start")).toBeFocused();
+
+  // Hover selects too.
+  await item(page, "Codex").hover();
+  await expect(brain).toHaveAttribute("data-hl", "codex");
+  await expect(readout(page).getByRole("heading", { name: "Codex" })).toBeVisible();
+
+  // Enter charges, then navigates.
+  await item(page, "Missions").focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/map$/, NAV);
+});
+
+test("Progress goes to the instrument deck and focuses it", async ({ page }) => {
+  await open(page);
+  await item(page, "Progress").click();
+  await expect(page.locator("#deck")).toBeFocused();
+  await expect(page).toHaveURL(/#deck$/);
+});
+
+/**
+ * Opens home with the boot sequence due, and holds it on screen: the page's timers are frozen
+ * and its CSS animations paused, so the test (not `next dev`'s speed) decides when it ends.
+ */
+async function openBooting(page: Page) {
+  await page.clock.install();
+  await page.addInitScript(() => {
+    localStorage.setItem("theme", "dark");
+    document.addEventListener("DOMContentLoaded", () => document.getAnimations().forEach((a) => a.pause()));
+  });
+  await page.goto("/");
+  await expect(menu(page)).toBeAttached(NAV);
+  await expect(page.locator("html")).toHaveClass(/boot-pending/);
+  await expect(page.locator(".boot")).toBeVisible();
+  // Wait for hydration: the boot component marks the session once it has taken over.
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("sb-boot")), NAV).toBe("1");
+  await expect(page.locator(".boot")).toBeVisible(); // still up once hydrated
+}
+
+test("the boot sequence runs once per session and any key skips it", async ({ page }) => {
+  await openBooting(page);
+  const boot = page.locator(".boot");
+  await page.keyboard.press("Space");
+  await expect(boot).toBeHidden();
+  await expect(page.locator("html")).not.toHaveClass(/boot-pending/);
+  await page.reload();
+  await expect(menu(page)).toBeVisible(NAV);
+  await expect(boot).toBeHidden();
+  await expect(page.locator("html")).not.toHaveClass(/boot-pending/);
+});
+
+test("the boot ends by itself, and its Skip button works", async ({ page }) => {
+  await openBooting(page);
+  await page.clock.runFor(1600);
+  await expect(page.locator(".boot")).toBeHidden();
+
+  await page.evaluate(() => sessionStorage.removeItem("sb-boot"));
+  await page.reload();
+  await expect(page.locator(".boot")).toBeVisible(NAV);
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("sb-boot")), NAV).toBe("1");
+  // Keyboard users reach Skip with Tab (Tab alone doesn't end the boot).
+  // It's the first thing in main, after the top bar.
+  for (let i = 0; i < 20 && (await page.evaluate(() => document.activeElement?.textContent)) !== "Skip intro"; i++)
+    await page.keyboard.press("Tab");
+  expect(await page.evaluate(() => document.activeElement?.textContent)).toBe("Skip intro");
+  await expect(page.locator(".boot")).toBeVisible();
+  // Locator clicks wait on animation frames, which the frozen clock holds, so click by position.
+  const box = await page.evaluate(() => {
+    const r = document.querySelector(".boot-skip")!.getBoundingClientRect();
+    return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+  });
+  await page.mouse.click(box.x, box.y);
+  await expect(page.locator(".boot")).toBeHidden();
+});
+
+test("the weekly-rhythm dot rides the waveform, up and down its spikes", async ({ page }) => {
+  // Activity on every day so far this week, so the trace has spikes to climb.
+  await sql(thisWeek().map((date, i) => ({ sql: "INSERT OR REPLACE INTO activity (date, items) VALUES (?, ?)", args: [date, 3 + ((i * 5) % 9)] })));
+  await open(page);
+  const wave = page.getByRole("img", { name: /^This week so far/ });
+  await expect(wave).toBeVisible();
+
+  const samples = await page.evaluate(async () => {
+    const rider = document.querySelector<SVGCircleElement>(".wave .rider")!;
+    const trace = document.querySelector<SVGPathElement>(".wave .tr")!;
+    const [anim] = rider.getAnimations();
+    if (!anim) return null;
+    anim.pause();
+    const duration = Number(anim.effect!.getTiming().duration);
+    const todayAt = Number(rider.dataset.todayAt);
+    const total = trace.getTotalLength();
+    const ctm = trace.getScreenCTM()!;
+    const out: { y: number; dx: number; dy: number }[] = [];
+    // The ride goes from the start to today over the first 85% of the loop.
+    for (let i = 1; i <= 24; i++) {
+      const f = i / 25;
+      anim.currentTime = duration * 0.85 * f;
+      await new Promise(requestAnimationFrame);
+      const r = rider.getBoundingClientRect();
+      const p = trace.getPointAtLength(total * todayAt * f).matrixTransform(ctm);
+      const cx = r.x + r.width / 2, cy = r.y + r.height / 2;
+      out.push({ y: cy, dx: Math.abs(cx - p.x), dy: Math.abs(cy - p.y) });
+    }
+    return out;
+  });
+
+  expect(samples, "the rider has an animation").not.toBeNull();
+  const ys = samples!.map((s) => s.y);
+  // It goes up and down (spikes are tens of pixels tall), and stays on the trace throughout.
+  expect(Math.max(...ys) - Math.min(...ys)).toBeGreaterThan(10);
+  for (const s of samples!) {
+    expect(s.dx).toBeLessThan(1.5);
+    expect(s.dy).toBeLessThan(1.5);
+  }
+  if (SHOTS) await page.locator("#deck").screenshot({ path: `${SHOTS}/home-deck-dark.png` });
+});
+
+test("with reduced motion: no boot, no ambient loops, and the rhythm dot rests at today", async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await context.newPage();
+  await open(page, { boot: true }); // the session hasn't booted, but reduced motion skips it
+  await expect(page.locator(".boot")).toBeHidden();
+  await expect(page.locator("html")).not.toHaveClass(/boot-pending/);
+
+  const state = await page.evaluate(() => {
+    const rider = document.querySelector<SVGCircleElement>(".wave .rider")!;
+    const trace = document.querySelector<SVGPathElement>(".wave .tr")!;
+    const today = document.querySelector<SVGLineElement>(".wave .today")!;
+    const p = trace.getPointAtLength(trace.getTotalLength() * Number(rider.dataset.todayAt)).matrixTransform(trace.getScreenCTM()!);
+    const r = rider.getBoundingClientRect();
+    const t = today.getBoundingClientRect();
+    return {
+      riderAnims: rider.getAnimations().length,
+      pulseAnims: document.querySelector(".brain .pulse")?.getAnimations().length ?? 0,
+      dx: Math.abs(r.x + r.width / 2 - p.x),
+      dy: Math.abs(r.y + r.height / 2 - p.y),
+      nearToday: Math.abs(r.x + r.width / 2 - t.x),
+    };
+  });
+  expect(state.riderAnims).toBe(0);
+  expect(state.pulseAnims).toBe(0);
+  expect(state.dx).toBeLessThan(1.5);
+  expect(state.dy).toBeLessThan(1.5);
+  expect(state.nearToday).toBeLessThan(8); // on today's peak, by the dashed today line
+  await context.close();
+});
+
+test("finishing a module shows the module-complete state", async ({ page }) => {
+  const now = Date.now();
+  await sql(U0.map((k, i) => ({ sql: "INSERT OR REPLACE INTO lesson_progress VALUES (?, 'completed', 3, ?, ?)", args: [k, now - (3 - i) * 60_000, now - (2 - i) * 60_000] })));
+  await open(page);
+  await expect(item(page, "Continue")).toContainText("U0 complete");
+  await expect(readout(page).getByRole("heading", { name: "Module complete" })).toBeVisible();
+  await expect(readout(page).getByRole("link", { name: /Next: U1\.1/ })).toBeVisible();
+  await expect(item(page, "Missions")).toContainText("2/74");
+  await expect(page.locator(".brain .nd.done")).toHaveCount(2);
+});
+
+for (const theme of ["dark", "light"] as const) {
+  for (const width of [1280, 390]) {
+    test(`home passes axe and doesn't scroll sideways (${theme}, ${width}px)`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await open(page, { theme });
+      await expect(page.locator("html")).toHaveClass(new RegExp(`\\b${theme}\\b`));
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+      await expectNoAxeViolations(page);
+      // Every readout passes too.
+      for (const name of ["Missions", "Labs", "Review", "Codex", "Progress"]) {
+        await item(page, name).focus();
+        await expect(readout(page)).toBeVisible();
+      }
+      await expectNoAxeViolations(page);
+      if (SHOTS) await page.screenshot({ path: `${SHOTS}/home-${theme}-${width}.png`, fullPage: true });
+    });
+  }
+}

@@ -54,7 +54,10 @@ test.afterAll(reset);
 test.describe.configure({ mode: "serial", timeout: 300_000 });
 
 async function setTheme(page: Page, theme: "dark" | "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
+  await page.addInitScript((t) => {
+    localStorage.setItem("theme", t);
+    sessionStorage.setItem("sb-boot", "1"); // the home boot sequence has its own spec
+  }, theme);
 }
 
 async function expectNoAxeViolations(page: Page) {
@@ -74,8 +77,10 @@ async function saving(page: Page, action: () => Promise<unknown>) {
   await saved;
 }
 
-const reviewPanel = (page: Page) => page.locator("section", { has: page.getByRole("heading", { name: "Review", exact: true }) });
-const navReview = (page: Page) => page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: /^Review/ });
+// Home: the Review command in the game menu, its readout, and the top bar's due chip.
+const menuReview = (page: Page) => page.getByRole("navigation", { name: "Main menu" }).getByRole("link", { name: /^Review/ });
+const reviewReadout = (page: Page) => page.getByRole("region", { name: /^(Reviews due|Review)$/ });
+const dueChip = (page: Page) => page.getByRole("banner").getByRole("link", { name: /^Review:/ });
 
 test("completing a lesson unlocks its cards; reviewing them by keyboard updates due count and mastery", async ({ page }) => {
   await setTheme(page, "dark");
@@ -115,13 +120,15 @@ test("completing a lesson unlocks its cards; reviewing them by keyboard updates 
 
   // The dashboard and the header show the lesson's cards as due.
   await page.goto("/");
-  await expect(reviewPanel(page)).toContainText(`${cards.length} cards due`, NAV);
-  await expect(navReview(page)).toHaveAccessibleName(`Review ${cards.length} cards due`);
+  await expect(menuReview(page)).toContainText(`${cards.length} due`, NAV);
+  await expect(dueChip(page)).toHaveAccessibleName(`Review: ${cards.length} due`);
+  await menuReview(page).focus();
+  await expect(reviewReadout(page)).toContainText(`${cards.length} cards`);
   await expectNoAxeViolations(page);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/review-dashboard-dark.png`, fullPage: true });
 
   // Review every card with the keyboard only.
-  await reviewPanel(page).getByRole("link", { name: /Start review/ }).click();
+  await reviewReadout(page).getByRole("link", { name: /Start review/ }).click();
   await expect(page).toHaveURL(/\/review$/, NAV);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(`${cards.length} of ${cards.length} left`, NAV);
   const prompts = new Set(cards.map((c) => c.prompt));
@@ -132,7 +139,7 @@ test("completing a lesson unlocks its cards; reviewing them by keyboard updates 
     const text = (await prompt.textContent()) ?? "";
     expect(prompts.has(text)).toBe(true);
     // The confident miss put every u1.review card first, flagged.
-    await expect(page.getByText("Missed with confidence")).toBeVisible();
+    await expect(page.getByText("Missed with confidence", { exact: true })).toBeVisible();
 
     await page.keyboard.press("Space");
     const answerHeading = page.getByRole("heading", { name: "Model answer" });
@@ -161,9 +168,10 @@ test("completing a lesson unlocks its cards; reviewing them by keyboard updates 
 
   // Due count is back to zero, and the objective is Mastered on the module page.
   await page.goto("/");
-  await expect(reviewPanel(page)).toContainText("0 cards due", NAV);
-  await expect(reviewPanel(page)).toContainText(/Next card due in \d+ days?/);
-  await expect(navReview(page)).toHaveAccessibleName("Review");
+  await expect(menuReview(page)).toContainText("Nothing due", NAV);
+  await menuReview(page).focus();
+  await expect(reviewReadout(page)).toContainText(/Next card due in \d+ days?/);
+  await expect(dueChip(page)).toHaveCount(0);
   await page.goto("/m/u1-agent-craft");
   await expect(page.getByRole("listitem").filter({ hasText: "u1.review" })).toContainText("Mastered", NAV);
 
@@ -182,7 +190,8 @@ test("a card that comes due later shows up again; Again repeats it in the sessio
   await sql([{ sql: "UPDATE cards SET due = ? WHERE id = ?", args: [Date.now() - 60_000, cards[0].id] }]);
 
   await page.goto("/");
-  await expect(reviewPanel(page)).toContainText("1 card due", NAV);
+  await expect(menuReview(page)).toContainText("1 due", NAV);
+  await expect(dueChip(page)).toHaveAccessibleName("Review: 1 due");
   await expect(page.locator("html")).toHaveClass(/light/);
   await expectNoAxeViolations(page);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/review-dashboard-light.png`, fullPage: true });
@@ -190,7 +199,7 @@ test("a card that comes due later shows up again; Again repeats it in the sessio
   await page.goto("/review");
   const prompt = page.getByRole("heading", { name: cards[0].prompt });
   await expect(prompt).toBeFocused(NAV);
-  await expect(page.getByText("Missed with confidence")).toHaveCount(0);
+  await expect(page.getByText("Missed with confidence", { exact: true })).toHaveCount(0);
   await expectNoAxeViolations(page);
 
   // Typing an answer doesn't trigger shortcuts.

@@ -1,0 +1,285 @@
+/* Home: game menu over the course brain, instrument deck below. DESIGN.md §5.2–5.3.
+   Uses the HUD tokens from app/globals.css only. */
+
+/* The home stage is the full 1280px HUD width, not the 1152px reading container. */
+main:has(> .home) { max-width: var(--container-stage); padding-top: 1rem; padding-bottom: 2.5rem; }
+.home { position: relative; }
+
+/* ---------- stage: menu | brain | readout ---------- */
+.home-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(18rem, 23rem) minmax(0, 1fr) 19rem;
+  align-items: center;
+  min-height: 34rem;
+  border: 1px solid var(--line-2);
+  border-bottom: 0;
+}
+.home-skeleton { min-height: 34rem; }
+.brain {
+  grid-column: 2;
+  grid-row: 1;
+  display: block;
+  width: calc(100% + 5rem);
+  height: auto;
+  max-height: 37rem;
+  margin-inline: -4rem -1rem;
+  overflow: visible;
+}
+.gm-menu { grid-column: 1; grid-row: 1; position: relative; z-index: 2; padding: 1.25rem 0 1.25rem 1.5rem; }
+.gm-read { grid-column: 3; grid-row: 1; position: relative; z-index: 2; margin-right: 1.25rem; background: color-mix(in srgb, var(--hull) 90%, transparent); }
+
+/* ---------- the game menu ---------- */
+.gm-menu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
+.gm-item {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  padding: 0.625rem 1.125rem 0.6875rem 1.375rem;
+  color: var(--fg);
+  text-decoration: none;
+}
+.gm-item::before { /* the charge */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent, var(--glow) 70%, var(--cyan));
+  opacity: 0.35;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.gm-label {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-menu);
+  line-height: var(--text-menu--line-height);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color var(--dur-base), text-shadow 250ms, letter-spacing var(--dur-slow) var(--ease-hud);
+}
+.gm-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.625rem;
+  margin-top: 0.1875rem;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--dim);
+}
+.gm-status .num { font-size: 0.875rem; }
+.gm-item.on .gm-label { color: var(--cyan); font-weight: 600; letter-spacing: 0.09em; text-shadow: 0 0 14px var(--glow), 0 0 2px var(--glow); }
+.gm-item.on .gm-status { color: var(--fg); }
+/* Keyboard focus keeps the standard 2px ring (inset: the item clips overflow), whatever the pointer selects. */
+.gm-item:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+.gm-item:focus-visible .gm-label { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+/* The bracket carries the visible focus indicator: brighter and thicker when it's keyboard focus. */
+.gm-menu:has(.gm-item:focus-visible) .gm-sel i { border-width: 2px; }
+.gm-sel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: transform var(--dur-slow) var(--ease-hud), height var(--dur-slow) var(--ease-hud), width var(--dur-slow) var(--ease-hud);
+}
+.gm-sel:not([data-placed]) { transition: none; }
+.gm-sel::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--sel-fill), transparent 85%); }
+.gm-sel i { position: absolute; top: 0; bottom: 0; width: 12px; border: 1px solid var(--cyan); filter: drop-shadow(0 0 4px var(--glow)); }
+.gm-sel i:first-child { left: 0; border-right: 0; }
+.gm-sel i:last-child { right: 0; border-left: 0; }
+.gm-sel b { position: absolute; left: -1px; top: 50%; width: 3px; height: 44%; transform: translateY(-50%); background: var(--cyan); box-shadow: 0 0 10px var(--glow); }
+/* Without JS the bracket can't be measured: the selected item gets its own frame. */
+.gm-menu:not(:has(.gm-sel[style])) .gm-item.on { box-shadow: inset 3px 0 0 var(--cyan); }
+
+/* ---------- readout ---------- */
+.gm-read { padding: 0.875rem 1rem 1rem; }
+.gm-read .hud-title { margin-bottom: 0.25rem; }
+.gm-read p { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--dim); }
+.gm-read .read-big { font-family: var(--font-display); font-size: 1.375rem; line-height: 1.2; font-weight: 500; color: var(--fg); margin: 0 0 0.375rem; }
+.gm-read .read-big .num { font-size: 0.85em; color: var(--cyan); }
+.read-row { display: flex; justify-content: space-between; align-items: center; gap: 0.625rem; margin-top: 0.625rem; font-size: 0.90625rem; color: var(--fg); }
+.read-row + .read-row { margin-top: 0.375rem; }
+.read-act { margin-top: 0.875rem; width: 100%; }
+.gm-read .read-note { margin-top: 0.75rem; font-size: 0.875rem; }
+.gm-read a:not(.btn) { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
+.read-list { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.4375rem; }
+.read-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto 5.5rem; gap: 0.5rem; align-items: center; font-size: 0.875rem; color: var(--fg); }
+.read-w { color: var(--dim); font-size: 0.84375rem; }
+.read-feed { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+.read-feed li { display: grid; grid-template-columns: 1rem minmax(0, 1fr); gap: 0.5rem; align-items: start; }
+.read-feed svg { margin-top: 0.1875rem; }
+.read-q { display: block; font-size: 0.875rem; line-height: 1.35; color: var(--fg); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.read-feed .read-w { display: block; margin-top: 0.125rem; }
+.read-diag { margin-top: 0.875rem; padding-top: 0.75rem; border-top: 1px solid var(--line-2); display: grid; gap: 0.25rem; }
+.read-sub { margin: 0 0 0.125rem; font-family: var(--font-display); font-size: 0.8125rem; font-weight: 700; letter-spacing: var(--tracking-hud); text-transform: uppercase; color: var(--fg); }
+
+/* ---------- legend ---------- */
+.brain-legend {
+  position: absolute;
+  right: 21rem;
+  bottom: 0.75rem;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.84375rem;
+  color: var(--dim);
+}
+.brain-legend li { display: inline-flex; align-items: center; gap: 0.3125rem; }
+.brain-legend svg { width: 12px; height: 12px; fill: currentColor; stroke: currentColor; stroke-width: 1.5; }
+.brain-legend .lg-done { color: var(--teal); }
+.brain-legend .lg-now { color: var(--cyan); }
+.brain-legend .lg-due { color: var(--amber); }
+
+/* ---------- the brain ---------- */
+.brain .cl { fill: none; stroke: var(--flt); stroke-opacity: 0.42; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.brain .cd { stroke: var(--flt); stroke-width: 3.8; stroke-linecap: round; }
+.brain .su { stroke: var(--flt); stroke-opacity: 0.75; stroke-width: 2.6; stroke-linecap: round; }
+.brain .ed { fill: none; stroke: var(--flt); stroke-width: 1.2; opacity: 0.8; vector-effect: non-scaling-stroke; transition: opacity var(--dur-slow); }
+.brain .ed.done { stroke: var(--teal); opacity: 0.95; }
+.brain .ed.module { stroke-dasharray: 3 5; opacity: 0.6; }
+.brain .ed.tract { stroke: var(--azure); stroke-dasharray: 2 5; opacity: 0.7; }
+.brain .nd { fill: var(--void); stroke: var(--flt); stroke-width: 1.8; transition: opacity var(--dur-slow), stroke var(--dur-slow), fill var(--dur-slow); }
+.brain .nd.done { fill: var(--teal); stroke: var(--teal); }
+.brain .nd.now { fill: var(--cyan); stroke: var(--cyan); }
+.brain .lit { filter: var(--bloom-s); }
+.brain .lock { fill: none; stroke: var(--cyan); stroke-width: 1.6; }
+.brain .cur-code { font-family: var(--font-mono); font-size: 24px; fill: var(--cyan); }
+.brain .pulse { fill: none; stroke: var(--cyan); stroke-width: 1.4; transform-box: fill-box; transform-origin: center; animation: brain-pulse 2.6s ease-out infinite; }
+.brain .pulse.p2 { animation-delay: 1.3s; }
+.brain .due-m { fill: none; stroke: var(--amber); stroke-width: 2; stroke-linejoin: round; opacity: 0.9; transition: opacity var(--dur-slow); }
+.brain .rg { opacity: 0; transition: opacity 400ms var(--ease-hud); }
+:root.light .brain .rg { display: none; } /* daylight is printed ink: no halos; labels and strokes carry the highlight */
+.brain .rl {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 23px;
+  letter-spacing: 0.16em;
+  fill: var(--dim);
+  transition: fill var(--dur-slow);
+}
+.brain .sweep { stroke: var(--cyan); stroke-width: 1; opacity: 0; vector-effect: non-scaling-stroke; animation: brain-sweep 11s linear infinite; }
+@keyframes brain-pulse { from { transform: scale(1); opacity: 0.9; } to { transform: scale(3.2); opacity: 0; } }
+@keyframes brain-sweep { from { transform: translateX(0); opacity: 0; } 8% { opacity: 0.3; } 92% { opacity: 0.3; } to { transform: translateX(840px); opacity: 0; } }
+
+/* Highlight modes, set by the menu (data-hl). Each lights its part of the brain. */
+.brain[data-hl="continue"] .nd:not(.cur-b),
+.brain[data-hl="review"] .nd:not(.due),
+.brain[data-hl="codex"] .nd:not(.term),
+.brain[data-hl="progress"] .nd:not(.focus) { opacity: 0.32; }
+.brain[data-hl="labs"] .nd:not(.lab) { opacity: 0.22; }
+.brain[data-hl="labs"] .nd.lab { stroke: var(--cyan); stroke-width: 2.4; }
+.brain[data-hl="codex"] .nd.term:not(.done) { stroke: var(--cyan); }
+.brain:is([data-hl="labs"], [data-hl="review"], [data-hl="codex"], [data-hl="progress"]) .ed { opacity: 0.35; }
+.brain[data-hl="review"] .due-m { opacity: 1; stroke-width: 2.6; }
+.brain[data-hl="continue"] .rg.cur-b,
+.brain[data-hl="progress"] .rg.focus { opacity: 1; }
+.brain[data-hl="missions"] .rg { opacity: 0.55; }
+.brain[data-hl="continue"] .rl.cur-b,
+.brain[data-hl="missions"] .rl { fill: var(--cyan); }
+
+/* ---------- instrument deck ---------- */
+.deck {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 0 1.75rem;
+  padding: 0 1.5rem 1.5rem;
+  border: 1px solid var(--line-2);
+  border-top: 0;
+  transition: box-shadow 400ms;
+}
+.deck:focus { box-shadow: inset 0 0 0 1px var(--cyan), 0 0 24px var(--glow-2); }
+.deck-rail { grid-column: 1 / -1; width: calc(100% + 3rem) !important; margin: 0 -1.5rem 0.75rem; }
+.deck-h {
+  margin: 0 0 0.625rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-hud);
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.deck-h a { color: inherit; text-decoration: none; }
+.deck-h a:hover { text-decoration: underline; }
+.deck-ladder { font-family: var(--font-sans); font-weight: 400; font-size: 0.875rem; letter-spacing: 0; text-transform: none; color: var(--dim); }
+.deck-m { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.875rem 1.25rem; align-items: start; align-content: start; }
+.deck-m .deck-h { grid-column: 1 / -1; }
+.sumring p { margin: 0; font-size: 0.875rem; color: var(--dim); }
+.sumring p b { color: var(--fg); }
+.sumring a { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
+.deck .gauges { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr)); gap: 0.875rem 0.5rem; }
+.deck .gauge svg { max-width: 5rem; }
+.deck-big { margin: 0; font-family: var(--font-wide); font-weight: 300; font-size: 1.625rem; color: var(--fg); }
+.deck-big b { color: var(--cyan); font-weight: 500; font-family: var(--font-wide); }
+.deck-s { margin: 0.125rem 0 0.5rem; font-size: 0.875rem; color: var(--dim); }
+.deck .wave { max-width: 28rem; }
+
+/* ---------- boot ---------- */
+.boot { display: none; }
+:root.boot-pending .boot {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  background: var(--void);
+  animation: boot-out 350ms 1.15s forwards; /* ends itself even without JS */
+}
+.boot-lines { width: min(32rem, 80%); display: grid; gap: 0.625rem; justify-items: center; }
+.boot-bar { height: 1px; width: 100%; background: var(--cyan); box-shadow: 0 0 8px var(--glow), 0 0 22px var(--glow-2); transform: scaleX(0); animation: boot-bar 620ms var(--ease-hud) forwards; }
+.boot-t { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.3em; color: var(--dim); opacity: 0; animation: boot-in 300ms 150ms forwards; }
+.boot-skip { position: absolute; right: 1rem; bottom: 1rem; }
+:root.boot-pending .boot-rise { animation: boot-rise 500ms var(--ease-hud) backwards; animation-delay: calc(0.75s + var(--i, 0) * 70ms); }
+:root.boot-pending .boot-fade { animation: boot-lit 700ms ease-out backwards; animation-delay: 0.7s; }
+@keyframes boot-bar { to { transform: scaleX(1); } }
+@keyframes boot-in { to { opacity: 1; } }
+@keyframes boot-out { to { opacity: 0; visibility: hidden; } }
+@keyframes boot-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes boot-lit { from { opacity: 0; filter: brightness(2.2); } to { opacity: 1; filter: none; } }
+
+/* ---------- responsive ---------- */
+@media (max-width: 75rem) {
+  .home-stage { grid-template-columns: minmax(17rem, 21rem) minmax(0, 1fr) 17.5rem; }
+  .brain-legend { right: 19rem; }
+}
+/* Between tablet and desktop the brain needs the width: the readout moves under it. */
+@media (max-width: 75rem) and (min-width: 53.8125rem) {
+  .home-stage { grid-template-columns: minmax(17rem, 21rem) minmax(0, 1fr); grid-template-rows: auto auto; }
+  .gm-read { grid-column: 2; grid-row: 2; margin: 0 1.25rem 3rem 0; }
+  .brain { width: 100%; margin-inline: 0; }
+  .brain-legend { right: auto; left: 1.5rem; }
+}
+@media (max-width: 75rem) {
+  .deck { grid-template-columns: minmax(0, 1fr); }
+  .deck-r { margin-top: 1.25rem; }
+}
+@media (max-width: 53.75rem) {
+  .home-stage { display: flex; flex-direction: column; align-items: stretch; min-height: 0; border: 0; }
+  .gm-menu { order: 1; padding: 0.25rem 0 0.75rem; }
+  .brain { order: 2; width: 100%; max-height: none; margin: 0.25rem 0 0.5rem; }
+  .brain-legend { order: 3; position: static; margin: 0 0 1rem; }
+  .gm-read { order: 4; margin: 0 0 1rem; }
+  .deck { border: 0; padding: 0; }
+  .deck-rail { width: 100% !important; margin: 0 0 0.75rem; }
+  .deck-m { grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
+  .sumring { justify-self: center; }
+  .deck .gauges { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Region labels move to two rows above and below the brain, and grow to stay legible. */
+  .brain .rl { font-size: 40px; letter-spacing: 0.08em; transform: translate(var(--mx), var(--my)); }
+  /* Marks scale up so shape (dot, ring, diamond, triangle) still reads at phone size. */
+  .brain .nd, .brain .lock { transform-box: fill-box; transform-origin: center; transform: scale(1.7); stroke-width: 2.4; }
+  .brain .due-m { stroke-width: 3.4; }
+  .brain .cur-code { font-size: 34px; }
+}

@@ -1,0 +1,46 @@
+<title>Starboard Demo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400..700;1,400&family=Jura:wght@300..700&family=Kode+Mono:wght@400..600&family=Saira:wdth,wght@75..125,200..600&display=swap">
+<style>
+/* Layout: one board, four tabbed options. Each option = caption strip, full-bleed HUD stage, then the lesson page in that HUD (Read mode).
+   Dark-first single world ("night"); each option carries its own Daylight switch (.day) that remaps the same tokens. */
+:root{
+  color-scheme:dark;
+  --void:#030a13;      /* page ground, near-black navy */
+  --hull:#06121f;      /* panel fill */
+  --plate:#0d1a28;     /* calm reading surface */
+  --ink:#e2eef5;       /* prose */
+  --fg:#cfe9f4;        /* UI text */
+  --dim:#8eb3c6;       /* secondary text, 7.9:1 on plate */
+  --cyan:#5fe6ff;      /* signal: live, current, interactive */
+  --teal:#37dcc0;      /* done / learned */
+  --azure:#5aa2ff;     /* secondary structure */
+  --amber:#ffb648;     /* the one warm accent: things that need you */
+  --edge:#2f86a3;      /* control boundaries, >=4.2:1 */
+  --flt:#3a7a92;       /* future nodes, 3.9:1 */
+  --line:rgba(95,230,255,.22);   /* decorative hairlines */
+  --line-2:rgba(95,230,255,.10);
+  --grid:rgba(95,230,255,.045);
+  --micro:rgba(142,179,198,.55); /* decorative micro-type only (aria-hidden) */
+  --glow:rgba(95,230,255,.55);
+  --glow-2:rgba(95,230,255,.22);
+  --glow-t:rgba(55,220,192,.5);
+  --glow-a:rgba(255,182,72,.5);
+  --sel-fill:rgba(95,230,255,.08);
+  --f-ui:"Jura","Atkinson Hyperlegible Next",system-ui,sans-serif;
+  --f-wide:"Saira","Jura",system-ui,sans-serif;
+  --f-data:"Kode Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --f-read:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+/* Daylight: same world, light emitted becomes ink printed. No bloom, crisp 1px edges. */
+.day{
+  color-scheme:light;
+  --void:#e8f0f4;--hull:#f5f9fb;--plate:#ffffff;--ink:#0c1d28;--fg:#0f2836;--dim:#405f70;
+  --cyan:#006a85;--teal:#006b58;--azure:#1d4fc4;--amber:#8f4700;--edge:#4f8597;--flt:#658d9c;
+  --line:rgba(0,106,133,.28);--line-2:rgba(0,106,133,.14);--grid:rgba(0,106,133,.06);--micro:rgba(64,95,112,.78);
+  --glow:rgba(0,106,133,.0);--glow-2:rgba(0,106,133,0);--glow-t:rgba(0,0,0,0);--glow-a:rgba(0,0,0,0);--sel-fill:rgba(0,106,133,.07);
+}
+</style>
