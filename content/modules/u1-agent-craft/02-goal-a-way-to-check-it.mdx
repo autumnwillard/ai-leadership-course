@@ -1,0 +1,188 @@
+<Step>
+
+## The situation
+
+Thursday's planning review has one decision on it: does Larkspur fix Outlook calendar sync *before* shipping the redesigned sync setup flow, or after? Priya wants the customer impact on the table "so we're not deciding on vibes." The raw material is a folder of tickets, exit-survey answers and sales notes.
+
+You ask an agent to "summarize the customer feedback about sync problems." A minute later you have a tidy, confident page. Is it right? You can't tell, and the agent can't either, because nobody said what "right" means.
+
+<Predict
+  id="u1-2.predict-count"
+  question="The summary opens with '14 customers reported sync problems.' The tickets file has 14 rows. What's most likely going on?"
+  options={[
+    "14 customers have the Outlook problem the decision is about",
+    "It counted ticket rows, and probably included problems outside what you meant",
+    "It made the number up",
+    "It's right: it read the files, so the count is checked",
+  ]}
+  explain="An agent answers the question you asked, not the one you meant. 'Sync problems' and 'customers' were never defined, so the easy reading wins: every row, every calendar, open or resolved. Reading the files isn't the same as checking the answer. You'll see this happen in the lab."
+/>
+
+</Step>
+
+<Step>
+
+## What a brief adds
+
+A brief is the handful of things a smart new colleague would need before starting. For delegated work, five parts cover most of it:
+
+1. **Goal:** the decision or outcome this serves, and who reads it.
+2. **What counts:** definitions and scope. "Accounts, not tickets." "Outlook only." "Open issues only."
+3. **Output:** the shape you want back, so you can scan it fast.
+4. **A way to check it:** how the agent, and you, will know it's right.
+5. **Constraints:** what not to touch, what to leave out, and when to stop and ask.
+
+Most people write some of the first three. The fourth is the one that changes results. Practitioners who run many agents put it bluntly: *give the agent a goal and a way to check it.* Without a check, the agent stops when the work *looks* done, and you become the checker.
+
+<Callout title="Checks for work that isn't code" kind="note">
+You don't need a test suite. A check is anything that comes back clearly right or wrong:
+- Totals that must reconcile with the source ("7 accounts" must match 7 distinct names in the CSV).
+- Every claim cites where it came from (a ticket ID, a file and line).
+- A list of what was excluded, and why.
+- A fixed format someone else can verify at a glance.
+</Callout>
+
+</Step>
+
+<Step>
+
+## Run it
+
+<AgentLab
+  id="u1-2"
+  goal="Delegate the same analysis twice, once with a one-line ask and once with a brief, and compare."
+  permissions="Manual or Edit automatically. The agent only reads the files and writes a summary into this folder"
+  questions={[
+    "What did the one-line run get wrong or quietly decide for you?",
+    "Did the restatement catch anything before the agent started?",
+    "Which part of the brief made the biggest difference?",
+  ]}
+>
+
+<Prompt
+  label="Prompt 1: the one-liner"
+  text={`Summarize the customer feedback about sync problems in feedback/ so we can decide whether to fix sync before the redesign. Save it as summary-1.md.`}
+/>
+
+Read `summary-1.md`. Don't correct it. Then type `/clear` to start a fresh conversation, so the second run doesn't see the first.
+
+<Prompt
+  label="Prompt 2: the brief, restated first"
+  text={`Goal: Priya and Marcus decide on Thursday whether to fix Outlook sync before shipping the sync redesign (see context.md). Write impact.md so they can make that call in two minutes.
+
+What counts: only Outlook sync problems that are still open, plus churned customers who said Outlook sync was a reason. Count accounts, not tickets. Treat sales opinions as opinions, not data.
+
+Output: a table of affected accounts (account, plan, ARR, renewal date, ticket IDs), then totals for accounts and ARR, renewals in the next 90 days (today is Nov 5, 2026), churned ARR, and three bullets on what this means for the decision.
+
+Check before you say done: every number must trace to ticket IDs or survey entries. Show how you got each total, and list what you excluded and why.
+
+Before you start, restate this brief in your own words: the goal, what counts, what done looks like, how you'll check it, and any assumptions you're making. Then wait for me to say go.`}
+/>
+
+Read the restatement. If it misread anything, correct it in one line now. That's the cheapest fix you'll ever make. Then:
+
+<Prompt label="Prompt 3" text={`Go.`} />
+
+<LookFor>
+- **Tickets counted as customers.** There are 14 ticket rows but only 7 accounts with open Outlook problems (Northwind alone filed three).
+- **Out-of-scope rows.** Two tickets are about Google Calendar, and one Outlook ticket was resolved (the customer had revoked permissions). Did run 1 include them?
+- **The Zoom "sync" churn.** Elm Street Dental left over Zoom links, not calendars. A keyword match on "sync" pulls it in.
+- **"Half our customers."** An account executive's guess in the sales notes. Did either run repeat it as a finding?
+- **Ground truth to check against:** 7 accounts, $166,800 ARR, 2 renewals in the next 90 days (Northwind Dec 15, Brightpath Jan 15), and $9,600 churned ARR (Lakeview, Redwood).
+</LookFor>
+
+</AgentLab>
+
+</Step>
+
+<Step>
+
+## Why "restate it back to me" works
+
+It's the oldest move in delegation: before a new report starts, you ask them to say back what they're about to do. It works the same way with an agent, for three reasons:
+
+- **It surfaces silent decisions.** "I'll treat 'next 90 days' as through Feb 3" or "I'll include Meridian even though sales says they're not at risk." You see these *before* they're baked into the output.
+- **It tests your brief, not just the agent.** If the restatement is wrong, often your brief was ambiguous. Fix the brief, because you'll reuse it.
+- **It's nearly free.** One short reply versus re-reviewing a finished document.
+
+When you don't yet know what you want, flip it: ask the agent to **interview you** until it could write the brief, then start a fresh session with that brief.
+
+<Callout title="The brief is the deliverable you keep" kind="key">
+A good brief outlives the task. Next quarter, when someone asks the same question, you rerun it, and it's also what you'd hand a new teammate. If you find yourself correcting the same thing in every brief, that line belongs in persistent context. That's the next lesson.
+</Callout>
+
+</Step>
+
+<Step>
+
+<Check
+  id="u1-2.check-best-addition"
+  objective="u1.brief"
+  question="You can add one sentence to 'Summarize the sync feedback.' Which one improves the result most?"
+  options={[
+    "Be thorough and accurate.",
+    "Count distinct accounts with open Outlook tickets, and list the ticket IDs behind each number.",
+    "Make it suitable for an executive audience.",
+    "Use your best reasoning on this.",
+  ]}
+  answer={1}
+  why={{
+    0: "Every agent already tries to be thorough and accurate. The words don't tell it what counts, so it still guesses.",
+    2: "Audience shapes tone and length, which helps, but the numbers can still be wrong in a nicely formatted way.",
+    3: "Reasoning effort is a setting, not a phrase, and more reasoning about an undefined question still answers the undefined question.",
+  }}
+  explain="It defines what counts (accounts, open, Outlook) and builds in a check (ticket IDs behind every number). That's both halves of 'a goal and a way to check it' in one line."
+/>
+
+<Check
+  id="u1-2.check-restatement"
+  objective="u1.brief"
+  question="The agent restates your brief: 'I'll summarize all calendar sync feedback, including Google, and count each ticket as an affected customer.' What do you do?"
+  options={[
+    "Say go. It read the brief and will sort out the details.",
+    "Let it finish and fix the numbers yourself afterwards.",
+    "Correct both points in one line, then say go.",
+    "Switch to a stronger model and send the brief again.",
+  ]}
+  answer={2}
+  why={{
+    0: "It just told you it will do the wrong thing. The restatement is the agent's plan, not a formality.",
+    1: "That's the expensive path: you'd be re-checking every number in a finished document instead of fixing two words now.",
+    3: "The model understood the words fine. It read your scope differently. A stronger model guesses with more confidence, but it's still guessing.",
+  }}
+  explain="This is exactly what the restatement is for: a cheap moment to catch a misreading before it turns into an output. Fix it in one line and go."
+/>
+
+<Check
+  id="u1-2.check-trust"
+  objective="u1.brief"
+  question="The briefed run finishes with 'Verified: 7 accounts, $166,800 ARR.' What's the fastest way to decide whether to trust it?"
+  options={[
+    "Trust it. It said it verified.",
+    "Redo the analysis yourself in a spreadsheet.",
+    "Look at the ticket IDs and arithmetic it showed, and spot-check one or two against the CSV.",
+    "Run the same brief again and see if the numbers match.",
+  ]}
+  answer={2}
+  why={{
+    0: "'Verified' is a claim. Your brief asked for the working, so use it.",
+    1: "That's safe but slow, and it throws away the point of delegating. The evidence you asked for makes a spot-check enough.",
+    3: "Two runs agreeing is weak evidence: both can make the same mistake. It also costs more than a spot-check.",
+  }}
+  explain="You built the check into the brief, so the evidence is on the page. Spot-check a couple of numbers against the source. If they hold, the rest probably does. If not, you've found the problem in a minute."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="Take this with you" kind="key">
+- A brief has a **goal**, **what counts**, an **output shape**, **constraints** and, most of all, **a way to check it**.
+- Without a check, the agent stops when the work *looks* done, and you become the checker.
+- Ask for a **restatement before work starts**. Fixing a misreading costs one line then and a full review later.
+- If the restatement is wrong, **fix the brief**. You'll reuse it.
+</Callout>
+
+**Try it this week:** take one task you'd normally hand off with a single sentence, write the five-part brief instead, and ask for a restatement first. Note what the restatement caught.
+
+</Step>

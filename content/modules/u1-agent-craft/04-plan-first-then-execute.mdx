@@ -1,0 +1,199 @@
+<Step>
+
+## The situation
+
+The Outlook sync fix is live for most customers, and Marcus asks you to "get the customer comms out": emails to the affected accounts, an update to the public help article, an FAQ for support, and a follow-up list for the CSMs. That's four deliverables across seven accounts, two kinds of Outlook server, and notes from three people.
+
+If the agent starts writing straight away, you'll review four finished documents. If one early assumption is wrong, all four are wrong in the same way.
+
+<Predict
+  id="u1-4.predict-cheapest"
+  question="Where is a wrong assumption in delegated work like this cheapest to catch?"
+  options={[
+    "In the plan, before anything is written",
+    "In the first finished deliverable",
+    "In the final review of all four",
+    "It doesn't matter: rewriting is cheap for an agent",
+  ]}
+  explain="Rewriting is cheap for the agent. Your review isn't. A plan is a page you can read in a minute, and it shows the assumptions while they're still just sentences. Once they're baked into four documents, you have to find them in all four."
+/>
+
+</Step>
+
+<Step>
+
+## Plan mode
+
+Claude Code has a mode built for this. In **plan mode**, the agent reads files and explores, then writes a plan, but **makes no edits until you approve it**.
+
+- **To enter it:** press `Shift+Tab` to cycle permission modes until the status bar says plan mode. You can also start a single prompt with `/plan`, or launch with `claude --permission-mode plan`.
+- **When the plan is ready,** Claude asks how to proceed. The options are roughly: approve and let it work through the edits, approve but confirm each edit yourself, or keep planning. You can also open the plan in your text editor and change it before approving.
+
+**When to plan first:** the work touches several files, the request is ambiguous, the output faces customers, or a mistake is hard to undo. **When to skip it:** you could describe the whole change in one sentence, like a typo fix or a rename.
+
+<Callout title="What a good plan shows you" kind="note">
+- Numbered steps, each with the files it reads and writes.
+- **Assumptions** it's making, and **questions** for you.
+- What it **won't touch**, and why.
+- How it will **check** each step.
+- Where it will **stop** for you to review.
+
+A plan with no assumptions or questions isn't a sign the task is simple. It usually means the agent hasn't noticed the hard parts yet.
+</Callout>
+
+</Step>
+
+<Step>
+
+## Run it
+
+<AgentLab
+  id="u1-4"
+  goal="Get a plan for a four-part comms package, fix it before approving, then execute step by step and rewind one step."
+  permissions="plan mode to start, then 'approve, but confirm each edit' when you accept the plan"
+  questions={[
+    "What did the first plan miss that you had to add?",
+    "Did stopping after each step catch anything?",
+    "Did the rewind restore the help article? What would it not have restored?",
+  ]}
+>
+
+Switch to plan mode first (`Shift+Tab` until the status bar shows it).
+
+<Prompt
+  label="Prompt 1: in plan mode"
+  text={`Plan the customer comms for the Outlook sync fix. Deliverables:
+1. Email drafts for the affected accounts
+2. An update to help/outlook-sync.md
+3. An internal FAQ for the support team
+4. A follow-up list for the CSMs
+
+Read everything in sources/, help/ and templates/ first. In the plan, list each step and the files it touches, every assumption you're making, open questions for me, anything you won't touch and why, and how you'll check each deliverable. Stop after each step so I can review it.`}
+/>
+
+Read the plan against the list below *before* approving. If it misses something, choose to keep planning and tell it, for example:
+
+<Prompt
+  label="Follow-up, if the plan needs it"
+  text={`Before I approve: which accounts get which version of the email, and why? What happens to the weekly-reconnect workaround in the help article? Is there anything in the sources that says not to email someone, or not to edit a file?`}
+/>
+
+Approve it with the option that lets you **confirm each edit**. Review each step as it stops.
+
+**Then practise a rewind.** After the help-article step, suppose Priya replies: "Don't touch the public article until the Exchange 2016 fix is committed." Press `Esc` twice on an empty prompt (or type `/rewind`), pick the prompt that started the help-article step, and choose to **restore code and conversation**. Check that `help/outlook-sync.md` is back to the original.
+
+<LookFor>
+- **Two kinds of customer.** Brightpath and Meridian are on Exchange 2016, which the fix doesn't cover yet. A plan that sends everyone a "it's fixed" email is the big miss.
+- **No uncommitted date.** The Exchange 2016 target of Dec 9 is "not committed." Did the plan promise it to anyone?
+- **Northwind gets a call, not an email.** The CSM notes say not to send them the generic email before Priya's call on Tue Nov 10.
+- **Brightpath wants technical detail,** not a marketing email.
+- **The help article's workaround** is still correct advice for Exchange 2016 customers. Deleting it outright would hurt them.
+- **The support macro is owned by Support Ops** and says not to edit it. A good plan proposes changes in `out/` instead.
+</LookFor>
+
+To run the lab again: `git checkout -- help/` in this folder, and delete `out/`.
+
+</AgentLab>
+
+</Step>
+
+<Step>
+
+## Two kinds of checkpoint
+
+**Review checkpoints** are the stops you ask for: "stop after each step." They turn one big review at the end into several small ones, while a mistake is still contained to one file.
+
+**Rewind checkpoints** are automatic. Claude Code saves one each time you send a prompt. The rewind menu (`Esc` twice on an empty prompt, or `/rewind`) lists your prompts. Pick one, then choose what to roll back:
+
+- **code and conversation:** as if that step never happened,
+- **conversation only:** keep the files, drop the discussion,
+- **code only:** undo the file changes, keep the discussion.
+
+It can also summarize part of a long conversation to free up space.
+
+That's what makes bold attempts cheap: try the riskier approach, and rewind if it doesn't work.
+
+<Callout title="What rewind won't undo" kind="warn">
+Checkpoints track edits the main agent makes with its own file-editing tools. These aren't reliably restored:
+- files changed only by **shell commands** (a script, a move, a delete),
+- most edits made by **subagents** the agent hands work to,
+- edits **you** make outside the session.
+
+Rewind is a quick, session-level undo, not version control. Git is still the real undo, so for anything that matters, keep it in git too.
+</Callout>
+
+</Step>
+
+<Step>
+
+<Check
+  id="u1-4.check-plan-review"
+  objective="u1.plan"
+  question="The agent's plan has nine clear, numbered steps but no assumptions or open questions. What do you do?"
+  options={[
+    "Approve it. It's detailed, so it's ready.",
+    "Ask it to break the plan into more steps.",
+    "Skip the plan and let it run. You'll review the output anyway.",
+    "Ask it to list its assumptions, open questions and anything it won't touch, then decide.",
+  ]}
+  answer={3}
+  why={{
+    0: "Detail isn't the same as correctness. Nine steps built on one silent assumption (everyone is on Exchange Online) are nine wrong steps.",
+    1: "More steps rearranges the same hidden assumptions. You need to see what it's taking for granted.",
+    2: "Then you find the assumption in four finished documents instead of one sentence of a plan.",
+  }}
+  explain="The value of a plan is mostly in what it makes visible. A plan with no assumptions usually means the agent hasn't spotted the hard parts. Asking for them is a one-line follow-up, and it's often where the real decisions surface."
+/>
+
+<Check
+  id="u1-4.check-when-plan"
+  objective="u1.plan"
+  question="Which of these most deserves plan mode?"
+  options={[
+    "Fixing a typo in one help article",
+    "Renaming a file in the lab folder",
+    "Updating a price across the pricing page, the billing CSV and the FAQ, and drafting the customer email",
+    "Asking what a column in a CSV means",
+  ]}
+  answer={2}
+  why={{
+    0: "You can describe the whole change in one sentence and check it at a glance. A plan adds a step without catching anything.",
+    1: "One obvious, easily reversed change. Just do it.",
+    3: "That's a question, not a change. Nothing gets edited.",
+  }}
+  explain="Several files, money, customer-facing words, and a mistake that's costly once it's sent. That's the profile where a minute reading a plan saves an hour of review and an awkward correction email."
+/>
+
+<Check
+  id="u1-4.check-rewind-limits"
+  objective="u1.plan"
+  question="The agent ran a shell script that rewrote 30 files. You don't like the result, so you rewind to before that prompt and restore code. What should you expect?"
+  options={[
+    "All 30 files are restored, because every prompt creates a checkpoint.",
+    "Files changed only by the shell script may not be restored. Check, and use git if needed.",
+    "The rewind deletes the whole session.",
+    "Rewind only works while you're in plan mode.",
+  ]}
+  answer={1}
+  why={{
+    0: "Each prompt does create a checkpoint, but it covers edits made with the agent's file-editing tools. A script's changes aren't tracked that way.",
+    2: "Rewinding rolls back to a chosen point. The session continues from there.",
+    3: "Rewind works in any mode. Plan mode only controls whether edits happen at all.",
+  }}
+  explain="Checkpoints are a quick, session-level undo for the agent's own file edits. Shell-command changes, most subagent edits and outside edits aren't covered, which is why git is still the real undo."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="Take this with you" kind="key">
+- For multi-file, ambiguous or customer-facing work, **get a plan before any edits**. Plan mode makes that the default.
+- Read the plan for **assumptions, questions and what it won't touch**, not just the steps.
+- Ask it to **stop after each step**. Small reviews beat one big one.
+- **Rewind** makes bold attempts cheap, but it only covers the agent's own file edits. Keep git for the rest.
+</Callout>
+
+**Try it this week:** for your next multi-part task, ask for a plan first and count the assumptions you correct before approving it. That count is roughly how many rework loops you avoided.
+
+</Step>

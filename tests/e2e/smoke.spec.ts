@@ -40,7 +40,8 @@ for (const theme of ["dark", "light"] as const) {
         );
         const res = await page.goto(path);
         expect(res?.status()).toBe(200);
-        await page.waitForLoadState("networkidle");
+        await page.waitForLoadState("load");
+        await expect(page.locator("#main")).toBeVisible();
         if (SHOTS)
           await page.screenshot({
             path: `${SHOTS}/${theme}${path.replaceAll("/", "_") || "_home"}.png`,
@@ -56,6 +57,7 @@ for (const theme of ["dark", "light"] as const) {
 test("a lesson can be completed end to end, and progress persists", async ({
   page,
 }) => {
+  test.setTimeout(60_000); // several cold page compiles under `next dev`
   const theme = "dark";
   await setTheme(page, theme);
   await page.goto("/m/u1-agent-craft/01-the-agent-loop-felt");

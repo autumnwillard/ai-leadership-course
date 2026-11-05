@@ -1,0 +1,204 @@
+<Step>
+
+## The situation
+
+Every Friday you have an agent draft the weekly status update for the Outlook sync project. And every Friday you type the same corrections: lead with the status, use the failure *rate*, don't name customers in a channel with contractors in it, use real dates.
+
+The agent isn't being stubborn. It has never seen last Friday.
+
+<Predict
+  id="u1-3.predict-memory"
+  question="On Friday you corrected the agent's update three times in one session. On Monday you start a new session. What does it remember of Friday's corrections?"
+  options={[
+    "All of them. It learns from corrections",
+    "Nothing, unless they were saved somewhere a new session loads",
+    "Only the most recent correction",
+    "All of them, as long as it's the same folder",
+  ]}
+  explain="Each session starts with a fresh context window. Corrections typed into chat live only in that conversation. Two things do carry over in Claude Code: CLAUDE.md files, which you write, and auto memory, notes Claude may write for itself. This lesson is about the first."
+/>
+
+</Step>
+
+<Step>
+
+## Run it
+
+The lab has three short rounds: correct by hand, see what a new session forgets, then write the rules down once.
+
+<AgentLab
+  id="u1-3"
+  goal="Write the same weekly update with and without your rules in CLAUDE.md, and compare."
+  permissions="Manual or Edit automatically. The agent reads notes and writes updates into this folder"
+  questions={[
+    "Which rules did the fresh session forget in round 2?",
+    "Which line did you leave out of CLAUDE.md, and why?",
+    "What changed between the before and after updates for week 45?",
+  ]}
+>
+
+**Round 1: correct by hand.**
+
+<Prompt
+  label="Prompt 1"
+  text={`Write this week's status update for the Outlook sync project from the files in week-44/. Save it as update-w44.md.`}
+/>
+
+Read it, then send your corrections. These are the rules your manager, Marcus, always wants:
+
+<Prompt
+  label="Prompt 2: your corrections"
+  text={`A few fixes. These apply to every status update:
+1. First line: "Status: On track", "At risk" or "Off track", with the reason in one clause.
+2. Report the sync failure rate (failures ÷ attempts) with last week's rate next to it. Never raw failure counts on their own.
+3. No customer names. The update goes to #eng-all, which includes contractors and partner agencies. Describe the customer instead, e.g. "a 12-location clinic group".
+4. Absolute dates, like "Fri Nov 13". Never "next week" or "next Friday".
+5. Under 120 words, with the headings Progress, Risks, Next. No emoji.
+Also, this week only: thank Raj for getting the fix into review early.`}
+/>
+
+**Round 2: a new session.** Type `/clear`, then:
+
+<Prompt
+  label="Prompt 3"
+  text={`Write this week's status update for the Outlook sync project from the files in week-45/. Save it as update-w45-before.md.`}
+/>
+
+Note which rules it forgot. Don't correct it.
+
+**Round 3: write the rules down once.** Open `CLAUDE.md` in this folder and replace the placeholder under "House rules for status updates" with your rules, one line each. Edit it yourself or ask the agent to. Either way, decide which lines belong there and which don't. Then exit, start `claude` again in the same folder, and run:
+
+<Prompt
+  label="Prompt 4: in a new session"
+  text={`Write this week's status update for the Outlook sync project from the files in week-45/. Save it as update-w45-after.md.`}
+/>
+
+Optional: run `/context` and confirm `CLAUDE.md` is listed among the memory files it loaded.
+
+<LookFor>
+- **Rate vs. raw count.** Raw failures rose from 1,240 to 1,410, but attempts rose more, so the rate fell from about 2.1% to 1.6%. Without rule 2, an update usually says failures are up. Theo's Slack message nudges it that way too.
+- **Customer names.** Week 45 mentions Brightpath and Northwind by name. Were they in the "before" update? The "after"?
+- **Relative dates.** "Due next Friday" in Friday's standup means Fri Nov 13.
+- **The one-off line.** Thanking Raj was for one week only, so it belongs in that week's prompt, not in `CLAUDE.md`. If you asked the agent to add "these rules," check whether it copied that line in.
+- **Round 2 already following rules?** Claude Code has auto memory and may have saved notes from your corrections itself. If the session mentions a recalled or saved memory, that's why. `/memory` shows what's there.
+</LookFor>
+
+To run the lab again, restore the original file: `git checkout -- CLAUDE.md` in this folder.
+
+</AgentLab>
+
+</Step>
+
+<Step>
+
+## What belongs in CLAUDE.md
+
+`CLAUDE.md` is a plain Markdown file that Claude Code reads at the start of every session. Think of it as **the rules you're tired of repeating**. Anthropic's own guidance is to add a line when:
+
+- you've corrected the same thing **twice**,
+- a reviewer catches something the agent should have known,
+- a new teammate would need the same context.
+
+It works best short and specific: under about 200 lines, each one concrete enough to check ("report the failure rate with last week's rate," not "be accurate about metrics"). Every line uses a little of the agent's attention on *every* task, relevant or not.
+
+**What to leave out:**
+
+- **One-offs.** "Thank Raj this week" goes in this week's prompt.
+- **What it can find itself.** Folder layouts, file contents. It will read those anyway.
+- **Long procedures.** A 20-step release checklist belongs in a skill that loads only when needed (U2.5).
+- **Rules that must never break.** `CLAUDE.md` is context, not enforcement: the agent follows it almost every time, not every time. For a hard "never," use an enforced control like a hook or a permission rule (U3.3).
+
+</Step>
+
+<Step>
+
+## Where the file lives decides who it applies to
+
+| File | Applies to | Shared? |
+|---|---|---|
+| `~/.claude/CLAUDE.md` | You, in every project | No, it's only on your machine |
+| `CLAUDE.md` in the project folder | Everyone working in that folder | Yes, if it's committed to git |
+| `CLAUDE.local.md` in the project folder | You, in this project | No, keep it out of git |
+
+Claude Code also loads `CLAUDE.md` files from the folders *above* where you start it, and picks up ones in subfolders when it starts working there. If a repo has an `AGENTS.md` (the cross-tool equivalent) and no `CLAUDE.md`, Claude Code reads that instead.
+
+<Callout title="For a team, this is the cheapest leverage you have" kind="key">
+A project `CLAUDE.md` turns one person's hard-won corrections into everyone's default. When the same review comment comes up for the third time, the fix isn't another comment. It's one line in the file the agent reads every session.
+</Callout>
+
+</Step>
+
+<Step>
+
+<Check
+  id="u1-3.check-belongs"
+  objective="u1.context"
+  question="Which of these belongs in your team's project CLAUDE.md?"
+  options={[
+    "This sprint we're focused on the Outlook sync fix.",
+    "The full 20-step checklist for publishing release notes.",
+    "The project has a week-44 folder and a week-45 folder.",
+    "Status updates go to #eng-all, which includes contractors: never name customers; describe them instead.",
+  ]}
+  answer={3}
+  why={{
+    0: "It's true for two weeks and then wrong. Temporary focus goes in the prompt, or it goes stale and misleads later sessions.",
+    2: "The agent can see the folders itself. Writing them down costs attention on every task and adds nothing.",
+    1: "A long procedure that only matters sometimes belongs in a skill that loads when needed, not in a file loaded every session.",
+  }}
+  explain="It's durable, it's something the agent can't discover from the files, and it's a correction you'd otherwise repeat. That's the test."
+/>
+
+<Check
+  id="u1-3.check-ignored"
+  objective="u1.context"
+  question="Your CLAUDE.md says to never name customers in status updates. On one run, the agent named one anyway, and the update was about to go to partners. What's the best response?"
+  options={[
+    "Rewrite the line in capitals with IMPORTANT in front.",
+    "Keep the line, and add an enforced check before anything is posted, because CLAUDE.md is guidance, not a guarantee.",
+    "Delete CLAUDE.md. It obviously doesn't work.",
+    "Paste the rule into every prompt as well as CLAUDE.md.",
+  ]}
+  answer={1}
+  why={{
+    0: "Current models follow plainly worded lines. Piling on emphasis tends to make them over-apply the rule elsewhere, and it still isn't a guarantee.",
+    2: "It worked on most runs and saved you repeating yourself. The failure tells you this rule needs enforcement, not that the file is useless.",
+    3: "That's back to repeating yourself, and it's still a request the model can miss.",
+  }}
+  explain="CLAUDE.md is context the model weighs. It's very reliable, but not certain. For a rule with zero exceptions, add something enforced: a hook, a permission rule or a human review step. Hooks are U3.3."
+/>
+
+<Check
+  id="u1-3.check-where"
+  objective="u1.context"
+  question="A teammate who also writes the weekly update wants your rules. Where should they live?"
+  options={[
+    "In the project's CLAUDE.md, committed to the repo",
+    "In your ~/.claude/CLAUDE.md",
+    "In CLAUDE.local.md in the project",
+    "In a Slack message pinned to the channel",
+  ]}
+  answer={0}
+  why={{
+    1: "Your user-level file applies to all your projects, but only on your machine. Your teammate never sees it.",
+    2: "CLAUDE.local.md is for personal, per-project notes and is kept out of git, so it isn't shared.",
+    3: "People might read a pinned message. The agent won't, unless someone pastes it in every time.",
+  }}
+  explain="A project CLAUDE.md in version control is shared: everyone who runs an agent in that repo gets the same rules, and changes to them can be reviewed like any other change."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="Take this with you" kind="key">
+- Every session starts fresh. **Chat corrections don't carry over**; `CLAUDE.md` does.
+- Add a line when you've **corrected the same thing twice**. Keep it short and concrete.
+- Leave out **one-offs**, **what the agent can read itself**, and **long procedures**.
+- `CLAUDE.md` is **guidance, not enforcement**. A hard "never" needs an enforced control.
+- **Where it lives decides who it applies to**: you, your project, or your team.
+</Callout>
+
+**Try it this week:** next time you type a correction to an agent that you've typed before, stop and add it to a `CLAUDE.md` instead. Check a week later whether you've had to type it again.
+
+</Step>
