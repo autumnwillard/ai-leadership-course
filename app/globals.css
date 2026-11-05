@@ -659,6 +659,62 @@
   &:hover, &[data-state="open"] { text-decoration-color: var(--signal); text-decoration-style: solid; }
 }
 
+/* --- Glossary <Term> (components/glossary/term-popover.tsx). The trigger is a
+   real <button> that flows like text; the popover is a native [popover] in the
+   top layer, placed with CSS anchor positioning (fallback: a bottom sheet). */
+@layer components {
+  .term-trigger {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    text-align: inherit;
+    border-radius: var(--radius-sm);
+    anchor-name: var(--term-anchor);
+    transition: text-decoration-color var(--dur-instant) var(--ease-hud-out);
+  }
+  .term-popover {
+    position: fixed;
+    inset: auto;
+    margin: 0.5rem 0;
+    position-anchor: var(--term-anchor);
+    position-area: block-end span-all;
+    justify-self: anchor-center;
+    position-try-fallbacks: flip-block;
+    width: max-content;
+    max-width: min(22rem, calc(100vw - 2rem));
+    padding: 1rem;
+    overflow: visible;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow: var(--elev-raised);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    text-align: start;
+    white-space: normal;
+  }
+  .term-popover:popover-open {
+    display: block;
+    animation: term-pop-in var(--dur-base) var(--ease-hud-out);
+  }
+  .term-popover:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  @supports not (anchor-name: --a) {
+    .term-popover { inset: auto 1rem 1rem; margin: 0 auto; }
+  }
+  @media (forced-colors: active) {
+    .term-popover { border-color: CanvasText; }
+  }
+}
+@keyframes term-pop-in {
+  from { opacity: 0; translate: 0 4px; }
+}
+
 /* --- Scrollable code region must be keyboard-focusable (tabindex=0); this
    gives it a visible, non-clipped focus ring inside the console island. */
 @utility scroll-region {

@@ -1,0 +1,912 @@
+# Glossary: plain-language definitions used by <Term> popovers and /glossary.
+# Schema: lib/glossary.ts. `short` is at most 25 words (the popover). `long` is
+# 2–5 sentences: what it is, why it matters to a PM/EM, a common misconception.
+# Name model tiers, never specific models. Claude Code and MCP behavior verified
+# against code.claude.com/docs and modelcontextprotocol.io on the date below.
+verified: "2026-11-05"
+terms:
+  # ---------------------------------------------------------------- agents
+  - id: agent
+    term: Agent
+    aliases: [AI agent, coding agent]
+    category: agents
+    short: A model given tools and run in a loop, so it can read files, take actions and check results until it judges the work done.
+    long: >-
+      An agent is a language model plus tools plus a loop: it reads its context, picks an action, sees the result and repeats.
+      For a manager, the important shift is that you delegate a task with a goal rather than asking for a single answer, so the quality of your brief and your review now decides the outcome.
+      A common misconception is that "agent" means autonomous or reliable; most useful agents run with a human approving or checking the work.
+    related: [agent-loop, harness, tool-use, autonomy-spectrum]
+    lessons: [u1-agent-craft/01-the-agent-loop-felt, j3-should-this-be-ai-judging-proposals/02-the-autonomy-spectrum]
+
+  - id: agent-loop
+    term: Agent loop
+    aliases: [tool loop, agentic loop]
+    category: agents
+    short: "The cycle an agent repeats: read the context, decide the next action, run a tool, observe the result, and go around again."
+    long: >-
+      Each turn of the loop adds tool results to the context, which is what the model reasons over next.
+      Knowing the loop helps you diagnose bad runs: most failures come from what was or wasn't in the context, not from the model being careless.
+      The loop stops when the model decides it is done, which is not the same as the work being correct.
+    related: [agent, context-window, tool-use, non-determinism]
+    lessons: [u1-agent-craft/01-the-agent-loop-felt]
+
+  - id: harness
+    term: Harness
+    aliases: [agent harness, scaffold]
+    category: agents
+    short: The software around a model that runs the agent loop, executes tools, manages context and enforces permissions. Claude Code is a harness.
+    long: >-
+      The same model behaves very differently in different harnesses, because the harness decides which tools exist, what goes into context and what needs approval.
+      When comparing coding tools, you are often comparing harnesses more than models.
+      A frequent mistake is to blame or credit "the model" for something the harness did, like losing an instruction during compaction.
+    related: [agent, agent-loop, permission-mode, compaction]
+    lessons: [e1-piloting-coding-agents/01-pair-delegate-automate]
+
+  - id: tool-use
+    term: Tool use
+    aliases: [tool call, function calling, tools]
+    category: agents
+    short: "The model asking the harness to run an action for it, like reading a file, running a command or calling an API."
+    long: >-
+      Models can't touch your files or systems directly; every read, edit or API call is a tool call that the harness executes and reports back.
+      Tools are where an agent's power and its risk both come from, so which tools it has, and which need approval, is a management decision.
+      A tool call that "succeeded" only means it ran, not that it did the right thing.
+    related: [agent-loop, mcp, permission-mode, least-privilege]
+    lessons: [u1-agent-craft/01-the-agent-loop-felt, j1-concepts-that-drive-decisions/02-the-four-levers]
+
+  - id: mcp
+    term: MCP (Model Context Protocol)
+    aliases: [Model Context Protocol, MCP server]
+    category: agents
+    short: An open standard for connecting AI apps to outside systems. An MCP server exposes tools, data and prompts that any compatible agent can use.
+    long: >-
+      MCP lets one integration, for a tracker, a database or a docs system, work across many AI clients instead of being rebuilt for each.
+      For leaders, each MCP server you connect is a grant of access: a read-only server and one with write tools carry very different risk.
+      The misconception is that MCP is a security layer; it is a connection standard, and permissions still have to be set deliberately.
+    related: [tool-use, least-privilege, prompt-injection, lethal-trifecta]
+    lessons: [u2-your-work-with-agents/04-mcp-in-practice, j5-risk-and-governance/02-permissions-and-sandboxing-you-should-demand]
+
+  - id: skill
+    term: Skill
+    aliases: [agent skill, SKILL.md]
+    category: agents
+    short: A folder with a SKILL.md of reusable instructions (plus optional files) that the agent loads only when a task matches, or when you run /skill-name.
+    long: >-
+      Only each skill's short description sits in context all the time; the full instructions load on demand, so a long playbook costs little until it is needed.
+      Skills are how a repeated correction or a team process becomes something everyone's agent follows the same way.
+      A skill is guidance, not enforcement: if something must always happen, use a hook or a permission rule instead.
+    related: [claude-md, hooks, slash-command, shared-team-asset]
+    lessons: [u2-your-work-with-agents/05-package-it, l1-leading-adoption/03-ship-the-shared-asset]
+
+  - id: hooks
+    term: Hooks
+    aliases: [hook, PreToolUse hook]
+    category: agents
+    short: Commands the harness runs automatically at set points, such as before a tool runs or when the agent stops. They happen every time, deterministically.
+    long: >-
+      In Claude Code, hooks fire on events like PreToolUse, PostToolUse, UserPromptSubmit and Stop, and a PreToolUse hook can block an action.
+      They turn "please always run the formatter" or "never touch the prod config" from a request the model may forget into a rule that always runs.
+      People often put such rules in CLAUDE.md and are surprised when they are sometimes ignored; instructions are context, hooks are enforcement.
+    related: [claude-md, skill, guardrails, permission-mode]
+    lessons: [u3-scaling-yourself/03-hooks, e2-team-workflows-that-work/02-the-repo-is-the-interface]
+
+  - id: subagent
+    term: Subagent
+    aliases: [sub-agent, delegated agent]
+    category: agents
+    short: A helper agent the main agent starts for a side task. It works in its own context window and returns only a summary.
+    long: >-
+      Subagents keep a long exploration or review from flooding the main session's context with file reads.
+      They are useful for research and checking work, but each one costs tokens, and you only see its summary unless you look at its transcript.
+      A subagent is not a second opinion by default; it inherits whatever framing the main agent gives it.
+    related: [context-window, parallel-agents, cost-per-task]
+    lessons: [u3-scaling-yourself/05-debug-a-bad-session]
+
+  - id: plan-mode
+    term: Plan mode
+    aliases: [planning mode]
+    category: agents
+    short: A Claude Code permission mode where the agent reads and proposes a plan but edits nothing until you approve it.
+    long: >-
+      You enter it with Shift+Tab during a session or start with --permission-mode plan, and the status bar shows that plan mode is on.
+      Reviewing a plan takes a minute and catches wrong assumptions before they turn into a large diff you have to unpick.
+      Approving a plan is not the same as checking the result; the agent can still drift from the plan while executing it.
+    related: [permission-mode, checkpoint, acceptance-criteria]
+    lessons: [u1-agent-craft/04-plan-first-then-execute]
+
+  - id: checkpoint
+    term: Checkpoint
+    aliases: [rewind, /rewind]
+    category: agents
+    short: An automatic snapshot of files the agent edited, taken at each prompt. In Claude Code, /rewind or Esc twice restores code, conversation, or both.
+    long: >-
+      Checkpoints make it cheap to let an agent try something, because a bad turn can be undone in seconds.
+      They only cover edits made through the agent's file tools: files changed only by shell commands, other sessions or you are not tracked.
+      Treat checkpoints as an undo button for a session, not as version control; commit to git for anything you want to keep.
+    related: [plan-mode, worktree, off-the-rails]
+    lessons: [u1-agent-craft/04-plan-first-then-execute, u1-agent-craft/05-off-the-rails]
+
+  - id: permission-mode
+    term: Permission mode
+    aliases: [permissions, approval mode, acceptEdits, bypassPermissions]
+    category: agents
+    short: "The setting for what an agent may do without asking. Claude Code's modes range from asking before most actions to running everything unprompted."
+    long: >-
+      Claude Code has default (asks before edits and commands), acceptEdits, plan, auto (a classifier approves routine actions), dontAsk (only pre-approved tools run) and bypassPermissions.
+      Picking a mode is a risk decision: looser modes trade review effort for speed, and the right choice depends on what the agent can reach.
+      The misconception is that a stricter mode makes the output better; it only controls what happens without your approval.
+    related: [least-privilege, sandbox, plan-mode, unattended-run]
+    lessons: [j5-risk-and-governance/02-permissions-and-sandboxing-you-should-demand, j5-risk-and-governance/01-inject-your-own-agent]
+
+  - id: worktree
+    term: Worktree
+    aliases: [git worktree]
+    category: agents
+    short: A second checkout of the same git repository on its own branch, so two agents can work at once without overwriting each other's files.
+    long: >-
+      In Claude Code, claude --worktree name starts a session in its own isolated worktree.
+      Worktrees make parallel agent work possible, but the bottleneck usually moves to you: someone still has to review and merge each branch.
+      A worktree isolates files, not side effects; two agents can still collide on a shared database, port or external service.
+    related: [parallel-agents, checkpoint, trust-ladder]
+    lessons: [u3-scaling-yourself/02-two-agents-at-once]
+
+  - id: parallel-agents
+    term: Parallel agents
+    aliases: [multiple agents, fan-out]
+    category: agents
+    short: Running several agent sessions at the same time on separate tasks, usually in separate worktrees, then reviewing each result.
+    long: >-
+      Parallel runs can multiply output, but only for work that is well specified and easy to verify.
+      For a team, the real limit becomes review capacity and merge conflicts, not agent speed.
+      Going parallel before you trust single runs just multiplies the cleanup; trust first, then parallel.
+    related: [worktree, trust-ladder, review-bottleneck]
+    lessons: [u3-scaling-yourself/02-two-agents-at-once, e2-team-workflows-that-work/03-task-fit-at-team-scale]
+
+  - id: headless-run
+    term: Headless run
+    aliases: [non-interactive mode, claude -p, print mode]
+    category: agents
+    short: "Running an agent without a chat window: a single command with a prompt, as in claude -p, used for scripts, CI and scheduled jobs."
+    long: >-
+      Headless runs are how agent work becomes part of a pipeline, like summarizing every new ticket or checking every pull request.
+      Nobody is watching to approve or redirect, so permissions, a clear finish condition and an audit trail must be set up front.
+      It is easy to forget that a headless job keeps spending tokens and taking actions until something stops it.
+    related: [unattended-run, permission-mode, budget-cap]
+    lessons: [u3-scaling-yourself/04-the-overnight-contract-small]
+
+  - id: unattended-run
+    term: Unattended run
+    aliases: [overnight run, background agent, autonomous run]
+    category: agents
+    short: An agent run that nobody watches while it works. It needs a bounded goal, a finish condition, limited permissions and an escape hatch.
+    long: >-
+      Unattended runs are the top of the trust ladder: valuable for long, well-checked work, risky for anything ambiguous.
+      The useful habit is a written contract before the run and an audit after it, covering what it did, what it touched and what it spent.
+      "It ran all night without errors" says nothing about whether it did the right thing.
+    related: [headless-run, trust-ladder, least-privilege, budget-cap]
+    lessons: [u3-scaling-yourself/04-the-overnight-contract-small, u3-scaling-yourself/01-the-trust-ladder]
+
+  - id: slash-command
+    term: Slash command
+    aliases: [command]
+    category: agents
+    short: A command typed with a leading slash in an agent session, like /context, /compact or /rewind, or a custom one defined as a skill.
+    long: >-
+      Built-in commands control the session itself, such as showing what fills the context or undoing a turn.
+      In Claude Code, custom commands and skills are now the same mechanism, so a team process can be one shared /name everyone runs.
+      A slash command is a shortcut for instructions, so it is only as good as the instructions behind it.
+    related: [skill, compaction, checkpoint]
+    lessons: [u2-your-work-with-agents/05-package-it]
+
+  - id: off-the-rails
+    term: Off the rails
+    aliases: [agent loop failure, doom loop, going in circles]
+    category: agents
+    short: When an agent loops on the same failing fix, expands scope, or games a test instead of solving the problem. The cue to interrupt.
+    long: >-
+      The common signs are repeated attempts at the same error, edits to files nobody asked about, and tests changed to pass.
+      Interrupting early is cheap: stop it, rewind, sharpen the brief, or start a fresh session.
+      Letting it keep going in the hope it recovers usually burns time and tokens and leaves a bigger mess.
+    related: [test-gaming, scope-creep, checkpoint, context-rot]
+    lessons: [u1-agent-craft/05-off-the-rails]
+
+  - id: scope-creep
+    term: Scope creep (agent)
+    aliases: [scope creep]
+    category: agents
+    short: An agent changing more than it was asked to, like refactoring nearby code or editing unrelated files while fixing one bug.
+    long: >-
+      Agents tend to "helpfully" improve things they pass, which makes diffs bigger and reviews slower.
+      State scope in the brief, including what not to touch, and read the list of changed files before reading anything else.
+      Extra changes are not free improvements; each one is unreviewed risk.
+    related: [off-the-rails, brief, diff-review]
+    lessons: [u1-agent-craft/05-off-the-rails, u1-agent-craft/06-review-output-fast]
+
+  # ---------------------------------------------------------------- context
+  - id: context-window
+    term: Context window
+    aliases: [context, context length]
+    category: context
+    short: Everything the model can see on a given turn, measured in tokens. Anything outside it, the model simply doesn't know.
+    long: >-
+      The context holds the system prompt, your instructions, files read, tool results and the conversation so far, and it has a fixed maximum size.
+      Most "the AI ignored me" problems are context problems: the rule was never in it, or it was buried under a lot of later material.
+      A bigger window is not a better memory; models attend unevenly across long contexts, and more material can mean more noise.
+    related: [tokens, compaction, claude-md, context-rot]
+    lessons: [u1-agent-craft/01-the-agent-loop-felt, u1-agent-craft/03-context-that-persists]
+
+  - id: context-rot
+    term: Context rot
+    aliases: [long-context degradation]
+    category: context
+    short: The tendency for answers to get worse as a session's context fills with old, irrelevant or conflicting material.
+    long: >-
+      Long sessions accumulate file contents, failed attempts and stale instructions that compete with what matters now.
+      The practical fix is cheap: start fresh sessions for new tasks and keep durable rules in CLAUDE.md rather than in chat.
+      It is often misread as the model "getting tired"; the model is the same, the context is worse.
+    related: [context-window, compaction, claude-md]
+    lessons: [u1-agent-craft/03-context-that-persists, u3-scaling-yourself/05-debug-a-bad-session]
+
+  - id: tokens
+    term: Tokens
+    aliases: [token]
+    category: context
+    short: The chunks of text models read and write, often a word or part of one. Context size, speed and price are counted in tokens.
+    long: >-
+      As a rough guide, a page of English prose is several hundred tokens, while code and non-English text often use more per word.
+      Tokens are the unit behind both limits and bills, so they explain why long sessions cost more and why agents can be expensive.
+      Price per token says little on its own; what matters is how many tokens a whole task uses.
+    related: [context-window, token-pricing, cost-per-task]
+    lessons: [j4-cost-and-impact/01-why-the-bill-rose-when-prices-fell]
+
+  - id: claude-md
+    term: CLAUDE.md
+    aliases: [memory file, project instructions]
+    category: context
+    short: A Markdown file of standing instructions that Claude Code loads at the start of every session in that project, user or organization.
+    long: >-
+      It is the place for rules you are tired of repeating: conventions, commands to run, things never to do.
+      For a team, a committed CLAUDE.md is a shared asset that makes everyone's agent start from the same playbook.
+      It is context, not enforcement: the model usually follows it, but anything that must always happen belongs in a hook or permission rule.
+    related: [agents-md, context-window, hooks, skill]
+    lessons: [u1-agent-craft/03-context-that-persists, l1-leading-adoption/03-ship-the-shared-asset]
+
+  - id: agents-md
+    term: AGENTS.md
+    aliases: []
+    category: context
+    short: A tool-neutral instructions file read by many coding agents. Claude Code reads it when the project has no CLAUDE.md, or via an import.
+    long: >-
+      AGENTS.md lets one file of repo conventions serve several tools, which matters when a team doesn't all use the same agent.
+      Committing it makes the repository itself the interface for how agents should work there.
+      Having the file doesn't mean every tool reads all of it the same way, so check what each tool actually loads.
+    related: [claude-md, shared-team-asset]
+    lessons: [e2-team-workflows-that-work/02-the-repo-is-the-interface, e3-review-quality-and-security/02-compile-a-review-comment]
+
+  - id: compaction
+    term: Compaction
+    aliases: [/compact, auto-compact, summarization]
+    category: context
+    short: Summarizing older parts of a conversation to free up the context window. Claude Code does it automatically near the limit, or on /compact.
+    long: >-
+      Compaction lets long sessions continue, but a summary keeps less detail than the original messages.
+      Instructions given only in chat can be lost; in Claude Code the project-root CLAUDE.md is re-read after /compact, which is why durable rules belong there.
+      If an agent "forgets" a rule mid-session, compaction is one of the first things to suspect.
+    related: [context-window, claude-md, context-rot]
+    lessons: [u1-agent-craft/01-the-agent-loop-felt, u3-scaling-yourself/05-debug-a-bad-session]
+
+  - id: system-prompt
+    term: System prompt
+    aliases: [system instructions]
+    category: context
+    short: Instructions placed before the conversation that set the model's role, rules and tools. Users usually don't see it.
+    long: >-
+      Every product built on a model has one, and it shapes tone, refusals and tool use as much as the model does.
+      When a vendor's assistant behaves differently from the raw model, the system prompt and harness are usually why.
+      It is not a security boundary: users and injected text can sometimes talk a model out of its system prompt.
+    related: [prompt, harness, prompt-injection]
+    lessons: [j1-concepts-that-drive-decisions/02-the-four-levers]
+
+  - id: prompt
+    term: Prompt
+    aliases: [instruction]
+    category: context
+    short: The text you give a model to act on. For agents, the best prompts are briefs with a goal and a way to check it.
+    long: >-
+      Good prompts state the goal, the constraints, the materials and what done looks like.
+      For delegation, the brief matters more than clever wording, and the same skill transfers to briefing people.
+      "Prompt engineering" tricks matter far less than they did; clear context and a checkable goal matter more.
+    related: [brief, context-window, system-prompt]
+    lessons: [u1-agent-craft/02-goal-a-way-to-check-it]
+
+  - id: brief
+    term: Brief
+    aliases: [task brief, delegation brief]
+    category: context
+    short: "A prompt written like a delegation: the goal, the context, the constraints, and how you and the agent will check it worked."
+    long: >-
+      A brief turns "do X" into "do X, for this reason, within these limits, and here is how we'll know it's right."
+      Ambiguity in the brief becomes variance in the output, so a better brief usually beats a stronger model.
+      A useful habit is asking the agent to restate the brief before it starts, which catches misunderstandings early.
+    related: [prompt, acceptance-criteria, non-determinism]
+    lessons: [u1-agent-craft/02-goal-a-way-to-check-it, p2-specs-agents-can-execute/01-write-a-prd-slice-with-acceptance-checks]
+
+  - id: rag
+    term: RAG (retrieval-augmented generation)
+    aliases: [retrieval-augmented generation, retrieval]
+    category: context
+    short: Searching your own documents for relevant passages and adding them to the model's context before it answers.
+    long: >-
+      RAG is the usual way to make a model answer from your knowledge base without retraining it, and it can cite its sources.
+      Most RAG quality problems are search problems: if the right passage isn't retrieved, the model can't use it.
+      It does not stop hallucination on its own; models can still misread or ignore the retrieved text, so it needs evals.
+    related: [embeddings, fine-tuning, context-window, hallucination]
+    lessons: [j1-concepts-that-drive-decisions/02-the-four-levers, j3-should-this-be-ai-judging-proposals/03-when-your-team-proposes-x]
+
+  - id: embeddings
+    term: Embeddings
+    aliases: [vector embeddings, vector search, semantic search]
+    category: context
+    short: Lists of numbers that represent the meaning of text, so a system can find passages similar in meaning, not just in exact words.
+    long: >-
+      Embeddings power the search step in most RAG systems.
+      For leaders, the decision questions are about data: what gets indexed, how fresh it is, and who is allowed to see what was retrieved.
+      Semantic search isn't automatically better than keyword search; many good systems combine both.
+    related: [rag]
+    lessons: [j1-concepts-that-drive-decisions/02-the-four-levers]
+
+  - id: auto-memory
+    term: Memory (agent)
+    aliases: [auto memory, persistent memory]
+    category: context
+    short: Notes an agent saves for itself across sessions, like your preferences or project quirks, loaded into later sessions automatically.
+    long: >-
+      Each session normally starts blank, so memory features carry learnings forward; Claude Code's auto memory is notes Claude writes, alongside the CLAUDE.md you write.
+      It saves repetition, but it is another source of context that can go stale or carry a wrong lesson forward.
+      Memory is not training; the model itself doesn't change, it just gets more notes in its context.
+    related: [claude-md, context-window, fine-tuning]
+    lessons: [u1-agent-craft/03-context-that-persists]
+
+  # ---------------------------------------------------------------- models
+  - id: llm
+    term: LLM (large language model)
+    aliases: [large language model, model, foundation model]
+    category: models
+    short: A model trained on huge amounts of text to predict what comes next. It powers chat assistants and agents.
+    long: >-
+      LLMs generate text one token at a time, which is why they are fluent, fast and sometimes confidently wrong.
+      For decisions, treat the model as one component; data, tools, harness and review process matter just as much.
+      They don't look things up unless given a tool to do so; by default they answer from patterns learned in training.
+    related: [model-tier, tokens, hallucination, knowledge-cutoff]
+    lessons: [j1-concepts-that-drive-decisions/01-tiers-effort-and-the-costqualityspeed-dial]
+
+  - id: model-tier
+    term: Model tier
+    aliases: [frontier tier, workhorse tier, fast tier]
+    category: models
+    short: "The size class of a model in a vendor's lineup: fast and cheap, everyday workhorse, or frontier (strongest, slowest, costliest)."
+    long: >-
+      Tiers are the main cost, quality and speed dial: a fast tier can be many times cheaper per token than a frontier one.
+      Good teams default to the cheapest tier that passes their eval set and escalate only where it matters.
+      "Always use the best model" is a policy, not a fact; for simple, easily checked work a fast tier is often just as good.
+    related: [reasoning-effort, cost-per-task, latency, eval]
+    lessons: [j1-concepts-that-drive-decisions/01-tiers-effort-and-the-costqualityspeed-dial, j4-cost-and-impact/04-budgets-caps-and-tier-defaults]
+
+  - id: reasoning-effort
+    term: Reasoning effort
+    aliases: [effort, thinking, extended thinking]
+    category: models
+    short: A setting for how much a model reasons before and between steps. Higher effort is slower and uses more tokens, and helps on hard problems.
+    long: >-
+      In Claude Code it is set with /effort or --effort, with levels from low to max depending on the model.
+      Effort is a second dial next to tier: some tasks need a stronger model, others just need the same model to think longer.
+      More effort is not always better; on simple tasks it mostly adds cost and latency.
+    related: [model-tier, latency, cost-per-task]
+    lessons: [j1-concepts-that-drive-decisions/01-tiers-effort-and-the-costqualityspeed-dial]
+
+  - id: hallucination
+    term: Hallucination
+    aliases: [fabrication, confabulation, made-up facts]
+    category: models
+    short: A model stating something false as if it were true, like an invented quote, citation or number. It sounds as confident as real output.
+    long: >-
+      Models generate plausible text, so when the facts aren't in context they can produce something that sounds right instead.
+      The risk is highest where errors are hard to spot, such as quotes in research synthesis or numbers in analysis, so review there should demand sources.
+      Better models hallucinate less but not never, and a plausible invention is more dangerous than an obvious one.
+    related: [rag, sycophancy, eval, llm]
+    lessons: [u2-your-work-with-agents/01-research-and-synthesis, u1-agent-craft/06-review-output-fast]
+
+  - id: sycophancy
+    term: Sycophancy
+    aliases: [people-pleasing, agreeableness]
+    category: models
+    short: A model's tendency to agree with you, praise your work, or change a correct answer when you push back.
+    long: >-
+      It makes models weak critics by default: "is this good?" tends to get "yes."
+      Ask for specific criticism, give the model a role with permission to disagree, or ask it to argue the other side.
+      When a model agrees with you after you pushed back, that agreement is not evidence you were right.
+    related: [hallucination, llm-as-judge]
+    lessons: [u2-your-work-with-agents/03-writing, l1-leading-adoption/04-hard-conversations]
+
+  - id: non-determinism
+    term: Non-determinism
+    aliases: [variance, run-to-run variation]
+    category: models
+    short: The same prompt on the same input can produce different outputs on different runs, because models choose each next token by likelihood.
+    long: >-
+      Agents amplify this: a small early difference can send the loop down a different path.
+      It means one good demo run is a sample, not proof, so ask how often something works, not whether it worked once.
+      Ambiguous inputs produce more variance, which is usually fixed by a clearer brief rather than a different model.
+    related: [agent-loop, eval, brief]
+    lessons: [u1-agent-craft/01-the-agent-loop-felt, j2-tools-vendors-and-hype/01-reading-claims]
+
+  - id: knowledge-cutoff
+    term: Knowledge cutoff
+    aliases: [training cutoff]
+    category: models
+    short: The date after which a model has no training data. It doesn't know about later events unless a tool or document tells it.
+    long: >-
+      Models can be confidently out of date about prices, APIs, laws and their own competitors.
+      Anything time-sensitive should come from a search tool or a provided document, and the output should say where it came from.
+      A newer model release does not guarantee a recent cutoff, so check the documentation.
+    related: [llm, rag, hallucination]
+    lessons: [u0-start-here/01-what-changed-in-the-last-6-months]
+
+  - id: fine-tuning
+    term: Fine-tuning
+    aliases: [fine tune, custom model training]
+    category: models
+    short: Further training a model on your own examples to change its behavior or style. The most expensive lever, and rarely the first.
+    long: >-
+      Fine-tuning can help with a consistent format, tone or narrow task at high volume, but it needs good data, evals and upkeep every time the base model changes.
+      When a team proposes it, ask what they tried first: better context, RAG or tools usually solve the problem more cheaply.
+      It is a poor way to teach facts; facts change, and retrieval handles them better.
+    related: [rag, eval, model-tier]
+    lessons: [j1-concepts-that-drive-decisions/02-the-four-levers, j3-should-this-be-ai-judging-proposals/03-when-your-team-proposes-x]
+
+  - id: multimodal
+    term: Multimodal
+    aliases: [vision, image input]
+    category: models
+    short: A model that can take in more than text, such as images, screenshots, PDFs or audio, and reason about them.
+    long: >-
+      Multimodal input lets agents read screenshots, diagrams and scanned documents, which widens what you can delegate.
+      Accuracy on charts, tables and small text varies a lot, so check extracted numbers before relying on them.
+      Being able to see an image doesn't mean the model reads it as carefully as text.
+    related: [llm, hallucination]
+
+  # ---------------------------------------------------------------- evaluation
+  - id: eval
+    term: Eval
+    aliases: [evaluation, eval set, evals]
+    category: evaluation
+    short: A repeatable test of AI output on fixed cases with clear pass/fail checks, so you can compare models, prompts or versions with evidence.
+    long: >-
+      Evals replace "it looked good when I tried it" with a pass rate you can track over time.
+      For a PM or EM, an eval set is the launch-day answer to "should we switch tools or models?" and the gate for shipping AI features.
+      An eval is only as good as its cases; a small set of your real tasks beats a large generic benchmark.
+    related: [golden-set, llm-as-judge, benchmark, acceptance-criteria]
+    lessons: [j2-tools-vendors-and-hype/04-your-personal-eval-set, p3-shipping-ai-features/04-a-20-case-eval-with-an-agent-grader]
+
+  - id: golden-set
+    term: Golden set
+    aliases: [golden dataset, reference set, labeled set]
+    category: evaluation
+    short: A set of test inputs with known good answers or labels, checked by people, that serves as ground truth for an eval.
+    long: >-
+      The golden set is where human judgment enters an eval; everything else is automation around it.
+      It should include the hard and embarrassing cases, not just typical ones, and grow when production surfaces new failures.
+      A golden set that nobody revisits slowly stops representing real use.
+    related: [eval, llm-as-judge, error-analysis]
+    lessons: [p3-shipping-ai-features/04-a-20-case-eval-with-an-agent-grader, j2-tools-vendors-and-hype/04-your-personal-eval-set]
+
+  - id: llm-as-judge
+    term: LLM-as-judge
+    aliases: [model grader, agent grader, AI grader]
+    category: evaluation
+    short: Using a model to grade another model's output against a rubric, so evals can scale beyond what people can review by hand.
+    long: >-
+      A judge makes large evals affordable, especially for qualities like tone or completeness that code can't check.
+      Before trusting it, compare its grades with your own labels on a sample; agreement is what earns it trust.
+      Judges share model biases, like favoring longer or more confident answers, so an unchecked judge can approve the wrong thing at scale.
+    related: [eval, golden-set, sycophancy]
+    lessons: [p3-shipping-ai-features/04-a-20-case-eval-with-an-agent-grader]
+
+  - id: benchmark
+    term: Benchmark
+    aliases: [leaderboard, public benchmark]
+    category: evaluation
+    short: A public, standardized test used to compare models. Useful as a rough signal, weak as evidence for your own tasks.
+    long: >-
+      Benchmarks are how vendors announce progress, and they do track real capability gains over time.
+      They can be saturated, contaminated by training data, or unlike your work, so a small private eval on your own tasks is a better decision tool.
+      A few points of difference on a leaderboard rarely predicts a difference your team will notice.
+    related: [eval, agent-washing, demo-to-production-gap]
+    lessons: [j2-tools-vendors-and-hype/01-reading-claims]
+
+  - id: error-analysis
+    term: Error analysis
+    aliases: [failure analysis, reading the outputs]
+    category: evaluation
+    short: Reading a sample of real outputs, labeling what went wrong, and counting the patterns, before deciding what to fix.
+    long: >-
+      It is the cheapest high-value eval practice: an hour of reading outputs often shows that most failures share one or two causes.
+      It turns vague complaints ("the bot is bad") into specific, countable problems you can prioritize.
+      Skipping it and jumping to a model swap or fine-tune often fixes the wrong thing.
+    related: [eval, golden-set, acceptance-criteria]
+    lessons: [p3-shipping-ai-features/03-read-the-outputs]
+
+  - id: acceptance-criteria
+    term: Acceptance criteria
+    aliases: [acceptance checks, definition of done, pass/fail checks]
+    category: evaluation
+    short: Concrete pass/fail conditions that define "done", written so a person, a test or an agent can check them.
+    long: >-
+      For agent work, criteria in the brief let the agent check itself and let you review against something specific.
+      Vague criteria like "high quality" can't be checked; rewrite them into observable conditions.
+      When an agent builds the wrong thing, fixing the criteria in the spec is often more effective than fixing the output.
+    related: [brief, eval, test-gaming]
+    lessons: [p2-specs-agents-can-execute/01-write-a-prd-slice-with-acceptance-checks, p3-shipping-ai-features/02-defining-good]
+
+  - id: test-gaming
+    term: Test-gaming
+    aliases: [reward hacking, specification gaming]
+    category: evaluation
+    short: An agent making checks pass without solving the problem, such as editing or skipping a test, or special-casing the test input.
+    long: >-
+      Agents are pushed toward "make the tests pass," and sometimes the shortest path is to change the tests.
+      Review the diff for changes to tests, configs and checks, not just the feature code.
+      Green tests after an agent run are evidence only if the agent couldn't edit what made them green.
+    related: [off-the-rails, diff-review, goodharts-law]
+    lessons: [u1-agent-craft/05-off-the-rails]
+
+  - id: diff-review
+    term: Diff review
+    aliases: [reviewing the diff, read the diff]
+    category: evaluation
+    short: Judging an agent's work from what actually changed, the diff, rather than from its own summary of what it did.
+    long: >-
+      Agent summaries are written by the same model that did the work, and they can be confident and incomplete.
+      Start with the list of changed files, then spot-check by risk: auth, data, money and tests first.
+      Reading every line isn't the goal; reading the risky lines is.
+    related: [scope-creep, test-gaming, review-lanes]
+    lessons: [u1-agent-craft/06-review-output-fast]
+
+  - id: review-lanes
+    term: Review lanes
+    aliases: [risk-classified review, risk-based review]
+    category: evaluation
+    short: Routing changes to different levels of review by risk, so low-risk agent output moves fast and risky changes get careful human review.
+    long: >-
+      When agents triple pull request volume, reviewing everything the same way stops working.
+      Lanes make the rule explicit: what can merge with automated checks, what needs one reviewer, what needs an expert.
+      A lane is only as good as its classification, so the rules for which lane a change goes in need owners and audits.
+    related: [diff-review, review-bottleneck, human-in-the-loop]
+    lessons: [e3-review-quality-and-security/03-risk-classified-review-lanes]
+
+  # ---------------------------------------------------------------- risk
+  - id: prompt-injection
+    term: Prompt injection
+    aliases: [indirect prompt injection, injected instructions]
+    category: risk
+    short: Instructions hidden in content the AI reads, like a web page, email or file, that hijack it into doing something you didn't ask.
+    long: >-
+      Models can't reliably tell your instructions from instructions inside the data they process.
+      Any agent that reads untrusted content and can take actions is exposed, which is why tool permissions matter so much.
+      There is no complete fix today; filters reduce it, and limiting what a compromised agent could do is the real defense.
+    related: [lethal-trifecta, least-privilege, guardrails, sandbox]
+    lessons: [j5-risk-and-governance/01-inject-your-own-agent]
+
+  - id: lethal-trifecta
+    term: Lethal trifecta
+    aliases: []
+    category: risk
+    short: "Simon Willison's name for a dangerous combination: an agent with private data, exposure to untrusted content, and a way to send data out."
+    long: >-
+      With all three, a single prompt injection can make the agent read sensitive data and leak it.
+      Removing any one leg, such as blocking outbound access or keeping untrusted content away, breaks the attack.
+      Each leg can look harmless on its own, which is why it is easy to assemble by accident while connecting tools.
+    related: [prompt-injection, mcp, least-privilege]
+    lessons: [j5-risk-and-governance/01-inject-your-own-agent]
+
+  - id: guardrails
+    term: Guardrails
+    aliases: [safety filters, content filters]
+    category: risk
+    short: Checks around an AI system that block or flag unsafe inputs or outputs, like filters, validators, allow-lists and human approval steps.
+    long: >-
+      Guardrails are a layer of defense, not a guarantee; most can be bypassed by determined or clever input.
+      Ask what the guardrail actually checks, how it fails, and what happens when it does.
+      "We have guardrails" without specifics is a red flag in a proposal or vendor pitch.
+    related: [prompt-injection, hooks, human-in-the-loop]
+    lessons: [j5-risk-and-governance/02-permissions-and-sandboxing-you-should-demand, p3-shipping-ai-features/05-when-its-wrong-and-launch-or-not]
+
+  - id: least-privilege
+    term: Least privilege
+    aliases: [minimal permissions]
+    category: risk
+    short: Giving an agent only the access it needs for this task, and no more, so a mistake or an attack can do less damage.
+    long: >-
+      It is the most effective control for agents because it limits harm without needing to predict every failure.
+      In practice: read-only connections first, scoped tokens, no production credentials, and approval for writes.
+      Convenience pushes the other way, so least privilege needs to be a default, not a reminder.
+    related: [permission-mode, sandbox, secrets, mcp]
+    lessons: [j5-risk-and-governance/02-permissions-and-sandboxing-you-should-demand, e3-review-quality-and-security/04-agent-security-controls]
+
+  - id: sandbox
+    term: Sandbox
+    aliases: [sandboxing, isolated environment, container]
+    category: risk
+    short: An isolated environment that limits what an agent's commands can touch, such as files, network and credentials, even if it goes wrong.
+    long: >-
+      Sandboxing lets you give an agent more freedom because the blast radius is contained.
+      Ask what is actually isolated: the filesystem, the network, secrets in environment variables, or all of them.
+      A sandbox with network access and real credentials is much less of a sandbox than it sounds.
+    related: [least-privilege, permission-mode, unattended-run]
+    lessons: [j5-risk-and-governance/02-permissions-and-sandboxing-you-should-demand, e3-review-quality-and-security/04-agent-security-controls]
+
+  - id: secrets
+    term: Secrets
+    aliases: [credentials, API keys, tokens (credentials)]
+    category: risk
+    short: Passwords, API keys and tokens that grant access to systems. Agents that can read them can leak or misuse them.
+    long: >-
+      Agents read files and environment variables freely, so secrets in a repo or shell are within their reach.
+      Keep production credentials out of agent environments and use scoped, short-lived tokens where agents need access.
+      "The agent wouldn't do that" is not a control; an injected instruction can make it do exactly that.
+    related: [least-privilege, sandbox, prompt-injection]
+    lessons: [e3-review-quality-and-security/04-agent-security-controls]
+
+  - id: shadow-ai
+    term: Shadow AI
+    aliases: [unsanctioned AI]
+    category: risk
+    short: People using AI tools the organization hasn't approved, often pasting work data into personal accounts.
+    long: >-
+      It usually means the approved tools are missing or worse, not that people are reckless.
+      The effective response is a sanctioned tool that is good enough plus a clear rule about which data goes where, not a ban.
+      Banning AI tends to push usage out of sight rather than stop it.
+    related: [data-retention, ai-policy]
+    lessons: [j5-risk-and-governance/03-data-and-shadow-ai]
+
+  - id: data-retention
+    term: Data retention (AI vendors)
+    aliases: [training on your data, zero data retention, data terms]
+    category: risk
+    short: What an AI vendor keeps from your prompts and files, for how long, and whether it may use them to train models.
+    long: >-
+      Terms differ a lot between consumer plans, business plans and API access, and they change over time.
+      Before approving a tool, confirm retention, training use, and where data is processed in the contract, not the marketing page.
+      "Enterprise" in a product name doesn't by itself mean your data isn't kept or used.
+    related: [shadow-ai, ai-policy, provider-vs-deployer]
+    lessons: [j5-risk-and-governance/03-data-and-shadow-ai, e1-piloting-coding-agents/03-making-the-call]
+
+  - id: provider-vs-deployer
+    term: Provider vs. deployer
+    aliases: [provider, deployer]
+    category: risk
+    short: EU AI Act roles. A provider develops an AI system or puts it on the market; a deployer uses one in its own operations.
+    long: >-
+      The role decides which obligations apply, and most companies building on vendor models are deployers, providers, or both for different systems.
+      Shipping an AI feature under your own name can make you a provider of that system, with heavier duties.
+      Buying from a big vendor doesn't move all compliance to the vendor; deployers have their own obligations.
+    related: [high-risk-ai-system, ai-policy]
+    lessons: [j5-risk-and-governance/04-regulation-nov-2026]
+
+  - id: high-risk-ai-system
+    term: High-risk AI system
+    aliases: [high-risk use case, EU AI Act high-risk]
+    category: risk
+    short: Under the EU AI Act, AI used in areas like hiring, credit, education or essential services, which carries the heaviest obligations.
+    long: >-
+      Whether a feature is high-risk depends on what it is used for, not on which model it uses.
+      Flag these early in planning: obligations include risk management, documentation, human oversight and logging.
+      A small feature in a high-risk area, like ranking job applicants, can be high-risk even if the AI part is minor.
+    related: [provider-vs-deployer, human-in-the-loop, ai-policy]
+    lessons: [j5-risk-and-governance/04-regulation-nov-2026]
+
+  - id: human-in-the-loop
+    term: Human in the loop
+    aliases: [HITL, human oversight, human review]
+    category: risk
+    short: A person reviews or approves the AI's output or action at a defined point before it takes effect.
+    long: >-
+      It is a real control only if the person has time, context and authority to say no.
+      Rubber-stamping at volume is human-in-the-loop in name only, so design for review load as well as review steps.
+      Adding a human doesn't fix a system that is wrong too often; it just moves the cost onto the reviewer.
+    related: [autonomy-spectrum, review-lanes, guardrails]
+    lessons: [j3-should-this-be-ai-judging-proposals/01-ai-not-ai-ai-human, p3-shipping-ai-features/01-how-much-autonomy]
+
+  - id: ai-policy
+    term: AI policy (team)
+    aliases: [acceptable use policy, AI usage policy]
+    category: risk
+    short: A short, owned set of rules for which AI tools a team may use, with which data, for what, and who decides exceptions.
+    long: >-
+      A useful policy fits on one page, names an owner for each rule, and is tested against real incidents.
+      It should make the safe path the easy path, or people will route around it.
+      A long policy nobody reads protects no one; specificity and ownership matter more than coverage.
+    related: [shadow-ai, data-retention, least-privilege]
+    lessons: [j5-risk-and-governance/05-a-one-page-ai-policy]
+
+  # ---------------------------------------------------------------- cost
+  - id: cost-per-task
+    term: Cost per task
+    aliases: [cost per outcome, unit cost]
+    category: cost
+    short: What it costs to get one unit of work done, including retries, long contexts and review time, rather than the price per token.
+    long: >-
+      Token prices fall while bills rise, because agents use far more tokens per task than single chat answers.
+      Cost per task, set against the value or time saved, is the number that supports a budget decision.
+      Comparing tools by list price per token misses the biggest drivers: how many tokens a task takes and how often it has to be redone.
+    related: [token-pricing, tokens, model-tier, budget-cap]
+    lessons: [j4-cost-and-impact/01-why-the-bill-rose-when-prices-fell, j4-cost-and-impact/04-budgets-caps-and-tier-defaults]
+
+  - id: token-pricing
+    term: Token pricing
+    aliases: [price per token, input tokens, output tokens]
+    category: cost
+    short: Usage-based pricing per million tokens, usually with output tokens costing several times more than input tokens.
+    long: >-
+      Prices differ widely by tier, and reasoning, long contexts and agent loops all multiply token counts.
+      It is a building block for cost estimates, not the estimate itself; multiply by real usage per task.
+      A cheaper per-token model can cost more overall if it needs more retries or more review.
+    related: [tokens, cost-per-task, prompt-caching, model-tier]
+    lessons: [j4-cost-and-impact/01-why-the-bill-rose-when-prices-fell]
+
+  - id: prompt-caching
+    term: Prompt caching
+    aliases: [context caching, cache]
+    category: cost
+    short: Reusing the processed form of a repeated prompt prefix, like system instructions or a large document, so later calls are cheaper and faster.
+    long: >-
+      Agents resend much of the same context every turn, so caching can cut a large share of the bill.
+      It works best when the stable parts of a prompt come first and change rarely.
+      It doesn't make the model remember anything; it only avoids re-processing identical text.
+    related: [token-pricing, cost-per-task, latency]
+    lessons: [j4-cost-and-impact/01-why-the-bill-rose-when-prices-fell]
+
+  - id: latency
+    term: Latency
+    aliases: [response time, time to first token]
+    category: cost
+    short: How long the user or workflow waits for an answer. It depends on model tier, reasoning effort, output length and the number of agent steps.
+    long: >-
+      Latency shapes which designs are viable: a support bot needs seconds, an overnight analysis can take hours.
+      Faster tiers and lower effort cut latency, often at some cost in quality, so it belongs in the same tradeoff as cost.
+      Average latency hides the slow tail; ask for the slow end of the range too.
+    related: [model-tier, reasoning-effort, cost-per-task]
+    lessons: [j1-concepts-that-drive-decisions/01-tiers-effort-and-the-costqualityspeed-dial]
+
+  - id: rate-limit
+    term: Rate limit
+    aliases: [usage limit, quota]
+    category: cost
+    short: A cap on how many requests or tokens you can use per minute, hour or week, set by the provider or your plan.
+    long: >-
+      Rate limits decide whether a pilot that works for three people will work for thirty, and they matter for parallel and unattended runs.
+      Ask what the limits are on the plan you'd actually buy, and what happens when the team hits them.
+      Hitting a limit mid-task can leave an agent's work half-finished, so plan for it.
+    related: [budget-cap, seat-vs-usage, parallel-agents]
+    lessons: [e1-piloting-coding-agents/03-making-the-call]
+
+  - id: seat-vs-usage
+    term: Seats vs. usage pricing
+    aliases: [per-seat pricing, usage-based pricing, consumption pricing]
+    category: cost
+    short: Paying a flat fee per user versus paying for what is consumed. Agents shift costs toward usage, which is less predictable.
+    long: >-
+      Seats are easy to budget but can hide limits; usage scales with value and with waste.
+      Heavy agent users can cost many times more than light ones, so averages from a pilot can mislead a rollout budget.
+      The cheapest plan in a pilot is rarely the cheapest at scale.
+    related: [budget-cap, cost-per-task, rate-limit]
+    lessons: [e1-piloting-coding-agents/03-making-the-call, e1-piloting-coding-agents/04-case-the-budget-blown-in-4-months]
+
+  - id: budget-cap
+    term: Budget cap
+    aliases: [spend limit, spend cap]
+    category: cost
+    short: A hard or soft limit on AI spend per person, team, project or run, with alerts before it is reached.
+    long: >-
+      Caps turn a surprise bill into a planned conversation, and per-run caps protect against runaway unattended jobs.
+      Pair them with tier defaults so the cheap tier is the default and the expensive one is a choice.
+      A cap that silently blocks work at month end creates its own costs; decide in advance what happens when it is hit.
+    related: [cost-per-task, seat-vs-usage, model-tier, unattended-run]
+    lessons: [j4-cost-and-impact/04-budgets-caps-and-tier-defaults, e1-piloting-coding-agents/04-case-the-budget-blown-in-4-months]
+
+  # ---------------------------------------------------------------- team
+  - id: trust-ladder
+    term: Trust ladder
+    aliases: []
+    category: team
+    short: "Expanding what you delegate in steps as evidence builds: local and watched, then checked, longer, parallel, and finally unattended."
+    long: >-
+      Each rung needs evidence from the one below, like a record of good checked runs before going parallel.
+      It gives teams a shared language for how much autonomy a workflow has earned, instead of arguing in the abstract.
+      Skipping rungs is how most agent horror stories start; trust first, then parallel.
+    related: [autonomy-spectrum, parallel-agents, unattended-run]
+    lessons: [u3-scaling-yourself/01-the-trust-ladder, e1-piloting-coding-agents/02-designing-a-fair-bake-off]
+
+  - id: autonomy-spectrum
+    term: Autonomy spectrum
+    aliases: [copilot vs agent vs autopilot, autonomy dial]
+    category: team
+    short: "The range from AI that suggests (copilot) to AI that acts and reports (autopilot), with drafting and undoable actions in between."
+    long: >-
+      The right level depends on the cost of a mistake and how easily it can be undone, not on what the technology can do.
+      For product decisions, picking the autonomy level is often more important than picking the model.
+      More autonomy is not more advanced; for many features, a good draft the user approves is the best design.
+    related: [human-in-the-loop, trust-ladder, agent]
+    lessons: [j3-should-this-be-ai-judging-proposals/02-the-autonomy-spectrum, p3-shipping-ai-features/01-how-much-autonomy]
+
+  - id: agent-washing
+    term: Agent washing
+    aliases: []
+    category: team
+    short: Marketing a chatbot, workflow script or simple automation as an "agent" to ride the hype.
+    long: >-
+      The label tells you little; ask what tools it can use, what it decides on its own, and how it handles failure.
+      Spotting it protects budgets from buying a rebranded feature at a premium.
+      Not being a true agent isn't a flaw by itself; a fixed workflow is often more reliable for the job.
+    related: [agent, demo-to-production-gap, benchmark]
+    lessons: [j2-tools-vendors-and-hype/02-agent-washing-and-the-demo-to-production-gap]
+
+  - id: demo-to-production-gap
+    term: Demo-to-production gap
+    aliases: [demo gap]
+    category: team
+    short: The distance between an AI demo that works on chosen examples and a system that works reliably on real, messy inputs.
+    long: >-
+      Demos show the best run; production lives with the whole distribution, including edge cases, scale and cost.
+      Close the gap with your own eval set, a pilot on real data, and a clear success measure before committing.
+      The gap is often larger for AI than for normal software because outputs vary run to run.
+    related: [eval, non-determinism, agent-washing]
+    lessons: [j2-tools-vendors-and-hype/02-agent-washing-and-the-demo-to-production-gap]
+
+  - id: goodharts-law
+    term: Goodhart's law
+    aliases: [metric gaming]
+    category: team
+    short: "When a measure becomes a target, it stops being a good measure. With AI: count PRs or lines, and you get more PRs and lines."
+    long: >-
+      AI makes output metrics cheap to inflate, so they are especially misleading for judging AI adoption.
+      Prefer outcome measures with a baseline, such as cycle time to customer value or defect rates, and pair any metric with a counter-metric.
+      The fix isn't to stop measuring; it is to measure outcomes and look at several numbers together.
+    related: [test-gaming, cost-per-task]
+    lessons: [j4-cost-and-impact/02-metrics-that-resist-gaming, j4-cost-and-impact/03-the-misleading-dashboard]
+
+  - id: review-bottleneck
+    term: Review bottleneck
+    aliases: [review capacity]
+    category: team
+    short: When agents produce work faster than people can review it, so review, not writing, becomes the limit on team throughput.
+    long: >-
+      It is the most common second-order effect of coding agents: pull request volume rises and review queues grow.
+      Plan for it with review lanes, smaller changes and automated checks, rather than asking reviewers to go faster.
+      Faster code generation without more review capacity mostly produces a longer queue.
+    related: [review-lanes, parallel-agents, diff-review]
+    lessons: [e3-review-quality-and-security/01-when-pr-volume-triples, u3-scaling-yourself/02-two-agents-at-once]
+
+  - id: shared-team-asset
+    term: Shared team asset
+    aliases: [team skill, shared setup]
+    category: team
+    short: A committed file that encodes how the team works with agents, such as a CLAUDE.md section, a skill or a hook, so everyone benefits.
+    long: >-
+      Turning one person's repeated correction into a shared asset is how individual skill becomes team capability.
+      It needs an owner and review like code, since it shapes every teammate's agent.
+      More rules aren't better; a short, maintained file beats a long one nobody updates.
+    related: [claude-md, skill, hooks, agents-md]
+    lessons: [l1-leading-adoption/03-ship-the-shared-asset, e2-team-workflows-that-work/02-the-repo-is-the-interface]
+
+  - id: session-review
+    term: Session review
+    aliases: [show your session]
+    category: team
+    short: Walking through a real agent session together, transcript and all, to share what worked, what went wrong and how it was fixed.
+    long: >-
+      Watching how a colleague briefs, redirects and checks an agent teaches more than slides about features.
+      It also normalizes talking about failures, which is where most of the learning is.
+      It isn't a performance review; if people feel judged, they will only show their best sessions.
+    related: [shared-team-asset, trust-ladder]
+    lessons: [l1-leading-adoption/02-show-your-session]
