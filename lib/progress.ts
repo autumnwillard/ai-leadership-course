@@ -1,9 +1,11 @@
 import "server-only";
+import { cache } from "react";
 import { and, asc, desc, eq, inArray, isNotNull, sql } from "drizzle-orm";
 import { connection } from "next/server";
 import { db, dbReady, schema } from "./db";
-import { getAllLabs, getCourse } from "./content";
+import { getAllLabs, getCourse, getDiagnostic } from "./content";
 import { computeMastery, labEvidence, type Evidence, type MasteryResult } from "./mastery";
+import { recommendModules, startHere, type DiagnosticAnswer, type ModuleReading } from "./diagnostic";
 
 /** Progress reads are per-request: opt out of prerendering, then make sure the DB is migrated. */
 async function ready() {
@@ -151,6 +153,57 @@ export async function getQuizRuns(questionIds: string[]): Promise<QuizRunSummary
   }
   return [...runs.values()].sort((a, b) => b.at.getTime() - a.at.getTime());
 }
+
+export type DiagnosticResult = {
+  at: Date;
+  correct: number;
+  total: number;
+  readings: ModuleReading[];
+  /** The module to begin with, if any. */
+  startHere?: string;
+};
+
+/**
+ * The recommendation from the latest complete diagnostic run, or undefined if there is none.
+ * Stored as the attempt log itself (source "diagnostic") and recomputed on read, like mastery,
+ * so a content change to `informs` applies to past runs. Cached per request: the course map
+ * asks once per module.
+ */
+export const getDiagnosticResult = cache(async (): Promise<DiagnosticResult | undefined> => {
+  await ready();
+  const [diagnostic, course] = await Promise.all([getDiagnostic(), getCourse()]);
+  if (!diagnostic) return undefined;
+  const ids = diagnostic.questions.map((q) => q.id);
+  const rows = await db
+    .select()
+    .from(schema.attempts)
+    .where(and(eq(schema.attempts.source, "diagnostic"), inArray(schema.attempts.itemId, ids)))
+    .orderBy(asc(schema.attempts.at), asc(schema.attempts.id));
+
+  const runs = new Map<string, { at: Date; answers: Record<string, DiagnosticAnswer> }>();
+  for (const r of rows) {
+    const run = (r.answer as { run?: string } | null)?.run;
+    if (!run) continue;
+    const s = runs.get(run) ?? { at: r.at, answers: {} };
+    s.answers[r.itemId] = { correct: !!r.correct, confidence: r.confidence };
+    if (r.at > s.at) s.at = r.at;
+    runs.set(run, s);
+  }
+  const latest = [...runs.values()]
+    .filter((s) => ids.every((id) => s.answers[id]))
+    .sort((a, b) => b.at.getTime() - a.at.getTime())[0];
+  if (!latest) return undefined;
+
+  const order = course.blocks.flatMap((b) => b.modules);
+  const readings = recommendModules(diagnostic.questions, latest.answers, order);
+  return {
+    at: latest.at,
+    correct: Object.values(latest.answers).filter((a) => a.correct).length,
+    total: ids.length,
+    readings,
+    startHere: startHere(readings),
+  };
+});
 
 export async function bumpActivity(items = 1) {
   await db

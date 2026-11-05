@@ -14,6 +14,7 @@ import { MasteryIndicator, MasteryPips } from "@/components/course/mastery-indic
 import { Panel } from "@/components/ui/panel";
 import { LabTag } from "@/components/course/lab-tag";
 import { buttonClass } from "@/components/ui/button";
+import { DiagnosticPanel } from "@/components/course/diagnostic-panel";
 
 export default async function Dashboard() {
   const course = await getCourse();
@@ -97,6 +98,8 @@ async function Status() {
           </Link>
         </Panel>
       )}
+
+      <DiagnosticPanel />
 
       <Panel label="Course progress" className="lg:col-span-2">
         <ul className="space-y-3">

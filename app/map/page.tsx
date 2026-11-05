@@ -5,6 +5,7 @@ import { getCourse, lessonKey } from "@/lib/content";
 import { getLessonProgressMap } from "@/lib/progress";
 import { LabTag } from "@/components/course/lab-tag";
 import { LessonStatus } from "@/components/course/lesson-status";
+import { DiagnosticBadge } from "@/components/course/diagnostic-badge";
 
 export const metadata: Metadata = { title: "Course map" };
 
@@ -34,8 +35,13 @@ export default async function MapPage() {
                       {m.title}
                     </Link>
                   </h3>
-                  <p className="mb-3 mt-1 text-hud text-fg-secondary">
-                    {m.hours.toFixed(1)} h · {m.lessons.length} lessons
+                  <p className="mb-3 mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span className="text-hud text-fg-secondary">
+                      {m.hours.toFixed(1)} h · {m.lessons.length} lessons
+                    </span>
+                    <Suspense fallback={null}>
+                      <DiagnosticBadge moduleId={m.id} />
+                    </Suspense>
                   </p>
                   <Suspense fallback={<LessonList module={m} progress={{}} />}>
                     <LessonListWithProgress module={m} />

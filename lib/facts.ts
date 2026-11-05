@@ -18,6 +18,14 @@ export const Fact = z.object({
   sourceTitle: z.string().min(1),
   /** Publication date of the source (access date for undated docs pages). */
   date: IsoDate,
+  /**
+   * When the event in the claim happened (a launch, a deadline), if that differs from `date`.
+   * YYYY-MM when only the month is known. Timelines sort and label by this.
+   */
+  eventDate: z
+    .string()
+    .regex(/^\d{4}-\d{2}(-\d{2})?$/, "expected YYYY-MM-DD or YYYY-MM")
+    .optional(),
   /** When the claim was last checked against the source. */
   checked: IsoDate,
   confidence: Confidence,
@@ -62,6 +70,9 @@ export async function getFact(id: string): Promise<Fact | undefined> {
 export async function getFactsByTag(tag: string): Promise<Fact[]> {
   return (await getFacts()).filter((f) => f.tags.includes(tag));
 }
+
+/** The date a timeline shows for a fact: when it happened, else when the source was published. */
+export const eventDateOf = (fact: Fact) => fact.eventDate ?? fact.date;
 
 /** Days between a fact's `checked` date and `now`. */
 export function daysSinceChecked(fact: Fact, now = new Date()): number {

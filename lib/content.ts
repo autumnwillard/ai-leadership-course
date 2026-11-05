@@ -81,8 +81,10 @@ const QuizOption = z.object({
 const QuizBase = {
   /** Stable id; attempts are recorded against it. */
   id: z.string().regex(/^[a-z0-9][a-z0-9.-]*$/, "use lowercase letters, digits, dots and dashes"),
-  /** The module objective this question assesses. */
-  objective: z.string(),
+  /** The module objective this question assesses. Required in a module quiz. */
+  objective: z.string().optional(),
+  /** Diagnostic only, and required there: the module ids this question helps place you in. */
+  informs: z.array(z.string()).min(1).optional(),
   /** Optional situation shown above the question. */
   scenario: z.string().optional(),
   prompt: z.string(),
@@ -116,6 +118,9 @@ const QuizMeta = z.object({
 });
 
 export type QuizQuestion = z.infer<typeof QuizQuestion>;
+/** A diagnostic question: like a quiz question, but `informs` replaces `objective`. */
+export type DiagnosticQuestion = QuizQuestion & { informs: string[] };
+export type Diagnostic = Omit<Quiz, "questions"> & { questions: DiagnosticQuestion[] };
 export type Quiz = z.infer<typeof QuizMeta>;
 export type LabMeta = z.infer<typeof LabMeta>;
 export type LessonMeta = z.infer<typeof LessonMeta>;
@@ -184,13 +189,40 @@ export async function getQuiz(moduleId: string): Promise<Quiz | undefined> {
   const objectives = new Set(mod.objectives.map((o) => o.id));
   const seen = new Set<string>();
   for (const q of quiz.questions) {
-    if (!objectives.has(q.objective)) {
+    if (!q.objective || !objectives.has(q.objective)) {
       throw new Error(`content/${rel}: question "${q.id}" uses unknown objective "${q.objective}"`);
     }
     if (seen.has(q.id)) throw new Error(`content/${rel}: duplicate question id "${q.id}"`);
     seen.add(q.id);
   }
   return quiz;
+}
+
+/** Where the U0 diagnostic lives: its questions file and the lesson that runs it. */
+export const DIAGNOSTIC = { module: "u0-start-here", lesson: "02-diagnostic" } as const;
+
+/**
+ * The placement diagnostic from `content/modules/<id>/diagnostic.yaml`. Same question format as a
+ * module quiz, but each question lists the modules it `informs` instead of an objective. Answers
+ * are recorded as their own attempt source and never count toward mastery.
+ */
+export async function getDiagnostic(moduleId: string = DIAGNOSTIC.module): Promise<Diagnostic | undefined> {
+  "use cache";
+  const course = await getCourse();
+  const rel = `modules/${moduleId}/diagnostic.yaml`;
+  if (!course.moduleMap[moduleId] || !existsSync(path.join(CONTENT_DIR, rel))) return undefined;
+  const quiz = await readYaml(rel, QuizMeta);
+  const seen = new Set<string>();
+  const questions = quiz.questions.map((q) => {
+    if (!q.informs) throw new Error(`content/${rel}: question "${q.id}" needs \`informs\``);
+    for (const id of q.informs) {
+      if (!course.moduleMap[id]) throw new Error(`content/${rel}: question "${q.id}" informs unknown module "${id}"`);
+    }
+    if (seen.has(q.id)) throw new Error(`content/${rel}: duplicate question id "${q.id}"`);
+    seen.add(q.id);
+    return { ...q, informs: q.informs };
+  });
+  return { ...quiz, questions };
 }
 
 /** Ids of modules that have a quiz, in course order. */

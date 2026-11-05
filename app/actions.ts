@@ -4,7 +4,7 @@ import { refresh } from "next/cache";
 import { eq } from "drizzle-orm";
 import { db, dbReady, schema } from "@/lib/db";
 import { bumpActivity } from "@/lib/progress";
-import { getQuiz } from "@/lib/content";
+import { getDiagnostic, getQuiz } from "@/lib/content";
 import { gradeQuestion, type QuizAnswer } from "@/lib/quiz";
 
 export async function saveLessonStep(lessonKey: string, step: number, completed: boolean) {
@@ -70,6 +70,30 @@ export async function recordQuizAnswer(input: {
     itemId: q.id,
     objectiveId: q.objective,
     source: "quiz",
+    correct,
+    confidence: input.confidence,
+    answer: { run: input.run, value: input.value },
+    at: new Date(),
+  });
+  await bumpActivity();
+  refresh();
+  return { correct };
+}
+
+/** Grades one U0 diagnostic answer and records it as source "diagnostic", which mastery ignores. */
+export async function recordDiagnosticAnswer(input: {
+  questionId: string;
+  run: string;
+  value: QuizAnswer;
+  confidence: "guess" | "unsure" | "sure";
+}) {
+  const q = (await getDiagnostic())?.questions.find((x) => x.id === input.questionId);
+  if (!q) throw new Error(`Unknown diagnostic question ${input.questionId}`);
+  const correct = gradeQuestion(q, input.value);
+  await dbReady();
+  await db.insert(schema.attempts).values({
+    itemId: q.id,
+    source: "diagnostic",
     correct,
     confidence: input.confidence,
     answer: { run: input.run, value: input.value },
