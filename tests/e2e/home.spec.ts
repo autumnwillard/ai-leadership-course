@@ -2,7 +2,7 @@ import { createClient } from "@libsql/client";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-// Home (DESIGN.md §5.2–5.3): the game menu, its readouts and the brain network, the boot
+// Home (DESIGN.md §5.2–5.3): the game menu, its readouts and the holo brain, the boot
 // sequence, reduced motion, the weekly-rhythm rider, the empty and finished-module states,
 // and axe in both themes.
 //
@@ -55,6 +55,7 @@ async function open(page: Page, { theme = "dark", boot = false }: { theme?: "dar
 const menu = (page: Page) => page.getByRole("navigation", { name: "Main menu" });
 const item = (page: Page, name: string) => menu(page).getByRole("link", { name: new RegExp(`^${name}`) });
 const readout = (page: Page) => page.locator("section.gm-read");
+const brain = (page: Page) => page.locator("#brain");
 
 async function expectNoAxeViolations(page: Page) {
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
@@ -70,24 +71,32 @@ test("a brand-new learner gets a Start command, the first lesson and empty instr
   await expect(item(page, "Missions")).toContainText("0/74");
   await expect(item(page, "Review")).toContainText("Unlocks as you finish lessons");
   await expect(page.locator("#deck")).toContainText("No sessions yet this week");
-  await expect(page.getByRole("img", { name: /Course network shaped like a brain: 74 lessons/ })).toBeVisible();
-  // Nothing is lit yet; the first lesson is the current node.
-  await expect(page.locator(".brain .nd.done")).toHaveCount(0);
-  await expect(page.locator(".brain .cur-code")).toHaveText("U0.1");
+  // The brain: a text alternative naming the current lesson, and a canvas once the renderer loads.
+  await expect(page.getByRole("img", { name: /^Course network shaped like a brain: 74 lessons, 0 done\. Current lesson U0\.1 / })).toBeVisible();
+  await expect(brain(page).locator("canvas")).toHaveCount(1, NAV);
+  await expect(brain(page)).toHaveAttribute("data-ready", "");
+  await expect(brain(page).locator("canvas")).toHaveAttribute("aria-hidden", "true");
+  await expect(brain(page).locator("canvas")).not.toHaveAttribute("tabindex");
+  const box = await brain(page).locator("canvas").boundingBox();
+  expect(box!.width).toBeGreaterThan(300);
+  expect(box!.height).toBeGreaterThan(300);
 });
 
 test("the menu works by keyboard: arrows move, the bracket and readout follow, Enter goes", async ({ page }) => {
   await open(page);
-  const brain = page.locator("svg.brain");
+  const net = brain(page);
   await item(page, "Start").focus();
   await expect(item(page, "Start")).toHaveClass(/\bon\b/);
-  await expect(brain).toHaveAttribute("data-hl", "continue");
+  await expect(net).toHaveAttribute("data-hl", "continue");
+  // Continue lights the current lesson's block (U0 is in Use); Missions lights everything.
+  await expect(net).toHaveAttribute("data-highlight", "use");
 
   await page.keyboard.press("ArrowDown");
   await expect(item(page, "Missions")).toBeFocused();
   await expect(item(page, "Missions")).toHaveClass(/\bon\b/);
   await expect(readout(page).getByRole("heading", { name: "Missions" })).toBeVisible();
-  await expect(brain).toHaveAttribute("data-hl", "missions");
+  await expect(net).toHaveAttribute("data-hl", "missions");
+  await expect(net).toHaveAttribute("data-highlight", "all");
 
   // The bracket slides to the selected item.
   const sel = page.locator(".gm-sel");
@@ -100,7 +109,7 @@ test("the menu works by keyboard: arrows move, the bracket and readout follow, E
 
   await page.keyboard.press("ArrowDown");
   await expect(item(page, "Labs")).toBeFocused();
-  await expect(brain).toHaveAttribute("data-hl", "labs");
+  await expect(net).toHaveAttribute("data-hl", "labs");
   await page.keyboard.press("End");
   await expect(item(page, "Progress")).toBeFocused();
   await page.keyboard.press("ArrowDown"); // wraps
@@ -110,9 +119,13 @@ test("the menu works by keyboard: arrows move, the bracket and readout follow, E
   await page.keyboard.press("Home");
   await expect(item(page, "Start")).toBeFocused();
 
-  // Hover selects too.
+  // Hover selects too, and moves the highlight.
   await item(page, "Codex").hover();
-  await expect(brain).toHaveAttribute("data-hl", "codex");
+  await expect(net).toHaveAttribute("data-hl", "codex");
+  await expect(net).toHaveAttribute("data-highlight", "all");
+  await item(page, "Progress").hover();
+  await expect(net).toHaveAttribute("data-highlight", "use"); // the focus module's block
+  await item(page, "Codex").hover();
   await expect(readout(page).getByRole("heading", { name: "Codex" })).toBeVisible();
 
   // Enter charges, then navigates.
@@ -225,9 +238,14 @@ test("the weekly-rhythm dot rides the waveform, up and down its spikes", async (
   if (SHOTS) await page.locator("#deck").screenshot({ path: `${SHOTS}/home-deck-dark.png` });
 });
 
-test("with reduced motion: no boot, no ambient loops, and the rhythm dot rests at today", async ({ browser }) => {
+test("with reduced motion: no boot, no ambient loops, a still brain, and the rhythm dot rests at today", async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: "reduce" });
   const page = await context.newPage();
+  await page.addInitScript(() => {
+    const raf = window.requestAnimationFrame.bind(window);
+    (window as unknown as { rafs: number }).rafs = 0;
+    window.requestAnimationFrame = (cb) => ((window as unknown as { rafs: number }).rafs++, raf(cb));
+  });
   await open(page, { boot: true }); // the session hasn't booted, but reduced motion skips it
   await expect(page.locator(".boot")).toBeHidden();
   await expect(page.locator("html")).not.toHaveClass(/boot-pending/);
@@ -241,14 +259,28 @@ test("with reduced motion: no boot, no ambient loops, and the rhythm dot rests a
     const t = today.getBoundingClientRect();
     return {
       riderAnims: rider.getAnimations().length,
-      pulseAnims: document.querySelector(".brain .pulse")?.getAnimations().length ?? 0,
       dx: Math.abs(r.x + r.width / 2 - p.x),
       dy: Math.abs(r.y + r.height / 2 - p.y),
       nearToday: Math.abs(r.x + r.width / 2 - t.x),
     };
   });
   expect(state.riderAnims).toBe(0);
-  expect(state.pulseAnims).toBe(0);
+  // The brain draws one still frame and runs no animation loop.
+  await expect(brain(page)).toHaveAttribute("data-ready", "", NAV);
+  await expect(brain(page)).toHaveAttribute("data-motion", "still");
+  await page.evaluate(() => ((window as unknown as { rafs: number }).rafs = 0));
+  await page.waitForTimeout(1000);
+  expect(await page.evaluate(() => (window as unknown as { rafs: number }).rafs)).toBeLessThan(3);
+  // The still frame is drawn: the canvas isn't blank.
+  const lit = await brain(page)
+    .locator("canvas")
+    .evaluate((c: HTMLCanvasElement) => {
+      const d = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data;
+      let n = 0;
+      for (let i = 0; i < d.length; i += 4 * 97) if (d[i] + d[i + 1] + d[i + 2] > 200) n++;
+      return n;
+    });
+  expect(lit).toBeGreaterThan(50);
   expect(state.dx).toBeLessThan(1.5);
   expect(state.dy).toBeLessThan(1.5);
   expect(state.nearToday).toBeLessThan(8); // on today's peak, by the dashed today line
@@ -263,7 +295,7 @@ test("finishing a module shows the module-complete state", async ({ page }) => {
   await expect(readout(page).getByRole("heading", { name: "Module complete" })).toBeVisible();
   await expect(readout(page).getByRole("link", { name: /Next: U1\.1/ })).toBeVisible();
   await expect(item(page, "Missions")).toContainText("2/74");
-  await expect(page.locator(".brain .nd.done")).toHaveCount(2);
+  await expect(page.getByRole("img", { name: /^Course network shaped like a brain: 74 lessons, 2 done\. Current lesson U1\.1 / })).toBeVisible();
 });
 
 for (const theme of ["dark", "light"] as const) {
@@ -272,6 +304,7 @@ for (const theme of ["dark", "light"] as const) {
       await page.setViewportSize({ width, height: 900 });
       await open(page, { theme });
       await expect(page.locator("html")).toHaveClass(new RegExp(`\\b${theme}\\b`));
+      await expect(brain(page)).toHaveAttribute("data-ready", "", NAV);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
       await expectNoAxeViolations(page);
       // Every readout passes too.

@@ -5,7 +5,6 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { getAllLessons, getCourse, getQuiz, lessonKey, type LabMeta } from "./content";
 import { getGlossary } from "./glossary";
-import { layoutBrain, type BrainLayout } from "./brain-layout";
 import {
   getCompletedLabIds,
   getDiagnosticResult,
@@ -39,6 +38,9 @@ export type HomeLesson = {
   lab?: Pick<LabMeta, "where" | "minutes" | "title">;
 };
 
+/** One lesson as the brain draws it. `block` is the index into `brain.blockIds`. */
+export type BrainLesson = { key: string; code: string; title: string; lab: boolean; module: string; block: number };
+
 export type HomeModel = {
   /** new: nothing started · active: mid-course · module-done: just finished a module · course-done */
   state: "new" | "active" | "module-done" | "course-done";
@@ -69,14 +71,17 @@ export type HomeModel = {
   } | null;
   course: { objectives: number; proficientPlus: number };
   rhythm: { days: RhythmDay[]; active: number; goal: number; items: number };
+  /** The holo brain (DESIGN.md §5.3): every lesson in course order, and its progress marks. */
   brain: {
-    layout: BrainLayout;
+    lessons: BrainLesson[];
+    /** Block ids in course order; `BrainLesson.block` indexes this. */
+    blockIds: string[];
     done: string[];
     current: string | null;
     currentBlock: string | null;
+    /** The block of the focus module (the Progress highlight). */
+    focusBlock: string | null;
     due: string[];
-    terms: string[];
-    focusModule: string | null;
   };
 };
 
@@ -98,26 +103,10 @@ async function stepCount(moduleId: string, slug: string): Promise<number> {
   }
 }
 
-/** The brain layout depends only on the course content: compute it once per content version. */
-async function brainLayout(): Promise<BrainLayout> {
-  "use cache";
-  const course = await getCourse();
-  return layoutBrain(
-    course.blocks.map((b) => ({
-      id: b.id,
-      title: b.title.replace(/ track$/i, ""),
-      modules: b.modules.map((id) => {
-        const m = course.moduleMap[id];
-        return { id, code: m.code, lessons: m.lessons.map((l) => ({ key: lessonKey(id, l.slug), lab: !!l.lab })) };
-      }),
-    })),
-  );
-}
-
 export const getHomeModel = cache(async (): Promise<HomeModel> => {
   await connection(); // per-request data; read the clock only after this
   const now = new Date();
-  const [course, lessons, progress, last, doneLabs, activity, mastery, review, diagnostic, glossary, layout] = await Promise.all([
+  const [course, lessons, progress, last, doneLabs, activity, mastery, review, diagnostic, glossary] = await Promise.all([
     getCourse(),
     getAllLessons(),
     getLessonProgressMap(),
@@ -128,7 +117,6 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
     getReviewSummary(),
     getDiagnosticResult(),
     getGlossary(),
-    brainLayout(),
   ]);
 
   const key = (l: (typeof lessons)[number]) => lessonKey(l.module.id, l.lesson.slug);
@@ -206,6 +194,9 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
   const lessonLabel = new Map(lessons.map((l) => [key(l), toLesson(l).code]));
   const days = weekDays(activity, now);
 
+  const blockOf = (moduleId: string) => course.blocks.findIndex((b) => b.modules.includes(moduleId));
+  const blockId = (moduleId: string) => course.blocks[blockOf(moduleId)]?.id ?? null;
+
   const startMod = diagnostic?.startHere ? course.moduleMap[diagnostic.startHere] : undefined;
   const state: HomeModel["state"] =
     doneKeys.length === lessons.length ? "course-done" : !last && !doneKeys.length ? "new" : finished ? "module-done" : "active";
@@ -253,13 +244,20 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
       items: days.reduce((n, d) => n + d.items, 0),
     },
     brain: {
-      layout,
+      lessons: lessons.map((l) => ({
+        key: key(l),
+        code: lessonLabel.get(key(l))!,
+        title: l.lesson.title,
+        lab: !!l.lesson.lab,
+        module: l.module.id,
+        block: blockOf(l.module.id),
+      })),
+      blockIds: course.blocks.map((b) => b.id),
       done: doneKeys,
       current: state === "course-done" ? null : (nextLesson ? key(nextLesson) : null),
-      currentBlock: nextLesson ? (course.blocks.find((b) => b.modules.includes(nextLesson.module.id))?.id ?? null) : null,
+      currentBlock: nextLesson ? blockId(nextLesson.module.id) : null,
+      focusBlock: blockId(focusMod.id),
       due: review.dueLessons,
-      terms: [...new Set(glossary.entries.flatMap((e) => e.lessons))],
-      focusModule: focusMod.id,
     },
   };
 });
