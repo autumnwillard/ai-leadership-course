@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const SHOTS = process.env.SHOT_DIR;
@@ -14,12 +14,28 @@ async function expectNoAxeViolations(page: Page) {
 const trigger = (page: Page, id: string) => page.locator(`button[data-term="${id}"]`);
 const popover = (page: Page, name: string) => page.getByRole("dialog", { name });
 
+/**
+ * The SSR button already says aria-expanded="false", but until React hydrates it
+ * there is no click handler, so a key press on a cold `next dev` page is lost.
+ * Wait until React has attached its props (with onClick) to the element.
+ */
+async function waitForHydration(locator: Locator) {
+  await expect
+    .poll(() =>
+      locator.evaluate((el) =>
+        Object.keys(el).some((k) => k.startsWith("__reactProps$") && typeof (el as unknown as Record<string, { onClick?: unknown }>)[k]?.onClick === "function"),
+      ),
+    )
+    .toBe(true);
+}
+
 test.describe("glossary term popover", () => {
   test("opens by keyboard, moves focus in, and Esc returns focus", async ({ page }) => {
     test.slow(); // Includes a full axe run.
     await page.goto(LESSON);
     const term = trigger(page, "agent");
     await expect(term).toHaveAttribute("aria-expanded", "false");
+    await waitForHydration(term);
 
     await term.focus();
     await page.keyboard.press("Enter");
