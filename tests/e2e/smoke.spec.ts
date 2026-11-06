@@ -14,6 +14,7 @@ const PAGES = [
   "/m/u2-your-work-with-agents",
   "/glossary",
   "/review",
+  "/settings",
 ];
 
 async function setTheme(page: Page, theme: "dark" | "light") {

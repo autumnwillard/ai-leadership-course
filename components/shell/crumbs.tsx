@@ -43,7 +43,7 @@ function escIsFree(e: KeyboardEvent) {
   return true;
 }
 
-/** Breadcrumbs plus Back (one level up the crumb trail, also on Esc). */
+/** Breadcrumbs plus Back (one level up the crumb trail, also on Esc). Crumbs truncate with an ellipsis (full text in `title`). */
 export function Crumbs({ index }: { index: CrumbIndex }) {
   const pathname = usePathname() ?? "/";
   const router = useRouter();
@@ -64,11 +64,11 @@ export function Crumbs({ index }: { index: CrumbIndex }) {
   }, [parent, router]);
 
   return (
-    <>
+    <div className="topbar-nav">
       <nav className="crumbs" aria-label="Breadcrumb">
         <ol>
           {trail.map((c, i) => (
-            <li key={c.href}>
+            <li key={c.href} title={c.label}>
               {i === trail.length - 1 ? (
                 <span aria-current="page">{c.label}</span>
               ) : (
@@ -88,7 +88,7 @@ export function Crumbs({ index }: { index: CrumbIndex }) {
           <svg viewBox="0 0 16 16" aria-hidden="true">
             <path d="M13 8H4M7.5 4l-4 4 4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square" />
           </svg>
-          <span>
+          <span className="back-word">
             Back<span className="sr-only"> to {parent.label}</span>
           </span>
           <kbd className="back-kbd" aria-hidden="true">
@@ -96,6 +96,6 @@ export function Crumbs({ index }: { index: CrumbIndex }) {
           </kbd>
         </Link>
       )}
-    </>
+    </div>
   );
 }

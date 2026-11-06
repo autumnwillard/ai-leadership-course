@@ -28,7 +28,8 @@ async function ReviewsDue() {
     <Link href="/review" className="chip chip-due due-link">
       <Icon name="due" />
       <span className="sr-only">Review: </span>
-      <span className="num">{due}</span> due
+      <span className="num">{due}</span>
+      <span className="due-word"> due</span>
     </Link>
   );
 }

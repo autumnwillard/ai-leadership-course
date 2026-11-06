@@ -215,7 +215,9 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
   - Daylight sets next-themes `light`/`dark`.
   - Sound is off by default and stored in `localStorage["sb-sound"]`.
   - Motion is stored in `localStorage["sb-motion"]` and applied as `html[data-motion="off"]` before first paint by the inline script in `app/layout.tsx` (`PREFS_SCRIPT` in `lib/prefs.ts`). With a system reduced-motion preference, Motion shows off, is `aria-disabled`, and is described as "Off because your system asks for reduced motion".
-- **Small screens:** under 760px the rail hides and the crumbs take their own row (hidden on home). Under 560px the toggles drop their switch glyph and show "on" as a solid cyan fill.
+- **One row from 760px up.** The crumbs give way first: the current page ellipsizes, and under 1200px its ancestors too (full text in `title`). Under 1200px the toggles also drop their switch glyph and show "on" as a solid cyan fill, and under 1024px the rail hides.
+- **Small screens:** under 760px the crumbs and Back take a second row (hidden on home) and the Esc hint hides. Under 560px the toggles are icon-only (the word stays as the accessible name) and the due chip shows its icon and count ("Review: 3 due" stays the name).
+- **Settings** (`/settings`) hosts the same Daylight, Sound and Motion as labelled `role="switch"` rows; both share `useHudPrefs()` in `hud-toggles.tsx`, so they stay in sync.
 - **Skip link** to `#main` is kept, and so is the Settings link.
 
 ### 5.2 Home (`/`)
