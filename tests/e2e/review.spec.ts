@@ -53,11 +53,8 @@ test.beforeAll(reset);
 test.afterAll(reset);
 test.describe.configure({ mode: "serial", timeout: 300_000 });
 
-async function setTheme(page: Page, theme: "dark" | "light") {
-  await page.addInitScript((t) => {
-    localStorage.setItem("theme", t);
-    sessionStorage.setItem("sb-boot", "1"); // the home boot sequence has its own spec
-  }, theme);
+async function skipBoot(page: Page) {
+  await page.addInitScript(() => sessionStorage.setItem("sb-boot", "1")); // the home boot sequence has its own spec
 }
 
 async function expectNoAxeViolations(page: Page) {
@@ -83,7 +80,7 @@ const reviewReadout = (page: Page) => page.getByRole("region", { name: /^(Review
 const dueChip = (page: Page) => page.getByRole("banner").getByRole("link", { name: /^Review:/ });
 
 test("completing a lesson unlocks its cards; reviewing them by keyboard updates due count and mastery", async ({ page }) => {
-  await setTheme(page, "dark");
+  await skipBoot(page);
 
   // Nothing unlocked yet.
   await page.goto("/review");
@@ -184,17 +181,16 @@ test("completing a lesson unlocks its cards; reviewing them by keyboard updates 
   expect(Number(reviews.rows[0].n)).toBe(cards.length);
 });
 
-test("a card that comes due later shows up again; Again repeats it in the session (light theme)", async ({ page }) => {
-  await setTheme(page, "light");
+test("a card that comes due later shows up again; Again repeats it in the session", async ({ page }) => {
+  await skipBoot(page);
   // A few days later: make one reviewed card due by moving its due date into the past.
   await sql([{ sql: "UPDATE cards SET due = ? WHERE id = ?", args: [Date.now() - 60_000, cards[0].id] }]);
 
   await page.goto("/");
   await expect(menuReview(page)).toContainText("1 due", NAV);
   await expect(dueChip(page)).toHaveAccessibleName("Review: 1 due");
-  await expect(page.locator("html")).toHaveClass(/light/);
   await expectNoAxeViolations(page);
-  if (SHOTS) await page.screenshot({ path: `${SHOTS}/review-dashboard-light.png`, fullPage: true });
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/review-dashboard-later.png`, fullPage: true });
 
   await page.goto("/review");
   const prompt = page.getByRole("heading", { name: cards[0].prompt });
@@ -209,7 +205,7 @@ test("a card that comes due later shows up again; Again repeats it in the sessio
   await page.getByRole("button", { name: "Show answer" }).click();
   await expect(page.getByRole("heading", { name: "Model answer" })).toBeFocused();
   await expectNoAxeViolations(page);
-  if (SHOTS) await page.screenshot({ path: `${SHOTS}/review-revealed-light.png`, fullPage: true });
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/review-revealed-later.png`, fullPage: true });
 
   await saving(page, () => page.getByRole("button", { name: /^Again/ }).click());
   await expect(page.getByRole("status")).toContainText("comes back at the end of the session");
@@ -223,7 +219,7 @@ test("a card that comes due later shows up again; Again repeats it in the sessio
   await expect(end).toContainText("1 reviewed");
   await expect(end).toContainText("0 Good or Easy");
   await expectNoAxeViolations(page);
-  if (SHOTS) await page.screenshot({ path: `${SHOTS}/review-end-light.png`, fullPage: true });
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/review-end-later.png`, fullPage: true });
 
   await page.goto("/review");
   await expect(page.getByText(/Nothing is due right now/)).toBeVisible(NAV);

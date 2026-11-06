@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { parse } from "yaml";
 
-// U0: the timeline lesson and the diagnostic, with axe in both themes and keyboard use.
+// U0: the timeline lesson and the diagnostic, with axe and keyboard use.
 const SHOTS = process.env.SHOT_DIR;
 const TIMELINE = "/m/u0-start-here/01-what-changed-in-the-last-6-months";
 const DIAGNOSTIC = "/m/u0-start-here/02-diagnostic";
@@ -17,11 +17,8 @@ type Q =
 const diagnostic = parse(readFileSync("content/modules/u0-start-here/diagnostic.yaml", "utf8")) as { questions: Q[] };
 const N = diagnostic.questions.length;
 
-async function setTheme(page: Page, theme: "dark" | "light") {
-  await page.addInitScript((t) => {
-    localStorage.setItem("theme", t);
-    sessionStorage.setItem("sb-boot", "1"); // the home boot sequence has its own spec
-  }, theme);
+async function skipBoot(page: Page) {
+  await page.addInitScript(() => sessionStorage.setItem("sb-boot", "1")); // the home boot sequence has its own spec
 }
 
 async function expectNoAxeViolations(page: Page) {
@@ -50,15 +47,10 @@ async function revealAll(page: Page) {
 
 test.describe.configure({ timeout: 240_000 });
 
-test("U0.1 timeline: sourced events, keyboard lane filter, checks, axe in both themes", async ({ page }) => {
+test("U0.1 timeline: sourced events, keyboard lane filter, checks, axe", async ({ page }) => {
   const errors = collectErrors(page);
   // Pin "today" so the Today marker and the Ahead label are deterministic.
   await page.clock.setFixedTime(new Date("2026-11-05T12:00:00"));
-  await page.addInitScript(() => {
-    const visits = Number(sessionStorage.getItem("visits") ?? "0") + 1;
-    sessionStorage.setItem("visits", String(visits));
-    localStorage.setItem("theme", visits === 1 ? "dark" : "light");
-  });
   const res = await page.goto(TIMELINE);
   expect(res?.status()).toBe(200);
   await expect(page.getByText("Not written yet")).toHaveCount(0);
@@ -126,10 +118,9 @@ test("U0.1 timeline: sourced events, keyboard lane filter, checks, axe in both t
 
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.getByText("Lesson complete")).toBeVisible(NAV);
-  await expect(page.locator("html")).toHaveClass(/light/);
   await expect(timeline).toBeVisible();
   await expectNoAxeViolations(page);
-  if (SHOTS) await page.screenshot({ path: `${SHOTS}/u0-timeline-light.png`, fullPage: true });
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/u0-timeline-reloaded.png`, fullPage: true });
   expect(errors).toEqual([]);
 });
 
@@ -156,7 +147,7 @@ async function answer(page: Page, q: Q, correct: boolean) {
 
 test("U0.2 diagnostic: keyboard, recommendations, no mastery, badges on map and dashboard", async ({ page }) => {
   const errors = collectErrors(page);
-  await setTheme(page, "dark");
+  await skipBoot(page);
   await page.goto(DIAGNOSTIC);
   const start = page.getByRole("button", { name: /(Start|Retake) diagnostic/ });
   await expect(start).toBeVisible(NAV);
@@ -229,26 +220,4 @@ test("U0.2 diagnostic: keyboard, recommendations, no mastery, badges on map and 
   await expect(panel).toContainText("J1");
   await expectNoAxeViolations(page);
   expect(errors).toEqual([]);
-});
-
-test("U0.2 diagnostic and its badges pass axe in light theme", async ({ page }) => {
-  await setTheme(page, "light");
-  await page.goto(DIAGNOSTIC);
-  await expect(page.getByText("Last result")).toBeVisible(NAV);
-  await expect(page.locator("html")).toHaveClass(/light/);
-  await expectNoAxeViolations(page);
-  await page.getByRole("button", { name: "Retake diagnostic" }).click();
-  await answer(page, diagnostic.questions[0], true);
-  await expect(page.getByRole("heading", { name: "Correct." })).toBeFocused();
-  await expectNoAxeViolations(page);
-  if (SHOTS) await page.screenshot({ path: `${SHOTS}/u0-diagnostic-question-light.png`, fullPage: true });
-
-  await page.goto("/map");
-  await expect(page.getByText("Suggested skip").first()).toBeVisible(NAV);
-  await expectNoAxeViolations(page);
-  if (SHOTS) await page.screenshot({ path: `${SHOTS}/u0-map-badges-light.png`, fullPage: true });
-  await page.goto("/");
-  await page.getByRole("navigation", { name: "Main menu" }).getByRole("link", { name: /^Progress/ }).focus();
-  await expect(page.getByRole("region", { name: "Progress" }).getByRole("heading", { name: "Diagnostic" })).toBeVisible(NAV);
-  await expectNoAxeViolations(page);
 });

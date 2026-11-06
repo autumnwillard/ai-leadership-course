@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 // The course map (DESIGN.md §5.6): the holo-ring's three rings are one tab stop each with
 // roving focus (arrows move and select, Enter goes in, Esc goes out), every ring has a list
-// twin, the mission index links every lesson, and it passes axe in both themes at 1280 and
+// twin, the mission index links every lesson, and it passes axe at 1280 and
 // 390 without sideways scroll. It seeds a little progress so the ring shows its states and
 // removes it afterwards.
 
@@ -28,11 +28,8 @@ test.afterAll(() =>
   sql([{ sql: `DELETE FROM lesson_progress WHERE lesson_key IN (?, ?)`, args: SEEDED }]).catch(() => {}),
 );
 
-async function open(page: Page, theme: "dark" | "light" = "dark") {
-  await page.addInitScript((t) => {
-    localStorage.setItem("theme", t);
-    sessionStorage.setItem("sb-boot", "1");
-  }, theme);
+async function open(page: Page) {
+  await page.addInitScript(() => sessionStorage.setItem("sb-boot", "1"));
   await page.goto("/map");
   await expect(ring(page, "Blocks").getByRole("radio", { checked: true })).toBeVisible(NAV);
 }
@@ -132,29 +129,26 @@ test("every ring has a list twin, and the lists link to modules and lessons", as
   await expect(page).toHaveURL(/\/m\/u1-agent-craft\/01-the-agent-loop-felt$/, NAV);
 });
 
-for (const theme of ["dark", "light"] as const) {
-  for (const width of [1280, 390]) {
-    test(`passes axe and fits at ${width}px (${theme})`, async ({ page }) => {
-      await sql([
-        {
-          sql: "INSERT OR REPLACE INTO lesson_progress (lesson_key, status, started_at, completed_at) VALUES (?, 'completed', ?, ?), (?, 'started', ?, NULL)",
-          args: [SEEDED[0], Date.now() - 60_000, Date.now(), SEEDED[1], Date.now()],
-        },
-      ]).catch(() => {}); // the table appears on the first request; the checks below don't need the seed
-      await page.setViewportSize({ width, height: 900 });
-      await open(page, theme);
-      await expect(page.locator("html")).toHaveClass(new RegExp(`\\b${theme}\\b`));
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-      expect(overflow, "page scrolls sideways").toBeLessThanOrEqual(0);
-      await expectNoAxeViolations(page);
-      // Labs only filters without breaking anything.
-      await page.getByRole("button", { name: "Labs only" }).click();
-      await expect(page.getByRole("button", { name: "Labs only" })).toHaveAttribute("aria-pressed", "true");
-      await page.getByRole("button", { name: "Labs only" }).click();
-      // The focus ring on the ring shows.
-      await ring(page, "Blocks").getByRole("radio", { checked: true }).focus();
-      await page.keyboard.press("ArrowRight");
-      if (SHOTS) await page.screenshot({ path: `${SHOTS}/map-${theme}-${width}.png`, fullPage: true });
-    });
-  }
+for (const width of [1280, 390]) {
+  test(`passes axe and fits at ${width}px`, async ({ page }) => {
+    await sql([
+      {
+        sql: "INSERT OR REPLACE INTO lesson_progress (lesson_key, status, started_at, completed_at) VALUES (?, 'completed', ?, ?), (?, 'started', ?, NULL)",
+        args: [SEEDED[0], Date.now() - 60_000, Date.now(), SEEDED[1], Date.now()],
+      },
+    ]).catch(() => {}); // the table appears on the first request; the checks below don't need the seed
+    await page.setViewportSize({ width, height: 900 });
+    await open(page);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    expect(overflow, "page scrolls sideways").toBeLessThanOrEqual(0);
+    await expectNoAxeViolations(page);
+    // Labs only filters without breaking anything.
+    await page.getByRole("button", { name: "Labs only" }).click();
+    await expect(page.getByRole("button", { name: "Labs only" })).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("button", { name: "Labs only" }).click();
+    // The focus ring on the ring shows.
+    await ring(page, "Blocks").getByRole("radio", { checked: true }).focus();
+    await page.keyboard.press("ArrowRight");
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/map-${width}.png`, fullPage: true });
+  });
 }

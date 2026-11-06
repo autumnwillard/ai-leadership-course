@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import "./blocks.css";
 
-/** Console island (DESIGN §2.2): a dark HUD panel in both themes, labelled, one-click copy. */
+/** Console island (DESIGN §2.2): a dark HUD panel, labelled, one-click copy. */
 export function CopyBlock({ label, text, shell = false }: { label: string; text: string; shell?: boolean }) {
   const [copied, setCopied] = useState(false);
 

@@ -21,7 +21,6 @@
   box-shadow: 0 12px 32px -14px rgb(0 0 0 / 0.7), 0 0 18px var(--glow-2);
   --tick-size: 7px;
 }
-:root.light .term-pop-frame { box-shadow: 0 8px 22px -10px rgb(12 29 40 / 0.28); }
 /* A short lit segment on the top edge, like the lesson header band. */
 .term-pop-frame::before {
   content: "";

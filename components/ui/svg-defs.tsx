@@ -1,7 +1,7 @@
 /**
  * Shared SVG filters, rendered once in the root layout (DESIGN.md §3.2). Use them through
- * the theme-aware CSS variables, `filter: var(--bloom)` / `var(--bloom-s)`, which are `none`
- * in daylight. Apply to groups of lit marks only, never to a whole SVG.
+ * the CSS variables `filter: var(--bloom)` / `var(--bloom-s)`.
+ * Apply to groups of lit marks only, never to a whole SVG.
  */
 export function SvgDefs() {
   return (

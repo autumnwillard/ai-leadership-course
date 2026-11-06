@@ -92,7 +92,7 @@ export function TimelineView({ title, checked, events }: { title: string; checke
                   <li key="today" className="relative pb-5 pl-6">
                     <span
                       aria-hidden
-                      className="absolute -left-[6px] top-1.5 size-[11px] rounded-full bg-signal dark:shadow-glow-signal"
+                      className="absolute -left-[6px] top-1.5 size-[11px] rounded-full bg-signal shadow-glow-signal"
                     />
                     <p className="text-hud text-signal">
                       Today · <time dateTime={e.when}>{formatWhen(e.when)}</time>

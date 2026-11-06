@@ -8,7 +8,7 @@
 
 Starboard is a **sci-fi game main menu** for a course: thin 1px glowing lines, blue/teal/cyan on near-black navy, and a neural network as the backdrop. It is a clean, luminous holographic HUD, not a themed world: no CRT, scanlines, neon-noir or chrome.
 
-**Dark first.** "Night" is the default theme and the one the design is drawn in. "Daylight" remaps the same tokens into printed ink: no bloom, crisp 1px edges.
+**Dark only.** "Night" is the one palette. There is no light theme and no theme toggle.
 
 ### 1.1 Principles
 
@@ -36,33 +36,33 @@ Starboard is a **sci-fi game main menu** for a course: thin 1px glowing lines, b
 
 ### 2.1 The HUD palette
 
-Defined on `:root` (night) and `:root.light` (daylight) in `app/globals.css` §2.1. next-themes keeps its class strategy (`attribute="class"`, `defaultTheme="dark"`): it sets `.dark` or `.light` on `<html>`. Because night is on `:root`, the page is night before any script runs.
+Defined on `:root` in `app/globals.css` §2.1, with `color-scheme: dark`. The root layout also renders `<html class="dark">` and a `color-scheme` meta (`viewport.colorScheme`), so the page is dark before any script runs, with no flash and no theme library.
 
-| Token | Night | Daylight | Role |
-|---|---|---|---|
-| `--void` | `#030a13` | `#e8f0f4` | Page ground, near-black navy |
-| `--hull` | `#06121f` | `#f5f9fb` | Panel fill |
-| `--plate` | `#0d1a28` | `#ffffff` | Reading surface: lesson prose, review card, popovers |
-| `--hover` | `#11263a` | `#dde9ef` | Solid hover or pressed surface |
-| `--ink` | `#e2eef5` | `#0c1d28` | Prose text |
-| `--fg` | `#cfe9f4` | `#0f2836` | UI text |
-| `--dim` | `#8eb3c6` | `#405f70` | Secondary text |
-| `--cyan` | `#5fe6ff` | `#006a85` | Signal: live, current, interactive, focus |
-| `--teal` | `#37dcc0` | `#006b58` | Done, learned, Mastered |
-| `--azure` | `#5aa2ff` | `#1d4fc4` | Secondary structure, agent labs, Familiar |
-| `--amber` | `#ffb648` | `#8f4700` | The only warm accent: reviews due, overdue |
-| `--red` | `#ff8595` | `#b3243b` | Errors and wrong answers (always icon plus word) |
-| `--violet` | `#b79cff` | `#5b3fd6` | Diagrams only ("model") |
-| `--edge` | `#2f86a3` | `#4f8597` | Control boundaries (≥3:1) |
-| `--flt` | `#3a7a92` | `#658d9c` | Future nodes and ticks (≥3:1 on void and hull) |
-| `--line` / `--line-2` | cyan at 22% / 10% | `#006a85` at 28% / 14% | Decorative hairlines |
-| `--grid` | cyan at 4.5% | `#006a85` at 6% | Grid texture (frames only) |
-| `--micro` | `#8eb3c6` at 55% | `#405f70` at 78% | Decorative micro-type only, always `aria-hidden` |
-| `--glow` / `--glow-2` | cyan at 55% / 22% | transparent | Bloom layers |
-| `--glow-t` / `--glow-a` | teal / amber at 50% | transparent | Teal and amber halos |
-| `--sel-fill` | cyan at 8% | `#006a85` at 7% | Selected or hover fill |
-| `--on-cyan` | `#030a13` | `#ffffff` | Text on a solid `--cyan` fill |
-| `--bloom` / `--bloom-s` | `url(#bloom)` / `url(#bloom-s)` | `none` | SVG bloom filters, theme-aware (§3.2) |
+| Token | Value | Role |
+|---|---|---|
+| `--void` | `#030a13` | Page ground, near-black navy |
+| `--hull` | `#06121f` | Panel fill |
+| `--plate` | `#0d1a28` | Reading surface: lesson prose, review card, popovers |
+| `--hover` | `#11263a` | Solid hover or pressed surface |
+| `--ink` | `#e2eef5` | Prose text |
+| `--fg` | `#cfe9f4` | UI text |
+| `--dim` | `#8eb3c6` | Secondary text |
+| `--cyan` | `#5fe6ff` | Signal: live, current, interactive, focus |
+| `--teal` | `#37dcc0` | Done, learned, Mastered |
+| `--azure` | `#5aa2ff` | Secondary structure, agent labs, Familiar |
+| `--amber` | `#ffb648` | The only warm accent: reviews due, overdue |
+| `--red` | `#ff8595` | Errors and wrong answers (always icon plus word) |
+| `--violet` | `#b79cff` | Diagrams only ("model") |
+| `--edge` | `#2f86a3` | Control boundaries (≥3:1) |
+| `--flt` | `#3a7a92` | Future nodes and ticks (≥3:1 on void and hull) |
+| `--line` / `--line-2` | cyan at 22% / 10% | Decorative hairlines |
+| `--grid` | cyan at 4.5% | Grid texture (frames only) |
+| `--micro` | `#8eb3c6` at 55% | Decorative micro-type only, always `aria-hidden` |
+| `--glow` / `--glow-2` | cyan at 55% / 22% | Bloom layers |
+| `--glow-t` / `--glow-a` | teal / amber at 50% | Teal and amber halos |
+| `--sel-fill` | cyan at 8% | Selected or hover fill |
+| `--on-cyan` | `#030a13` | Text on a solid `--cyan` fill |
+| `--bloom` / `--bloom-s` | `url(#bloom)` / `url(#bloom-s)` | SVG bloom filters (§3.2) |
 
 Tailwind colour utilities exist for the palette: `bg-void`, `bg-hull`, `bg-plate`, `bg-hover`, `text-ink`, `text-dim`, `text-cyan`, `text-teal`, `text-azure`, `text-amber`, `text-red`, `border-edge`, `text-flt`, `border-line`, `border-line-2`, `bg-sel`, `text-on-cyan`.
 
@@ -87,7 +87,7 @@ The Starboard v1 and shadcn names are kept and re-pointed at the palette, so com
 | `--where-t` / `--where-c` / `--where-tc` | cyan / azure / fg | Always with `[T]`/`[C]`/`[T/C]`, icon and word |
 | `--dx-input/model/tool/context/output/human` | azure / violet / teal / amber / cyan / pink | Diagram strokes, always with a label |
 
-The console island (`.console`: prompt and code blocks) re-declares the night palette, so code blocks are dark in both themes. `--console-bg` is `#020810` (night) and `#0a1622` (daylight).
+The console island (`.console`: prompt and code blocks) sits on `--console-bg` (`#020810`), a shade below the page ground.
 
 ### 2.3 Colour roles
 
@@ -100,8 +100,6 @@ The console island (`.console`: prompt and code blocks) re-declares the night pa
 ### 2.4 Computed contrast ratios
 
 Text needs 4.5:1 (1.4.3); UI boundaries and meaningful graphics need 3:1 (1.4.11). `sel` is `--sel-fill` composited on `--hull`.
-
-**Night**
 
 | Foreground | on void | on hull | on plate | on hover | on sel |
 |---|---|---|---|---|---|
@@ -118,23 +116,6 @@ Text needs 4.5:1 (1.4.3); UI boundaries and meaningful graphics need 3:1 (1.4.11
 
 `--on-cyan` on `--cyan`: 13.48. `--micro` on void: 3.34 (decorative only).
 
-**Daylight**
-
-| Foreground | on void | on hull | on plate | on hover | on sel |
-|---|---|---|---|---|---|
-| `--ink` | 14.89 | 16.22 | 17.18 | 13.89 | 14.68 |
-| `--fg` | 13.22 | 14.40 | 15.25 | 12.33 | 13.03 |
-| `--dim` | 5.89 | 6.42 | 6.80 | 5.50 | 5.81 |
-| `--cyan` | 5.35 | 5.83 | 6.18 | 4.99 | 5.28 |
-| `--teal` | 5.61 | 6.11 | 6.47 | 5.23 | 5.53 |
-| `--azure` | 6.13 | 6.68 | 7.08 | 5.72 | 6.04 |
-| `--amber` | 5.93 | 6.46 | 6.84 | 5.53 | 5.85 |
-| `--red` | 5.63 | 6.13 | 6.50 | 5.25 | 5.55 |
-| `--edge` (non-text) | 3.55 | 3.86 | 4.09 | 3.31 | 3.49 |
-| `--flt` (non-text) | 3.11 | 3.39 | 3.59 | **2.91** | 3.07 |
-
-`--on-cyan` (white) on `--cyan`: 6.18. **Don't put `--flt` marks on `--hover` in daylight.** `--micro` on void: 3.66 (decorative only).
-
 To re-check a change, compute `(L1 + 0.05) / (L2 + 0.05)` with sRGB relative luminance, compositing alpha tokens onto their real background first. axe in the e2e suite catches text pairs; non-text pairs need this table.
 
 ## 3. Lines, glow and texture
@@ -146,12 +127,11 @@ To re-check a change, compute `(L1 + 0.05) / (L2 + 0.05)` with sRGB relative lum
 
 ### 3.2 Glow recipes
 
-- **SVG bloom** goes on lit marks only (done, current, focused), and on a **group** of lit marks, never a whole SVG. The filters are rendered once in the root layout (`components/ui/svg-defs.tsx`): `#bloom` (1.2 and 5 blur, merged) and `#bloom-s` (2.4 blur, for small marks). Reference them through the theme-aware variables so daylight drops them: `filter: var(--bloom)` / `var(--bloom-s)`.
+- **SVG bloom** goes on lit marks only (done, current, focused), and on a **group** of lit marks, never a whole SVG. The filters are rendered once in the root layout (`components/ui/svg-defs.tsx`): `#bloom` (1.2 and 5 blur, merged) and `#bloom-s` (2.4 blur, for small marks). Reference them through the variables `filter: var(--bloom)` / `var(--bloom-s)`.
 - **CSS glow** is only for live or selected states:
   - selected text: `glow-text` (`text-shadow: 0 0 14px var(--glow), 0 0 2px var(--glow)`);
   - lit edges: `glow-edge` (`box-shadow: 0 0 10px var(--glow)`);
   - corner ticks: `drop-shadow(0 0 3px var(--glow))` (built into `hud-ticks`).
-- In daylight every `--glow*` is transparent and `--bloom*` is `none`.
 
 ### 3.3 Frames and texture utilities
 
@@ -207,17 +187,16 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
 
 `components/shell/site-header.tsx` (server) with two client islands: `crumbs.tsx` and `hud-toggles.tsx`.
 
-- **Order:** brand (`STARBOARD`, Saira 125%, a link home) · a decorative rail · breadcrumbs · Back with an `Esc` hint · the reviews-due chip · Daylight / Sound / Motion toggles · Settings.
+- **Order:** brand (`STARBOARD`, Saira 125%, a link home) · a decorative rail · breadcrumbs · Back with an `Esc` hint · the reviews-due chip · Sound / Motion toggles · Settings.
 - **Breadcrumbs** (`nav[aria-label=Breadcrumb]`) are derived from the route: `/map` is Missions, `/glossary` Codex, `/labs` Labs, `/review` Review, `/settings` Settings, `/m/[module]` "U1 Agent craft", and a lesson "U1.3 Title". The last crumb is `aria-current="page"` and truncates with an ellipsis. Separators are CSS with empty alt text (`content: "/" / ""`). A new route gets its crumb in `SECTIONS` in `crumbs.tsx`.
 - **Back** goes one level up the crumb trail (not browser history), so it is predictable. **Esc** does the same, unless something else owns the key: a focused input, textarea, select or contenteditable, an open popover or dialog, the boot sequence, or a handler that already called `preventDefault()`. Components that use Esc must call `preventDefault()`. The listener is on `window`, so `document` listeners run first.
 - **Reviews due:** an amber `chip chip-due` link to `/review` ("△ 3 due", named "Review: 3 due", so the accessible name contains the visible text (2.5.3)). It's hidden at zero.
 - **Toggles** are `aria-pressed` buttons (`.tog`):
-  - Daylight sets next-themes `light`/`dark`.
   - Sound is off by default and stored in `localStorage["sb-sound"]`.
   - Motion is stored in `localStorage["sb-motion"]` and applied as `html[data-motion="off"]` before first paint by the inline script in `app/layout.tsx` (`PREFS_SCRIPT` in `lib/prefs.ts`). With a system reduced-motion preference, Motion shows off, is `aria-disabled`, and is described as "Off because your system asks for reduced motion".
-- **One row from 760px up.** The crumbs give way first: the current page ellipsizes, and under 1200px its ancestors too (full text in `title`). Under 1200px the toggles also drop their switch glyph and show "on" as a solid cyan fill, and under 1024px the rail hides.
+- **One row from 760px up.** The crumbs give way first: the current page ellipsizes, and under 1088px its ancestors too (full text in `title`). Under 1088px the toggles also drop their switch glyph and show "on" as a solid cyan fill, and under 1024px the rail hides.
 - **Small screens:** under 760px the crumbs and Back take a second row (hidden on home) and the Esc hint hides. Under 560px the toggles are icon-only (the word stays as the accessible name) and the due chip shows its icon and count ("Review: 3 due" stays the name).
-- **Settings** (`/settings`) hosts the same Daylight, Sound and Motion as labelled `role="switch"` rows; both share `useHudPrefs()` in `hud-toggles.tsx`, so they stay in sync.
+- **Settings** (`/settings`) hosts the same Sound and Motion as labelled `role="switch"` rows; both share `useHudPrefs()` in `hud-toggles.tsx`, so they stay in sync.
 - **Skip link** to `#main` is kept, and so is the Settings link.
 
 ### 5.2 Home (`/`)
@@ -315,7 +294,7 @@ Restyle these routes with the components above and the demo parts in `design/ref
 | `/m/[module]` | Module header in a `HudFrame`, module rows, objective gauges (`RingGauge`) | |
 | `/m/[module]/[lesson]` | `08-lesson.js`, `04-lesson.css` | A HUD frame in the header band (grid texture, ticks, step pips) and a steps rail. Prose on `--plate`, nothing behind it. The step bar sticks to the bottom. Check card: fieldset, [A]–[D] radio labels, a Guess/Unsure/Sure segmented radio group, and feedback as icon plus word plus explanation |
 | `/review` | `07-review.js` | Source chip, question, Show answer (charge), then Again/Hard/Good/Easy each with its real next interval, then a queue-clear state |
-| `/glossary` (Codex), `/labs`, `/m/[module]/quiz`, `/settings` | Panels, lists and chips from §5.4 | Settings should also host Daylight, Sound and Motion |
+| `/glossary` (Codex), `/labs`, `/m/[module]/quiz`, `/settings` | Panels, lists and chips from §5.4 | Settings also hosts Sound and Motion |
 
 Keep each screen's existing behaviour, keyboard shortcuts (with the SC 2.1.4 off switch) and test hooks while restyling.
 
@@ -371,7 +350,7 @@ Colour and opacity changes that carry state stay. JS checks `motionOK()` from `l
 
 ## 7. Accessibility rules (WCAG 2.2 AA)
 
-- **Contrast:** use the pairs in §2.4. axe (wcag2a through wcag22aa) must be clean on every page in both themes; the smoke list covers it.
+- **Contrast:** use the pairs in §2.4. axe (wcag2a through wcag22aa) must be clean on every page; the smoke list covers it.
 - **Never colour alone.** States are shape plus word: the level bar plus "Familiar"; a diamond plus "[T] Terminal"; a triangle plus "3 due"; a filled node plus the legend.
 - **Charts and SVG:** `role="img"` with a text title or label. Interactive SVG groups have visible-text names. Every visual has a list or text twin (the menu and readouts for the brain, gauge words for rings, the per-day sentence for the waveform).
 - **Keyboard:**
@@ -403,7 +382,7 @@ Colour and opacity changes that carry state stay. JS checks `motionOK()` from `l
 |---|---|
 | `app/globals.css` | Tokens (§2), aliases, utilities (§3), components (`.btn`, `.chip`, `.tog`, `.gauge`, `.wave`, top bar), motion policy (§6.6) |
 | `app/layout.tsx` | Fonts, `PREFS_SCRIPT`, `SvgDefs`, skip link, top bar |
-| `components/shell/` | `site-header.tsx`, `crumbs.tsx`, `hud-toggles.tsx`, `theme-provider.tsx` |
+| `components/shell/` | `site-header.tsx`, `crumbs.tsx`, `hud-toggles.tsx` |
 | `components/ui/` | `button.tsx`, `panel.tsx`, `instruments.tsx`, `icon.tsx`, `svg-defs.tsx`, `charge-link.tsx` |
 | `components/home/` | `game-menu.tsx`, `readouts.tsx`, `holo-brain/` (§5.3), `instrument-deck.tsx`, `boot-sequence.tsx`, `home.css` |
 | `lib/` | `home.ts` (home data), `rhythm.ts`, `prefs.ts`, `sound.ts`, `charge.ts` |

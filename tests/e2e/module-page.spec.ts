@@ -19,11 +19,8 @@ async function sql(statements: { sql: string; args?: (string | number)[] }[]) {
   }
 }
 
-async function setTheme(page: Page, theme: "dark" | "light") {
-  await page.addInitScript((t) => {
-    localStorage.setItem("theme", t);
-    sessionStorage.setItem("sb-boot", "1");
-  }, theme);
+async function skipBoot(page: Page) {
+  await page.addInitScript(() => sessionStorage.setItem("sb-boot", "1"));
 }
 
 async function expectNoAxeViolations(page: Page) {
@@ -55,53 +52,51 @@ test.afterAll(async () => {
   await sql([{ sql: "DELETE FROM lesson_progress WHERE lesson_key IN (?, ?)", args: KEYS }]);
 });
 
-for (const theme of ["dark", "light"] as const) {
-  test(`module page: progress, current lesson, keyboard and axe (${theme})`, async ({ page }) => {
-    await setTheme(page, theme);
-    await page.goto(MOD);
-    const main = page.locator("#main");
-    await expect(main.getByRole("heading", { level: 1 })).toContainText("U2", NAV);
-    await expect(main.getByText(/block · module/)).toBeVisible();
-    await expect(main.getByText("1/5")).toBeVisible();
+test("module page: progress, current lesson, keyboard and axe", async ({ page }) => {
+  await skipBoot(page);
+  await page.goto(MOD);
+  const main = page.locator("#main");
+  await expect(main.getByRole("heading", { level: 1 })).toContainText("U2", NAV);
+  await expect(main.getByText(/block · module/)).toBeVisible();
+  await expect(main.getByText("1/5")).toBeVisible();
 
-    // Rows carry status as text, and the lesson in progress is the current one.
-    const rows = main.getByRole("list").filter({ has: page.locator(".mod-row") }).getByRole("link");
-    await expect(rows.nth(0)).toContainText("Completed");
-    await expect(rows.nth(1)).toHaveAttribute("aria-current", "step");
-    await expect(rows.nth(1)).toContainText("In progress");
-    await expect(rows.nth(2)).not.toHaveAttribute("aria-current");
+  // Rows carry status as text, and the lesson in progress is the current one.
+  const rows = main.getByRole("list").filter({ has: page.locator(".mod-row") }).getByRole("link");
+  await expect(rows.nth(0)).toContainText("Completed");
+  await expect(rows.nth(1)).toHaveAttribute("aria-current", "step");
+  await expect(rows.nth(1)).toContainText("In progress");
+  await expect(rows.nth(2)).not.toHaveAttribute("aria-current");
 
-    // Keyboard: the primary action, then each lesson in order.
-    const go = main.getByRole("link", { name: "Continue U2.2" });
-    await go.focus();
-    await expect(go).toBeFocused();
-    const n = await rows.count();
-    for (let i = 0; i < n; i++) {
-      await page.keyboard.press("Tab");
-      await expect(rows.nth(i)).toBeFocused();
-    }
-    const outline = await page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle);
-    expect(outline).not.toBe("none");
+  // Keyboard: the primary action, then each lesson in order.
+  const go = main.getByRole("link", { name: "Continue U2.2" });
+  await go.focus();
+  await expect(go).toBeFocused();
+  const n = await rows.count();
+  for (let i = 0; i < n; i++) {
+    await page.keyboard.press("Tab");
+    await expect(rows.nth(i)).toBeFocused();
+  }
+  const outline = await page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle);
+  expect(outline).not.toBe("none");
 
-    await expectNoAxeViolations(page);
-    if (SHOTS) await page.screenshot({ path: `${SHOTS}/module-${theme}-1280.png`, fullPage: true });
+  await expectNoAxeViolations(page);
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/module-1280.png`, fullPage: true });
 
-    // No sideways scroll at 390px.
-    await page.setViewportSize({ width: 390, height: 844 });
-    await expect(main.getByRole("heading", { level: 1 })).toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-    await expectNoAxeViolations(page);
-    if (SHOTS) await page.screenshot({ path: `${SHOTS}/module-${theme}-390.png`, fullPage: true });
+  // No sideways scroll at 390px.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(main.getByRole("heading", { level: 1 })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await expectNoAxeViolations(page);
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/module-390.png`, fullPage: true });
 
-    // Enter on a row opens the lesson.
-    await rows.nth(1).focus();
-    await page.keyboard.press("Enter");
-    await expect(page).toHaveURL(new RegExp(`${KEYS[1]}$`), NAV);
-  });
-}
+  // Enter on a row opens the lesson.
+  await rows.nth(1).focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(new RegExp(`${KEYS[1]}$`), NAV);
+});
 
 test("module page: the quiz entry follows the lessons and opens by keyboard", async ({ page }) => {
-  await setTheme(page, "dark");
+  await skipBoot(page);
   await page.goto("/m/u1-agent-craft");
   const main = page.locator("#main");
   const rows = main.locator(".mod-row");

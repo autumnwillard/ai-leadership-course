@@ -1,5 +1,4 @@
-import type { Metadata } from "next";
-import { ThemeProvider } from "@/components/shell/theme-provider";
+import type { Metadata, Viewport } from "next";
 import { SiteHeader } from "@/components/shell/site-header";
 import { SvgDefs } from "@/components/ui/svg-defs";
 import { PREFS_SCRIPT } from "@/lib/prefs";
@@ -17,27 +16,28 @@ export const metadata: Metadata = {
   description: "Use it. Judge it. Lead with it. An interactive AI course for product and engineering leaders.",
 };
 
+/** Dark only: the palette lives on :root and the browser draws its own UI (scrollbars, form controls) dark too. */
+export const viewport: Viewport = { colorScheme: "dark", themeColor: "#030a13" };
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className="h-full antialiased">
+    <html lang="en" suppressHydrationWarning className="dark h-full antialiased">
       <head>
-        {/* Motion off and the once-per-session home boot, applied before first paint. */}
+        {/* Motion off and the once-per-session home boot, applied before first paint (hence suppressHydrationWarning). */}
         <script dangerouslySetInnerHTML={{ __html: PREFS_SCRIPT }} />
       </head>
       <body className="flex min-h-full flex-col">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
-          <SvgDefs />
-          <a
-            href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-cyan focus:px-4 focus:py-2 focus:font-semibold focus:text-on-cyan"
-          >
-            Skip to content
-          </a>
-          <SiteHeader />
-          <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
-            {children}
-          </main>
-        </ThemeProvider>
+        <SvgDefs />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-cyan focus:px-4 focus:py-2 focus:font-semibold focus:text-on-cyan"
+        >
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+          {children}
+        </main>
       </body>
     </html>
   );

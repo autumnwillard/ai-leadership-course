@@ -4,10 +4,6 @@ import AxeBuilder from "@axe-core/playwright";
 const SHOTS = process.env.SHOT_DIR;
 const LESSON = "/m/u1-agent-craft/01-the-agent-loop-felt";
 
-async function setTheme(page: Page, theme: "dark" | "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
-}
-
 async function expectNoAxeViolations(page: Page) {
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
@@ -19,42 +15,39 @@ const trigger = (page: Page, id: string) => page.locator(`button[data-term="${id
 const popover = (page: Page, name: string) => page.getByRole("dialog", { name });
 
 test.describe("glossary term popover", () => {
-  for (const theme of ["dark", "light"] as const) {
-    test(`opens by keyboard, moves focus in, and Esc returns focus (${theme})`, async ({ page }) => {
-      test.slow(); // Includes a full axe run.
-      await setTheme(page, theme);
-      await page.goto(LESSON);
-      const term = trigger(page, "agent");
-      await expect(term).toHaveAttribute("aria-expanded", "false");
+  test("opens by keyboard, moves focus in, and Esc returns focus", async ({ page }) => {
+    test.slow(); // Includes a full axe run.
+    await page.goto(LESSON);
+    const term = trigger(page, "agent");
+    await expect(term).toHaveAttribute("aria-expanded", "false");
 
-      await term.focus();
-      await page.keyboard.press("Enter");
-      const dialog = popover(page, "Agent");
-      await expect(dialog).toBeVisible();
-      await expect(term).toHaveAttribute("aria-expanded", "true");
-      await expect(dialog).toBeFocused();
-      await expect(dialog.getByRole("link", { name: /Open in glossary/ })).toHaveAttribute("href", "/glossary#agent");
+    await term.focus();
+    await page.keyboard.press("Enter");
+    const dialog = popover(page, "Agent");
+    await expect(dialog).toBeVisible();
+    await expect(term).toHaveAttribute("aria-expanded", "true");
+    await expect(dialog).toBeFocused();
+    await expect(dialog.getByRole("link", { name: /Open in glossary/ })).toHaveAttribute("href", "/glossary#agent");
 
-      // Inside the viewport and below the term, not covering it.
-      const box = (await dialog.boundingBox())!;
-      const tbox = (await term.boundingBox())!;
-      const vw = page.viewportSize()!.width;
-      expect(box.x).toBeGreaterThanOrEqual(0);
-      expect(box.x + box.width).toBeLessThanOrEqual(vw);
-      expect(box.y).toBeGreaterThanOrEqual(tbox.y + tbox.height);
+    // Inside the viewport and below the term, not covering it.
+    const box = (await dialog.boundingBox())!;
+    const tbox = (await term.boundingBox())!;
+    const vw = page.viewportSize()!.width;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(vw);
+    expect(box.y).toBeGreaterThanOrEqual(tbox.y + tbox.height);
 
-      await expectNoAxeViolations(page);
-      if (SHOTS) await page.screenshot({ path: `${SHOTS}/term-popover-${theme}.png` });
+    await expectNoAxeViolations(page);
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/term-popover.png` });
 
-      // Tab reaches the popover's links, then Esc closes and returns focus.
-      await page.keyboard.press("Tab");
-      await expect(dialog.getByRole("link").first()).toBeFocused();
-      await page.keyboard.press("Escape");
-      await expect(dialog).toBeHidden();
-      await expect(term).toBeFocused();
-      await expect(term).toHaveAttribute("aria-expanded", "false");
-    });
-  }
+    // Tab reaches the popover's links, then Esc closes and returns focus.
+    await page.keyboard.press("Tab");
+    await expect(dialog.getByRole("link").first()).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(term).toBeFocused();
+    await expect(term).toHaveAttribute("aria-expanded", "false");
+  });
 
   test("opens on hover, stays open while hovered, Esc dismisses without moving focus", async ({ page }) => {
     await page.goto(LESSON);

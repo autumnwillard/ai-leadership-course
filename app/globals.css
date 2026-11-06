@@ -3,19 +3,16 @@
 
 /* ==========================================================================
    STARBOARD HUD: design tokens for the AI Leadership course app
-   Tailwind CSS v4 (CSS-first) + shadcn/ui variable names + next-themes (class)
+   Tailwind CSS v4 (CSS-first) + shadcn/ui variable names
 
-   Night (dark) is the default and lives on :root, so the page is night before
-   any script runs. Daylight is next-themes' "light" class and remaps the same
-   names. Fonts are self-hosted with Fontsource and imported in app/layout.tsx.
+   The app is dark only: the one palette (night) lives on :root, so the page is
+   night before any script runs. Fonts are self-hosted with Fontsource and
+   imported in app/layout.tsx.
 
    The spec, contrast tables and recipes are in docs/DESIGN.md. Every colour
    pair below was computed with the WCAG 2.x formula, not eyeballed. Re-run the
    check in DESIGN.md §2.4 before changing any value.
    ========================================================================== */
-
-@custom-variant dark (&:where(.dark, .dark *));
-@custom-variant light (&:where(.light, .light *));
 
 /* --------------------------------------------------------------------------
    1. Static theme tokens (fonts, type scale, easing, layout)
@@ -104,9 +101,9 @@
 
 /* --------------------------------------------------------------------------
    2. Runtime colour tokens.
-      2.1 The HUD palette (the source of truth), night on :root, daylight on .light.
+      2.1 The HUD palette (the source of truth), night on :root.
       2.2 Semantic aliases (shadcn + the Starboard v1 names) that existing
-          components use. They point at the palette, so they follow the theme.
+          components use. They point at the palette.
 
       NAMING TRAP: shadcn's --accent is the subtle HOVER surface, NOT the brand
       accent. The signal colour is --cyan (= --signal = --primary).
@@ -165,40 +162,7 @@
   --rail-right: 15rem;
 }
 
-:root.light {
-  color-scheme: light;
-
-  /* 2.1 HUD palette: daylight. Light emitted becomes ink printed: no bloom. */
-  --void: #e8f0f4;
-  --hull: #f5f9fb;
-  --plate: #ffffff;
-  --hover: #dde9ef;
-  --ink: #0c1d28;
-  --fg: #0f2836;
-  --dim: #405f70;
-  --cyan: #006a85;
-  --teal: #006b58;
-  --azure: #1d4fc4;
-  --amber: #8f4700;
-  --red: #b3243b;
-  --violet: #5b3fd6;
-  --edge: #4f8597;
-  --flt: #658d9c;
-  --line: rgb(0 106 133 / 0.28);
-  --line-2: rgb(0 106 133 / 0.14);
-  --grid: rgb(0 106 133 / 0.06);
-  --micro: rgb(64 95 112 / 0.78);
-  --glow: transparent;
-  --glow-2: transparent;
-  --glow-t: transparent;
-  --glow-a: transparent;
-  --sel-fill: rgb(0 106 133 / 0.07);
-  --on-cyan: #ffffff;   /* 6.2:1 */
-  --bloom: none;
-  --bloom-s: none;
-}
-
-/* 2.2 Semantic aliases. Both themes resolve through the palette above. */
+/* 2.2 Semantic aliases. They resolve through the palette above. */
 :root {
   /* shadcn/ui contract */
   --background: var(--void);
@@ -282,7 +246,7 @@
   --dx-output: var(--cyan);
   --dx-human: #f59ad3;
 
-  /* Console island (prompt/code blocks are dark in BOTH themes) */
+  /* Console island (prompt/code blocks sit a shade below the page) */
   --console-bg: #020810;
 
   /* Elevation: a hairline plus, in night, a soft halo only on live things */
@@ -293,57 +257,9 @@
   --grid-line: var(--grid);
   --scrim: rgb(3 6 12 / 0.7);
 }
-:root.light {
-  --destructive-foreground: #ffffff;
-  --ion-foreground: #ffffff;
-  --dx-human: #a3287a;
-  --console-bg: #0a1622;
-  --elev-raised: 0 0 0 1px var(--line), 0 6px 16px -8px rgb(12 29 40 / 0.16);
-  --elev-overlay: 0 0 0 1px var(--line), 0 16px 40px -8px rgb(12 29 40 / 0.22);
-  --glow-signal: 0 0 0 1px var(--cyan);
-  --glow-ion: 0 0 0 1px var(--azure);
-  --scrim: rgb(12 29 40 / 0.45);
-}
 
-/* Console island: re-declares the night palette so prompt/code blocks, their
-   copy buttons and focus rings are verified-dark in BOTH themes. */
+/* Console island: prompt/code blocks on the deepest ground. */
 .console {
-  color-scheme: dark;
-  --ink: #e2eef5;
-  --fg: #cfe9f4;
-  --dim: #8eb3c6;
-  --cyan: #5fe6ff;
-  --teal: #37dcc0;
-  --azure: #5aa2ff;
-  --amber: #ffb648;
-  --red: #ff8595;
-  --edge: #2f86a3;
-  --plate: #0d1a28;
-  --hover: #11263a;
-  --line: rgb(95 230 255 / 0.22);
-  --on-cyan: #030a13;
-  --foreground: var(--ink);
-  --fg-secondary: var(--dim);
-  --fg-muted: var(--dim);
-  --muted-foreground: var(--dim);
-  --surface-2: var(--plate);
-  --surface-3: var(--hover);
-  --secondary: var(--plate);
-  --secondary-foreground: var(--fg);
-  --accent: var(--hover);
-  --accent-foreground: var(--fg);
-  --border: var(--line);
-  --hairline: var(--line);
-  --input: var(--edge);
-  --border-strong: var(--edge);
-  --ring: var(--cyan);
-  --signal: var(--cyan);
-  --signal-foreground: var(--on-cyan);
-  --ion: var(--azure);
-  --success: var(--teal);
-  --warning: var(--amber);
-  --danger: var(--red);
-  --where-t: var(--cyan);
   background-color: var(--console-bg);
   color: var(--fg);
 }
@@ -1160,7 +1076,7 @@
   .topbar .tog-label { white-space: nowrap; }
 
   /* Mid widths: the toggles drop their switch glyph and show "on" as a solid cyan fill. */
-  @media (max-width: 75rem) {
+  @media (max-width: 68rem) {
     .topbar-in { column-gap: 0.75rem; }
     .topbar-r { gap: 0.375rem; }
     .topbar .tog { padding: 0.25rem 0.5rem; letter-spacing: 0.02em; }
