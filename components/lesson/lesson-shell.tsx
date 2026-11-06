@@ -5,12 +5,32 @@ import Link from "next/link";
 import { ArrowRight, CircleCheck, CornerDownLeft } from "lucide-react";
 import { saveLessonStep } from "@/app/actions";
 import { Button, buttonClass } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
 import { SavedAnswersProvider, type SavedAnswer } from "./saved-answers";
 
-/** Stepped reveal (DESIGN §5.4): one step at a time, progress saved as you go. */
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/** Decorative step pips: done teal, current cyan, ahead outlined. */
+function Pips({ total, revealed, done }: { total: number; revealed: number; done: boolean }) {
+  return (
+    <span aria-hidden className="lsn-pips">
+      {Array.from({ length: total }, (_, i) => (
+        <i key={i} className={i < revealed || (done && i === revealed) ? "on" : i === revealed ? "now" : undefined} />
+      ))}
+    </span>
+  );
+}
+
+/**
+ * Stepped reveal (DESIGN §5.4, §5.6): one step at a time, progress saved as you go.
+ * Renders the lesson frame below the server-rendered title block (`header`):
+ * the header band's pips, the steps rail, the reading plate and the sticky step bar.
+ */
 export function LessonShell({
   lessonKey,
   steps,
+  titles,
+  header,
   initialStep,
   completed,
   next,
@@ -18,6 +38,10 @@ export function LessonShell({
 }: {
   lessonKey: string;
   steps: ReactNode[];
+  /** One short title per step, for the rail and the step bar. */
+  titles: string[];
+  /** The header band's title block (h1 and meta), rendered on the server. */
+  header: ReactNode;
   initialStep: number;
   completed: boolean;
   next?: { href: string; title: string };
@@ -54,87 +78,125 @@ export function LessonShell({
     startTransition(() => saveLessonStep(lessonKey, last, true));
   }
 
+  const title = (i: number) => titles[i] ?? `Step ${i + 1}`;
+  const stepId = (i: number) => `step-${i + 1}`;
+
   return (
-    <div className="pb-[calc(var(--stepbar-h)+2rem)]">
-      <SavedAnswersProvider value={savedAnswers}>
-      {steps.slice(0, revealed + 1).map((step, i) => (
-        <Fragment key={i}>
-          {i > 0 && (
-            <div aria-hidden className="my-8 flex items-center gap-3 text-hud text-fg-muted">
-              <span className="h-px w-6 bg-border" />
-              {String(i + 1).padStart(2, "0")}
-              <span className="h-px flex-1 bg-border" />
-            </div>
-          )}
-          <section
-            ref={(el) => {
-              stepRefs.current[i] = el;
-            }}
-            tabIndex={-1}
-            aria-label={`Step ${i + 1} of ${steps.length}`}
-            className={`prose prose-starboard max-w-reading outline-none dark:prose-invert ${i > 0 ? "animate-hud-reveal" : ""}`}
-          >
-            {step}
-          </section>
-        </Fragment>
-      ))}
-      </SavedAnswersProvider>
-
-      {revealed < last && (
-        <div aria-hidden className="mt-10 space-y-2">
-          {[80, 65, 72].map((w) => (
-            <div key={w} className="h-2 rounded-sm bg-surface-2" style={{ width: `${w}%` }} />
-          ))}
+    <>
+      <header className="lsn-hd hud-grid">
+        {header}
+        <div aria-hidden className="lsn-hd-r">
+          <span className="lsn-count">
+            <b>{pad(revealed + 1)}</b> / {pad(steps.length)}
+          </span>
+          <Pips total={steps.length} revealed={revealed} done={done} />
         </div>
-      )}
+      </header>
 
-      {done && (
-        <div className="mt-10 flex flex-wrap items-center gap-4">
-          <p role="status" className="flex items-center gap-2 font-semibold text-success">
-            <CircleCheck aria-hidden className="size-5" /> Lesson complete
-          </p>
-          {next && (
-            <Link href={next.href} className={buttonClass("primary", "md")}>
-              Next: {next.title} <ArrowRight aria-hidden className="size-4" />
-            </Link>
-          )}
-        </div>
-      )}
-
-      <div className="fixed inset-x-0 bottom-0 z-30 h-(--stepbar-h) border-t border-border bg-surface-1">
-        <div className="mx-auto flex h-full max-w-6xl items-center gap-4 px-4">
-          <div aria-hidden className="flex flex-1 items-center gap-1.5">
-            {steps.map((_, i) => (
-              <span
-                key={i}
-                className={`size-2.5 rounded-sm ${
-                  i < revealed || (done && i === revealed)
-                    ? "bg-signal"
-                    : i === revealed
-                      ? "bg-signal ring-2 ring-signal ring-offset-2 ring-offset-surface-1 dark:shadow-glow-signal"
-                      : "border border-input"
-                }`}
-              />
-            ))}
+      <div className="lsn-grid">
+        <aside className="lsn-rail" aria-labelledby="lsn-rail-h">
+          <div className="lsn-rail-in">
+            <h2 id="lsn-rail-h" className="hud-title">
+              Steps
+            </h2>
+            <ol>
+              {steps.map((_, i) => {
+                const isDone = i < revealed || (done && i === revealed);
+                const isNow = i === revealed && !done;
+                return (
+                  <li key={i} className={isDone ? "done" : undefined} aria-current={isNow ? "step" : undefined}>
+                    {isDone ? <Icon name="ok" /> : isNow ? <Icon name="go" /> : <span aria-hidden className="ahead-mark" />}
+                    {i <= revealed ? (
+                      <a href={`#${stepId(i)}`}>
+                        {title(i)}
+                        {isDone && <span className="sr-only"> (done)</span>}
+                      </a>
+                    ) : (
+                      <span>
+                        {title(i)}
+                        <span className="sr-only"> (not yet open)</span>
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
           </div>
-          <p className="text-hud text-fg-secondary" aria-live="polite">
-            Step {revealed + 1} of {steps.length}
-          </p>
-          {revealed < last ? (
-            <Button onClick={advance}>
-              Continue <CornerDownLeft aria-hidden className="hidden size-4 md:block" />
-            </Button>
-          ) : !done ? (
-            <Button onClick={complete}>
-              <CircleCheck aria-hidden className="size-4" /> Complete lesson
-            </Button>
-          ) : next ? (
-            <Link href={next.href} className={buttonClass("secondary", "md")}>
-              Next lesson <ArrowRight aria-hidden className="size-4" />
-            </Link>
-          ) : null}
+        </aside>
+
+        <div className="lsn-wrap">
+          <div className="lsn-plate">
+            <SavedAnswersProvider value={savedAnswers}>
+              {steps.slice(0, revealed + 1).map((step, i) => (
+                <Fragment key={i}>
+                  {i > 0 && (
+                    <div aria-hidden className="lsn-sep">
+                      {pad(i + 1)}
+                    </div>
+                  )}
+                  <section
+                    id={stepId(i)}
+                    ref={(el) => {
+                      stepRefs.current[i] = el;
+                    }}
+                    tabIndex={-1}
+                    aria-label={`Step ${i + 1} of ${steps.length}`}
+                    className={`lsn-step prose prose-starboard max-w-reading ${i > 0 ? "animate-hud-reveal" : ""}`}
+                  >
+                    {step}
+                  </section>
+                </Fragment>
+              ))}
+            </SavedAnswersProvider>
+
+            {revealed < last && (
+              <div aria-hidden className="lsn-ahead">
+                {[80, 65, 72].map((w) => (
+                  <span key={w} style={{ width: `${w}%` }} />
+                ))}
+              </div>
+            )}
+
+            {done && (
+              <div className="lsn-done">
+                <p role="status" className="flex items-center gap-2 font-semibold text-teal">
+                  <CircleCheck aria-hidden className="size-5" /> Lesson complete
+                </p>
+                {next && (
+                  <Link href={next.href} className={buttonClass("primary", "md")}>
+                    Next: {next.title} <ArrowRight aria-hidden className="size-4" />
+                  </Link>
+                )}
+              </div>
+            )}
+          </div>
         </div>
       </div>
-    </div>
+
+      <div className="lsn-bar">
+        <div className="lsn-bar-mid">
+          <Pips total={steps.length} revealed={revealed} done={done} />
+          <div className="lsn-bar-lbl">
+            <p aria-live="polite">
+              Step {revealed + 1} of {steps.length}
+            </p>
+            <span aria-hidden>· {title(revealed)}</span>
+          </div>
+        </div>
+        {revealed < last ? (
+          <Button onClick={advance}>
+            Continue <CornerDownLeft aria-hidden className="hidden size-4 md:block" />
+          </Button>
+        ) : !done ? (
+          <Button onClick={complete}>
+            <CircleCheck aria-hidden className="size-4" /> Complete lesson
+          </Button>
+        ) : next ? (
+          <Link href={next.href} className={buttonClass("secondary", "md")}>
+            Next lesson <ArrowRight aria-hidden className="size-4" />
+          </Link>
+        ) : null}
+      </div>
+    </>
   );
 }

@@ -1,0 +1,212 @@
+/* Lesson page frame (DESIGN.md §5.6, design/reference 04-lesson.css, 08-lesson.js).
+   The HUD owns the frame (header band, steps rail, step bar); the reading column stays
+   calm: prose on --plate with no grid, glow or motion behind it. HUD tokens only. */
+
+/* The lesson frame uses the full 1280px HUD stage, like home. */
+main:has(> .lsn) { max-width: var(--container-stage); padding-top: 1rem; }
+
+.lsn { position: relative; border: 1px solid var(--line); background: var(--hull); }
+
+/* --- Header band: grid texture, title, meta, step pips. */
+.lsn-hd {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem 1.125rem;
+  padding: 1rem 1.25rem 0.875rem;
+  border-bottom: 1px solid var(--line);
+  background-color: var(--void);
+}
+/* A short lit segment on the band's bottom edge. */
+.lsn-hd::before {
+  content: "";
+  position: absolute;
+  left: 1.25rem;
+  bottom: -1px;
+  width: 7.5rem;
+  height: 1px;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--glow);
+}
+.lsn-hd h1 {
+  flex-basis: 100%;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.625rem;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  color: var(--fg);
+  text-shadow: 0 0 12px var(--glow-2);
+  text-wrap: balance;
+}
+.lsn-hd h1 .lsn-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.3;
+  color: var(--cyan);
+  border: 1px solid var(--edge);
+  padding: 0.125rem 0.4375rem;
+  text-shadow: none;
+}
+.lsn-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.875rem;
+  font-size: 0.90625rem;
+  color: var(--dim);
+}
+.lsn-meta a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 0.2em; }
+.lsn-meta a:hover { color: var(--cyan); text-decoration-color: var(--cyan); }
+.lsn-hd-r { margin-left: auto; display: flex; align-items: center; gap: 0.75rem; }
+
+/* Step pips: skewed cells. Done = teal, current = cyan + glow, ahead = outline. */
+.lsn-pips { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.lsn-pips i { width: 1.625rem; height: 0.375rem; border: 1px solid var(--edge); transform: skewX(-24deg); }
+.lsn-pips i.on { background: var(--teal); border-color: var(--teal); }
+.lsn-pips i.now { background: var(--cyan); border-color: var(--cyan); box-shadow: 0 0 8px var(--glow); }
+.lsn-count { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.8125rem; color: var(--dim); }
+.lsn-count b { color: var(--fg); font-weight: 500; }
+
+/* --- Body: steps rail + reading column. */
+.lsn-grid { display: grid; grid-template-columns: 14rem minmax(0, 1fr); }
+
+.lsn-rail { border-right: 1px solid var(--line-2); padding: 1.375rem 0 1.375rem 1rem; }
+.lsn-rail-in { position: sticky; top: calc(var(--header-h) + 1rem); }
+.lsn-rail h2 { margin: 0 0 0.625rem; }
+.lsn-rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.lsn-rail li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  gap: 0.5625rem;
+  align-items: start;
+  padding: 0.4375rem 0.75rem 0.4375rem 0.375rem;
+  font-size: 0.90625rem;
+  line-height: 1.35;
+  color: var(--dim);
+}
+.lsn-rail li > svg { margin-top: 2px; }
+.lsn-rail li.done { color: var(--fg); }
+.lsn-rail li.done > svg { color: var(--teal); }
+.lsn-rail li[aria-current] {
+  color: var(--cyan);
+  font-weight: 600;
+  background: linear-gradient(90deg, var(--sel-fill), transparent);
+}
+.lsn-rail li[aria-current] > svg { color: var(--cyan); }
+.lsn-rail li[aria-current]::before {
+  content: "";
+  position: absolute;
+  left: -1rem;
+  top: 0.375rem;
+  bottom: 0.375rem;
+  width: 2px;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--glow);
+}
+.lsn-rail a { color: inherit; text-decoration: none; }
+.lsn-rail a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.lsn-rail a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.lsn-rail .ahead-mark { width: 1rem; height: 1rem; display: grid; place-items: center; margin-top: 2px; }
+.lsn-rail .ahead-mark::before { content: ""; width: 0.5rem; height: 0.5rem; border: 1px solid var(--edge); transform: rotate(45deg); }
+
+.lsn-wrap { min-width: 0; padding: 1.75rem clamp(1rem, 4vw, 3rem) 2.25rem; }
+/* The reading plate: solid --plate, a hairline, nothing behind it. */
+.lsn-plate {
+  max-width: calc(68ch + 6rem);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3.4vw, 2.5rem) clamp(1.125rem, 4vw, 3rem);
+  background: var(--plate);
+  border: 1px solid var(--line-2);
+}
+
+/* Between steps: a hairline with the step number. Decorative. */
+.lsn-sep {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 2.5rem 0 2rem;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
+  color: var(--dim);
+}
+.lsn-sep::before { content: ""; width: 1.5rem; height: 1px; background: var(--edge); }
+.lsn-sep::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+.lsn-step { outline: none; scroll-margin-top: calc(var(--header-h) + 1rem); }
+.lsn-step:focus-visible { outline: 2px solid var(--cyan); outline-offset: 6px; }
+
+/* What's still ahead: three faint lines, no content. */
+.lsn-ahead { margin-top: 2.5rem; display: grid; gap: 0.5rem; }
+.lsn-ahead span { height: 0.5rem; background: var(--line-2); }
+
+.lsn-done {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* --- Step bar: sticks to the bottom of the viewport while the lesson is on screen. */
+.lsn-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: var(--stepbar-h);
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--line);
+  background: var(--void);
+}
+.lsn-bar-mid { flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.875rem; }
+.lsn-bar .lsn-pips { flex-wrap: nowrap; min-width: 0; overflow: hidden; padding: 0 2px; }
+.lsn-bar .lsn-pips i { flex: none; }
+.lsn-bar-lbl { min-width: 0; display: flex; align-items: baseline; gap: 0.5rem; font-size: 0.90625rem; color: var(--dim); white-space: nowrap; }
+.lsn-bar-lbl p { margin: 0; flex: none; white-space: nowrap; color: var(--fg); }
+.lsn-bar-lbl span { overflow: hidden; text-overflow: ellipsis; }
+
+/* --- Not-written placeholder sits in the same plate. */
+.lsn-todo { border-style: dashed; border-color: var(--edge); }
+
+@media (max-width: 1000px) {
+  .lsn-grid { grid-template-columns: minmax(0, 1fr); }
+  .lsn-rail { display: none; }
+}
+@media (max-width: 760px) {
+  .lsn-bar-lbl span { display: none; }
+}
+@media (max-width: 560px) {
+  main:has(> .lsn) { padding-left: 0.5rem; padding-right: 0.5rem; }
+  .lsn-hd { padding: 0.875rem 0.875rem 0.75rem; }
+  .lsn-hd::before { left: 0.875rem; }
+  .lsn-hd h1 { font-size: 1.375rem; }
+  .lsn-hd-r { margin-left: 0; }
+  .lsn-wrap { padding: 0.875rem 0 1.25rem; }
+  .lsn-plate { border-left: 0; border-right: 0; padding: 1.25rem 1rem; }
+  .lsn-bar { padding: 0.625rem 0.75rem; gap: 0.625rem; }
+  .lsn-bar .lsn-pips { gap: 0.25rem; }
+  .lsn-bar .lsn-pips i { width: 0.5rem; }
+  .lsn-bar-mid { overflow: hidden; }
+  .lsn-bar .btn-md { padding-left: 0.875rem; padding-right: 0.875rem; }
+}
+
+@media (forced-colors: active) {
+  .lsn-pips i.on, .lsn-pips i.now { background: CanvasText; }
+  .lsn-hd::before { display: none; }
+}
