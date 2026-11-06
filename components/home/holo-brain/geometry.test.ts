@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { buildGeometry, placeSlots, type BrainLesson } from "./geometry";
+import { buildGeometry, highlightMask, HL, placeSlots, type BrainLesson } from "./geometry";
 
 // A course shaped like the real one: 74 lessons in 18 modules over 6 blocks.
 const SIZES = [2, 5, 5, 4, 4, 4, 5, 4, 4, 4, 4, 5, 4, 4, 4, 4, 4, 4];
@@ -48,5 +48,52 @@ describe("holo brain placement", () => {
 
   test("the point count follows the intensity scale", () => {
     expect(geo.N).toBe(Math.round(4500 * (0.45 + 0.55 * 0.6)));
+  });
+});
+
+describe("holo brain highlights", () => {
+  const geo = buildGeometry(LESSONS, PARAMS);
+  const uniq = (a: Float32Array) => [...new Set(a)].sort();
+
+  test("null lights everything at full strength; dim dims everything gently", () => {
+    const all = highlightMask(geo, null);
+    expect(uniq(all.points)).toEqual([1]);
+    expect(uniq(all.anchors)).toEqual([1]);
+    expect(uniq(all.arcs)).toEqual([0]);
+    const dim = highlightMask(geo, "dim");
+    expect(uniq(dim.points)).toEqual([Math.fround(HL.gentle)]);
+    expect(uniq(dim.anchors)).toEqual([Math.fround(HL.gentle)]);
+  });
+
+  test("a block lights its anchors, points and arcs and dims the rest", () => {
+    const m = highlightMask(geo, { block: 2 });
+    geo.anchors.forEach((a, k) => expect(m.anchors[k]).toBe(a.block === 2 ? 1 : Math.fround(HL.dimAnchor)));
+    for (let i = 0; i < geo.N; i++) expect(m.points[i] > 1).toBe(geo.BLK[i] === 2);
+    geo.arcMeta.forEach((a, k) => expect(m.arcs[k]).toBe(a.block === 2 ? 0 : 1));
+  });
+
+  test("a key set lights those lessons and the points nearest them", () => {
+    const keys = new Set(LESSONS.filter((l) => l.lab).map((l) => l.key));
+    const m = highlightMask(geo, { keys });
+    geo.anchors.forEach((a, k) => expect(m.anchors[k] === 1).toBe(keys.has(a.key)));
+    let lit = 0;
+    for (let i = 0; i < geo.N; i++) {
+      const on = geo.NEAR[i] >= 0 && keys.has(geo.anchors[geo.NEAR[i]].key);
+      expect(m.points[i] > 1).toBe(on);
+      if (on) lit++;
+    }
+    expect(lit).toBeGreaterThan(0);
+    // Arcs light only when both ends are lit; labs are never neighbours here, so none are.
+    expect(uniq(m.arcs)).toEqual([1]);
+  });
+
+  test("a key set that matches nothing dims gently instead of blacking out", () => {
+    const m = highlightMask(geo, { keys: new Set(["nope"]) });
+    expect(uniq(m.points)).toEqual([Math.fround(HL.gentle)]);
+  });
+
+  test("masks are filled in place when the sizes match", () => {
+    const a = highlightMask(geo, null);
+    expect(highlightMask(geo, { block: 1 }, a)).toBe(a);
   });
 });

@@ -82,6 +82,8 @@ export type HomeModel = {
     /** The block of the focus module (the Progress highlight). */
     focusBlock: string | null;
     due: string[];
+    /** Lessons that use glossary terms (<Term>): the Codex highlight. */
+    terms: string[];
   };
 };
 
@@ -258,6 +260,7 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
       currentBlock: nextLesson ? blockId(nextLesson.module.id) : null,
       focusBlock: blockId(focusMod.id),
       due: review.dueLessons,
+      terms: [...new Set(glossary.entries.flatMap((e) => e.lessons))],
     },
   };
 });

@@ -695,3 +695,51 @@ export function buildGeometry(lessons: BrainLesson[], { seed, points, intensity,
 
   return { N, X, Y, Z, NX, NY, NZ, B, BLK, NEAR, NEARD, anchors, arcs: new Float32Array(arcPts), arcMeta, motes, spacing };
 }
+
+/**
+ * What the menu lights: one block, a set of lesson keys, the whole brain gently dimmed
+ * ("dim"), or nothing in particular (null: everything at full strength).
+ */
+export type Highlight = { block: number } | { keys: ReadonlySet<string> } | "dim" | null;
+
+/**
+ * A highlight resolved per element, once per change (the renderer blends two of these while it
+ * fades). `points`: alpha multiplier per surface point (above 1 brightens). `anchors`: alpha
+ * multiplier per anchor. `arcs`: how dimmed each module arc is, 0 (as is) to 1 (faintest).
+ */
+export type HighlightMask = { points: Float32Array; anchors: Float32Array; arcs: Float32Array };
+
+export const HL = { litGain: 1.25, dimPoint: 0.28, dimAnchor: 0.3, gentle: 0.6 } as const;
+
+export function highlightMask(geo: Geometry, hl: Highlight, out?: HighlightMask): HighlightMask {
+  const { N, BLK, NEAR, anchors, arcMeta } = geo;
+  const m: HighlightMask =
+    out && out.points.length === N && out.anchors.length === anchors.length && out.arcs.length === arcMeta.length
+      ? out
+      : { points: new Float32Array(N), anchors: new Float32Array(anchors.length), arcs: new Float32Array(arcMeta.length) };
+
+  // Which anchors are lit; null when nothing is singled out.
+  let lit: Uint8Array | null = null;
+  let gentle = hl === "dim";
+  if (hl && hl !== "dim") {
+    const on = "block" in hl ? (a: Anchor) => a.block === hl.block : (a: Anchor) => hl.keys.has(a.key);
+    lit = Uint8Array.from(anchors, (a) => (on(a) ? 1 : 0));
+    if (!lit.includes(1)) gentle = true; // nothing matches: dim gently rather than black out the brain
+  }
+
+  if (!lit || gentle) {
+    const g = gentle;
+    m.points.fill(g ? HL.gentle : 1);
+    m.anchors.fill(g ? HL.gentle : 1);
+    m.arcs.fill(g ? 0.5 : 0);
+    return m;
+  }
+  const byBlock = hl && hl !== "dim" && "block" in hl ? hl.block : -1;
+  for (let i = 0; i < N; i++) {
+    const on = byBlock >= 0 ? BLK[i] === byBlock : NEAR[i] >= 0 && lit[NEAR[i]] === 1;
+    m.points[i] = on ? HL.litGain : HL.dimPoint;
+  }
+  for (let k = 0; k < anchors.length; k++) m.anchors[k] = lit[k] ? 1 : HL.dimAnchor;
+  arcMeta.forEach((a, k) => (m.arcs[k] = lit[a.ia] && lit[a.ib] ? 0 : 1));
+  return m;
+}

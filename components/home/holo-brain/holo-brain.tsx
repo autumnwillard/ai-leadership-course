@@ -3,11 +3,11 @@
 import { useEffect, useMemo, useRef } from "react";
 import type { HomeModel } from "@/lib/home";
 import { motionOK } from "@/lib/prefs";
-import type { HoloApi, HoloData, Palette } from "./render";
+import type { Highlight, HoloApi, HoloData, Palette } from "./render";
 
 const MONO = '"Kode Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace';
 
-/** The CSS tokens the renderer draws with (DESIGN.md §5.3), normalised to hex. */
+/** The night CSS tokens the renderer draws with (DESIGN.md §5.3), normalised to hex. Read once, on mount. */
 const TOKENS: Record<keyof Palette, string> = {
   bg: "--void",
   bg2: "--hull",
@@ -34,13 +34,44 @@ function readPalette(): Palette {
 }
 
 /**
+ * What each menu item (`data-hl`) lights, and the `data-highlight` name tests read. Key sets
+ * that match nothing (no reviews due, say) dim the whole brain gently instead.
+ */
+function resolveHighlight(hl: string | undefined, brain: HomeModel["brain"]): { name: string; value: Highlight } {
+  const block = (id: string | null) => {
+    const i = id ? brain.blockIds.indexOf(id) : -1;
+    return i >= 0 ? { name: id!, value: { block: i } } : { name: "all", value: null };
+  };
+  const keys = (name: string, list: string[]) => (list.length ? { name, value: { keys: new Set(list) } } : { name: "dim", value: "dim" as const });
+  switch (hl) {
+    case "continue":
+      return block(brain.currentBlock);
+    case "progress":
+      return block(brain.focusBlock);
+    case "missions": {
+      const done = new Set(brain.done);
+      return keys("missions", brain.lessons.filter((l) => !done.has(l.key)).map((l) => l.key));
+    }
+    case "labs":
+      return keys("labs", brain.lessons.filter((l) => l.lab).map((l) => l.key));
+    case "review":
+      return keys("review", brain.due);
+    case "codex":
+      return keys("codex", brain.terms);
+    default:
+      return { name: "all", value: null };
+  }
+}
+
+/**
  * The home backdrop: the course as a rotating holographic point-cloud brain (DESIGN.md §5.3).
  * Lessons are anchors spread evenly over the cortex in course order; done lessons light their
  * patch, the current lesson flares with a callout, labs are diamonds, due reviews get amber marks.
  *
  * The wrapper (role="img" with a text summary) and a CSS placeholder render on the server; the
  * renderer (`./render`) loads lazily after the boot sequence and draws into a canvas. The menu
- * sets `data-hl` on this element; it maps to a highlighted block, mirrored as `data-highlight`.
+ * sets `data-hl` on this element; it maps to a highlight (`resolveHighlight`), mirrored as
+ * `data-highlight`.
  */
 export function HoloBrain({ brain, id }: { brain: HomeModel["brain"]; id: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -54,6 +85,7 @@ export function HoloBrain({ brain, id }: { brain: HomeModel["brain"]; id: string
     [lessons, done, current, due],
   );
   const dataRef = useRef(data);
+  const brainRef = useRef(brain);
 
   const cur = brain.lessons.find((l) => l.key === brain.current);
   const n = brain.lessons.length;
@@ -67,10 +99,16 @@ export function HoloBrain({ brain, id }: { brain: HomeModel["brain"]; id: string
     .join(" ");
 
   // New data from the server (after a progress change): relight without remounting.
+  // New data from the server can change what a highlight covers (Missions, Review), so re-resolve it.
   useEffect(() => {
     dataRef.current = data;
+    brainRef.current = brain;
+    const wrap = wrapRef.current!;
+    const { name, value } = resolveHighlight(wrap.dataset.hl, brain);
+    wrap.dataset.highlight = name;
     apiRef.current?.setData(data);
-  }, [data]);
+    apiRef.current?.setView({ highlight: value });
+  }, [data, brain]);
 
   useEffect(() => {
     const wrap = wrapRef.current!, host = hostRef.current!, tip = tipRef.current!;
@@ -78,14 +116,11 @@ export function HoloBrain({ brain, id }: { brain: HomeModel["brain"]; id: string
     let api: HoloApi | null = null;
     let disposed = false, loading = false, raf = 0, last = 0, inView = true;
 
-    const theme = () => (html.classList.contains("light") ? "day" : "night") as "day" | "night";
     const mono = () => getComputedStyle(html).getPropertyValue("--font-mono").trim() || MONO;
     const highlight = () => {
-      const hl = wrap.dataset.hl;
-      const block = hl === "continue" ? brain.currentBlock : hl === "progress" ? brain.focusBlock : null;
-      wrap.dataset.highlight = block ?? "all";
-      const i = block ? brain.blockIds.indexOf(block) : -1;
-      return i >= 0 ? i : null;
+      const { name, value } = resolveHighlight(wrap.dataset.hl, brainRef.current);
+      wrap.dataset.highlight = name;
+      return value;
     };
 
     const tick = (t: number) => {
@@ -115,29 +150,24 @@ export function HoloBrain({ brain, id }: { brain: HomeModel["brain"]; id: string
       const { mountHolo } = await import("./render");
       if (disposed) return;
       api = apiRef.current = mountHolo(host, dataRef.current, {
-        theme: theme(),
         palette: readPalette(),
         motion: motionOK(),
-        highlightBlock: highlight(),
+        highlight: highlight(),
         mono: mono(),
       });
       wrap.dataset.ready = "";
       sync();
     };
 
-    let themeNow = theme();
+    // <html> changes: the boot sequence ending (mount then) and the Motion setting.
     const htmlObs = new MutationObserver(() => {
       if (!api) return void load();
-      if (theme() !== themeNow) {
-        themeNow = theme();
-        api.setView({ theme: themeNow, palette: readPalette() });
-      }
       api.setView({ motion: motionOK() });
       sync();
     });
     htmlObs.observe(html, { attributes: true, attributeFilter: ["class", "data-motion"] });
 
-    const hlObs = new MutationObserver(() => api?.setView({ highlightBlock: highlight() }) ?? highlight());
+    const hlObs = new MutationObserver(() => api?.setView({ highlight: highlight() }) ?? highlight());
     hlObs.observe(wrap, { attributes: true, attributeFilter: ["data-hl"] });
     highlight();
 
@@ -190,7 +220,7 @@ export function HoloBrain({ brain, id }: { brain: HomeModel["brain"]; id: string
       apiRef.current = null;
       delete wrap.dataset.ready;
     };
-  }, [brain.currentBlock, brain.focusBlock, brain.blockIds]);
+  }, []);
 
   return (
     <div id={id} ref={wrapRef} className="holo boot-fade" role="img" aria-label={label} data-hl="continue">

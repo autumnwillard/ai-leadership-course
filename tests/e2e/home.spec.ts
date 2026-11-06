@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 // Home (DESIGN.md §5.2–5.3): the game menu, its readouts and the holo brain, the boot
 // sequence, reduced motion, the weekly-rhythm rider, the empty and finished-module states,
-// and axe in both themes.
+// the highlight each menu item puts on the brain, and axe.
 //
 // Specs share one test DB and run in file-name order. This one runs before any spec creates
 // progress, so the learner starts brand new; it removes everything it seeds afterwards.
@@ -12,6 +12,7 @@ import AxeBuilder from "@axe-core/playwright";
 const SHOTS = process.env.SHOT_DIR;
 const NAV = { timeout: 60_000 };
 const U0 = ["u0-start-here/01-what-changed-in-the-last-6-months", "u0-start-here/02-diagnostic"];
+const U1 = ["u1-agent-craft/01-the-agent-loop-felt", "u1-agent-craft/02-goal-a-way-to-check-it"];
 
 async function sql(statements: { sql: string; args?: (string | number)[] }[]) {
   const db = createClient({ url: "file:data/test.db" });
@@ -33,21 +34,17 @@ function thisWeek() {
 
 const cleanup = () =>
   sql([
-    { sql: `DELETE FROM lesson_progress WHERE lesson_key IN (${U0.map(() => "?").join(",")})`, args: U0 },
+    { sql: `DELETE FROM lesson_progress WHERE lesson_key IN (${[...U0, ...U1].map(() => "?").join(",")})`, args: [...U0, ...U1] },
     { sql: "DELETE FROM activity" },
   ]).catch(() => {}); // tables may not exist before the first request
 
 test.afterAll(cleanup);
 test.describe.configure({ mode: "serial", timeout: 120_000 });
 
-async function open(page: Page, { theme = "dark", boot = false }: { theme?: "dark" | "light"; boot?: boolean } = {}) {
-  await page.addInitScript(
-    ([t, b]) => {
-      localStorage.setItem("theme", t as string);
-      if (!b) sessionStorage.setItem("sb-boot", "1");
-    },
-    [theme, boot] as const,
-  );
+async function open(page: Page, { boot = false }: { boot?: boolean } = {}) {
+  await page.addInitScript((b) => {
+    if (!b) sessionStorage.setItem("sb-boot", "1");
+  }, boot);
   await page.goto("/");
   await expect(menu(page)).toBeVisible(NAV);
 }
@@ -88,7 +85,7 @@ test("the menu works by keyboard: arrows move, the bracket and readout follow, E
   await item(page, "Start").focus();
   await expect(item(page, "Start")).toHaveClass(/\bon\b/);
   await expect(net).toHaveAttribute("data-hl", "continue");
-  // Continue lights the current lesson's block (U0 is in Use); Missions lights everything.
+  // Continue lights the current lesson's block (U0 is in Use); Missions lights the lessons not done.
   await expect(net).toHaveAttribute("data-highlight", "use");
 
   await page.keyboard.press("ArrowDown");
@@ -96,7 +93,7 @@ test("the menu works by keyboard: arrows move, the bracket and readout follow, E
   await expect(item(page, "Missions")).toHaveClass(/\bon\b/);
   await expect(readout(page).getByRole("heading", { name: "Missions" })).toBeVisible();
   await expect(net).toHaveAttribute("data-hl", "missions");
-  await expect(net).toHaveAttribute("data-highlight", "all");
+  await expect(net).toHaveAttribute("data-highlight", "missions");
 
   // The bracket slides to the selected item.
   const sel = page.locator(".gm-sel");
@@ -110,6 +107,10 @@ test("the menu works by keyboard: arrows move, the bracket and readout follow, E
   await page.keyboard.press("ArrowDown");
   await expect(item(page, "Labs")).toBeFocused();
   await expect(net).toHaveAttribute("data-hl", "labs");
+  await expect(net).toHaveAttribute("data-highlight", "labs");
+  await page.keyboard.press("ArrowDown");
+  await expect(net).toHaveAttribute("data-hl", "review");
+  await expect(net).toHaveAttribute("data-highlight", "dim"); // nothing due yet: the whole brain dims gently
   await page.keyboard.press("End");
   await expect(item(page, "Progress")).toBeFocused();
   await page.keyboard.press("ArrowDown"); // wraps
@@ -122,7 +123,7 @@ test("the menu works by keyboard: arrows move, the bracket and readout follow, E
   // Hover selects too, and moves the highlight.
   await item(page, "Codex").hover();
   await expect(net).toHaveAttribute("data-hl", "codex");
-  await expect(net).toHaveAttribute("data-highlight", "all");
+  await expect(net).toHaveAttribute("data-highlight", "codex"); // lessons that use glossary terms
   await item(page, "Progress").hover();
   await expect(net).toHaveAttribute("data-highlight", "use"); // the focus module's block
   await item(page, "Codex").hover();
@@ -298,22 +299,56 @@ test("finishing a module shows the module-complete state", async ({ page }) => {
   await expect(page.getByRole("img", { name: /^Course network shaped like a brain: 74 lessons, 2 done\. Current lesson U1\.1 / })).toBeVisible();
 });
 
-for (const theme of ["dark", "light"] as const) {
-  for (const width of [1280, 390]) {
-    test(`home passes axe and doesn't scroll sideways (${theme}, ${width}px)`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 900 });
-      await open(page, { theme });
-      await expect(page.locator("html")).toHaveClass(new RegExp(`\\b${theme}\\b`));
-      await expect(brain(page)).toHaveAttribute("data-ready", "", NAV);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-      await expectNoAxeViolations(page);
-      // Every readout passes too.
-      for (const name of ["Missions", "Labs", "Review", "Codex", "Progress"]) {
-        await item(page, name).focus();
-        await expect(readout(page)).toBeVisible();
-      }
-      await expectNoAxeViolations(page);
-      if (SHOTS) await page.screenshot({ path: `${SHOTS}/home-${theme}-${width}.png`, fullPage: true });
-    });
+test("every menu item lights its own part of the brain, on hover and on focus", async ({ page }) => {
+  // Mid-course: U0 and U1.1 done (U1.1's cards come due), U1.2 in progress.
+  const now = Date.now();
+  await sql([
+    ...[...U0, U1[0]].map((k, i) => ({ sql: "INSERT OR REPLACE INTO lesson_progress VALUES (?, 'completed', 3, ?, ?)", args: [k, now - (9 - i) * 60_000, now - (8 - i) * 60_000] })),
+    { sql: "INSERT OR REPLACE INTO lesson_progress VALUES (?, 'started', 1, ?, NULL)", args: [U1[1], now - 60_000] },
+  ]);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await open(page);
+  await expect(item(page, "Continue")).toContainText("U1.2");
+  await expect(item(page, "Review")).not.toContainText("Unlocks");
+  const net = brain(page);
+  await expect(net).toHaveAttribute("data-ready", "", NAV);
+  const expected: [string, string][] = [
+    ["Continue", "use"], // the current lesson's block
+    ["Missions", "missions"], // lessons not done
+    ["Labs", "labs"], // lab lessons
+    ["Review", "review"], // lessons with reviews due
+    ["Codex", "codex"], // lessons that use glossary terms
+    ["Progress", "use"], // the focus module's block
+  ];
+  for (const [name, hl] of expected) {
+    await item(page, name).hover();
+    await expect(net).toHaveAttribute("data-highlight", hl);
+    if (SHOTS) {
+      await page.mouse.move(1, 1); // keep the selection, drop the hover tooltip's cursor
+      await page.waitForTimeout(450); // the 300ms fade
+      await page.screenshot({ path: `${SHOTS}/home-hl-${name.toLowerCase()}.png` });
+    }
   }
+  // Focus does the same, from another item.
+  for (const [name, hl] of [...expected].reverse()) {
+    await item(page, name).focus();
+    await expect(net).toHaveAttribute("data-highlight", hl);
+  }
+});
+
+for (const width of [1280, 390]) {
+  test(`home passes axe and doesn't scroll sideways (${width}px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await open(page);
+    await expect(brain(page)).toHaveAttribute("data-ready", "", NAV);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    await expectNoAxeViolations(page);
+    // Every readout passes too.
+    for (const name of ["Missions", "Labs", "Review", "Codex", "Progress"]) {
+      await item(page, name).focus();
+      await expect(readout(page)).toBeVisible();
+    }
+    await expectNoAxeViolations(page);
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/home-${width}.png`, fullPage: true });
+  });
 }

@@ -4,17 +4,29 @@
  * this is in the page's first-paint JS. Ported from the approved playground renderer
  * (docs/design/reference/brain-lab2/holo.js) with its approved settings as constants.
  */
-import { buildGeometry, clamp, smooth, TAU, type Anchor, type BrainLesson, type Geometry } from "./geometry";
+import {
+  buildGeometry,
+  clamp,
+  highlightMask,
+  smooth,
+  TAU,
+  type Anchor,
+  type BrainLesson,
+  type Geometry,
+  type Highlight,
+  type HighlightMask,
+} from "./geometry";
+
+export type { Highlight };
 
 export type Palette = { bg: string; bg2: string; fg: string; dim: string; line: string; lit: string; now: string; lab: string; due: string; accent: string };
 export type HoloData = { lessons: BrainLesson[]; done: Set<string>; current: string | null; due: Set<string> };
 export type HoloView = {
-  theme: "night" | "day";
   palette: Palette;
   /** False: one still frame at a 3/4 angle; `frame()` isn't called. Drag still turns it. */
   motion: boolean;
-  /** Block index to light (the rest dims), or null. */
-  highlightBlock: number | null;
+  /** What to light (the rest dims): a block, a set of lesson keys, "dim" for all gently dimmed, or null. */
+  highlight: Highlight;
   /** Monospace font stack for the callout and HUD text. */
   mono: string;
 };
@@ -35,6 +47,11 @@ const LEVELS = 12; // alpha quantisation for batching
 const GROUPS = 3; // 0 neutral, 1 lit, 2 scan
 const CAM = 4.2; // camera distance (world units)
 const STILL_YAW = 0.8; // the 3/4 angle of the still frame
+const FADE = 300; // ms to fade from one highlight to the next
+const ARC_Q = 8; // arc alpha levels, for batching
+const ARC_LO = 0.18,
+  ARC_HI = 0.95,
+  ARC_LA = [ARC_LO, 0.5, ARC_HI]; // arc alpha by facing level
 
 function hexRgb(hex: string) {
   let h = String(hex || "#888").replace("#", "");
@@ -92,6 +109,12 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
     glitchDX = 0;
   let colors = view.palette;
   let halo: Record<"lit" | "now" | "due" | "accent", HTMLCanvasElement>;
+  // Highlight: the mask faded from and the one faded to, and the fade's progress (1 = done).
+  let hlFrom: HighlightMask, hlTo: HighlightMask;
+  let hlStart = 0,
+    hlE = 1;
+  let arcQ = new Uint8Array(0),
+    anchorMul = new Float32Array(0);
 
   /* ---------- geometry ---------- */
   function build() {
@@ -107,7 +130,29 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
     arcSX = new Float32Array(nA);
     arcSY = new Float32Array(nA);
     arcF = new Float32Array(nA);
+    arcQ = new Uint8Array(geo.arcMeta.length);
+    anchorMul = new Float32Array(geo.anchors.length);
+    hlTo = highlightMask(geo, view.highlight);
+    hlFrom = highlightMask(geo, view.highlight);
+    hlE = 1;
   }
+
+  /** Points `hlTo` at the current highlight; fades from what's on screen unless `fade` is false. */
+  function retarget(fade: boolean) {
+    if (fade && hlE < 1) {
+      // Mid-fade: freeze the blend on screen as the new starting point.
+      const e = ease(hlE);
+      for (const k of ["points", "anchors", "arcs"] as const) {
+        const f = hlFrom[k],
+          to = hlTo[k];
+        for (let i = 0; i < f.length; i++) f[i] += (to[i] - f[i]) * e;
+      }
+    } else if (fade) [hlFrom, hlTo] = [hlTo, hlFrom];
+    highlightMask(geo, view.highlight, hlTo);
+    hlStart = performance.now();
+    hlE = fade ? 0 : 1;
+  }
+  const ease = (e: number) => e * e * (3 - 2 * e);
 
   function relight() {
     const { anchors, arcMeta, NEAR, NEARD, spacing } = geo;
@@ -129,8 +174,7 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
     }
   }
 
-  /* ---------- theme ---------- */
-  const night = () => view.theme !== "day";
+  /* ---------- palette (night only) ---------- */
   function makeHalo(hex: string, size: number) {
     const c = document.createElement("canvas");
     c.width = c.height = size;
@@ -144,7 +188,7 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
     x.fillRect(0, 0, size, size);
     return c;
   }
-  function retheme() {
+  function applyPalette() {
     const p = view.palette;
     colors = p;
     halo = { lit: makeHalo(p.lit, 64), now: makeHalo(p.now, 128), due: makeHalo(p.due, 64), accent: makeHalo(p.accent, 64) };
@@ -159,12 +203,12 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
     bgG.fillRect(0, 0, W, H);
     const cy = OY + 0.1 * S;
     const gr = bgG.createRadialGradient(OX, cy, 0, OX, cy, Math.max(W, H) * 0.65);
-    gr.addColorStop(0, rgba(p.bg2, night() ? 1 : 0.9));
+    gr.addColorStop(0, rgba(p.bg2, 1));
     gr.addColorStop(1, rgba(p.bg2, 0));
     bgG.fillStyle = gr;
     bgG.fillRect(0, 0, W, H);
     // faint reticle grid
-    bgG.strokeStyle = rgba(p.line, night() ? 0.07 : 0.1);
+    bgG.strokeStyle = rgba(p.line, 0.07);
     bgG.lineWidth = 1;
     const step = Math.max(24, Math.round(S * 0.16));
     bgG.beginPath();
@@ -179,7 +223,7 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
     bgG.stroke();
     const vg = bgG.createRadialGradient(OX, H / 2, Math.min(W, H) * 0.35, OX, H / 2, Math.max(W, H) * 0.8);
     vg.addColorStop(0, rgba(p.bg, 0));
-    vg.addColorStop(1, rgba(p.bg, night() ? 0.85 : 0.6));
+    vg.addColorStop(1, rgba(p.bg, 0.85));
     bgG.fillStyle = vg;
     bgG.fillRect(0, 0, W, H);
     // scanline pattern
@@ -187,7 +231,7 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
     pc.width = 4;
     pc.height = Math.max(2, Math.round(3 * DPR));
     const px = pc.getContext("2d")!;
-    px.fillStyle = night() ? rgba(p.bg, 0.3) : rgba(p.fg, 0.03);
+    px.fillStyle = rgba(p.bg, 0.3);
     px.fillRect(0, 0, 4, Math.max(1, Math.round(DPR)));
     scanPat = g.createPattern(pc, "repeat");
   }
@@ -219,10 +263,15 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
 
   function render(t: number, live: boolean) {
     if (!geo) return;
-    const p = colors,
-      nt = night(),
-      glow = nt ? 1 : 0;
-    const hb = view.highlightBlock ?? -1;
+    const p = colors;
+    if (hlE < 1) hlE = live ? clamp((performance.now() - hlStart) / FADE, 0, 1) : 1;
+    const he = ease(hlE);
+    const PF = hlFrom.points,
+      PT = hlTo.points,
+      AF = hlFrom.anchors,
+      AT = hlTo.anchors,
+      RF = hlFrom.arcs,
+      RT = hlTo.arcs;
     const pitch = P.tilt + pitchOff;
     cyw = Math.cos(yaw);
     syw = Math.sin(yaw);
@@ -240,17 +289,15 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
     g.drawImage(bgCvs, 0, 0, W, H);
 
     // core glow behind the brain
-    if (glow > 0) {
-      g.globalCompositeOperation = "lighter";
-      const cyB = OY + 0.05 * S;
-      const gr = g.createRadialGradient(OX, cyB, 0, OX, cyB, S * 1.1);
-      gr.addColorStop(0, rgba(p.accent, 0.1 * glow * flick));
-      gr.addColorStop(0.5, rgba(p.line, 0.05 * glow));
-      gr.addColorStop(1, rgba(p.line, 0));
-      g.fillStyle = gr;
-      g.fillRect(OX - S * 1.2, cyB - S * 1.2, S * 2.4, S * 2.4);
-      g.globalCompositeOperation = "source-over";
-    }
+    g.globalCompositeOperation = "lighter";
+    const cyB = OY + 0.05 * S;
+    const gr = g.createRadialGradient(OX, cyB, 0, OX, cyB, S * 1.1);
+    gr.addColorStop(0, rgba(p.accent, 0.1 * flick));
+    gr.addColorStop(0.5, rgba(p.line, 0.05));
+    gr.addColorStop(1, rgba(p.line, 0));
+    g.fillStyle = gr;
+    g.fillRect(OX - S * 1.2, cyB - S * 1.2, S * 2.4, S * 2.4);
+    g.globalCompositeOperation = "source-over";
 
     if (P.hud) {
       // HUD strokes fade out toward the projector via vertical gradients
@@ -259,12 +306,12 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
         proj(0, -1.02, 0, tmp);
         fadeY = tmp[1];
       }
-      drawHud(t, live, nt, flick, fadeY);
+      drawHud(t, live, flick, fadeY);
     }
-    if (P.disc) drawDisc(t, live, nt, glow, flick);
+    if (P.disc) drawDisc(t, live, flick);
 
     /* --- surface points: project + counting sort into colour/alpha batches --- */
-    const { X, Y, Z, NX, NY, NZ, B, BLK, anchors, arcs, arcMeta, motes } = geo;
+    const { X, Y, Z, NX, NY, NZ, B, anchors, arcs, arcMeta, motes } = geo;
     let scanY = 99;
     if (live && P.scanlines) {
       const ph = (t * 0.00018) % 2;
@@ -272,7 +319,7 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
     }
     const base = clamp(1.9 * Math.sqrt(3750 / Math.max(N, 1)), 1.2, 2.8) * clamp(S / 280, 0.7, 1.4);
     CNT.fill(0);
-    const gain = nt ? 1.4 : 1.15;
+    const gain = 1.4;
     const tw = live && P.flicker ? (t / 60) | 0 : -1;
     for (let i = 0; i < N; i++) {
       const x = X[i],
@@ -296,10 +343,12 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
         grp = 1;
         a = Math.min(1, a * 1.3 + 0.12);
       }
-      if (hb >= 0 && BLK[i] !== hb) {
-        a *= 0.28;
-        grp = 0;
-      } else if (hb >= 0) a = Math.min(1, a * 1.25);
+      let hm = PT[i];
+      if (he < 1) hm = PF[i] + (hm - PF[i]) * he;
+      if (hm < 1) {
+        a *= hm;
+        if (hm < 0.5) grp = 0; // lit patches outside the highlight go neutral
+      } else if (hm > 1) a = Math.min(1, a * hm);
       const dy = y - scanY;
       if (dy < 0.03 && dy > -0.03) {
         grp = 2;
@@ -316,9 +365,9 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
     for (let c = 1; c <= GROUPS * LEVELS; c++) CNT[c] += CNT[c - 1];
     for (let i = 0; i < N; i++) ORD[CNT[KEY[i]]++] = i;
     // CNT[k] now holds end index of bucket k
-    g.globalCompositeOperation = nt ? "lighter" : "source-over";
+    g.globalCompositeOperation = "lighter";
     const gcol = [p.line, p.lit, p.accent];
-    const gmul = nt ? [0.95, 1, 1] : [1.25, 0.8, 1];
+    const gmul = [0.95, 1, 1];
     let st = 0;
     for (let key2 = 0; key2 < GROUPS * LEVELS; key2++) {
       const en = CNT[key2];
@@ -348,40 +397,41 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
       const anz = -arcs[o6 + 3] * syw + arcs[o6 + 5] * cyw;
       arcF[i] = smooth(-0.5, 0.6, arcs[o6 + 4] * sp + anz * cp);
     }
+    // Each arc's alpha: its facing level, pulled toward the faintest level as the highlight dims it.
+    for (let m = 0; m < arcMeta.length; m++) {
+      const md = arcMeta[m],
+        fl = arcF[md.start + (md.count >> 1)];
+      let d = RT[m];
+      if (he < 1) d = RF[m] + (d - RF[m]) * he;
+      const la0 = ARC_LA[fl < 0.33 ? 0 : fl < 0.66 ? 1 : 2];
+      const la = la0 + (ARC_LO - la0) * d;
+      arcQ[m] = Math.round(((la - ARC_LO) / (ARC_HI - ARC_LO)) * (ARC_Q - 1));
+    }
     g.lineCap = "round";
     g.lineJoin = "round";
     for (let pass = 0; pass < 2; pass++) {
-      for (let lvl = 0; lvl < 3; lvl++) {
+      for (let q = 0; q < ARC_Q; q++) {
         g.beginPath();
         let any = false;
         for (let m = 0; m < arcMeta.length; m++) {
           const md = arcMeta[m];
-          if ((md.done ? 1 : 0) !== pass) continue;
-          if (hb >= 0 && md.block !== hb && lvl !== 0) continue;
-          const mid = md.start + (md.count >> 1);
-          const fl = arcF[mid];
-          let bl = fl < 0.33 ? 0 : fl < 0.66 ? 1 : 2;
-          if (hb >= 0 && md.block !== hb) bl = 0;
-          if (bl !== lvl) continue;
+          if ((md.done ? 1 : 0) !== pass || arcQ[m] !== q) continue;
           any = true;
           g.moveTo(arcSX[md.start], arcSY[md.start]);
           for (let e = 1; e < md.count; e++) g.lineTo(arcSX[md.start + e], arcSY[md.start + e]);
         }
         if (!any) continue;
-        const la = [0.18, 0.5, 0.95][lvl];
+        const la = ARC_LO + ((ARC_HI - ARC_LO) * q) / (ARC_Q - 1);
         if (pass === 1) {
-          if (nt && glow > 0) {
-            g.globalCompositeOperation = "lighter";
-            g.strokeStyle = rgba(p.lit, 0.16 * la * glow * flick);
-            g.lineWidth = 5;
-            g.stroke();
-          }
-          g.globalCompositeOperation = nt ? "lighter" : "source-over";
+          g.globalCompositeOperation = "lighter";
+          g.strokeStyle = rgba(p.lit, 0.16 * la * flick);
+          g.lineWidth = 5;
+          g.stroke();
           g.strokeStyle = rgba(p.lit, la * 0.95 * flick);
           g.lineWidth = 1.6;
         } else {
           g.globalCompositeOperation = "source-over";
-          g.strokeStyle = rgba(nt ? p.dim : p.line, la * (nt ? 0.5 : 0.7));
+          g.strokeStyle = rgba(p.dim, la * 0.5);
           g.lineWidth = 1;
         }
         g.stroke();
@@ -401,39 +451,35 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
       const nz2 = -an.nx * syw + an.nz * cyw;
       an.f = smooth(-0.45, 0.55, an.ny * sp + nz2 * cp);
     }
-    const order = anchors.slice().sort((a, b) => a.sz - b.sz);
-    // halos first (additive)
-    if (glow > 0) {
-      g.globalCompositeOperation = "lighter";
-      for (const ah of order) {
-        if (!ah.done && !ah.due) continue;
-        if (hb >= 0 && ah.block !== hb) continue;
-        const hr = (ah.due && !ah.done ? 13 : 16) * asz * sc * ah.p * (0.6 + 0.4 * glow);
-        g.globalAlpha = clamp((0.25 + 0.75 * ah.f) * 0.75 * glow * flick, 0, 1);
-        g.drawImage(ah.done ? halo.lit : halo.due, ah.sx - hr, ah.sy - hr, hr * 2, hr * 2);
-      }
-      g.globalAlpha = 1;
-      g.globalCompositeOperation = "source-over";
+    const AM = anchorMul;
+    for (let k = 0; k < anchors.length; k++) AM[k] = he < 1 ? AF[k] + (AT[k] - AF[k]) * he : AT[k];
+    const order = anchors.map((_, k) => k).sort((a, b) => anchors[a].sz - anchors[b].sz);
+    // halos first (additive); they fade out with the anchor as a highlight dims it
+    g.globalCompositeOperation = "lighter";
+    for (const k of order) {
+      const ah = anchors[k],
+        hm = clamp((AM[k] - 0.3) / 0.7, 0, 1);
+      if ((!ah.done && !ah.due) || hm <= 0) continue;
+      const hr = (ah.due && !ah.done ? 13 : 16) * asz * sc * ah.p;
+      g.globalAlpha = clamp((0.25 + 0.75 * ah.f) * 0.75 * hm * flick, 0, 1);
+      g.drawImage(ah.done ? halo.lit : halo.due, ah.sx - hr, ah.sy - hr, hr * 2, hr * 2);
     }
-    for (const A1 of order) {
+    g.globalAlpha = 1;
+    g.globalCompositeOperation = "source-over";
+    for (const k of order) {
+      const A1 = anchors[k];
       if (A1.now) continue;
-      let al = 0.22 + 0.78 * A1.f;
-      if (hb >= 0 && A1.block !== hb) al *= 0.3;
+      const al = (0.22 + 0.78 * A1.f) * AM[k];
       const r = (A1.done ? 3.4 : 2.9) * asz * sc * A1.p;
       g.globalAlpha = al * flick;
       shape(A1.lab, A1.sx, A1.sy, A1.lab ? r * 1.35 : r);
       if (A1.done) {
         g.fillStyle = p.lit;
         g.fill();
-        if (!nt) {
-          g.strokeStyle = p.bg;
-          g.lineWidth = 1;
-          g.stroke();
-        }
       } else {
         g.fillStyle = p.bg;
         g.fill();
-        g.strokeStyle = A1.lab ? p.lab : nt ? p.dim : p.line;
+        g.strokeStyle = A1.lab ? p.lab : p.dim;
         g.lineWidth = 1.2;
         g.stroke();
       }
@@ -452,9 +498,9 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
     }
     g.globalAlpha = 1;
 
-    if (nowIdx >= 0) drawNow(anchors[nowIdx], t, live, nt, glow, asz * sc, flick);
+    if (nowIdx >= 0) drawNow(anchors[nowIdx], t, live, asz * sc, flick);
 
-    if (motes.length && P.disc && live) drawMotes(t, nt, flick);
+    if (motes.length && P.disc && live) drawMotes(t, flick);
 
     /* --- post: scanlines + glitch slice --- */
     if (P.scanlines && scanPat) {
@@ -496,7 +542,7 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
     } else g.arc(x, y, r, 0, TAU);
   }
 
-  function drawNow(a: Anchor, t: number, live: boolean, nt: boolean, glow: number, sz: number, flick: number) {
+  function drawNow(a: Anchor, t: number, live: boolean, sz: number, flick: number) {
     const p = colors,
       MONO = view.mono;
     const pulse = live ? (t % 1800) / 1800 : 0.35;
@@ -505,19 +551,17 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
     // beam + label
     const topY = Math.max(16, OY - 0.9 * S);
     const bx = a.sx;
-    if (glow > 0) {
-      g.globalCompositeOperation = "lighter";
-      const lg = g.createLinearGradient(0, a.sy, 0, topY);
-      lg.addColorStop(0, rgba(p.now, 0.22 * glow * flick));
-      lg.addColorStop(1, rgba(p.now, 0));
-      g.fillStyle = lg;
-      g.fillRect(bx - 5, topY, 10, a.sy - topY);
-      const hr = 34 * sz * a.p * (0.9 + 0.2 * Math.sin(pulse * TAU));
-      g.globalAlpha = clamp(glow * 0.9 * vis * flick, 0, 1);
-      g.drawImage(halo.now, a.sx - hr, a.sy - hr, hr * 2, hr * 2);
-      g.globalAlpha = 1;
-      g.globalCompositeOperation = "source-over";
-    }
+    g.globalCompositeOperation = "lighter";
+    const lg = g.createLinearGradient(0, a.sy, 0, topY);
+    lg.addColorStop(0, rgba(p.now, 0.22 * flick));
+    lg.addColorStop(1, rgba(p.now, 0));
+    g.fillStyle = lg;
+    g.fillRect(bx - 5, topY, 10, a.sy - topY);
+    const hr = 34 * sz * a.p * (0.9 + 0.2 * Math.sin(pulse * TAU));
+    g.globalAlpha = clamp(0.9 * vis * flick, 0, 1);
+    g.drawImage(halo.now, a.sx - hr, a.sy - hr, hr * 2, hr * 2);
+    g.globalAlpha = 1;
+    g.globalCompositeOperation = "source-over";
     g.strokeStyle = rgba(p.now, 0.85 * flick);
     g.lineWidth = 1;
     g.beginPath();
@@ -544,7 +588,7 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
     g.lineTo(bx + 0.5, topY);
     g.lineTo(right ? lx : lx + lw, topY);
     g.stroke();
-    g.fillStyle = rgba(p.bg, nt ? 0.72 : 0.9);
+    g.fillStyle = rgba(p.bg, 0.72);
     g.fillRect(lx, ly, lw, lh);
     g.strokeStyle = rgba(p.now, 0.9 * flick);
     // corner brackets
@@ -608,7 +652,7 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
     g.globalAlpha = 1;
   }
 
-  function drawHud(t: number, live: boolean, nt: boolean, flick: number, fadeY: number | null) {
+  function drawHud(t: number, live: boolean, flick: number, fadeY: number | null) {
     const p = colors,
       cx = OX,
       cy = OY - 0.05 * S,
@@ -616,7 +660,7 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
     const R = Math.min(S * 1.08, W / 2 - 6, (cy - 4) / 1.12);
     const tt = live ? t : 9000;
     g.lineCap = "butt";
-    g.globalCompositeOperation = nt ? "lighter" : "source-over";
+    g.globalCompositeOperation = "lighter";
     function ink(col: string, alpha: number) {
       if (fadeY == null) return rgba(col, alpha);
       const lg = g.createLinearGradient(0, fadeY - 0.55 * S, 0, fadeY - 0.05 * S);
@@ -631,13 +675,13 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
       g.arc(cx, cy, r, a0, a0 + len);
       g.stroke();
     }
-    arc(R, tt * 0.00011 - 0.6, 1.5, p.accent, nt ? 0.55 : 0.6, 2);
-    arc(R, tt * 0.00011 + 2.6, 0.5, p.accent, nt ? 0.35 : 0.45, 2);
-    arc(R * 1.055, -tt * 0.00007 + 1.9, 1.0, p.lab, nt ? 0.45 : 0.5, 1.5);
-    arc(R * 1.055, -tt * 0.00007 + 4.2, 0.35, p.due, nt ? 0.4 : 0.45, 1.5);
-    arc(R * 0.955, 0, TAU, p.line, nt ? 0.14 : 0.2, 1);
+    arc(R, tt * 0.00011 - 0.6, 1.5, p.accent, 0.55, 2);
+    arc(R, tt * 0.00011 + 2.6, 0.5, p.accent, 0.35, 2);
+    arc(R * 1.055, -tt * 0.00007 + 1.9, 1.0, p.lab, 0.45, 1.5);
+    arc(R * 1.055, -tt * 0.00007 + 4.2, 0.35, p.due, 0.4, 1.5);
+    arc(R * 0.955, 0, TAU, p.line, 0.14, 1);
     // tick ring
-    g.strokeStyle = ink(p.line, (nt ? 0.5 : 0.55) * flick);
+    g.strokeStyle = ink(p.line, 0.5 * flick);
     g.lineWidth = 1;
     g.beginPath();
     const a0 = tt * 0.00005,
@@ -656,8 +700,8 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
     const frac = total ? doneCount / total : 0;
     const ps = Math.PI * 1.06,
       pl = Math.PI * 0.4;
-    arc(R * 1.11, ps, pl, p.line, nt ? 0.25 : 0.3, 3);
-    if (frac > 0) arc(R * 1.11, ps, pl * frac, p.lit, nt ? 0.9 : 0.95, 3);
+    arc(R * 1.11, ps, pl, p.line, 0.25, 3);
+    if (frac > 0) arc(R * 1.11, ps, pl * frac, p.lit, 0.9, 3);
     g.globalCompositeOperation = "source-over";
     const ex = cx + Math.cos(ps) * R * 1.11,
       ey = cy + Math.sin(ps) * R * 1.11;
@@ -675,21 +719,21 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
     }
   }
 
-  function drawDisc(t: number, live: boolean, nt: boolean, glow: number, flick: number) {
+  function drawDisc(t: number, live: boolean, flick: number) {
     const p = colors,
       y0 = -1.02,
       tt = live ? t : 4000;
-    g.globalCompositeOperation = nt ? "lighter" : "source-over";
+    g.globalCompositeOperation = "lighter";
     // light cone
-    if (glow > 0) {
+    {
       proj(0, y0, 0, tmp);
       const bx = tmp[0],
         by = tmp[1];
       proj(0, 0.55, 0, tmp);
       const topY = tmp[1];
       const lg = g.createLinearGradient(0, by, 0, topY);
-      lg.addColorStop(0, rgba(p.accent, 0.05 * glow * flick));
-      lg.addColorStop(0.5, rgba(p.accent, 0.018 * glow));
+      lg.addColorStop(0, rgba(p.accent, 0.05 * flick));
+      lg.addColorStop(0.5, rgba(p.accent, 0.018));
       lg.addColorStop(1, rgba(p.accent, 0));
       g.fillStyle = lg;
       for (let cpass = 0; cpass < 3; cpass++) {
@@ -708,8 +752,8 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
       g.translate(bx, by);
       g.scale(1, Math.max(0.12, Math.abs(Math.sin(P.tilt + pitchOff)) + 0.12));
       const rg = g.createRadialGradient(0, 0, 0, 0, 0, S * 0.8);
-      rg.addColorStop(0, rgba(p.accent, 0.35 * glow * flick));
-      rg.addColorStop(0.6, rgba(p.accent, 0.08 * glow));
+      rg.addColorStop(0, rgba(p.accent, 0.35 * flick));
+      rg.addColorStop(0.6, rgba(p.accent, 0.08));
       rg.addColorStop(1, rgba(p.accent, 0));
       g.fillStyle = rg;
       g.beginPath();
@@ -728,7 +772,7 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
         if (s === 0) g.moveTo(tmp[0], tmp[1]);
         else g.lineTo(tmp[0], tmp[1]);
       }
-      g.strokeStyle = rgba(ri === 3 ? p.accent : p.line, (nt ? [0.5, 0.4, 0.6, 0.75] : [0.45, 0.35, 0.55, 0.7])[ri] * flick);
+      g.strokeStyle = rgba(ri === 3 ? p.accent : p.line, [0.5, 0.4, 0.6, 0.75][ri] * flick);
       g.lineWidth = ri === 3 ? 1.6 : 1;
       g.stroke();
     }
@@ -744,7 +788,7 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
       proj(Math.cos(a) * r2, y0, Math.sin(a) * r2, tmp);
       g.lineTo(tmp[0], tmp[1]);
     }
-    g.strokeStyle = rgba(p.line, (nt ? 0.7 : 0.6) * flick);
+    g.strokeStyle = rgba(p.line, 0.7 * flick);
     g.lineWidth = 1;
     g.stroke();
     g.beginPath();
@@ -757,23 +801,23 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
         else g.lineTo(tmp[0], tmp[1]);
       }
     }
-    g.strokeStyle = rgba(p.accent, (nt ? 0.75 : 0.7) * flick);
+    g.strokeStyle = rgba(p.accent, 0.75 * flick);
     g.lineWidth = 2.2;
     g.stroke();
     g.globalCompositeOperation = "source-over";
   }
 
-  function drawMotes(t: number, nt: boolean, flick: number) {
+  function drawMotes(t: number, flick: number) {
     const p = colors,
       motes = geo.motes;
-    g.globalCompositeOperation = nt ? "lighter" : "source-over";
+    g.globalCompositeOperation = "lighter";
     g.fillStyle = p.accent;
     for (const m of motes) {
       const u = (m.ph + t * 0.0001 * m.sp * 10) % 1;
       const y = -1.0 + u * 1.7,
         rr = m.r * 0.85 * (1 - 0.15 * u);
       proj(Math.cos(m.a + u * 0.6) * rr, y, Math.sin(m.a + u * 0.6) * rr, tmp);
-      g.globalAlpha = clamp(Math.sin(u * Math.PI) * (nt ? 0.7 : 0.45) * flick, 0, 1);
+      g.globalAlpha = clamp(Math.sin(u * Math.PI) * 0.7 * flick, 0, 1);
       const s = 1.6 * tmp[3];
       g.fillRect(tmp[0] - s / 2, tmp[1] - s / 2, s, s);
     }
@@ -840,7 +884,7 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
   const r0 = host.getBoundingClientRect();
   sizeTo(r0.width || host.clientWidth || 640, r0.height || host.clientHeight || 400);
   build();
-  retheme();
+  applyPalette();
   relight();
   still();
 
@@ -849,14 +893,17 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
       const rebuild = d.lessons !== data.lessons;
       data = d;
       if (rebuild) build();
+      else retarget(false);
       relight();
       still();
     },
     setView(v) {
       const wasMotion = view.motion;
-      const themed = (v.palette && v.palette !== view.palette) || (v.theme && v.theme !== view.theme);
+      const recolor = v.palette && v.palette !== view.palette;
+      const relit = "highlight" in v && v.highlight !== view.highlight;
       view = { ...view, ...v };
-      if (themed) retheme();
+      if (recolor) applyPalette();
+      if (relit) retarget(view.motion);
       if (wasMotion && !view.motion) {
         yaw = STILL_YAW;
         pitchOff = 0;
