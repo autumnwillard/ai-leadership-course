@@ -1,0 +1,153 @@
+/* Module page (/m/[module]): HUD header frame, lesson rows, objective gauges. DESIGN.md §5.6.
+   Uses the HUD tokens from app/globals.css only. */
+
+.mod { display: grid; gap: 1.25rem; }
+.mod-skeleton { min-height: 16rem; border: 1px solid var(--line-2); background: var(--hull); }
+
+/* ---------- header frame ---------- */
+.mod-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem 2rem;
+  padding: 1.5rem 1.5rem 1.25rem;
+  background-color: var(--hull);
+}
+.mod-id { display: grid; gap: 0.5rem; min-width: 0; }
+.mod-micro { position: absolute; top: 0.5rem; right: 0.75rem; }
+.mod-place {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-hud);
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.mod-place .num { letter-spacing: 0.04em; }
+.mod-title {
+  margin: 0;
+  font-family: var(--font-wide);
+  font-stretch: 118%;
+  font-weight: 300;
+  font-size: clamp(1.625rem, 3vw, 2.125rem);
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  color: var(--fg);
+  text-wrap: balance;
+}
+.mod-code { color: var(--cyan); margin-right: 0.25em; font-size: 0.8em; }
+.mod-summary { margin: 0.25rem 0 0; max-width: 68ch; font-size: 1rem; line-height: 1.55; color: var(--dim); }
+.mod-stats {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 1.25rem;
+  font-size: var(--text-ui);
+  color: var(--dim);
+}
+.mod-stats .num { color: var(--fg); }
+.mod-stats > li + li::before { content: "·" / ""; margin-right: 1.25rem; margin-left: -0.625rem; color: var(--flt); }
+/* Progress: the rail, the count and the one primary action, on the frame's right. */
+.mod-prog {
+  align-self: end;
+  display: grid;
+  justify-items: end;
+  gap: 0.5rem;
+  width: 16rem; /* the rail's SVG would otherwise size the column to 1000px */
+}
+.mod-rail { width: 100% !important; }
+.mod-progress { margin: 0; font-size: var(--text-ui); color: var(--dim); }
+.mod-progress .num { color: var(--fg); font-size: 1.125rem; }
+.mod-act { margin-top: 0.25rem; }
+
+/* ---------- body: lessons | quiz + objectives ---------- */
+.mod-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); gap: 1.25rem; align-items: start; }
+.mod-side { display: grid; gap: 1.25rem; min-width: 0; }
+
+/* Lesson rows: HUD list rows. Done is teal, current is cyan with a lit edge, ahead is quiet. */
+.mod-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.375rem; }
+.mod-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25rem 3rem minmax(0, 1fr) auto;
+  gap: 0.25rem 0.75rem;
+  align-items: start;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--line-2);
+  color: var(--fg);
+  text-decoration: none;
+  transition: border-color var(--dur-fast), background-color var(--dur-fast);
+}
+.mod-row:hover { border-color: var(--edge); background: var(--sel-fill); }
+.mod-row[data-state="now"] { border-color: var(--cyan); background: var(--sel-fill); box-shadow: inset 2px 0 0 var(--cyan), 0 0 14px var(--glow-2); }
+.mod-row-st { display: flex; padding-top: 0.125rem; }
+.mod-st-ph { display: block; width: 1rem; height: 1rem; }
+.mod-row-code { padding-top: 0.0625rem; font-size: 0.875rem; color: var(--dim); }
+.mod-row[data-state="now"] .mod-row-code { color: var(--cyan); }
+.mod-row[data-state="done"] .mod-row-code { color: var(--teal); }
+.mod-row-body { display: grid; gap: 0.125rem; min-width: 0; }
+.mod-row-t { font-weight: 700; font-size: 1rem; line-height: 1.35; }
+.mod-row:hover .mod-row-t { text-decoration: underline; text-underline-offset: 3px; }
+.mod-row[data-state="now"] .mod-row-t { color: var(--cyan); }
+.mod-row-s { font-size: 0.875rem; line-height: 1.45; color: var(--dim); }
+.mod-row-meta { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0.375rem 0.625rem; max-width: 15rem; }
+.mod-min { font-size: 0.8125rem; color: var(--dim); white-space: nowrap; }
+
+/* Quiz entry: one row, a flag, its pass mark and the last result. */
+.mod-quiz {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--edge);
+  background: var(--hull);
+  color: var(--fg);
+  text-decoration: none;
+  transition: border-color var(--dur-fast), background-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.mod-quiz:hover { border-color: var(--cyan); background: var(--sel-fill); box-shadow: 0 0 14px var(--glow-2); }
+.mod-quiz-i { color: var(--cyan); width: 1.25rem; height: 1.25rem; }
+.mod-quiz-body { display: grid; gap: 0.125rem; }
+.mod-quiz-t {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.mod-quiz:hover .mod-quiz-t { text-decoration: underline; text-underline-offset: 3px; }
+.mod-quiz-s { font-size: 0.875rem; color: var(--dim); }
+.mod-quiz-last { font-size: 0.875rem; color: var(--fg); white-space: nowrap; }
+.mod-quiz-go { color: var(--dim); }
+
+/* Objectives: a gauge (name and level word under it) beside the objective's text. */
+.mod-objs { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.mod-obj { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.875rem; align-items: start; }
+.mod-obj + .mod-obj { padding-top: 1rem; border-top: 1px solid var(--line-2); }
+.mod-obj .gauge svg { max-width: 4.5rem; }
+.mod-gauge-ph { display: block; width: 4.5rem; aspect-ratio: 1; margin: 0 auto; border-radius: 50%; border: 1px solid var(--line-2); }
+.mod-obj-t { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--fg); }
+.mod-obj-id { display: block; margin-bottom: 0.125rem; font-size: 0.8125rem; color: var(--dim); }
+.mod-due { margin-top: 0.5rem; display: flex; width: fit-content; }
+
+.mod-artifact p { margin: 0; font-size: 0.9375rem; line-height: 1.55; color: var(--fg); }
+
+/* ---------- narrow ---------- */
+@media (max-width: 960px) {
+  .mod-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .mod-head { grid-template-columns: minmax(0, 1fr); padding: 1.25rem 1rem 1rem; }
+  .mod-prog { justify-items: start; width: 100%; margin-top: 0.5rem; }
+  .mod-micro { display: none; }
+  .mod-row { grid-template-columns: 1.25rem 2.75rem minmax(0, 1fr); padding: 0.75rem; }
+  .mod-row-meta { grid-column: 3; justify-content: flex-start; max-width: none; }
+  .mod-quiz { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .mod-quiz-last { grid-column: 2; grid-row: 2; }
+  .mod-quiz-go { grid-row: 1; grid-column: 3; }
+}
