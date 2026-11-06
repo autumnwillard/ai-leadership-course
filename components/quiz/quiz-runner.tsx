@@ -2,15 +2,17 @@
 
 import { useEffect, useId, useRef, useState, useTransition, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUp, CircleCheck, CircleX, RotateCcw, Square, SquareCheck } from "lucide-react";
+import { ArrowDown, ArrowUp, CircleCheck, CircleX, RotateCcw } from "lucide-react";
 import type { QuizQuestion } from "@/lib/content";
 import { gradeQuestion, initialRankOrder, summarizeRun, type QuizAnswer } from "@/lib/quiz";
 import { LEVELS, type Level } from "@/lib/mastery";
 import { recordDiagnosticAnswer, recordQuizAnswer } from "@/app/actions";
 import { Button, buttonClass } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { LevelBar, SummaryRing } from "@/components/ui/instruments";
 import { ConfidencePicker, type Confidence } from "@/components/lesson/confidence";
-import { MasteryIndicator } from "@/components/course/mastery-indicator";
 import { DiagnosticRecommendation, type ModuleInfo } from "./diagnostic-recommendation";
+import "./quiz.css";
 
 export type ObjectiveMastery = Record<string, { level: Level; checkDue: boolean }>;
 
@@ -36,7 +38,7 @@ type Result = { value: QuizAnswer; confidence: Confidence; correct: boolean };
 
 const LETTERS = "ABCDEFGH";
 
-/** One question at a time, immediate feedback, then a results screen (DESIGN §5.5, §5.9). */
+/** One question at a time, immediate feedback, then a results screen (DESIGN §5.4, §5.6). */
 export function QuizRunner(props: Props) {
   const { mode = "quiz", modules = [], moduleId, intro, pass, questions, objectives, mastery, lastRun } = props;
   const diagnostic = mode === "diagnostic";
@@ -71,34 +73,34 @@ export function QuizRunner(props: Props) {
 
   if (phase === "intro") {
     return (
-      <section aria-labelledby="quiz-intro" className="chamfer chamfer-lg hud-brackets p-6 sm:p-8">
-        <h2 id="quiz-intro" ref={headingRef} tabIndex={-1} className="text-hud text-fg-secondary outline-none">
+      <section aria-labelledby="quiz-intro" className="qz-intro hud-panel hud-ticks">
+        <h2 id="quiz-intro" ref={headingRef} tabIndex={-1} className="hud-title outline-none">
           Before you start
         </h2>
-        {intro && <p className="mt-3 text-prose text-fg-secondary">{intro}</p>}
-        <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-ui">
+        {intro && <p>{intro}</p>}
+        <dl className="qz-stats">
           <div>
-            <dt className="text-hud text-fg-secondary">Questions</dt>
-            <dd className="readout text-h3">{questions.length}</dd>
+            <dt>Questions</dt>
+            <dd className="num">{questions.length}</dd>
           </div>
           {!diagnostic && (
             <div>
-              <dt className="text-hud text-fg-secondary">Pass mark</dt>
-              <dd className="readout text-h3">{Math.round(pass * 100)}%</dd>
+              <dt>Pass mark</dt>
+              <dd className="num">{Math.round(pass * 100)}%</dd>
             </div>
           )}
           {lastRun && (
             <div>
-              <dt className="text-hud text-fg-secondary">Last result</dt>
-              <dd className="readout text-h3">
+              <dt>Last result</dt>
+              <dd className="num">
                 {lastRun.correct} / {lastRun.total}
               </dd>
             </div>
           )}
         </dl>
-        <p className="mt-4 text-ui text-fg-secondary">Untimed. One question at a time, with feedback after each.</p>
-        <Button size="lg" className="mt-6" onClick={start}>
-          {lastRun ? `Retake ${noun}` : `Start ${noun}`} <ArrowRight aria-hidden className="size-4" />
+        <p className="qz-note">Untimed. One question at a time, with feedback after each.</p>
+        <Button size="lg" onClick={start}>
+          {lastRun ? `Retake ${noun}` : `Start ${noun}`} <Icon name="go" />
         </Button>
       </section>
     );
@@ -111,10 +113,12 @@ export function QuizRunner(props: Props) {
       pass,
     );
     const pct = Math.round((summary.correct / summary.total) * 100);
+    // One ring segment per question: full when right, empty when missed.
+    const ring: Level[] = questions.map((q) => (results[q.id]?.correct ? 4 : 0));
     const objectiveText = new Map(objectives.map((o) => [o.id, o.text]));
     if (diagnostic) {
       return (
-        <section aria-labelledby="quiz-results" className="space-y-6">
+        <section aria-labelledby="quiz-results" className="qz">
           <DiagnosticRecommendation
             headingRef={headingRef}
             headingId="quiz-results"
@@ -123,11 +127,12 @@ export function QuizRunner(props: Props) {
             answers={results}
             correct={summary.correct}
             total={summary.total}
+            ring={ring}
           />
           <AnswerList questions={questions} results={results} />
-          <div className="flex flex-wrap gap-3">
-            <Button onClick={start}>
-              <RotateCcw aria-hidden className="size-4" /> Retake diagnostic
+          <div className="qz-acts">
+            <Button variant="ghost" onClick={start}>
+              <RotateCcw aria-hidden /> Retake diagnostic
             </Button>
             <Link href="/map" className={buttonClass("secondary", "md")}>
               Open course map
@@ -137,50 +142,50 @@ export function QuizRunner(props: Props) {
       );
     }
     return (
-      <section aria-labelledby="quiz-results" className="space-y-6">
-        <div className="chamfer chamfer-lg p-6 sm:p-8">
-          <h2 id="quiz-results" ref={headingRef} tabIndex={-1} className="text-hud text-fg-secondary outline-none">
+      <section aria-labelledby="quiz-results" className="qz">
+        <div className="hud-panel hud-ticks">
+          <h2 id="quiz-results" ref={headingRef} tabIndex={-1} className="hud-title outline-none">
             Results
           </h2>
-          <p className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-2">
-            <span className="readout text-display">
-              {summary.correct}
-              <span className="text-h2 text-fg-secondary"> / {summary.total}</span>
-            </span>
-            <span className="readout text-h2">{pct}%</span>
-          </p>
-          <p
-            className={`mt-3 flex items-center gap-2 text-body font-semibold ${summary.passed ? "text-success" : "text-foreground"}`}
-          >
-            {summary.passed ? (
-              <>
-                <CircleCheck aria-hidden className="size-5" /> Passed. You reached the {Math.round(pass * 100)}% mastery bar.
-              </>
-            ) : (
-              <>
-                <RotateCcw aria-hidden className="size-5" /> Not yet. {Math.round(pass * 100)}% passes; review the
-                objectives below and retake it when you&apos;re ready.
-              </>
-            )}
-          </p>
+          <div className="qz-score">
+            <div className="sumring">
+              <SummaryRing
+                levels={ring}
+                value={`${summary.correct}/${summary.total}`}
+                unit="correct"
+                label={`${summary.correct} of ${summary.total} questions correct`}
+              />
+            </div>
+            <div className="qz-score-r">
+              <p className="qz-read">
+                <span className="qz-big num">
+                  {summary.correct}
+                  <small> / {summary.total}</small>
+                </span>
+                <span className="qz-pct num">{pct}%</span>
+              </p>
+              {summary.passed ? (
+                <p className="qz-verdict ok">
+                  <CircleCheck aria-hidden /> Passed. You reached the {Math.round(pass * 100)}% mastery bar.
+                </p>
+              ) : (
+                <p className="qz-verdict">
+                  <RotateCcw aria-hidden /> Not yet. {Math.round(pass * 100)}% passes; review the objectives below and
+                  retake it when you&apos;re ready.
+                </p>
+              )}
+            </div>
+          </div>
         </div>
 
-        <div className="chamfer p-6">
-          <h3 className="mb-4 border-b border-border pb-3 font-sans text-hud font-medium text-fg-secondary">
-            By objective
-          </h3>
-          <table className="w-full text-left text-ui">
-            <thead className="sr-only sm:not-sr-only">
-              <tr className="text-hud text-fg-secondary">
-                <th scope="col" className="pb-2 pr-4 font-medium">
-                  Objective
-                </th>
-                <th scope="col" className="pb-2 pr-4 font-medium">
-                  Score
-                </th>
-                <th scope="col" className="pb-2 font-medium">
-                  Mastery
-                </th>
+        <div className="hud-panel">
+          <h3 className="hud-title qz-ph">By objective</h3>
+          <table className="qz-obj">
+            <thead>
+              <tr>
+                <th scope="col">Objective</th>
+                <th scope="col">Score</th>
+                <th scope="col">Mastery</th>
               </tr>
             </thead>
             <tbody>
@@ -189,20 +194,33 @@ export function QuizRunner(props: Props) {
                 const was = before[row.objective];
                 const changed = now && was && now.level !== was.level;
                 return (
-                  <tr key={row.objective} className="border-t border-border align-top max-sm:flex max-sm:flex-col max-sm:gap-1 max-sm:py-3">
-                    <th scope="row" className="py-3 pr-4 font-normal max-sm:py-0">
-                      <span className="block text-hud text-fg-muted">{row.objective}</span>
+                  <tr key={row.objective}>
+                    <th scope="row">
+                      <span className="oid">{row.objective}</span>
                       {objectiveText.get(row.objective)}
                     </th>
-                    <td className="py-3 pr-4 font-mono tabular-nums whitespace-nowrap max-sm:py-0">
+                    <td className="num">
                       {row.correct} / {row.total}
                       <span className="sr-only"> correct</span>
                     </td>
-                    <td className="py-3 max-sm:py-0">
-                      {now && <MasteryIndicator level={now.level} checkDue={now.checkDue} />}
+                    <td>
+                      {now && (
+                        <span className={`qz-lv${now.level === 4 ? " m4" : ""}`}>
+                          <LevelBar level={now.level} />
+                          <span>
+                            <span className="sr-only">Mastery: </span>
+                            {LEVELS[now.level]}
+                          </span>
+                          {now.checkDue && (
+                            <span className="chip chip-due">
+                              <Icon name="due" /> Check due
+                            </span>
+                          )}
+                        </span>
+                      )}
                       {changed && (
-                        <span className="mt-1 block text-caption text-fg-secondary">
-                          {LEVELS[was.level]} → {LEVELS[now.level]}
+                        <span className="qz-delta">
+                          {LEVELS[was.level]} → <b>{LEVELS[now.level]}</b>
                         </span>
                       )}
                     </td>
@@ -215,12 +233,12 @@ export function QuizRunner(props: Props) {
 
         <AnswerList questions={questions} results={results} />
 
-        <div className="flex flex-wrap gap-3">
-          <Button onClick={start}>
-            <RotateCcw aria-hidden className="size-4" /> Retake quiz
+        <div className="qz-acts">
+          <Button variant="ghost" onClick={start}>
+            <RotateCcw aria-hidden /> Retake quiz
           </Button>
           <Link href={`/m/${moduleId}`} className={buttonClass("secondary", "md")}>
-            Back to module
+            <Icon name="back" /> Back to module
           </Link>
         </div>
       </section>
@@ -230,18 +248,15 @@ export function QuizRunner(props: Props) {
   const q = questions[index];
   return (
     <section aria-labelledby="quiz-question-heading">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h2 id="quiz-question-heading" ref={headingRef} tabIndex={-1} className="text-hud text-fg-secondary outline-none">
+      <div className="qz-qhead">
+        <h2 id="quiz-question-heading" ref={headingRef} tabIndex={-1} className="hud-title outline-none">
           Question {index + 1} of {questions.length}
         </h2>
-        {q.objective && <span className="text-hud text-fg-muted">Obj · {q.objective}</span>}
+        {q.objective && <span className="chip">Obj · {q.objective}</span>}
       </div>
-      <div aria-hidden className="mb-6 flex gap-1">
+      <div aria-hidden className="qz-pips">
         {questions.map((x, i) => (
-          <span
-            key={x.id}
-            className={`h-1.5 flex-1 rounded-sm ${i < index || (i === index && results[x.id]) ? "bg-signal" : i === index ? "bg-signal/40" : "bg-surface-3"}`}
-          />
+          <i key={x.id} className={i < index || (i === index && results[x.id]) ? "on" : i === index ? "now" : undefined} />
         ))}
       </div>
       <QuestionCard
@@ -264,29 +279,28 @@ export function QuizRunner(props: Props) {
 
 function AnswerList({ questions, results }: { questions: QuizQuestion[]; results: Record<string, Result> }) {
   return (
-    <div className="chamfer p-6">
-      <h3 className="mb-4 border-b border-border pb-3 font-sans text-hud font-medium text-fg-secondary">
-        Your answers
-      </h3>
-      <ol className="space-y-2">
+    <div className="hud-panel">
+      <h3 className="hud-title qz-ph">Your answers</h3>
+      <ol className="qz-list">
         {questions.map((q, i) => {
           const r = results[q.id];
           return (
-            <li key={q.id} className="flex items-start gap-3 text-ui">
-              <span aria-hidden className="font-mono text-fg-muted">
+            <li key={q.id}>
+              <span aria-hidden className="n">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              {r?.correct ? (
-                <CircleCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-success" />
-              ) : (
-                <CircleX aria-hidden className="mt-0.5 size-4 shrink-0 text-danger" />
-              )}
-              <span className="flex-1">
-                <span className="font-semibold">{r?.correct ? "Correct" : "Missed"}</span>
-                {r?.confidence === "sure" && !r.correct && (
-                  <span className="text-fg-secondary"> (with confidence)</span>
+              <span className="p">
+                {r?.correct ? (
+                  <span className="qz-res ok">
+                    <CircleCheck aria-hidden /> Correct
+                  </span>
+                ) : (
+                  <span className="qz-res no">
+                    <CircleX aria-hidden /> Missed
+                  </span>
                 )}
-                <span className="text-fg-secondary"> · </span>
+                {r?.confidence === "sure" && !r.correct && <span className="dim"> (with confidence)</span>}
+                <span className="dim"> · </span>
                 {q.prompt}
               </span>
             </li>
@@ -357,24 +371,20 @@ function QuestionCard({
   }
 
   return (
-    <div className="chamfer p-5 sm:p-6">
-      {q.scenario && (
-        <p className="mb-4 border-l-2 border-border pl-4 text-prose text-fg-secondary">{q.scenario}</p>
-      )}
+    <div className="qz-card">
+      {q.scenario && <p className="qz-scen">{q.scenario}</p>}
       <fieldset>
-        <legend className="mb-4 text-prose font-semibold leading-snug">{q.prompt}</legend>
-        {q.type === "multi" && !submitted && (
-          <p className="-mt-2 mb-4 text-ui text-fg-secondary">Select all that apply.</p>
-        )}
+        <legend>{q.prompt}</legend>
+        {q.type === "multi" && !submitted && <p className="qz-hint">Select all that apply.</p>}
         {q.type === "rank" && !submitted && (
-          <p className="-mt-2 mb-4 text-ui text-fg-secondary">
+          <p className="qz-hint">
             Use Move up and Move down to put the best first and the worst last. You&apos;re scored on the first and
             last places.
           </p>
         )}
 
         {q.type === "single" && (
-          <div className="space-y-2">
+          <div className="qz-opts">
             {q.options.map((opt, i) => {
               const isAnswer = submitted && opt.correct;
               const isWrongPick = submitted && saved.value === i && !opt.correct;
@@ -385,19 +395,11 @@ function QuestionCard({
                   letter={LETTERS[i]}
                   text={opt.text}
                   submitted={submitted}
-                  selected={picked}
                   state={isAnswer ? "right" : isWrongPick ? "wrong" : "none"}
                   tag={isAnswer ? (picked ? "Your answer · Best answer" : "Best answer") : isWrongPick ? "Your answer" : undefined}
                   why={submitted ? opt.why : undefined}
                   input={
-                    <input
-                      type="radio"
-                      name={name}
-                      className="sr-only"
-                      checked={picked}
-                      disabled={submitted}
-                      onChange={() => setSingle(i)}
-                    />
+                    <input type="radio" name={name} checked={picked} disabled={submitted} onChange={() => setSingle(i)} />
                   }
                 />
               );
@@ -406,7 +408,7 @@ function QuestionCard({
         )}
 
         {q.type === "multi" && (
-          <div className="space-y-2">
+          <div className="qz-opts">
             {q.options.map((opt, i) => {
               const picked = submitted ? (saved.value as number[]).includes(i) : multi.includes(i);
               const state = !submitted ? "none" : opt.correct ? "right" : picked ? "wrong" : "none";
@@ -425,15 +427,13 @@ function QuestionCard({
                   letter={LETTERS[i]}
                   text={opt.text}
                   submitted={submitted}
-                  selected={picked}
-                  checkbox
+                  multi
                   state={state}
                   tag={tag}
                   why={submitted ? opt.why : undefined}
                   input={
                     <input
                       type="checkbox"
-                      className="sr-only"
                       checked={picked}
                       disabled={submitted}
                       onChange={(e) =>
@@ -449,23 +449,20 @@ function QuestionCard({
 
         {q.type === "rank" &&
           (!submitted ? (
-            <ol className="space-y-2" aria-label="Your ranking, best first">
+            <ol className="qz-opts qz-rank" aria-label="Your ranking, best first">
               {order.map((item, pos) => (
-                <li
-                  key={item}
-                  className="flex min-h-12 items-center gap-3 rounded-md border border-input bg-surface-2 p-2 pl-3"
-                >
-                  <span aria-hidden className="w-6 font-mono text-fg-secondary">
-                    {pos + 1}.
+                <li key={item} className="qz-op">
+                  <span aria-hidden className="qz-key num">
+                    {pos + 1}
                   </span>
-                  <span className="flex-1">
+                  <span>
                     {q.items[item].text}
                     <span className="sr-only"> (position {pos + 1} of {order.length})</span>
                   </span>
-                  <span className="flex gap-1">
+                  <span className="qz-mv">
                     {([-1, 1] as const).map((dir) => {
                       const disabled = dir === -1 ? pos === 0 : pos === order.length - 1;
-                      const Icon = dir === -1 ? ArrowUp : ArrowDown;
+                      const Arrow = dir === -1 ? ArrowUp : ArrowDown;
                       const label = dir === -1 ? "Move up" : "Move down";
                       return (
                         <button
@@ -478,9 +475,8 @@ function QuestionCard({
                           title={label}
                           disabled={disabled}
                           onClick={() => move(item, dir)}
-                          className="inline-flex size-9 items-center justify-center rounded-md border border-input bg-surface-1 text-fg-secondary hover:bg-surface-3 hover:text-foreground disabled:cursor-not-allowed disabled:border-border disabled:text-fg-muted"
                         >
-                          <Icon aria-hidden className="size-4" />
+                          <Arrow aria-hidden />
                         </button>
                       );
                     })}
@@ -498,28 +494,28 @@ function QuestionCard({
       </p>
 
       {!submitted ? (
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+        <div className="qz-row">
           <ConfidencePicker name={`${name}-confidence`} value={confidence} onChange={setConfidence} />
           <Button onClick={submit} disabled={!ready}>
             Check answer
           </Button>
         </div>
       ) : (
-        <div className={`mt-5 border-l-[3px] pl-4 ${saved.correct ? "border-success" : "border-danger"}`}>
-          <h3 ref={feedbackRef} tabIndex={-1} className="flex items-center gap-2 text-h4 font-bold outline-none">
+        <div className={`qz-fb ${saved.correct ? "ok" : "no"}`}>
+          <h3 ref={feedbackRef} tabIndex={-1} className="outline-none">
             {saved.correct ? (
               <>
-                <CircleCheck aria-hidden className="size-5 text-success" /> Correct.
+                <CircleCheck aria-hidden /> Correct.
               </>
             ) : (
               <>
-                <CircleX aria-hidden className="size-5 text-danger" /> Not quite.
+                <CircleX aria-hidden /> Not quite.
               </>
             )}
           </h3>
-          <p className="mt-1 text-prose leading-relaxed">{q.explain}</p>
-          <Button className="mt-5" onClick={onNext}>
-            {isLast ? "See results" : "Next question"} <ArrowRight aria-hidden className="size-4" />
+          <p>{q.explain}</p>
+          <Button onClick={onNext}>
+            {isLast ? "See results" : "Next question"} <Icon name="go" />
           </Button>
         </div>
       )}
@@ -531,8 +527,7 @@ function OptionRow({
   letter,
   text,
   submitted,
-  selected,
-  checkbox = false,
+  multi = false,
   state,
   tag,
   why,
@@ -541,46 +536,28 @@ function OptionRow({
   letter: string;
   text: string;
   submitted: boolean;
-  selected: boolean;
-  checkbox?: boolean;
+  multi?: boolean;
   state: "right" | "wrong" | "none";
   tag?: string;
   why?: string;
   input: ReactNode;
 }) {
-  const cls =
-    state === "right"
-      ? "border-2 border-success bg-success-soft"
-      : state === "wrong"
-        ? "border-2 border-danger bg-danger-soft"
-        : selected
-          ? "border-2 border-signal bg-signal-soft"
-          : `border border-input bg-surface-2 ${submitted ? "text-fg-secondary" : "hover:border-fg-muted hover:bg-surface-3"}`;
-  const Box = selected ? SquareCheck : Square;
+  const cls = state === "right" ? "is-right" : state === "wrong" ? "is-wrong" : submitted ? "is-dim" : "";
   return (
-    <label
-      className={`flex min-h-12 items-start gap-3 rounded-md p-3 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring ${cls} ${submitted ? "" : "cursor-pointer"}`}
-    >
+    <label className={`qz-op${multi ? " is-multi" : ""} ${cls}`}>
       {input}
-      {checkbox && <Box aria-hidden className="mt-0.5 size-5 shrink-0 text-fg-secondary" />}
-      <span aria-hidden className="font-mono text-fg-secondary">
-        [{letter}]
+      <span aria-hidden className="qz-key">
+        {letter}
       </span>
-      <span className="flex-1">
+      <span>
         {text}
         {tag && (
-          <span
-            className={`ml-2 inline-flex items-center gap-1 font-semibold ${state === "right" ? "text-success" : state === "wrong" ? "text-danger" : ""}`}
-          >
-            {state === "right" ? (
-              <CircleCheck aria-hidden className="size-4" />
-            ) : state === "wrong" ? (
-              <CircleX aria-hidden className="size-4" />
-            ) : null}
+          <span className={`qz-tag ${state === "right" ? "text-teal" : state === "wrong" ? "text-red" : ""}`}>
+            {state === "right" ? <CircleCheck aria-hidden /> : state === "wrong" ? <CircleX aria-hidden /> : null}
             {tag}
           </span>
         )}
-        {why && <span className="mt-1 block text-ui text-fg-secondary">{why}</span>}
+        {why && <span className="qz-why">{why}</span>}
       </span>
     </label>
   );
@@ -590,29 +567,24 @@ function RankFeedback({ question: q, answer }: { question: Extract<QuizQuestion,
   const last = q.items.length - 1;
   return (
     <div>
-      <p className="mb-2 text-hud text-fg-secondary">Best to worst</p>
-      <ol className="space-y-2">
+      <p className="qz-sub">Best to worst</p>
+      <ol className="qz-opts qz-rank is-done">
         {q.items.map((item, i) => {
           const yourPos = answer.indexOf(i);
           const scored = i === 0 || i === last;
           const right = scored && yourPos === i;
           const wrong = scored && yourPos !== i;
           return (
-            <li
-              key={i}
-              className={`flex items-start gap-3 rounded-md p-3 ${right ? "border-2 border-success bg-success-soft" : wrong ? "border-2 border-danger bg-danger-soft" : "border border-input bg-surface-2"}`}
-            >
-              <span className="w-6 font-mono text-fg-secondary">{i + 1}.</span>
-              <span className="flex-1">
+            <li key={i} className={`qz-op ${right ? "is-right" : wrong ? "is-wrong" : ""}`}>
+              <span className="qz-key num">{i + 1}</span>
+              <span>
                 {item.text}
-                <span
-                  className={`ml-2 inline-flex items-center gap-1 font-semibold ${right ? "text-success" : wrong ? "text-danger" : "text-fg-secondary"}`}
-                >
-                  {right && <CircleCheck aria-hidden className="size-4" />}
-                  {wrong && <CircleX aria-hidden className="size-4" />}
+                <span className={`qz-tag ${right ? "text-teal" : wrong ? "text-red" : "text-dim"}`}>
+                  {right && <CircleCheck aria-hidden />}
+                  {wrong && <CircleX aria-hidden />}
                   You ranked it {yourPos + 1}
                 </span>
-                {item.why && <span className="mt-1 block text-ui text-fg-secondary">{item.why}</span>}
+                {item.why && <span className="qz-why">{item.why}</span>}
               </span>
             </li>
           );
