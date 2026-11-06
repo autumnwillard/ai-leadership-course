@@ -58,6 +58,16 @@ export async function getCompletedLabIds() {
   return new Set(rows.map((r) => r.labId));
 }
 
+/** Each reflected lab's latest check-back outcome, by lab id (the /labs index). */
+export async function getLabOutcomes() {
+  await ready();
+  const rows = await db
+    .select({ labId: schema.labReflections.labId, outcome: schema.labReflections.outcome })
+    .from(schema.labReflections)
+    .orderBy(asc(schema.labReflections.at));
+  return new Map(rows.map((r) => [r.labId, r.outcome])); // later rows win
+}
+
 export async function getRecentActivity(days = 7) {
   await ready();
   return db.select().from(schema.activity).orderBy(desc(schema.activity.date)).limit(days);
