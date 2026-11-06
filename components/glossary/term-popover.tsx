@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type CSSProperties, type FocusEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import Link from "next/link";
+import "./term-popover.css";
 import { ArrowRight, BookA } from "lucide-react";
 
 const OPEN_DELAY = 300;
@@ -151,33 +152,29 @@ export function TermPopover({
         onPointerLeave={onPointerLeave}
         onBlur={onPopBlur}
       >
-        <span aria-hidden className="block text-hud text-fg-secondary">
-          Glossary
-        </span>
-        <span id={`${popId}-title`} className="mt-1 block text-h4 font-bold text-foreground">
-          {term}
-        </span>
-        <span className="mt-2 block text-body text-foreground">{short}</span>
-        {related.length > 0 && (
-          <span className="mt-3 block text-ui text-fg-secondary">
-            Related:{" "}
-            {related.map((r, i) => (
-              <span key={r.id}>
-                {i > 0 && ", "}
-                <Link href={`/glossary#${r.id}`} className="text-signal underline underline-offset-2 hover:decoration-2">
+        <span className="term-pop-frame hud-ticks">
+          <span aria-hidden className="term-pop-kicker">
+            <BookA className="size-3.5" /> Codex
+          </span>
+          <span id={`${popId}-title`} className="term-pop-title">
+            {term}
+          </span>
+          <span className="term-pop-short">{short}</span>
+          {related.length > 0 && (
+            <span className="term-pop-related">
+              <span className="term-pop-dt">Related</span>
+              {related.map((r) => (
+                <Link key={r.id} href={`/glossary#${r.id}`} className="chip chip-signal term-pop-chip">
                   {r.term}
                 </Link>
-              </span>
-            ))}
-          </span>
-        )}
-        <Link
-          href={`/glossary#${id}`}
-          className="mt-3 inline-flex min-h-6 items-center gap-1.5 text-ui font-semibold text-signal hover:underline"
-        >
-          <BookA aria-hidden className="size-4" /> Open in glossary<span className="sr-only">: {term}</span>
-          <ArrowRight aria-hidden className="size-4" />
-        </Link>
+              ))}
+            </span>
+          )}
+          <Link href={`/glossary#${id}`} className="term-pop-open">
+            Open in glossary<span className="sr-only">: {term}</span>
+            <ArrowRight aria-hidden className="size-4" />
+          </Link>
+        </span>
       </span>
     </span>
   );

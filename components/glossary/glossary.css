@@ -1,0 +1,270 @@
+/* Codex (/glossary): HUD header, a HUD search field and segmented toggle, and the
+   terms as list rows in panels. DESIGN.md §5.4/§5.6. HUD tokens from app/globals.css only. */
+
+.cdx { max-width: 60rem; margin-inline: auto; }
+
+/* ---------- header frame ---------- */
+.cdx-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem 2rem;
+  padding: 1.5rem 1.5rem 1.25rem;
+  border: 1px solid var(--line-2);
+  background-color: var(--hull);
+}
+.cdx-micro { position: absolute; top: 0.5rem; right: 0.75rem; }
+.cdx-id { display: grid; gap: 0.375rem; min-width: 0; }
+.cdx-kicker {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-hud);
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.cdx-title {
+  margin: 0;
+  font-family: var(--font-wide);
+  font-stretch: 118%;
+  font-weight: 300;
+  font-size: clamp(1.75rem, 3.4vw, 2.125rem);
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.cdx-intro { margin: 0.25rem 0 0; max-width: 62ch; font-size: 1rem; line-height: 1.55; color: var(--dim); }
+
+.cdx-readout {
+  align-self: end;
+  margin: 0;
+  display: grid;
+  justify-items: end;
+  line-height: 1;
+  color: var(--fg);
+}
+.cdx-readout .num { font-size: 2.75rem; font-weight: 400; color: var(--cyan); text-shadow: 0 0 14px var(--glow-2); }
+.cdx-readout-unit {
+  margin-top: 0.375rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-hud);
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* ---------- controls: HUD input + segmented toggle ---------- */
+.cdx-controls {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem 1rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line-2);
+}
+.cdx-field { flex: 1 1 16rem; min-width: 0; }
+.cdx-label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-hud);
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.cdx-input-wrap { position: relative; }
+.cdx-input-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  width: 1rem;
+  height: 1rem;
+  translate: 0 -50%;
+  color: var(--cyan);
+  pointer-events: none;
+}
+.cdx-input {
+  width: 100%;
+  height: 2.75rem;
+  padding: 0 0.875rem 0 2.375rem;
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  background: var(--void);
+  color: var(--fg);
+  font-size: 1rem;
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.cdx-input::placeholder { color: var(--dim); }
+.cdx-input::-webkit-search-cancel-button { display: none; }
+.cdx-input:hover { border-color: var(--cyan); }
+.cdx-input:focus { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan), 0 0 14px var(--glow-2); }
+
+.cdx-seg { display: inline-flex; border: 1px solid var(--edge); }
+.cdx-seg button {
+  min-height: 2.625rem;
+  padding: 0 1rem;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--dur-fast), color var(--dur-fast);
+}
+.cdx-seg button + button { border-left: 1px solid var(--edge); }
+.cdx-seg button:hover { background: var(--sel-fill); }
+.cdx-seg button[aria-pressed="true"] { background: var(--cyan); color: var(--on-cyan); box-shadow: 0 0 14px var(--glow-2); }
+
+/* ---------- live count + jump strip ---------- */
+.cdx-count { margin: 1rem 0 0; font-family: var(--font-mono); font-size: 0.8125rem; color: var(--dim); font-variant-numeric: tabular-nums; }
+.cdx-jump { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 0.75rem; }
+.cdx-jump a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  min-height: 2rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--line);
+  background: var(--hull);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--fg);
+  text-decoration: none;
+  transition: border-color var(--dur-fast), background-color var(--dur-fast), color var(--dur-fast);
+}
+.cdx-jump a:hover { border-color: var(--cyan); background: var(--sel-fill); color: var(--cyan); }
+
+.cdx-empty { margin-top: 1.5rem; border-style: dashed; border-color: var(--edge); }
+
+/* ---------- groups and rows ---------- */
+.cdx-group { margin-top: 2rem; }
+.cdx-group-h {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.625rem 0;
+  background: var(--void);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-hud);
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+/* A hairline runs from the label to the count. */
+.cdx-group-h::after { content: ""; order: 1; flex: 1; height: 1px; background: var(--line); }
+.cdx-group-n { order: 2; font-size: 0.8125rem; color: var(--dim); letter-spacing: 0; font-weight: 400; }
+
+.cdx-list { border: 1px solid var(--line); background: var(--hull); }
+.cdx-entry {
+  scroll-margin-top: calc(var(--header-h) + 3.25rem);
+  padding: 1.125rem 1.25rem 1.25rem;
+  outline: none;
+  transition: background-color var(--dur-fast);
+}
+.cdx-entry + .cdx-entry { border-top: 1px solid var(--line-2); }
+.cdx-entry[data-target] {
+  position: relative;
+  background: var(--sel-fill);
+  box-shadow: inset 2px 0 0 var(--cyan);
+}
+/* The linked term is the one thing to act on: corner ticks. */
+.cdx-entry[data-target]::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  --_c: var(--cyan);
+  --_s: 9px;
+  background:
+    linear-gradient(var(--_c), var(--_c)) top left / var(--_s) 1px no-repeat,
+    linear-gradient(var(--_c), var(--_c)) top left / 1px var(--_s) no-repeat,
+    linear-gradient(var(--_c), var(--_c)) top right / var(--_s) 1px no-repeat,
+    linear-gradient(var(--_c), var(--_c)) top right / 1px var(--_s) no-repeat,
+    linear-gradient(var(--_c), var(--_c)) bottom left / var(--_s) 1px no-repeat,
+    linear-gradient(var(--_c), var(--_c)) bottom left / 1px var(--_s) no-repeat,
+    linear-gradient(var(--_c), var(--_c)) bottom right / var(--_s) 1px no-repeat,
+    linear-gradient(var(--_c), var(--_c)) bottom right / 1px var(--_s) no-repeat;
+  filter: drop-shadow(0 0 3px var(--glow));
+}
+
+.cdx-entry-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
+.cdx-term {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: var(--fg);
+}
+.cdx-entry[data-target] .cdx-term { color: var(--cyan); }
+.cdx-cat { color: var(--dim); border-color: var(--edge); }
+.cdx-linked {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-hud);
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.cdx-aliases { margin: 0.25rem 0 0; font-size: var(--text-ui); color: var(--dim); }
+.cdx-short { margin: 0.75rem 0 0; max-width: 68ch; font-size: 1rem; line-height: 1.55; font-weight: 600; color: var(--ink); }
+.cdx-long { margin: 0.5rem 0 0; max-width: 68ch; font-size: 1rem; line-height: 1.6; color: var(--dim); }
+
+.cdx-meta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  margin: 0.875rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--line-2);
+  font-size: var(--text-ui);
+}
+.cdx-meta dt {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-hud);
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.cdx-meta dd { margin: 0; min-width: 0; }
+.cdx-chips { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.cdx-chip-link { min-height: 1.75rem; text-decoration: none; white-space: normal; transition: background-color var(--dur-fast); }
+.cdx-chip-link:hover { background: var(--sel-fill); }
+.cdx-link { color: var(--cyan); text-decoration: underline; text-underline-offset: 2px; }
+.cdx-link:hover { text-decoration-thickness: 2px; }
+
+@media (max-width: 560px) {
+  .cdx-head { grid-template-columns: minmax(0, 1fr); padding: 1.25rem 1rem 1rem; }
+  .cdx-readout { display: flex; align-items: baseline; gap: 0.5rem; }
+  .cdx-readout-unit { margin-top: 0; }
+  .cdx-readout .num { font-size: 2rem; }
+  .cdx-seg { width: 100%; }
+  .cdx-seg button { flex: 1; }
+  .cdx-entry { padding: 1rem; }
+  .cdx-meta { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+  .cdx-meta dd + dt { margin-top: 0.5rem; }
+}
+
+@media (forced-colors: active) {
+  .cdx-entry[data-target]::after { display: none; }
+  .cdx-entry[data-target] { outline: 2px solid CanvasText; }
+  .cdx-seg button[aria-pressed="true"] { border: 2px solid Highlight; }
+}

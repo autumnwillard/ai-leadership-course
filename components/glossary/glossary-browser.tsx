@@ -2,6 +2,7 @@
 
 import { useDeferredValue, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Search, X } from "lucide-react";
 import type { GlossaryBrowserData, GlossaryBrowserEntry as GlossaryEntry, GlossaryCategory, ResolvedLesson } from "@/lib/glossary";
 
@@ -20,8 +21,11 @@ export function GlossaryBrowser({
   entries,
   lessons,
   categories,
+  intro,
 }: GlossaryBrowserData & {
   categories: Record<GlossaryCategory, string>;
+  /** Server-rendered lead paragraph for the header. */
+  intro: ReactNode;
 }) {
   const [query, setQuery] = useState("");
   const [mode, setMode] = useState<Mode>("az");
@@ -64,60 +68,62 @@ export function GlossaryBrowser({
   }, [target]);
 
   return (
-    <div className="mt-8">
-      <div className="flex flex-wrap items-end gap-4">
-        <div className="min-w-0 flex-1 basis-64">
-          <label htmlFor="glossary-search" className="text-ui font-semibold">
-            Search terms
-          </label>
-          <div className="relative mt-1">
-            <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-fg-muted" />
-            <input
-              id="glossary-search"
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Term, alias or definition"
-              autoComplete="off"
-              aria-describedby="glossary-count"
-              className="h-10 w-full rounded-md border border-input bg-surface-1 pl-9 pr-3 text-body placeholder:text-fg-muted focus:border-signal [&::-webkit-search-cancel-button]:hidden"
-            />
+    <>
+      <header className="cdx-head hud-ticks hud-grid">
+        <span aria-hidden className="micro cdx-micro">
+          REF / CDX · {String(entries.length).padStart(3, "0")}
+        </span>
+        <div className="cdx-id">
+          <p className="cdx-kicker">Reference · Glossary</p>
+          <h1 className="cdx-title">Codex</h1>
+          <p className="cdx-intro">{intro}</p>
+        </div>
+        <p className="cdx-readout">
+          <span className="num">{entries.length}</span> <span className="cdx-readout-unit">terms</span>
+        </p>
+
+        <div className="cdx-controls">
+          <div className="cdx-field">
+            <label htmlFor="glossary-search" className="cdx-label">
+              Search terms
+            </label>
+            <div className="cdx-input-wrap">
+              <Search aria-hidden className="cdx-input-icon" />
+              <input
+                id="glossary-search"
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Term, alias or definition"
+                autoComplete="off"
+                aria-describedby="glossary-count"
+                className="cdx-input"
+              />
+            </div>
+          </div>
+          <div role="group" aria-label="Group terms" className="cdx-seg">
+            {(
+              [
+                ["az", "A–Z"],
+                ["category", "By category"],
+              ] as const
+            ).map(([m, label]) => (
+              <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}>
+                {label}
+              </button>
+            ))}
           </div>
         </div>
-        <div role="group" aria-label="Group terms" className="flex rounded-md border border-input p-0.5">
-          {(
-            [
-              ["az", "A–Z"],
-              ["category", "By category"],
-            ] as const
-          ).map(([m, label]) => (
-            <button
-              key={m}
-              type="button"
-              aria-pressed={mode === m}
-              onClick={() => setMode(m)}
-              className={`min-h-9 rounded-[3px] px-3 text-ui ${
-                mode === m ? "bg-primary font-semibold text-primary-foreground" : "text-fg-secondary hover:bg-surface-3 hover:text-foreground"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
+      </header>
 
-      <p id="glossary-count" aria-live="polite" className="mt-3 text-hud text-fg-secondary">
+      <p id="glossary-count" aria-live="polite" className="cdx-count">
         {q ? `${visible.length} of ${entries.length} terms match` : `${entries.length} terms`}
       </p>
 
       {groups.length > 1 && (
-        <nav aria-label="Jump to group" className="mt-4 flex flex-wrap gap-1">
+        <nav aria-label="Jump to group" className="cdx-jump">
           {groups.map((g) => (
-            <a
-              key={g.key}
-              href={`#${g.key}`}
-              className="flex min-h-8 min-w-8 items-center justify-center rounded-sm bg-surface-2 px-2 text-hud text-fg-secondary hover:bg-surface-3 hover:text-foreground"
-            >
+            <a key={g.key} href={`#${g.key}`}>
               {g.label}
             </a>
           ))}
@@ -125,26 +131,22 @@ export function GlossaryBrowser({
       )}
 
       {groups.length === 0 ? (
-        <div className="mt-8 rounded-md border border-dashed border-border-strong p-6">
+        <div className="hud-panel cdx-empty">
           <p className="text-body">No terms match “{query}”.</p>
-          <button
-            type="button"
-            onClick={() => setQuery("")}
-            className="mt-3 inline-flex min-h-8 items-center gap-1.5 rounded-md px-2 text-ui text-signal hover:bg-surface-3"
-          >
-            <X aria-hidden className="size-4" /> Clear search
+          <button type="button" onClick={() => setQuery("")} className="btn btn-quiet btn-sm mt-3">
+            <X aria-hidden /> Clear search
           </button>
         </div>
       ) : (
         groups.map((g) => (
-          <section key={g.key} aria-labelledby={g.key} className="mt-8">
-            <h2
-              id={g.key}
-              className="sticky top-(--header-h) z-10 -mx-2 border-b border-border bg-background px-2 py-2 font-mono text-hud text-fg-secondary"
-            >
-              {g.label}
+          <section key={g.key} aria-labelledby={g.key} className="cdx-group">
+            <h2 id={g.key} className="cdx-group-h">
+              <span>{g.label}</span>
+              <span aria-hidden className="num cdx-group-n">
+                {String(g.items.length).padStart(2, "0")}
+              </span>
             </h2>
-            <div className="mt-2 divide-y divide-border">
+            <div className="cdx-list">
               {g.items.map((e) => (
                 <GlossaryItem
                   key={e.id}
@@ -159,7 +161,7 @@ export function GlossaryBrowser({
           </section>
         ))
       )}
-    </div>
+    </>
   );
 }
 
@@ -184,51 +186,44 @@ function GlossaryItem({
       tabIndex={-1}
       aria-labelledby={`${e.id}-term`}
       data-target={active || undefined}
-      className="scroll-mt-[calc(var(--header-h)+3.5rem)] border-l-[3px] border-l-transparent py-5 pl-4 pr-2 outline-none data-target:border-l-signal data-target:bg-surface-1"
+      className="cdx-entry"
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h3 id={`${e.id}-term`} className="text-h3">
+      <div className="cdx-entry-top">
+        <h3 id={`${e.id}-term`} className="cdx-term">
           {e.term}
         </h3>
-        <span className="rounded-sm bg-surface-2 px-1.5 py-0.5 text-hud text-fg-secondary">{categoryLabel}</span>
+        <span className="chip cdx-cat">{categoryLabel}</span>
       </div>
       {active && (
-        <p className="mt-1 text-hud text-signal">
+        <p className="cdx-linked">
           <span aria-hidden>▸ </span>Linked term
         </p>
       )}
-      {e.aliases.length > 0 && (
-        <p className="mt-1 text-ui text-fg-secondary">
-          Also called: {e.aliases.join(", ")}
-        </p>
-      )}
-      <p className="mt-3 max-w-reading text-body font-semibold">{e.short}</p>
-      <p className="mt-2 max-w-reading text-body text-fg-secondary">{e.long}</p>
+      {e.aliases.length > 0 && <p className="cdx-aliases">Also called: {e.aliases.join(", ")}</p>}
+      <p className="cdx-short">{e.short}</p>
+      <p className="cdx-long">{e.long}</p>
       {(relatedTerms.length > 0 || lessonLinks.length > 0) && (
-        <dl className="mt-3 grid gap-x-3 gap-y-1 text-ui sm:grid-cols-[auto_1fr]">
+        <dl className="cdx-meta">
           {relatedTerms.length > 0 && (
             <>
-              <dt className="text-fg-secondary">Related</dt>
-              <dd>
-                {relatedTerms.map((r, i) => (
-                  <span key={r.id}>
-                    {i > 0 && ", "}
-                    <a href={`#${r.id}`} className="text-signal underline underline-offset-2 hover:decoration-2">
-                      {r.term}
-                    </a>
-                  </span>
+              <dt>Related</dt>
+              <dd className="cdx-chips">
+                {relatedTerms.map((r) => (
+                  <a key={r.id} href={`#${r.id}`} className="chip chip-signal cdx-chip-link">
+                    {r.term}
+                  </a>
                 ))}
               </dd>
             </>
           )}
           {lessonLinks.length > 0 && (
             <>
-              <dt className="text-fg-secondary">Taught in</dt>
+              <dt>Taught in</dt>
               <dd>
                 {lessonLinks.map((l, i) => (
                   <span key={l.href}>
                     {i > 0 && " · "}
-                    <Link href={l.href} className="text-signal underline underline-offset-2 hover:decoration-2">
+                    <Link href={l.href} className="cdx-link">
                       {l.label}
                     </Link>
                   </span>
