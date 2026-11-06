@@ -50,6 +50,67 @@ for (const theme of ["dark", "light"] as const) {
   }
 }
 
+for (const width of [1280, 1000]) {
+  test(`top bar is a single row at ${width}px`, async ({ page }) => {
+    test.slow();
+    await setup(page, "dark");
+    await page.setViewportSize({ width, height: 800 });
+    for (const path of PATHS) {
+      await page.goto(path);
+      const bar = page.getByRole("banner");
+      const brand = bar.getByRole("link", { name: "Starboard home" });
+      await expect(brand).toBeVisible(NAV);
+      await expect(bar.getByRole("button", { name: "Motion" })).toBeVisible();
+      if (path !== "/") await expect(bar.getByRole("link", { name: /^Back to/ })).toBeVisible();
+      // Every visible control sits on the brand's row, and the bar is one control tall.
+      const rows = await bar.evaluate((el) => {
+        const b = el.querySelector(".brand")!.getBoundingClientRect();
+        const mid = b.top + b.height / 2;
+        const off = [...el.querySelectorAll("a, button")]
+          .map((c) => c.getBoundingClientRect())
+          .filter((r) => r.width > 0 && r.height > 0)
+          .filter((r) => r.top > mid || r.bottom < mid).length;
+        return { off, height: el.getBoundingClientRect().height };
+      });
+      expect(rows.off, `${path}: controls off the brand's row`).toBe(0);
+      expect(rows.height, `${path}: bar height`).toBeLessThan(70);
+    }
+  });
+}
+
+test("Settings' Display switches and the top bar toggles stay in sync", async ({ page }) => {
+  await setup(page, "dark");
+  await page.goto("/settings");
+  const bar = page.getByRole("banner");
+  const main = page.locator("#main");
+  const day = main.getByRole("switch", { name: "Daylight" });
+  const sound = main.getByRole("switch", { name: "Sound" });
+  const motion = main.getByRole("switch", { name: "Motion" });
+
+  await expect(day).toHaveAttribute("aria-checked", "false", NAV);
+  await expect(sound).toHaveAttribute("aria-checked", "false");
+  await expect(motion).toHaveAttribute("aria-checked", "true");
+  await expect(sound).toHaveAccessibleDescription(/Off by default/);
+
+  // The first click can land before hydration under `next dev`; retry until it takes.
+  await expect(async () => {
+    if (!(await page.locator("html.light").count())) await day.click();
+    await expect(page.locator("html")).toHaveClass(/\blight\b/, { timeout: 2_000 });
+  }).toPass(NAV);
+  await expect(bar.getByRole("button", { name: "Daylight" })).toHaveAttribute("aria-pressed", "true");
+
+  await sound.click();
+  await expect(bar.getByRole("button", { name: "Sound" })).toHaveAttribute("aria-pressed", "true");
+
+  await bar.getByRole("button", { name: "Motion" }).click();
+  await expect(motion).toHaveAttribute("aria-checked", "false");
+  await expect(page.locator("html")).toHaveAttribute("data-motion", "off");
+
+  await motion.press("Space");
+  await expect(motion).toHaveAttribute("aria-checked", "true");
+  await expect(bar.getByRole("button", { name: "Motion" })).toHaveAttribute("aria-pressed", "true");
+});
+
 test("breadcrumbs name the route, and Back and Esc go one level up", async ({ page }) => {
   test.slow(); // several first compiles under `next dev`
   await setup(page, "dark");

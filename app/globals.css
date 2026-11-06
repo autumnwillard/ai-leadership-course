@@ -1113,7 +1113,7 @@
     padding: 0.375rem 1rem;
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap; /* one row from 760px up: crumbs truncate first, then the toggles compact */
     gap: 0.5rem 1rem;
   }
   .brand {
@@ -1127,18 +1127,22 @@
     text-shadow: 0 0 12px var(--glow-2);
     padding: 0.25rem 0;
     white-space: nowrap;
+    flex: none;
   }
   .brand:hover { color: var(--cyan); }
   .topbar-rail { flex: 1 1 60px; height: 14px; min-width: 24px; }
-  .crumbs { flex: 0 1 auto; min-width: 0; }
-  .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; font-size: 0.90625rem; color: var(--dim); white-space: nowrap; }
-  .crumbs li { flex: none; }
-  .crumbs li:last-child { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  /* Crumbs plus Back. The crumbs give way first: the current page ellipsizes, then (at mid widths) its ancestors too. */
+  .topbar-nav { display: flex; align-items: center; gap: 0.5rem 1rem; flex: 0 1 auto; min-width: 0; }
+  .topbar-nav > .btn { flex: none; }
+  .crumbs { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+  .crumbs ol { list-style: none; margin: 0; padding: 0.125rem 0; display: flex; font-size: 0.90625rem; color: var(--dim); white-space: nowrap; }
+  .crumbs li { flex: 0 0 auto; min-width: 3.25rem; overflow: hidden; text-overflow: ellipsis; padding: 0.125rem 0; text-wrap: nowrap; }
+  .crumbs li:last-child { flex: 0 1 auto; min-width: 4.5rem; }
   .crumbs li + li::before { content: "/" / ""; margin: 0 0.5625rem; color: var(--edge); }
   .crumbs [aria-current] { color: var(--fg); font-weight: 700; }
-  .crumbs a { color: var(--dim); text-decoration: none; }
+  .crumbs a { color: var(--dim); text-decoration: none; outline-offset: -2px; }
   .crumbs a:hover { color: var(--cyan); text-decoration: underline; }
-  .topbar-r { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-left: auto; }
+  .topbar-r { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; flex: none; }
   .topbar-icon {
     display: inline-flex;
     align-items: center;
@@ -1151,19 +1155,57 @@
   .topbar-icon:hover { color: var(--cyan); border-color: var(--edge); }
   .due-link { text-decoration: none; min-height: 2.25rem; }
   .due-link:hover { background: color-mix(in oklab, var(--amber) 12%, transparent); }
+  /* Toggle glyphs only show on narrow screens, where they replace the word (which stays as the name). */
+  .tog-ic { display: none; width: 16px; height: 16px; flex: none; }
+  .topbar .tog-label { white-space: nowrap; }
 
-  @media (max-width: 47.5rem) {
-    .topbar-rail { display: none; }
-    .crumbs { order: 3; flex-basis: 100%; }
-    .crumbs:has(li:only-child) { display: none; }
+  /* Mid widths: the toggles drop their switch glyph and show "on" as a solid cyan fill. */
+  @media (max-width: 75rem) {
+    .topbar-in { column-gap: 0.75rem; }
     .topbar-r { gap: 0.375rem; }
+    .topbar .tog { padding: 0.25rem 0.5rem; letter-spacing: 0.02em; }
+    .topbar .tog .sw { display: none; }
+    .crumbs li:not(:last-child) { flex-shrink: 3; }
+    .brand { letter-spacing: 0.24em; }
+    .topbar .tog[aria-pressed="true"] { background: var(--cyan); color: var(--on-cyan); border-color: var(--cyan); }
   }
-  @media (max-width: 35rem) {
-    .brand { font-size: 1rem; letter-spacing: 0.24em; }
-    .tog { min-height: 2.25rem; padding: 0.25rem 0.5rem; font-size: 0.8125rem; letter-spacing: 0.02em; }
-    .tog .sw { display: none; }
-    .tog[aria-pressed="true"] { background: var(--cyan); color: var(--on-cyan); border-color: var(--cyan); }
+  @media (max-width: 64rem) {
+    .topbar-rail { display: none; }
+  }
+  /* Under 760px: two rows. Brand and controls on top, crumbs and Back below (hidden on home). */
+  @media (max-width: 47.5rem) {
+    .topbar-in { flex-wrap: wrap; }
+    .topbar-rail { display: none; }
+    .topbar-nav { order: 3; flex: 1 1 100%; justify-content: space-between; }
+    .topbar-nav:has(li:only-child) { display: none; }
     .back-kbd { display: none; }
+  }
+  /* Under 560px: icon-only toggles (the word stays as the accessible name) and a shorter due chip. */
+  @media (max-width: 35rem) {
+    .topbar-in { column-gap: 0.5rem; padding-inline: 0.75rem; }
+    .brand { font-size: 1rem; letter-spacing: 0.2em; }
+    .topbar-r { gap: 0.25rem; }
+    .crumbs ol { font-size: 0.84375rem; }
+    .crumbs li { min-width: 2.75rem; }
+    .crumbs li + li::before { margin: 0 0.375rem; }
+    .topbar .tog { width: 2.25rem; justify-content: center; padding: 0; }
+    .topbar .tog-ic { display: block; }
+    .topbar .tog-label,
+    .due-word {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .topbar .tog { position: relative; }
+    .due-link { position: relative; }
+  }
+  @media (max-width: 25rem) {
+    .brand { font-size: 0.875rem; letter-spacing: 0.14em; }
+    .topbar .tog, .topbar-icon { width: 2rem; }
+    .due-link { padding-inline: 0.375rem; }
   }
 }
 
