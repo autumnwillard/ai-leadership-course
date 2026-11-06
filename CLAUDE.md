@@ -13,7 +13,7 @@ Teaches PMs and EMs to *use* AI, judge it, and lead adoption — not to build mo
 - Schema change: edit `lib/db/schema.ts`, then `npm run db:generate`. Never edit an existing migration.
 
 ## Checks before you call work done
-`npm run typecheck`, `npm run lint`, `npm test` (vitest, unit), `npm run test:e2e` (Playwright + axe, WCAG 2.2 AA, both themes). New pages go into the smoke list; new UI gets keyboard and axe coverage. Look at screenshots in both themes for visual work.
+`npm run typecheck`, `npm run lint`, `npm test` (vitest, unit), `npm run test:e2e` (Playwright + axe, WCAG 2.2 AA; the app is dark only). New pages go into the smoke list; new UI gets keyboard and axe coverage. Look at screenshots for visual work.
 
 ## Parallel agents
 - Work in a worktree on your own branch; the coordinator merges. Commit with the `Co-Authored-By` trailer.

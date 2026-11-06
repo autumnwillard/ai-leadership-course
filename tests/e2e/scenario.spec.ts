@@ -80,11 +80,8 @@ async function expectNode(scenario: Locator, title: string) {
   await expect(scenario.getByRole("heading", { name: title, exact: true })).toBeFocused();
 }
 
-test("the J3 scenario plays to two endings by keyboard, resumes after reload, and passes axe in both themes", async ({ page }) => {
+test("the J3 scenario plays to two endings by keyboard, resumes after reload, and passes axe", async ({ page }) => {
   const errors = collectErrors(page);
-  await page.addInitScript(() => {
-    if (!localStorage.getItem("theme")) localStorage.setItem("theme", "dark");
-  });
   await page.goto(LESSON);
   const scenario = page.getByRole("region", { name: "The support auto-reply pitch" });
   await revealUntil(page, scenario);
@@ -155,15 +152,13 @@ test("the J3 scenario plays to two endings by keyboard, resumes after reload, an
   await expect(resumed.getByText("You matched the expert on 0 of 2 decisions.")).toBeVisible();
   if (SHOTS) await resumed.screenshot({ path: `${SHOTS}/scenario-bad-dark.png` });
 
-  // Light theme: the finished state is restored on reload.
-  await page.evaluate(() => localStorage.setItem("theme", "light"));
+  // The finished state is restored on reload.
   await page.reload();
-  await expect(page.locator("html")).toHaveClass(/light/);
-  const light = page.getByRole("region", { name: "The support auto-reply pitch" });
-  await expect(light.getByText("Bad ending")).toBeVisible(NAV);
-  await light.getByRole("button", { name: "Show the expert path" }).click();
+  const reloaded = page.getByRole("region", { name: "The support auto-reply pitch" });
+  await expect(reloaded.getByText("Bad ending")).toBeVisible(NAV);
+  await reloaded.getByRole("button", { name: "Show the expert path" }).click();
   await expectNoAxeViolations(page);
-  if (SHOTS) await light.screenshot({ path: `${SHOTS}/scenario-bad-light.png` });
+  if (SHOTS) await reloaded.screenshot({ path: `${SHOTS}/scenario-bad-expert.png` });
 
   // Each finished run recorded one attempt per objective, graded by the rule in lib/scenarios.ts.
   const db = createClient({ url: "file:data/test.db" });
@@ -176,33 +171,30 @@ test("the J3 scenario plays to two endings by keyboard, resumes after reload, an
   expect(errors).toEqual([]);
 });
 
-for (const theme of ["dark", "light"] as const) {
-  test(`Trap, Compare and setup code render accessibly (${theme})`, async ({ page }) => {
-    const errors = collectErrors(page);
-    await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
+test("Trap, Compare and setup code render accessibly", async ({ page }) => {
+  const errors = collectErrors(page);
 
-    // <Compare> in U1.2.
-    await page.goto("/m/u1-agent-craft/02-goal-a-way-to-check-it");
-    const compare = page.getByRole("group", { name: "The same ask, two ways" });
-    await revealUntil(page, compare);
-    await expect(compare.getByRole("region", { name: "One-line ask" })).toContainText("Summarize the customer feedback");
-    await expect(compare.getByRole("region", { name: "With a brief" })).toContainText("Stronger");
-    await expect(compare.getByRole("region", { name: "One-line ask" })).toContainText("Weaker");
-    await expectNoAxeViolations(page);
-    if (SHOTS) await compare.screenshot({ path: `${SHOTS}/compare-${theme}.png` });
+  // <Compare> in U1.2.
+  await page.goto("/m/u1-agent-craft/02-goal-a-way-to-check-it");
+  const compare = page.getByRole("group", { name: "The same ask, two ways" });
+  await revealUntil(page, compare);
+  await expect(compare.getByRole("region", { name: "One-line ask" })).toContainText("Summarize the customer feedback");
+  await expect(compare.getByRole("region", { name: "With a brief" })).toContainText("Stronger");
+  await expect(compare.getByRole("region", { name: "One-line ask" })).toContainText("Weaker");
+  await expectNoAxeViolations(page);
+  if (SHOTS) await compare.screenshot({ path: `${SHOTS}/compare.png` });
 
-    // <Trap> and code in `setup` in U1.6.
-    await page.goto("/m/u1-agent-craft/06-review-output-fast");
-    const lab = page.getByRole("region", { name: "Review output fast", exact: true });
-    await revealUntil(page, lab);
-    await expect(lab.locator("code", { hasText: "! bash setup.sh" })).toBeVisible();
-    const traps = lab.locator("li", { hasText: "Planted trap" });
-    await expect(traps).toHaveCount(4);
-    await expect(traps.first()).toContainText('"Verified ✅" with no evidence.');
-    await expect(lab.locator("li", { hasText: "The noise." })).not.toContainText("Planted trap");
-    await expectNoAxeViolations(page);
-    if (SHOTS) await lab.screenshot({ path: `${SHOTS}/trap-setup-${theme}.png` });
+  // <Trap> and code in `setup` in U1.6.
+  await page.goto("/m/u1-agent-craft/06-review-output-fast");
+  const lab = page.getByRole("region", { name: "Review output fast", exact: true });
+  await revealUntil(page, lab);
+  await expect(lab.locator("code", { hasText: "! bash setup.sh" })).toBeVisible();
+  const traps = lab.locator("li", { hasText: "Planted trap" });
+  await expect(traps).toHaveCount(4);
+  await expect(traps.first()).toContainText('"Verified ✅" with no evidence.');
+  await expect(lab.locator("li", { hasText: "The noise." })).not.toContainText("Planted trap");
+  await expectNoAxeViolations(page);
+  if (SHOTS) await lab.screenshot({ path: `${SHOTS}/trap-setup.png` });
 
-    expect(errors).toEqual([]);
-  });
-}
+  expect(errors).toEqual([]);
+});

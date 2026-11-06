@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 // U1 lessons 2–6: step through every lesson, answer every check, and run axe
-// with every step revealed, in both themes.
+// with every step revealed.
 const LESSONS = [
   "02-goal-a-way-to-check-it",
   "03-context-that-persists",
@@ -31,15 +31,9 @@ function collectErrors(page: Page) {
 }
 
 for (const slug of LESSONS) {
-  test(`U1 ${slug}: step through, answer checks, axe in both themes`, async ({ page }) => {
-    test.setTimeout(120_000); // every step, every check, and axe twice
+  test(`U1 ${slug}: step through, answer checks, axe`, async ({ page }) => {
+    test.setTimeout(120_000); // every step, every check, and axe
     const errors = collectErrors(page);
-    await page.addInitScript(() => {
-      // Light on the second visit, so one test covers both themes.
-      const visits = Number(sessionStorage.getItem("visits") ?? "0") + 1;
-      sessionStorage.setItem("visits", String(visits));
-      localStorage.setItem("theme", visits === 1 ? "dark" : "light");
-    });
 
     const path = `/m/u1-agent-craft/${slug}`;
     const res = await page.goto(path);
@@ -81,14 +75,7 @@ for (const slug of LESSONS) {
     await saved;
     await expect(page.getByText("Lesson complete")).toBeVisible();
     await expectNoAxeViolations(page);
-    if (SHOTS) await page.screenshot({ path: `${SHOTS}/u1-${slug}-dark.png`, fullPage: true });
-
-    // Completed lessons render every step on load: check the light theme too.
-    await page.reload({ waitUntil: "domcontentloaded" });
-    await expect(page.getByText("Lesson complete")).toBeVisible();
-    await expect(page.locator("html")).toHaveClass(/light/);
-    await expectNoAxeViolations(page);
-    if (SHOTS) await page.screenshot({ path: `${SHOTS}/u1-${slug}-light.png`, fullPage: true });
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/u1-${slug}.png`, fullPage: true });
 
     expect(errors).toEqual([]);
   });

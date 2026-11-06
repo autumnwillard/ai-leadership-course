@@ -135,11 +135,11 @@ Detail, including wireframes: [`ui.md`](docs/research/ui.md).
 - **Lesson (`/m/[module]/[lesson]`):** stepped reveal, sticky progress.
 - **Quiz:** module scenario quiz and results.
 - **Review (`/review`):** the flashcard queue.
-- **Glossary**, **Progress** and **Settings** (theme, export/import).
+- **Glossary**, **Progress** and **Settings** (sound, motion, export/import).
 - **Labs index (`/labs`):** all agent labs, filterable by where (chat/terminal), model tier and effort.
 
 **Principles:**
-- Calm, readable typography and light/dark themes.
+- Calm, readable typography on a single dark theme.
 - Diagrams and visuals wherever they clarify.
 - Glossary terms as hover popovers.
 - ⌘K search and keyboard-first quizzes.
@@ -153,7 +153,7 @@ Versions as of 2026-11-04; detail in [`ui.md` §3](docs/research/ui.md).
 |---|---|
 | Framework | Next.js 16 (App Router, Turbopack), React 19, TypeScript |
 | Content | MDX files in `content/` via `@next/mdx`. Frontmatter is validated with Zod by a server-only loader, and interactive components are registered globally. |
-| Styling / UI | Tailwind CSS v4, shadcn/ui, lucide-react, next-themes |
+| Styling / UI | Tailwind CSS v4, shadcn/ui, lucide-react |
 | Visuals | Motion (animation), React Flow (interactive diagrams), D3/Recharts (charts), Mermaid (quick text diagrams) |
 | Persistence | SQLite via Drizzle + libSQL (`data/course.db`, gitignored), behind a `ProgressStore` interface |
 | Spaced repetition | ts-fsrs |

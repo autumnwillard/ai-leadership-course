@@ -5,14 +5,14 @@ import "./settings.css";
 
 export const metadata: Metadata = { title: "Settings" };
 
-/** Settings (DESIGN.md §5.6): Display (the top bar's Daylight, Sound, Motion), keys, progress. */
+/** Settings (DESIGN.md §5.6): Display (the top bar's Sound and Motion), keys, progress. */
 export default function SettingsPage() {
   return (
     <div className="set">
       <header className="set-head">
         <p className="set-kicker">Ship systems</p>
         <h1 className="set-title">Settings</h1>
-        <p className="set-lede">How Starboard looks, sounds and moves on this device. The same switches sit in the top bar.</p>
+        <p className="set-lede">How Starboard sounds and moves on this device. The same switches sit in the top bar.</p>
       </header>
 
       <Panel label="Display" meta="Saved in this browser">

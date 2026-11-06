@@ -29,11 +29,8 @@ const quiz = parse(readFileSync("content/modules/u1-agent-craft/quiz.yaml", "utf
 const NAV = { timeout: 60_000 };
 test.describe.configure({ timeout: 300_000 });
 
-async function setTheme(page: Page, theme: "dark" | "light") {
-  await page.addInitScript((t) => {
-    localStorage.setItem("theme", t);
-    sessionStorage.setItem("sb-boot", "1"); // the home boot sequence has its own spec
-  }, theme);
+async function skipBoot(page: Page) {
+  await page.addInitScript(() => sessionStorage.setItem("sb-boot", "1")); // the home boot sequence has its own spec
 }
 
 async function expectNoAxeViolations(page: Page) {
@@ -74,7 +71,7 @@ async function answer(page: Page, q: Q, correct: boolean) {
 }
 
 /** Takes the whole U1 quiz, missing only the first question. */
-async function takeQuiz(page: Page, theme: string) {
+async function takeQuiz(page: Page) {
   await page.goto("/m/u1-agent-craft/quiz");
   await page.getByRole("button", { name: /(Start|Retake) quiz/ }).click(NAV);
   await expect(page.getByRole("heading", { name: "Question 1 of 10" })).toBeFocused();
@@ -88,7 +85,7 @@ async function takeQuiz(page: Page, theme: string) {
     await expect(feedback).toBeFocused();
     if (i === 0 || q.type === "rank" || q.type === "multi") {
       await expectNoAxeViolations(page);
-      if (SHOTS) await page.screenshot({ path: `${SHOTS}/quiz-${q.type}-${i + 1}-${theme}.png`, fullPage: true });
+      if (SHOTS) await page.screenshot({ path: `${SHOTS}/quiz-${q.type}-${i + 1}.png`, fullPage: true });
     }
     await page.getByRole("button", { name: i === 9 ? "See results" : "Next question" }).click();
   }
@@ -102,11 +99,11 @@ async function takeQuiz(page: Page, theme: string) {
   // Mastery comes from the server after the last answer.
   await expect(page.getByRole("row", { name: /u1\.brief/ })).toContainText("Proficient", NAV);
   await expectNoAxeViolations(page);
-  if (SHOTS) await page.screenshot({ path: `${SHOTS}/quiz-results-${theme}.png`, fullPage: true });
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/quiz-results.png`, fullPage: true });
 }
 
 test("a check answer is restored after reload, and can be retried", async ({ page }) => {
-  await setTheme(page, "dark");
+  await skipBoot(page);
   await page.goto(LESSON);
   const check = page.locator("fieldset", { hasText: "ignores a rule from your first message" });
   const cont = page.getByRole("button", { name: /^Continue/ });
@@ -142,7 +139,7 @@ test("a check answer is restored after reload, and can be retried", async ({ pag
 });
 
 test("the module quiz runs end to end, and mastery shows on the module page and dashboard", async ({ page }) => {
-  await setTheme(page, "dark");
+  await skipBoot(page);
   await page.goto("/m/u1-agent-craft");
   await expect(page.getByRole("listitem").filter({ hasText: "u1.brief" })).toContainText("Not started", NAV);
   await page.getByRole("link", { name: /Module quiz/ }).click();
@@ -150,7 +147,7 @@ test("the module quiz runs end to end, and mastery shows on the module page and 
   await expectNoAxeViolations(page);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/quiz-intro-dark.png`, fullPage: true });
 
-  await takeQuiz(page, "dark");
+  await takeQuiz(page);
   await expect(page.getByRole("row", { name: /u1\.brief/ })).toContainText("Not started → Proficient");
 
   await page.getByRole("link", { name: "Back to module" }).click();
@@ -168,20 +165,4 @@ test("the module quiz runs end to end, and mastery shows on the module page and 
   await expect(page.locator("#deck").getByRole("heading", { name: /mastery/ })).toBeVisible();
   await expectNoAxeViolations(page);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/dashboard-mastery-dark.png`, fullPage: true });
-});
-
-test("the quiz, its feedback and results pass axe in light theme", async ({ page }) => {
-  await setTheme(page, "light");
-  await page.goto("/m/u1-agent-craft/quiz");
-  await expect(page.getByText("Last result")).toBeVisible(NAV);
-  await expectNoAxeViolations(page);
-  if (SHOTS) await page.screenshot({ path: `${SHOTS}/quiz-intro-light.png`, fullPage: true });
-  await takeQuiz(page, "light");
-
-  await page.goto("/m/u1-agent-craft");
-  await expectNoAxeViolations(page);
-  if (SHOTS) await page.screenshot({ path: `${SHOTS}/module-mastery-light.png`, fullPage: true });
-  await page.goto("/");
-  await expectNoAxeViolations(page);
-  if (SHOTS) await page.screenshot({ path: `${SHOTS}/dashboard-mastery-light.png`, fullPage: true });
 });

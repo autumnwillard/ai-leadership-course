@@ -127,7 +127,6 @@ main:has(> .map) { max-width: var(--container-stage); }
 .m-ring[data-level="m"] .ring-b,
 .m-ring[data-level="l"] .ring-b,
 .m-ring[data-level="l"] .ring-m { opacity: 0.4; }
-:root.light .m-ring .glw { filter: none; }
 @media (prefers-reduced-motion: reduce) { .m-ring .swap { animation: none; } }
 :root[data-motion="off"] .m-ring .swap { animation: none; }
 

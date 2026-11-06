@@ -36,6 +36,6 @@ Lessons without an `.mdx` file show as "Not written yet."
 ```sh
 npm run typecheck
 npm run lint
-npm run test:e2e   # Playwright: every page in both themes, axe (WCAG 2.2 AA), and a full lesson flow
+npm run test:e2e   # Playwright: every page, axe (WCAG 2.2 AA), and a full lesson flow
 npm run db:generate  # after changing lib/db/schema.ts
 ```
