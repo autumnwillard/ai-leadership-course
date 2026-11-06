@@ -1,52 +1,183 @@
-import { Suspense } from "react";
+import { Suspense, cache } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getAllLabs } from "@/lib/content";
-import { getCompletedLabIds } from "@/lib/progress";
-import { CircleCheck } from "lucide-react";
+import { getAllLabs, lessonKey } from "@/lib/content";
+import { getLabOutcomes, getLessonProgressMap } from "@/lib/progress";
 import { LabTag } from "@/components/course/lab-tag";
+import { HudFrame, TickRail } from "@/components/ui/panel";
+import { Icon } from "@/components/ui/icon";
+import "./labs.css";
 
 export const metadata: Metadata = { title: "Agent labs" };
 
+type Labs = Awaited<ReturnType<typeof getAllLabs>>;
+type Groups = ReturnType<typeof byModule>;
+type Outcome = "worked" | "partly" | "failed" | "skipped";
+type LabState = "done" | "started" | "ahead";
+/** Per lab id: its state and, once reflected on, the latest check-back outcome. */
+type Progress = Map<string, { state: LabState; outcome?: Outcome }>;
+
+const OUTCOME: Record<Outcome, string> = {
+  worked: "It worked",
+  partly: "Partly",
+  failed: "It went sideways",
+  skipped: "Skipped",
+};
+
+const STATE: Record<LabState, string> = { done: "Done", started: "In progress", ahead: "Not started" };
+
+/** One read of reflections and lesson progress per request, shared by the header and the list. */
+const labProgress = cache(async (labs: Labs): Promise<Progress> => {
+  const [outcomes, lessons] = await Promise.all([getLabOutcomes(), getLessonProgressMap()]);
+  return new Map(
+    labs.map(({ module, lesson, lab }) => {
+      const outcome = outcomes.get(lab.id);
+      const started = lessons[lessonKey(module.id, lesson.slug)];
+      const state: LabState = outcome ? "done" : started ? "started" : "ahead";
+      return [lab.id, { state, outcome }];
+    }),
+  );
+});
+
+/** Labs grouped by module, in course order. */
+function byModule(labs: Labs) {
+  const groups: { module: Labs[number]["module"]; items: Labs }[] = [];
+  for (const l of labs) {
+    const g = groups.at(-1);
+    if (g?.module.id === l.module.id) g.items.push(l);
+    else groups.push({ module: l.module, items: [l] });
+  }
+  return groups;
+}
+
 export default async function LabsPage() {
   const labs = await getAllLabs();
+  const groups = byModule(labs);
+  const minutes = labs.reduce((s, l) => s + l.lab.minutes, 0);
   return (
-    <div className="mx-auto max-w-3xl">
-      <p className="text-hud text-ion">Lab index</p>
-      <h1 className="mt-1 text-h1">Agent labs</h1>
-      <p className="mt-2 text-fg-secondary">
-        {labs.length} hands-on labs you run in your own agent. Each lab card says where to run it, and calls out
-        model tier and effort only when they matter.
-      </p>
-      <Suspense fallback={<div aria-hidden className="chamfer mt-8" style={{ height: `${labs.length * 3}rem` }} />}>
-        <LabListWithProgress labs={labs} />
+    <div className="labs">
+      <HudFrame grid className="labs-head">
+        <span aria-hidden className="micro labs-micro">
+          Lab index // {labs.length}
+        </span>
+        <div className="labs-id">
+          <h1 className="labs-title">Agent labs</h1>
+          <p className="labs-summary">
+            Hands-on labs you run in your own agent. Each one says where to run it, and calls out model tier and
+            effort only when they matter.
+          </p>
+          <ul className="labs-stats">
+            <li>
+              <span className="num">{labs.length}</span> labs
+            </li>
+            <li>
+              <span className="num">{groups.length}</span> modules
+            </li>
+            <li>
+              <span className="num">~{Math.round(minutes / 6) / 10} h</span>
+            </li>
+          </ul>
+        </div>
+        <div className="labs-prog">
+          <Suspense fallback={<TickRail lit={0} className="labs-rail" />}>
+            <HeaderProgress labs={labs} />
+          </Suspense>
+        </div>
+      </HudFrame>
+
+      <Suspense fallback={<LabGroups groups={groups} />}>
+        <LabGroupsWithProgress labs={labs} groups={groups} />
       </Suspense>
     </div>
   );
 }
 
-async function LabListWithProgress({ labs }: { labs: Awaited<ReturnType<typeof getAllLabs>> }) {
-  return <LabList labs={labs} done={await getCompletedLabIds()} />;
+async function HeaderProgress({ labs }: { labs: Labs }) {
+  const progress = await labProgress(labs);
+  const done = [...progress.values()].filter((p) => p.state === "done").length;
+  return (
+    <>
+      <TickRail lit={labs.length ? done / labs.length : 0} className="labs-rail" />
+      <p className="labs-progress">
+        <span className="num">
+          {done}/{labs.length}
+        </span>{" "}
+        labs done
+      </p>
+    </>
+  );
 }
 
-function LabList({ labs, done }: { labs: Awaited<ReturnType<typeof getAllLabs>>; done: Set<string> }) {
+async function LabGroupsWithProgress({ labs, groups }: { labs: Labs; groups: Groups }) {
+  return <LabGroups groups={groups} progress={await labProgress(labs)} />;
+}
+
+function LabGroups({ groups, progress }: { groups: Groups; progress?: Progress }) {
   return (
-    <ul className="chamfer mt-8 divide-y divide-border">
-      {labs.map(({ module, lesson, lab }) => (
-        <li key={lab.id}>
-          <Link href={`/m/${module.id}/${lesson.slug}`} className="flex min-h-12 flex-wrap items-center gap-3 px-4 py-3 hover:bg-surface-3">
-            <span className="w-8 font-mono text-ui text-fg-secondary">{module.code}</span>
-            <span className="flex-1 font-medium">{lab.title}</span>
-            <LabTag where={lab.where} />
-            <span className="w-16 text-right text-hud text-fg-secondary">~{lab.minutes} min</span>
-            {done.has(lab.id) && (
-              <span className="flex items-center gap-1 text-ui font-semibold text-success">
-                <CircleCheck aria-hidden className="size-4" /> Done
-              </span>
-            )}
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <div className="labs-groups">
+      {groups.map(({ module, items }) => {
+        const done = progress && items.filter((l) => progress.get(l.lab.id)?.state === "done").length;
+        return (
+          <section key={module.id} className="hud-panel labs-group" aria-labelledby={`labs-${module.id}`}>
+            <div className="labs-group-head">
+              <h2 id={`labs-${module.id}`} className="hud-title labs-group-t">
+                <span className="num">{module.code}</span> {module.title}
+              </h2>
+              {done !== undefined && (
+                <span className="labs-group-meta">
+                  <span className="num">
+                    {done}/{items.length}
+                  </span>{" "}
+                  done
+                </span>
+              )}
+            </div>
+            <ol className="labs-rows">
+              {items.map(({ lesson, lab }) => {
+                const p = progress?.get(lab.id);
+                return (
+                  <li key={lab.id}>
+                    <Link href={`/m/${module.id}/${lesson.slug}`} className="labs-row" data-state={p?.state}>
+                      <span aria-hidden className="labs-dia" />
+                      <span className="num labs-code">
+                        {module.code}.{module.lessons.indexOf(lesson) + 1}
+                      </span>
+                      <span className="labs-body">
+                        <span className="labs-t">{lab.title}</span>
+                        <span className="labs-meta">
+                          <LabTag where={lab.where} />
+                          <span className="num labs-min">~{lab.minutes} min</span>
+                        </span>
+                      </span>
+                      <span className="labs-st">
+                        {p && (
+                          <span className="labs-state">
+                            {p.state === "done" ? (
+                              <Icon name="ok" className="size-3.5" />
+                            ) : (
+                              <span
+                                aria-hidden
+                                className={`glyph size-3.5 ${p.state === "started" ? "glyph-circle-dot" : "glyph-circle"}`}
+                              />
+                            )}
+                            {STATE[p.state]}
+                          </span>
+                        )}
+                        {p?.outcome && (
+                          <span className="labs-out" data-outcome={p.outcome}>
+                            <span className="sr-only">Reflection: </span>
+                            {OUTCOME[p.outcome]}
+                          </span>
+                        )}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        );
+      })}
+    </div>
   );
 }
