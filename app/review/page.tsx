@@ -5,12 +5,13 @@ import { getMasteryMap } from "@/lib/progress";
 import { getReviewQueue, getReviewSummary } from "@/lib/review";
 import { formatDueIn } from "@/lib/srs";
 import { ReviewSession } from "@/components/review/review-session";
+import "@/components/review/review.css";
 
 export const metadata: Metadata = { title: "Review" };
 
 export default function ReviewPage() {
   return (
-    <Suspense fallback={<div aria-hidden className="mx-auto h-64 max-w-panel rounded-md bg-surface-1" />}>
+    <Suspense fallback={<div aria-hidden className="rv rv-card min-h-80" />}>
       <Review />
     </Suspense>
   );
