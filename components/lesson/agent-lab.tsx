@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Cpu, FlaskConical, Gauge, ListChecks, MonitorSmartphone, ShieldCheck, Timer, TriangleExclamationPoint } from "lucide-react";
 import { getAllLabs, getTiers, type LabMeta } from "@/lib/content";
 import { LabTag } from "@/components/course/lab-tag";
+import { labCommands } from "@/lib/lab-commands";
 import { CopyBlock } from "./copy-block";
 import { CheckBack } from "./check-back";
 import { InlineText } from "./inline-text";
@@ -50,7 +51,8 @@ export async function AgentLab({
   if (!entry) throw new Error(`<AgentLab id="${id}"> has no matching lab in any module.yaml`);
   const { lab, module } = entry;
   const tier = tiers[lab.tier];
-  const folderCmd = lab.folder ? `cd ${path.join(process.cwd(), "labs", lab.folder)} && claude` : undefined;
+  const cmds = lab.folder ? labCommands(path.join(process.cwd(), "labs"), lab.folder) : undefined;
+  const folderCmd = cmds?.start;
   const bars = EFFORT_BARS[lab.effort];
 
   return (
@@ -111,10 +113,25 @@ export async function AgentLab({
 
         {(folderCmd || setup) && (
           <LabSection n={1} title="Setup">
-            {folderCmd && <CopyBlock label="Setup · shell" text={folderCmd} shell />}
+            {cmds && (
+              <>
+                <CopyBlock label="Setup · shell" text={cmds.start} shell />
+                <p className="mt-2 max-w-[65ch] text-caption text-dim">
+                  The lab runs from a copy in <code className="font-code">~/starboard-labs</code>, which keeps your lab separate from the course files.
+                </p>
+              </>
+            )}
             {setup && (
               <div className="mt-2 max-w-[65ch] [&_code]:bg-plate [&_code]:px-1 [&_code]:font-code [&_code]:text-[0.9em]">
                 <InlineText>{setup}</InlineText>
+              </div>
+            )}
+            {cmds && (
+              <div className="mt-4">
+                <p className="mb-2 max-w-[65ch] text-caption text-dim">
+                  Start over: deletes your lab copy and copies a fresh one. This discards your changes to the lab copy.
+                </p>
+                <CopyBlock label="Start over · shell" text={cmds.reset} shell />
               </div>
             )}
           </LabSection>

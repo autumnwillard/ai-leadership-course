@@ -55,6 +55,8 @@ for (const slug of LESSONS) {
     const nChecks = await graded.count();
     expect(nChecks).toBeGreaterThanOrEqual(2);
     await expect(page.getByRole("region", { name: /Setup · shell/ })).toBeVisible();
+    await expect(page.getByRole("region", { name: /Setup · shell/ })).toContainText("~/starboard-labs/");
+    await expect(page.getByRole("region", { name: /Start over · shell/ })).toContainText("rm -rf ~/starboard-labs/");
 
     // Answer everything so axe also sees the feedback states.
     const predict = page.locator("fieldset", { has: page.getByRole("button", { name: "Lock in prediction" }) });
