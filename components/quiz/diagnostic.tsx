@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { DIAGNOSTIC, getCourse, getDiagnostic, type Diagnostic as DiagnosticData } from "@/lib/content";
 import { getDiagnosticResult } from "@/lib/progress";
 import { QuizRunner } from "./quiz-runner";
+import "./quiz.css";
 import type { ModuleInfo } from "./diagnostic-recommendation";
 
 /**
@@ -17,7 +18,7 @@ export async function Diagnostic() {
     .map((m) => ({ id: m.id, code: m.code, title: m.title }));
   return (
     <div className="not-prose my-8">
-      <Suspense fallback={<div aria-hidden className="h-72 rounded-md bg-surface-1" />}>
+      <Suspense fallback={<div aria-hidden className="qz-skeleton" />}>
         <DiagnosticWithProgress diagnostic={diagnostic} modules={modules} />
       </Suspense>
     </div>

@@ -1,28 +1,31 @@
 import type { RefObject } from "react";
 import Link from "next/link";
-import { ArrowRight, Flag, ListOrdered, SkipForward } from "lucide-react";
 import { recommendModules, startHere, type DiagnosticAnswer, type Recommendation } from "@/lib/diagnostic";
+import type { Level } from "@/lib/mastery";
+import { buttonClass } from "@/components/ui/button";
+import { Icon, type IconName } from "@/components/ui/icon";
+import { SummaryRing } from "@/components/ui/instruments";
 
 export type ModuleInfo = { id: string; code: string; title: string };
 
-const GROUPS: { id: Recommendation; title: string; blurb: string; Icon: typeof Flag }[] = [
+const GROUPS: { id: Recommendation; title: string; blurb: string; icon: IconName }[] = [
   {
     id: "prioritize",
     title: "Start with these",
     blurb: "You missed something here while sure, or missed half or more. These will pay off fastest.",
-    Icon: Flag,
+    icon: "flag",
   },
   {
     id: "planned",
     title: "Take as planned",
     blurb: "Mixed results, or right answers you guessed. Work through these in course order.",
-    Icon: ListOrdered,
+    icon: "go",
   },
   {
     id: "skip",
     title: "Suggested skips",
     blurb: "You got every question on these right without guessing. Skim the lesson titles; if one looks new, open it.",
-    Icon: SkipForward,
+    icon: "skip",
   },
 ];
 
@@ -35,6 +38,7 @@ export function DiagnosticRecommendation({
   answers,
   correct,
   total,
+  ring,
 }: {
   headingRef: RefObject<HTMLHeadingElement | null>;
   headingId: string;
@@ -43,6 +47,8 @@ export function DiagnosticRecommendation({
   answers: Record<string, DiagnosticAnswer>;
   correct: number;
   total: number;
+  /** One segment per question for the summary ring (4 = right, 0 = missed). */
+  ring: Level[];
 }) {
   const info = new Map(modules.map((m) => [m.id, m]));
   const readings = recommendModules(questions, answers, modules.map((m) => m.id));
@@ -51,57 +57,61 @@ export function DiagnosticRecommendation({
 
   return (
     <>
-      <div className="chamfer chamfer-lg p-6 sm:p-8">
-        <h2 id={headingId} ref={headingRef} tabIndex={-1} className="text-hud text-fg-secondary outline-none">
+      <div className="hud-panel hud-ticks">
+        <h2 id={headingId} ref={headingRef} tabIndex={-1} className="hud-title outline-none">
           Results
         </h2>
-        <p className="mt-3 text-prose">
-          You handled{" "}
-          <span className="readout text-h3">
-            {correct} of {total}
-          </span>{" "}
-          situations the way the course recommends. This doesn&apos;t count toward mastery; it only sets your
-          starting point.
-        </p>
-        {firstModule && (
-          <p className="mt-4 flex flex-wrap items-center gap-3">
-            <span className="text-hud text-signal">Start here</span>
-            <Link href={`/m/${firstModule.id}`} className="inline-flex items-center gap-1 font-semibold text-signal hover:underline">
-              {firstModule.code} {firstModule.title} <ArrowRight aria-hidden className="size-4" />
-            </Link>
-          </p>
-        )}
+        <div className="qz-score">
+          <div className="sumring">
+            <SummaryRing
+              levels={ring}
+              value={`${correct}/${total}`}
+              unit="handled well"
+              label={`${correct} of ${total} situations handled the way the course recommends`}
+            />
+          </div>
+          <div className="qz-score-r">
+            <p className="qz-lede">
+              You handled <b>{correct} of {total}</b> situations the way the course recommends.
+              This doesn&apos;t count toward mastery; it only sets your starting point.
+            </p>
+            {firstModule && (
+              <p className="qz-start">
+                <span className="lbl">Start here</span>
+                <Link href={`/m/${firstModule.id}`} className={buttonClass("primary", "md")}>
+                  {firstModule.code} {firstModule.title} <Icon name="go" />
+                </Link>
+              </p>
+            )}
+          </div>
+        </div>
       </div>
 
       {GROUPS.map((g) => {
         const rows = readings.filter((r) => r.recommendation === g.id);
         if (!rows.length) return null;
         return (
-          <div key={g.id} className="chamfer p-6">
-            <h3 className="flex items-center gap-2 border-b border-border pb-3 font-sans text-hud font-medium text-fg-secondary">
-              <g.Icon aria-hidden className="size-4" /> {g.title}
-              <span className="ml-auto font-mono tabular-nums">{rows.length}</span>
+          <div key={g.id} className="hud-panel qz-grp">
+            <h3 className="hud-title qz-grp-h">
+              <Icon name={g.icon} /> {g.title}
+              <span className="num">{rows.length}</span>
             </h3>
-            <p className="mt-3 text-ui text-fg-secondary">{g.blurb}</p>
-            <ul className="mt-3 divide-y divide-border">
+            <p className="blurb">{g.blurb}</p>
+            <ul className="qz-list qz-mods">
               {rows.map((r) => {
                 const m = info.get(r.moduleId);
                 if (!m) return null;
                 return (
-                  <li key={r.moduleId} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2.5 text-ui">
-                    <Link href={`/m/${m.id}`} className="flex-1 hover:underline">
-                      <span className="mr-2 font-mono text-signal">{m.code}</span> {m.title}
+                  <li key={r.moduleId}>
+                    <Link href={`/m/${m.id}`}>
+                      <span className="num">{m.code}</span> {m.title}
                     </Link>
-                    <span className="font-mono text-fg-secondary tabular-nums">
+                    <span className="sc">
                       {r.correct} / {r.total}
                       <span className="sr-only"> right</span>
                     </span>
-                    {r.confidentMiss && <span className="w-full text-caption text-fg-secondary sm:w-auto">Missed while sure</span>}
-                    {!r.confidentMiss && r.guessed > 0 && (
-                      <span className="w-full text-caption text-fg-secondary sm:w-auto">
-                        {r.guessed} right by guessing
-                      </span>
-                    )}
+                    {r.confidentMiss && <span className="chip">Missed while sure</span>}
+                    {!r.confidentMiss && r.guessed > 0 && <span className="chip">{r.guessed} right by guessing</span>}
                   </li>
                 );
               })}
@@ -110,7 +120,7 @@ export function DiagnosticRecommendation({
         );
       })}
 
-      <p className="text-ui text-fg-secondary">
+      <p className="qz-foot">
         Nothing is locked. The course map and dashboard show these suggestions until you retake the diagnostic.
       </p>
     </>

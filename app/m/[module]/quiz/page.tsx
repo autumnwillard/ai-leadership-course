@@ -1,9 +1,10 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import { getModule, getQuiz, getQuizModuleIds } from "@/lib/content";
 import { getMasteryMap, getQuizRuns } from "@/lib/progress";
 import { QuizRunner, type ObjectiveMastery } from "@/components/quiz/quiz-runner";
+import { HudFrame } from "@/components/ui/panel";
+import "@/components/quiz/quiz.css";
 
 type Params = PageProps<"/m/[module]/quiz">["params"];
 
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: { params: Params }) {
 
 export default function QuizPage({ params }: { params: Params }) {
   return (
-    <Suspense fallback={<div aria-hidden className="mx-auto h-96 max-w-panel rounded-md bg-surface-1" />}>
+    <Suspense fallback={<div aria-hidden className="qz-skeleton mx-auto max-w-panel" />}>
       <QuizContent params={params} />
     </Suspense>
   );
@@ -31,17 +32,16 @@ async function QuizContent({ params }: { params: Params }) {
 
   return (
     <div className="mx-auto max-w-panel">
-      <nav aria-label="Breadcrumb" className="text-hud text-fg-secondary">
-        <Link href={`/m/${m.id}`} className="hover:text-foreground">
-          {m.code} {m.title}
-        </Link>{" "}
-        · Module quiz
-      </nav>
-      <h1 className="mb-8 mt-3 text-h1">
-        <span className="mr-3 text-signal">{m.code}</span>
-        {quiz.title}
-      </h1>
-      <Suspense fallback={<div aria-hidden className="h-72 rounded-md bg-surface-1" />}>
+      <HudFrame grid className="qz-head">
+        <span aria-hidden className="micro qz-micro">
+          Quiz // {m.code}
+        </span>
+        <p className="qz-place">Module quiz · {m.title}</p>
+        <h1 className="qz-title">
+          <span className="num qz-code">{m.code}</span> {quiz.title}
+        </h1>
+      </HudFrame>
+      <Suspense fallback={<div aria-hidden className="qz-skeleton" />}>
         <QuizWithProgress moduleId={m.id} objectives={m.objectives} quiz={quiz} />
       </Suspense>
     </div>
