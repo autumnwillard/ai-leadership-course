@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
+import "./blocks.css";
 
-/** Console island (DESIGN §5.13): dark in both themes, labeled, one-click copy. */
+/** Console island (DESIGN §2.2): a dark HUD panel in both themes, labelled, one-click copy. */
 export function CopyBlock({ label, text, shell = false }: { label: string; text: string; shell?: boolean }) {
   const [copied, setCopied] = useState(false);
 
@@ -14,20 +15,16 @@ export function CopyBlock({ label, text, shell = false }: { label: string; text:
   }
 
   return (
-    <figure
-      className="console chamfer chamfer-tr my-3 [--chamfer-edge:var(--border)] [--chamfer-fill:var(--console-bg)]"
-      // .console paints a rectangular background; the chamfer pseudo-elements draw the shape instead.
-      style={{ backgroundColor: "transparent" }}
-    >
-      <figcaption className="flex min-h-9 items-center justify-between gap-4 border-b border-border pl-4 pr-1">
-        <span className="text-hud text-fg-secondary">{label}</span>
+    <figure className="console copyblock">
+      <figcaption>
+        <span className="cb-label">{label}</span>
         <button
           type="button"
           onClick={copy}
-          className={`flex min-h-8 items-center gap-1.5 rounded-md px-2.5 text-ui hover:bg-surface-3 ${copied ? "text-success" : "text-fg-secondary"}`}
+          className={`btn btn-quiet btn-sm ${copied ? "text-teal" : ""}`}
           aria-label={copied ? `${label} copied` : `Copy ${label}`}
         >
-          {copied ? <Check aria-hidden className="size-4" /> : <Copy aria-hidden className="size-4" />}
+          {copied ? <Check aria-hidden /> : <Copy aria-hidden />}
           {copied ? "Copied" : "Copy"}
         </button>
       </figcaption>
@@ -36,15 +33,15 @@ export function CopyBlock({ label, text, shell = false }: { label: string; text:
           tabIndex={0}
           role="region"
           aria-label={label}
-          className="scroll-region whitespace-pre p-4 font-mono text-sm leading-relaxed text-foreground"
+          className="scroll-region whitespace-pre p-4"
         >
-          <span aria-hidden className="select-none text-fg-muted">
+          <span aria-hidden className="select-none text-dim">
             ${" "}
           </span>
           {text}
         </pre>
       ) : (
-        <pre className="max-w-[80ch] whitespace-pre-wrap p-4 font-mono text-sm leading-relaxed text-foreground">
+        <pre className="max-w-[80ch] whitespace-pre-wrap p-4">
           {text}
         </pre>
       )}

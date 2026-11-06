@@ -1,12 +1,14 @@
 import type { ReactNode } from "react";
 import { Info, Lightbulb, TriangleExclamationPoint } from "lucide-react";
+import "./blocks.css";
 
 const KINDS = {
-  note: { bar: "border-info", fill: "bg-info-soft", Icon: Info, icon: "text-info" },
-  warn: { bar: "border-warning", fill: "bg-warning-soft", Icon: TriangleExclamationPoint, icon: "text-warning" },
-  key: { bar: "border-signal", fill: "bg-signal-soft", Icon: Lightbulb, icon: "text-signal" },
+  note: { cls: "callout-note", Icon: Info, word: "Note" },
+  warn: { cls: "callout-warn", Icon: TriangleExclamationPoint, word: "Watch for" },
+  key: { cls: "callout-key", Icon: Lightbulb, word: "Key idea" },
 };
 
+/** A HUD panel aside in the lesson column: icon plus title in the kind's colour (DESIGN §5.6). */
 export function Callout({
   title,
   kind = "note",
@@ -18,13 +20,11 @@ export function Callout({
 }) {
   const k = KINDS[kind];
   return (
-    <aside className={`not-prose my-6 rounded-r-md border-l-[3px] p-4 ${k.bar} ${k.fill}`}>
-      {title && (
-        <p className="mb-2 flex items-center gap-2 font-semibold">
-          <k.Icon aria-hidden className={`size-4 ${k.icon}`} /> {title}
-        </p>
-      )}
-      <div className="text-body leading-relaxed [&_code]:rounded-sm [&_code]:bg-surface-2 [&_code]:px-1 [&_code]:font-mono [&_code]:text-[0.9em] [&_li]:ml-5 [&_li]:list-disc [&_li+li]:mt-1 [&>p+p]:mt-2">
+    <aside className={`not-prose callout ${k.cls}`}>
+      <p className="callout-h">
+        <k.Icon aria-hidden /> {title ?? k.word}
+      </p>
+      <div className="text-body leading-relaxed text-ink [&_code]:bg-plate [&_code]:px-1 [&_code]:font-code [&_code]:text-[0.9em] [&_li]:ml-5 [&_li]:list-disc [&_li+li]:mt-1 [&>p+p]:mt-2">
         {children}
       </div>
     </aside>

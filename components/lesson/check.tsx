@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, useTransition } from "react";
-import { CircleCheck, CircleX, RotateCcw } from "lucide-react";
+import { CircleCheck, CircleX, Eye, RotateCcw } from "lucide-react";
 import { recordAttempt } from "@/app/actions";
 import { Button } from "@/components/ui/button";
 import { ConfidencePicker, confidenceLabel, type Confidence } from "./confidence";
 import { useSavedAnswer } from "./saved-answers";
+import "./blocks.css";
 
 type Props = {
   id: string;
@@ -24,7 +25,8 @@ type Props = {
 const LETTERS = "ABCDEFGH";
 
 /**
- * Check card (DESIGN §5.5). Graded checks ask for confidence; predictions don't.
+ * Check card (DESIGN §5.6): a fieldset with [A]–[D] option keys, a confidence segment, and
+ * feedback as icon plus word plus explanation. Graded checks ask for confidence; predictions don't.
  * A revisited lesson shows the latest saved answer; "Try again" records a new attempt.
  */
 export function Check({ id, question, options, answer, explain, why, objective, predict }: Props) {
@@ -76,33 +78,23 @@ export function Check({ id, question, options, answer, explain, why, objective, 
   }
 
   return (
-    <fieldset className="not-prose chamfer my-8 p-5 sm:p-6">
-      <div className="mb-3 flex items-center justify-between gap-4">
-        <span className="text-hud text-fg-secondary">{predict ? "Predict" : "Check"}</span>
-        {objective && <span className="text-hud text-fg-muted">Obj · {objective}</span>}
-      </div>
-      <legend className="sr-only">{question}</legend>
-      <p aria-hidden className="mb-4 text-prose font-semibold leading-snug">
-        {question}
-      </p>
+    <fieldset className="not-prose ck">
+      <legend>
+        <span aria-hidden className="ck-h">
+          {predict ? "Predict" : "Check"}
+          {objective && <span className="w">Obj · {objective}</span>}
+        </span>
+        <span className="ck-q">{question}</span>
+      </legend>
 
-      <div className="space-y-2">
+      <div className="ck-opts">
         {options.map((opt, i) => {
           const isAnswer = submitted && graded && i === answer;
           const isWrongPick = submitted && graded && i === picked && i !== answer;
           const isPrediction = submitted && !graded && i === picked;
-          const state = isAnswer
-            ? "border-2 border-success bg-success-soft"
-            : isWrongPick
-              ? "border-2 border-danger bg-danger-soft"
-              : picked === i
-                ? "border-2 border-signal bg-signal-soft"
-                : `border border-input bg-surface-2 ${submitted ? "text-fg-secondary" : "hover:border-fg-muted hover:bg-surface-3"}`;
+          const state = isAnswer ? "is-right" : isWrongPick ? "is-wrong" : submitted && !isPrediction ? "is-dim" : "";
           return (
-            <label
-              key={i}
-              className={`flex min-h-12 items-start gap-3 rounded-md p-3 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring ${state} ${submitted ? "" : "cursor-pointer"}`}
-            >
+            <label key={i} className={`ck-op ${state}`}>
               <input
                 ref={i === 0 ? firstOptionRef : undefined}
                 type="radio"
@@ -112,25 +104,23 @@ export function Check({ id, question, options, answer, explain, why, objective, 
                 disabled={submitted}
                 onChange={() => setPicked(i)}
               />
-              <span aria-hidden className="font-mono text-fg-secondary">
-                [{LETTERS[i]}]
+              <span aria-hidden className="ck-key">
+                {LETTERS[i]}
               </span>
-              <span className="flex-1">
+              <span>
                 {opt}
                 {isAnswer && (
-                  <span className="ml-2 inline-flex items-center gap-1 font-semibold text-success">
-                    <CircleCheck aria-hidden className="size-4" /> {i === picked ? "Your answer · Best answer" : "Best answer"}
+                  <span className="ck-tag text-teal">
+                    <CircleCheck aria-hidden /> {i === picked ? "Your answer · Best answer" : "Best answer"}
                   </span>
                 )}
                 {(isWrongPick || isPrediction) && (
-                  <span
-                    className={`ml-2 inline-flex items-center gap-1 font-semibold ${isWrongPick ? "text-danger" : "text-foreground"}`}
-                  >
-                    {isWrongPick && <CircleX aria-hidden className="size-4" />}
+                  <span className={`ck-tag ${isWrongPick ? "text-red" : "text-cyan"}`}>
+                    {isWrongPick && <CircleX aria-hidden />}
                     {predict ? "Your prediction" : "Your answer"}
                   </span>
                 )}
-                {submitted && why?.[i] && <span className="mt-1 block text-ui text-fg-secondary">{why[i]}</span>}
+                {submitted && why?.[i] && <span className="ck-why">{why[i]}</span>}
               </span>
             </label>
           );
@@ -138,40 +128,40 @@ export function Check({ id, question, options, answer, explain, why, objective, 
       </div>
 
       {!submitted ? (
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+        <div className="ck-row">
           {graded ? <ConfidencePicker name={`${name}-confidence`} value={confidence} onChange={setConfidence} /> : <span />}
           <Button onClick={submit} disabled={!ready}>
             {predict ? "Lock in prediction" : "Check answer"}
           </Button>
         </div>
       ) : (
-        <div
-          className={`mt-5 border-l-[3px] pl-4 ${graded ? (correct ? "border-success" : "border-danger") : "border-signal"}`}
-        >
+        <div className={`ck-fb ${graded ? (correct ? "ok" : "no") : "pred"}`}>
           {restored && (
-            <p className="mb-1 text-hud text-fg-secondary">
+            <p className="saved">
               Saved answer{graded && confidenceLabel(confidence) ? ` · ${confidenceLabel(confidence)}` : ""}
             </p>
           )}
-          <h4 ref={feedbackRef} tabIndex={-1} className="flex items-center gap-2 outline-none">
+          <h4 ref={feedbackRef} tabIndex={-1}>
             {graded ? (
               correct ? (
                 <>
-                  <CircleCheck aria-hidden className="size-5 text-success" /> Correct.
+                  <CircleCheck aria-hidden /> Correct.
                 </>
               ) : (
                 <>
-                  <CircleX aria-hidden className="size-5 text-danger" /> Not quite.
+                  <CircleX aria-hidden /> Not quite.
                 </>
               )
             ) : (
-              "Here's what usually happens"
+              <>
+                <Eye aria-hidden /> Here&apos;s what usually happens
+              </>
             )}
           </h4>
-          {explain && <p className="mt-1 text-prose leading-relaxed">{explain}</p>}
+          {explain && <p>{explain}</p>}
           {graded && (
-            <Button variant="secondary" size="sm" className="mt-4" onClick={retry}>
-              <RotateCcw aria-hidden className="size-4" /> Try again
+            <Button variant="ghost" size="sm" className="mt-4" onClick={retry}>
+              <RotateCcw aria-hidden /> Try again
             </Button>
           )}
         </div>

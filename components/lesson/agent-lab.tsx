@@ -6,6 +6,7 @@ import { LabTag } from "@/components/course/lab-tag";
 import { CopyBlock } from "./copy-block";
 import { CheckBack } from "./check-back";
 import { InlineText } from "./inline-text";
+import "./blocks.css";
 
 const WHERE_VALUE: Record<LabMeta["where"], string> = {
   terminal: "Terminal (Claude Code)",
@@ -55,14 +56,14 @@ export async function AgentLab({
   return (
     <section
       aria-labelledby={`lab-${id}`}
-      className="not-prose chamfer chamfer-lg hud-brackets hud-brackets-ion my-10 [--chamfer-edge:color-mix(in_oklab,var(--ion)_60%,transparent)]"
+      className="not-prose lab hud-ticks"
     >
-      <header className="m-px flex flex-wrap items-center gap-x-4 gap-y-2 bg-ion-soft px-5 py-2.5 [clip-path:polygon(0_0,calc(100%-var(--cut-lg))_0,100%_var(--cut-lg),100%_100%,0_100%)]">
-        <span className="flex items-center gap-2 text-hud text-ion">
-          <FlaskConical aria-hidden className="size-4" /> Agent lab · {module.code}
+      <header className="lab-hd">
+        <span className="lab-kicker">
+          <FlaskConical aria-hidden className="size-4" /> Agent lab · <span className="num">{module.code}</span>
         </span>
-        <span className="ml-auto flex items-center gap-3">
-          <span className="flex items-center gap-1 text-hud text-fg-secondary">
+        <span className="ml-auto flex flex-wrap items-center gap-3">
+          <span className="num flex items-center gap-1 text-caption text-dim">
             <Timer aria-hidden className="size-3.5" /> ~{lab.minutes} min
           </span>
           <LabTag where={lab.where} />
@@ -71,15 +72,15 @@ export async function AgentLab({
 
       <div className="space-y-6 px-5 pb-6 pt-4">
         <div>
-          <h3 id={`lab-${id}`} className="text-h3">
+          <h3 id={`lab-${id}`} className="font-display text-h3 font-semibold text-fg">
             {lab.title}
           </h3>
-          {goal && <p className="mt-1 text-fg-secondary">{goal}</p>}
+          {goal && <p className="mt-1 text-dim">{goal}</p>}
         </div>
 
         <div>
-          <p className="mb-2 text-hud text-fg-secondary">Mission parameters</p>
-          <dl className="grid overflow-hidden rounded-md border border-border sm:grid-cols-3">
+          <p className="lab-sec-h mb-2">Mission parameters</p>
+          <dl className="lab-params">
             <Param icon={<MonitorSmartphone aria-hidden className="size-3.5" />} term="Where" value={WHERE_VALUE[lab.where]} why={lab.whereWhy} />
             <Param
               icon={<Cpu aria-hidden className="size-3.5" />}
@@ -100,7 +101,7 @@ export async function AgentLab({
           </dl>
         </div>
 
-        <p className="flex items-start gap-2 text-ui text-fg-secondary">
+        <p className="flex items-start gap-2 text-ui text-dim">
           <ShieldCheck aria-hidden className="mt-0.5 size-4 shrink-0" />
           <span>
             Use only the fictional data in this lab, never real customer data.
@@ -112,7 +113,7 @@ export async function AgentLab({
           <LabSection n={1} title="Setup">
             {folderCmd && <CopyBlock label="Setup · shell" text={folderCmd} shell />}
             {setup && (
-              <div className="mt-2 max-w-[65ch] [&_code]:rounded-sm [&_code]:bg-surface-2 [&_code]:px-1 [&_code]:font-mono [&_code]:text-[0.9em]">
+              <div className="mt-2 max-w-[65ch] [&_code]:bg-plate [&_code]:px-1 [&_code]:font-code [&_code]:text-[0.9em]">
                 <InlineText>{setup}</InlineText>
               </div>
             )}
@@ -120,7 +121,7 @@ export async function AgentLab({
         )}
 
         <LabSection n={folderCmd || setup ? 2 : 1} title="Run it">
-          <div className="space-y-3 [&>p]:max-w-[65ch] [&_code]:rounded-sm [&_code]:bg-surface-2 [&_code]:px-1 [&_code]:font-mono [&_code]:text-[0.9em]">
+          <div className="space-y-3 text-ink [&>p]:max-w-[65ch] [&_code]:bg-plate [&_code]:px-1 [&_code]:font-code [&_code]:text-[0.9em]">
             {children}
           </div>
         </LabSection>
@@ -149,22 +150,22 @@ function Param({
   muted?: boolean;
 }) {
   return (
-    <div className="border-border bg-surface-2 p-3 [&:not(:last-child)]:border-b sm:[&:not(:last-child)]:border-b-0 sm:[&:not(:last-child)]:border-r">
-      <dt className="flex items-center gap-1.5 text-hud text-fg-secondary">
+    <div className="lab-param">
+      <dt>
         {icon} {term}
       </dt>
-      <dd className={`mt-1 flex items-center gap-2 font-semibold ${muted ? "text-fg-secondary" : ""}`}>
+      <dd className={`mt-1 flex items-center gap-2 font-semibold ${muted ? "text-dim" : "text-fg"}`}>
         {meter !== undefined && meter > 0 && (
-          <span aria-hidden className="flex gap-0.5">
+          <span aria-hidden className="lab-meter">
             {[1, 2, 3].map((i) => (
-              <span key={i} className={`h-3 w-1.5 rounded-sm ${i <= meter ? "bg-signal" : "border border-input"}`} />
+              <i key={i} className={i <= meter ? "on" : ""} />
             ))}
           </span>
         )}
         {value}
       </dd>
-      {detail && <dd className="font-mono text-caption text-fg-secondary">{detail}</dd>}
-      {why && <dd className="mt-1 text-caption text-fg-secondary">{why}</dd>}
+      {detail && <dd className="num text-caption text-dim">{detail}</dd>}
+      {why && <dd className="mt-1 text-caption text-dim">{why}</dd>}
     </div>
   );
 }
@@ -172,9 +173,9 @@ function Param({
 export function LabSection({ n, title, children }: { n: number; title: string; children: ReactNode }) {
   return (
     <section>
-      <h4 className="mb-2 flex items-center gap-2">
-        <span className="font-mono text-ion">{String(n).padStart(2, "0")}</span>
-        <span className="text-hud text-fg-secondary">{title}</span>
+      <h4 className="lab-sec-h mb-2">
+        <span className="n">{String(n).padStart(2, "0")}</span>
+        <span>{title}</span>
       </h4>
       {children}
     </section>
@@ -189,11 +190,11 @@ export function Prompt({ label = "Prompt", text }: { label?: string; text: strin
 export function LookFor({ children }: { children: ReactNode }) {
   return (
     <div className="mt-6">
-      <h4 className="mb-2 flex items-center gap-2">
-        <ListChecks aria-hidden className="size-4 text-ion" />
-        <span className="text-hud text-fg-secondary">What to look for</span>
+      <h4 className="lab-sec-h mb-2">
+        <ListChecks aria-hidden className="size-4" />
+        <span>What to look for</span>
       </h4>
-      <div className="max-w-[65ch] [&_li]:ml-5 [&_li]:list-disc [&_li]:marker:text-fg-muted [&_li+li]:mt-1.5 [&_li:has([data-trap])]:list-none [&_li:has([data-trap])]:rounded-md [&_li:has([data-trap])]:bg-warning-soft [&_li:has([data-trap])]:px-3 [&_li:has([data-trap])]:py-2">
+      <div className="lab-look max-w-[65ch]">
         {children}
       </div>
     </div>
@@ -208,7 +209,7 @@ export function LookFor({ children }: { children: ReactNode }) {
 export function Trap({ children }: { children?: ReactNode }) {
   return (
     <>
-      <span data-trap className="mr-2 inline-flex items-center gap-1 align-baseline text-hud text-warning">
+      <span data-trap className="lab-trap">
         <TriangleExclamationPoint aria-hidden className="size-3.5 self-center" /> Planted trap
         <span className="sr-only">:</span>
       </span>
