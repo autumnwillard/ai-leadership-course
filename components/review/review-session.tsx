@@ -2,10 +2,11 @@
 
 import { useEffect, useId, useRef, useState, useTransition, type KeyboardEvent } from "react";
 import Link from "next/link";
-import { ArrowRight, Flag, RotateCcw, X } from "lucide-react";
 import { gradeReview } from "@/app/actions";
 import { Button, buttonClass } from "@/components/ui/button";
-import { Panel } from "@/components/ui/panel";
+import { ChargeLink } from "@/components/ui/charge-link";
+import { Icon } from "@/components/ui/icon";
+import { charge } from "@/lib/charge";
 import { MasteryIndicator } from "@/components/course/mastery-indicator";
 import type { Level } from "@/lib/mastery";
 import type { ReviewItem } from "@/lib/review";
@@ -21,10 +22,12 @@ const GRADES: { grade: Grade; label: string }[] = [
 type Result = { id: string; grade: Grade };
 
 /**
- * Review flashcard session (DESIGN §5.10). The queue is fixed when the session starts, so
+ * Review flashcard session (DESIGN.md §5.6, demo part 07-review.js). The queue is fixed when the session starts, so
  * server refreshes after each grade don't reshuffle it; "Again" cards come round once more at
  * the end. Shortcuts (Space reveals, 1–4 grade) only work while focus is inside the session,
- * which keeps them from firing elsewhere on the page (WCAG 2.1.4).
+ * which keeps them from firing elsewhere on the page (WCAG 2.1.4). Show answer runs the charge
+ * (lib/charge.ts) before revealing when clicked; the Space shortcut and reduced motion or Motion
+ * off reveal at once.
  *
  * The page always renders this component, even with nothing due, so that the server
  * re-render after the last grade (an empty queue) updates the props of the mounted session
@@ -53,6 +56,7 @@ export function ReviewSession({
   const promptRef = useRef<HTMLHeadingElement>(null);
   const answerRef = useRef<HTMLHeadingElement>(null);
   const endRef = useRef<HTMLHeadingElement>(null);
+  const showRef = useRef<HTMLButtonElement>(null);
   const focusNext = useRef<"prompt" | "answer" | "end" | null>("prompt");
   const ids = useId();
 
@@ -71,6 +75,13 @@ export function ReviewSession({
     if (finished || revealed) return;
     focusNext.current = "answer";
     setRevealed(true);
+  }
+
+  /** Show answer by click: the charge fills the button, then the answer appears. */
+  function chargeReveal() {
+    const btn = showRef.current;
+    if (btn) charge(btn, reveal);
+    else reveal();
   }
 
   function grade(g: Grade) {
@@ -103,7 +114,7 @@ export function ReviewSession({
     if (e.key === " " && !revealed) {
       if (target.closest("button, a")) return; // a focused control keeps its own Space
       e.preventDefault();
-      reveal();
+      reveal(); // at once, so a grade key pressed straight after Space still lands
     } else if (revealed && ["1", "2", "3", "4"].includes(e.key)) {
       e.preventDefault();
       grade(Number(e.key) as Grade);
@@ -116,38 +127,50 @@ export function ReviewSession({
   const goodPlus = [...firstGrades.values()].filter((g) => g >= 3).length;
   const practised = [...new Set(queue.map((c) => c.objectiveId))].filter((id) => objectives[id]);
 
+  const home = (
+    <ChargeLink href="/" className={buttonClass("primary", "md")}>
+      Back to Starboard <Icon name="go" />
+    </ChargeLink>
+  );
+
   if (!queue.length) {
     return (
-      <div className="mx-auto max-w-panel">
-        <h1 className="text-h1">Review</h1>
-        <Panel label={eligible ? "Queue clear" : "Nothing to review yet"} className="mt-6">
-          <p className="text-prose">
+      <div className="rv">
+        <div className="rv-head">
+          <h1>Review</h1>
+        </div>
+        <section aria-labelledby={`${ids}-empty`} className="rv-card rv-empty hud-ticks">
+          <h2 id={`${ids}-empty`} className="hud-title">
+            {eligible ? "Queue clear" : "Nothing to review yet"}
+          </h2>
+          <p>
             {eligible
               ? `Nothing is due right now.${nextDue ? ` The next card is due ${nextDue}.` : ""}`
               : "Review cards unlock when you complete a lesson. Each one is a situation from the lesson, asked again a few days later so it sticks."}
           </p>
-          <Link href="/" className={buttonClass(eligible ? "secondary" : "primary", "md", "mt-5")}>
-            Back to dashboard <ArrowRight aria-hidden className="size-4" />
-          </Link>
-        </Panel>
+          <div className="rv-acts">{home}</div>
+        </section>
       </div>
     );
   }
 
+  const [code, ...titleWords] = card?.from.split(" ") ?? [];
+  const hasCode = !!code && /^U\d/.test(code);
+
   return (
-    <div onKeyDown={onKeyDown} className="mx-auto max-w-panel">
-      <div className="mb-4 flex items-center justify-between gap-4">
-        <h1 className="text-hud text-fg-secondary">
+    <div onKeyDown={onKeyDown} className="rv">
+      <div className="rv-head">
+        <h1>
           Review
           {!finished && (
-            <>
+            <span className="rv-left">
               {" "}
               · {remaining} of {queue.length} left
-            </>
+            </span>
           )}
         </h1>
-        <Link href="/" className={buttonClass("ghost", "sm")}>
-          <X aria-hidden className="size-4" /> Done
+        <Link href="/" className={buttonClass("ghost", "sm", "rv-done")}>
+          Done
         </Link>
       </div>
       <div
@@ -157,13 +180,10 @@ export function ReviewSession({
         aria-valuemax={queue.length}
         aria-valuenow={index}
         aria-valuetext={`${index} of ${queue.length} reviewed`}
-        className="mb-6 flex gap-1"
+        className="rv-pips"
       >
         {queue.map((c, i) => (
-          <span
-            key={`${c.id}-${i}`}
-            className={`h-1.5 flex-1 rounded-sm ${i < index ? "bg-signal" : "border border-input bg-surface-3"}`}
-          />
+          <i key={`${c.id}-${i}`} className={i < index ? "on" : i === index ? "now" : ""} />
         ))}
       </div>
 
@@ -172,127 +192,124 @@ export function ReviewSession({
       </p>
 
       {finished ? (
-        <section aria-labelledby={`${ids}-end`} className="chamfer chamfer-lg hud-brackets p-6 sm:p-8">
-          <h2 id={`${ids}-end`} ref={endRef} tabIndex={-1} className="text-h2 font-display font-semibold outline-none">
+        <section aria-labelledby={`${ids}-end`} className="rv-card rv-clear rv-in hud-ticks">
+          <h2 id={`${ids}-end`} ref={endRef} tabIndex={-1}>
             Queue clear
           </h2>
-          <p className="mt-4">
-            <span className="readout text-display">{firstGrades.size}</span>{" "}
-            <span className="text-hud text-fg-secondary">reviewed</span>
-            <span aria-hidden className="mx-3 text-fg-muted">
-              ·
+          <p className="rv-stats">
+            <span>
+              <b>{firstGrades.size}</b> reviewed
             </span>
-            <span className="readout text-display">{goodPlus}</span>{" "}
-            <span className="text-hud text-fg-secondary">Good or Easy</span>
+            <span>
+              <b>{goodPlus}</b> Good or Easy
+            </span>
           </p>
-          <p className="mt-3 text-fg-secondary">{nextDue ? `Next card due ${nextDue}.` : "No more cards scheduled yet."}</p>
+          <p className="rv-next">{nextDue ? `Next card due ${nextDue}.` : "No more cards scheduled yet."}</p>
           {practised.length > 0 && (
-            <>
-              <h3 className="mb-2 mt-6 border-t border-border pt-4 text-hud text-fg-secondary">Objectives practised</h3>
-              <ul className="space-y-3">
+            <div className="rv-obj">
+              <h3 className="hud-title">Objectives practised</h3>
+              <ul>
                 {practised.map((id) => (
-                  <li key={id} className="flex flex-col gap-1 sm:flex-row sm:items-start sm:gap-4">
-                    <p className="flex-1 text-ui">
-                      <span className="mr-2 font-mono text-fg-muted">{id}</span>
+                  <li key={id}>
+                    <p>
+                      <span className="num">{id}</span>
                       {objectives[id].text}
                     </p>
                     <MasteryIndicator level={objectives[id].level} checkDue={objectives[id].checkDue} variant="chip" />
                   </li>
                 ))}
               </ul>
-            </>
+            </div>
           )}
-          <Link href="/" className={buttonClass("primary", "md", "mt-6")}>
-            Back to dashboard <ArrowRight aria-hidden className="size-4" />
-          </Link>
+          <div className="rv-acts">{home}</div>
         </section>
       ) : (
-        <section aria-labelledby={`${ids}-prompt`} className="chamfer chamfer-lg min-h-64 p-6 sm:p-8">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <span className="text-hud text-fg-secondary">
-              Card {index + 1} of {queue.length}
+        <section
+          key={index}
+          aria-labelledby={`${ids}-prompt`}
+          className={`rv-card hud-ticks${index > 0 ? " rv-in" : ""}`}
+        >
+          <p className="rv-src">
+            <span className="chip">
+              <Icon name="book" />
+              {hasCode ? code : `Card ${index + 1}`}
+            </span>
+            <span>
+              From {hasCode ? titleWords.join(" ") : card.from || "a completed lesson"} · objective{" "}
+              <span className="num">{card.objectiveId}</span>
             </span>
             {card.missed && (
-              <span className="inline-flex items-center gap-1 rounded-sm bg-warning-soft px-2 py-0.5 text-caption text-warning">
-                <Flag aria-hidden className="size-3.5" /> Missed with confidence
+              <span className="chip chip-due">
+                <Icon name="flag" />
+                Missed with confidence
               </span>
             )}
-          </div>
-          <h2
-            id={`${ids}-prompt`}
-            ref={promptRef}
-            tabIndex={-1}
-            className="text-prose font-semibold leading-snug outline-none"
-          >
+          </p>
+          <h2 id={`${ids}-prompt`} ref={promptRef} tabIndex={-1} className="rv-q">
             {card.prompt}
           </h2>
-          <p className="mt-2 text-caption text-fg-secondary">
-            ↳ from: {card.from} · {card.objectiveId}
-          </p>
 
-          <label htmlFor={`${ids}-draft`} className="mt-6 block text-ui font-semibold">
-            Your answer <span className="font-normal text-fg-secondary">(optional, not saved)</span>
-          </label>
-          <textarea
-            key={`${card.id}-${index}`}
-            id={`${ids}-draft`}
-            rows={3}
-            className="mt-2 block w-full rounded-md border border-input bg-surface-2 p-3 text-body focus-visible:focus-ring"
-          />
+          <div className="rv-draft">
+            <label htmlFor={`${ids}-draft`}>
+              Your answer <span>(optional, not saved)</span>
+            </label>
+            <textarea key={`${card.id}-${index}`} id={`${ids}-draft`} rows={3} />
+          </div>
 
           {!revealed ? (
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-              <p className="text-ui text-fg-secondary">
-                Think it through, then reveal. <kbd className="rounded-sm border border-input px-1">Space</kbd> shows the
-                answer.
-              </p>
-              <Button onClick={reveal} aria-keyshortcuts="Space">
+            <div className="rv-acts">
+              <button
+                ref={showRef}
+                type="button"
+                className={buttonClass("primary", "md")}
+                onClick={chargeReveal}
+                aria-keyshortcuts="Space"
+              >
                 Show answer
-              </Button>
+              </button>
+              <p className="rv-tip">
+                Answer it in your head first. <kbd>Space</kbd> shows the answer.
+              </p>
             </div>
           ) : (
-            <div className="mt-6">
-              <span aria-hidden className="hud-scanline block" />
-              <h3 ref={answerRef} tabIndex={-1} className="mt-5 text-hud text-signal outline-none">
+            <div className="rv-ans">
+              <h3 ref={answerRef} tabIndex={-1} className="hud-title">
                 Model answer
               </h3>
-              <p className="mt-2 max-w-reading text-prose leading-relaxed">{card.answer}</p>
+              <p className="rv-a">{card.answer}</p>
               {card.rubric.length > 0 && (
                 <>
-                  <h4 className="mt-4 text-ui font-semibold">A good answer</h4>
-                  <ul className="mt-1 list-disc space-y-1 pl-5 text-ui text-fg-secondary">
+                  <h4>A good answer</h4>
+                  <ul>
                     {card.rubric.map((r) => (
                       <li key={r}>{r}</li>
                     ))}
                   </ul>
                 </>
               )}
-              <fieldset className="mt-6">
-                <legend className="text-ui font-semibold">How well did you recall it?</legend>
-                <p className="mt-1 text-ui text-fg-secondary">
-                  Press <kbd className="rounded-sm border border-input px-1">1</kbd>–
-                  <kbd className="rounded-sm border border-input px-1">4</kbd>, or choose:
+              <fieldset className="rv-rate">
+                <legend>How well did you recall it?</legend>
+                <p className="rv-tip">
+                  Press <kbd>1</kbd>–<kbd>4</kbd>, or choose. Each shows when you&rsquo;ll see this card next.
                 </p>
-                <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                <div className="rv-grid">
                   {GRADES.map(({ grade: g, label }) => (
                     <Button
                       key={g}
-                      variant={g === 3 ? "primary" : "secondary"}
-                      className="min-h-12 flex-col gap-0 py-1"
+                      variant={g === 3 ? "primary" : "ghost"}
                       aria-keyshortcuts={String(g)}
                       onClick={() => grade(g)}
                     >
-                      <span className="flex items-center gap-2">
-                        <kbd aria-hidden className="font-mono text-caption">
+                      <span className="rv-lbl">
+                        <kbd aria-hidden className="rv-k">
                           {g}
                         </kbd>
-                        {g === 1 && <RotateCcw aria-hidden className="size-4" />}
                         <span>
                           {label}
                           <span className="sr-only">, next review in {card.intervals[g].long}</span>
                         </span>
                       </span>
-                      <span aria-hidden className="font-mono text-caption">
+                      <span aria-hidden className="rv-nx">
                         {card.intervals[g].short}
                       </span>
                     </Button>
