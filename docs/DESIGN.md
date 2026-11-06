@@ -259,7 +259,7 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
 `components/home/holo-brain/`: `geometry.ts` (pure, deterministic, unit-tested), `render.ts` (the canvas2d renderer) and `holo-brain.tsx` (the client component). Ported from the approved playground renderer, `docs/design/reference/brain-lab2/holo.js`; keep its algorithms and look.
 
 - **Picture:** a rotating point-cloud brain hologram above a projector disc. Canvas2d with a hand-rolled 3D pipeline: a parametric cortex (noise gyri, an open Sylvian fissure), cerebellum and stem; rotation, perspective, and alpha from facing and depth; points batched by colour and alpha level.
-- **Settings** (fixed; no on-page controls): 4500 points × the intensity scale (intensity 0.6, so 3510), spin 0.3, tilt 0.2, gyri 0.7, anchor size 1.75, seed 7; scanlines, flicker, projector disc and HUD arcs on. Glow is 1 at night and 0 in daylight (ink on paper: no additive blending).
+- **Settings** (fixed; no on-page controls): 4500 points × the intensity scale (intensity 0.6, so 3510), spin 0.3, tilt 0.2, gyri 0.7, anchor size 1.75, seed 7; scanlines, flicker, projector disc and HUD arcs on. Night only: additive glow throughout.
 - **Lessons are anchors**, spread evenly over the visible cortex and the back of the cerebellum, in course order: left hemisphere, then right, then cerebellum. Placement samples candidate points weighted by surface area, then farthest-point seeding, weighted Lloyd relaxation and a repulsion polish give 74 near-uniform slots; each part's slots are ordered as a short path (nearest neighbour plus 2-opt), so consecutive lessons sit side by side. Blocks are no longer lobes, so there are no region labels.
 - **Marks:**
   - done: a filled `--teal` dot, and the surface points around it light up (with a halo at night);
@@ -269,8 +269,19 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
   - review due: amber arc brackets around the anchor;
   - module arcs join consecutive lessons of a module on the same part, teal when both ends are done.
 - **HUD:** rotating arcs and a tick ring around the brain, and a progress arc with "SYNC n%" and "done/total" at the lower left; the projector disc has rings, ticks, a light cone and rising motes.
-- **Palette:** read from the CSS tokens with `getComputedStyle`: `--void` ground, `--hull` centre wash, `--fg`, `--dim`, `--edge` for lines and neutral points, `--teal` lit, `--cyan` now, `--azure` labs and accent, `--amber` due. A MutationObserver on `<html>` repaints when next-themes toggles `.light`.
-- **Highlights:** the menu sets `data-hl`; the component maps it to a block and mirrors it as `data-highlight`. `continue` lights the current lesson's block and `progress` the focus module's block; the other points, arcs and anchors dim. The other commands light everything (`data-highlight="all"`).
+- **Palette:** read from the CSS tokens with `getComputedStyle`: `--void` ground, `--hull` centre wash, `--fg`, `--dim`, `--edge` for lines and neutral points, `--teal` lit, `--cyan` now, `--azure` labs and accent, `--amber` due. Read once, on mount; there is no day palette.
+- **Highlights:** the menu sets `data-hl`; the component maps it to a highlight (a block or a set of lesson keys) and mirrors its name as `data-highlight`. Lit anchors stay bright and their surface points and arcs brighten; the other points, arcs and anchors dim. Each change fades over 300ms (it snaps under reduced motion); the per-point, per-anchor and per-arc dimming is computed once per change (`highlightMask` in `geometry.ts`), and frames only blend two masks.
+
+  | `data-hl` | Lights | `data-highlight` |
+  |---|---|---|
+  | `continue` | the current lesson's block | the block id |
+  | `progress` | the focus module's block | the block id |
+  | `missions` | lessons not yet done | `missions` |
+  | `labs` | lab lessons | `labs` |
+  | `review` | lessons with reviews due | `review` |
+  | `codex` | lessons that use glossary terms (`brain.terms`) | `codex` |
+
+  A key set that matches nothing (no reviews due, say) dims the whole brain gently instead (`data-highlight="dim"`), so hover still visibly responds. With no block to light (course done), Continue lights everything (`all`).
 - **Interaction:** drag rotates it (pointer only, with a short fling); it's not a tab stop and takes no keys. On a mouse, hovering an anchor shows its code and title in a small tooltip.
 - **Accessibility:** the wrapper is `role="img"` with an `aria-label`: lessons, done count, the current lesson's code and title, reviews due, "Agent-lab lessons are diamonds". The canvas and tooltip are `aria-hidden`. The menu and readouts carry the same information, and the visible legend (aria-hidden) keys the shapes.
 - **Loading:** the server renders the wrapper and a CSS placeholder (the projector-disc rings) at the final size, so nothing shifts. After the boot sequence ends, the component imports `render.ts` (its own chunk, not in the first-paint JS), builds the geometry once (about 30–90ms) and sets `data-ready`. New progress data relights the anchors without a rebuild.
