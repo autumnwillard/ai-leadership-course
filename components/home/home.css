@@ -1,4 +1,4 @@
-/* Home: game menu over the course brain, instrument deck below. DESIGN.md §5.2–5.3.
+/* Home: game menu over the holo brain, instrument deck below. DESIGN.md §5.2–5.3.
    Uses the HUD tokens from app/globals.css only. */
 
 /* The home stage is the full 1280px HUD width, not the 1152px reading container. */
@@ -16,15 +16,16 @@ main:has(> .home) { max-width: var(--container-stage); padding-top: 1rem; paddin
   border-bottom: 0;
 }
 .home-skeleton { min-height: 34rem; }
-.brain {
+/* The holo brain (§5.3) fills the middle column and runs under the menu's right edge. */
+.holo {
   grid-column: 2;
   grid-row: 1;
-  display: block;
+  align-self: stretch;
+  position: relative;
+  min-height: 36rem;
   width: calc(100% + 5rem);
-  height: auto;
-  max-height: 37rem;
   margin-inline: -4rem -1rem;
-  overflow: visible;
+  overflow: hidden;
 }
 .gm-menu { grid-column: 1; grid-row: 1; position: relative; z-index: 2; padding: 1.25rem 0 1.25rem 1.5rem; }
 .gm-read { grid-column: 3; grid-row: 1; position: relative; z-index: 2; margin-right: 1.25rem; background: color-mix(in srgb, var(--hull) 90%, transparent); }
@@ -139,51 +140,51 @@ main:has(> .home) { max-width: var(--container-stage); padding-top: 1rem; paddin
 .brain-legend .lg-due { color: var(--amber); }
 
 /* ---------- the brain ---------- */
-.brain .cl { fill: none; stroke: var(--flt); stroke-opacity: 0.42; stroke-width: 1; vector-effect: non-scaling-stroke; }
-.brain .cd { stroke: var(--flt); stroke-width: 3.8; stroke-linecap: round; }
-.brain .su { stroke: var(--flt); stroke-opacity: 0.75; stroke-width: 2.6; stroke-linecap: round; }
-.brain .ed { fill: none; stroke: var(--flt); stroke-width: 1.2; opacity: 0.8; vector-effect: non-scaling-stroke; transition: opacity var(--dur-slow); }
-.brain .ed.done { stroke: var(--teal); opacity: 0.95; }
-.brain .ed.module { stroke-dasharray: 3 5; opacity: 0.6; }
-.brain .ed.tract { stroke: var(--azure); stroke-dasharray: 2 5; opacity: 0.7; }
-.brain .nd { fill: var(--void); stroke: var(--flt); stroke-width: 1.8; transition: opacity var(--dur-slow), stroke var(--dur-slow), fill var(--dur-slow); }
-.brain .nd.done { fill: var(--teal); stroke: var(--teal); }
-.brain .nd.now { fill: var(--cyan); stroke: var(--cyan); }
-.brain .lit { filter: var(--bloom-s); }
-.brain .lock { fill: none; stroke: var(--cyan); stroke-width: 1.6; }
-.brain .cur-code { font-family: var(--font-mono); font-size: 24px; fill: var(--cyan); }
-.brain .pulse { fill: none; stroke: var(--cyan); stroke-width: 1.4; transform-box: fill-box; transform-origin: center; animation: brain-pulse 2.6s ease-out infinite; }
-.brain .pulse.p2 { animation-delay: 1.3s; }
-.brain .due-m { fill: none; stroke: var(--amber); stroke-width: 2; stroke-linejoin: round; opacity: 0.9; transition: opacity var(--dur-slow); }
-.brain .rg { opacity: 0; transition: opacity 400ms var(--ease-hud); }
-:root.light .brain .rg { display: none; } /* daylight is printed ink: no halos; labels and strokes carry the highlight */
-.brain .rl {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 23px;
-  letter-spacing: 0.16em;
-  fill: var(--dim);
-  transition: fill var(--dur-slow);
+.holo-host { position: absolute; inset: 0; }
+.holo-cvs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+  cursor: grab;
+  /* Feather the canvas's own ground into the stage, so it has no visible rectangle. */
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent);
+  mask-composite: intersect;
 }
-.brain .sweep { stroke: var(--cyan); stroke-width: 1; opacity: 0; vector-effect: non-scaling-stroke; animation: brain-sweep 11s linear infinite; }
-@keyframes brain-pulse { from { transform: scale(1); opacity: 0.9; } to { transform: scale(3.2); opacity: 0; } }
-@keyframes brain-sweep { from { transform: translateX(0); opacity: 0; } 8% { opacity: 0.3; } 92% { opacity: 0.3; } to { transform: translateX(840px); opacity: 0; } }
-
-/* Highlight modes, set by the menu (data-hl). Each lights its part of the brain. */
-.brain[data-hl="continue"] .nd:not(.cur-b),
-.brain[data-hl="review"] .nd:not(.due),
-.brain[data-hl="codex"] .nd:not(.term),
-.brain[data-hl="progress"] .nd:not(.focus) { opacity: 0.32; }
-.brain[data-hl="labs"] .nd:not(.lab) { opacity: 0.22; }
-.brain[data-hl="labs"] .nd.lab { stroke: var(--cyan); stroke-width: 2.4; }
-.brain[data-hl="codex"] .nd.term:not(.done) { stroke: var(--cyan); }
-.brain:is([data-hl="labs"], [data-hl="review"], [data-hl="codex"], [data-hl="progress"]) .ed { opacity: 0.35; }
-.brain[data-hl="review"] .due-m { opacity: 1; stroke-width: 2.6; }
-.brain[data-hl="continue"] .rg.cur-b,
-.brain[data-hl="progress"] .rg.focus { opacity: 1; }
-.brain[data-hl="missions"] .rg { opacity: 0.55; }
-.brain[data-hl="continue"] .rl.cur-b,
-.brain[data-hl="missions"] .rl { fill: var(--cyan); }
+/* Until the renderer mounts: the projector disc's rings, in CSS, at the same place. */
+.holo-fallback i {
+  position: absolute;
+  left: 50%;
+  top: 79%;
+  aspect-ratio: 4 / 1;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  translate: -50% -50%;
+  opacity: 0.45;
+}
+.holo-fallback i:nth-child(1) { width: min(46%, 22rem); border-color: var(--azure); }
+.holo-fallback i:nth-child(2) { width: min(32%, 15rem); }
+.holo-fallback i:nth-child(3) { width: min(18%, 8.5rem); }
+.holo[data-ready] .holo-fallback { display: none; }
+.holo-tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  max-width: 18rem;
+  padding: 0.25rem 0.5rem;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--fg);
+  background: color-mix(in srgb, var(--hull) 92%, transparent);
+  border: 1px solid var(--edge);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 /* ---------- instrument deck ---------- */
 .deck {
@@ -258,7 +259,7 @@ main:has(> .home) { max-width: var(--container-stage); padding-top: 1rem; paddin
 @media (max-width: 75rem) and (min-width: 53.8125rem) {
   .home-stage { grid-template-columns: minmax(17rem, 21rem) minmax(0, 1fr); grid-template-rows: auto auto; }
   .gm-read { grid-column: 2; grid-row: 2; margin: 0 1.25rem 3rem 0; }
-  .brain { width: 100%; margin-inline: 0; }
+  .holo { width: 100%; margin-inline: 0; min-height: 32rem; }
   .brain-legend { right: auto; left: 1.5rem; }
 }
 @media (max-width: 75rem) {
@@ -268,7 +269,7 @@ main:has(> .home) { max-width: var(--container-stage); padding-top: 1rem; paddin
 @media (max-width: 53.75rem) {
   .home-stage { display: flex; flex-direction: column; align-items: stretch; min-height: 0; border: 0; }
   .gm-menu { order: 1; padding: 0.25rem 0 0.75rem; }
-  .brain { order: 2; width: 100%; max-height: none; margin: 0.25rem 0 0.5rem; }
+  .holo { order: 2; width: 100%; min-height: 0; height: min(100vw, 26rem); margin: 0.25rem 0 0.5rem; }
   .brain-legend { order: 3; position: static; margin: 0 0 1rem; }
   .gm-read { order: 4; margin: 0 0 1rem; }
   .deck { border: 0; padding: 0; }
@@ -276,10 +277,4 @@ main:has(> .home) { max-width: var(--container-stage); padding-top: 1rem; paddin
   .deck-m { grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
   .sumring { justify-self: center; }
   .deck .gauges { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  /* Region labels move to two rows above and below the brain, and grow to stay legible. */
-  .brain .rl { font-size: 40px; letter-spacing: 0.08em; transform: translate(var(--mx), var(--my)); }
-  /* Marks scale up so shape (dot, ring, diamond, triangle) still reads at phone size. */
-  .brain .nd, .brain .lock { transform-box: fill-box; transform-origin: center; transform: scale(1.7); stroke-width: 2.4; }
-  .brain .due-m { stroke-width: 3.4; }
-  .brain .cur-code { font-size: 34px; }
 }

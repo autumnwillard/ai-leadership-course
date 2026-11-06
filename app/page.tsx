@@ -2,7 +2,7 @@ import { Suspense, type ReactNode } from "react";
 import { getAllLabs, getAllLessons } from "@/lib/content";
 import { getHomeModel, type HomeModel } from "@/lib/home";
 import { GameMenu, type MenuItem } from "@/components/home/game-menu";
-import { BrainNetwork } from "@/components/home/brain-network";
+import { HoloBrain } from "@/components/home/holo-brain/holo-brain";
 import { BootSequence } from "@/components/home/boot-sequence";
 import { InstrumentDeck } from "@/components/home/instrument-deck";
 import { readouts } from "@/components/home/readouts";
@@ -33,7 +33,7 @@ async function HomeStage() {
   return (
     <>
       <div className="home-stage">
-        <BrainNetwork brain={m.brain} blocks={m.blocks} id="brain" />
+        <HoloBrain brain={m.brain} id="brain" />
         <GameMenu items={menuItems(m)} readouts={readouts(m)} netId="brain" />
         <Legend />
       </div>
@@ -172,7 +172,7 @@ function menuItems(m: HomeModel): MenuItem[] {
   ];
 }
 
-/** Key to the network's marks: shape plus word, never colour alone. Decorative twin of the SVG title. */
+/** Key to the brain's marks: shape plus word, never colour alone. Decorative twin of its text alternative. */
 function Legend() {
   return (
     <ul className="brain-legend boot-fade" aria-hidden="true">
@@ -203,7 +203,7 @@ function Legend() {
       </li>
       <li className="lg-due">
         <svg viewBox="0 0 16 16">
-          <path d="M8 2.2 14.6 13.6H1.4Z" fill="none" />
+          <path d="M3.2 4.6A6 6 0 0 1 12.8 4.6M12.8 11.4A6 6 0 0 1 3.2 11.4" fill="none" />
         </svg>
         review due
       </li>

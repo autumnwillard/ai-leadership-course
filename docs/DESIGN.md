@@ -224,7 +224,7 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
 
 `app/page.tsx` plus `components/home/*`. The data comes from `lib/home.ts` (`getHomeModel`), one read per request over the real progress, mastery, review, diagnostic and glossary data.
 
-**Stage** (`.home-stage`, 1280px max, a `--line-2` frame) has three columns: the game menu, the brain network, and the readout. From 860 to 1200px the readout moves under the brain so the brain keeps its width. Under 860px it stacks: menu, network band, legend, readout, deck.
+**Stage** (`.home-stage`, 1280px max, a `--line-2` frame) has three columns: the game menu, the holo brain, and the readout. The brain's canvas runs 4rem under the menu's right edge. From 860 to 1200px the readout moves under the brain so the brain keeps its width. Under 860px it stacks: menu, brain (a square band, at most 26rem tall), legend, readout, deck.
 
 **Game menu** (`GameMenu`, a client island):
 
@@ -233,7 +233,7 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
 - **Selection:** hover and focus both select. The bracket (`.gm-sel`) is measured from the item's box and slides with `transform` over 340ms `--ease-hud`. It doesn't animate its first placement. The selected label turns cyan, 600 weight, 0.09em, with `glow-text`.
 - **Keys:** ArrowUp and ArrowDown move focus and wrap; Home and End jump. Enter and click **charge** the item, then navigate. Modified clicks (new tab) are left to the browser.
 - **Focus indicator:** the standard 2px cyan ring, inset (`outline-offset: -2px`, because the item clips its charge layer), plus an underlined label. Hover can move the bracket elsewhere, so the ring is what marks keyboard focus.
-- Selecting an item swaps the **readout** and sets `data-hl` on the network.
+- Selecting an item swaps the **readout** and sets `data-hl` on the brain (`#brain`), which lights a block (§5.3).
 
 **Readout** (`.gm-read`, a `hud-panel`): server-rendered content per command (`components/home/readouts.tsx`), headed by an `h2#gm-read-h`.
 
@@ -254,45 +254,27 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
   - The quiz result.
 - Right: the **weekly rhythm**: "3 of 4 active days", the activity count with what it counts, and the `Waveform`. There are no streaks. Use one noun (active days) for the goal everywhere.
 
-### 5.3 The brain network
+### 5.3 The holo brain
 
-`lib/brain-layout.ts` (pure, deterministic, unit-tested) and `components/home/brain-network.tsx` (server SVG).
+`components/home/holo-brain/`: `geometry.ts` (pure, deterministic, unit-tested), `render.ts` (the canvas2d renderer) and `holo-brain.tsx` (the client component). Ported from the approved playground renderer, `docs/design/reference/brain-lab2/holo.js`; keep its algorithms and look.
 
-- **Shape:** a side-view brain facing left, made of contour nodes and links: the cortex outline, the cerebellum, the brain stem, and dotted fissures (lateral, central, parieto-occipital, cerebellar folia).
-- **Regions:** each course block is a lobe.
-
-  | Block | Region | Why |
-  |---|---|---|
-  | Judge | frontal lobe | decisions |
-  | Lead | the motor strip | turning decisions into action |
-  | Use | parietal lobe | hands-on craft |
-  | Engineering | occipital lobe | |
-  | Product | temporal lobe | |
-  | Capstones | cerebellum | coordination: it all comes together |
-
-  Unknown blocks take the next free region.
-- **Nodes:** each lesson is a node. A module is a chain along a curved "gyrus" lane parallel to its lobe's outline. Odd modules run backwards, so the module-to-module links stay short. Jitter is seeded per module (mulberry32), so the same course always gives the same picture.
-- **Edges**, in layers:
-  - lesson → lesson inside a module (solid, teal when both ends are done);
-  - module → module inside a block (dashed);
-  - six prerequisite **tracts** between regions, following the course order (Use → Judge → Lead → Engineering and Product → Capstones), each joining the closest pair of lessons (dotted azure).
-  - Each edge class is one `<path>`.
-- **Node states:**
-  - done: filled teal, in a bloom group;
-  - current: filled cyan, with a lock-on bracket, two pulse rings (`.amb`) and its code;
-  - ahead: hollow `--flt`;
-  - lab: a diamond, whatever its state;
-  - review due: an amber triangle above the first due lesson of each module (one per module keeps chains readable).
-- **Highlights:** the menu sets `data-hl`.
-  - `continue` lights the current block's region (a radial glow in night; daylight has no halos, so the label and strokes carry it) and dims the rest.
-  - `missions` lights every region label.
-  - `labs` dims non-labs and outlines labs.
-  - `review` dims all but due lessons.
-  - `codex` dims all but lessons that teach glossary terms.
-  - `progress` lights the focus module.
-- **Accessibility:** `<svg role="img">` with a `<title>` summary (lessons, regions with done counts, the current lesson, due count, "labs are diamonds"). The menu and readouts carry the same information, and a visible legend (aria-hidden) keys the shapes.
-- **Small screens:** region labels move to two rows above and below the brain, at 40 user units (about 12.5px at 390px), and node marks scale 1.7× so dot, ring, diamond and triangle stay distinguishable.
-- **Cost:** about 74 node elements plus about 30 others; no client JS.
+- **Picture:** a rotating point-cloud brain hologram above a projector disc. Canvas2d with a hand-rolled 3D pipeline: a parametric cortex (noise gyri, an open Sylvian fissure), cerebellum and stem; rotation, perspective, and alpha from facing and depth; points batched by colour and alpha level.
+- **Settings** (fixed; no on-page controls): 4500 points × the intensity scale (intensity 0.6, so 3510), spin 0.3, tilt 0.2, gyri 0.7, anchor size 1.75, seed 7; scanlines, flicker, projector disc and HUD arcs on. Glow is 1 at night and 0 in daylight (ink on paper: no additive blending).
+- **Lessons are anchors**, spread evenly over the visible cortex and the back of the cerebellum, in course order: left hemisphere, then right, then cerebellum. Placement samples candidate points weighted by surface area, then farthest-point seeding, weighted Lloyd relaxation and a repulsion polish give 74 near-uniform slots; each part's slots are ordered as a short path (nearest neighbour plus 2-opt), so consecutive lessons sit side by side. Blocks are no longer lobes, so there are no region labels.
+- **Marks:**
+  - done: a filled `--teal` dot, and the surface points around it light up (with a halo at night);
+  - current: a `--cyan` flare with pulse rings and crosshair ticks, and a beam up to a bracketed callout ("NOW ▸ LESSON", the code and title; the code only under 560px);
+  - ahead: a hollow ring;
+  - lab: a diamond (`--azure` outline when ahead), whatever its state;
+  - review due: amber arc brackets around the anchor;
+  - module arcs join consecutive lessons of a module on the same part, teal when both ends are done.
+- **HUD:** rotating arcs and a tick ring around the brain, and a progress arc with "SYNC n%" and "done/total" at the lower left; the projector disc has rings, ticks, a light cone and rising motes.
+- **Palette:** read from the CSS tokens with `getComputedStyle`: `--void` ground, `--hull` centre wash, `--fg`, `--dim`, `--edge` for lines and neutral points, `--teal` lit, `--cyan` now, `--azure` labs and accent, `--amber` due. A MutationObserver on `<html>` repaints when next-themes toggles `.light`.
+- **Highlights:** the menu sets `data-hl`; the component maps it to a block and mirrors it as `data-highlight`. `continue` lights the current lesson's block and `progress` the focus module's block; the other points, arcs and anchors dim. The other commands light everything (`data-highlight="all"`).
+- **Interaction:** drag rotates it (pointer only, with a short fling); it's not a tab stop and takes no keys. On a mouse, hovering an anchor shows its code and title in a small tooltip.
+- **Accessibility:** the wrapper is `role="img"` with an `aria-label`: lessons, done count, the current lesson's code and title, reviews due, "Agent-lab lessons are diamonds". The canvas and tooltip are `aria-hidden`. The menu and readouts carry the same information, and the visible legend (aria-hidden) keys the shapes.
+- **Loading:** the server renders the wrapper and a CSS placeholder (the projector-disc rings) at the final size, so nothing shifts. After the boot sequence ends, the component imports `render.ts` (its own chunk, not in the first-paint JS), builds the geometry once (about 30–90ms) and sets `data-ready`. New progress data relights the anchors without a rebuild.
+- **Cost:** one canvas at `devicePixelRatio` capped at 2; about 1.5ms per frame at 1280px (p95 under 3ms). The loop runs only while motion is allowed, the tab is visible and the canvas is on screen (IntersectionObserver).
 
 ### 5.4 Shared components (`components/ui/`)
 
@@ -361,9 +343,9 @@ See §5.4. It's the shared "select" moment: one authored animation, not scattere
 
 Ambient motion is always the `.amb` class:
 
-- the pulse rings on the current node;
-- one 1px sweep line across the brain every 11s;
 - the waveform rider.
+
+The holo brain (§5.3) is the one exception: its canvas loop isn't CSS, so `holo-brain.tsx` follows the same rules in JS. It pauses while the tab is hidden or the canvas is off screen, and stops under reduced motion or Motion off.
 
 It pauses while the tab is hidden (`html.is-hidden`) and stops entirely under reduced motion or Motion off. Don't add ambient loops elsewhere without the `.amb` class.
 
@@ -382,7 +364,8 @@ It pauses while the tab is hidden (`html.is-hidden`) and stops entirely under re
 - every animation and transition collapses to 0.01ms;
 - the charge fills instantly;
 - the bracket jumps instead of sliding;
-- the rider rests at today.
+- the rider rests at today;
+- the holo brain draws one still frame at a 3/4 angle and runs no loop; dragging still turns it.
 
 Colour and opacity changes that carry state stay. JS checks `motionOK()` from `lib/prefs.ts`.
 
@@ -409,10 +392,10 @@ Colour and opacity changes that carry state stay. JS checks `motionOK()` from `l
 `docs/perf-analysis.md` documents the fixes. Don't regress them.
 
 - Prefer server components and CSS. A client island should hold only interaction state: the menu selection, toggles, the boot.
-- Draw repeated decorations as single paths: the brain's contour dots are one path of zero-length round-capped segments, and each edge class is one path. Repeated icons are CSS-mask glyphs (`glyph-*`) or `<Icon>`, not lucide-react, on long lists.
+- Draw repeated decorations as single paths. Repeated icons are CSS-mask glyphs (`glyph-*`) or `<Icon>`, not lucide-react, on long lists.
 - One progress read per request (`cache()` per request); `getReviewSummary` is shared by the top bar and the page.
-- Data that depends only on content is `"use cache"`: the brain layout is computed once per content version (`brainLayout()` in `lib/home.ts`).
-- No new runtime dependencies for visuals: no motion library, canvas or WebGL.
+- Data that depends only on content is `"use cache"`.
+- No new runtime dependencies for visuals: no motion library or WebGL. The holo brain is the only canvas: hand-written canvas2d, loaded lazily, with its geometry built once per data change and a per-frame budget of a few ms (§5.3).
 
 ## 9. Files
 
@@ -422,6 +405,6 @@ Colour and opacity changes that carry state stay. JS checks `motionOK()` from `l
 | `app/layout.tsx` | Fonts, `PREFS_SCRIPT`, `SvgDefs`, skip link, top bar |
 | `components/shell/` | `site-header.tsx`, `crumbs.tsx`, `hud-toggles.tsx`, `theme-provider.tsx` |
 | `components/ui/` | `button.tsx`, `panel.tsx`, `instruments.tsx`, `icon.tsx`, `svg-defs.tsx`, `charge-link.tsx` |
-| `components/home/` | `game-menu.tsx`, `readouts.tsx`, `brain-network.tsx`, `instrument-deck.tsx`, `boot-sequence.tsx`, `home.css` |
-| `lib/` | `home.ts` (home data), `brain-layout.ts`, `rhythm.ts`, `prefs.ts`, `sound.ts`, `charge.ts` |
+| `components/home/` | `game-menu.tsx`, `readouts.tsx`, `holo-brain/` (§5.3), `instrument-deck.tsx`, `boot-sequence.tsx`, `home.css` |
+| `lib/` | `home.ts` (home data), `rhythm.ts`, `prefs.ts`, `sound.ts`, `charge.ts` |
 | `docs/design/reference/` | The round-5 demo sources and SPEC-NOTES (reference only) |
