@@ -19,7 +19,7 @@ Progress is stored locally in `data/course.db` (SQLite, gitignored). The databas
 
 ## Agent labs
 
-The app never calls an AI model. Agent labs give instructions to run in your own agent (Claude Code or chat). Terminal labs use the sample folders in `labs/`, which contain only fictional data.
+The app never calls an AI model. Agent labs give instructions to run in your own agent (Claude Code or chat). Terminal labs use the sample folders in `labs/`, which contain only fictional data. Each lab's setup command copies its folder to `~/starboard-labs/<folder>` (never overwriting an existing copy) and starts Claude Code there, so the session doesn't load this repo's own `CLAUDE.md`. A second "Start over" command replaces the copy with a fresh one.
 
 ## Authoring content
 

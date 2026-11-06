@@ -1,0 +1,61 @@
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+import { labCommands } from "./lab-commands";
+
+const dirs: string[] = [];
+afterEach(() => dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })));
+
+/** A temp HOME plus a course checkout whose path has a space and a quote in it. */
+function setup() {
+  const home = mkdtempSync(path.join(tmpdir(), "lab-cmd-"));
+  dirs.push(home);
+  const labs = path.join(home, "my course's repo", "labs");
+  mkdirSync(path.join(labs, "u9-lab", "desk"), { recursive: true });
+  writeFileSync(path.join(labs, "u9-lab", "notes.md"), "original");
+  // `claude` is replaced by a stub that prints where it was started.
+  const run = (cmd: string) =>
+    execFileSync("bash", ["-c", cmd.replace(/&& claude$/, "&& pwd")], { env: { ...process.env, HOME: home } })
+      .toString()
+      .trim();
+  return { home, labs, run };
+}
+
+describe("labCommands", () => {
+  it("copies the lab to ~/starboard-labs once and keeps the learner's changes on rerun", () => {
+    const { home, labs, run } = setup();
+    const { start } = labCommands(labs, "u9-lab");
+    expect(start).toContain("~/starboard-labs");
+    expect(run(start)).toBe(path.join(home, "starboard-labs", "u9-lab"));
+    const notes = path.join(home, "starboard-labs", "u9-lab", "notes.md");
+    writeFileSync(notes, "edited");
+    run(start);
+    expect(readFileSync(notes, "utf8")).toBe("edited");
+    expect(existsSync(path.join(home, "starboard-labs", "u9-lab", "u9-lab"))).toBe(false);
+  });
+
+  it("starts in a subfolder but copies the whole lab", () => {
+    const { home, labs, run } = setup();
+    expect(run(labCommands(labs, "u9-lab/desk").start)).toBe(path.join(home, "starboard-labs", "u9-lab", "desk"));
+    expect(existsSync(path.join(home, "starboard-labs", "u9-lab", "notes.md"))).toBe(true);
+  });
+
+  it("start over replaces the copy with a fresh one", () => {
+    const { home, labs, run } = setup();
+    const cmds = labCommands(labs, "u9-lab");
+    run(cmds.start);
+    const notes = path.join(home, "starboard-labs", "u9-lab", "notes.md");
+    writeFileSync(notes, "edited");
+    writeFileSync(path.join(home, "starboard-labs", "u9-lab", "extra.md"), "x");
+    expect(run(cmds.reset)).toBe(path.join(home, "starboard-labs", "u9-lab"));
+    expect(readFileSync(notes, "utf8")).toBe("original");
+    expect(existsSync(path.join(home, "starboard-labs", "u9-lab", "extra.md"))).toBe(false);
+  });
+
+  it("rejects folders that could escape the labs directory", () => {
+    expect(() => labCommands("/x", "../etc")).toThrow();
+    expect(() => labCommands("/x", "a b")).toThrow();
+  });
+});

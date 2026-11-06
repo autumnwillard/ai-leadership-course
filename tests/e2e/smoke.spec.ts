@@ -85,6 +85,15 @@ test("a lesson can be completed end to end, and progress persists", async ({
   const lab = page.getByRole("region", { name: "The agent loop, felt" });
   await expect(lab).toBeVisible();
   await expect(lab.getByText("Setup · shell")).toBeVisible();
+  await expect(lab.getByRole("region", { name: "Setup · shell" })).toContainText(
+    "cp -R '",
+  );
+  await expect(lab.getByRole("region", { name: "Setup · shell" })).toContainText(
+    "cd ~/starboard-labs/u1-1-agent-loop && claude",
+  );
+  await expect(lab.getByRole("region", { name: "Start over · shell" })).toContainText(
+    "rm -rf ~/starboard-labs/u1-1-agent-loop",
+  );
   await lab.getByText("Partly").click();
   await lab
     .getByLabel("What did you have to fix or redirect?")
