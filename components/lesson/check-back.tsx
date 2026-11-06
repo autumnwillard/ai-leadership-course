@@ -29,16 +29,14 @@ export function CheckBack({ labId, questions }: { labId: string; questions: stri
   }
 
   return (
-    <section aria-labelledby={`checkback-${labId}`} className="border-t border-border pt-5">
-      <h4 id={`checkback-${labId}`} className="mb-3 flex items-center gap-2">
-        <span aria-hidden className="font-mono text-ion">
-          ▸
-        </span>
-        <span className="text-hud text-fg-secondary">Check back</span>
+    <section aria-labelledby={`checkback-${labId}`} className="border-t border-line pt-5">
+      <h4 id={`checkback-${labId}`} className="lab-sec-h mb-3">
+        <span aria-hidden>▸</span>
+        <span>Check back</span>
       </h4>
 
       {savedAt ? (
-        <p role="status" className="flex items-center gap-2 font-semibold text-success">
+        <p role="status" className="flex items-center gap-2 font-semibold text-teal">
           <CircleCheck aria-hidden className="size-5" />
           Saved · {savedAt.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}
         </p>
@@ -51,40 +49,34 @@ export function CheckBack({ labId, questions }: { labId: string; questions: stri
           }}
         >
           <fieldset>
-            <legend className="mb-2 text-ui font-semibold">How did it go?</legend>
-            <div className="flex flex-wrap gap-2">
+            <legend className="mb-2 text-ui font-semibold text-fg">How did it go?</legend>
+            <div className="seg seg-lab">
               {OUTCOMES.map((o) => (
-                <label
-                  key={o.value}
-                  className={`flex min-h-10 cursor-pointer items-center rounded-md border px-3 text-ui has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring ${
-                    outcome === o.value ? "border-2 border-signal bg-signal-soft font-semibold" : "border-input bg-surface-2 hover:bg-surface-3"
-                  }`}
-                >
+                <label key={o.value}>
                   <input
                     type="radio"
                     name={`outcome-${labId}`}
                     value={o.value}
                     checked={outcome === o.value}
                     onChange={() => setOutcome(o.value)}
-                    className="sr-only"
                   />
-                  {o.label}
+                  <span>{o.label}</span>
                 </label>
               ))}
             </div>
           </fieldset>
           {questions.map((q, i) => (
             <label key={q} className="block">
-              <span className="mb-1 block text-ui font-semibold">{q}</span>
+              <span className="mb-1 block text-ui font-semibold text-fg">{q}</span>
               <textarea
                 rows={2}
                 value={answers[`q${i}`] ?? ""}
                 onChange={(e) => setAnswers((a) => ({ ...a, [`q${i}`]: e.target.value }))}
-                className="w-full rounded-md border border-input bg-background p-2.5 placeholder:text-fg-muted focus:border-signal"
+                className="lab-field"
               />
             </label>
           ))}
-          <Button type="submit" disabled={!outcome || pending}>
+          <Button type="submit" variant="lab" disabled={!outcome || pending}>
             {pending ? "Saving…" : "Save reflection"}
           </Button>
         </form>

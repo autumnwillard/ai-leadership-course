@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from "react";
 import { CircleCheck, CircleX } from "lucide-react";
+import "./blocks.css";
 
 /**
  * Side-by-side comparison of two outputs (before/after, with/without). Two columns from
@@ -22,7 +23,7 @@ export function Compare({ title, children }: { title?: string; children: ReactNo
       className="my-8"
     >
       {title && (
-        <figcaption id={id} className="not-prose mb-3 text-hud text-fg-secondary">
+        <figcaption id={id} className="not-prose cmp-cap">
           {title}
         </figcaption>
       )}
@@ -32,9 +33,9 @@ export function Compare({ title, children }: { title?: string; children: ReactNo
 }
 
 const TONES = {
-  neutral: { edge: "border-t-border-strong", Icon: null, word: null, text: "" },
-  worse: { edge: "border-t-danger", Icon: CircleX, word: "Weaker", text: "text-danger" },
-  better: { edge: "border-t-success", Icon: CircleCheck, word: "Stronger", text: "text-success" },
+  neutral: { cls: "", Icon: null, word: null },
+  worse: { cls: "side-worse", Icon: CircleX, word: "Weaker" },
+  better: { cls: "side-better", Icon: CircleCheck, word: "Stronger" },
 } as const;
 
 /** One side of a <Compare>. `tone` adds an icon and a word, never color alone. */
@@ -52,13 +53,13 @@ export function Side({
   return (
     <section
       aria-labelledby={id}
-      className={`min-w-0 rounded-md border border-border border-t-[3px] bg-surface-1 px-4 pb-4 pt-3 ${t.edge}`}
+      className={`side ${t.cls}`}
     >
-      <h4 id={id} className="not-prose mb-2 flex flex-wrap items-center justify-between gap-2">
-        <span className="text-ui font-semibold">{label}</span>
+      <h4 id={id} className="not-prose side-h">
+        <span className="text-ui font-semibold text-fg">{label}</span>
         {t.Icon && (
-          <span className={`flex items-center gap-1 text-hud ${t.text}`}>
-            <t.Icon aria-hidden className="size-3.5" /> {t.word}
+          <span className="chip">
+            <t.Icon aria-hidden /> {t.word}
           </span>
         )}
       </h4>

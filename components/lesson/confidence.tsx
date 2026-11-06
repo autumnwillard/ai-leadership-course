@@ -1,5 +1,7 @@
 "use client";
 
+import "./blocks.css";
+
 export type Confidence = "guess" | "unsure" | "sure";
 
 export const CONFIDENCE: { value: Confidence; label: string }[] = [
@@ -8,7 +10,7 @@ export const CONFIDENCE: { value: Confidence; label: string }[] = [
   { value: "sure", label: "Sure" },
 ];
 
-/** "How confident are you?" toggle used by checks and quizzes (DESIGN §5.5). */
+/** "How sure are you?" segmented radio group used by checks and quizzes (DESIGN §5.6). */
 export function ConfidencePicker({
   name,
   value,
@@ -18,28 +20,20 @@ export function ConfidencePicker({
   value: Confidence | null;
   onChange: (c: Confidence) => void;
 }) {
+  const labelId = `${name}-label`;
   return (
-    <div role="radiogroup" aria-label="How confident are you?" className="flex flex-wrap items-center gap-2">
-      <span aria-hidden className="text-hud text-fg-secondary">
-        Confidence
+    <div role="radiogroup" aria-labelledby={labelId} className="seg-wrap">
+      <span id={labelId} className="seg-label">
+        How sure are you?
       </span>
-      {CONFIDENCE.map((c) => (
-        <label
-          key={c.value}
-          className={`flex min-h-8 cursor-pointer items-center rounded-md border px-3 text-ui has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring ${
-            value === c.value ? "border-signal bg-signal-soft font-semibold" : "border-input bg-surface-2"
-          }`}
-        >
-          <input
-            type="radio"
-            name={name}
-            className="sr-only"
-            checked={value === c.value}
-            onChange={() => onChange(c.value)}
-          />
-          {c.label}
-        </label>
-      ))}
+      <div className="seg">
+        {CONFIDENCE.map((c) => (
+          <label key={c.value}>
+            <input type="radio" name={name} checked={value === c.value} onChange={() => onChange(c.value)} />
+            <span>{c.label}</span>
+          </label>
+        ))}
+      </div>
     </div>
   );
 }
