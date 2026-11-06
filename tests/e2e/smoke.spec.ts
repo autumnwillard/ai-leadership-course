@@ -11,6 +11,7 @@ const PAGES = [
   "/m/u0-start-here/02-diagnostic",
   "/m/u1-agent-craft",
   "/m/u1-agent-craft/01-the-agent-loop-felt",
+  "/m/u1-agent-craft/quiz",
   "/m/u2-your-work-with-agents",
   "/glossary",
   "/review",
