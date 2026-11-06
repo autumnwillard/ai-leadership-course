@@ -25,7 +25,11 @@ export default async function Home() {
 }
 
 function HomeSkeleton() {
-  return <div className="home-stage home-skeleton" aria-busy="true" aria-label="Loading your progress" />;
+  return (
+    <div className="home-stage home-skeleton" aria-busy="true">
+      <span className="sr-only">Loading your progress</span>
+    </div>
+  );
 }
 
 async function HomeStage() {
