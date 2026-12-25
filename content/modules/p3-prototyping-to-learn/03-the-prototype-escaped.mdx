@@ -2,7 +2,9 @@
 
 ## The situation
 
-Tuesday morning. Jordan showed your throwaway "move my appointment" page to Meridian Realty yesterday. The page has sample data and no calendar behind it. You're about to find out what was said.
+You're a product manager at <Term id="larkspur">Larkspur</Term>, a scheduling app. You built a rough web page where clients could move their own appointments. It was a throwaway, made to test one question, with sample data and no real calendar behind it.
+
+It's Tuesday. Yesterday Jordan, from Sales, showed that page to a customer, Meridian Realty. You're about to find out what was said.
 
 <Predict
   id="p3-3.predict-why-escape"
@@ -34,7 +36,7 @@ Five calls at most. There's no timer. Read each situation before you choose.
 
 Nobody in that story was careless on purpose. Jordan saw something that answers a real customer need and showed it to the customer. That will happen again, and telling Sales to stop looking at your work won't prevent it.
 
-What prevents the damage is agreed in advance: what every prototype carries, who may show it, when it dies, and what has to be true before it becomes a product. If you write that after the demo, it sounds like a complaint about Jordan.
+What prevents the damage is a few rules agreed in advance: how every prototype is labeled, who may show it, when it gets deleted, and what has to be true before it becomes a product. If you write them after the demo, they sound like a complaint about Jordan.
 
 </Step>
 
@@ -69,7 +71,7 @@ If one escapes
 - If anyone is relying on it, take it down first.`}
 />
 
-Two lines do most of the work. The expiry date kills the prototypes that would otherwise sit at a forgotten address. "Rewrite or keep, decided on purpose" lets an engineer say the code is fine without letting that happen by default.
+Two lines do most of the work. The expiry date gets rid of prototypes that would otherwise sit online, forgotten. The "Rewrite or keep" line makes someone decide whether the prototype's code is good enough for the real product, so it doesn't get used just because it's there.
 
 Keep it to a page. A longer one won't be read by the person about to demo something in ten minutes.
 
@@ -80,7 +82,7 @@ Keep it to a page. A longer one won't be read by the person about to demo someth
 <Check
   id="p3-3.check-promotion"
   objective="p3.graduate"
-  question="Lena reads your prototype and says the code is cleaner than expected. What's still needed before customers use it?"
+  question="Lena, a staff engineer, reads your prototype's code and says the code is cleaner than expected. What's still needed before customers use it?"
   options={[
     "Nothing, if Lena is satisfied with the code",
     "A rewrite, because prototype code can never be kept",
@@ -93,7 +95,7 @@ Keep it to a page. A longer one won't be read by the person about to demo someth
     1: "Keeping it can be a fine decision. The problem is keeping it without deciding.",
     3: "Another review may find bugs. It can't own the feature or answer a customer.",
   }}
-  explain="The bar is about what surrounds the code. Good code with no owner and no tests is still a prototype."
+  explain="Clean code is only part of it. With no owner and no tests, it's still a prototype."
 />
 
 <Check
@@ -122,7 +124,7 @@ Keep it to a page. A longer one won't be read by the person about to demo someth
 <Callout title="Take this with you" kind="key">
 - A prototype someone relies on is production with none of the protections.
 - Correct a wrong promise early, and with the person who made it.
-- Promise a date for an answer until someone has estimated the work.
+- Until someone has estimated the work, don't promise a delivery date. Promise a date when you'll have an answer.
 - Keeping prototype code is fine when someone decides it, owns it and tests it.
 - Label it, keep real data out, and give it an expiry date.
 </Callout>

@@ -21,19 +21,31 @@ Read this before writing or rebuilding a lesson. The models are U1.3, U3.1 and L
 ## Analogies
 
 - **One per hard idea**, and stick with it. Start from something everyone knows.
+- **One picture at a time.** Don't stack a second image on the first. Test each part: would this make sense said about the real thing? You'd leave notes for a forgetful colleague. You wouldn't clear their desk.
 - **Use it the way people talk.** If it breaks somewhere that matters, say so in passing: "Of course, unlike a new hire, it won't pick things up as it goes." One clause or one sentence. No "limits of this analogy" section.
 - **Be careful with human ones.** They can make people trust an agent more than they should.
 
 | Idea | We say |
 |---|---|
 | Briefing an agent | A brilliant new hire who doesn't know how you work |
-| Context window | A desk with limited space, cleared after every session |
-| `CLAUDE.md`, skill, hook | A note on the desk, a recipe card in the drawer, a locked door |
+| Every session starts fresh | The new hire forgets everything overnight |
+| Context window | How much they can hold in their head at once |
+| `CLAUDE.md`, skill, hook | A note they read every morning, a how-to they look up, a locked door |
 | Giving it more freedom | Teaching someone to drive |
 | Uneven ability | A jagged wall you can't see |
 | Made-up answers | A blurry copy (once, in J1) |
 
 Skip "AI is an intern" and "AI is autocomplete". The first undersells it, and the second doesn't help anyone predict what an agent will do.
+
+## Clarity
+
+Assume the reader opened this lesson on its own, a week after the last one.
+
+- **Say what a thing is before you use it.** That goes for people, files, documents, numbers and product names.
+- **No pointing at things the reader can't see.** "The digest", "that rule" and "the check from before" need a few words of context.
+- **Say what's going on before asking for a decision.** Who are you, what are you looking at, and why does it matter?
+- **Prefer the plain sentence to the clever one.** If a line needs a second read, rewrite it.
+- **Explain jargon in passing** the first time: "a pull request (a proposed change to the code)".
 
 ## Larkspur
 

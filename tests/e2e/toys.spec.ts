@@ -36,14 +36,14 @@ for (const width of [1280, 390]) {
 
     test("notes: the right three places give three clean drafts", async ({ page }) => {
       await page.goto("/m/u1-agent-craft/03-context-that-persists");
-      const t = toy(page, "What's on the desk?");
+      const t = toy(page, "The forgetful new hire");
       await expect(t.getByText("Named a customer")).toHaveCount(2);
       for (const name of [/main point/, /name customers/, /real dates/]) {
-        await t.getByRole("radiogroup", { name }).getByRole("radio", { name: "Just say it" }).focus();
+        await t.getByRole("radiogroup", { name }).getByRole("radio", { name: "Tell it once" }).focus();
         await page.keyboard.press("ArrowRight");
       }
       if (SHOTS) await page.screenshot({ path: `${SHOTS}/toy-notes-mid-${width}.png`, fullPage: true });
-      await t.getByRole("radiogroup", { name: /20 steps/ }).getByRole("radio", { name: "Just say it" }).focus();
+      await t.getByRole("radiogroup", { name: /20 steps/ }).getByRole("radio", { name: "Tell it once" }).focus();
       await page.keyboard.press("ArrowLeft"); // wraps to "A skill"
       await expect(t.getByRole("status")).toContainText("Three clean drafts.");
       await finish(page, `notes-${width}`);

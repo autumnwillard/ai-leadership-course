@@ -4,7 +4,7 @@
 
 Gwen, Larkspur's VP of Product, wanted everyone using AI, and now they are. She has a new question: "Everyone tells me they're faster. So why isn't anything reaching customers sooner?"
 
-She'd like to buy more agents. Try that first.
+She'd like to run more AI agents (AI tools that do a task from start to finish). You're the manager who checks the team's work before it goes out. Try her idea first, and see what happens to your day.
 
 <QueueToy />
 
@@ -16,9 +16,9 @@ She'd like to buy more agents. Try that first.
 
 If you widen the road before a narrow bridge, everyone just gets to the bridge sooner.
 
-You were the bridge. Going from two agents to four filled the waiting pile and shipped nothing extra. Rushing let mistakes out. What worked was deciding that some things didn't need to cross your desk at all.
+In that toy, you were the bridge: every draft had to go through you. At 20 minutes a draft, going from two agents to four filled the waiting pile and shipped nothing extra. Rushing let mistakes out. What worked was deciding that some drafts didn't need your review at all.
 
-It happens outside the toy, too. A [December 2026 working paper](https://fion.ac/jellyfish.pdf) looked at several hundred firms using coding agents. Each worker opened 35.7% more pull requests, and the time from asking for review to merging went up 56.1%.
+It happens outside the toy, too. A [December 2026 working paper](https://fion.ac/jellyfish.pdf) looked at several hundred firms using coding agents. Each worker opened 35.7% more pull requests (proposed changes to the code). But the wait from asking for a review to the change going in rose 56.1%.
 
 Review is only one bridge. Here are four more, from companies that found theirs. They're telling their own stories, so take the numbers as claims.
 
@@ -36,7 +36,7 @@ The catch: any employee can open any site, and overwrite it. Great for a lunch p
 
 ## "Which prompt are you using?" Figma
 
-Figma's product managers each had their own prompts and skills. They [built one shared set](https://www.figma.com/blog/inside-a-figma-pms-ai-toolkit/), called PM OS: 31 skills that every PM installs, plus a private space of their own.
+Figma's product managers each had their own prompts and skills (saved instructions an agent follows for a particular job). They [built one shared set](https://www.figma.com/blog/inside-a-figma-pms-ai-toolkit/), called PM OS: 31 skills that every PM installs, plus a private space of their own.
 
 They started with far too many and cut them. Then every PM installed it at an offsite and "roasted" it. The article doesn't give measured results. You'll build a small version for your team in L1.4.
 
@@ -50,11 +50,11 @@ An agent that asks before every step needs a babysitter. One that never asks cou
 
 ## "Why are the tests so slow?" Anthropic and Linear
 
-Anthropic says its automated test jobs [grew 25 times in six months](https://claude.com/blog/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic). Its first patch lasted 70 days, the second 29, and the third less than one. Then one engineer spent three weeks redesigning it. (Anthropic sells coding agents, so it likes this story.)
+Software teams run automated tests on each code change before it goes in. More changes mean more tests. Anthropic says its test jobs [grew 25 times in six months](https://claude.com/blog/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic), and the system running them couldn't keep up. The first quick fix lasted 70 days, the second 29, and the third less than one. Then one engineer spent three weeks redesigning it. (Anthropic sells coding agents, so it likes this story.)
 
-[Linear](https://linear.app/now/ci-bottleneck-reworked.md) had nearly four times as many tests by September as in January. After a rework, each change waited slightly less than before.
+[Linear](https://linear.app/now/ci-bottleneck-reworked.md), which makes project-tracking software, had nearly four times as many tests by September as in January. After a rework, each change waited slightly less than before.
 
-If your team doesn't write code, your version is anything built for a few requests a week: legal, brand approval, the monthly release meeting.
+If your team doesn't write code, look for any step that was set up to handle a few requests a week and now gets dozens. It might be legal review, brand approval or the monthly release meeting.
 
 </Step>
 
@@ -81,7 +81,7 @@ Then find the **longest gap**. The work itself often took an hour, and the gap w
 
 Here's one from Larkspur: a customer dashboard that Sam in Support built with an agent. Asked for Monday. Working by Monday afternoon. It reached the support team the following Tuesday, because nobody knew where it was allowed to live. Better prompts wouldn't have saved a single day.
 
-Do three pieces of work before you change anything. If the longest gap is in the same place each time, that's what to bring to Gwen.
+Do this for three pieces of work before you change anything. If the longest gap is in the same place each time, that's what to bring to Gwen.
 
 And once you fix it, the queue moves to the next bridge. Look again in a few months.
 

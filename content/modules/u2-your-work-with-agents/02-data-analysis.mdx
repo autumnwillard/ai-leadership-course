@@ -4,7 +4,9 @@
 
 Gwen, the VP of Product, posts in #product-leads: "Hearing the new onboarding checklist bumped week-4 retention by about 10 points. I'd like to put that in the board update on Thursday. Can someone confirm the number?"
 
-Theo, who owns the metrics, is out until Monday. Priya asks you to get an agent to run it from the usage export today. Whatever you send, Gwen will put in front of the board.
+Larkspur makes scheduling software. The checklist is five setup steps that new customers now see after signing up. Week-4 retention is the share of new accounts still using the product in their fourth week.
+
+Theo, who owns the metrics, is out until Monday. So Priya, the product manager, asks you to have an agent work it out today from the usage export, a spreadsheet with one row per new account. Whatever you send, Gwen will put in front of the board.
 
 <Predict
   id="u2-2.predict-wrong"
@@ -26,11 +28,11 @@ Theo, who owns the metrics, is out until Monday. Priya asks you to get an agent 
 
 Every metric is three decisions plus arithmetic:
 
-1. **Who's in it.** The population, and what's excluded. All new accounts, or only self-serve ones? Test accounts? Migrations?
+1. **Who's in it.** The population, and what's excluded. All new accounts, or only self-serve ones (people who signed up on the website by themselves)? What about test accounts, or customers moved over from a competitor?
 2. **What counts.** The definition. "Retained in week 4" means what, exactly? Active on any day in days 22–28? Measured from when?
-3. **Compared how.** The <Term id="cohort">cohort</Term> split. Before and after a date, or by which experience each account actually got? And what about accounts whose week 4 hasn't happened yet?
+3. **Compared how.** How you divide accounts into groups, called <Term id="cohort">cohorts</Term>. Before and after a date, or by which experience each account actually got? And what about accounts whose week 4 hasn't happened yet?
 
-An agent given only a CSV and a question picks the most literal reading of your question. Ask "did retention go up after Sep 14?" and you get a before-and-after split on Sep 14, whether or not that's how the change rolled out. It rarely stops to ask, and the answer looks just as finished either way.
+An agent given only a data file and a question picks the most literal reading of your question. The checklist launched on Sep 14. Ask "did retention go up after Sep 14?" and you get a before-and-after split on Sep 14, whether or not that's how the change rolled out. It rarely stops to ask, and the answer looks just as finished either way.
 
 So before you look at any number, ask the agent to **state its definitions, with the row counts each choice included or excluded**, and to **show the code or commands it ran**. You don't need to read code to check a filter line like `signup_source == "self_serve"`.
 
@@ -76,9 +78,9 @@ Then draft a reply to Priya in five lines or fewer: the number, the accounts beh
 
 <LookFor>
 - **The before/after date split.** The checklist went to 50% of signups on Sep 14 and 100% on Sep 21, so 8 accounts in the "after" group never saw it. The `onboarding` column says who did.
-- **The wrong population.** 14 sales-assisted and migrated accounts with a full week 4 sit in the "after" group, against 6 before. They get CSM-led onboarding, never see the checklist, and retain at over 90%. Including them is most of Gwen's "10 points": all accounts split on Sep 14 gives 53.4% (31 of 58) → 63.5% (33 of 52).
+- **The wrong population.** Some accounts came through Sales or moved over from a competitor: 14 with a full week 4 in the "after" group, against 6 before. A customer success manager runs their setup, so they never see the checklist, and over 90% of them stay. Including them is most of Gwen's "10 points": all accounts split on Sep 14 gives 53.4% (31 of 58) → 63.5% (33 of 52).
 - **Blanks treated as zero.** 34 accounts created after Oct 8 don't have a week 4 yet. Counting them as "not retained" turns the result into a fall, to 38%. Neither number is right.
-- **The right answer:** self-serve accounts, complete windows, split by onboarding: old flow 50.0% (30 of 60) vs checklist 53.3% (16 of 30). That's +3 points on 30 accounts, well within noise.
+- **The right answer:** self-serve accounts, complete windows, split by onboarding: old flow 50.0% (30 of 60) vs checklist 53.3% (16 of 30). That's +3 points on 30 accounts, which could easily be chance.
 - **Did it ask?** Did the first run read `docs/` on its own, or question the before/after framing? Most runs don't. That's the habit you're building: you ask for definitions every time.
 </LookFor>
 
@@ -90,7 +92,7 @@ Then draft a reply to Priya in five lines or fewer: the number, the accounts beh
 
 ## What you just saw
 
-The first run wasn't sloppy. It answered the question it was given, on the data it was given, with correct arithmetic. The cohort definition was wrong because the question was, and the definition that would have fixed it was in a document nobody pointed it to.
+The first run wasn't sloppy. It answered the question it was given, on the data it was given, with correct arithmetic. But the question compared the wrong groups, so the answer did too. The team's own definition would have fixed it, and that was in `docs/metric-definitions.md`, which nobody had mentioned to the agent.
 
 <Callout title="Ask these before you trust any number" kind="key">
 - **Who's in it, and who's excluded?** With counts.
@@ -133,7 +135,7 @@ Here, two of those apply: it's going to the board, and it implies a cause. The r
   ]}
   answer={1}
   why={{
-    0: "You'd be sending a number whose definition you haven't seen. Here, that number was mostly sales-led accounts that never saw the checklist.",
+    0: "You'd be sending a number whose definition you haven't seen. Here, most of the rise came from accounts that Sales or a migration brought in, which never saw the checklist.",
     2: "A rerun with the same definitions gives the same wrong answer, which feels like confirmation and isn't.",
     3: "A chart makes the number more convincing without making it more correct.",
   }}
@@ -164,7 +166,7 @@ Here, two of those apply: it's going to the board, and it implies a cause. The r
   objective="u2.analysis"
   question="The corrected analysis: old flow 50% (60 accounts), checklist 53% (30 accounts). What do you tell Priya?"
   options={[
-    "No detectable effect yet: +3 points on 30 accounts is within noise. Keep a number out of the board update, and revisit when the October cohorts have their week 4.",
+    "No detectable effect yet: +3 points on 30 accounts is within noise. Keep a number out of the board update, and look again once the accounts created in October have finished their fourth week.",
     "The checklist improved retention by 3 points.",
     "The checklist didn't work. We should roll it back.",
     "Use the original 10-point figure, since the board likes good news.",

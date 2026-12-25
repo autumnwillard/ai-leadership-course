@@ -36,7 +36,7 @@ export function TrustToy() {
       title="Fifty runs"
       goal={
         <>
-          One agent, three jobs. It makes the same three mistakes in every one. <b>Find the setting that costs you the fewest hours for each job.</b>
+          One agent does three jobs, 50 times each, and makes three mistakes in every job. You pay in hours: time spent checking, plus time cleaning up any mistake that gets out. <b>Find the setting that costs you the fewest hours for each job.</b>
         </>
       }
       note="Hours and mistakes are invented to show the pattern."

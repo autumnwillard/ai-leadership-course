@@ -13,7 +13,7 @@ const clock = (t: number) => {
 
 function message(s: ReturnType<typeof queueAt>, agents: number) {
   const n = s.shipped.length;
-  if (queueSolved(s)) return "You did it. You read just as carefully as before. You changed what needs reading.";
+  if (queueSolved(s)) return "You did it. You didn't have to rush. You let the small, easy-to-undo drafts skip your review, and kept your time for the rest.";
   if (s.missed) return `${n} shipped, and ${s.missed} went out with a mistake you skimmed past.`;
   if (s.waiting > 2)
     return agents >= 3
@@ -35,8 +35,8 @@ export function QueueToy() {
       title="Where does the work pile up?"
       goal={
         <>
-          You&apos;re the only reviewer, and each agent finishes a draft every 30 minutes.{" "}
-          <b>Can you ship 30 by 5 pm, with 2 or fewer waiting and no mistakes getting past you?</b>
+          AI agents write drafts, and you check each one before it ships. It&apos;s 9 am. You&apos;re the only reviewer, and each agent finishes a draft every 30 minutes.{" "}
+          <b>Can you ship 30 drafts by 5 pm, with 2 or fewer waiting and no mistakes getting past you?</b>
         </>
       }
       note="The numbers are invented to show the pattern."
@@ -50,14 +50,14 @@ export function QueueToy() {
         </label>
         <label>
           <span className="toy-lab">
-            Minutes you spend on each <b className="num">{minutes}</b>
+            Minutes you spend on each draft <b className="num">{minutes}</b>
           </span>
           <input type="range" min={5} max={30} step={5} value={minutes} onChange={(e) => { setMinutes(+e.target.value); jump(DAY); }} />
         </label>
       </div>
       <label className="toy-tick">
         <input type="checkbox" checked={light} onChange={(e) => { setLight(e.target.checked); jump(DAY); }} />
-        <span>Small, easy-to-undo changes skip your desk (about half of them)</span>
+        <span>Let small, easy-to-undo drafts go out without your review (about half of all drafts)</span>
       </label>
       <div className="toy-cols">
         <div className="toy-col">
@@ -77,7 +77,7 @@ export function QueueToy() {
       </div>
       <p className="toy-key" aria-hidden>
         <span className="toy-sq is-done"><i /></span> you read it
-        <span className="toy-sq is-done"><i className="is-light" /></span> skipped your desk
+        <span className="toy-sq is-done"><i className="is-light" /></span> went out without you
         <span className="toy-sq is-done"><i className="is-bad" /></span> has a mistake
       </p>
       <div className="toy-row">

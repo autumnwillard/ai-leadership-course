@@ -2,9 +2,11 @@
 
 ## The situation
 
-Your agent is like a brilliant new hire with one odd problem: its desk is cleared after every session. Whatever you told it on Friday is gone by Monday.
+Your agent is like a brilliant new hire with one odd problem: every morning, they've forgotten everything you told them the day before.
 
-So where you put a note matters as much as what it says. Have a go.
+You'd cope. You'd leave them notes. The trick is working out which notes to leave, and where.
+
+Try it with an agent that writes for your software team. A bug fix is under way, and you need two weekly status updates on it, then the release notes (the announcement of what's new) once it ships.
 
 <NotesToy />
 
@@ -14,15 +16,15 @@ So where you put a note matters as much as what it says. Have a go.
 
 ## What just happened
 
-You found the three places a note can live.
+There are three ways to tell a forgetful new hire something.
 
-**Saying it** works right now, and only now. That's perfect for thanking Raj, and hopeless for a rule you care about every week.
+**Tell them today.** That's an ordinary prompt. It works now, and it's gone tomorrow. Perfect for thanking Raj once, and hopeless for a rule that matters every week.
 
-**`CLAUDE.md`** is a note waiting on the desk each morning. It's a plain text file in your project folder, and Claude Code reads it before you type anything. Other agents look for the same thing under the name **`AGENTS.md`**.
+**Leave a note they read every morning.** That's **`CLAUDE.md`**, a plain text file you keep in your project folder. Claude Code reads it at the start of every session, before you type anything. Some other AI tools look for a file called **`AGENTS.md`**, which does the same job.
 
-**A skill** is a recipe card in the drawer. The agent takes it out when that kind of job comes up, so 20 steps for release notes don't crowd the desk while it writes a status update. You'll make one in U2.5.
+**Write a how-to they look up when they need it.** That's a **skill**: written steps for one kind of job. The agent opens it only when that job comes up, so it isn't rereading 20 publishing steps every time you want a status update. You'll make one in U2.5.
 
-Of course, unlike a real new hire, it won't pick up your habits by watching you. If a rule should stick, somebody has to write it down.
+Of course, unlike a real new hire, an agent won't pick up your habits by watching you. If a rule should stick, somebody has to write it down.
 
 </Step>
 
@@ -30,7 +32,7 @@ Of course, unlike a real new hire, it won't pick up your habits by watching you.
 
 ## Now do it for real
 
-Every Friday you have an agent draft the status update for the Outlook sync project. Every Friday you type the same corrections. Marcus, the engineering manager, wants the status first and the failure *rate*, and no customer names, because contractors read the channel.
+You're working on a bug at Larkspur, the course's made-up scheduling company: some bookings never reach people's Outlook calendars. Every Friday an agent drafts your status update on the fix, and every Friday you type the same corrections. Marcus, the engineering manager, wants the status first. Then the failure *rate*, meaning the share of bookings that didn't make it to Outlook. And no customer names, because contractors read the channel.
 
 <AgentLab
   id="u1-3"
@@ -43,6 +45,8 @@ Every Friday you have an agent draft the status update for the Outlook sync proj
   ]}
 >
 
+The lab folder holds the team's notes and numbers for two weeks, in `week-44/` and `week-45/`. Those are weeks of the year: late October and early November.
+
 **Round 1: correct by hand.**
 
 <Prompt
@@ -50,7 +54,7 @@ Every Friday you have an agent draft the status update for the Outlook sync proj
   text={`Write this week's status update for the Outlook sync project from the files in week-44/. Save it as update-w44.md.`}
 />
 
-Read it, then send your corrections. These are the rules your manager, Marcus, always wants:
+Read it, then send your corrections. These are the rules Marcus always wants:
 
 <Prompt
   label="Prompt 2: your corrections"
@@ -72,7 +76,7 @@ Also, this week only: thank Raj for getting the fix into review early.`}
 
 Note which rules it forgot. Don't correct it.
 
-**Round 3: write the rules down once.** Open `CLAUDE.md` in this folder and replace the placeholder under "House rules for status updates" with your rules, one line each. Edit it yourself or ask the agent to. Either way, decide which lines belong there and which don't. Then exit, start `claude --permission-mode manual` in the same folder, and run:
+**Round 3: write the rules down once.** Open `CLAUDE.md` in this folder and replace the placeholder under "House rules for status updates" with your rules, one line each. Edit it yourself or ask the agent to. Either way, decide which lines belong there and which don't. Then type `/exit`, run `claude --permission-mode manual` in the same folder so it loads the new rules, and paste:
 
 <Prompt
   label="Prompt 4: in a new session"
@@ -82,11 +86,11 @@ Note which rules it forgot. Don't correct it.
 Optional: run `/context` and confirm `CLAUDE.md` is listed among the memory files it loaded.
 
 <LookFor>
-- **Rate vs. raw count.** Raw failures rose from 1,240 to 1,410, but attempts rose more, so the rate fell from about 2.1% to 1.6%. Without rule 2, an update usually says failures are up. Theo's Slack message nudges it that way too.
-- **Customer names.** Week 45 mentions Brightpath and Northwind by name. Were they in the "before" update? The "after"?
+- **Rate vs. raw count.** Failures rose from 1,240 to 1,410, but Larkspur also tried to sync far more bookings, so the failure rate fell from about 2.1% to 1.6%. Things got better. Without rule 2 (report the rate), an update usually says failures are up. A Slack message in the folder from Theo, who works on data, nudges it that way too.
+- **Customer names.** The week 45 notes mention two customers, Brightpath and Northwind, by name. Were they in the "before" update? The "after"?
 - **Relative dates.** "Due next Friday" in Friday's standup means Fri Nov 13.
 - **The one-off line.** Thanking Raj was for one week only, so it belongs in that week's prompt, not in `CLAUDE.md`. If you asked the agent to add "these rules," check whether it copied that line in.
-- **Round 2 already following rules?** Claude Code has auto memory and may have saved notes from your corrections itself. If the session mentions a recalled or saved memory, that's why. `/memory` shows what's there.
+- **Round 2 already following rules?** Claude Code can save notes for itself as it works, a feature called auto memory. It may have saved your corrections. If the session mentions a recalled or saved memory, that's why. `/memory` shows what's there.
 </LookFor>
 
 To run the lab again, use the **Start over** command under Setup. It replaces your copy, including `CLAUDE.md`, with a fresh one.
@@ -99,7 +103,7 @@ To run the lab again, use the **Start over** command under Setup. It replaces yo
 
 ## Keep the note short
 
-Everything on the desk gets a little of the agent's attention, needed or not. So:
+If the morning note runs to ten pages, the important line gets lost. The same goes for `CLAUDE.md`: the agent reads all of it every time, whether today's job needs it or not. So:
 
 - **Add a line when you've corrected the same thing twice.**
 - **Make it checkable.** "Report the failure rate next to last week's" works. "Be accurate" doesn't.
@@ -110,11 +114,11 @@ Where you save the file decides who gets the note:
 
 | File | Who it's for |
 |---|---|
-| `CLAUDE.md` in the project folder | Everyone on the project, if you share it through git |
+| `CLAUDE.md` in the project folder | Everyone on the project, if you share it through git (the tool teams use to share and track files) |
 | `CLAUDE.local.md` in the project folder | You, on this project |
 | `~/.claude/CLAUDE.md` | You, on every project |
 
-One more thing. A note is still only a note: the agent almost always follows it, and now and then it doesn't. For a rule that can never be broken, you want a locked door. That's a hook, in U3.3.
+One more thing. A note is still only a note: the agent almost always follows it, and now and then it doesn't. For a rule that must never be broken, you need something that blocks the action, like a locked door instead of a sign. That's called a hook, and it's in U3.3.
 
 </Step>
 
@@ -144,7 +148,7 @@ One more thing. A note is still only a note: the agent almost always follows it,
   objective="u1.context"
   question="A teammate who also writes the weekly update wants your rules. Where should they live?"
   options={[
-    "In the project's CLAUDE.md, committed to the repo",
+    "In CLAUDE.md in the team's shared project folder",
     "In your ~/.claude/CLAUDE.md",
     "In CLAUDE.local.md in the project",
     "In a Slack message pinned to the channel",
@@ -155,7 +159,7 @@ One more thing. A note is still only a note: the agent almost always follows it,
     2: "CLAUDE.local.md is for personal, per-project notes and is kept out of git, so it isn't shared.",
     3: "People might read a pinned message. The agent won't, unless someone pastes it in every time.",
   }}
-  explain="A project CLAUDE.md in version control is shared: everyone who runs an agent in that repo gets the same rules, and changes to them can be reviewed like any other change."
+  explain="When CLAUDE.md is saved with the shared project files, everyone who runs an agent there gets the same rules, and changes to them can be reviewed like any other change."
 />
 
 </Step>

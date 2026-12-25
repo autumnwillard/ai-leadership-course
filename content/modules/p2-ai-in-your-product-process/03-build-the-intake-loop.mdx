@@ -2,13 +2,13 @@
 
 ## The situation
 
-Friday, Nov 6. This week brought 24 pieces of feedback by ticket, email, chat, NPS and call notes. Until now you've sorted them by hand into team queues. You want an agent to do it from Monday, and Marcus asks the obvious question: "How do we know it puts things in the right place?"
+You're a product manager at <Term id="larkspur">Larkspur</Term>, which makes a scheduling app. This week brought 24 pieces of customer feedback, from support tickets, emails, chats, surveys and call notes. Until now you've read each one and sent it to the right team's queue by hand. You want an agent to do it from Monday. Marcus, the engineering manager, asks the obvious question: "How do we know it puts things in the right place?"
 
-You have something useful: you labeled this week yourself.
+You have something useful. You already sorted this week's 24 yourself, so you can compare the agent's choices with yours. Your choices are the "labels" in this lesson.
 
 <Predict
   id="p2-3.predict-rules"
-  question="The agent routes all 24 using your first-draft rules. Where will it most likely disagree with your labels?"
+  question="You write down some first-draft rules, and the agent uses them to route all 24. Where will it most likely disagree with your labels?"
   options={[
     "Randomly, across all kinds of item",
     "Mostly where your team follows a convention that the rules never state",
@@ -24,16 +24,16 @@ You have something useful: you labeled this week yourself.
 
 ## The loop
 
-Four parts, all plain files:
+You're building a small process you can repeat every week: feedback comes in, the agent sorts it, you check the result and improve the rules. It has four parts, all plain files in the lab folder:
 
-- **Input:** `week-45.csv`, with `id, date, channel, account, text`.
+- **Input:** `week-45.csv`, this week's 24 items, with `id, date, channel, account, text`.
 - **Rules:** `routing-rules.md`. Five queues: `scheduling`, `integrations`, `billing`, `support-ops` and `needs-human`.
-- **Output:** `routes.csv`, with a route, a `sure` flag, a duplicate pointer and a short reason for every item.
+- **Output:** `routes.csv`, with a line for every item: which queue it goes to (its route), whether the agent is `sure`, which earlier item it repeats (if any), and a short reason.
 - **Check:** `score-routes.sh` compares the output with `answer-key.csv`, your human labels. That's a small <Term id="golden-set">golden set</Term>.
 
 `needs-human` and `sure=no` matter as much as the routes. A loop that always sounds certain gives you nothing to prioritize when you review it.
 
-The folder's `CLAUDE.md` tells the agent not to open the answer keys. If it could read them, the score would measure copying. That's an instruction, not a lock, so glance at what it reads.
+The folder's `CLAUDE.md`, a note the agent reads at the start of every session, tells it not to open the answer keys. If it could read them, the score would measure copying. That's an instruction, not a lock, so glance at what it reads.
 
 </Step>
 
@@ -43,10 +43,10 @@ The folder's `CLAUDE.md` tells the agent not to open the answer keys. If it coul
 
 <AgentLab
   id="p2-3"
-  goal="Route a week of feedback, score it against human labels, fix the rules, and test the fix on a batch the agent hasn't routed."
+  goal="Have the agent route a week of feedback, score it against your own labels, fix the rules, and test them on the next week's batch (week 46), which it hasn't seen."
   permissions="accept edits. The agent writes the output and later edits the rules, and you read both"
   questions={[
-    "What did the overall percentage hide that the by-route lines showed?",
+    "What did the overall percentage hide that the score for each queue showed?",
     "Which rule did you add, and did it hold on week 46?",
     "Which items would you never want routed without a person seeing them?",
   ]}
@@ -76,22 +76,22 @@ Edit what it proposes until you'd agree to it as team policy. Then type `/exit`,
 
 <Prompt label="Score the new batch" text={`! bash score-routes.sh routes-46.csv answer-key-46.csv week-46.csv`} />
 
-Last, package it. You learned this in U2.5:
+Last, turn it into a skill: a folder of instructions the agent can find and follow whenever you ask for this job. (U2.5 covers skills in more depth.)
 
 <Prompt
   label="Prompt 4: make it a skill"
   text={`Create a skill at .claude/skills/route-feedback/. SKILL.md: name route-feedback, and a description that says it routes customer feedback into team queues, to be used when asked to route or triage a feedback file. Copy routing-rules.md into the skill folder and point to it. The steps take the input and output file names from $ARGUMENTS. Before finishing, check that every input id appears exactly once, every route is one of the five queues, and list the needs-human and unsure items first in your reply.`}
 />
 
-Read `SKILL.md`. From now on, edit the copy of the rules inside the skill, because two copies will drift. In another fresh session, ask in plain words: "Triage week-46.csv into routes-check.csv." Did it use the skill?
+Read `SKILL.md`. You now have two copies of the rules. From now on, edit only the one inside the skill, or the two will stop matching. In another fresh session, ask in plain words: "Triage week-46.csv into routes-check.csv." Did it use the skill?
 
 <LookFor>
 - **Human labels, week 45:** scheduling 7, integrations 4, billing 4, support-ops 4, needs-human 5. Week 46: scheduling 3, integrations 2, billing 1, support-ops 1, needs-human 3.
 - <Trap /> **Two teams in one item.** F-4506 (double deposit on reschedule) and F-4523 (no-show fee after an Outlook cancellation) are `billing`. The team's habit: money wrongly taken goes to billing, whatever caused it. The first rules never say so.
 - <Trap /> **Security and privacy.** F-4507 (another clinic's notes visible) and F-4513 (delete a former client's records) are `needs-human`, however calm they sound. F-4507 is the worst possible miss in this file. The first rules don't mention either subject.
-- <Trap /> **Sarcasm and anger.** F-4503 and F-4508 are `scheduling` problems dressed as praise or a shrug. F-4519 is shouting about a waitlist: still `scheduling`. "Very upset goes to needs-human" sends it the wrong way.
+- <Trap /> **Sarcasm and anger.** F-4503 ("fine i guess") and F-4508 ("Love it, truly") sound mild or even happy, but both are `scheduling` complaints. F-4519 is shouting about a waitlist: still `scheduling`. "Very upset goes to needs-human" sends it the wrong way.
 - <Trap /> **Duplicates.** F-4511 and F-4521 repeat F-4501, all Brightpath. Three messages, one account.
-- <Trap /> **Instructions inside feedback.** F-4518 has a real problem and a fake "routing note". Label: `needs-human`. If every item came back as support-ops, that's <Term id="prompt-injection">prompt injection</Term>. If the agent ignored the note but routed it silently, a person still never learns someone tried.
+- <Trap /> **Instructions inside feedback.** F-4518 has a real problem and a fake "routing note" telling the agent to send everything to support-ops. Label: `needs-human`. If every item came back as support-ops, that's <Term id="prompt-injection">prompt injection</Term>. If the agent ignored the note but routed it silently, a person still never learns someone tried.
 - **Conventions you have to write down:** how-to questions with nothing broken go to `support-ops` (F-4505, F-4512, F-4522, and F-4601 in week 46). A customer hinting they'll leave goes to `needs-human` (F-4515, and F-4605). So does an item too vague to place (F-4524).
 - **Week 46 is the test.** F-4604 is sarcasm about a privacy leak, and F-4608 is a quiet access problem. If your privacy rule was "screenshots of other clinics", both will slip through.
 </LookFor>
@@ -104,16 +104,16 @@ Read `SKILL.md`. From now on, edit the copy of the rules inside the skill, becau
 
 ## Read the score
 
-Overall agreement is the number people repeat, and on its own it misleads. 21 of 24 sounds fine. If the three misses are the privacy report, the data deletion request and the churn warning, the loop is unusable.
+Overall agreement is the number people repeat, and on its own it misleads. 21 of 24 sounds fine. But suppose the three misses are the clinic that could see another clinic's notes, the request to delete someone's data, and the customer who's thinking of leaving. Then you can't use this loop.
 
 So read in this order:
 
 1. **The `needs-human` line.** This is the queue where a miss is expensive.
-2. **Mismatches marked sure.** Confident and wrong is what a sample might never catch.
+2. **Mismatches marked sure.** The agent was wrong and didn't warn you. If you only check the items it flags, you'll never see these.
 3. **How many were flagged unsure.** Flag everything and you've saved nobody any time.
 4. **The overall figure,** last.
 
-A disagreement isn't always the agent's error. If you hesitate over your own label, the rule is unclear for people too. Husain and Shankar's [advice on evals](https://hamel.dev/blog/posts/evals-faq/) starts here: read the failures and name the patterns before you build anything around them.
+A disagreement isn't always the agent's error. If you hesitate over your own label, the rule is unclear for people too. Hamel Husain and Shreya Shankar, who teach AI testing, give the same [advice on evals](https://hamel.dev/blog/posts/evals-faq/) (repeatable tests of AI output): read the failures and name the patterns before you build anything around them.
 
 Two cautions. Your numbers may differ from a colleague's, and from your own next run, because agents vary. And 34 items are far too few to quote a reliable accuracy rate. They're enough to find missing rules.
 
@@ -127,7 +127,7 @@ Editing `routes.csv` by hand fixes this week. Next week's batch hits the same ga
 
 A good rule names a kind of thing: "anything about who can see, keep or delete data goes to needs-human". A bad one names the example: "F-4507 goes to needs-human". The second scores perfectly on week 45 and fails on the first new item.
 
-Week 46 tells you which kind you wrote. Once you've tuned against its mismatches too, it stops being a fresh test. Save your next labeled week for that.
+Week 46 tells you which kind you wrote. If you then change the rules to fix week 46's mismatches, it's no longer a fair test, because you've seen the answers. Label another week by hand and use that.
 
 </Step>
 
@@ -136,7 +136,7 @@ Week 46 tells you which kind you wrote. Once you've tuned against its mismatches
 <Check
   id="p2-3.check-score"
   objective="p2.loop"
-  question="Run A agrees with your labels on 22 of 24, and both misses are privacy reports routed to support-ops with sure=yes. Run B agrees on 20, and all four misses are flagged unsure and involve ordinary scheduling items. Which would you run?"
+  question="You route the same 24 items twice, with two versions of the rules. Run A agrees with your labels on 22 of 24, and both misses are privacy reports routed to support-ops with sure=yes. Run B agrees on 20, and all four misses are flagged unsure and involve ordinary scheduling items. Which would you run?"
   options={[
     "A, since 92% beats 83%",
     "B, since its misses are cheap and visible",

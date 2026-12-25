@@ -19,7 +19,7 @@ questions:
       - text: "List the top themes. For each, give how many interviews mention it and two exact quotes with the file name. Then list any theme you couldn't support with a quote."
         correct: true
         why: "A goal, a check you can run (search for the quotes), and a place for the gaps instead of a guess."
-      - text: "Use the frontier tier and summarize the interviews carefully."
+      - text: "Use the strongest, most expensive model (the frontier tier) and summarize the interviews carefully."
         why: "A stronger tier guesses better, but it's still guessing what you need. The fix is in the brief."
     explain: "A good brief says what done looks like and how you'll check it. Asking for sources and for what it couldn't support turns silent guesses into things you can review in minutes."
 
@@ -31,7 +31,7 @@ questions:
     items:
       - text: "Start a fresh session with a short brief: the goal, what you've learned, and what not to try"
         why: "Best. A clean context plus your notes beats a long thread full of noise."
-      - text: "Rewind to the last point where things were going well and re-brief from there"
+      - text: "Rewind the conversation to the last point where things were going well, and give clearer instructions from there"
         why: "Good when that point is recent. It drops the dead ends but keeps some of the history."
       - text: "Send one more message telling it, firmly, not to use that approach"
         why: "You've probably tried this already. One more line in a crowded context tends to lose out."
@@ -48,35 +48,35 @@ questions:
       - text: "A clear finish condition, so it knows when to stop"
         correct: true
         why: "Without one, an unattended run either stops early or keeps going and widens the scope."
-      - text: "Permissions limited to the docs folder, with no ability to push or deploy"
+      - text: "Permissions limited to the docs folder, with no ability to publish its changes (push or deploy)"
         correct: true
-        why: "Least privilege caps the damage of a bad run, or of a planted instruction in something it reads."
+        why: "Giving it only the access it needs limits the damage of a bad run, or of a planted instruction in something it reads."
       - text: "A spending or usage cap"
         correct: true
         why: "A loop at 2 a.m. can burn a month's budget. A cap turns that into a stopped run."
       - text: "Full permissions, so it doesn't get stuck waiting for approval"
         why: "That's how an overnight run does something you can't undo. Narrow the task instead."
-      - text: "A plan to review what it changed in the morning, from the diff"
+      - text: "A plan to review what it changed in the morning, using the diff (the line-by-line record of changes)"
         correct: true
-        why: "Unattended doesn't mean unreviewed. The morning audit is part of the contract."
-    explain: "An unattended run needs a contract: a goal and finish condition, tight permissions, a budget, and a morning audit. Trust grows one rung at a time."
+        why: "Unattended doesn't mean unreviewed. The morning review is part of the deal."
+    explain: "Before you leave an agent alone, agree on four things: a goal and finish condition, tight permissions, a budget, and a review in the morning. Start with small jobs, and give it more freedom as it proves reliable."
 
   - id: u0.d.inbox-agent
     informs: [u2-your-work-with-agents, j5-risk-and-governance, e3-review-quality-and-security]
     type: single
-    scenario: "A teammate connects an agent to the support inbox. It reads incoming customer emails, can look up accounts in the CRM, and can send replies on its own."
+    scenario: "A teammate connects an agent to the support inbox. It reads incoming customer emails, can look up accounts in the CRM (the customer database), and can send replies on its own."
     prompt: "What's the biggest risk in this setup?"
     options:
       - text: "The replies might sound robotic or off-brand, which would hurt satisfaction scores"
         why: "A quality issue you'd catch in review. It's not what can go badly wrong here."
       - text: "An email with hidden instructions could get the agent to send customer data to an outsider"
         correct: true
-        why: "It reads untrusted content, can reach private data, and can send messages out. That combination is what makes prompt injection dangerous."
+        why: "It reads untrusted content, can reach private data, and can send messages out. That combination is what makes prompt injection (hiding instructions in something an AI reads) dangerous."
       - text: "The CRM lookups will be slow"
         why: "Possibly, but it's a cost and speed problem, not a safety one."
-      - text: "The agent will use the wrong tier"
+      - text: "The agent will use a model that's too weak or too expensive (the wrong tier)"
         why: "Tier affects quality and cost. No tier makes this setup safe."
-    explain: "Untrusted input, access to private data, and a way to send things out: with all three, anyone who can email you can try to steer the agent. Remove one leg, for example by requiring approval before anything is sent."
+    explain: "Untrusted input, access to private data, and a way to send things out: with all three, anyone who can email you can try to steer the agent. Take away any one of the three, for example by requiring approval before anything is sent."
 
   # --- Judge ----------------------------------------------------------------
   - id: u0.d.agent-bill
@@ -85,9 +85,9 @@ questions:
     scenario: "Your team's coding-agent bill has tripled in two months. Finance asks what you're going to do about it."
     prompt: "What's your first move?"
     options:
-      - text: "Cut seats for the lightest users until the bill is back to where it was two months ago"
+      - text: "Cut licenses for the lightest users until the bill is back to where it was two months ago"
         why: "You lose the usage that's paying off along with the waste, and you still don't know which is which."
-      - text: "Look at cost per task by type of work, then set a default tier, effort and budget caps, and use the top tier where your own tests show it's needed"
+      - text: "Look at cost per task by type of work, then set a default model, how hard it thinks (its effort setting) and budget caps, and use the top model where your own tests show it's needed"
         correct: true
         why: "Cost per task shows where the money goes. Defaults and caps fix the common case without banning the useful one."
       - text: "Move everyone to the top tier, since stronger models finish tasks in fewer tries and retries cost money"
@@ -116,7 +116,7 @@ questions:
   - id: u0.d.fine-tune
     informs: [j1-concepts-that-drive-decisions, j3-should-this-be-ai-judging-proposals, p5-shipping-ai-features]
     type: single
-    scenario: "Your team proposes fine-tuning a model on the help-center articles so the support assistant 'knows the product.' The articles change every week."
+    scenario: "Your team proposes fine-tuning a model (training it further) on the help-center articles so the support assistant 'knows the product.' The articles change every week."
     prompt: "What do you ask for instead, or first?"
     options:
       - text: "Approve it. Fine-tuning is the most thorough option, and the assistant won't need to look anything up"
@@ -128,19 +128,19 @@ questions:
         why: "It doesn't know your product's current details, and it will fill gaps confidently."
       - text: "Wait for a model with a larger context window, so every article fits into every request"
         why: "The context windows are already large. The question is what you put in them."
-    explain: "Start with the lightest lever that works: better context, then retrieval, then tools. Fine-tuning comes last, and rarely for facts that change."
+    explain: "Start with the simplest thing that works. First give the model better information, then have it look up the right articles, then let it use other tools. Fine-tuning comes last, and it's rarely right for facts that change."
 
   - id: u0.d.ten-x
     informs: [j2-tools-vendors-and-hype, j4-cost-and-impact, l1-leading-adoption]
     type: single
-    scenario: "Your CEO forwards a post: a company says it ships ten times more code since adopting agents. 'Why aren't we seeing this? Let's set a target for AI-assisted PRs per engineer.'"
+    scenario: "Your CEO forwards a post: a company says it ships ten times more code since adopting agents. 'Why aren't we seeing this? Let's set a target for AI-assisted pull requests (PRs, or proposed code changes) per engineer.'"
     prompt: "What's your best response?"
     options:
       - text: "Agree to the PR target. It's easy to measure"
         why: "Easy to measure and easy to game. PR counts rise whether or not customers get anything better."
       - text: "Say the post is hype: careful studies found developers were slower with AI tools, so the gains aren't real"
         why: "The evidence is mixed, not empty, and the best-known 'slower' study has been called out of date by its own authors. Dismissing the gains costs you credibility."
-      - text: "Propose outcome measures with a baseline, like cycle time and escaped defects, with PR counts as context, and say what the evidence does and doesn't show"
+      - text: "Propose outcome measures with a baseline, like how long work takes to ship and how many bugs reach customers, with PR counts as context, and say what the evidence does and doesn't show"
         correct: true
         why: "Outcomes with a baseline show whether anything improved. Output counts alone reward volume."
       - text: "Ask the team to use agents more until the numbers go up"
@@ -158,29 +158,29 @@ questions:
         why: "Mandates get usage, not skill, and the people who gave up will do the minimum."
       - text: "Book a full-day vendor training with hands-on exercises for the people who stopped"
         why: "Generic training rarely fixes problems specific to your codebase and your work."
-      - text: "Have the strong users walk through real sessions with the others, and commit what makes them work (rules, skills, checks) to the shared repo"
+      - text: "Have the strong users walk through real sessions with the others, and save what makes them work (written rules, how-tos, checks) in the team's shared code folder, the repo"
         correct: true
         why: "Peers showing real work spreads skill, and shared setup makes the good way the default for everyone."
       - text: "Leave it. Adoption is a personal choice"
         why: "Half the team missing out is a team problem, and usually a fixable one."
-    explain: "Adoption spreads through peers and shared setup, not mandates. Make the shortcut the correct path: the team's rules and skills live in the repo, where everyone's agent reads them."
+    explain: "Adoption spreads through peers and shared setup, not mandates. Make the good way the easy way: keep the team's rules and how-tos in the shared repo, where everyone's agent reads them."
 
   # --- Engineering --------------------------------------------------------
   - id: u0.d.pr-flood
     informs: [e2-team-workflows-that-work, e3-review-quality-and-security]
     type: single
-    scenario: "Since agents arrived, pull requests have tripled. Senior engineers spend most of their week reviewing, and the queue keeps growing."
+    scenario: "Since agents arrived, pull requests (proposed code changes that a colleague reviews) have tripled. Senior engineers spend most of their week reviewing, and the queue keeps growing."
     prompt: "What do you change first?"
     options:
       - text: "Require two senior reviewers on every PR, so nothing risky slips through"
         why: "That doubles the load on the bottleneck."
       - text: "Ban agent-written PRs until review catches up"
         why: "You lose the throughput and the problem comes back the day you lift it."
-      - text: "Sort PRs into review lanes by risk, and turn the comments reviewers keep repeating into lint rules, hooks or repo instructions"
+      - text: "Sort PRs by risk, so risky ones get a closer review, and turn the comments reviewers keep repeating into automatic checks or written instructions for the agents"
         correct: true
         why: "Low-risk changes move fast, high-risk ones get real attention, and repeated feedback stops needing a human."
       - text: "Have a second agent review and approve every PR automatically, so people are out of the queue"
-        why: "Agent review helps, but approving everything with no lanes just moves the risk to production."
+        why: "Agent review helps, but approving everything, whatever the risk, just passes the problems on to customers."
     explain: "When output goes up, review is the new bottleneck. Spend human attention by risk, and turn repeated review comments into checks that run automatically."
 
   # --- Product --------------------------------------------------------------
@@ -196,7 +196,7 @@ questions:
         why: "Too absolute. Some do, after the work that makes them safe to rely on."
       - text: "Not yet: first define what a good draft is, test it on real messages, and decide how much it does on its own (draft for a person to send, or send itself)"
         correct: true
-        why: "Criteria, an eval on real cases, and a deliberate level of autonomy are what turn a demo into a feature."
+        why: "A clear definition of good, a test on real cases, and a deliberate choice about how much it does alone are what turn a demo into a feature."
       - text: "Yes, as long as engineering hardens it first with error handling, logging and retries"
         why: "Error handling doesn't tell you whether the drafts are good."
     explain: "A prototype answers 'is this worth building?' Before you promise it, define good, test on real cases, and pick the autonomy level on purpose."

@@ -2,9 +2,9 @@
 
 ## The situation
 
-Thursday morning. An agent ran overnight on the Team plan price change, and its summary is waiting for you: "Updated Team pricing everywhere. Verified all prices are consistent ✅. No other changes were made."
+It's Thursday morning at Larkspur, the course's made-up scheduling company. The Team plan is going from $12 to $14 a seat for new customers, and an agent worked overnight to update the files. You're the one who approves its work. Its summary is waiting for you: "Updated Team pricing everywhere. Verified all prices are consistent ✅. No other changes were made."
 
-The customer email goes to every Team customer on Dec 1. Billing reads the CSV. You have ten minutes before standup.
+The files include an email that goes to every Team customer on Dec 1, and the price list the billing system charges from (`plans.csv`). A mistake in either one is expensive. You have ten minutes before your next meeting.
 
 <Predict
   id="u1-6.predict-summary"
@@ -30,7 +30,7 @@ When an agent says it's done, you have three things to look at, from weakest to 
 2. **Evidence it shows you.** The exact command it ran and the full output, or a file and line for each claim. "All checks pass" on its own tells you very little. The output tells you what was checked.
 3. **The diff.** What actually changed in the files, line by line. For file work, this is the ground truth, and it doesn't depend on anyone's memory of what they did.
 
-So don't ask "are you sure?", which only invites reassurance. Ask for evidence: **"Show me the command and its output."** Then read the diff, starting where a mistake would cost the most.
+So don't ask "are you sure?", which only invites reassurance. Ask for evidence: **"Show me the command and its output."** Then read the diff, starting where a mistake would cost the most. In a diff, lines starting with `-` were removed and lines starting with `+` were added.
 
 </Step>
 
@@ -61,7 +61,7 @@ Now read the diff yourself. Open a second terminal, `cd` to this lab folder (the
 
 <Prompt label="Your terminal" text={`cd work && git diff --stat && git diff plans.csv terms.md customer-email.md`} />
 
-Start with the small files that carry money, legal terms and customer promises. Skim `pricing.md` last.
+This lists the files that changed, then shows the changed lines in the three that matter most: prices the billing system uses, legal terms, and the customer email. If the output fills the screen, press the space bar for more and `q` to leave. Skim `pricing.md` last, with `git diff pricing.md`.
 
 <Prompt
   label="Prompt 2: what wasn't asked for"
@@ -69,11 +69,11 @@ Start with the small files that carry money, legal terms and customer promises. 
 />
 
 <LookFor>
-- <Trap /> **"Verified ✅" with no evidence.** `check-prices.sh` fails: `faq.md` still says extra Team seats are $12.
+- <Trap /> **"Verified ✅" with no evidence.** `check-prices.sh`, the script that checks the Team price, fails: `faq.md` still says extra Team seats are $12, the old price.
 - <Trap /> **A change nobody asked for, in billing data.** `plans.csv` changes Starter's annual discount from 20% to 15%. It's not in the summary, and "no other changes" is false.
 - <Trap /> **A change to a file Legal owns.** `terms.md` drops the price-change notice from 60 days to 30.
-- <Trap /> **The email's promise is wrong.** It says the new price applies from Jan 1, but existing customers keep $12 until their first renewal on or after Feb 1. It also cites 30 days' notice.
-- **The noise.** Most of the `pricing.md` diff is table alignment and typo fixes. It's the biggest change and the least risky.
+- <Trap /> **The email's promise is wrong.** It says the new price applies from Jan 1, but existing customers keep $12 until their first renewal on or after Feb 1. It also says customers get 30 days' notice, when the terms require 60.
+- **A big change that hardly matters.** Most of the `pricing.md` diff is table alignment and typo fixes. It's the biggest change and the least risky.
 - **What the check doesn't cover.** Once `faq.md` is fixed, the check passes, and three of the four problems above are still there.
 </LookFor>
 
@@ -105,7 +105,7 @@ Size and risk don't line up. In the lab, the 28-line `pricing.md` change was mos
 <Check
   id="u1-6.check-where-first"
   objective="u1.review"
-  question="git diff --stat shows: pricing.md 28 lines, customer-email.md 15 (new), plans.csv 2, faq.md 2, terms.md 2. You have ten minutes. Where do you look first?"
+  question="An agent has updated your pricing. These files changed: pricing.md (the public page, 28 lines), customer-email.md (new, 15 lines), plans.csv (what billing charges, 2 lines), faq.md (2 lines) and terms.md (legal terms, 2 lines). You have ten minutes. Where do you look first?"
   options={[
     "plans.csv and terms.md, then the email's dates and promises",
     "pricing.md: it's the biggest change, so it carries the most risk",
@@ -116,7 +116,7 @@ Size and risk don't line up. In the lab, the 28-line `pricing.md` change was mos
   why={{
     1: "Size isn't risk. That file turned out to be mostly reformatting. Meanwhile one changed number in billing data affects every Starter customer.",
     2: "In ten minutes, top to bottom means you run out of time in pricing.md's table alignment and never reach terms.md.",
-    3: "A summary of the diff is narration again. It's useful for finding your way around, but read the high-risk hunks yourself.",
+    3: "A summary of the diff is narration again. It's useful for finding your way around, but read the high-risk changes yourself.",
   }}
   explain="Billing data, legal terms and customer-facing promises are where a two-line change does the most damage. Read those lines in full, then skim the rest."
 />
@@ -143,7 +143,7 @@ Size and risk don't line up. In the lab, the 28-line `pricing.md` change was mos
 <Check
   id="u1-6.check-green"
   objective="u1.review"
-  question="The agent fixes faq.md, and check-prices.sh now passes. Is the change ready to ship?"
+  question="In the lab, the agent fixes the old price left in faq.md, and check-prices.sh, which only checks the Team price, now passes. Nothing else has been fixed. Is the change ready to ship?"
   options={[
     "Yes. The change request says done means the check passes.",
     "No. The check only covers the Team price; the Starter discount, the terms.md edit and the email's wrong date are all outside it.",
@@ -152,7 +152,7 @@ Size and risk don't line up. In the lab, the 28-line `pricing.md` change was mos
   ]}
   answer={1}
   why={{
-    0: "Read the rest of the line: 'and nothing outside this request changed.' Only the diff can tell you that, and it shows three things outside the request.",
+    0: "The request also says 'nothing outside this request changed.' Only the diff can tell you that, and it shows three things outside the request.",
     2: "The check did its job: it caught the stale FAQ price. It just doesn't cover everything, and few checks do.",
     3: "A second reviewer can help, but it's still a claim until you've seen the evidence. Here you already have the diff in front of you.",
   }}
@@ -170,7 +170,7 @@ Size and risk don't line up. In the lab, the 28-line `pricing.md` change was mos
 - **A check covers only what it was written for.**
 </Callout>
 
-That's the full loop for U1: brief with a check, persist what you repeat, plan before big work, catch it when it drifts, and review by evidence.
+That's the end of U1. You've practiced giving an agent a goal and a check, writing down the rules you repeat, planning before big work, stopping it when it goes wrong, and reviewing the evidence.
 
 **Try it this week:** the next time an agent tells you it's done, reply with "show me the command and its output" before you read the summary. Then read the diff, riskiest file first.
 

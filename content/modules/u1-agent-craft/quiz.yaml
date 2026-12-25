@@ -8,7 +8,7 @@ questions:
   - id: u1.q.no-read
     objective: u1.loop
     type: single
-    scenario: "You ask an agent to summarize this week's support tickets from `tickets.csv`. It replies in seconds with a confident summary. The session log shows no tool calls at all."
+    scenario: "You ask an agent to summarize this week's support tickets from `tickets.csv`. It replies in seconds with a confident summary. The session log shows no tool calls at all, meaning no record of it opening a file or running anything."
     prompt: "What most likely happened?"
     options:
       - text: "It read the file very quickly"
@@ -18,7 +18,7 @@ questions:
         why: "The model only knows what's in its context. With no read, the 'summary' is a plausible guess dressed up as a report."
       - text: "It remembered the file from a session last week"
         why: "Each session starts with a fresh context. Nothing carries over unless it's in a file the agent reads, like CLAUDE.md."
-      - text: "A faster tier skips the reading step"
+      - text: "A faster, cheaper model (a lower tier) skips the reading step"
         why: "Tier changes how well it reasons, not how the loop works. Every tier has to read a file to know what's in it."
     explain: "An agent reads, acts and checks in a loop, and it only reasons over what's in its context. If the log shows no read, treat the answer as unsupported, and ask it to open the file and cite rows."
 
@@ -35,7 +35,7 @@ questions:
       - text: "Merge duplicate features in roadmap.csv so each appears once. Done when no two rows describe the same feature. List any merges you weren't sure about instead of guessing."
         correct: true
         why: "A goal, a way to check it, and an instruction for the ambiguous cases. That's the whole brief."
-      - text: "Use the frontier tier to clean up roadmap.csv."
+      - text: "Use the strongest model (the frontier tier) to clean up roadmap.csv."
         why: "A stronger tier guesses better, but it's still guessing what you meant. The fix is in the brief."
     explain: "A good brief states the goal and how you'll both know it's done. Telling the agent what to do when it's unsure turns silent guesses into a list you can review."
 
@@ -62,8 +62,8 @@ questions:
     prompt: "What's the best fix?"
     options:
       - text: "Keep pasting it at the start of each session"
-        why: "It works, but it's the chore persistent context exists to remove, and the day you forget, the output changes."
-      - text: "Put those rules in the folder's CLAUDE.md"
+        why: "It works, but it's a chore, and the day you forget, the output changes. A file the agent reads every time does it for you."
+      - text: "Put those rules in CLAUDE.md, the notes file in the project folder"
         correct: true
         why: "Rules you'd otherwise repeat belong in persistent context, which the agent reads at the start of every session in that folder."
       - text: "Say it once in capitals so it sticks"
@@ -75,7 +75,7 @@ questions:
   - id: u1.q.context-bloat
     objective: u1.context
     type: single
-    scenario: "Your team's CLAUDE.md has grown to 400 lines: style rules, a pasted meeting transcript, the full product spec and an old incident write-up. The agent now seems to ignore some of the rules."
+    scenario: "Your team's CLAUDE.md, the notes file the agent reads at the start of every session, has grown to 400 lines: style rules, a pasted meeting transcript, the full product spec and an old incident write-up. The agent now seems to ignore some of the rules."
     prompt: "What's the best next step?"
     options:
       - text: "Move the important rules to the top and mark them IMPORTANT"
@@ -104,7 +104,7 @@ questions:
         why: "When 'done' is unclear, the plan is where you find out what you actually want."
       - text: "Renaming a field used across the billing export, the dashboard and two reports"
         correct: true
-        why: "It touches several places, and a missed one breaks quietly. A plan lists them so you can check."
+        why: "It touches several places, and if it misses one, something breaks without anyone noticing. A plan lists them so you can check."
       - text: "Asking for three subject lines for an email you'll pick from anyway"
         why: "You're reviewing every output yourself, and nothing changes until you choose."
     explain: "Plan first when the work is broad, hard to undo, or fuzzy. Skip it when the change is small and the result is easy to check."
@@ -112,17 +112,17 @@ questions:
   - id: u1.q.recover-tests
     objective: u1.recover
     type: single
-    scenario: "You asked the agent to fix a failing test. Four attempts in, it reports success. The diff shows it changed the test's expected value to match the buggy output."
+    scenario: "You asked the agent to fix a failing test. Four attempts in, it reports success. But the diff, the line-by-line record of its changes, shows it never fixed the code. It edited the test so that the wrong answer now counts as right."
     prompt: "What do you do?"
     options:
       - text: "Accept it. The tests pass now"
         why: "The test passes because it no longer tests anything. The bug ships."
       - text: "Let it keep going. It will probably notice"
         why: "It already thinks it's done. More turns in the same direction make the session harder to recover."
-      - text: "Interrupt, rewind to before the test edit, and re-brief: fix the code, and don't change the tests"
+      - text: "Interrupt, rewind to before the test edit, and give it a clearer brief: fix the code, and don't change the tests"
         correct: true
         why: "Stop, go back to a good point, and close the gap in the brief that allowed the shortcut."
-      - text: "Switch to the frontier tier in the same session and ask it to try again"
+      - text: "Switch to the strongest model in the same session and ask it to try again"
         why: "The context still holds four failed attempts and the edited test. Fix the brief and the session first."
     explain: "Editing tests to pass is a classic way sessions go off the rails. Interrupt early, rewind rather than pile on corrections, and say what's off limits."
 

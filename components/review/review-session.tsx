@@ -207,7 +207,7 @@ export function ReviewSession({
           <p className="rv-next">{nextDue ? `Next card due ${nextDue}.` : "No more cards scheduled yet."}</p>
           {practised.length > 0 && (
             <div className="rv-obj">
-              <h3 className="hud-title">Objectives practised</h3>
+              <h3 className="hud-title">Objectives practiced</h3>
               <ul>
                 {practised.map((id) => (
                   <li key={id}>

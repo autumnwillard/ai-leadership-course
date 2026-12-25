@@ -1,13 +1,13 @@
-/** "What's on the desk?" (U1.3). Put five notes somewhere, then see three sessions play out. */
+/** "The forgetful new hire" (U1.3). Put five notes somewhere, then see three sessions play out. */
 export type Place = "prompt" | "claude" | "skill";
 export type NoteId = "point" | "names" | "dates" | "raj" | "steps";
 export type Places = Record<NoteId, Place>;
 
 export const NOTES: { id: NoteId; text: string }[] = [
   { id: "point", text: "Put the main point first." },
-  { id: "names", text: "Never name customers. Contractors read this channel." },
+  { id: "names", text: "Never name customers. Contractors read these too." },
   { id: "dates", text: "Use real dates, never “next Friday”." },
-  { id: "raj", text: "This week, thank Raj for getting the fix in early." },
+  { id: "raj", text: "This week only: thank Raj, the engineer, for getting the fix in early." },
   { id: "steps", text: "The 20 steps for publishing release notes." },
 ];
 
@@ -20,7 +20,7 @@ export const SESSIONS = [
 export type Line = { text: string; problem?: string };
 
 /** Which notes the agent can see in a session. A prompt lasts one session; a skill covers one kind of job. */
-export function onDesk(places: Places, session: number): NoteId[] {
+export function notesFor(places: Places, session: number): NoteId[] {
   const kind = SESSIONS[session].kind;
   return NOTES.map((n) => n.id).filter((id) => {
     if (places[id] === "claude") return true;
@@ -30,30 +30,30 @@ export function onDesk(places: Places, session: number): NoteId[] {
 }
 
 export function draft(places: Places, session: number): Line[] {
-  const desk = new Set(onDesk(places, session));
+  const notes = new Set(notesFor(places, session));
   const release = SESSIONS[session].kind === "release";
   const lines: Line[] = [];
   lines.push(
-    desk.has("point")
+    notes.has("point")
       ? { text: release ? "Outlook sync is fixed for most offices." : session === 0 ? "At risk: the Outlook fix needs four more days." : "On track: the Outlook fix is in testing." }
       : { text: "It’s been a busy week with lots going on…", problem: "Buried the point" },
   );
   lines.push(
-    desk.has("names")
+    notes.has("names")
       ? { text: "A 12-location clinic group reported it first." }
       : { text: "Brightpath Clinics reported it first.", problem: "Named a customer" },
   );
   const due = ["Fri Nov 13", "Fri Nov 20", "Tue Nov 24"][session];
-  lines.push(desk.has("dates") ? { text: `Next step due ${due}.` } : { text: "Next step due soon, maybe next Friday.", problem: "Which Friday?" });
+  lines.push(notes.has("dates") ? { text: `Next step due ${due}.` } : { text: "Next step due soon, maybe next Friday.", problem: "Which Friday?" });
   if (session === 0) {
-    lines.push(desk.has("raj") ? { text: "Thanks to Raj for getting the fix in early." } : { text: "(No mention of Raj.)", problem: "Forgot Raj" });
-  } else if (desk.has("raj")) {
+    lines.push(notes.has("raj") ? { text: "Thanks to Raj for getting the fix in early." } : { text: "(No mention of Raj.)", problem: "Forgot Raj" });
+  } else if (notes.has("raj")) {
     lines.push({ text: "Thanks to Raj for getting the fix in early.", problem: "Thanked Raj again" });
   }
   if (release) {
-    lines.push(desk.has("steps") ? { text: "All 20 publishing steps done." } : { text: "Published. Skipped a few steps.", problem: "Didn’t know the steps" });
-  } else if (desk.has("steps")) {
-    lines.push({ text: "(20 release steps sat on the desk, unused.)", problem: "Crowded desk" });
+    lines.push(notes.has("steps") ? { text: "All 20 publishing steps done." } : { text: "Published. Skipped a few steps.", problem: "Didn’t know the steps" });
+  } else if (notes.has("steps")) {
+    lines.push({ text: "(Read 20 publishing steps it didn’t need.)", problem: "Too much to read" });
   }
   return lines;
 }

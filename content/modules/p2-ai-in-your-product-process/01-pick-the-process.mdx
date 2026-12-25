@@ -2,7 +2,7 @@
 
 ## The situation
 
-Priya gives your team one slot this month: "Pick one internal process and hand it to AI. Do it properly." By lunch you have eight candidates from the team chat, and Jordan is already sure which one it should be: replying to customers, "because it's the slowest".
+You're a product manager at <Term id="larkspur">Larkspur</Term>, which makes a scheduling app. Priya, a senior product manager, says your team has time for one AI project this month: "Pick one internal process and hand it to AI. Do it properly." By lunch the team chat has suggested eight, and Jordan from Sales is already sure which one it should be: replying to customers, "because it's the slowest".
 
 <Predict
   id="p2-1.predict-pick"
@@ -13,7 +13,7 @@ Priya gives your team one slot this month: "Pick one internal process and hand i
     "How much people dislike doing it",
     "Whether you can tell cheaply when it's gone wrong",
   ]}
-  explain="Slow and disliked are good reasons to want help. If nobody can tell when the output is wrong, though, you've moved the work from doing to hoping. The first loop should be one where mistakes show up fast and cost little."
+  explain="Slow and disliked are good reasons to want help. But if nobody can tell when the output is wrong, you're just hoping it's right. Start with a process where mistakes show up fast and cost little."
 />
 
 </Step>
@@ -29,7 +29,7 @@ Priya gives your team one slot this month: "Pick one internal process and hand i
 
 The last one gets skipped. A wrong release note is noticed by the engineer who shipped the feature. A customer's warning filed in the wrong place is noticed by nobody until they've left.
 
-Then choose a degree, not a yes or no:
+Then decide how much to hand over. There are three degrees:
 
 | Degree | What it means | Fits when |
 |---|---|---|
@@ -45,11 +45,11 @@ The middle degree is a <Term id="human-in-the-loop">human in the loop</Term> onl
 
 ## Your eight
 
-Choose a degree for each, and pick the one that goes first. Write it down before you continue.
+These are the processes the team suggested. For each, choose a degree (AI drafts, AI does and a person samples, or a person does), and pick the one that goes first. Write it down before you continue.
 
 | Process | How often | What it looks like at Larkspur |
 |---|---|---|
-| Feedback triage | About 25 items a week | Route tickets, NPS comments and chats to a team |
+| Feedback triage | About 25 items a week | Send each support ticket, survey comment and chat to the right team |
 | Weekly status | Weekly | Priya and Gwen read what moved and what's stuck |
 | Release notes | Every two weeks | Customers read what changed |
 | Meeting recaps | Several a week | Decisions and owners, sent to the people who attended |
@@ -71,18 +71,18 @@ Choose a degree for each, and pick the one that goes first. Write it down before
 | Competitive scan | **AI does, person samples** | Open the links. A miss costs little |
 | Weekly status | **AI drafts** | You know what happened, so reading it is fast. Your name is on it |
 | Release notes | **AI drafts** | A promise the product doesn't keep reaches customers. Check against what shipped |
-| Customer replies | **AI drafts** | Wrong answers about money or data land on a customer. Sam's team reads each one |
-| Experiment readouts | **AI drafts** | A wrong definition looks as tidy as a right one. A person checks the definitions and the query |
-| Roadmap prioritization | **A person does** | No label says the choice was right, and you find out months later |
+| Customer replies | **AI drafts** | Wrong answers about money or data land on a customer. Sam's support team reads each one |
+| Experiment readouts | **AI drafts** | If the agent counts the wrong thing, the report looks just as tidy. A person checks what was counted, and how |
+| Roadmap prioritization | **A person does** | Nothing can tell you today that the choice was right. You find out months later |
 
-**First: feedback triage.** It has volume, each output can be marked right or wrong, a single miss is usually recoverable, and you can build a set of past items with human labels to test against. That last property is what makes it a good first loop. You'll build it in the next lab.
+**First: feedback triage.** It has volume, each output can be marked right or wrong, a single miss is usually recoverable, and you can test it on past items that people have already sorted by hand. That last property is what makes it a good first choice. You'll build it in P2.3.
 
-Its weak spot is the fourth question. Some misses are silent. That decides what the weekly check has to look at, which is the subject of P2.4.
+Its weak spot is the fourth question, who notices a miss. Sometimes nobody does. So someone has to check a few items every week and look for those on purpose. P2.4 covers how.
 
 Jordan's choice, customer replies, has volume too. It stays at "AI drafts" until you've seen enough drafts to know which kinds are safe, because the first person to notice a miss is the customer.
 
 <Callout title="Degrees can move" kind="note">
-Start stricter than you think you need. A process earns the looser degree with a record: enough sampled outputs, few misses, and no expensive ones. It goes back when the record turns.
+Start stricter than you think you need. Give AI more of the work once you've checked enough outputs and found few misses, none of them expensive. If the results get worse, go back to the stricter degree.
 </Callout>
 
 </Step>
@@ -105,7 +105,7 @@ Start stricter than you think you need. A process earns the looser degree with a
     2: "If nobody looks, a fault can run for weeks. That's a reason for more care.",
     3: "Model choice is a separate question. The difference here is how fast a miss surfaces.",
   }}
-  explain="Where nobody naturally notices, you have to create the noticing. Otherwise the loop's real error rate is unknown."
+  explain="If nobody would notice a mistake in the normal course of work, you have to give someone the job of looking. Otherwise you won't know how often it's wrong."
 />
 
 <Check
@@ -130,7 +130,7 @@ Start stricter than you think you need. A process earns the looser degree with a
 <Check
   id="p2-1.check-first"
   objective="p2.pick"
-  question="Sam proposes automating the monthly support-trends summary that three leaders skim. It's easy to draft and hard to verify. Triage is daily and each item can be marked right or wrong. Which goes first?"
+  question="Sam, who leads Support, proposes automating the monthly support-trends summary that three leaders skim. It's easy to draft and hard to verify. Feedback triage (sending each item to the right team) is daily and each item can be marked right or wrong. Which goes first?"
   options={[
     "Triage, because you can measure whether it works",
     "The summary, because leaders will see it",

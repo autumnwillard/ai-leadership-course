@@ -25,7 +25,7 @@ export function LarkspurToy() {
 
   return (
     <>
-      <Toy title="Try the product" goal={<>You&apos;re a client booking a haircut. <b>Pick a couple of times and watch the salon&apos;s calendars.</b></>}>
+      <Toy title="Try the product" goal={<>You&apos;re a client booking a haircut. The salon takes bookings in Larkspur, which should copy each one to the stylist&apos;s Outlook calendar. <b>Pick a couple of times and watch both calendars.</b></>}>
         <div className="toy-slots" role="group" aria-label="Open times on Tuesday">
           {SLOTS.map((s) => (
             <button key={s} type="button" aria-pressed={booked.includes(s)} onClick={() => setBooked((b) => (b.includes(s) ? b : [...b, s]))}>
@@ -54,7 +54,7 @@ export function LarkspurToy() {
         </div>
         <p className="toy-say" role="status">
           {failed
-            ? `The ${failed} never reached Outlook, so the stylist thinks they're free. You'll be hearing about this bug a lot.`
+            ? `The ${failed} never reached Outlook, so the stylist thinks they're free then. You'll be hearing about this bug a lot.`
             : booked.length
               ? "So far so good. Book one more."
               : ""}

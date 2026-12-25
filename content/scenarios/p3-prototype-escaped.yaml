@@ -4,9 +4,11 @@ id: p3-prototype-escaped
 title: "The prototype escaped"
 module: p3-prototyping-to-learn
 intro: >-
-  You built a throwaway "move my appointment" page to test one question. It has fake data,
-  no sign-in and no connection to any calendar. On Monday, Jordan showed it to Meridian
-  Realty. Each call moves the meters below.
+  You built a throwaway "move my appointment" page to test one question: do people understand
+  that late moves need the office's approval? It has fake data, no sign-in and no connection
+  to any calendar. On Monday, Jordan from Sales showed it to Meridian Realty, a customer whose
+  real estate agents book property viewings. Each choice moves the meters below. "Exposure" is
+  how much harm the prototype could do, so lower is better.
 objectives: [p3.graduate]
 
 meters:
@@ -37,11 +39,11 @@ nodes:
         body: |
           Huge news. Showed Meridian your move-appointment page on Monday and they loved it.
           Their ops lead asked when, and I said January. They're putting it in their Q1 plan
-          for the agents. Can you confirm with Marcus?
+          for their real estate agents. Can you confirm with Marcus in engineering?
     objective: p3.graduate
     choices:
       - id: confirm
-        text: "Ask Marcus to fit it in for January. Meridian has already planned around it."
+        text: "Ask Marcus, the engineering manager, to fit it in for January. Meridian has already planned around it."
         to: scramble
         grade: poor
         effects: { trust: -5, exposure: 20, team: -10 }
@@ -49,7 +51,7 @@ nodes:
           Now a sales remark is an engineering commitment, and nobody has estimated anything.
           The page has no sign-in, no calendar connection and no rules beyond the one you tested.
       - id: find-out
-        text: "Talk to Jordan today: what exactly did Meridian see and hear? Tell Priya, and agree one correction to send together this week."
+        text: "Talk to Jordan today: what exactly did Meridian see and hear? Tell Priya, the senior product manager, and agree with Jordan on one correction to send together this week."
         to: link
         grade: good
         expert: true
@@ -80,7 +82,7 @@ nodes:
     from: "Jordan · Sales"
     situation: |
       Jordan has agreed to a joint note to Meridian. Then: "Their ops lead wants to click around
-      with a couple of agents before Friday. Can you send me the link? It'll soften the date news."
+      with a couple of their real estate agents before Friday. Can you send me the link? It'll soften the date news."
     objective: p3.graduate
     choices:
       - id: host-it
@@ -89,8 +91,8 @@ nodes:
         grade: poor
         effects: { exposure: 30, trust: 5, team: 5 }
         rationale: >-
-          Sample data today. Agents will type real client names into a page that looks like a
-          product, and you can't control who the link reaches or how long it lives.
+          It's only sample data today. Meridian's agents will type real client names into a page that
+          looks like a product, and you can't control who the link reaches or how long it lives.
       - id: record
         text: "No link. Send a short recording marked 'concept', and offer a 30-minute session where you drive it and ask what their agents need."
         to: harden
@@ -106,7 +108,7 @@ nodes:
         grade: poor
         effects: { trust: -15, team: -15 }
         rationale: >-
-          Showing customers rough work is often how you learn. The risk here was an unlabelled
+          Showing customers rough work is often how you learn. The risk here was an unlabeled
           demo with a date attached, and an unattended link. A blanket ban fixes neither.
 
   in-the-wild:
@@ -153,7 +155,7 @@ nodes:
     objective: p3.graduate
     choices:
       - id: decide
-        text: "Not by default. Ask Marcus and Lena to decide rewrite or keep on purpose, with a named owner, a security review, tests and a support plan, and to estimate it."
+        text: "Not by default. Ask Marcus and Lena, a staff engineer, to make a real decision: rewrite the code or keep it. Either way it needs an estimate, a named owner, a security review, tests and a support plan."
         to: date
         grade: good
         expert: true
@@ -175,8 +177,9 @@ nodes:
         grade: ok
         effects: { team: -15, exposure: -5 }
         rationale: >-
-          Usually a sensible default, and it avoids the worst outcome. Stated as a law, it skips
-          the judgment Lena is there to give and tells Raj not to bother looking.
+          Usually a sensible default, and it avoids the worst outcome. As a fixed rule, it
+          skips the question of whether this code is worth keeping, and tells Raj not to bother
+          looking.
 
   date:
     title: "What do we tell Meridian?"
@@ -222,12 +225,12 @@ nodes:
       rating: bad
       debrief: >-
         A demo became a date and the date became the plan. Nobody stopped to ask what the
-        prototype had and hadn't shown, which was one thing about one screen.
+        prototype had actually shown: whether people understood one rule on one screen.
 
   breach:
     title: "The security review nobody scheduled"
     situation: |
-      A month later, the page turns up in a search result with client names in its address bar.
+      A month later, the page turns up in a search engine, with client names visible in the link.
       Meridian asks who else has seen them. Nobody owns the page, nobody knows who had the link,
       and your answer to Meridian is "we're finding out."
     ending:
@@ -240,7 +243,7 @@ nodes:
     title: "Shipped by momentum"
     situation: |
       It goes live in January. It mostly works. By March, Raj is the only person who understands
-      it, the recurring-series bug has no test to stop it coming back, and Support has no idea
+      it, a bug with recurring appointments has no test to stop it coming back, and Support has no idea
       what to tell callers.
     ending:
       rating: mixed
@@ -273,8 +276,8 @@ nodes:
   good-end:
     title: "A pilot with an owner"
     situation: |
-      On 4 December, Meridian gets an estimate and a pilot: two agents, drafts of moves that the
-      office confirms, starting in February. Lena chose to rewrite, keeping your wording. It has
+      On 4 December, Meridian gets an estimate and a pilot starting in February: two of
+      their agents draft moves, and the office confirms each one. Lena chose to rewrite, keeping your wording. It has
       an owner, a security review, tests and a support plan. You delete the prototype.
     ending:
       rating: good

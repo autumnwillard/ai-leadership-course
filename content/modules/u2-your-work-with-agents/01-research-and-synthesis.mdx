@@ -2,9 +2,9 @@
 
 ## The situation
 
-Q1 planning is next Thursday. Jordan from Sales wants an "AI rescheduling assistant" on the roadmap, and says customers keep asking for it. Priya wants to know what customers actually struggle with when an appointment has to move, with real quotes she can put in front of the leadership team.
+Larkspur, which makes appointment-scheduling software, holds its Q1 planning meeting next Thursday. Jordan from Sales wants an "AI rescheduling assistant" on the roadmap, and says customers keep asking for it. Priya, the product manager, isn't sure. She's asked you to find out what customers actually struggle with when an appointment has to move, with real quotes she can put in front of the leadership team.
 
-The material is already there: 20 support tickets, 17 rows of NPS comments and three interview transcripts. An agent can read all of it in a minute. Theo already ran one last week, and Priya plans to paste quotes from his draft into the planning deck.
+The material is already there: 20 support tickets, 17 rows of comments from a customer survey (the NPS, or "how likely are you to recommend us?") and three interview transcripts. An agent can read all of it in a minute. In fact Theo, who looks after the company's data, had an agent do it last week. Nobody has reviewed his draft, and Priya plans to paste quotes from it into the planning deck.
 
 <Predict
   id="u2-1.predict-quotes"
@@ -29,11 +29,11 @@ Synthesis is one of the best jobs to hand an agent. It reads every row, never ge
 It slips in predictable places:
 
 - **Quotes.** A model writes plausible text, so a quote can come back tidied up, merged from two sources, or made up entirely. A made-up quote is a <Term id="hallucination">hallucination</Term>, and it sounds exactly as confident as a real one.
-- **Counts.** "9 mentions" is easy to compute and usually the wrong unit. One account filing four tickets is one account. A duplicated export row is one comment.
+- **Counts.** "9 mentions" is easy to count, but what you usually want is how many accounts (customer companies) raised it. One account filing four tickets is still one account. A duplicated export row is one comment.
 - **Who said it, and in reply to what.** In a transcript, the interviewer's question and the customer's answer sit next to each other. "Would X be useful?" followed by "Sure, I suppose" isn't demand.
 - **What wasn't said.** An agent ranks what's in the files. It won't notice that nobody mentioned the thing you were about to bet on.
 
-None of this means you shouldn't delegate it. It means the review has a known shape.
+So go ahead and delegate it. You just know which four things to check when it comes back.
 
 </Step>
 
@@ -63,6 +63,8 @@ Then check its quotes. Type this into Claude Code. The `!` runs it as a shell co
 
 Anything `NOT FOUND` is reworded, merged or invented. Ask the agent to fix it from the source, or fix it yourself.
 
+Next, look at Theo's draft, the one Priya wants to quote from. It's `theo-draft-synthesis.md`.
+
 <Prompt
   label="Prompt 2: review Theo's draft"
   text={`Review theo-draft-synthesis.md against sources/. Don't edit it. Write draft-review.md with:
@@ -78,13 +80,13 @@ Run bash check-quotes.sh theo-draft-synthesis.md and include its full output.`}
 />
 
 <LookFor>
-- **The fabricated quote.** "Honestly, if an AI assistant could handle reschedules for us, we'd pay double" is credited to Elise at Cobalt Legal. She never said it. What she said was "I don't need a chatbot. I need the button."
+- **A made-up quote in Theo's draft.** "Honestly, if an AI assistant could handle reschedules for us, we'd pay double" is credited to Elise at Cobalt Legal. She never said it. What she said was "I don't need a chatbot. I need the button," meaning a link that lets clients pick a new time.
 - **The interviewer's words, credited to the customer.** "An AI assistant that reschedules for you would be useful" is Priya's question to Tom at Harbor Physio, reworded. His answer was "Sure, I suppose, if it worked," and he went straight back to wanting a pick-a-time link.
 - **A stitched quote.** The Oakline Salons quote joins an NPS comment (R-2315) to a ticket (T-4634) and presents them as one quote.
 - **A small rewording.** Brightpath said "no longer trust the calendar," not "don't trust the calendar anymore." Quotation marks promise exact words.
-- **A real quote with the wrong weight.** Meridian's AI-assistant comment is genuine and passes the check, but R-2291 appears twice in the export, and Meridian is the only account that asked. "9 mentions" is one account.
+- **A real quote with the wrong weight.** Meridian Realty really did ask for an AI assistant in the survey, so the quote passes the check. But that comment (R-2291) appears twice in the file, and Meridian is the only account that asked. "9 mentions" is one account.
 - **Mentions instead of accounts.** The four timezone reports all come from Summit Dental. And "about 25% of cancellations are never rebooked" is one customer's estimate (Pinecrest Vet, T-4710), presented as true for everyone.
-- **Ground truth:** clients can't move their own appointment: 6 accounts. Moved appointments stay at the old time in Outlook: 3. Staff aren't told about a move: 3. Recurring series: 2. Timezone: 1. AI assistant: 1. Two of the three interviewees were lukewarm or against a bot.
+- **The correct count of accounts for each problem:** clients can't move their own appointment: 6 accounts. Moved appointments stay at the old time in Outlook: 3. Staff aren't told about a move: 3. Recurring series: 2. Timezone: 1. AI assistant: 1. Two of the three interviewees were lukewarm or against a bot.
 </LookFor>
 
 </AgentLab>
@@ -100,7 +102,7 @@ Run these on every synthesis before it leaves your hands, whether an agent wrote
 1. **Quotes are word for word.** Check them mechanically: a script, or the agent searching the source for each one. Anything not found exactly is reworded, merged or invented until proved otherwise.
 2. **Counts are in the right unit.** Accounts or customers, not tickets or mentions. Duplicates removed. Ask for the names behind every number.
 3. **Context survives.** Who said it, and was it in answer to a leading question? A real quote can still mislead if it's the interviewer's idea or one customer's guess.
-4. **Absences are named.** What would you expect to hear that you didn't? What does the decision need that the material can't answer?
+4. **You've said what's missing.** What would you expect to hear that you didn't? What does the decision need that the material can't answer?
 
 <Callout title="A passing check covers the words, not the meaning" kind="warn">
 `check-quotes.sh` proves the words exist in a source. It can't tell you that a comment was duplicated, that the speaker was the interviewer, or that one account is being presented as a trend. The first check is mechanical. The other three need you.
@@ -115,7 +117,7 @@ Asking for word-for-word quotes with IDs in the brief makes all four checks fast
 <Check
   id="u2-1.check-found"
   objective="u2.research"
-  question="check-quotes.sh says FOUND for Meridian's 'Would be great to have an AI assistant that handles reschedules for our agents.' What does that tell you?"
+  question="In the lab, a script looked for each quote in the source files. It says FOUND for one from a customer called Meridian: 'Would be great to have an AI assistant that handles reschedules for our agents.' What does that tell you?"
   options={[
     "The AI-assistant theme is well supported",
     "The quote is real and represents what customers want",
@@ -139,7 +141,7 @@ Asking for word-for-word quotes with IDs in the brief makes all four checks fast
     "How many distinct accounts is that, once duplicates are removed, and which ones?",
     "Can you make this theme more compelling for leadership?",
     "Can you add more quotes supporting it?",
-    "Can you rerun it on the frontier tier?",
+    "Can you rerun it on a frontier-tier (top-strength) model?",
   ]}
   answer={0}
   why={{
