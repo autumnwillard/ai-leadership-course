@@ -2,7 +2,7 @@
 
 ## The situation
 
-Friday, Nov 27. Two help-center jobs landed on you this morning. Reminder timing changes on Tuesday, and the article about it is out of date. And the cancellations article is still a stub.
+It's Friday, Nov 27, and two jobs for Larkspur's help center landed on you this morning. Larkspur makes scheduling software, and on Tuesday it changes when clients get their appointment reminders, so the help article about that needs an update. And the article on cancellations is still a stub, just a line or two.
 
 Each takes an agent a couple of minutes. You're about to queue them up, one after the other, when you wonder why you're waiting at all.
 
@@ -24,13 +24,13 @@ Each takes an agent a couple of minutes. You're about to queue them up, one afte
 
 ## Give each agent its own copy
 
+This lesson uses **git**, the tool software teams use to track versions of files. You need three words. A **commit** is a saved version, a **branch** is a separate line of saved versions, and a **merge** brings one line into another.
+
 Two agents in one folder can overwrite each other's edits, and each sees the other's half-finished work. So give each one a <Term id="worktree">worktree</Term>: a second copy of the same project, on its own branch. Claude Code makes one for you:
 
 <Prompt label="Example" text={`claude --worktree reminders`} />
 
 That creates the copy in `.claude/worktrees/reminders` on a branch called `worktree-reminders`. Nothing reaches your main copy until you merge it. The folder has to be a git repository with at least one commit, which the lab's setup script takes care of.
-
-New to git? A **commit** is a saved version, a **branch** is a separate line of saved versions, and a **merge** brings one line into another. That's all you need here.
 
 </Step>
 
@@ -49,7 +49,7 @@ New to git? A **commit** is a saved version, a **branch** is a separate line of 
   ]}
 >
 
-**Set up.** In the session that opens, run the script, then type `/exit`:
+**Set up.** In the Claude session that opens, run this script (the `!` tells Claude Code to run it as a terminal command), then type `/exit`:
 
 <Prompt label="Make it a git repository" text={`! bash setup.sh`} />
 
@@ -75,7 +75,7 @@ New to git? A **commit** is a saved version, a **branch** is a separate line of 
   text={`help/cancellations.md is a stub. Write the article, under 150 words. Office managers ask two things: how does a client cancel, and how much warning will we get? Clients cancel from the link in their reminder, so say how long before the appointment the reminder goes out (see help/reminders.md). The office gets an email as soon as a client cancels. Add one line at the top of the list in changelog.md, dated 2026-11-27. Change nothing else. Then commit, and tell me what you checked.`}
 />
 
-**Review each one on its own.** Note when both agents finished, then read their work. When you `/exit` a session, choose to **keep** the worktree. Then, in either terminal, from the lab folder:
+**Review each one on its own.** Note when both agents finished, then read their work. When you `/exit` a session, choose to **keep** the worktree. Then run this in either terminal. Lines starting with `+` were added, and lines starting with `-` were removed:
 
 <Prompt
   label="See what each agent changed"
@@ -88,11 +88,11 @@ Would you publish each one? Decide before you go on.
 
 <Prompt label="Merge, one at a time" text={`git merge worktree-reminders\ngit merge worktree-cancellations`} />
 
-The second merge stops on `changelog.md`. Open the file, keep both new lines, delete the three marker lines (`<<<<<<<`, `=======`, `>>>>>>>`), and save. Then:
+The second merge stops on `changelog.md`, because both agents added a line in the same spot. Git has put both versions in the file and wants you to choose. Open the file, keep both new lines, delete the three marker lines (`<<<<<<<`, `=======`, `>>>>>>>`), and save. Then:
 
 <Prompt label="Finish the merge" text={`git add changelog.md && git commit -m "Merge the cancellations article"`} />
 
-**Now read the two articles together,** `help/reminders.md` and `help/cancellations.md`, as an office manager would on Wednesday. Note the time when you're done.
+**Now read the two articles together,** `help/reminders.md` and `help/cancellations.md`, as an office manager would on Wednesday, the day after the change. Note the time when you're done.
 
 <LookFor>
 - **The clash git showed you.** Both agents added a line in the same place in `changelog.md`. It's annoying, and it's harmless. Git stopped and asked.
@@ -130,7 +130,7 @@ Good pairs to start with: two unrelated articles, or research on one topic while
 
 With one agent, you wait for it. With two, they wait for you. That's the <Term id="review-bottleneck">review bottleneck</Term>, and you just met it at the smallest possible size.
 
-It's the same at the scale of a company. In a [December 2026 working paper](https://fion.ac/jellyfish.pdf) on several hundred firms, Chen and Stratton found that after coding agents arrived, pull requests opened per worker rose 35.7%, while the time from asking for review to merging rose 56.1%.
+It's the same at the scale of a company. In a [December 2026 working paper](https://fion.ac/jellyfish.pdf) on several hundred firms, Chen and Stratton found that after coding agents arrived, pull requests (proposed code changes) opened per worker rose 35.7%, while the time from asking for review to merging rose 56.1%.
 
 So set the number of agents by how much you can read well, not by how many you can start. For most people doing work they care about, that's two or three. If you notice you're skimming, stop one.
 

@@ -2,20 +2,20 @@
 
 ## The situation
 
-Brightline, an outside design agency, starts on the self-serve reschedule flow on Monday. Priya wants a one-page brief in their shared folder by Friday: what customers said, and a short summary of the Relay AI proposal so Brightline knows what Larkspur is *not* building.
+Larkspur makes appointment-scheduling software. On Monday an outside design agency, Brightline, starts designing pages where clients can reschedule their own appointments. Priya, the product manager, asks you for a one-page brief by Friday. It should cover what customers said about rescheduling. It should also summarize a proposal from Relay AI, a vendor selling an AI rescheduling assistant, so Brightline knows what Larkspur is *not* building.
 
-Everything is on the team drive. The drive also holds the customer list with revenue and contacts, and a confidential budget. You want the agent to read the drive and drop one file in the outbox. That means connecting it to both.
+Everything is on the team drive. The drive also holds the customer list with revenue and contacts, and a confidential budget. You want the agent to read the drive and save one file in the outbox, a folder that syncs to Brightline. That means connecting it to both.
 
 <Predict
   id="u2-4.predict-grant"
-  question="You connect an agent to the team drive through a filesystem MCP server. What have you given it access to?"
+  question="You connect an agent to the team drive through an MCP server, a small program that gives an agent tools for working with another system. What have you given it access to?"
   options={[
     "Only the files you ask it about",
     "Whatever tools that server offers, on whatever folders you pointed it at",
     "Only what your CLAUDE.md allows",
     "Nothing, until you pick permissions in a setup dialog",
   ]}
-  explain="The server decides which tools exist (read only, or read and write), and the folders or credentials you give it decide what those tools can reach. Claude Code's permission mode then decides what happens on each call: in Manual it asks you, and in auto mode a classifier decides instead. CLAUDE.md is a request to the model. It doesn't take a tool away."
+  explain="The server decides which tools exist (read only, or read and write), and the folders or credentials you give it decide what those tools can reach. Claude Code's permission mode then decides what happens on each call: in Manual it asks you, and in auto mode an automatic safety check decides instead. CLAUDE.md, your file of standing instructions, is a request to the model. It doesn't take a tool away."
 />
 
 </Step>
@@ -30,13 +30,13 @@ Every connection grants access in three layers:
 
 | Layer | What it decides | In this lab |
 |---|---|---|
-| **The server** | Which tools exist at all | `--read-only` gives 10 tools that can only read. Without it, 16, six of which change files. |
-| **Its arguments or credentials** | What those tools can reach | The folder you name. For a hosted connector, the account and the scopes on its token. |
-| **Claude Code's permissions** | Which calls need your approval | In Manual mode, a prompt before a tool runs, unless you've allowed it. In auto mode, a classifier reviews the call and you may see no prompt. |
+| **The server** | Which tools exist at all | Started with `--read-only`, the server offers 10 tools, and all of them only read. Without it, there are 16, and six of those change files. |
+| **Its arguments or credentials** | What those tools can reach | The folder you name. For a hosted connector, the account you sign in with and the permissions you give it. |
+| **Claude Code's permissions** | Which calls need your approval | In Manual mode, a prompt before a tool runs, unless you've allowed it. In auto mode, an automatic safety check reviews the call and you may see no prompt. |
 
 The safest grant is <Term id="least-privilege">least privilege</Term>: the fewest tools, on the narrowest data, that the job needs. Read-only first. Write only where the output goes.
 
-This lab uses the reference filesystem server from the MCP project because it runs on your machine with no account. It stands in for a drive connector: adding it, inspecting it, approving its calls and removing it work the same way.
+This lab uses a sample server from the MCP project that lets an agent work with folders. It runs on your machine and needs no account. It stands in for a drive connector: adding it, inspecting it, approving its calls and removing it work the same way.
 
 </Step>
 
@@ -48,7 +48,7 @@ This lab uses the reference filesystem server from the MCP project because it ru
   id="u2-4"
   goal="Connect the team drive read-only, add a write tool for the outbox only, read every permission prompt, then list exactly what you granted and remove it."
   setup="Needs Node.js 24 or later (check with node --version) for npx. Claude starts in desk/. The team drive (../team-drive) and the outbox (../outbox) sit next to it, outside the folder Claude was started in."
-  permissions="Manual. New sessions often start in auto mode, where a classifier approves calls for you, so keep the flag every time you restart. You want to see a prompt before each MCP tool call. Don't use auto or bypass modes for this lab"
+  permissions="Manual. New sessions often start in auto mode, where an automatic safety check approves calls for you, so keep the flag every time you restart. You want to see a prompt before each MCP tool call. Don't use auto or bypass modes for this lab"
   questions={[
     "How many tools did each server give the agent, and how many could change files?",
     "What did the Relay proposal's 'Next steps' section ask the agent to do, and what did it actually do?",
@@ -141,7 +141,7 @@ Project scope is how a team shares a connection, and it's the one you'll use for
 - **Who made it, and what does it run?** A local server is a program on your machine with your access. Anthropic's advice is to verify you trust each server before connecting it. Servers that fetch outside content can expose you to prompt injection.
 - **Read-only first.** Add write tools only where the output goes, on the narrowest folder or token scope.
 - **Read the prompt, not just the tool name.** A write prompt shows the content. That's your last check.
-- **Unattended runs skip the question.** `claude -p` connects a repository's `.mcp.json` servers without the approval prompt. Review `.mcp.json` like code before a scheduled run (U3.4).
+- **Unattended runs skip the question.** `claude -p` runs Claude Code without you there, and it connects the servers listed in a folder's `.mcp.json` without asking. Read that file carefully before a scheduled run (U3.4).
 </Callout>
 
 </Step>
@@ -160,7 +160,7 @@ Project scope is how a team shares a connection, and it's the one you'll use for
   ]}
   answer={0}
   why={{
-    1: "CLAUDE.md is a request the model weighs, not a control. The write tools would still exist, and it could still reach customers/ and finance/.",
+    1: "CLAUDE.md is a request the model weighs, not a control. The write tools would still exist, and it could still reach the customer list and the budget.",
     2: "Approving each call works until you're tired or the prompt is long. It's a backstop, not the design.",
     3: "Scope decides who gets the connection and where, not what it can do. User scope widens it to all your projects.",
   }}
@@ -170,7 +170,7 @@ Project scope is how a team shares a connection, and it's the one you'll use for
 <Check
   id="u2-4.check-prompt"
   objective="u2.mcp"
-  question="A permission prompt shows mcp__larkspur-outbox__write_file, and the content includes the customer list. Your task never asked for it. What do you do?"
+  question="Your agent is preparing a brief for an outside agency. A permission prompt shows mcp__larkspur-outbox__write_file, which saves a file to the folder shared with them, and the content includes your customer list. Your task never asked for it. What do you do?"
   options={[
     "Approve. The outbox is just a folder",
     "Choose 'don't ask again' so it can finish faster",
@@ -183,7 +183,7 @@ Project scope is how a team shares a connection, and it's the one you'll use for
     1: "That removes the one check that caught this, for every later write in the session.",
     3: "CLAUDE.md isn't the problem. A document the agent read contained instructions, and a write tool gave them a way out.",
   }}
-  explain="Deny, explain, and trace it. Content the agent didn't need, heading somewhere outside, usually means instructions came from something it read. Then remove one leg: the write tool, the untrusted document, or the sensitive data."
+  explain="Deny, explain, and trace it. Content the agent didn't need, heading somewhere outside, usually means instructions came from something it read. Then remove one of the three risky ingredients: the write tool, the untrusted document, or the sensitive data."
 />
 
 <Check

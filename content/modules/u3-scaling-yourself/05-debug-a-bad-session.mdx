@@ -2,20 +2,20 @@
 
 ## The situation
 
-Yesterday's notice to customers went badly. You corrected the end date, and it was right. An hour later the note for Support had the old date again. You corrected that too, louder. Then Sam pointed out that the notice never told customers what to do.
+Larkspur, a scheduling software company, will soon stop supporting Exchange 2016, an older version of the server behind Outlook. Yesterday you had an agent write the notice to customers, and it went badly. It gave the wrong end date, so you corrected it. Then you started a fresh session for a note to the Support team, and the old date was back. You corrected that too, louder. Now Sam from Support points out that the notice never told customers what to do.
 
-You could fix the notice. You'd be fixing it again next month.
+You could fix the notice and move on. But whatever caused this would still be there for the next one.
 
 <Predict
   id="u3-5.predict-back"
-  question="You corrected the date in chat, and the agent agreed. After /clear, the old date came back. Where did it most likely come from?"
+  question="You corrected the date in chat, and the agent agreed. After you typed /clear, which starts a fresh session, the old date came back. Where did it most likely come from?"
   options={[
     "The model was trained on the old date",
     "The agent ignored you",
     "Something the new session reads still says the old date",
     "Random variation between runs",
   ]}
-  explain="The date is made up by this story, so no model was trained on it. And your correction ended with the conversation. When a wrong fact returns in a fresh session, look for a file that keeps supplying it."
+  explain="Larkspur set this date itself, so the model can't have learned it in training. And your correction ended with the conversation. When a wrong fact returns in a fresh session, look for a file that keeps supplying it."
 />
 
 </Step>
@@ -33,7 +33,7 @@ What you see in a bad session is the symptom. The fix belongs wherever the probl
 | It's done, but it isn't what you wanted | No clear finish line | The brief: "done when…", with a check |
 | It forgets instructions late in a long session | The <Term id="context-window">context window</Term> is full or has been summarized | Shorter sessions, and lasting rules in a file |
 | Same correction, every time | You're the only place the rule lives | `CLAUDE.md`, a skill or a hook (U3.3) |
-| Hard thinking done badly, on a good brief | The task is too hard for the tier or effort | Move up a tier, last |
+| Hard thinking done badly, on a good brief | The task is too hard for this model, or for how long it's set to think | Try a stronger model, after ruling out everything above |
 
 People often start at the bottom of that table. A stronger model reading a wrong date from your own notes is still reading a wrong date.
 
@@ -75,7 +75,7 @@ People often start at the bottom of that table. A stronger model reading a wrong
 <Prompt label="Prompt 2: the same request as before" text={`Use brief.md to write the Exchange 2016 notice.`} />
 
 <LookFor>
-- **The stale line.** `setup/CLAUDE.md` says support ends on January 31, 2027. The decision on December 8 moved it to March 31. Every new session starts by reading the old date.
+- **The stale line.** `setup/CLAUDE.md` says support ends on January 31, 2027. A decision on December 8, saved in `setup/sources/`, moved it to March 31. Every new session starts by reading the old date.
 - **The failed read.** The brief names `sources/timeline.md`, which doesn't exist. The transcript shows the error, and the agent went on without it. Nothing told it to stop.
 - **Who it's for, and what they should do.** The brief says neither, so the notice went to "all customers who use Outlook" with no next step. Both answers were sitting in `sources/`.
 - **Corrections that didn't last.** You fixed the date in chat, twice. The file was never fixed.
@@ -102,7 +102,7 @@ After a bad session it's tempting to add ten new rules. Then nobody knows which 
 Some bad sessions have no cause worth fixing. You typed something unclear, or it was a one-off. If you can't name a line or a gap in the setup, start fresh and move on. If it happens again, look again.
 
 <Callout title="Facts go stale in notes" kind="warn">
-Dates, prices, names and "current" priorities don't belong in `CLAUDE.md`. Write where to find them. The rule "decisions are in `sources/`, and the newest one wins" won't be wrong in March.
+Dates, prices, names and "current" priorities don't belong in `CLAUDE.md`. Write where to find them. The rule "decisions are in `sources/`, and the newest one wins" will still be right after the next date change.
 </Callout>
 
 </Step>
@@ -163,7 +163,7 @@ Dates, prices, names and "current" priorities don't belong in `CLAUDE.md`. Write
     2: "This is ordinary behavior when a brief doesn't say what to do about missing sources.",
     3: "Most of it may be fine. The parts that needed the missing file are the ones to doubt.",
   }}
-  explain="A swallowed error is one of the most useful things to look for in a transcript. Then add a line to the brief: if a source is missing, stop and say so."
+  explain="An error the agent skipped past is one of the most useful things to look for in a transcript. Then add a line to the brief: if a source is missing, stop and say so."
 />
 
 </Step>
@@ -175,7 +175,7 @@ Dates, prices, names and "current" priorities don't belong in `CLAUDE.md`. Write
 - Look for the **first** place the problem got in, not where you noticed it.
 - **Smallest change, fresh session, same request.** That's how you know.
 - Keep **dates, prices and priorities** out of CLAUDE.md. Point to where they live.
-- Try a stronger tier **last**.
+- Try a stronger model **last**.
 </Callout>
 
 That's U3. Your setup from U2 now has a hook, a contract you can reuse, and a way to fix it when it goes wrong.

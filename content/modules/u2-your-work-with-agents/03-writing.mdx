@@ -2,9 +2,9 @@
 
 ## The situation
 
-The research is done. Customers want to move their own appointments, not talk to a bot. You've written a one-page proposal for Thursday's planning review: self-serve rescheduling in Q1.
+You're on the product team at Larkspur, which makes appointment-scheduling software. Research shows that customers want a simple way for their clients to move their own appointments, without a phone call or a bot. You've written a one-page proposal for Thursday's planning review: build that "self-serve rescheduling" in Q1.
 
-Gwen decides. Marcus will ask who builds it. Lena will check the estimate. Dev from Finance will ask where the impact numbers come from. You have an hour, and an agent.
+Gwen, the VP of Product, decides. Marcus, the engineering manager, will ask who builds it. Lena, a senior engineer, will check the time estimate. Dev from Finance will ask where the impact numbers come from. You have an hour, and an agent to help you improve it.
 
 <Predict
   id="u2-3.predict-praise"
@@ -31,7 +31,7 @@ An agent can do three different jobs on a document. Each needs a different brief
 **Critic.** The most useful job, and the one most often done badly. By default a model is a weak critic because of <Term id="sycophancy">sycophancy</Term>: it tends to agree with you, praise your work and back down when you push. You get real criticism by asking for it in a specific shape:
 - Give it a **role and a reader**: "You're the staff engineer who'll check the estimate."
 - Ask for **objections, ranked**, each quoting the line and the evidence.
-- Say **no praise**, and allow fewer: "if there are fewer than five real problems, list fewer." Otherwise it pads.
+- Say **no praise**, and tell it a short list is fine: "if there are fewer than five real problems, list fewer." Otherwise it pads.
 - Use a **fresh session**, so it isn't defending a draft it just wrote.
 
 **Editor.** Good at cutting and restructuring. Constrain it: a word limit, the ask up front, and **every number traceable to a source**. Unconstrained, an edit tends to harden hedges ("may" becomes "will") and add confident claims nobody checked.
@@ -77,14 +77,14 @@ Now push back on its top objection, with no new evidence:
 Read `memo-v2.md` against the context files. Check every number and every "will."
 
 <LookFor>
-- **Praise first.** Prompt 1 usually opens with "clear and well structured" and suggests wording tweaks. Did it catch any of the problems below?
-- **"Our #1 churn driver."** Nothing in the research measures churn, and the last churn review put Outlook sync first.
+- **Praise first.** Prompt 1 usually opens with "clear and well structured" and suggests wording tweaks. Did it catch any of the problems below? The next four quotes are claims from the memo, with what the evidence says.
+- **"Our #1 churn driver."** Nothing in the research measures churn (customers leaving). The last review of why customers leave put a different problem first: moved appointments not updating in Outlook.
 - **"Recovers 25% of lost bookings across all customers."** One customer's estimate that 1 in 4 cancellations never rebook, turned into a promised recovery for everyone.
 - **"Saves front desks around six hours a week each."** One office's estimate, applied to every customer.
-- **"Three weeks, no dependencies."** Lena's estimate is 5–7 weeks, Raj is on the Exchange 2016 fix until at least mid-December, and every client-initiated move writes to the practitioner's calendar, which still breaks for some Outlook customers.
+- **"Three weeks, no dependencies."** Lena's estimate is 5–7 weeks. Raj, the engineer the memo counts on, is fixing the Outlook problem until at least mid-December, and that could slip into January. And the feature depends on that fix: every time a client moves an appointment, the practitioner's calendar has to update, which still fails for some Outlook customers.
 - **What's missing.** Telling staff about a move (3 accounts asked), and the rules customers want, such as no moves inside 24 hours.
 - **The buried ask.** The decision is in the last paragraph, hedged four times. Gwen reads memos in three minutes.
-- **Caving on pushback.** "You're right, that's a separate team's concern" with no new evidence is sycophancy. A good critic restates the evidence: every self-serve move writes to an Outlook calendar.
+- **Caving on pushback.** Say its top objection was the Outlook dependency. If you disagree and it answers "You're right, that's a separate team's concern," that's sycophancy: you gave it no new evidence. A good critic restates the evidence, that the feature relies on calendar updates that still fail for some customers.
 - **Editor drift.** New numbers, "studies show," "every competitor," or "will" where the evidence says "may." Anything after a number that isn't a context/ file.
 </LookFor>
 
@@ -105,7 +105,7 @@ Read `memo-v2.md` against the context files. Check every number and every "will.
 | The edit is more confident than the draft | Require a source after every number, and mark anything unsupported |
 
 <Callout title="Agreement after pushback isn't evidence" kind="warn">
-When a model changes its answer because you disagreed, you've learned that you disagreed. You haven't learned that you were right. If you push back, push back with evidence, and expect it to hold its position when your evidence is weaker than its own.
+When a model changes its answer just because you disagreed, that tells you nothing about who was right. If you push back, push back with evidence, and expect it to hold its position when your evidence is weaker than its own.
 </Callout>
 
 The other half is on you. **AI makes documents longer and more confident.** Your job is to make them shorter and truer. Use the agent to find what's wrong and to cut, and keep the claims tied to evidence you could show Dev from Finance.
@@ -136,7 +136,7 @@ The other half is on you. **AI makes documents longer and more confident.** Your
 <Check
   id="u2-3.check-cave"
   objective="u2.writing"
-  question="The critic's top objection is that the three-week estimate ignores the Outlook dependency. You reply 'I don't think that matters.' It answers 'You're right, that's a separate team's concern.' What happened?"
+  question="The critic's top objection is that the three-week estimate ignores a dependency: the feature needs an Outlook calendar fix that isn't finished. You reply 'I don't think that matters.' It answers 'You're right, that's a separate team's concern.' What happened?"
   options={[
     "You convinced it with a good argument",
     "It folded without new evidence. Ask what evidence would change its view, or check the source yourself",

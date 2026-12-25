@@ -2,9 +2,9 @@
 
 ## The situation
 
-The beta has run for three weeks with a handful of customers, Northwind Dental and Harbor Physio among them. Gwen wants a launch decision on Friday.
+You're a product manager at <Term id="larkspur">Larkspur</Term>, a scheduling app. Its AI help assistant answers customers' questions and suggests changes to their settings. A handful of customers have been trying it for three weeks. Gwen, the VP of Product, wants a launch decision on Friday.
 
-Raj's summary says 86% of reviewed answers passed. Jordan says ship it. Sam says one beta customer nearly cancelled a day of appointments on its advice.
+The team has been reading the assistant's answers and marking each one pass or fail. Raj, an engineer, reports that 86% passed. Jordan, from Sales, says ship it. Sam, from Support, says one beta customer nearly cancelled a day of appointments on its advice.
 
 <Predict
   id="p5-6.predict-number"
@@ -27,7 +27,7 @@ Raj's summary says 86% of reviewed answers passed. Jordan says ship it. Sam says
 It will be wrong sometimes. Decide what happens then, before launch.
 
 - **Show the source.** Each answer links the help article it used, so the customer can check. An answer with no article is a warning sign.
-- **Say "I don't know."** When the help center doesn't cover it, say so. Write that into the eval, or the assistant will be pushed toward guessing.
+- **Say "I don't know."** When the help center doesn't cover it, say so. Count an honest "I don't know" as a pass when you test answers, or you'll push the assistant toward guessing.
 - **Undo.** Any change it makes can be reversed from the same place (P5.1).
 - **Hand off to a person** with the conversation attached, so nobody repeats themselves. Offer it when the customer asks, when the assistant doesn't know, and on a second try at the same problem.
 
@@ -41,7 +41,7 @@ EU law has duties to tell people they're dealing with AI and to mark AI-generate
 
 ## Beta results
 
-The reason for a beta is real input. Torres found that an AI coach which did well on its builders' own transcripts [needed a released beta to get real ones](https://www.producttalk.org/ai-evals/). (Torres sells courses and partners with a discovery tool company.) Your team asks tidy questions. Customers don't.
+The reason for a beta is to see what real customers ask. Teresa Torres, a product discovery coach, found that an AI coach which did well on its builders' own transcripts [needed a released beta to get real ones](https://www.producttalk.org/ai-evals/). (Torres sells courses and partners with a discovery tool company.) Your team asks tidy questions. Customers don't.
 
 Before the beta, the team agreed a bar: each question type passes at least 90% of reviewed answers, with no severe failure. Severe means following the answer could cause harm that can't be undone. All numbers are invented.
 
@@ -49,8 +49,8 @@ Before the beta, the team agreed a bar: each question type passes at least 90% o
 | --- | --- | --- | --- | --- | --- |
 | General how-to | 60 | 57 | 95% | 0 | Skipped a step |
 | Suggested setting changes | 20 | 18 | 90% | 0 | Suggested the wrong setting; the customer declined |
-| Depends on plan or calendar | 40 | 30 | 75% | 2 | Told Exchange 2016 users sync was fixed |
-| Cancel, message or data | 10 | 7 | 70% | 1 | Said clients wouldn't be notified |
+| Depends on plan or calendar | 40 | 30 | 75% | 2 | Said an Outlook sync bug was fixed for customers on Exchange 2016, an older Microsoft calendar server. It isn't |
+| Cancel, message or data | 10 | 7 | 70% | 1 | Said clients wouldn't be notified about cancelled appointments. They are, at once |
 | **All** | **130** | **112** | **86%** | **3** | |
 
 Ship, ship narrower, or hold? Decide before the next step.
@@ -65,8 +65,8 @@ Ship how-to answers and suggested setting changes. Send plan, calendar, cancella
 
 Three cautions make this real:
 
-- **Something has to recognize the type.** A router that sends a cancellation question down the how-to path brings the failure back. Test it like any other part.
-- **Narrow by what it can do.** Don't rely on an instruction to avoid those topics.
+- **Something has to recognize the type.** That part is called a router. If it mistakes a cancellation question for a how-to, the assistant answers it and the failure is back. Test it like any other part.
+- **Block it in the product.** Send those questions elsewhere before the assistant can answer. Telling it in its instructions to avoid them isn't enough.
 - **The samples are small.** Suggested settings sit exactly on the bar with 20 reviewed. One more failure would have been 85%. Keep reading them.
 
 Holding everything is defensible if the router can't be trusted. Shipping everything isn't: two types missed a bar you set yourselves, and moving it now means it was never a bar.
@@ -87,7 +87,7 @@ Holding everything is defensible if the router can't be trusted. Shipping everyt
     1: "The overall figure is held up by easy questions. The risky types are far below it.",
     2: "That delays the parts that work, and raises the bar after the fact just as Jordan is lowering it.",
   }}
-  explain="Argue from the slices and the severe cases. Narrowing gets value out now without exposing customers to the parts that failed."
+  explain="Argue from the results for each question type, and from the severe cases. Narrowing gets value out now without exposing customers to the parts that failed."
 />
 
 </Step>
@@ -101,7 +101,7 @@ A **rollback trigger** is a condition, written down in advance, that turns the f
 For the assistant:
 
 - Any confirmed case where its answer led a customer to cancel, send or expose something they didn't mean to: that question type goes off the same day.
-- A weekly review of 40 answers below 90%: back to beta.
+- Someone reviews 40 answers every week. If fewer than 90% pass, the assistant goes back to beta.
 
 In week one, watch:
 
@@ -137,7 +137,7 @@ Thumbs-down counts help you find cases. A quiet week proves little, since many p
 
 ## The one-pager
 
-This is the module's artifact. Fill it for a feature of yours, and attach the eval: the cases, the criteria and the latest results.
+This template pulls the whole module onto one page. Fill it in for a feature of yours, and attach the eval (your quality test): the cases, the criteria and the latest results. If an AI does your grading, "grader's missed failures" means bad answers it wrongly passed.
 
 <Prompt
   label="AI feature one-pager"

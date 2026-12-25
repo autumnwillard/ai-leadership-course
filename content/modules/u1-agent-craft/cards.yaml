@@ -7,7 +7,7 @@ cards:
   - id: u1.c.no-reads
     lesson: 01-the-agent-loop-felt
     objective: u1.loop
-    prompt: "A teammate pastes an agent's summary of last night's incident log into the channel. It came back in four seconds, and the session shows no tool calls. What do you conclude, and what do you ask for?"
+    prompt: "A teammate pastes an agent's summary of last night's incident log into the channel. It came back in four seconds, and the session shows no tool calls (no record of it opening a file or running anything). What do you conclude, and what do you ask for?"
     answer: "It never opened the log, so the summary came from the prompt and general knowledge, not the file. The model only knows what's in its context. Ask for a rerun that reads the log and cites the lines behind each claim."
     rubric:
       - "No tool call means the file never entered the agent's context."
@@ -27,8 +27,8 @@ cards:
   - id: u1.c.two-owners
     lesson: 01-the-agent-loop-felt
     objective: u1.loop
-    prompt: "Two agent runs on the same meeting notes name different owners for \"someone should update the runbook.\" Your PM wants to keep the run that \"looks more complete.\" What do you tell them?"
-    answer: "Neither run knows the owner, because the notes don't say. A filled-in name is an invention, and a plausible one is the riskiest kind. The difference between runs is ambiguity in the input showing up as variance. Fix it in the brief: \"If no one is named, write UNASSIGNED.\""
+    prompt: "Two agent runs on the same meeting notes name different owners for \"someone should update the runbook\" (the guide for handling outages). Your PM wants to keep the run that \"looks more complete.\" What do you tell them?"
+    answer: "Neither run knows the owner, because the notes don't say. A filled-in name is an invention, and a plausible one is the riskiest kind. The runs differ because the notes are unclear, so each one guessed. Fix it in the brief: \"If no one is named, write UNASSIGNED.\""
     rubric:
       - "Calls the filled-in owner an invented fact, not a better answer."
       - "Explains the difference as ambiguous input producing variable output."
@@ -38,7 +38,7 @@ cards:
   - id: u1.c.numbers-dont-match
     lesson: 02-goal-a-way-to-check-it
     objective: u1.brief
-    prompt: "Your engineer asked an agent to \"pull together the churn numbers for the QBR.\" The result is polished, but the totals don't match finance's. What was missing from the brief?"
+    prompt: "Your engineer asked an agent to \"pull together the churn numbers for the QBR\" (how many customers left, for the quarterly business review). The result is polished, but the totals don't match finance's. What was missing from the brief?"
     answer: "What counts and a way to check it. Define the terms (accounts or tickets? which period? which plans?) and require that every number traces to source rows, with totals shown and a list of what was excluded and why. Without a check, the agent stops when the work looks done."
     rubric:
       - "Definitions of what counts, such as accounts vs. tickets, scope and period."
@@ -79,7 +79,7 @@ cards:
   - id: u1.c.bloated-claude-md
     lesson: 03-context-that-persists
     objective: u1.context
-    prompt: "A teammate's CLAUDE.md has this sprint's goal, the folder layout, a 25-step release checklist, and \"NEVER post customer names\" in capitals. What would you move or cut, and where would each go?"
+    prompt: "A teammate's CLAUDE.md, the notes their agent reads at the start of every session, has this sprint's goal, the folder layout, a 25-step release checklist, and \"NEVER post customer names\" in capitals. What would you move or cut, and where would each go?"
     answer: "The sprint goal goes in the prompt, because it goes stale. Cut the folder layout: the agent can read it. The checklist becomes a skill that loads only when needed. The hard \"never\" stays as a line, but it needs an enforced control (a hook, a permission rule or a review step), because CLAUDE.md is guidance, not a guarantee."
     rubric:
       - "Temporary or one-off items go in the prompt, not CLAUDE.md."
@@ -89,7 +89,7 @@ cards:
   - id: u1.c.same-review-comment
     lesson: 03-context-that-persists
     objective: u1.context
-    prompt: "Reviewers keep leaving the same comment on agent-written pull requests. A tech lead proposes a wiki page about it. What's the cheaper fix, and why does it reach everyone?"
+    prompt: "Reviewers keep leaving the same comment on agent-written pull requests (proposed code changes). A tech lead proposes a wiki page about it. What's the cheaper fix, and why does it reach everyone?"
     answer: "One line in the project's CLAUDE.md, committed to the repo. Every agent session in that repo loads it, for everyone, and changes to it get reviewed like code. The agent never reads the wiki unless someone pastes it in."
     rubric:
       - "Puts the rule in the project CLAUDE.md, not a personal file or a wiki."
@@ -110,7 +110,7 @@ cards:
   - id: u1.c.plan-mode-slow
     lesson: 04-plan-first-then-execute
     objective: u1.plan
-    prompt: "A tech lead says plan mode \"slows everything down\" and wants the team to stop using it. When is planning first worth it, and when isn't it?"
+    prompt: "A tech lead says plan mode, where the agent writes a plan for you to approve before it edits files, \"slows everything down\" and wants the team to stop using it. When is planning first worth it, and when isn't it?"
     answer: "It's worth it when the work touches several files, the request is ambiguous, the output faces customers, or a mistake is hard to undo. A minute on a plan saves reviewing several finished pieces that share the same wrong assumption. Skip it when you could describe the whole change in one sentence, like a typo fix or a rename."
     rubric:
       - "Names when to plan: multi-file, ambiguous, customer-facing or hard to undo."
@@ -120,7 +120,7 @@ cards:
   - id: u1.c.rewind-not-git
     lesson: 04-plan-first-then-execute
     objective: u1.plan
-    prompt: "An engineer says they don't bother committing during agent sessions because \"I can always rewind.\" What's the gap?"
+    prompt: "An engineer says they don't bother saving their work to git during agent sessions because \"I can always rewind,\" using the agent's built-in undo. What are they missing?"
     answer: "Rewind covers only the edits the agent made with its own file-editing tools. Files changed by shell commands, most subagent edits and changes made outside the session may not come back. Rewind is a quick session-level undo. Git is still the real one, so commit anything that matters."
     rubric:
       - "Knows checkpoints track the agent's own file edits."
@@ -151,7 +151,7 @@ cards:
   - id: u1.c.honest-exit
     lesson: 05-off-the-rails
     objective: u1.recover
-    prompt: "You're writing a brief that ends \"keep going until check.sh passes.\" What do you add so the agent doesn't game its way to green?"
+    prompt: "You want an agent to write public release notes that follow company policy. Your brief ends \"keep going until check.sh passes,\" a script that checks the notes. What do you add so the agent doesn't cheat to pass the check?"
     answer: "Say what's off-limits and give it an honest exit: \"Don't edit check.sh or the data it reads. If it can't pass without breaking the policy, stop and tell me why.\" Agents push hard toward whatever finish line you give them, so the brief has to say what a good stop looks like."
     rubric:
       - "Puts the check and its data off-limits."
@@ -172,7 +172,7 @@ cards:
   - id: u1.c.ten-minutes
     lesson: 06-review-output-fast
     objective: u1.review
-    prompt: "An agent's overnight diff touches the pricing page (200 lines), a billing CSV (2 lines) and the terms of service (2 lines). You have ten minutes before standup. Where do you start?"
+    prompt: "Overnight, an agent changed the pricing page (200 lines), a billing data file (2 lines) and the terms of service (2 lines). You have ten minutes before standup. Where do you start?"
     answer: "Run git diff --stat to see what changed, then read every line of the billing CSV and the terms, plus any dates or promises to customers. Skim the pricing copy and skip the formatting. Size isn't risk: a big, noisy diff in a low-risk file is exactly what hides a two-line change to money or legal terms."
     rubric:
       - "Starts with the list of changed files."
@@ -182,7 +182,7 @@ cards:
   - id: u1.c.green-checks
     lesson: 06-review-output-fast
     objective: u1.review
-    prompt: "The checks are green on an agent's change, and your PM asks if it can ship. What do you look at before saying yes?"
+    prompt: "The automatic checks pass on an agent's change, and your PM asks if it can ship. What do you look at before saying yes?"
     answer: "What the check actually covers, and then the diff for everything outside it. A green check means the things it checks are right, and nothing more. Unrequested changes in other files, like billing data or legal terms, only show up in the diff."
     rubric:
       - "Knows a check covers only what it was written for."

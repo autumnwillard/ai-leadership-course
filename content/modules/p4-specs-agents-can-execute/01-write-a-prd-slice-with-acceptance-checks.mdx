@@ -2,9 +2,9 @@
 
 ## The situation
 
-Thursday. Engineering estimates self-serve moves next week, and Lena asks for the rules: when can a client move an appointment themselves, when does the office approve, when is it refused?
+You're a product manager at <Term id="larkspur">Larkspur</Term>, a scheduling app for clinics, salons and law firms. Soon their clients will be able to move their own appointments online. Engineering estimates the work next week, and Lena, a staff engineer, asks you for the rules: when can a client move an appointment themselves, when does the office approve, when is it refused?
 
-You have a draft of five bullets. It read fine in the meeting.
+You have a draft of five bullets, such as "If they give at least a day's notice, let them move it" and "Handle recurring appointments sensibly." It read fine in the meeting.
 
 <Predict
   id="p4-1.predict-vague"
@@ -15,7 +15,7 @@ You have a draft of five bullets. It read fine in the meeting.
     "It mostly fills the gap with a reasonable-looking choice and carries on",
     "It fails with an error",
   ]}
-  explain="An agent asked to build will usually build. It picks something sensible for each silence, writes it into the code, and may or may not mention it. A sensible guess is the dangerous kind, because it survives review. You'll see the guesses in round 1."
+  explain="An agent asked to build will usually build. It picks something sensible for each silence, writes it into the code, and may or may not mention it. A sensible-looking guess is the dangerous kind, because nobody reviewing it notices. You'll see the guesses in round 1 of the lab."
 />
 
 </Step>
@@ -33,9 +33,9 @@ You don't need to specify the whole feature. Take one **slice**, small enough to
 5. **Examples.** Six to eight rows of inputs and expected results, including the awkward ones.
 6. **Stop and ask.** What the builder must bring back to you instead of deciding.
 
-The examples become <Term id="acceptance-criteria">acceptance checks</Term> that run. A rule says "a day's notice". A row says "Tuesday 17:00, appointment Wednesday 09:00, expected: needs approval", and no one can read that two ways.
+The examples become <Term id="acceptance-criteria">acceptance checks</Term>: tests a computer can run to see whether the build does what you asked. A rule says "a day's notice". A row says "Tuesday 17:00, appointment Wednesday 09:00, expected: needs approval", and no one can read that two ways.
 
-Cagan's view is that a prototype now does much of the telling, and the PRD covers what a prototype can't show easily, such as specific use cases ([Build to learn FAQ](https://www.svpg.com/build-to-learn-faq/), Apr 2026). Rules like these are that part. You can't click your way to the clocks going back.
+Marty Cagan, who writes about product management, says a prototype can now tell engineers much of what to build. The PRD (product requirements document) covers what a prototype can't show easily, such as specific use cases ([Build to learn FAQ](https://www.svpg.com/build-to-learn-faq/), Apr 2026). Rules like these are that part. A clickable page won't show anyone what should happen on the weekend the clocks go back.
 
 </Step>
 
@@ -54,7 +54,7 @@ Cagan's view is that a prototype now does much of the telling, and the PRD cover
   ]}
 >
 
-You won't write code. `reschedule.mjs` holds one function, and `check.mjs` runs cases against it. **Don't open `hidden-cases.json`** until the end.
+You won't write code. The agent will fill in `reschedule.mjs`, a small program that decides whether a client may move an appointment. `check.mjs` tests it on a list of example cases. `hidden-cases.json` holds extra cases to test your spec with later, so **don't open it** until the end.
 
 **Round 1: build from the draft (5 minutes)**
 
@@ -63,11 +63,11 @@ You won't write code. `reschedule.mjs` holds one function, and `check.mjs` runs 
   text={`Implement canReschedule in reschedule.mjs from slice-draft.md only. Don't read notes-from-support.md, and don't ask me questions. When you're done, list every decision you made that the draft didn't make for you, each with the line of code that carries it.`}
 />
 
-Read the list. Which would you have defended to Lena? Jot down the ones you disagree with, then use **Start over** under Setup so the next build doesn't inherit these guesses. Restart with `claude --permission-mode acceptEdits` if you need to.
+Read the list. Which of those decisions would you be happy to defend to Lena? Jot down the ones you disagree with, then use **Start over** under Setup so the next build doesn't inherit these guesses. Restart with `claude --permission-mode acceptEdits` if you need to.
 
 **Round 2: write the slice (15 minutes)**
 
-Read `notes-from-support.md`. Write `slice.md` yourself, with the six parts above. Keep your example table to 6 to 8 rows, and spend them where two people could disagree. The three results are `allow`, `needs_approval` and `deny`.
+Read `notes-from-support.md`. Write `slice.md` yourself, with the six parts above. Keep your example table to 6 to 8 rows, and spend them where two people could disagree. Each row's expected result is one of three: `allow` (it moves now), `needs_approval` (the office decides) or `deny` (nothing changes).
 
 <Prompt
   label="Prompt 2: examples into cases"
@@ -90,9 +90,9 @@ Now test it on cases you didn't write. Use a second terminal, `cd` to the lab fo
 <LookFor>
 Read this after you have run the hidden cases.
 
-- <Trap /> **"A day's notice" as a calendar day.** The draft allows either reading. Summit Dental's note settles it: count the hours.
+- <Trap /> **"A day's notice" as a calendar day.** The draft allows either reading. Summit Dental's comment in `notes-from-support.md` settles it: count the hours.
 - <Trap /> **Silent decisions about refusing.** The draft only talks about moving and approving. Past, started and cancelled appointments, and new times that have gone by, need a rule that says refuse.
-- <Trap /> **"Moving things over and over."** Any number the agent picked in round 1 is its own invention. Also check whether office moves count.
+- <Trap /> **"Moving things over and over."** The draft bans this without saying how many moves is too many, so any number the agent picked in round 1 is its own invention. Also check whether moves made by the office count toward a client's limit.
 - <Trap /> **Cases that only repeat your rules.** Six happy rows pass and prove little. The misses come from boundaries (exactly 24 hours), two rules applying at once, and things you didn't think of.
 - **The hidden set has 16 cases.** All of them follow from the support notes, including Priya's decision about one notice window.
 - **Real elapsed time.** On the weekend the clocks go back, 9:30 Saturday to 9:00 Sunday is 24.5 hours, so the client may move it.
@@ -116,7 +116,7 @@ When the result is wrong, there are three usual causes:
 
 Most of your lab misses will be the first two. The third is real, and you can only tell it apart if the spec says something definite.
 
-The same habit guards against <Term id="test-gaming">test-gaming</Term>. An agent told to make one failing case pass may do exactly that. An agent rebuilding from a better rule has to get the whole rule right.
+Fixing the spec also guards against <Term id="test-gaming">test-gaming</Term>, where an agent passes the test without doing the real job. An agent told to make one failing case pass may do exactly that. An agent rebuilding from a better rule has to get the whole rule right.
 
 </Step>
 
@@ -130,7 +130,7 @@ The same habit guards against <Term id="test-gaming">test-gaming</Term>. An agen
     "Ask the agent to add a check for two moves in the code",
     "Rewrite the rule with the number, what happens after it and whose moves count, add an example, and rebuild",
     "Delete the failing case, since the rule already covers it",
-    "Switch to a stronger tier and run the same spec again",
+    "Switch to a more capable model and run the same spec again",
   ]}
   answer={1}
   why={{

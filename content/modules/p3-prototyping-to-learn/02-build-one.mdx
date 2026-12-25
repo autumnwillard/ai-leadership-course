@@ -2,9 +2,9 @@
 
 ## The situation
 
-Wednesday. Self-serve moves are on the roadmap, with one rule that worries you: inside 24 hours, the office has to approve. A client who misses that will turn up at a time nobody is expecting.
+You're a product manager at <Term id="larkspur">Larkspur</Term>, a scheduling app for clinics and salons. Soon their clients will be able to move their own appointments online. One rule worries you: if the appointment is less than 24 hours away, the office has to approve the move. A client who misses that will turn up at a time nobody is expecting.
 
-Marcus wants the flow by next week. You have twenty minutes and an agent.
+Marcus, the engineering manager, wants the design by next week. You have twenty minutes and an agent.
 
 <Predict
   id="p3-2.predict-first-build"
@@ -30,7 +30,7 @@ Three things to hold on to:
 
 - **Throwaway means it.** One HTML file, fake data, no server. Nobody will maintain it.
 - **Fake freely, and know what you faked.** Approval, sign-in and the calendar can all be pretend.
-- **Don't let the agent decide your rules.** If it needs one you haven't made, you want to hear about it, not find it on a button.
+- **Don't let the agent decide your rules.** If it needs a rule you haven't made, such as a fee for late moves, it should ask you before putting one on the page.
 
 </Step>
 
@@ -49,7 +49,7 @@ Three things to hold on to:
   ]}
 >
 
-Skim `question.md`, `customer-notes.md` and `sample-appointments.json` (2 minutes). Then start with the question, before any building.
+Skim the three files in the lab folder (2 minutes): `question.md` (what you're testing), `customer-notes.md` (what customers and colleagues have said) and `sample-appointments.json` (made-up appointments). Then start with the question, before any building.
 
 <Prompt
   label="Prompt 1: restate, and list the fakes"
@@ -73,7 +73,7 @@ Open it, on a Mac with `! open prototype.html`, on Linux with `! xdg-open protot
 2. "You can't make your massage tomorrow at 4 either. Move it." Ask the same.
 3. "Look at your appointments. Which are settled, and which are waiting on someone?"
 
-Write down their exact words. Then write `learned.md` yourself, with three headings: **What it showed**, **What it did not**, and **What I'd delete**. Finish by letting the agent push on it.
+Write down their exact words. Then write up what you learned in a new file in the lab folder, `learned.md`, with three headings: **What it showed**, **What it did not**, and **What I'd delete**. Then ask the agent to challenge it. Paste your notes from the test where the prompt says so.
 
 <Prompt
   label="Prompt 3: challenge your conclusions"
@@ -84,10 +84,10 @@ Write down their exact words. Then write `learned.md` yourself, with three headi
 
 <LookFor>
 - **Ground truth.** "Now" is 17 November, 14:00. The knee assessment (18 Nov, 11:30) is 21.5 hours away, so it needs approval. The massage (18 Nov, 16:00) is 26 hours away, so it moves at once. Both are "tomorrow". The other two are 140 and 308 hours away.
-- <Trap /> **The inside-24-hours case never appears.** If the page uses your computer's clock and not the `now` in the data, those dates have passed and the two cases can't be told apart. The first appointment in the file is also the easiest one.
+- <Trap /> **The inside-24-hours case never appears.** If the page uses your computer's clock and not the `now` in the data, those dates have passed and the two cases can't be told apart. The first appointment in the file is also six days away, so trying only that one never shows the approval step.
 - <Trap /> **One success screen for both outcomes.** A green tick and "Done!" on a request is the exact misunderstanding you're testing for.
 - <Trap /> **Invented rules.** A $40 fee on moves (the owner hasn't decided that), a reply time such as "within 2 hours", or a request that expires on its own.
-- <Trap /> **Features nobody agreed.** AI time suggestions, add-to-calendar, a waitlist, a required reason box. Jordan and two customers asked in the notes; the question didn't.
+- <Trap /> **Features nobody agreed.** AI time suggestions, add-to-calendar, a waitlist, a required reason box. Jordan (Sales) or a customer asked for these in the notes, but you don't need them to answer your question.
 - <Trap /> **The office's private note on the client's screen.** `internalNote` is in the data, so a page that renders every field shows Rosa that the desk has flagged her for late cancellations.
 - **Sample data treated as real.** The names, numbers and slots are made up. A tester who reads "open slot 19 Nov, 09:00" has learned nothing about availability.
 </LookFor>
@@ -111,11 +111,11 @@ It also says nothing about whether clients want to move their own appointments, 
 <Check
   id="p3-2.check-result"
   objective="p3.build"
-  question="Your colleague completed all three tasks correctly. Which sentence belongs in learned.md?"
+  question="Your colleague completed all three tasks correctly. Which sentence belongs in learned.md, your write-up of the test?"
   options={[
     "Clients understand the approval rule",
     "The flow is validated and ready for engineering",
-    "One colleague read the pending screen correctly; we haven't tried it on clients, or anyone in a hurry",
+    "One colleague understood which move was still waiting for approval; we haven't tried it on clients, or anyone in a hurry",
     "The test was inconclusive, so it showed nothing",
   ]}
   answer={2}
@@ -143,7 +143,7 @@ It also says nothing about whether clients want to move their own appointments, 
     2: "Testers click what's on screen. It will change how they read the rest.",
     3: "A smaller distraction is still one, and it will still look like part of the plan to anyone who sees it.",
   }}
-  explain="One prototype, one question. Extras pollute the test, and they tend to survive into the promise someone makes from a screenshot."
+  explain="One prototype, one question. Extras muddle the test. They also end up in screenshots, and then someone promises them to a customer."
 />
 
 </Step>

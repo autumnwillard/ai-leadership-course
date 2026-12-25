@@ -2,13 +2,13 @@
 
 ## The situation
 
-The assistant's one-pager says it should be "accurate and helpful". Raj has two versions of the answering prompt and asks you which is better. You read five answers from each and say the second "feels tighter". Raj asks what he should change to make it tighter still.
+You're a product manager at <Term id="larkspur">Larkspur</Term>, a scheduling app. The team is building an AI assistant that answers customers' questions from the help center. Your plan for it says answers should be "accurate and helpful".
 
-You don't have a way to say.
+Raj, an engineer, has written two versions of the assistant's instructions and asks which is better. You read five answers from each and say the second "feels tighter". Raj asks what to change to make it tighter still. You can't tell them, because you never said what "good" means.
 
 <Predict
   id="p5-2.predict-vague"
-  question="Sam (support lead) and Marcus each grade the same 20 answers for 'accurate and helpful'. What happens?"
+  question="Sam (support lead) and Marcus (engineering manager) each grade the same 20 answers for 'accurate and helpful'. What happens?"
   options={[
     "They agree on most, and split on many of the ones that matter",
     "They agree on nearly all, since a wrong answer is obvious",
@@ -24,7 +24,7 @@ You don't have a way to say.
 
 ## From adjectives to checks
 
-A good check is one that two people would apply the same way, and that ends in pass or fail. Husain and Shankar [recommend pass/fail over 1-to-5 ratings, and one domain expert as the final judge of quality](https://hamel.dev/blog/posts/evals-faq/). (They teach a paid course on this, and Husain also works at OpenAI.) For the assistant, that person is Sam, who knows what a customer does after a bad answer.
+A good check is one that two people would apply the same way, and that ends in pass or fail. Hamel Husain and Shreya Shankar, who write about testing AI products, [recommend pass/fail over 1-to-5 ratings, and one domain expert as the final judge of quality](https://hamel.dev/blog/posts/evals-faq/). (They teach a paid course on this, and Husain also works at OpenAI.) For the assistant, that person is Sam, who knows what a customer does after a bad answer.
 
 <Compare title="The same standard, two ways">
 <Side label="Vague" tone="worse">
@@ -47,9 +47,11 @@ A good check is one that two people would apply the same way, and that ends in p
 </Side>
 </Compare>
 
-The right column can still be argued with. That's useful: "120 words" is a choice someone can challenge. Nobody can challenge "concise", so nobody can fix it either.
+"Plan and calendar" means which Larkspur subscription the customer pays for and which calendar they've connected. The right answer often depends on both.
 
-<Term id="hallucination">Hallucination</Term> on the left is a name for a kind of failure. The right column says what to look for.
+You can still argue with the checkable list. That's useful: "120 words" is a choice someone can challenge. Nobody can challenge "concise", so nobody can fix it either.
+
+"Doesn't <Term id="hallucination">hallucinate</Term>" (make things up) names a kind of failure. The checkable list says how to spot one: look for a setting that doesn't exist, or a claim the help center doesn't make.
 
 </Step>
 
@@ -62,14 +64,14 @@ Some checks need no judgment at all. An ordinary script decides them the same wa
 | Check | Who decides |
 | --- | --- |
 | The linked help article exists | Code |
-| Every setting name matches the product's list | Code (if answers mark setting names) |
+| Every setting name matches the product's list | Code (if answers mark setting names, for example as links, so a script can find them) |
 | The answer is under 120 words | Code |
 | No email addresses or phone numbers in it | Code |
 | It answers the question asked | Judgment |
 | The steps suit this customer's plan and calendar | Judgment, against the help center |
 | Saying "I don't know" was the right call | Judgment |
 
-Torres, writing about an AI interview coach their company built, [uses code checks wherever possible and a model as judge only when a check truly needs judgment](https://www.producttalk.org/ai-evals/). (Torres sells courses and partners with a discovery tool company.) A model used that way is an <Term id="llm-as-judge">LLM judge</Term>, and you'll test one in P5.4.
+Teresa Torres, a product discovery coach, writing about an AI interview coach their company built, [uses code checks wherever possible and a model as judge only when a check truly needs judgment](https://www.producttalk.org/ai-evals/). (Torres sells courses and partners with a discovery tool company.) A model used that way is an <Term id="llm-as-judge">LLM judge</Term>, and you'll test one in P5.4.
 
 Sometimes you can turn a judgment check into a code check by changing the product. If setting names must come from a fixed list and be shown as links, code can verify them.
 
@@ -81,7 +83,7 @@ A code check proves only what it tests. A link can exist and point to the wrong 
 
 ## Rewrite these
 
-Sam sends three complaints from the prototype. Turn each into one or two pass/fail checks, and mark each check "code" or "judgment". Write yours before you go on.
+Sam sends three pieces of feedback on the prototype. Turn each into one or two pass/fail checks, and mark each check "code" or "judgment". Write yours before you go on.
 
 1. "It should be friendly but not waste people's time."
 2. "It shouldn't promise things we can't deliver."
@@ -93,9 +95,9 @@ Sam sends three complaints from the prototype. Turn each into one or two pass/fa
 
 ## One way to write them
 
-1. **Friendly, no wasted time.** The first sentence contains the answer (judgment). Under 120 words (code). No opening apology or thanks (code, with a phrase list; crude but useful). "Friendly" mostly dissolves. If Sam can show two answers that differ only in friendliness and one is unacceptable, write down what differs.
+1. **Friendly, no wasted time.** The first sentence contains the answer (judgment). Under 120 words (code). No opening apology or thanks (code, with a phrase list; crude but useful). After that, there isn't much left for "friendly" to mean. If Sam can show two answers that differ only in friendliness and one is unacceptable, write down what differs.
 2. **No promises.** The answer states no date, outcome or future feature that isn't in the help center (judgment). Phrases such as "this will fix" or "coming soon" get flagged for review (code, as a flag only).
-3. **Knowing when to give up.** If the help center doesn't cover the question, the answer says so and offers a person (judgment). A second request on the same problem offers the handoff (code, if the product tracks it).
+3. **Knowing when to give up.** If the help center doesn't cover the question, the answer says so and offers a person (judgment). If the customer asks about the same problem twice, the assistant offers to pass them to a person (code, if the product tracks repeat questions).
 
 Compare yours on one point: could Raj, who wasn't in the room, apply it and reach your verdict?
 

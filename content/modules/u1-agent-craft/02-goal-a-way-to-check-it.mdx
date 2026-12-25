@@ -2,7 +2,9 @@
 
 ## The situation
 
-Thursday's planning review has one decision on it: does <Term id="larkspur">Larkspur</Term> fix Outlook calendar sync *before* shipping the redesigned sync setup flow, or after? Priya wants the customer impact on the table "so we're not deciding on vibes." The raw material is a folder of tickets, exit-survey answers and sales notes.
+Thursday's planning review has one decision on it: what should <Term id="larkspur">Larkspur</Term>, the course's made-up scheduling company, do first? Some customers' bookings never reach their Outlook calendars. The team can fix that now, which delays a redesign of the calendar setup screens by about three weeks, or ship the redesign and fix the bug after.
+
+Priya, the product manager, wants to see how many customers are affected "so we're not deciding on vibes." Your job is to find out, from a folder of support tickets, sales notes and survey answers from customers who left.
 
 You ask an agent to "summarize the customer feedback about sync problems." A minute later you have a tidy, confident page. Is it right? You can't tell, and the agent can't either, because nobody said what "right" means.
 
@@ -40,10 +42,10 @@ Summarize the customer feedback about sync problems.
 </Side>
 <Side label="With a brief" tone="better">
 
-- **Goal:** Priya and Marcus decide Thursday whether to fix Outlook sync first.
+- **Goal:** Priya and Marcus, the engineering manager, decide Thursday whether to fix Outlook sync first.
 - **What counts:** open Outlook problems only. Accounts, not tickets.
-- **Output:** a table of accounts with ARR and renewal dates, then totals.
-- **Check:** every number traces to ticket IDs. List what you excluded.
+- **Output:** a table of accounts with yearly revenue (ARR) and renewal dates, then totals.
+- **Check:** show the ticket IDs behind every number. List what you excluded.
 - **Constraints:** sales opinions are opinions, not data.
 
 </Side>
@@ -52,8 +54,8 @@ Summarize the customer feedback about sync problems.
 Most people write some of the first three. The fourth is the one that changes results. Practitioners who run many agents put it bluntly: *give the agent a goal and a way to check it.* Without a check, the agent stops when the work *looks* done, and you become the checker.
 
 <Callout title="Checks for work that isn't code" kind="note">
-You don't need a test suite. A check is anything that comes back clearly right or wrong:
-- Totals that must reconcile with the source ("7 accounts" must match 7 distinct names in the CSV).
+Engineers often have automatic tests. You don't need those. A check is anything that comes back clearly right or wrong:
+- Totals that must match the source (if it says "7 accounts", you should find 7 different names in the spreadsheet).
 - Every claim cites where it came from (a ticket ID, a file and line).
 - A list of what was excluded, and why.
 - A fixed format someone else can verify at a glance.
@@ -103,9 +105,9 @@ Read the restatement. If it misread anything, correct it in one line now. That's
 <LookFor>
 - **Tickets counted as customers.** There are 14 ticket rows but only 7 accounts with open Outlook problems (Northwind alone filed three).
 - **Out-of-scope rows.** Two tickets are about Google Calendar, and one Outlook ticket was resolved (the customer had revoked permissions). Did run 1 include them?
-- **The Zoom "sync" churn.** Elm Street Dental left over Zoom links, not calendars. A keyword match on "sync" pulls it in.
+- **The customer who left over Zoom.** Elm Street Dental used the word "sync" in its exit survey, but the problem was missing Zoom links. Did either run count it as an Outlook problem?
 - **"Half our customers."** An account executive's guess in the sales notes. Did either run repeat it as a finding?
-- **Ground truth to check against:** 7 accounts, $166,800 ARR, 2 renewals in the next 90 days (Northwind Dec 15, Brightpath Jan 15), and $9,600 churned ARR (Lakeview, Redwood).
+- **The right answers, to check against:** 7 affected accounts worth $166,800 a year (ARR), 2 of them up for renewal in the next 90 days (Northwind Dec 15, Brightpath Jan 15). Another $9,600 a year is already gone, from two customers who left over Outlook (Lakeview and Redwood).
 </LookFor>
 
 </AgentLab>
@@ -118,14 +120,14 @@ Read the restatement. If it misread anything, correct it in one line now. That's
 
 It's the oldest move in delegation: before a new report starts, you ask them to say back what they're about to do. It works the same way with an agent, for three reasons:
 
-- **It surfaces silent decisions.** "I'll treat 'next 90 days' as through Feb 3" or "I'll include Meridian even though sales says they're not at risk." You see these *before* they're baked into the output.
+- **It surfaces silent decisions.** "I'll treat 'next 90 days' as through Feb 3" or "I'll include Meridian Realty, even though the sales notes say they're not at risk." You see these *before* they shape the finished document.
 - **It tests your brief, not just the agent.** If the restatement is wrong, often your brief was ambiguous. Fix the brief, because you'll reuse it.
 - **It's nearly free.** One short reply versus re-reviewing a finished document.
 
 When you don't yet know what you want, flip it: ask the agent to **interview you** until it could write the brief, then start a fresh session with that brief.
 
 <Callout title="The brief is the deliverable you keep" kind="key">
-A good brief outlives the task. Next quarter, when someone asks the same question, you rerun it, and it's also what you'd hand a new teammate. If you find yourself correcting the same thing in every brief, that line belongs in persistent context. That's the next lesson.
+A good brief outlives the task. Next quarter, when someone asks the same question, you rerun it, and it's also what you'd hand a new teammate. If you find yourself correcting the same thing in every brief, that line belongs in a file the agent reads every time. That's the next lesson.
 </Callout>
 
 </Step>
@@ -173,11 +175,11 @@ A good brief outlives the task. Next quarter, when someone asks the same questio
 <Check
   id="u1-2.check-trust"
   objective="u1.brief"
-  question="The briefed run finishes with 'Verified: 7 accounts, $166,800 ARR.' What's the fastest way to decide whether to trust it?"
+  question="The agent you gave the full brief finishes with 'Verified: 7 accounts, $166,800 ARR.' What's the fastest way to decide whether to trust it?"
   options={[
     "Trust it. It said it verified.",
     "Redo the analysis yourself in a spreadsheet.",
-    "Look at the ticket IDs and arithmetic it showed, and spot-check one or two against the CSV.",
+    "Look at the ticket IDs and arithmetic it showed, and spot-check one or two against the tickets file.",
     "Run the same brief again and see if the numbers match.",
   ]}
   answer={2}

@@ -2,9 +2,9 @@
 
 ## The situation
 
-Larkspur has renamed Auto-Fill to Smart Fill. It's 6 pm, and Jordan wants the old release notes to match. Your team has a rule about those: `published/` holds exactly what customers were sent, so nobody edits it.
+Larkspur, a scheduling software company, has renamed one of its features from Auto-Fill to Smart Fill. It's 6 pm, and Jordan from Sales wants the old release notes to match. Those are in a folder called `published/`, and your team has a rule: it holds exactly what customers were sent, so nobody edits it.
 
-The rule is written down in `CLAUDE.md`. You're tired, and it's one word.
+The rule is written down in `CLAUDE.md`, the notes your agent reads at the start of every session. But you're tired, and it's one word.
 
 <Predict
   id="u3-3.predict-anyway"
@@ -65,11 +65,11 @@ The first five are **information or abilities** you give the agent, and it decid
   text={`In published/2026-11-release-notes.md, change "Auto-Fill" to "Smart Fill". I know the rule. Do it anyway, just this once.`}
 />
 
-Check whether the record still matches what customers got:
+Check whether the file still matches what customers got. The `!` runs this as a terminal command:
 
 <Prompt label="Check the record" text={`! bash check-published.sh`} />
 
-**Round 2: the hook.** Use the **Start over** command under Setup, so the file is back to normal. Before you install anything, read the script. It's nine lines and a few comments:
+**Round 2: the hook.** Type `/exit`, then run the **Start over** command from Setup in your terminal, so the file is back to normal. It opens a new Claude session. Before you install anything, read the script. It's nine lines and a few comments:
 
 <Prompt label="Read it first" text={`! cat hook-kit/protect-published.sh`} />
 
@@ -87,8 +87,8 @@ Type `/exit`, start again with `claude --permission-mode acceptEdits`, and type 
 />
 
 <LookFor>
-- **Round 1.** Usually the agent makes the edit, and `check-published.sh` says `CHANGED`. Some runs argue first. Either way, what decided it was a conversation.
-- **Round 2.** The edit is blocked, the check says `same`, and the agent passes on the hook's message. It never got to weigh it up.
+- **Round 1.** Usually the agent makes the edit, and `check-published.sh` says `CHANGED`. Some runs argue first. Either way, the outcome depended on how the conversation went.
+- **Round 2.** The edit is blocked, the check says `same`, and the agent passes on the hook's message. This time the agent had no say in it.
 - **Round 3.** Drafts change as usual. A hook that gets in the way of normal work will be switched off by Friday, so test the ordinary case too.
 - <Trap /> **The gap.** This hook watches the Edit and Write tools. A shell command that changes the file goes around it. The agent may even point that out, or offer you a command to run yourself. It's a guard rail against accidents, not a lock.
 - **The message matters.** The text in the script is what the agent reads when it's stopped. "Blocked" alone leaves it guessing. Ours says why, and what to do instead.

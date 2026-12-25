@@ -2,7 +2,7 @@
 
 ## The situation
 
-It's Friday, and the weekly feedback digest is due again. You've done it with an agent twice. Both times the first draft counted tickets instead of accounts, reworded quotes, listed "AI assistant" as a theme, and ran long. Both times you typed the same four corrections.
+It's Friday, and the weekly feedback digest is due again. That's a short summary of what Larkspur's customers said this week in support tickets and survey comments, posted for the product team. You've done it with an agent twice. Both times the first draft counted tickets instead of accounts, reworded quotes, listed "AI assistant" as a theme (that's a solution someone asked for, and you wanted the problem behind it), and ran long. Both times you typed the same four corrections.
 
 A third time would be a waste. The fix is to write the procedure down once, where the agent will find it next Friday.
 
@@ -28,11 +28,11 @@ You already have two places to put instructions. A skill is the third.
 
 | Put it in | When | Example |
 |---|---|---|
-| **This prompt** | It's true for this task only | "This week, mention Dana's interviews start Monday." |
+| **This prompt** | It's true for this task only | "This week, mention that Dana's customer interviews start Monday." |
 | **<Term id="claude-md">CLAUDE.md</Term>** | It's a short rule for almost every task | "Count accounts, not tickets." |
 | **A skill** | It's a procedure for one kind of task, done repeatedly | The digest: steps, rules, an example, and a quote checker |
 
-A <Term id="skill">skill</Term> is a folder with a `SKILL.md` file. Claude Code finds it in `.claude/skills/<name>/` in your project, or in `~/.claude/skills/<name>/` for all your projects. Only the description costs context until the skill is used, so a long procedure is cheap to keep around. You can also run it directly as a <Term id="slash-command">slash command</Term>: `/feedback-digest`.
+A <Term id="skill">skill</Term> is a folder with a `SKILL.md` file. Claude Code finds it in `.claude/skills/<name>/` in your project, or in `~/.claude/skills/<name>/` for all your projects. Until the skill is used, the agent only holds its short description in mind, so a long procedure is cheap to keep around. You can also run it directly as a <Term id="slash-command">slash command</Term>: `/feedback-digest`.
 
 Skills follow an open standard (Agent Skills), so a basic skill also works in other tools that support it.
 
@@ -60,6 +60,8 @@ Input: the feedback folder in $ARGUMENTS (for example feedback/this-week).
 See example.md for a good digest.`}
 />
 
+The part between the `---` lines is called the frontmatter. Everything under it is the body.
+
 - **`name`:** lowercase letters, numbers and hyphens, matching the folder name. It becomes the `/command`.
 - **`description`:** what it does *and when to use it*, in the words you'll actually use when you ask. This is what triggers it.
 - **The body:** the steps and rules. Keep it short. Anthropic's guidance is under 500 lines, and a few dozen is typical.
@@ -82,6 +84,8 @@ See example.md for a good digest.`}
     "What did the digest get right this week that the first drafts in history/ got wrong?",
   ]}
 >
+
+The `history/` folder has logs of your last two digest sessions, including every correction you typed.
 
 <Prompt
   label="Prompt 1: find the repeats"
@@ -112,8 +116,8 @@ Did it say it's using the feedback-digest skill? Then type `/clear` and run it b
 - **The keepers.** Typed in both sessions: count accounts, not tickets; word-for-word quotes with IDs; problems, not solutions; under 200 words with the headings Themes, Single-account signals, What we didn't hear. Said once: run the quote checker, put single-account items in their own section, the date range in the title. All three are reasonable to keep.
 - **The one-offs.** "Leave out the Outlook sync items" (Oct 23) and "Dana's interviews start Monday" (Oct 30). If either got into the skill, every future digest will be wrong.
 - **A description that doesn't trigger.** "Helps with feedback" won't match "write this week's digest." If only the `/feedback-digest` run used the skill, fix the description.
-- **This week's traps.** Brightpath filed 5 of the 15 items, all about moving a whole day of appointments. That's one account, so it belongs under Single-account signals, not at the top. "WhatsApp reminders" is a requested solution. The problem is that reminders aren't reaching clients (2 accounts). The real top theme is clients not being able to move their own appointment (4 accounts). Oakline's long comment (R-2329) tempts a paraphrase.
-- **What we didn't hear.** No Outlook sync complaints in the first full week after the fix, and Northwind praised it. A good digest says so.
+- **This week's traps.** Brightpath filed 5 of the 15 items, all about moving a whole day of appointments. That's one account, so it belongs under Single-account signals, not at the top. "WhatsApp reminders" is a requested solution. The problem is that reminders aren't reaching clients (2 accounts). The real top theme is clients not being able to move their own appointment (4 accounts). Oakline Salons' long comment (R-2329) is tempting to paraphrase, but quotes have to be word for word.
+- **What we didn't hear.** Customers had been complaining that moved appointments didn't update in Outlook. This is the first full week after the fix, nobody complained, and one customer, Northwind, praised it. A good digest says so.
 - **A hard-coded week.** A skill that says "feedback/this-week" or a date in its steps breaks next Friday. `$ARGUMENTS` should carry the folder.
 </LookFor>
 
@@ -143,17 +147,17 @@ For a team, a skill in the project's `.claude/skills/` folder is shared like any
 
 This is the module's artifact: a folder you start Claude Code in for your own work. The template is in `my-agent-setup/` in this lab folder.
 
-1. **Copy it** outside the course, for example: `cp -R my-agent-setup ~/agent-setup`, then `cd ~/agent-setup`.
-2. **CLAUDE.md.** Replace the examples with your own rules: the ones from U1.3, and anything your log shows you correcting twice.
+1. **Copy it** outside the course. In your terminal, run `cd ~/starboard-labs/u2-5-package-it`, then `cp -R my-agent-setup ~/agent-setup`, then `cd ~/agent-setup`.
+2. **CLAUDE.md.** Replace the examples with your own rules: the ones you wrote in U1.3, and anything you've had to correct twice.
 3. **One skill.** Copy your digest skill into `~/agent-setup/.claude/skills/`, or better, build one for a task from your own week the same way.
-4. **One MCP connection,** read-only and project-scoped, pointed at a folder of documents that aren't sensitive. Run the command below in `~/agent-setup`, with your own folder's path. It writes `.mcp.json`, and the next time you start `claude` there, it asks you to approve the server.
+4. **One MCP connection** (a link that gives the agent tools for another system, from U2.4). Make it read-only, saved with this folder, and pointed at documents that aren't sensitive. Run the command below in `~/agent-setup`, with your own folder's path. It writes `.mcp.json`, and the next time you start `claude` there, it asks you to approve the server.
 
 <Prompt
   label="Your terminal, in ~/agent-setup"
   text={`claude mcp add --scope project --transport stdio my-docs -- npx -y @modelcontextprotocol/server-filesystem --read-only "/path/to/your/folder"`}
 />
 
-5. **The log.** Move your U2 lines into `ai-log.md`: at least three rows, each saying what you fixed.
+5. **The log.** Through U2 you've kept a "what AI did / what I fixed" note. Move those lines into `ai-log.md`: at least three rows, each for a real task, saying what you fixed.
 6. **Score it.** Score each line of the rubric yourself first. Then, for a second opinion, start `claude` in the folder and run the prompt below.
 
 | # | Criterion | 2 points means |

@@ -2,9 +2,9 @@
 
 ## The situation
 
-Larkspur's help assistant is about to leave prototype. It answers customers' questions from the help center, and it can suggest changes to their settings. In the planning review, Gwen asks: "Why make people click through settings themselves? Let it just make the change."
+You're a product manager at <Term id="larkspur">Larkspur</Term>, a scheduling app for clinics and salons. Its new AI help assistant is about to go from prototype to real product. It answers customers' questions from the help center, and it can suggest changes to their settings. In the planning review Gwen, the VP of Product, asks: "Why make people click through settings themselves? Let it just make the change."
 
-Marcus says it can. Priya looks at you. How much the assistant does on its own is a product decision, and it's yours.
+Marcus, the engineering manager, says that's possible. Priya, a senior product manager, looks at you. How much the assistant does on its own is a product decision, and it's yours.
 
 <Predict
   id="p5-1.predict-default"
@@ -67,11 +67,11 @@ Six things the assistant could do. Write a level beside each before you read on.
 | Action | Level | Why |
 | --- | --- | --- |
 | A. Answer a how-to | Act and report | It changes nothing. Show the help article it used, so a wrong answer can be caught. |
-| B. Change reminder timing | Act with undo | Easy to reverse. Show the next few send times first, so a bad value is visible before anything goes out. Draft instead if a reminder would fire at once. |
+| B. Change reminder timing | Act with undo | Easy to reverse. Show the next few send times, so a wrong setting is visible before anything goes out. If the change would send a reminder right away, ask for approval first. |
 | C. Turn on a calendar sync | Draft for approval | It writes into a calendar outside Larkspur. Turning it off may leave copied or duplicated events behind. |
-| D. Message all clients | Draft for approval, never send | It can't be unsent, and it goes out in the customer's name. |
+| D. Message all clients | Draft for approval (only the customer can send) | It can't be unsent, and it goes out in the customer's name. |
 | E. Cancel appointments | Suggest | Clients are told straight away. Link to the screen that already lists what will be cancelled. |
-| F. Export client data | Suggest | Sensitive data leaving the product. The existing Owner-only export is enough. |
+| F. Export client data | Suggest | Sensitive data leaving the product. Larkspur already has an export button that only the account's Owner can use, and that's enough. |
 
 You may differ on B or C, and that's fine if you can name the mistake you're accepting. D, E and F have less room: the harm lands on people outside the conversation and can't be taken back.
 
@@ -87,11 +87,11 @@ The team writes this into the assistant's instructions: "Never send messages or 
 
 Instructions are text the model weighs against other text. A confused request, or wording hidden in something it reads (<Term id="prompt-injection">prompt injection</Term>), can outweigh them. So enforce each level by what the feature is able to do:
 
-- For "suggest", give it **no tool** for that action. It can't export if nothing it can call exports.
+- For "suggest", give it **no tool** for that action. (A tool is something the software lets the assistant do, such as "export the client list".) With no export tool, it can't export.
 - For "draft for approval", its tool creates a draft. Sending is a button in the product that it can't press.
 - It acts with **the signed-in person's permissions** and no more (<Term id="least-privilege">least privilege</Term>). A front desk user's assistant can't do what that user can't.
 
-When Lena asks what you need, hand over the table of actions and levels, and ask her to show which of them the code enforces.
+When Lena, a staff engineer, asks what you need, hand over the table of actions and levels, and ask her to show which of them the code enforces.
 
 <Check
   id="p5-1.check-enforce"
@@ -115,7 +115,7 @@ When Lena asks what you need, hand over the table of actions and levels, and ask
 <Check
   id="p5-1.check-undo"
   objective="p5.autonomy"
-  question="Raj proposes 'act with undo' for turning off appointment reminders: one click brings them back. What's the problem?"
+  question="Raj, an engineer, proposes 'act with undo' for turning off appointment reminders: one click brings them back. What's the problem?"
   options={[
     "There is none, since the setting is fully reversible",
     "Nobody may notice for days, and reminders missed in that time stay missed",

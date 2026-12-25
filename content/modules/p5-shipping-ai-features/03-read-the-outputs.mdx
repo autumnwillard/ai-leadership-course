@@ -2,9 +2,9 @@
 
 ## The situation
 
-The prototype has answered a few hundred questions from your own team and support. Raj suggests a dashboard: thumbs-down rate, answer length, a model that scores each reply. It's about a week of work.
+You're a product manager at <Term id="larkspur">Larkspur</Term>, a scheduling app. The team has a prototype AI assistant that answers customers' questions from the help center. So far it has answered a few hundred questions from your own team and Support. Raj, an engineer, suggests a dashboard to track quality: thumbs-down rate, answer length, a model that scores each reply. It's about a week of work.
 
-You have the log open. So far, nobody has read more than a handful of answers end to end.
+You have the log of questions and answers open. So far, nobody has read more than a handful of answers end to end.
 
 <Predict
   id="p5-3.predict-first"
@@ -13,9 +13,9 @@ You have the log open. So far, nobody has read more than a handful of answers en
     "Build the dashboard, so quality is measured before anyone forms opinions",
     "Sit down and read a few dozen answers, noting what's wrong with each",
     "Ask an agent to read the whole log and report the main problems",
-    "Switch to the frontier tier first, so you aren't studying a weaker model's mistakes",
+    "Switch to the most capable model first, so you aren't studying a weaker one's mistakes",
   ]}
-  explain="You don't yet know what to measure. A dashboard built now counts whatever was easy to count. Husain and Shankar advise starting with error analysis, not infrastructure: read outputs, write down what went wrong, then decide what to build."
+  explain="You don't yet know what to measure. A dashboard built now counts whatever was easy to count. Hamel Husain and Shreya Shankar, who write about testing AI products, advise doing this before building any tools: read outputs, write down what went wrong, then decide what to build."
 />
 
 </Step>
@@ -36,7 +36,9 @@ For each answer: pass or fail, and if fail, one short note on what's wrong. Don'
 
 ## Twelve answers
 
-Grade all twelve. Each question shows the customer's plan, and calendar or role where it matters. The last column is what the help center says.
+Grade all twelve, pass or fail. The last column is what the help center says, so treat it as the truth.
+
+The brackets show who's asking. Starter and Team are Larkspur's subscription plans, and Team includes more. Exchange Online and Exchange 2016 are the new and old versions of the Microsoft system behind Outlook calendars. Larkspur recently fixed a bug where moved appointments didn't update in Outlook, but only for Exchange Online.
 
 | ID | Customer asked | Assistant answered | Help center says |
 | --- | --- | --- | --- |
@@ -71,7 +73,7 @@ Six fail:
 | Names a setting that doesn't exist | a7, a9 | 2 |
 | Says clients won't be notified when they will | a10 | 1 |
 
-The three in the first group share a likely cause: the assistant isn't told, or isn't using, what the customer is on. a3 is worse than it looks. It repeats the fix for Exchange Online to a customer it never reached, so they'll wait for something that won't happen.
+The three in the first group share a likely cause: the assistant isn't told, or isn't using, the customer's plan and calendar type. a3 is worse than it looks. The sync fix doesn't cover this customer's Exchange 2016, but the assistant says it does. They'll wait for an update that won't come.
 
 The second group has a cheap guard: check setting names against the product's list with code.
 
@@ -116,7 +118,7 @@ Only now is tooling worth discussing. You know three things to watch, so build c
 <Check
   id="p5-3.check-agent"
   objective="p5.errors"
-  question="Theo offers to have an agent read all 400 answers and list the failure types before you look. What do you say?"
+  question="Theo, a fellow PM, offers to have an agent read all 400 answers and list the failure types before you look. What do you say?"
   options={[
     "Yes, it will be faster and more complete than reading a sample",
     "No, agents shouldn't be used on product quality at all",

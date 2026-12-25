@@ -2,7 +2,7 @@
 
 ## The situation
 
-It's Monday. Three sets of meeting notes from last week are sitting in a folder, and you need one clean list of action items before your 10:00. You hand it to an <Term id="agent">agent</Term>.
+It's Monday. Three sets of meeting notes from last week are sitting in a folder, and you need one clean list of action items before your 10:00 meeting. You hand the job to an <Term id="agent">agent</Term>, an AI that can open files and do the work itself. Here that's Claude Code, which runs in your terminal (the window where you type commands).
 
 You've probably done something like this before. This time, watch *how* the agent does it, not just what it hands back. Everything else in this module builds on that picture.
 
@@ -24,26 +24,34 @@ You've probably done something like this before. This time, watch *how* the agen
 
 ## Run it
 
+<Callout title="First time using Claude Code?" kind="note">
+Set it up before you start. The [quickstart](https://code.claude.com/docs/en/quickstart) has one install command to paste for Mac, Linux or Windows, and the first time you run `claude` it walks you through signing in. You'll need a paid Claude plan or a Claude Console account. Never opened a terminal? Start with the [terminal guide](https://code.claude.com/docs/en/terminal-guide).
+</Callout>
+
 <AgentLab id="u1-1">
+
+Paste the setup command above into your terminal. It opens Claude Code in a folder with three sets of meeting notes from Larkspur, the course's made-up scheduling company. Then paste this into Claude Code:
 
 <Prompt
   label="Prompt 1"
   text={`Read the meeting notes in notes/ and write action-items.md: one table with columns Action, Owner, Due, Source file. Only include what's actually in the notes.`}
 />
 
-While it works, don't intervene. Watch for each time it **reads** something, **runs** something, or **writes** something. Those are <Term id="tool-use">tool calls</Term>.
+It will ask before it writes the file. Say yes, and otherwise leave it alone while it works. Watch for each time it **reads** something, **runs** something, or **writes** something. Those are <Term id="tool-use">tool calls</Term>.
+
+Now run it again. Start a fresh session first, so the agent can't see its first attempt: type `/exit`, then run `claude --permission-mode manual` in the same folder.
 
 <Prompt
   label="Prompt 2: in a fresh session"
   text={`Read the meeting notes in notes/ and write action-items-2.md: one table with columns Action, Owner, Due, Source file. Only include what's actually in the notes.`}
 />
 
-Exit, run `claude --permission-mode manual` in the same folder, and run Prompt 2. Then compare the two files.
+When it's done, compare `action-items.md` and `action-items-2.md`.
 
 <LookFor>
 - Items with **no clear owner** ("we should probably…", "someone needs to…"). Did the agent invent an owner, leave it blank, or flag it?
-- The **relative date** "by Monday" in the customer call. Did it resolve the date, and was it right?
-- The **promise that isn't on the roadmap**. Is that an action item? Reasonable people disagree; notice what the agent decided.
+- The **relative date** "by Monday" in the notes from the customer call, which was on Friday, October 30. Did it resolve the date, and was it right?
+- The **promise that isn't on the roadmap**. Priya, the product manager, told a customer that an AI assistant was "on the roadmap", and it formally isn't. Is that an action item? Reasonable people disagree; notice what the agent decided.
 - **Differences between the two runs**, from the same prompt on the same files.
 </LookFor>
 
@@ -65,7 +73,7 @@ An agent is a **model + tools + a loop**. Each turn of the <Term id="agent-loop"
 It stops when the model decides it's done, which is not the same as being *right*.
 
 <Callout title="Context is the whole game" kind="key">
-The model only knows what's in its <Term id="context-window">context window</Term> this turn. It didn't "know" about Northwind Dental until it opened that file. That's why giving it the right material matters more than clever wording, and it's what U1.3 is about. In Claude Code, `/context` shows what's using the window right now.
+The model only knows what's in its <Term id="context-window">context window</Term> this turn. It didn't "know" about Northwind Dental, the customer in one of the meeting notes, until it opened that file. That's why giving it the right material matters more than clever wording, and it's what U1.3 is about. In Claude Code, `/context` shows what's using the window right now.
 </Callout>
 
 </Step>
@@ -74,12 +82,12 @@ The model only knows what's in its <Term id="context-window">context window</Ter
 
 ## Why your two runs differed
 
-The model picks each next step by likelihood, not by a fixed rule. So the same prompt on the same files can take a different path and produce a different list. This run-to-run variation is called <Term id="non-determinism">non-determinism</Term>. It's especially true where the notes are ambiguous, like an owner of "someone."
+The model picks each next step from several likely ones, and chance plays a part. So the same prompt on the same files can take a different path and produce a different list. This run-to-run variation is called <Term id="non-determinism">non-determinism</Term>. It's especially true where the notes are ambiguous, like an owner of "someone."
 
 That has two practical consequences:
 
 - **"It worked when I tried it" is one sample, not evidence.** When a teammate or a vendor shows you one good run, ask how often it works.
-- **Ambiguity in your input becomes variance in the output.** The fix is usually a clearer brief ("if there's no named owner, write UNASSIGNED"), not a better model. That's U1.2.
+- **If your input is vague, the results will vary.** The fix is usually clearer instructions, called a brief ("if there's no named owner, write UNASSIGNED"), not a better model. That's U1.2.
 
 </Step>
 
@@ -88,7 +96,7 @@ That has two practical consequences:
 <Check
   id="u1-1.check-owner"
   objective="u1.loop"
-  question="Run 1 lists Marcus as owner of 'update the on-call runbook.' Run 2 leaves it blank. The notes just say 'someone needs to.' What's the best read?"
+  question="The notes say 'someone needs to update the on-call runbook' (the team's guide for handling outages). Run 1 lists Marcus, the engineering manager, as the owner. Run 2 leaves the owner blank. What's the best read?"
   options={[
     "Run 1 is better: it filled in a sensible owner",
     "The agent is broken; switch to a stronger model",
@@ -110,7 +118,7 @@ That has two practical consequences:
   question="Halfway through a long session, the agent ignores a rule from your first message. Based on the loop, what's the most likely cause?"
   options={[
     "The model is being disobedient",
-    "The rule is buried under a lot of later context, or was compacted away",
+    "The rule is buried under a lot of later context, or was lost when the long conversation was shortened to a summary (compacted)",
     "Agents can only follow one rule at a time",
     "The harness deleted your message",
   ]}
@@ -120,7 +128,7 @@ That has two practical consequences:
     2: "Agents follow many rules at once; the problem is where the rule sits and how much competes with it.",
     3: "Your message is still there (unless compacted). It's just one small part of a big context.",
   }}
-  explain="Long sessions fill the context with file contents and tool results. Rules you'll always want belong in persistent context like CLAUDE.md (U1.3), and long work benefits from fresh sessions with a clean brief."
+  explain="Long sessions fill the context with file contents and tool results. Rules you'll always want belong in CLAUDE.md, a file the agent reads at the start of every session (U1.3). For long work, it also helps to start a fresh session with a clear brief."
 />
 
 </Step>
@@ -131,7 +139,7 @@ That has two practical consequences:
 - An agent is a **model + tools + a loop**: read context → act → observe → repeat.
 - It only knows **what's in its context** this turn.
 - The same prompt can take **different paths**. One good run is a sample, not proof.
-- **Ambiguous input → variable output.** Fix it in the brief.
+- **Vague instructions give you results that vary.** Fix it in the brief.
 </Callout>
 
 **Try it this week:** hand an agent one small real task you'd normally do yourself, and watch the loop instead of just the result. Note one place it read something you didn't expect.

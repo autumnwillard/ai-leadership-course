@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { CircleCheck, CircleX } from "lucide-react";
-import { draft, NOTES, onDesk, problems, SESSIONS, type Place, type Places } from "./notes-model";
+import { draft, NOTES, notesFor, problems, SESSIONS, type Place, type Places } from "./notes-model";
 import { Segments, Toy } from "./toy";
 
 const PLACES: { value: Place; label: string }[] = [
-  { value: "prompt", label: "Just say it" },
+  { value: "prompt", label: "Tell it once" },
   { value: "claude", label: "CLAUDE.md" },
   { value: "skill", label: "A skill" },
 ];
@@ -15,9 +15,9 @@ const START: Places = { point: "prompt", names: "prompt", dates: "prompt", raj: 
 
 function message(n: number, places: Places) {
   if (n === 0) return "Three clean drafts. Every note is there when it's needed, and only then.";
-  if (places.steps === "claude") return `${n} to fix. Those 20 steps are on the desk every single day, for a job that comes up once.`;
+  if (places.steps === "claude") return `${n} to fix. It now reads all 20 publishing steps every time, even when it's only writing an update.`;
   if (places.raj !== "prompt") return `${n} to fix. Raj is grateful, but once was enough.`;
-  if (Object.values(places).every((p) => p === "prompt")) return `${n} to fix. You said all of it on the first Friday. Look at the second.`;
+  if (Object.values(places).every((p) => p === "prompt")) return `${n} to fix. You told it everything on the first Friday, and by the second it had forgotten. Compare those two drafts.`;
   return `${n} to fix. Which notes are missing on the day they're needed?`;
 }
 
@@ -26,13 +26,19 @@ export function NotesToy() {
   const n = problems(places);
   return (
     <Toy
-      title="What's on the desk?"
+      title="The forgetful new hire"
       goal={
         <>
-          Your agent does three jobs for you, and its desk is cleared after each one. <b>Decide where each note goes so all three drafts come out clean.</b>
+          Your agent will do three jobs for you on three different days, and it forgets everything in between. <b>Choose how to give it each note so all three drafts come out right.</b>
         </>
       }
     >
+      <p className="toy-key is-list">
+        <span><b>Tell it once:</b> you say it before the first job. By the next one, it has forgotten.</span>
+        <span><b>CLAUDE.md:</b> a note it reads before every job.</span>
+        <span><b>A skill:</b> a how-to it opens for one kind of job only, either status updates or release notes.</span>
+        <span><b>The bars on each draft:</b> the notes it had that day. The wide one is the 20 steps.</span>
+      </p>
       <div className="toy-notes">
         {NOTES.map((note) => (
           <Segments
@@ -44,22 +50,17 @@ export function NotesToy() {
           />
         ))}
       </div>
-      <p className="toy-key">
-        <span><b>Just say it:</b> on the desk for the first job only.</span>
-        <span><b>CLAUDE.md:</b> on the desk every time.</span>
-        <span><b>A skill:</b> comes out of the drawer for one kind of job.</span>
-      </p>
       <p className="toy-say" role="status">{message(n, places)}</p>
       <ol className="toy-drafts">
         {SESSIONS.map((s, i) => {
-          const desk = onDesk(places, i);
+          const notes = notesFor(places, i);
           return (
             <li key={s.id}>
               <h4>{s.job}</h4>
               <p className="num text-dim">{s.when}</p>
-              <div className="toy-desk" role="img" aria-label={`${desk.length} of 5 notes on the desk`}>
+              <div className="toy-has" role="img" aria-label={`It has ${notes.length} of the 5 notes`}>
                 {NOTES.map((note) => (
-                  <i key={note.id} className={`${desk.includes(note.id) ? "is-on" : ""} ${note.id === "steps" ? "is-wide" : ""}`} />
+                  <i key={note.id} className={`${notes.includes(note.id) ? "is-on" : ""} ${note.id === "steps" ? "is-wide" : ""}`} />
                 ))}
               </div>
               <ul>

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { DAY, queueAt, queueSolved, simulateQueue } from "./queue-model";
-import { draft, onDesk, problems, type Places } from "./notes-model";
+import { draft, notesFor, problems, type Places } from "./notes-model";
 import { cheapest, cost } from "./trust-model";
 
 const end = (a: number, m: number, l: boolean) => queueAt(simulateQueue(a, m, l), DAY);
@@ -31,7 +31,7 @@ describe("notes toy", () => {
     expect(clean).toEqual([best]);
   });
   test("a prompt is gone by the next session", () => {
-    expect(onDesk({ ...best, names: "prompt" }, 0)).toContain("names");
+    expect(notesFor({ ...best, names: "prompt" }, 0)).toContain("names");
     expect(draft({ ...best, names: "prompt" }, 1).some((l) => l.problem === "Named a customer")).toBe(true);
   });
 });

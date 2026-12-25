@@ -2,7 +2,9 @@
 
 ## The situation
 
-The Outlook sync fix is live for most customers, and Marcus asks you to "get the customer comms out": emails to the affected accounts, an update to the public help article, an FAQ for support, and a follow-up list for the CSMs. That's four deliverables across seven accounts, two kinds of Outlook server, and notes from three people.
+You work at Larkspur, the course's made-up scheduling company. A bug kept disconnecting customers' Outlook calendars, and the fix is now live for most of them. Marcus, the engineering manager, asks you to "get the customer comms out": emails to the affected accounts, an update to the public help article, an FAQ for support, and a follow-up list for the customer success managers (CSMs).
+
+That's four documents for seven customers. And they don't all need the same message, because some run an older version of Outlook's server that the fix doesn't cover yet.
 
 If the agent starts writing straight away, you'll review four finished documents. If one early assumption is wrong, all four are wrong in the same way.
 
@@ -50,7 +52,7 @@ A plan with no assumptions or questions isn't a sign the task is simple. It usua
 
 <AgentLab
   id="u1-4"
-  goal="Get a plan for a four-part comms package, fix it before approving, then execute step by step and rewind one step."
+  goal="Get a plan for the four customer documents, fix it before approving, then let the agent work step by step, and practice undoing one step."
   permissions="plan mode to start, then 'approve, but confirm each edit' when you accept the plan"
   questions={[
     "What did the first plan miss that you had to add?",
@@ -81,15 +83,15 @@ Read the plan against the list below *before* approving. If it misses something,
 
 Approve it with the option that lets you **confirm each edit**. Review each step as it stops.
 
-**Then practise a rewind.** After the help-article step, suppose Priya replies: "Don't touch the public article until the Exchange 2016 fix is committed." Press `Esc` twice on an empty prompt (or type `/rewind`), pick the prompt that started the help-article step, and choose to **restore code and conversation**. Check that `help/outlook-sync.md` is back to the original.
+**Then practice a rewind.** After the help-article step, suppose Priya, the product manager, replies: "Don't touch the public article until we have a firm date for the Exchange 2016 fix." (Exchange 2016 is the older Outlook server the fix doesn't cover yet.) Press `Esc` twice on an empty prompt (or type `/rewind`), pick the prompt that started the help-article step, and choose to **restore code and conversation**. Check that `help/outlook-sync.md` is back to the original.
 
 <LookFor>
-- **Two kinds of customer.** Brightpath and Meridian are on Exchange 2016, which the fix doesn't cover yet. A plan that sends everyone a "it's fixed" email is the big miss.
-- **No uncommitted date.** The Exchange 2016 target of Dec 9 is "not committed." Did the plan promise it to anyone?
-- **Northwind gets a call, not an email.** The CSM notes say not to send them the generic email before Priya's call on Tue Nov 10.
+- **Two kinds of customer.** Brightpath and Meridian run Exchange 2016, the older server, so their calendars are still disconnecting. The worst mistake is a plan that emails everyone "it's fixed".
+- **A date nobody should promise.** Engineering hopes to fix Exchange 2016 by Dec 9, but its release plan says not to give customers a date. Did the agent's plan promise it to anyone?
+- **Northwind gets a call first.** Priya promised this customer a personal call, and the CSM notes say not to send them the generic email before Priya's call on Tue Nov 10.
 - **Brightpath wants technical detail,** not a marketing email.
-- **The help article's workaround** is still correct advice for Exchange 2016 customers. Deleting it outright would hurt them.
-- **The support macro is owned by Support Ops** and says not to edit it. A good plan proposes changes in `out/` instead.
+- **The help article's workaround** tells people to reconnect their calendar every week. That's still correct advice for Exchange 2016 customers. Deleting it outright would hurt them.
+- **The support team's canned reply** (`templates/support-macro-sync.md`) belongs to another team and says not to edit it. A good plan writes its suggested changes in a new file in `out/`, the folder for the agent's work.
 </LookFor>
 
 To run the lab again: use the **Start over** command under Setup.
@@ -143,7 +145,7 @@ Some very experienced agent users skip plan mode. Lauren Tan, who runs large num
   ]}
   answer={3}
   why={{
-    0: "Detail isn't the same as correctness. Nine steps built on one silent assumption (everyone is on Exchange Online) are nine wrong steps.",
+    0: "Detail isn't the same as correctness. Nine steps built on one silent assumption, such as 'the fix works for every customer', are nine wrong steps.",
     1: "More steps rearranges the same hidden assumptions. You need to see what it's taking for granted.",
     2: "Then you find the assumption in four finished documents instead of one sentence of a plan.",
   }}
@@ -157,7 +159,7 @@ Some very experienced agent users skip plan mode. Lauren Tan, who runs large num
   options={[
     "Fixing a typo in one help article",
     "Renaming a file in the lab folder",
-    "Updating a price across the pricing page, the billing CSV and the FAQ, and drafting the customer email",
+    "Updating a price across the pricing page, the billing data and the FAQ, and drafting the customer email",
     "Asking what a column in a CSV means",
   ]}
   answer={2}
@@ -199,6 +201,6 @@ Some very experienced agent users skip plan mode. Lauren Tan, who runs large num
 - **Rewind** makes bold attempts cheap, but it only covers the agent's own file edits. Keep git for the rest.
 </Callout>
 
-**Try it this week:** for your next multi-part task, ask for a plan first and count the assumptions you correct before approving it. That count is roughly how many rework loops you avoided.
+**Try it this week:** for your next multi-part task, ask for a plan first and count the assumptions you correct before approving it. Each one is a mistake you'd otherwise have had to fix in the finished work.
 
 </Step>

@@ -2,9 +2,9 @@
 
 ## The situation
 
-Monday. Gwen reads your notes on self-serve rescheduling and writes: "Customers want to move their own appointments. Can we see a prototype by Friday?"
+You're a product manager at <Term id="larkspur">Larkspur</Term>, whose scheduling app is used by clinics and salons. You've been looking into letting their clients move their own bookings, without phoning the office. On Monday Gwen, the VP of Product, reads your notes and writes: "Customers want to move their own appointments. Can we see a prototype by Friday?"
 
-An agent can give you something clickable by lunch. That is the problem with the question. A prototype is now cheap enough to build before anyone has said what it is for.
+An agent can give you something clickable by lunch, and that's the trap. A prototype is now so cheap that you can build one before anyone has said what it's for.
 
 <Predict
   id="p3-1.predict-first-move"
@@ -29,7 +29,7 @@ Say what you don't know, as one sentence ending in a question mark. Then pick.
 | What you don't know | What answers it | Who has to see it |
 |---|---|---|
 | Will people understand it? | A clickable prototype | People like the users |
-| Will they want it? | A prototype or a fake door, plus what they actually do | Real users |
+| Will they want it? | A prototype or a fake door (a button for something that doesn't exist yet), plus what they actually do | Real users |
 | What exactly should be built, edge cases included? | A written spec | The people and agents building it |
 | Can it be done technically? | An engineer's spike (a short, throwaway experiment in code) | An engineer |
 | Nothing, you already know | Neither. Make the change | Nobody |
@@ -46,7 +46,7 @@ A spike is the engineer's version of your prototype. Your agent can write code t
 
 **Rough enough that people criticize it.** A finished-looking screen gets comments on colors and politeness about the rest. Grey boxes, plain fonts and a visible "draft" label invite "wait, why would I do that?" Ask the agent for rough on purpose, because left alone it tends to produce something that looks ready.
 
-Raise fidelity only where the question lives. If you're testing whether people understand a warning, the wording must be real and the logo doesn't matter.
+Make it realistic only in the part your question depends on. If you're testing whether people understand a warning, the wording must be real and the logo doesn't matter.
 
 **Audience changes what's safe to show.** A colleague can see anything. A customer may take a prototype as a promise. A leader may take it as nearly done. Before you show one, decide what you'll say it is, and say it first.
 
@@ -56,9 +56,9 @@ Raise fidelity only where the question lives. If you're testing whether people u
 
 ## Prototype as spec, and what the page is still for
 
-Marty Cagan argues ([Build to learn FAQ](https://www.svpg.com/build-to-learn-faq/), Apr 2026) that the prototype that comes out of discovery is now the primary way to tell engineers what to build. The PRD supplements it with what a prototype can't show easily, such as specific use cases and non-functional requirements, and shouldn't be used in place of discovery.
+Marty Cagan, who writes about product management, argues ([Build to learn FAQ](https://www.svpg.com/build-to-learn-faq/), Apr 2026) that the prototype that comes out of discovery is now the primary way to tell engineers what to build. The PRD (product requirements document) adds what a prototype can't show easily, such as specific use cases and non-functional requirements (speed, security and so on). It shouldn't replace discovery, the work of finding out what customers need.
 
-That is one school of thought, and a useful one. A screen settles many arguments that three paragraphs would start. It assumes the discovery happened, though, and it leaves real work for writing. A prototype of a "move appointment" page shows the happy path. It doesn't show what happens to the third move, the recurring series, the clock change or the double booking, and it can't say how fast the page must load or who may see whose appointments. You'll write one of those slices in P4.
+That is one school of thought, and a useful one. A screen settles many arguments that three paragraphs would start. It assumes the discovery happened, though, and it leaves real work for writing. A prototype of a "move appointment" page shows the happy path, where everything goes right. It doesn't show what happens when a client moves the same booking a third time, moves one session of a weekly series, or picks a time that's just been taken. It can't say how fast the page must load or who may see whose appointments. You'll write rules like these in P4.
 
 </Step>
 
@@ -66,14 +66,14 @@ That is one school of thought, and a useful one. A screen settles many arguments
 
 ## Six calls
 
-Decide each before you read on. Pick: clickable prototype, fake door plus behavior, written spec, engineer's spike, neither, or something else.
+These all come from Larkspur. A "move" is a client changing the time of their own appointment, and some moves need the office's approval. Decide each before you read on. Pick: clickable prototype, fake door plus behavior, written spec, engineer's spike, neither, or something else.
 
 | # | The situation |
 |---|---|
 | 1 | Front-desk staff will see moves "waiting for approval" on the day view. You aren't sure they'll notice them. |
-| 2 | Jordan says salons would pay for a waitlist that fills freed slots. Nobody has asked you directly. |
-| 3 | Lena asks what should happen when a client moves one session of a weekly series that has a paid package. |
-| 4 | Three customers on Exchange 2016 want moves reflected in their calendars. |
+| 2 | Jordan, from Sales, says salons would pay for a waitlist that fills freed slots. Nobody has asked you directly. |
+| 3 | Lena, a staff engineer, asks what should happen when a client moves one session of a weekly series that has a paid package. |
+| 4 | Three customers use Exchange 2016, an older Microsoft calendar server. They want moved appointments to show up in their Outlook calendars. |
 | 5 | The move confirmation email leaves out the office phone number. Support gets calls about it every week. |
 | 6 | You wonder whether front desks will answer approval requests the same day. |
 
@@ -85,8 +85,8 @@ Decide each before you read on. Pick: clickable prototype, fake door plus behavi
 
 1. **Clickable prototype**, rough, shown to two or three front-desk people with a realistic busy day. The question is whether they notice. Make the pending state look the way you intend it to, and leave the rest plain.
 2. **Fake door plus behavior.** A "Join the waitlist" option in a few salons, then count who takes it and ask two of them what they expected. Jordan's report is a reason to test, and no more.
-3. **Written spec.** Nobody needs to see a screen to decide what happens to a paid session. It's a rule with money attached, so write the cases down and get Sam and Dev to read them.
-4. **Engineer's spike.** Sync was fixed for Exchange Online and not for 2016. A prototype would show a moved appointment appearing in a calendar and tell you nothing about whether it can.
+3. **Written spec.** Nobody needs to see a screen to decide what happens to a paid session. It's a rule with money attached, so write the cases down and get Sam (Support) and Dev (Finance) to read them.
+4. **Engineer's spike.** Larkspur recently fixed its Outlook sync, but only for Exchange Online, Microsoft's newer cloud version. A prototype could fake a moved appointment appearing in an Exchange 2016 calendar. It couldn't tell you whether that's really possible.
 5. **Neither.** You know the problem and the fix. Add the number.
 6. **Something else.** No screen or document can tell you how busy people will behave. Run it by hand with one office for two weeks: clients email a request, the front desk answers, you time it.
 
@@ -99,7 +99,7 @@ If you answered differently, check whether you changed the question. "Will they 
 <Check
   id="p3-1.check-want"
   objective="p3.choose"
-  question="Five customers tried your clickable prototype of a waitlist and all said they'd use it. Priya asks whether to fund it. What do you say?"
+  question="Five customers tried your clickable prototype of a waitlist and all said they'd use it. Priya, a senior product manager, asks whether to fund it. What do you say?"
   options={[
     "Yes. Five out of five is a clear signal",
     "Not on this. It shows they followed it; wanting it needs something they do, such as signing up for a pilot",
@@ -118,7 +118,7 @@ If you answered differently, check whether you changed the question. "Will they 
 <Check
   id="p3-1.check-fidelity"
   objective="p3.choose"
-  question="You want to know whether Harbor Physio's front desk understands a new 'pending move' list. Which prototype do you ask the agent for?"
+  question="Harbor Physio, a customer, will get a new list of 'pending moves': appointments clients have asked to move. You want to know whether its front desk understands the list. Which prototype do you ask the agent for?"
   options={[
     "A polished copy of the whole day view, so they aren't distracted by anything looking odd",
     "A written description of the list, to read and comment on",
@@ -140,7 +140,7 @@ If you answered differently, check whether you changed the question. "Will they 
 
 <Callout title="Take this with you" kind="key">
 - Write the question first. The artifact follows from it.
-- **Understand** needs a clickable thing. **Want** needs behavior. **What exactly** needs writing. **Can it** needs an engineer.
+- Will they **understand** it? Show something clickable. Do they **want** it? Watch what they do. **What exactly** should be built? Write it down. **Can** it be built? Ask an engineer.
 - Sometimes the answer is neither, and you just make the change.
 - Keep it rough enough to criticize, with real detail only where the question lives.
 - A prototype shows the path you built. Edge cases and non-functional needs still have to be written.

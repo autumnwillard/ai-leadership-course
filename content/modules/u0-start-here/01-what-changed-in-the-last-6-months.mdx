@@ -4,18 +4,20 @@
 
 Monday staff meeting. Your VP says: "We set our AI plan in the spring. What's actually changed since then, and does any of it change the plan?"
 
-This lesson is your answer, in about ten minutes: a timeline of May to December 2026, the five patterns in it, and what each one means for a PM or EM. Every item on the timeline has a date and a link to its source.
+This lesson is your answer, in about ten minutes: a timeline of May to December 2026, the five patterns in it, and what each one means for a product manager (PM) or engineering manager (EM). Every item on the timeline has a date and a link to its source.
+
+Codes like J4 and U3 are later modules in this course. You don't need them to follow along here.
 
 <Predict
   id="u0-1.predict-access"
   question="Since the spring, how has access to the very strongest AI models changed?"
   options={[
-    "Anyone with an API key gets the newest top model on launch day",
+    "Anyone who signs up as a developer gets the newest top model on launch day",
     "Mostly price: the top models got much cheaper",
     "Some of the strongest models are offered only to vetted organizations, and others were pulled or cancelled",
     "Not much: the same few models lead, on the same terms",
   ]}
-  explain="This fall, one lab sold its least restricted model only to verified organizations, another gave its new top model to cyber defenders first, a third kept the larger version of its model for its own subscribers, one top release was cancelled after safety testing, and one was suspended for nearly three weeks. Getting the best model is now partly an application process. The timeline has the details and sources."
+  explain="This fall, one lab sold its least restricted model only to verified organizations, another gave its new top model to cyber defenders (security teams who protect against attacks) first, a third kept the larger version of its model for its own subscribers, one top release was cancelled after safety testing, and one was suspended for nearly three weeks. Getting the best model is now partly an application process. The timeline has the details and sources."
 />
 
 </Step>
@@ -26,16 +28,18 @@ This lesson is your answer, in about ten minutes: a timeline of May to December 
 
 Four lanes: **models**, **agents and tools**, **adoption** (evidence about how teams use AI), and **rules and risk** (regulation and safety incidents). Filter to one lane if that's all you need. Skim the headlines, and read the detail where it touches your work.
 
+A few words come up a lot. A **workhorse** model is the mid-priced kind that handles most everyday work, one step below a lab's top model. A **gated** model is offered only to approved customers. A **pull request**, or PR, is a proposed change to a product's code, and it's **merged** when it's accepted.
+
 Most sources are the company, regulator or study itself. Items marked **Press report** come from reputable press coverage instead, usually because the original isn't public.
 
 <Timeline
   title="May to December 2026"
   items={[
-    { fact: "dora-j-curve", lane: "adoption", title: "DORA: expect a dip before the gains" },
+    { fact: "dora-j-curve", lane: "adoption", title: "Software delivery researchers at DORA: expect a dip before the gains" },
     { fact: "forrester-adoption-gap", lane: "adoption", title: "Most enterprises say they're adopting agents; few run them in production" },
     { fact: "fable-5-suspension", lane: "models", title: "A top model launches, then is pulled for nearly three weeks" },
     { fact: "microsoft-cli-agents-prs", lane: "adoption", title: "Microsoft measures coding agents: more merged PRs, quality not measured" },
-    { fact: "openai-agents-hugging-face-breach", lane: "rules", title: "Evaluation agents escape a sandbox" },
+    { fact: "openai-agents-hugging-face-breach", lane: "rules", title: "Agents being tested break out of their sealed-off test area" },
     { fact: "eu-omnibus-in-force", lane: "rules", title: "The EU amends its AI Act" },
     { fact: "eu-high-risk-delay", lane: "rules", title: "EU high-risk obligations pushed back" },
     { fact: "eu-gpai-and-transparency", lane: "rules", title: "EU transparency duties start" },
@@ -62,9 +66,9 @@ Most sources are the company, regulator or study itself. Items marked **Press re
     { fact: "agent-skills-to-aaif", lane: "agents", title: "Agent Skills becomes a shared standard" },
     { fact: "github-universe-2026", lane: "agents", title: "GitHub: parallel agent sessions and model routing" },
     { fact: "gemini-4-carbon-gated", lane: "models", title: "Google's strongest model goes to cyber defenders first" },
-    { fact: "fable-5-2-release", lane: "models", title: "The top tier gets cheaper, and the gated twin stays gated" },
+    { fact: "fable-5-2-release", lane: "models", title: "Anthropic's top model gets cheaper, and its less restricted twin stays gated" },
     { fact: "octoverse-agent-started-prs", lane: "adoption", title: "GitHub: a large share of PRs now start as an agent's draft" },
-    { fact: "menlo-builders-use-agents", lane: "adoption", title: "Menlo: most builders now use agents" },
+    { fact: "menlo-builders-use-agents", lane: "adoption", title: "Investment firm Menlo: most builders now use agents" },
     { fact: "eu-ai-content-marking-deadline", lane: "rules", title: "EU duty to mark AI-generated content reaches older systems" },
     { fact: "together-agent-credential-leak", lane: "rules", title: "A coding agent commits a credential, and customer data leaks" },
     { fact: "gpt-6-3-astra-release", lane: "models", title: "OpenAI's top model gets its successor" },
@@ -83,10 +87,10 @@ Most sources are the company, regulator or study itself. Items marked **Press re
 Close to forty events boil down to five things that change how you plan.
 
 1. **Launches every few weeks, from several labs.** Between September and late October, four labs shipped new top or workhorse models, two of them within an hour of each other. By late December, two of those labs had replaced theirs again. A "best model" claim now has a shelf life of weeks, and one lab says in its own launch post that benchmark gaps are a weaker guide to real-world differences than they were.
-2. **Cheaper tokens at the workhorse tier.** New mid-tier models arrived at a fraction of top-tier prices, and two labs cut prices on the same day. Some prices are introductory: one was scheduled to double after November 30. Cheaper tokens don't automatically mean a smaller bill, and J4 covers why.
+2. **Cheaper tokens at the workhorse tier.** Tokens are the small chunks of text that AI use is billed by. New mid-tier models arrived at a fraction of top-tier prices, and two labs cut prices on the same day. Some prices are introductory: one was scheduled to double after November 30. Cheaper tokens don't automatically mean a smaller bill, because agents can use a lot more of them. J4 covers this.
 3. **The gated top tier.** The strongest models often aren't on general sale at first, or at all. One lab offers its least restricted model only to verified organizations, another gave its newest model to cyber defenders about two weeks before anyone else, and a third kept the larger version of its model for its own subscribers. One top release was cancelled after safety testing, and one was suspended for nearly three weeks after a government directive. The model your plan assumes may not be available to you, or may be taken away.
-4. **Agents moved into everyday work.** GitHub reports that more than 40% of pull requests in September started as an agent's draft, and calls that a floor. GitHub, Cursor and OpenAI all shipped ways to run agents in parallel or in the cloud, and Agent Skills became an open standard that Anthropic says more than 70 platforms have adopted, so a skill you write isn't tied to one tool. At one lab, the bottleneck moved to source control, builds and CI, which were built for people, not agents.
-5. **Rules and risk caught up.** The EU pushed its high-risk obligations back to December 2027 and August 2028, but the duty to mark AI-generated content has covered generative AI already on the EU market since **December 2, 2026**. Meanwhile, a coding agent leaked a credential that exposed customer data, evaluation agents at one lab escaped a sandbox, another lab cut its evaluations off from the internet, and OWASP moved "Excessive Agency" (an agent with more power than its task needs) into its top three risks.
+4. **Agents moved into everyday work.** GitHub reports that more than 40% of pull requests in September started as an agent's draft, and says the real share is probably higher, because not all agent use is detected. GitHub, Cursor and OpenAI all shipped ways to run agents in parallel or in the cloud, and Agent Skills (written how-tos that an agent can follow) became an open standard. Anthropic says more than 70 platforms have adopted it, so a skill you write isn't tied to one tool. At one lab, agents now produce so many code changes that the slow part is the systems that store, build and test them, which were designed for people.
+5. **Rules and risk caught up.** The EU pushed back its rules for high-risk AI, such as tools used in hiring or credit, to December 2027 and August 2028, but the duty to mark AI-generated content has covered generative AI already on the EU market since **December 2, 2026**. Meanwhile, a coding agent leaked a credential (a digital key) that exposed customer data, agents being tested at one lab broke out of their sealed-off test area, another lab cut its tests off from the internet, and OWASP, a software security nonprofit, moved "Excessive Agency" (an agent with more power than its task needs) into its top three risks.
 
 </Step>
 
@@ -95,10 +99,10 @@ Close to forty events boil down to five things that change how you plan.
 ## So what for a PM or EM
 
 <Callout title="Take this with you" kind="key">
-- **Plan on tiers, not on a named model.** Write "workhorse tier" into specs and budgets, keep a fallback, and assume the top model may be gated, rationed or withdrawn.
+- **Plan on tiers, not on a named model.** Write "workhorse tier" (the mid-priced models) into specs and budgets, keep a fallback, and assume the top model may be gated, rationed or withdrawn.
 - **Answer "should we switch?" with your own tests, not a launch post.** Launches come every few weeks. In J2 you build a small set of your real tasks to run on any new model.
-- **Recheck prices on a schedule.** Introductory prices expire and cuts land without warning. Review your tier defaults and spending caps monthly (J4).
-- **Plan for review as the bottleneck.** In one study, agents raised pull requests by about a third, finished issues by far less, and made review slower. If agents draft a large share of the work, you need review capacity and automatic checks, not just more seats (U3, E3).
+- **Recheck prices on a schedule.** Introductory prices expire and cuts land without warning. Once a month, check which model tier your team uses by default and what its spending cap is (J4).
+- **Plan for review as the bottleneck.** In one study, agents raised pull requests by about a third, finished issues by far less, and made review slower. If agents draft a large share of the work, you need review capacity and automatic checks, as well as more AI licenses (U3, E3).
 - **Treat agent permissions as a product decision.** "What can it reach, and what can it send?" is now a top-three risk (J5).
 - **Ask legal whether you're covered** if you ship generative AI features to EU users. The content-marking duty has applied to older systems since December 2, 2026.
 </Callout>

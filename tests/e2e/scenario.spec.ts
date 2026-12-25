@@ -192,7 +192,7 @@ test("Trap, Compare and setup code render accessibly", async ({ page }) => {
   const traps = lab.locator("li", { hasText: "Planted trap" });
   await expect(traps).toHaveCount(4);
   await expect(traps.first()).toContainText('"Verified ✅" with no evidence.');
-  await expect(lab.locator("li", { hasText: "The noise." })).not.toContainText("Planted trap");
+  await expect(lab.locator("li", { hasText: "A big change that hardly matters." })).not.toContainText("Planted trap");
   await expectNoAxeViolations(page);
   if (SHOTS) await lab.screenshot({ path: `${SHOTS}/trap-setup.png` });
 

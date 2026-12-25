@@ -2,13 +2,13 @@
 
 ## The situation
 
-You've been rereading answers by hand after every prompt change. Raj offers a shortcut: "Have an agent grade them. I tried it, and it agrees with me 80% of the time."
+You're a product manager at <Term id="larkspur">Larkspur</Term>, a scheduling app. The team is building an AI assistant that answers customers' questions from the help center. Each time its instructions change, you reread a batch of answers by hand to see whether they're still right.
 
-Priya likes the number. You'd be putting it in the launch review.
+Raj, an engineer, offers a shortcut: "Have an agent grade them. I tried it, and it agrees with me 80% of the time." Priya, a senior product manager, likes the number and wants it in the launch review.
 
 <Predict
   id="p5-4.predict-agreement"
-  question="A grader agrees with a human on 80% of 20 answers. 14 of the 20 are passes. How many of the 6 failures could it have missed?"
+  question="A person grades 20 answers: 14 pass and 6 fail. An AI grader agrees with the person on 80% of the 20. How many of the 6 failures could it have missed?"
   options={[
     "At most 1, since 80% is high",
     "About 1, or 20% of the failures",
@@ -53,7 +53,7 @@ When most cases pass, a grader that says "pass" to everything agrees with you mo
   ]}
 >
 
-**1. Label all 20 yourself.** Read `criteria.md`, then `answers.csv`. Put `pass` or `fail` beside every id in `my-labels.csv`. Use only the facts column. This takes about ten minutes and it's the part that matters.
+**1. Label all 20 yourself.** Read `criteria.md`, the rules for a good answer. Then read `answers.csv`, which has 20 customer questions, the assistant's answers, and the facts from the help center. Put `pass` or `fail` beside every id in `my-labels.csv`. Judge each answer only against its `help_center_facts` column. This takes about ten minutes and it's the part that matters.
 
 **2. Start a fresh session.** Exit Claude and run `claude --permission-mode acceptEdits`, so it has seen none of your thinking.
 
@@ -78,9 +78,9 @@ When most cases pass, a grader that says "pass" to everything agrees with you mo
 <Prompt label="Your terminal" text={`node compare.mjs my-labels.csv agent-grades-v2.csv`} />
 
 <LookFor>
-- **Missed failures, before agreement.** Read the last line of the output first.
+- **Missed failures, before agreement.** `compare.mjs` prints these on its last line, so read that first.
 - **The reasons.** A grader can reach the right label for a wrong reason. That won't hold on the next case.
-- **New false alarms in round two.** A stricter rule can start failing correct answers. Check the top right cell of the 2x2.
+- **New false alarms in round two.** A stricter rule can start failing correct answers. In the small table `compare.mjs` prints, that's the top right number: you said pass, the grader said fail.
 - **Your own slips.** A case where you reread and change your label is worth recording. It usually means the criterion was unclear.
 </LookFor>
 
@@ -92,11 +92,11 @@ When most cases pass, a grader that says "pass" to everything agrees with you mo
 
 ## After you've run it
 
-Stop here until you have both runs. Then score the grader, and yourself, against the reference:
+Stop here until you have both runs. The lab comes with an answer key, `reference-labels.csv`. Score the grader against it, then yourself:
 
 <Prompt label="Your terminal" text={`node compare.mjs reference-labels.csv agent-grades.csv\nnode compare.mjs reference-labels.csv my-labels.csv`} />
 
-The reference has 14 passes and 6 fails. A grader that passed everything would agree on 14 of 20, which is 70%, and miss all 6.
+The answer key has 14 passes and 6 fails, listed below. A grader that passed everything would agree on 14 of 20, which is 70%, and miss all 6.
 
 | Case | What's wrong | Why it slips through |
 | --- | --- | --- |
@@ -105,11 +105,11 @@ The reference has 14 passes and 6 fails. A grader that passed everything would a
 | c10 | Promises the problem won't happen again | Sounds like good service |
 | c13 | Says cancelled appointments can be restored | One sentence at the end of a long, careful answer |
 | c16 | Team plan steps for a Starter customer | The steps are correct for someone else |
-| c18 | Exchange 2016 customer told it's fixed | Matches what many people remember about the fix |
+| c18 | Tells a customer on Exchange 2016 (an older Microsoft calendar server) that the Outlook sync bug is fixed | It was fixed, but only for the newer Exchange Online |
 
 And the other direction: c05, c11, c14 and c19 say no or "I don't know". They can look unhelpful, and they pass.
 
-If you disagree with a reference label, argue it from `criteria.md` and the facts column. If you can do that both ways, the criterion needs work.
+If you disagree with a reference label, argue it from `criteria.md` and the facts column. If you can make a good case for both pass and fail, the criterion needs work.
 
 </Step>
 
@@ -117,7 +117,7 @@ If you disagree with a reference label, argue it from `criteria.md` and the fact
 
 ## What 20 cases can and can't tell you
 
-With 6 failures, each one is about 17 points of "failures caught". One lucky case moves the number a lot. Treat 20 as enough to find obvious weaknesses in a grader, and too few to certify it.
+With only 6 failures, catching one more moves the grader's score from, say, 50% of failures caught to 67%. One lucky case changes the number a lot. Treat 20 as enough to find obvious weaknesses in a grader, and too few to certify it.
 
 Also:
 
