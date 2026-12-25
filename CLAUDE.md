@@ -13,7 +13,7 @@ Teaches PMs and EMs to *use* AI, judge it, and lead adoption — not to build mo
 - Schema change: edit `lib/db/schema.ts`, then `npm run db:generate`. Never edit an existing migration.
 
 ## Safe to share
-This repo may be made public. Never commit a real person's name, email, employer, customer or home-directory path, or anything about whoever is taking the course. Lab and lesson data is fictional (Larkspur, `example.com` addresses). `npm test` includes a check for this (`lib/shareable.test.ts`). Named experts are cited for their public professional work only.
+This repo may be made public. Never commit a real person's name, email, employer, customer or home-directory path, or anything about whoever is taking the course. Lab and lesson data is fictional (Larkspur, `example.com` addresses). `npm test` includes a check for this (`lib/shareable.test.ts`). The copyright line in `LICENSE` is the one exception. Named experts are cited for their public professional work only.
 
 Every terminal lab sets `mode` in `module.yaml` (`manual`, `acceptEdits` or `plan`; default `manual`). The setup command passes it to Claude Code, because the built-in default changes. Labs run from a copy outside the repo, so tell learners to use **Start over**, never git, to reset.
 
