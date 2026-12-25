@@ -2,7 +2,7 @@
 
 Interactive, local-first course on using, judging and leading with AI, for product and engineering managers. See [SPEC.md](SPEC.md), the approved outline in [docs/TOC.md](docs/TOC.md), and the visual design in [docs/DESIGN.md](docs/DESIGN.md).
 
-> **Work in progress.** 31 of the 82 planned lessons are written: Start here, Agent craft, Your work with agents (U0–U2), the full Product track (P1–P5), and one lesson in Judge (J3.4). The rest are outlined in [docs/TOC.md](docs/TOC.md) and show "Not written yet" in the app.
+> **Work in progress.** 37 of the 83 planned lessons are written: Start here, Agent craft, Your work with agents, Scaling yourself (U0–U3), the full Product track (P1–P5), one lesson in Judge (J3.4) and one in Lead (L1.2). The rest are outlined in [docs/TOC.md](docs/TOC.md) and show "Not written yet" in the app.
 
 ## Run it
 

@@ -2,7 +2,7 @@
 
 > **v2, 2026-11-04.** Rebuilt from the practitioner review ([`docs/reviews/toc-review.md`](reviews/toc-review.md)). Once this is approved, Claude drafts all lesson content without further sign-off (SPEC §10).
 >
-> **2026-12-24:** the product track grew from three modules to five at the course owner's request (SPEC §10).
+> **2026-12-24:** the product track grew from three modules to five at the course owner's request (SPEC §10). Later the same day: a new L1.2 on company bottlenecks, AI reviewers in E3, ownership and bias in J5, staying sharp in L1, one capstone swapped, and realistic lab times.
 >
 > **Order:** Use → Judge → Lead, then the two role tracks, then capstones. Nothing is locked.
 >
@@ -10,11 +10,11 @@
 >
 > 🧪 marks an **agent lab**, where you do it in your own agent with instructions from the app. The tag shows where: **[T]** terminal (Claude Code, in a `labs/` folder), **[C]** chat, **[T/C]** either. Model tier and effort are given on the lab card only when they matter.
 >
-> **Total ≈ 21.5 h:** Use 4.5 · Judge 4.5 · Lead 1.5 · Engineering 3.0 · Product 4.5 · Capstones 2.5 (with slack for labs running long). **28 agent labs.**
+> **Total ≈ 22.5 h:** Use 5 · Judge 5 · Lead 1.75 · Engineering 3.0 · Product 4.5 · Capstones 2.5 (with slack for labs running long). **28 agent labs.**
 
 ---
 
-# Shared: Use (4.5 h)
+# Shared: Use (5 h)
 
 ### U0. Start here (0.33 h)
 1. **What changed in the last 6 months.** A skimmable timeline of models, agents, adoption and regulation.
@@ -37,23 +37,23 @@
 
 *Artifact: your personal agent setup: a folder with a `CLAUDE.md`, one skill, one MCP connection, and a started "what AI did / what I fixed" log.*
 
-### U3. Scaling yourself (1.0 h)
+### U3. Scaling yourself (1.25 h)
 1. **The trust ladder.** Local → checked → longer → parallel → unattended. Trust first, then parallel.
-2. 🧪 [T] **Two agents at once.** Worktrees, and watching the bottleneck move to your review.
-3. 🧪 [T] **Hooks.** Automate the correction you keep making.
+2. 🧪 [T] **Two agents at once.** Separate checkouts, a clash git can't see, and the bottleneck moving to your review.
+3. 🧪 [T] **Hooks, and picking the right tool.** What prompts, `CLAUDE.md`, skills, hooks, MCP and subagents are each for, then a rule that holds even when you ask to break it.
 4. 🧪 [T] **The overnight contract, small.** A bounded unattended run (goal, finish condition, permissions, escape hatch), then a morning audit.
 5. 🧪 [T] **Debug a bad session.** Find the root cause in a transcript and fix the setup, not the output.
 
 ---
 
-# Shared: Judge (4.5 h)
+# Shared: Judge (5 h)
 
 ### J1. Concepts that drive decisions (0.75 h)
 1. **Tiers, effort and the cost/quality/speed dial.** → tradeoff dial widget.
 2. **The four levers.** Context → RAG → tools → fine-tuning → "which lever?" matcher.
 3. **Decode the meeting.** Flag the hand-wavy claims in a design-review transcript and pick the best follow-up question.
 
-### J2. Tools, vendors and hype (1.0 h)
+### J2. Tools, vendors and hype (1.25 h)
 1. **Reading claims.** Benchmarks, demos, and the real range of productivity evidence → claim triage.
 2. **Agent washing and the demo-to-production gap.** → red-flag hunt in a vendor demo.
 3. **The vendor call.** → role-play: push back on a pitch.
@@ -79,23 +79,24 @@
 ### J5. Risk and governance (1.0 h)
 1. 🧪 [T] **Inject your own agent.** A planted instruction in a sandbox, then the lethal trifecta across permission settings.
 2. **Permissions and sandboxing you should demand.** Modes, least privilege, MCP and skill approval.
-3. **Data and shadow AI.** What goes into which tool → the paste incident (branching).
-4. **Regulation (Nov 2026).** EU AI Act dates, US state laws, provider vs. deployer → flag the high-risk features.
-5. **A one-page AI policy.** An owner per row, stress-tested against 8 incidents.
+3. **Data, ownership and shadow AI.** What goes into which tool, and who owns what comes out → the paste incident (branching).
+4. **Regulation.** EU AI Act dates, US state laws, provider vs. deployer → flag the high-risk features.
+5. **A one-page AI policy.** An owner per row, including who answers for a biased or wrong decision, stress-tested against 8 incidents.
 
 *Artifact: the one-page team AI policy.*
 
 ---
 
-# Shared: Lead (1.5 h)
+# Shared: Lead (1.75 h)
 
-### L1. Leading adoption (1.5 h)
+### L1. Leading adoption (1.75 h)
 1. **Adoption is social, and the rollout shape.** Peer effects, why mandates fail, pilot → champions → visible wins → norms.
-2. **Show your session.** Upskilling by reviewing real agent sessions together, not with slide decks.
-3. 🧪 [T] **Ship the shared asset.** Encode a repeated team correction as a team skill or `CLAUDE.md` section.
-4. 🧪 [C] **Hard conversations.** Role-play the skeptic, the anxious junior and the over-enthusiast in chat (scripted in-app version also available).
-5. **Hiring and roles.** Interview redesign for an AI-allowed world, judgment and taste going up, the head-chef shift.
-6. **Staying current.** A short feed, with re-running your eval set as the habit.
+2. **Where it gets stuck next.** Sharing, setup, environments, review, tests: what Shopify, Figma, Stripe, Linear and Anthropic hit, and what they changed → find your team's stuck step.
+3. **Show your session.** Upskilling by reviewing real agent sessions together, not with slide decks.
+4. 🧪 [T] **Ship the shared asset.** Turn one person's good setup into the team's: what to share, how people join, who prunes it. Includes Figma's PM OS.
+5. 🧪 [C] **Hard conversations.** Role-play the skeptic, the anxious junior and the over-enthusiast in chat (scripted in-app version also available).
+6. **Hiring, roles and staying sharp.** Interviews for an AI-allowed world, how juniors learn, and keeping people able to judge work they no longer do by hand.
+7. **Staying current.** A short feed, with re-running your eval set as the habit.
 
 ---
 
@@ -111,16 +112,16 @@
 
 ### E2. Team workflows that work (1.0 h)
 1. 🧪 [T] **Same ticket, twice.** "Just fix it" vs. spec → plan → isolate → verify, on the demo codebase.
-2. 🧪 [T] **The repo is the interface.** Commit an `AGENTS.md`, a `/verify` skill and a hook.
+2. 🧪 [T] **The repo is the interface.** Commit an `AGENTS.md`, a `/verify` skill and a hook, and give agents an environment they can't break (Stripe's devboxes).
 3. **Task fit at team scale.** Backlog sorter, and when to parallelize.
 4. **Practices that transfer.** Trust first, then parallel; make the shortcut the correct path. Includes the Lauren Tan / Grok Bot case, with a vendor-voice caveat.
 
 *Artifact: the repo diff from E2.2.*
 
 ### E3. Review, quality and security (1.0 h)
-1. **When PR volume triples.** → bottleneck simulator.
-2. 🧪 [T] **Compile a review comment.** Turn a repeated comment into a lint rule, hook or `AGENTS.md` rule, then verify it fires.
-3. **Risk-classified review lanes.** → design lanes for a fictional codebase.
+1. **When PR volume triples.** Where the queue moves: review, then tests, then merging. What an AI reviewer catches and misses → bottleneck simulator.
+2. 🧪 [T] **Compile a review comment.** For the whole codebase: turn a repeated comment into a lint rule, hook or `AGENTS.md` rule, then verify it fires.
+3. **Risk-classified review lanes.** Which changes a person must read, and which an AI reviewer can clear → design lanes for a fictional codebase.
 4. **Agent security controls.** Sandboxing, least privilege, secrets → the "can it access prod?" and "can it run overnight or auto-merge?" Ask cards.
 5. **Postmortem.** An agent-caused incident → pick the 3 changes that would have prevented it.
 
@@ -169,7 +170,7 @@ Two different uses of AI, kept apart on purpose: P2 is AI in the team's *own pro
 1. 🧪 [T] **Agent-run workflow.** Brief → plan → parallel → verify → audit. Graded on your audit and setup files, not the code.
 2. **The PR flood.** Agent output is overwhelming code review.
 3. **The "mostly fine" feature.** Diagnose it and explain the 3x bill.
-4. **Vendor bake-off.** A pilot sheet with a hidden flaw.
+4. **From problem to spec.** Interviews, a prototype and a spec for one problem, with a stop-or-go decision at each step.
 5. **The CEO "10x" memo.** A spoken-style answer plus a counter-proposal.
 
 **Then vs. now:** re-run the U0 diagnostic *and* your J2 eval set, and compare.

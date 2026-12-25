@@ -2,10 +2,18 @@ id: j2-tools-vendors-and-hype
 code: J2
 title: "Tools, vendors and hype"
 block: judge
-hours: 1.0
+hours: 1.25
 summary: ""
 artifact: "your eval set, kept and re-run"
-objectives: []
+objectives:
+  - id: j2.claims
+    text: "Judge an AI claim by what was measured, on whom, and who is selling."
+  - id: j2.vendor
+    text: "Push a vendor from a demo to evidence on cases like yours."
+  - id: j2.evalset
+    text: "Keep a small set of your own tasks and use it to decide whether to switch tools."
+  - id: j2.sprawl
+    text: "Approve, combine or refuse tool requests for reasons you can explain."
 lessons:
   - slug: 01-reading-claims
     title: "Reading claims"
@@ -22,11 +30,11 @@ lessons:
   - slug: 04-your-personal-eval-set
     title: "Your personal eval set"
     summary: "8–10 of your real tasks, run on two tiers or tools and compared. This is your launch-day answer to \"should we switch?\""
-    minutes: 10
+    minutes: 25
     lab:
       id: j2-4
       title: "Your personal eval set"
-      minutes: 10
+      minutes: 25
       where: terminal
   - slug: 05-tool-sprawl
     title: "Tool sprawl"

@@ -4,7 +4,15 @@ title: "Cost and impact"
 block: judge
 hours: 1.0
 summary: ""
-objectives: []
+objectives:
+  - id: j4.cost
+    text: "Explain an AI bill by cost per finished task, not price per token."
+  - id: j4.metrics
+    text: "Choose measures that are hard to game, and spot ones that are being gamed."
+  - id: j4.budget
+    text: "Set budgets, caps and default tiers that fit the work."
+  - id: j4.exec
+    text: "Answer an executive with a number, its baseline and its limits."
 lessons:
   - slug: 01-why-the-bill-rose-when-prices-fell
     title: "Why the bill rose when prices fell"

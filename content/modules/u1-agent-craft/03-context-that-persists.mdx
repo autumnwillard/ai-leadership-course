@@ -22,6 +22,28 @@ The agent isn't being stubborn. It has never seen last Friday.
 
 <Step>
 
+## What this file is
+
+`CLAUDE.md` is a page of notes, in plain text, that you keep in your project folder. Claude Code reads it at the start of every session, before you type anything. It's like the page you'd hand a contractor on their first morning: what this is, how we do things, what to watch out for.
+
+It isn't code, and there's no special format. You can write it in any text editor, or ask the agent to.
+
+**`AGENTS.md`** is the same idea under a name that many other agents read. If your team uses a different tool, look for that one.
+
+You'll also hear about **skills**. Here's the short version:
+
+| | Read | Good for |
+|---|---|---|
+| **Prompt** | Once, now | This task only |
+| **`CLAUDE.md` or `AGENTS.md`** | At the start of every session | Short rules that nearly always apply |
+| **Skill** | Only when that kind of job comes up | The steps for one repeated job |
+
+You'll build a skill in U2.5, and U3.3 has the full map, including hooks. For now, one file is enough.
+
+</Step>
+
+<Step>
+
 ## Run it
 
 The lab has three short rounds: correct by hand, see what a new session forgets, then write the rules down once.
@@ -93,7 +115,7 @@ To run the lab again, use the **Start over** command under Setup. It replaces yo
 
 ## What belongs in CLAUDE.md
 
-`CLAUDE.md` is a plain Markdown file that Claude Code reads at the start of every session. Think of it as **the rules you're tired of repeating**. Anthropic's own guidance is to add a line when:
+Think of `CLAUDE.md` as **the rules you're tired of repeating**. Anthropic's own guidance is to add a line when:
 
 - you've corrected the same thing **twice**,
 - a reviewer catches something the agent should have known,

@@ -5,7 +5,13 @@ block: engineering
 hours: 1.0
 summary: ""
 artifact: "a one-page pilot plan"
-objectives: []
+objectives:
+  - id: e1.mode
+    text: "Match a piece of engineering work to pairing, delegating or automating."
+  - id: e1.pilot
+    text: "Design a fair pilot and make a call from its results."
+  - id: e1.cost
+    text: "See a budget problem coming before the pilot spreads."
 lessons:
   - slug: 01-pair-delegate-automate
     title: "Pair, delegate, automate"

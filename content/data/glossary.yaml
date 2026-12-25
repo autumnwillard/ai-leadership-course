@@ -76,7 +76,7 @@ terms:
       Skills are how a repeated correction or a team process becomes something everyone's agent follows the same way.
       A skill is guidance, not enforcement: if something must always happen, use a hook or a permission rule instead.
     related: [claude-md, hooks, slash-command, shared-team-asset]
-    lessons: [u2-your-work-with-agents/05-package-it, l1-leading-adoption/03-ship-the-shared-asset]
+    lessons: [u2-your-work-with-agents/05-package-it, l1-leading-adoption/04-ship-the-shared-asset]
 
   - id: hooks
     term: Hooks
@@ -269,7 +269,7 @@ terms:
       For a team, a committed CLAUDE.md is a shared asset that makes everyone's agent start from the same playbook.
       It is context, not enforcement: the model usually follows it, but anything that must always happen belongs in a hook or permission rule.
     related: [agents-md, context-window, hooks, skill]
-    lessons: [u1-agent-craft/03-context-that-persists, l1-leading-adoption/03-ship-the-shared-asset, u2-your-work-with-agents/05-package-it]
+    lessons: [u1-agent-craft/03-context-that-persists, l1-leading-adoption/04-ship-the-shared-asset, u2-your-work-with-agents/05-package-it]
 
   - id: agents-md
     term: AGENTS.md
@@ -426,7 +426,7 @@ terms:
       Ask for specific criticism, give the model a role with permission to disagree, or ask it to argue the other side.
       When a model agrees with you after you pushed back, that agreement is not evidence you were right.
     related: [hallucination, llm-as-judge]
-    lessons: [u2-your-work-with-agents/03-writing, l1-leading-adoption/04-hard-conversations]
+    lessons: [u2-your-work-with-agents/03-writing, l1-leading-adoption/05-hard-conversations]
 
   - id: non-determinism
     term: Non-determinism
@@ -703,7 +703,7 @@ terms:
       Shipping an AI feature under your own name can make you a provider of that system, with heavier duties.
       Buying from a big vendor doesn't move all compliance to the vendor; deployers have their own obligations.
     related: [high-risk-ai-system, ai-policy]
-    lessons: [j5-risk-and-governance/04-regulation-nov-2026]
+    lessons: [j5-risk-and-governance/04-regulation]
 
   - id: high-risk-ai-system
     term: High-risk AI system
@@ -715,7 +715,7 @@ terms:
       Flag these early in planning: obligations include risk management, documentation, human oversight and logging.
       A small feature in a high-risk area, like ranking job applicants, can be high-risk even if the AI part is minor.
     related: [provider-vs-deployer, human-in-the-loop, ai-policy]
-    lessons: [j5-risk-and-governance/04-regulation-nov-2026]
+    lessons: [j5-risk-and-governance/04-regulation]
 
   - id: human-in-the-loop
     term: Human in the loop
@@ -909,7 +909,7 @@ terms:
       It needs an owner and review like code, since it shapes every teammate's agent.
       More rules aren't better; a short, maintained file beats a long one nobody updates.
     related: [claude-md, skill, hooks, agents-md]
-    lessons: [l1-leading-adoption/03-ship-the-shared-asset, e2-team-workflows-that-work/02-the-repo-is-the-interface]
+    lessons: [l1-leading-adoption/04-ship-the-shared-asset, e2-team-workflows-that-work/02-the-repo-is-the-interface]
 
   - id: session-review
     term: Session review
@@ -921,4 +921,4 @@ terms:
       It also normalizes talking about failures, which is where most of the learning is.
       It isn't a performance review; if people feel judged, they will only show their best sessions.
     related: [shared-team-asset, trust-ladder]
-    lessons: [l1-leading-adoption/02-show-your-session]
+    lessons: [l1-leading-adoption/03-show-your-session]

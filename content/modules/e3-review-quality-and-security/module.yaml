@@ -5,15 +5,23 @@ block: engineering
 hours: 1.0
 summary: ""
 artifact: "a review-lanes policy"
-objectives: []
+objectives:
+  - id: e3.flow
+    text: "Find where work queues when pull requests multiply, including tests and merging."
+  - id: e3.rules
+    text: "Turn a repeated review comment into an automatic check."
+  - id: e3.lanes
+    text: "Set review by risk, and say what an AI reviewer may and may not approve."
+  - id: e3.security
+    text: "Limit what an agent can reach, and learn from an incident without blaming a person."
 lessons:
   - slug: 01-when-pr-volume-triples
     title: "When PR volume triples"
-    summary: "→ bottleneck simulator."
+    summary: "Where the queue moves: review, then tests, then merging. What an AI reviewer catches and misses → bottleneck simulator."
     minutes: 10
   - slug: 02-compile-a-review-comment
     title: "Compile a review comment"
-    summary: "Turn a repeated comment into a lint rule, hook or `AGENTS.md` rule, then verify it fires."
+    summary: "For the whole codebase: turn a repeated comment into a lint rule, hook or `AGENTS.md` rule, then verify it fires on everyone's changes."
     minutes: 10
     lab:
       id: e3-2
@@ -22,7 +30,7 @@ lessons:
       where: terminal
   - slug: 03-risk-classified-review-lanes
     title: "Risk-classified review lanes"
-    summary: "→ design lanes for a fictional codebase."
+    summary: "Which changes a person must read, and which an AI reviewer can clear → design lanes for a fictional codebase."
     minutes: 10
   - slug: 04-agent-security-controls
     title: "Agent security controls"

@@ -2,28 +2,43 @@ id: l1-leading-adoption
 code: L1
 title: "Leading adoption"
 block: lead
-hours: 1.5
+hours: 1.75
 summary: ""
-objectives: []
+objectives:
+  - id: l1.rollout
+    text: "Plan adoption around people who show each other, not a mandate."
+  - id: l1.unblock
+    text: "Find the step that is holding a team back now, and choose a fix that fits it."
+  - id: l1.share
+    text: "Turn one good practice into something the whole team uses and someone maintains."
+  - id: l1.talk
+    text: "Hold an honest conversation with a skeptic, a worried junior and an over-enthusiast."
+  - id: l1.skills
+    text: "Hire for judgment, and keep people able to judge work they no longer do by hand."
 lessons:
   - slug: 01-adoption-is-social-and-the-rollout-shape
     title: "Adoption is social, and the rollout shape"
     summary: "Peer effects, why mandates fail, pilot → champions → visible wins → norms."
     minutes: 15
-  - slug: 02-show-your-session
+  - slug: 02-where-it-gets-stuck
+    title: "Where it gets stuck next"
+    summary: "Sharing, setup, environments, review, tests: what companies hit as they gave agents more work, and what they changed → find your team's stuck step."
+    minutes: 15
+    objectives: [l1.unblock]
+  - slug: 03-show-your-session
     title: "Show your session"
     summary: "Upskilling by reviewing real agent sessions together, not with slide decks."
     minutes: 15
-  - slug: 03-ship-the-shared-asset
+  - slug: 04-ship-the-shared-asset
     title: "Ship the shared asset"
-    summary: "Encode a repeated team correction as a team skill or `CLAUDE.md` section."
+    summary: "Turn one person's good setup into the team's: what to share, how people join, who prunes it. Includes Figma's PM OS."
     minutes: 15
     lab:
       id: l1-3
       title: "Ship the shared asset"
       minutes: 15
       where: terminal
-  - slug: 04-hard-conversations
+  - slug: 05-hard-conversations
     title: "Hard conversations"
     summary: "Role-play the skeptic, the anxious junior and the over-enthusiast in chat (scripted in-app version also available)."
     minutes: 15
@@ -32,11 +47,11 @@ lessons:
       title: "Hard conversations"
       minutes: 15
       where: chat
-  - slug: 05-hiring-and-roles
-    title: "Hiring and roles"
-    summary: "Interview redesign for an AI-allowed world, judgment and taste going up, the head-chef shift."
+  - slug: 06-hiring-roles-and-staying-sharp
+    title: "Hiring, roles and staying sharp"
+    summary: "Interviews for an AI-allowed world, how juniors learn, and keeping people able to judge work they no longer do by hand."
     minutes: 15
-  - slug: 06-staying-current
+  - slug: 07-staying-current
     title: "Staying current"
     summary: "A short feed, with re-running your eval set as the habit."
     minutes: 15

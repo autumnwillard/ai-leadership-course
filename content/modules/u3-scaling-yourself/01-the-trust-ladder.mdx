@@ -1,0 +1,146 @@
+<Step>
+
+## The situation
+
+Your feedback digest skill from U2.5 has run three times. Three good digests. Jordan has seen a demo of someone running twenty agents overnight and asks: "Why are you still checking yours? Just let it post on Fridays."
+
+You don't want to be the slow one. You also remember the week it counted one loud customer as a trend.
+
+<Predict
+  id="u3-1.predict-three"
+  question="Three good runs, all read closely by you. What do they tell you about letting the digest post by itself?"
+  options={[
+    "It's ready. Three out of three is a perfect record",
+    "It handles weeks like those three when someone is reading. You haven't seen what a bad week looks like, or who would notice",
+    "Nothing. Three runs is too few to mean anything",
+    "It's ready if you switch it to the frontier tier first",
+  ]}
+  explain="Three good runs are real evidence, about ordinary weeks with a careful reader. The open questions are different ones: what happens in a strange week, and who finds out if it goes wrong once you've stopped reading?"
+/>
+
+</Step>
+
+<Step>
+
+## Five rungs
+
+The <Term id="trust-ladder">trust ladder</Term> is a way to give an agent more room in steps, instead of arguing about whether you trust "AI".
+
+| Rung | What it looks like | What you need before you climb to it |
+|---|---|---|
+| **1. Watched** | You see each step and approve edits | Nothing. Start here |
+| **2. Checked** | It works alone for a few minutes, then a check runs and you read the result | A check that would catch the mistakes you've seen |
+| **3. Longer** | A bigger job in one go, such as nine files, not one | A plan you approved, and a brief that says when to stop |
+| **4. Parallel** | Two or more agents on separate jobs | Jobs that don't depend on each other, and time to review them all |
+| **5. Unattended** | It runs while nobody is there | Limits it can't step over, a log, and someone who reads it |
+
+Rungs belong to a **task**, not to an agent or a person. Your digest might be on rung 3 while anything that emails customers stays on rung 1.
+
+Trust comes before parallel for a practical reason. If one agent's work needs heavy fixing, four agents give you four times the fixing.
+
+</Step>
+
+<Step>
+
+## What counts as evidence
+
+Before you move a task up, answer these from your log, not from memory:
+
+1. **How many runs, and what did you fix?** "Eight runs, two small fixes in the last five" is evidence. "It's been great" isn't.
+2. **Has it met a bad case?** Missing file, odd week, conflicting facts. You want to have seen it stop and say so.
+3. **What does a miss cost, and can you undo it?** A wrong draft costs a minute. A wrong email to 200 clients can't be taken back.
+4. **Who would notice, and how soon?** If the answer is "a customer, eventually", stay where you are.
+
+The first two are about the agent. The last two are about the job, and no number of good runs changes them. A task can have a perfect record and still belong on a low rung.
+
+**Moving down is normal.** A new model, a changed skill, a new source of data, or one surprising miss all mean the old record describes a different setup. Drop a rung, watch a few runs, climb again.
+
+</Step>
+
+<Step>
+
+## Six tasks
+
+Choose a rung for each before you read on. Assume today's evidence is all you have.
+
+| | Task | Evidence so far |
+|---|---|---|
+| A | Weekly feedback digest, posted to your team channel | 3 good runs, all read closely |
+| B | Renaming a feature across 40 help articles | 1 run on 5 articles, all correct. A script can list any old names left |
+| C | Emailing clinics about a changed end date | 6 good drafts |
+| D | Sorting each morning's support tickets into queues | 5 weeks, about 25 a week. You sample 10 each week, and the last three samples had no misses |
+| E | Two help articles for two unrelated features | You've had single articles written many times with few fixes |
+| F | Cleaning up duplicate customer records | None |
+
+</Step>
+
+<Step>
+
+## My calls
+
+- **A: rung 2.** It drafts, the quote checker runs, you read it and post it. Look again after a few more weeks, including an odd one.
+- **B: rung 3.** Forty files is a lot, and the script tells you if any were missed. Read a sample for places where the old name was part of a sentence that no longer works.
+- **C: rung 1 or 2, and it stays there.** The drafts are fine. Sending can't be undone, so a person presses send however good the record gets.
+- **D: rung 5, with the weekly sample kept.** This is what earning it looks like: volume, a record, cheap misses and a named reader. P2.4 covers how to run it.
+- **E: rung 4.** Separate topics and a good record on the single version. You'll try this next.
+- **F: rung 1, on a copy.** No record, and merging two people's records by mistake is hard to spot and hard to undo.
+
+You may have put A or B one rung away from mine. That's fine if you can say what evidence you're relying on.
+
+</Step>
+
+<Step>
+
+<Check
+  id="u3-1.check-climb"
+  objective="u3.ladder"
+  question="A task has 12 clean runs in a row. Which fact should still stop you from letting it run unattended?"
+  options={[
+    "It runs on the workhorse tier, not the frontier tier",
+    "It sends invoices, and nobody would notice a wrong one until a customer complains",
+    "A colleague's agent failed at a similar task last month",
+    "It takes the agent 15 minutes",
+  ]}
+  answer={1}
+  why={{
+    0: "The record was earned on that tier. Changing the tier would mean starting the record again.",
+    2: "Worth asking about, but it's a different setup. Your own runs say more about yours.",
+    3: "Long runs are a good reason to leave one alone. Length isn't a risk by itself.",
+  }}
+  explain="Cost and detection belong to the job, not to the record. Twelve good runs don't help the customer who gets the thirteenth. Keep a person on the send step, or add a check that would catch it first."
+/>
+
+<Check
+  id="u3-1.check-down"
+  objective="u3.ladder"
+  question="Your ticket sorter has run unattended for two months. This morning the tool behind it moved to a new model. What do you do?"
+  options={[
+    "Nothing. New models are better than old ones",
+    "Turn it off for good, since you can't trust it now",
+    "Drop a rung: rerun your labeled examples and read more of the output for a few days",
+    "Wait for a miss, then decide",
+  ]}
+  answer={2}
+  why={{
+    0: "Better on average can still mean different on the cases you care about.",
+    1: "You have a good test and a good process. Use them before throwing them away.",
+    3: "The first miss may be one nobody notices. That's why you check now.",
+  }}
+  explain="The record described the old setup. A short spell on a lower rung tells you whether it still holds, and costs very little."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="Take this with you" kind="key">
+- Five rungs: **watched, checked, longer, parallel, unattended**. They belong to a task, not an agent.
+- Climb on **evidence from your log**, including at least one bad case handled well.
+- **Cost, undo and who would notice** can hold a task down forever, and that's fine.
+- **Trust first, then parallel.** More agents multiply whatever you have now.
+- When the setup changes, **drop a rung** and look again.
+</Callout>
+
+**Try it this week:** list three things you already hand to an agent. Write the rung each one is on, and the one piece of evidence that would move it up.
+
+</Step>

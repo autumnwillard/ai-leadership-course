@@ -159,7 +159,7 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
 |---|---|---|---|
 | Menu, HUD, headings | **Jura** (300–700) | `--font-display`, `font-display` | Menu items 24–31px uppercase at 0.06em (0.09em and 600 when selected). Panel titles 13px uppercase at 0.14em. h1–h3 at 600 |
 | Wide display | **Saira** with the `wdth` axis | `--font-wide`, `font-wide` | Brand at `font-stretch: 125%`, 300, tracking 0.32em. Screen titles at 118%, 300, 26–34px. Big readouts (`readout`) at 112% |
-| Data | **Kode Mono** (400–600) | `--font-mono`, `font-mono`, `num` | Codes (U2.3), counts (9/82), minutes, intervals. Always tabular. Never sentences |
+| Data | **Kode Mono** (400–600) | `--font-mono`, `font-mono`, `num` | Codes (U2.3), counts (9/83), minutes, intervals. Always tabular. Never sentences |
 | Reading and UI copy | **Atkinson Hyperlegible Next** (+ italic) | `--font-sans` | Lesson prose 18px/1.65 (17px under 560px), measure ≤68ch. UI copy 14–16px |
 | Code and prompts | **JetBrains Mono** | `--font-code` | `code`, `pre`, `samp`. Prompts are long text and need a code face, not Kode Mono |
 
@@ -208,7 +208,7 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
 **Game menu** (`GameMenu`, a client island):
 
 - Real links, in this order: **Continue** (or **Start** for a new learner) to the next lesson, **Missions** `/map`, **Labs** `/labs`, **Review** `/review`, **Codex** `/glossary`, **Progress** `#deck` (it scrolls to and focuses the deck until `/progress` exists).
-- Each item has a label (Jura, `text-menu`, uppercase) and one status line of real data ("U2.3 Writing · in progress", "9/82 lessons", "3 due" chip).
+- Each item has a label (Jura, `text-menu`, uppercase) and one status line of real data ("U2.3 Writing · in progress", "9/83 lessons", "3 due" chip).
 - **Selection:** hover and focus both select. The bracket (`.gm-sel`) is measured from the item's box and slides with `transform` over 340ms `--ease-hud`. It doesn't animate its first placement. The selected label turns cyan, 600 weight, 0.09em, with `glow-text`.
 - **Keys:** ArrowUp and ArrowDown move focus and wrap; Home and End jump. Enter and click **charge** the item, then navigate. Modified clicks (new tab) are left to the browser.
 - **Focus indicator:** the standard 2px cyan ring, inset (`outline-offset: -2px`, because the item clips its charge layer), plus an underlined label. Hover can move the bracket elsewhere, so the ring is what marks keyboard focus.
@@ -239,7 +239,7 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
 
 - **Picture:** a rotating point-cloud brain hologram above a projector disc. Canvas2d with a hand-rolled 3D pipeline: a parametric cortex (noise gyri, an open Sylvian fissure), cerebellum and stem; rotation, perspective, and alpha from facing and depth; points batched by colour and alpha level.
 - **Settings** (fixed; no on-page controls): 4500 points × the intensity scale (intensity 0.6, so 3510), spin 0.3, tilt 0.2, gyri 0.7, anchor size 1.75, seed 7; scanlines, flicker, projector disc and HUD arcs on. Night only: additive glow throughout.
-- **Lessons are anchors**, spread evenly over the visible cortex and the back of the cerebellum, in course order: left hemisphere, then right, then cerebellum. Placement samples candidate points weighted by surface area, then farthest-point seeding, weighted Lloyd relaxation and a repulsion polish give 82 near-uniform slots; each part's slots are ordered as a short path (nearest neighbour plus 2-opt), so consecutive lessons sit side by side. Blocks are no longer lobes, so there are no region labels.
+- **Lessons are anchors**, spread evenly over the visible cortex and the back of the cerebellum, in course order: left hemisphere, then right, then cerebellum. Placement samples candidate points weighted by surface area, then farthest-point seeding, weighted Lloyd relaxation and a repulsion polish give 83 near-uniform slots; each part's slots are ordered as a short path (nearest neighbour plus 2-opt), so consecutive lessons sit side by side. Blocks are no longer lobes, so there are no region labels.
 - **Marks:**
   - done: a filled `--teal` dot, and the surface points around it light up (with a halo at night);
   - current: a `--cyan` flare with pulse rings and crosshair ticks, and a beam up to a bracketed callout ("NOW ▸ LESSON", the code and title; the code only under 560px);

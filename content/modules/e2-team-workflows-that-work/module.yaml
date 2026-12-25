@@ -5,7 +5,13 @@ block: engineering
 hours: 1.0
 summary: ""
 artifact: "the repo diff from E2.2"
-objectives: []
+objectives:
+  - id: e2.flow
+    text: "Run a ticket through spec, plan, isolation and verification."
+  - id: e2.repo
+    text: "Put team rules and checks in the repo, where every agent finds them."
+  - id: e2.fit
+    text: "Choose which backlog items suit agents, and which can run in parallel."
 lessons:
   - slug: 01-same-ticket-twice
     title: "Same ticket, twice"
@@ -18,7 +24,7 @@ lessons:
       where: terminal
   - slug: 02-the-repo-is-the-interface
     title: "The repo is the interface"
-    summary: "Commit an `AGENTS.md`, a `/verify` skill and a hook."
+    summary: "Commit an `AGENTS.md`, a `/verify` skill and a hook, and give agents an environment they can't break. Includes Stripe's devboxes."
     minutes: 15
     lab:
       id: e2-2

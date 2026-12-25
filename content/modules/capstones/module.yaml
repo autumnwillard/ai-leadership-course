@@ -4,7 +4,13 @@ title: "Capstones"
 block: capstone
 hours: 2.5
 summary: ""
-objectives: []
+objectives:
+  - id: cap.run
+    text: "Run an agent workflow from brief to audit."
+  - id: cap.judge
+    text: "Diagnose a messy AI situation from the evidence and recommend a next step."
+  - id: cap.spec
+    text: "Take a problem from discovery to a prototype to a spec an agent can build."
 lessons:
   - slug: 01-agent-run-workflow
     title: "Agent-run workflow"
@@ -23,9 +29,9 @@ lessons:
     title: "The \"mostly fine\" feature"
     summary: "Diagnose it and explain the 3x bill."
     minutes: 25
-  - slug: 04-vendor-bake-off
-    title: "Vendor bake-off"
-    summary: "A pilot sheet with a hidden flaw."
+  - slug: 04-from-problem-to-spec
+    title: "From problem to spec"
+    summary: "Interviews, a prototype and a spec for one Larkspur problem, with a decision to stop or go at each step."
     minutes: 25
   - slug: 05-the-ceo-10x-memo
     title: "The CEO \"10x\" memo"
