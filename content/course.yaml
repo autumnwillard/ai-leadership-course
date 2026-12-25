@@ -32,11 +32,13 @@ blocks:
       - e3-review-quality-and-security
   - id: product
     title: "Product track"
-    summary: "Prototypes, specs and shipping AI features."
+    summary: "How the job is changing, AI in your own process, prototypes, specs and AI features."
     modules:
-      - p1-prototyping-to-learn
-      - p2-specs-agents-can-execute
-      - p3-shipping-ai-features
+      - p1-how-ai-is-changing-product
+      - p2-ai-in-your-product-process
+      - p3-prototyping-to-learn
+      - p4-specs-agents-can-execute
+      - p5-shipping-ai-features
   - id: capstone
     title: "Capstones"
     summary: "Pick two. Put it all together."

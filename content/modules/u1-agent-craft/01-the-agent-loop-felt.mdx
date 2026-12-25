@@ -38,7 +38,7 @@ While it works, don't intervene. Watch for each time it **reads** something, **r
   text={`Read the meeting notes in notes/ and write action-items-2.md: one table with columns Action, Owner, Due, Source file. Only include what's actually in the notes.`}
 />
 
-Exit, start `claude` again in the same folder, and run Prompt 2. Then compare the two files.
+Exit, run `claude --permission-mode manual` in the same folder, and run Prompt 2. Then compare the two files.
 
 <LookFor>
 - Items with **no clear owner** ("we should probably…", "someone needs to…"). Did the agent invent an owner, leave it blank, or flag it?

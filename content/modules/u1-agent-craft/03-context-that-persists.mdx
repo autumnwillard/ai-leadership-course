@@ -29,7 +29,7 @@ The lab has three short rounds: correct by hand, see what a new session forgets,
 <AgentLab
   id="u1-3"
   goal="Write the same weekly update with and without your rules in CLAUDE.md, and compare."
-  permissions="Manual or Edit automatically. The agent reads notes and writes updates into this folder"
+  permissions="Manual. If you'd rather not approve each file write, press Shift+Tab until the status bar says accept edits. The agent reads notes and writes updates into this folder"
   questions={[
     "Which rules did the fresh session forget in round 2?",
     "Which line did you leave out of CLAUDE.md, and why?",
@@ -66,7 +66,7 @@ Also, this week only: thank Raj for getting the fix into review early.`}
 
 Note which rules it forgot. Don't correct it.
 
-**Round 3: write the rules down once.** Open `CLAUDE.md` in this folder and replace the placeholder under "House rules for status updates" with your rules, one line each. Edit it yourself or ask the agent to. Either way, decide which lines belong there and which don't. Then exit, start `claude` again in the same folder, and run:
+**Round 3: write the rules down once.** Open `CLAUDE.md` in this folder and replace the placeholder under "House rules for status updates" with your rules, one line each. Edit it yourself or ask the agent to. Either way, decide which lines belong there and which don't. Then exit, start `claude --permission-mode manual` in the same folder, and run:
 
 <Prompt
   label="Prompt 4: in a new session"
@@ -83,7 +83,7 @@ Optional: run `/context` and confirm `CLAUDE.md` is listed among the memory file
 - **Round 2 already following rules?** Claude Code has auto memory and may have saved notes from your corrections itself. If the session mentions a recalled or saved memory, that's why. `/memory` shows what's there.
 </LookFor>
 
-To run the lab again, restore the original file: `git checkout -- CLAUDE.md` in this folder.
+To run the lab again, use the **Start over** command under Setup. It replaces your copy, including `CLAUDE.md`, with a fresh one.
 
 </AgentLab>
 

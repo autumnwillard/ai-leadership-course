@@ -7,7 +7,7 @@ intro: "Twelve situations from across the course. Pick what you'd actually do, a
 questions:
   # --- Use ------------------------------------------------------------------
   - id: u0.d.synthesis-brief
-    informs: [u1-agent-craft, u2-your-work-with-agents, p2-specs-agents-can-execute]
+    informs: [u1-agent-craft, u2-your-work-with-agents, p2-ai-in-your-product-process, p4-specs-agents-can-execute]
     type: single
     scenario: "You have 40 customer interview transcripts and a roadmap review on Thursday. You want an agent to pull out the main themes."
     prompt: "Which brief gives you a result you can trust fastest?"
@@ -114,7 +114,7 @@ questions:
     explain: "Demos show the happy path. Test claims on your own cases, ask to see failures, and pin down the definition behind any headline number."
 
   - id: u0.d.fine-tune
-    informs: [j1-concepts-that-drive-decisions, j3-should-this-be-ai-judging-proposals, p3-shipping-ai-features]
+    informs: [j1-concepts-that-drive-decisions, j3-should-this-be-ai-judging-proposals, p5-shipping-ai-features]
     type: single
     scenario: "Your team proposes fine-tuning a model on the help-center articles so the support assistant 'knows the product.' The articles change every week."
     prompt: "What do you ask for instead, or first?"
@@ -185,7 +185,7 @@ questions:
 
   # --- Product --------------------------------------------------------------
   - id: u0.d.prototype-escaped
-    informs: [p1-prototyping-to-learn, p3-shipping-ai-features, j3-should-this-be-ai-judging-proposals]
+    informs: [p3-prototyping-to-learn, p5-shipping-ai-features, j3-should-this-be-ai-judging-proposals]
     type: single
     scenario: "Your afternoon prototype of an AI 'draft a reply' feature wowed a customer in a sales demo. Sales wants to promise it for next month."
     prompt: "What do you say?"
@@ -202,7 +202,7 @@ questions:
     explain: "A prototype answers 'is this worth building?' Before you promise it, define good, test on real cases, and pick the autonomy level on purpose."
 
   - id: u0.d.prototype-or-write
-    informs: [p1-prototyping-to-learn, p2-specs-agents-can-execute]
+    informs: [p3-prototyping-to-learn, p4-specs-agents-can-execute]
     type: single
     scenario: "You have an idea for a bulk-edit flow. The design review is Thursday, and you're not sure customers will understand it."
     prompt: "What's the best use of an afternoon with an agent?"

@@ -1,0 +1,177 @@
+<Step>
+
+## The situation
+
+Thursday. Engineering estimates self-serve moves next week, and Lena asks for the rules: when can a client move an appointment themselves, when does the office approve, when is it refused?
+
+You have a draft of five bullets. It read fine in the meeting.
+
+<Predict
+  id="p4-1.predict-vague"
+  question="You give an agent those five bullets and ask it to build the rules. What happens where the draft is silent?"
+  options={[
+    "It stops and asks about each gap",
+    "It leaves the gap unimplemented",
+    "It mostly fills the gap with a reasonable-looking choice and carries on",
+    "It fails with an error",
+  ]}
+  explain="An agent asked to build will usually build. It picks something sensible for each silence, writes it into the code, and may or may not mention it. A sensible guess is the dangerous kind, because it survives review. You'll see the guesses in round 1."
+/>
+
+</Step>
+
+<Step>
+
+## A slice an agent can execute
+
+You don't need to specify the whole feature. Take one **slice**, small enough to check, and write six things:
+
+1. **Problem.** Who is stuck, and why this matters. It helps the builder choose sensibly.
+2. **In scope.** The decisions this slice makes.
+3. **Out of scope.** What not to build. Without it, you get more than you asked for.
+4. **Rules.** Short sentences, each with a clear trigger and outcome. Say which rule wins when two apply.
+5. **Examples.** Six to eight rows of inputs and expected results, including the awkward ones.
+6. **Stop and ask.** What the builder must bring back to you instead of deciding.
+
+The examples become <Term id="acceptance-criteria">acceptance checks</Term> that run. A rule says "a day's notice". A row says "Tuesday 17:00, appointment Wednesday 09:00, expected: needs approval", and no one can read that two ways.
+
+Cagan's view is that a prototype now does much of the telling, and the PRD covers what a prototype can't show easily, such as specific use cases ([Build to learn FAQ](https://www.svpg.com/build-to-learn-faq/), Apr 2026). Rules like these are that part. You can't click your way to the clocks going back.
+
+</Step>
+
+<Step>
+
+## Run it
+
+<AgentLab
+  id="p4-1"
+  goal="Watch an agent guess from a vague spec, then write a slice with checks, build from it, and fix the spec when it's wrong."
+  permissions="accept edits. The agent edits files in this folder and may ask before running commands"
+  questions={[
+    "Which decision did the agent make in round 1 that you would not have?",
+    "For each hidden case that failed, which sentence in your spec caused it, or was missing?",
+    "Which rule did you only think to write after seeing a miss?",
+  ]}
+>
+
+You won't write code. `reschedule.mjs` holds one function, and `check.mjs` runs cases against it. **Don't open `hidden-cases.json`** until the end.
+
+**Round 1: build from the draft (5 minutes)**
+
+<Prompt
+  label="Prompt 1: build from the draft"
+  text={`Implement canReschedule in reschedule.mjs from slice-draft.md only. Don't read notes-from-support.md, and don't ask me questions. When you're done, list every decision you made that the draft didn't make for you, each with the line of code that carries it.`}
+/>
+
+Read the list. Which would you have defended to Lena? Jot down the ones you disagree with, then use **Start over** under Setup so the next build doesn't inherit these guesses. Restart with `claude --permission-mode acceptEdits` if you need to.
+
+**Round 2: write the slice (15 minutes)**
+
+Read `notes-from-support.md`. Write `slice.md` yourself, with the six parts above. Keep your example table to 6 to 8 rows, and spend them where two people could disagree. The three results are `allow`, `needs_approval` and `deny`.
+
+<Prompt
+  label="Prompt 2: examples into cases"
+  text={`Turn the example table in slice.md into cases.json, in the format check.mjs expects. Read only slice.md and check.mjs. Don't change any expected result. List any row you couldn't convert without guessing.`}
+/>
+
+Read `cases.json` against your table. A row the agent had to guess at is a gap in your spec, so fix `slice.md`. Then build in a **fresh session** (`/clear`), so it has only what you wrote.
+
+<Prompt
+  label="Prompt 3: build from your slice"
+  text={`Build canReschedule in reschedule.mjs from slice.md. Don't read notes-from-support.md. Run node check.mjs until it passes, without special-casing the test inputs or changing cases.json. Stop and ask if the spec and a case disagree, or if something isn't covered. Then list any choice you made that the spec didn't.`}
+/>
+
+Now test it on cases you didn't write. Use a second terminal, `cd` to the lab folder, so the session doesn't see them:
+
+<Prompt label="Your terminal" text={`node check.mjs hidden-cases.json`} />
+
+**Change one thing.** Pick one failure. Find the sentence in `slice.md` that caused it, or the one that's missing. Edit the spec, add a row to your table and to `cases.json`, `/clear`, and run Prompt 3 again. Don't ask the agent to "fix the failing case", and don't edit the code. A patched output leaves the spec wrong for the next build, the next engineer and the next slice.
+
+<LookFor>
+Read this after you have run the hidden cases.
+
+- <Trap /> **"A day's notice" as a calendar day.** The draft allows either reading. Summit Dental's note settles it: count the hours.
+- <Trap /> **Silent decisions about refusing.** The draft only talks about moving and approving. Past, started and cancelled appointments, and new times that have gone by, need a rule that says refuse.
+- <Trap /> **"Moving things over and over."** Any number the agent picked in round 1 is its own invention. Also check whether office moves count.
+- <Trap /> **Cases that only repeat your rules.** Six happy rows pass and prove little. The misses come from boundaries (exactly 24 hours), two rules applying at once, and things you didn't think of.
+- **The hidden set has 16 cases.** All of them follow from the support notes, including Priya's decision about one notice window.
+- **Real elapsed time.** On the weekend the clocks go back, 9:30 Saturday to 9:00 Sunday is 24.5 hours, so the client may move it.
+- **Green on your cases is not done.** It says the build matches what you wrote down, and nothing about what you left out.
+- **CLAUDE.md is guidance.** It tells the agent not to open the hidden file. Check the transcript that it didn't.
+</LookFor>
+
+</AgentLab>
+
+</Step>
+
+<Step>
+
+## Fix the spec, not the output
+
+When the result is wrong, there are three usual causes:
+
+- **The spec was silent.** Add the rule, and an example that would have caught it.
+- **The spec was ambiguous.** Rewrite the sentence, and use an example to pin the reading.
+- **The spec was clear and the build ignored it.** Then ask for a fix, and ask why no check caught it.
+
+Most of your lab misses will be the first two. The third is real, and you can only tell it apart if the spec says something definite.
+
+The same habit guards against <Term id="test-gaming">test-gaming</Term>. An agent told to make one failing case pass may do exactly that. An agent rebuilding from a better rule has to get the whole rule right.
+
+</Step>
+
+<Step>
+
+<Check
+  id="p4-1.check-miss"
+  objective="p4.spec"
+  question="A case fails: a client with two earlier moves was allowed a third. Your slice says 'limit repeated moves.' What do you do?"
+  options={[
+    "Ask the agent to add a check for two moves in the code",
+    "Rewrite the rule with the number, what happens after it and whose moves count, add an example, and rebuild",
+    "Delete the failing case, since the rule already covers it",
+    "Switch to a stronger tier and run the same spec again",
+  ]}
+  answer={1}
+  why={{
+    0: "The code would pass and the spec would still say nothing. The next rebuild can lose it.",
+    2: "The rule doesn't cover it. 'Limit' leaves the number open, which is why the build missed.",
+    3: "A better guesser is still guessing your policy. It can't know which number your offices agreed.",
+  }}
+  explain="Put the decision where every future build reads it, with an example that fails if it's lost."
+/>
+
+<Check
+  id="p4-1.check-green"
+  objective="p4.spec"
+  question="All seven of your examples pass on the first build. What can you tell Lena?"
+  options={[
+    "The rules are correct and ready",
+    "The agent followed the spec exactly",
+    "The build agrees with my seven examples; rules and cases I didn't write are still untested",
+    "Nothing until a person reads every line of code",
+  ]}
+  answer={2}
+  why={{
+    0: "Correct against what? Seven rows test seven situations, and you chose them.",
+    1: "It may also have made choices the spec didn't, which is why you ask it to list them.",
+    3: "Reading the code has value, but the checks already told you something specific. Say what, and its limits.",
+  }}
+  explain="Passing checks cover what they cover. Say which situations are tested, and name the ones you know are not."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="Take this with you" kind="key">
+- A slice is problem, in scope, out of scope, rules, examples and a stop-and-ask line.
+- An example with an expected result can't be read two ways.
+- Ask the builder to list the choices it made that you didn't.
+- Spend examples on boundaries and on rules that collide.
+- When it's wrong, change the spec and rebuild.
+</Callout>
+
+**Try it this week:** take one rule from a ticket you're about to hand over and write three rows for it: the normal case, the exact boundary, and two rules at once. See whether you and your engineering lead agree on the expected column.
+
+</Step>

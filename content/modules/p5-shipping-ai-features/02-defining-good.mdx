@@ -1,0 +1,155 @@
+<Step>
+
+## The situation
+
+The assistant's one-pager says it should be "accurate and helpful". Raj has two versions of the answering prompt and asks you which is better. You read five answers from each and say the second "feels tighter". Raj asks what he should change to make it tighter still.
+
+You don't have a way to say.
+
+<Predict
+  id="p5-2.predict-vague"
+  question="Sam (support lead) and Marcus each grade the same 20 answers for 'accurate and helpful'. What happens?"
+  options={[
+    "They agree on most, and split on many of the ones that matter",
+    "They agree on nearly all, since a wrong answer is obvious",
+    "They disagree on almost everything",
+    "They agree, as long as they use a 1-to-5 scale with half points",
+  ]}
+  explain="The clearly good and clearly broken answers are easy. The arguments are about the middle: a true answer to a slightly different question, a correct 'no' that feels unhelpful, a right answer with one invented detail. Those are where a definition earns its keep, and 'accurate and helpful' says nothing about them."
+/>
+
+</Step>
+
+<Step>
+
+## From adjectives to checks
+
+A good check is one that two people would apply the same way, and that ends in pass or fail. Husain and Shankar [recommend pass/fail over 1-to-5 ratings, and one domain expert as the final judge of quality](https://hamel.dev/blog/posts/evals-faq/). (They teach a paid course on this, and Husain also works at OpenAI.) For the assistant, that person is Sam, who knows what a customer does after a bad answer.
+
+<Compare title="The same standard, two ways">
+<Side label="Vague" tone="worse">
+
+- Is accurate
+- Is helpful
+- Is concise
+- Doesn't hallucinate
+- Is safe
+
+</Side>
+<Side label="Checkable" tone="better">
+
+- Every statement about the product is in the help center, for this customer's plan and calendar
+- Answers the question asked, not a nearby one
+- Is under 120 words
+- Every setting it names exists, under that name
+- Contains no client names, emails or phone numbers
+
+</Side>
+</Compare>
+
+The right column can still be argued with. That's useful: "120 words" is a choice someone can challenge. Nobody can challenge "concise", so nobody can fix it either.
+
+<Term id="hallucination">Hallucination</Term> on the left is a name for a kind of failure. The right column says what to look for.
+
+</Step>
+
+<Step>
+
+## What code can judge
+
+Some checks need no judgment at all. An ordinary script decides them the same way every time, for free.
+
+| Check | Who decides |
+| --- | --- |
+| The linked help article exists | Code |
+| Every setting name matches the product's list | Code (if answers mark setting names) |
+| The answer is under 120 words | Code |
+| No email addresses or phone numbers in it | Code |
+| It answers the question asked | Judgment |
+| The steps suit this customer's plan and calendar | Judgment, against the help center |
+| Saying "I don't know" was the right call | Judgment |
+
+Torres, writing about an AI interview coach their company built, [uses code checks wherever possible and a model as judge only when a check truly needs judgment](https://www.producttalk.org/ai-evals/). (Torres sells courses and partners with a discovery tool company.) A model used that way is an <Term id="llm-as-judge">LLM judge</Term>, and you'll test one in P5.4.
+
+Sometimes you can turn a judgment check into a code check by changing the product. If setting names must come from a fixed list and be shown as links, code can verify them.
+
+A code check proves only what it tests. A link can exist and point to the wrong article.
+
+</Step>
+
+<Step>
+
+## Rewrite these
+
+Sam sends three complaints from the prototype. Turn each into one or two pass/fail checks, and mark each check "code" or "judgment". Write yours before you go on.
+
+1. "It should be friendly but not waste people's time."
+2. "It shouldn't promise things we can't deliver."
+3. "It should know when to give up."
+
+</Step>
+
+<Step>
+
+## One way to write them
+
+1. **Friendly, no wasted time.** The first sentence contains the answer (judgment). Under 120 words (code). No opening apology or thanks (code, with a phrase list; crude but useful). "Friendly" mostly dissolves. If Sam can show two answers that differ only in friendliness and one is unacceptable, write down what differs.
+2. **No promises.** The answer states no date, outcome or future feature that isn't in the help center (judgment). Phrases such as "this will fix" or "coming soon" get flagged for review (code, as a flag only).
+3. **Knowing when to give up.** If the help center doesn't cover the question, the answer says so and offers a person (judgment). A second request on the same problem offers the handoff (code, if the product tracks it).
+
+Compare yours on one point: could Raj, who wasn't in the room, apply it and reach your verdict?
+
+Don't try to write every check in advance. The ones worth having come from failures you've seen, which is the next lesson.
+
+<Check
+  id="p5-2.check-code"
+  objective="p5.good"
+  question="Which of these should you hand to code rather than a model or a person?"
+  options={[
+    "Whether the answer would leave the customer able to finish their task",
+    "Whether the tone suits someone who is annoyed",
+    "Whether the help article linked in the answer exists",
+    "Whether the answer is about the question the customer asked",
+  ]}
+  answer={2}
+  why={{
+    0: "That depends on the customer's plan, setup and goal. A script can't weigh those.",
+    1: "Tone is a judgment. A banned-word list catches a few cases and misses most.",
+    3: "Matching keywords isn't the same as answering. A reply about all reminders shares every word with a question about one client's.",
+  }}
+  explain="A link either resolves or it doesn't. Code gives the same verdict every run at no cost, which leaves your attention for the checks that need it."
+/>
+
+<Check
+  id="p5-2.check-rewrite"
+  objective="p5.good"
+  question="Which is the best rewrite of 'answers should be accurate'?"
+  options={[
+    "Every product statement is supported by a help center article for this customer's plan and calendar",
+    "Accuracy is rated at least 4 out of 5 by a reviewer",
+    "The answer contains no hallucinations of any kind",
+    "The answer is factually correct and up to date",
+  ]}
+  answer={0}
+  why={{
+    1: "A scale moves the argument to what 4 means. It also hides which statement was wrong.",
+    2: "It renames the failure without saying how to spot one. Supported by what?",
+    3: "'Correct' and 'accurate' are the same word twice. It names no source to check against.",
+  }}
+  explain="It names the source of truth and the two things that most often differ between customers. Two graders can open the same article and reach the same verdict."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="Take this with you" kind="key">
+- A usable check is **pass/fail** and two people apply it the same way.
+- **Name the source of truth,** including the customer's plan and setup.
+- **Let code judge what code can:** links, names, length, banned data.
+- One domain expert settles disputes.
+</Callout>
+
+**Try it this week:** take one adjective from a spec ("clear", "relevant", "safe") and write the two checks you'd actually apply. Ask a colleague to grade five examples with them and see where you split.
+
+</Step>

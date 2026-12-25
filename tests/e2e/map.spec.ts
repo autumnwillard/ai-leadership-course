@@ -124,7 +124,7 @@ test("every ring has a list twin, and the lists link to modules and lessons", as
   // The mission index lists every lesson as a plain link.
   await page.goto("/map");
   const index = page.getByRole("region", { name: "Mission index" });
-  await expect(index.getByRole("article")).toHaveCount(17, NAV);
+  await expect(index.getByRole("article")).toHaveCount(19, NAV);
   await index.getByRole("link", { name: /The agent loop, felt/ }).click();
   await expect(page).toHaveURL(/\/m\/u1-agent-craft\/01-the-agent-loop-felt$/, NAV);
 });

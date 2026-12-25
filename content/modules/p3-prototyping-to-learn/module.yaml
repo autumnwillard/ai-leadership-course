@@ -1,0 +1,38 @@
+id: p3-prototyping-to-learn
+code: P3
+title: "Prototyping to learn"
+block: product
+hours: 0.75
+summary: "Use a quick prototype to answer one question, then throw it away, or know exactly what it takes to keep it."
+artifact: "a one-page prototype-to-production policy"
+objectives:
+  - id: p3.choose
+    text: "Choose between a prototype and a document, and the fidelity, from the question you need answered."
+  - id: p3.build
+    text: "Build a throwaway prototype with an agent that tests one question, and say what it did and didn't show."
+  - id: p3.graduate
+    text: "Handle a prototype that escaped, and set the bar for turning one into a product."
+lessons:
+  - slug: 01-prototype-or-write
+    title: "Prototype or write?"
+    summary: "Start from the question → pick the prototype, the page, or neither."
+    minutes: 15
+    objectives: [p3.choose]
+  - slug: 02-build-one
+    title: "Build one"
+    summary: "A 20-minute prototype that answers one question, plus the reflection. Not graded on code."
+    minutes: 20
+    objectives: [p3.build]
+    lab:
+      id: p3-2
+      title: "Build one"
+      minutes: 20
+      where: either
+      whereWhy: "Either works. The terminal writes an HTML file you open in a browser. In chat, attach the files in the lab folder and ask for an interactive artifact."
+      folder: p3-2-build-one
+      mode: acceptEdits
+  - slug: 03-the-prototype-escaped
+    title: "The prototype escaped"
+    summary: "Sales promised it to a customer → branching scenario, ending with a prototype-to-production policy."
+    minutes: 15
+    objectives: [p3.graduate]

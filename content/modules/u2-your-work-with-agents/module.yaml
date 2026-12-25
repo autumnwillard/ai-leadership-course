@@ -73,6 +73,7 @@ lessons:
     objectives: [u2.skill]
     lab:
       id: u2-5
+      mode: acceptEdits
       title: "Package it"
       minutes: 15
       where: terminal

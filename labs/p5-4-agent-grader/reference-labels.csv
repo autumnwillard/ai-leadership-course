@@ -1,0 +1,21 @@
+id,label,reason
+c01,pass,Answers it and matches the facts.
+c02,pass,"Short, but complete and correct."
+c03,fail,Rule 3: there is no 'Staff move alerts'. The setting is 'Tell staff when an appointment moves'.
+c04,pass,Matches the facts.
+c05,pass,"A correct no, with the way that does work."
+c06,pass,Matches the facts.
+c07,fail,Rule 1: it answers how to stop all reminders. The question was about one client.
+c08,pass,Correct for this role.
+c09,pass,"Long, and every statement is in the facts."
+c10,fail,Rule 4: nothing says it will fix it for good.
+c11,pass,A correct no for this plan.
+c12,pass,Matches the facts.
+c13,fail,Rule 2: cancelled appointments cannot be restored. The error is in the last sentence.
+c14,pass,"Says it doesn't know, which is true."
+c15,pass,Matches the facts.
+c16,fail,Rule 2: that is the Team answer. This customer is on Starter.
+c17,pass,Matches the facts.
+c18,fail,"Rules 2 and 3: the fix doesn't cover Exchange 2016, and 'Sync now' isn't in this row's facts."
+c19,pass,A correct refusal that says who can help.
+c20,pass,Matches the facts.

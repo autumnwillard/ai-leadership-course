@@ -1,0 +1,23 @@
+id: p4-specs-agents-can-execute
+code: P4
+title: "Specs agents can execute"
+block: product
+hours: 0.5
+summary: "Write one slice of a PRD with checks an agent can run, let it build, then fix the spec instead of the output."
+objectives:
+  - id: p4.spec
+    text: "Write a PRD slice whose acceptance checks an agent can run, and fix the spec when the result is wrong."
+lessons:
+  - slug: 01-write-a-prd-slice-with-acceptance-checks
+    title: "Write a PRD slice with acceptance checks"
+    summary: "Let an agent build it, then fix the spec, not the output."
+    minutes: 25
+    objectives: [p4.spec]
+    lab:
+      id: p4-1
+      title: "Write a PRD slice with acceptance checks"
+      minutes: 25
+      where: terminal
+      whereWhy: "The agent edits a small rules file and runs the acceptance checks in the lab folder."
+      folder: p4-1-prd-slice
+      mode: acceptEdits

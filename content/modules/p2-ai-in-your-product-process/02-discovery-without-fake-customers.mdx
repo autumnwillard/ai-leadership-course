@@ -1,0 +1,161 @@
+<Step>
+
+## The situation
+
+You need to learn why clinic front desks still move appointments by phone, even where clients have an online link. You've booked two interviews. Jordan has a faster idea: "I can get you 50 synthetic interviews by tomorrow. Give the model a persona, a busy front desk manager, and ask it everything."
+
+Priya is in the thread. "Fifty beats two," Gwen adds.
+
+<Predict
+  id="p2-2.predict-synthetic"
+  question="What will the 50 synthetic interviews most likely give you?"
+  options={[
+    "A representative sample of what front desk managers think",
+    "Mostly random noise that's obviously useless",
+    "Believable answers built from general patterns, including specifics nobody ever experienced",
+    "The same as real interviews, a bit less detailed",
+  ]}
+  explain="The output will read well, which is the risk. It reflects what is commonly written about front desks, plus whatever your persona description assumed. Details like 'we lose an hour every Monday' can be produced on the spot, with no person behind them."
+/>
+
+</Step>
+
+<Step>
+
+## Why fifty isn't more than two
+
+Torres wrote in June 2024 that interviews with synthetic customers give [generalizations and made-up specifics](https://www.producttalk.org/generative-ai-discovery/), "a nice summary of pretend people". Tools have changed since, so treat the date as part of the claim. The reason behind it is still worth holding:
+
+- **You learn from surprise.** A real manager might say the phone calls happen because older clients distrust the link, or because the link can't move a two-person booking. You didn't think to ask. A generated persona mostly returns what's already plausible.
+- **Fifty runs aren't fifty people.** They come from one model and one description. Agreement among them isn't a count of anything.
+- **Invented specifics look like findings.** A made-up detail is a <Term id="hallucination">hallucination</Term> that fits your expectations, so you're unlikely to question it.
+- **The model tends to go along.** Ask whether a feature would help and you may well hear yes. See <Term id="sycophancy">sycophancy</Term>.
+
+The harm is rarely the document itself. It's the slide that says "managers told us", and the roadmap decision built on it.
+
+</Step>
+
+<Step>
+
+## Where AI does help
+
+Use it around the conversation, on your material and your own thinking.
+
+| Job | How | What stays yours |
+|---|---|---|
+| **Draft questions** | "Draft questions about the last time they moved an appointment" | Choosing, ordering, and cutting |
+| **Catch leading questions** | "Flag every question that suggests its own answer" | Rewriting them |
+| **Rehearse** | Practise follow-ups against a pretend manager, to warm up | Nothing from it goes in a document |
+| **Search transcripts** | "Find every place someone mentions calling" | Reading the surrounding lines |
+| **Second synthesis** | After yours is written, ask for its own and compare | The first pass, and the judgment on differences |
+
+You already know how to check quotes and counts from U2.1. The new part here is order.
+
+Torres and Wille said in December 2025 that they [now see a use for AI in interview synthesis](https://www.producttalk.org/customer-interview-analysis-all-things-product-podcast-with-teresa-torres-petra-wille/), after earlier pushing back on it, **if your interviews and interviewing skills are already solid**. Note the condition. A summary can't recover a question you never asked.
+
+</Step>
+
+<Step>
+
+## Yours first
+
+Before you ask for a synthesis, write your own. It can be rough: five bullets from each interview, within an hour of finishing.
+
+Then paste in the transcripts, ask for its themes, and compare. Do not show it yours first, or you'll get yours back, politely expanded.
+
+<Compare title="Two orders, same transcripts">
+<Side label="AI first" tone="worse">
+
+You read its five themes. They sound right. You skim the transcripts looking for them and find them.
+
+The offhand remark that didn't fit any theme never gets noticed.
+
+</Side>
+<Side label="You first" tone="better">
+
+You write your themes. It returns its own. One it has and you don't: managers moving bookings for two family members together. You go back to the transcript. It's there, once.
+
+One you have and it doesn't: the pause before "it's fine".
+
+</Side>
+</Compare>
+
+Each difference sends you back to the source, which is where the learning is. It also keeps the understanding in your head. In the next planning meeting you'll be asked what customers said, and "the summary says" is a weak answer.
+
+For Jordan, offer something useful: "Keep the 50 as a list of guesses to test. Get me three more front desk managers." A guess labeled as a guess is fine to have.
+
+</Step>
+
+<Step>
+
+<Check
+  id="p2-2.check-use"
+  objective="p2.discovery"
+  question="Which of these is a sound use of AI before your two interviews?"
+  options={[
+    "Generate likely answers so you can skip the questions you already know",
+    "Run 50 synthetic interviews and use the interviews to confirm the themes",
+    "Have it flag leading questions in your guide",
+    "Have it write the findings section in advance",
+  ]}
+  answer={2}
+  why={{
+    0: "You'd be removing the places where a real person might contradict the guess.",
+    1: "Going in to confirm themes makes you hear them. The interviews are where new ones should appear.",
+    3: "A findings section written before the findings will shape what you notice.",
+  }}
+  explain="Improving your questions works on your own material. It makes the real conversation better without standing in for it."
+/>
+
+<Check
+  id="p2-2.check-order"
+  objective="p2.discovery"
+  question="Why write your own synthesis before reading the agent's?"
+  options={[
+    "So differences between them point you to places to re-read, and your view isn't set by its framing",
+    "Because the agent's version is usually wrong",
+    "Because it saves tokens",
+    "So you can score the agent against your answer as the truth",
+  ]}
+  answer={0}
+  why={{
+    1: "It may well be good. That's part of why reading it first is so persuasive.",
+    2: "Cost isn't the point here.",
+    3: "Yours isn't ground truth either. Both are readings of the same source, and the source settles it.",
+  }}
+  explain="Two independent readings are worth more than one reading and an edit of it."
+/>
+
+<Check
+  id="p2-2.check-claim"
+  objective="p2.discovery"
+  question="A synthetic persona says 'we lose about an hour every Monday to reschedule calls'. What can you do with it?"
+  options={[
+    "Quote it as an illustrative customer voice",
+    "Use it to estimate the size of the problem",
+    "Delete it because synthetic output is never useful",
+    "Turn it into a question for real managers",
+  ]}
+  answer={3}
+  why={{
+    0: "Readers will take a quoted voice as a customer. Nobody said this.",
+    1: "The number has no source. Multiplying it by your account list gives a precise-looking fiction.",
+    2: "As a guess it can still prompt a good question, as long as it stays labeled as a guess.",
+  }}
+  explain="Synthetic output can suggest what to ask. Only a person can tell you what happens at their desk on Monday."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="Take this with you" kind="key">
+- Synthetic users give **plausible generalities**, not new facts about real people.
+- Use AI on **your questions, your transcripts and your reasoning**.
+- **Synthesize first yourself**, then compare.
+- Label guesses as guesses, and never put them in quotation marks.
+</Callout>
+
+**Try it this week:** paste your next interview guide into a chat and ask it to flag leading questions. Rewrite two of them, then book one more real conversation than you planned.
+
+</Step>

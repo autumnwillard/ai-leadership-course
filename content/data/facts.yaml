@@ -45,22 +45,23 @@
   tags: [u0, j5]
 
 - id: fable-5-1-release
-  claim: 'Anthropic released Claude Fable 5.1, its most capable generally available model, on September 1, 2026, at $10 / $50 per million input/output tokens.'
+  claim: 'Anthropic released Claude Fable 5.1, its most capable generally available model at the time, on September 1, 2026, at $10 / $50 per million input/output tokens.'
   source: https://platform.claude.com/docs/en/models/fable-5-1/overview
   sourceTitle: 'Claude Fable 5.1 model overview (Claude docs)'
   date: "2026-09-01"
-  checked: "2026-11-05"
+  checked: "2026-12-24"
   confidence: primary
+  notes: 'Superseded by Fable 5.2 on 2026-11-09 (fable-5-2-release).'
   tags: [u0, j1, j2]
 
 - id: mythos-gated-access
-  claim: 'Claude Mythos 5.1 has the same capabilities as Fable 5.1 but is offered only to organizations verified through Anthropic programs such as the Cyber Verification Program.'
+  claim: 'Claude Mythos, the less restricted twin of Anthropic''s top Fable model, is offered only to organizations verified through programs such as the Cyber Verification Program.'
   source: https://platform.claude.com/docs/en/models/fable-5-1/overview
   sourceTitle: 'Claude Fable 5.1 model overview (Claude docs)'
   date: "2026-09-01"
-  checked: "2026-11-05"
+  checked: "2026-12-24"
   confidence: primary
-  notes: 'The research describes this as "one model, two access configurations"; the docs say "same capabilities ... same specifications and pricing".'
+  notes: 'Launched this way with 5.1 on 2026-09-01; the split was kept in 5.2 (2026-11-09).'
   tags: [u0, j2, j5]
 
 - id: gpt-6-astra-release
@@ -212,13 +213,13 @@
   tags: [u0, j2]
 
 - id: gemini-4-argon
-  claim: 'Google made Gemini 4 Argon available globally through its API on October 13, 2026, at an introductory $2 / $10 per million tokens that rises to $4 / $20 after November 30, 2026.'
+  claim: 'Google made Gemini 4 Argon available globally through its API on October 13, 2026, at an introductory $2 / $10 per million tokens, scheduled to rise to $4 / $20 after November 30, 2026.'
   source: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/
   sourceTitle: 'Google, "Introducing Gemini 4 Argon"'
   date: "2026-10-13"
-  checked: "2026-11-05"
+  checked: "2026-12-24"
   confidence: primary
-  notes: 'Cyber defenders in Google''s Fairwind Program get access without cyber guardrails on a rolling basis.'
+  notes: 'The introductory period is over. Cyber defenders in Google''s Fairwind Program get access without cyber guardrails on a rolling basis.'
   tags: [u0, j2, j4]
 
 - id: cursor-agent-sdk-ga
@@ -231,14 +232,14 @@
   tags: [u0, j2, e1]
 
 - id: claude-duet-preview
-  claim: 'Anthropic opened Claude Duet, a proactive agent that works from its own cloud computer and waits for approval before it sends, spends, signs or deletes anything, as a US waitlist research preview on October 21, 2026.'
+  claim: 'Anthropic opened Claude Duet, a proactive agent that works from its own cloud computer and waits for approval before it sends, spends, signs or deletes anything, as a US research preview on October 21, 2026, and has since dropped the waitlist and widened it to 153 countries.'
   source: https://support.claude.com/en/articles/17631495-get-started-with-claude-duet
   sourceTitle: 'Get started with Claude Duet (Claude Help Center)'
   date: "2026-10-21"
-  checked: "2026-11-05"
+  checked: "2026-12-24"
   confidence: primary
-  notes: 'Pro, Max and Ultra in the US only; not on Team or Enterprise. Runs on Opus 5.5. Date from press coverage; the help page itself is undated.'
-  tags: [u0, j3, j5, p3]
+  notes: 'Pro, Max, Ultra and Team; Enterprise by private beta. Not in the UK, Switzerland or the EEA. Launch date from press coverage; the help page is undated.'
+  tags: [u0, j3, j5, p5]
 
 - id: agent-skills-to-aaif
   claim: 'On October 22, 2026, Anthropic donated the Agent Skills standard to the Linux Foundation''s Agentic AI Foundation, saying more than 70 platforms, including ChatGPT, Cursor, GitHub Copilot and VS Code, have adopted it.'
@@ -279,12 +280,13 @@
   tags: [u0, j2, e1]
 
 - id: gemini-4-carbon-gated
-  claim: 'Google announced Gemini 4 Carbon on October 28, 2026 but gave access only to a small group of cyber defenders at first, with no developer or consumer access yet.'
+  claim: 'Google announced Gemini 4 Carbon on October 28, 2026 for a small group of cyber defenders only, then opened it to paying developers about two weeks later.'
   source: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/
   sourceTitle: 'Google, "Introducing Gemini 4 Carbon"'
   date: "2026-10-28"
-  checked: "2026-11-05"
+  checked: "2026-12-24"
   confidence: primary
+  notes: 'Opening reported by TNW on 2026-11-10: https://thenextweb.com/news/google-gemini-4-carbon-available-developers-ultra'
   tags: [u0, j2, j5]
 
 - id: spacex-cursor-acquisition
@@ -519,7 +521,7 @@
   date: "2026-09-18"
   checked: "2026-11-05"
   confidence: primary
-  tags: [j2, p3]
+  tags: [j2, p5]
 
 - id: willison-hard-budget-caps
   claim: 'Simon Willison argues that pay-per-use AI services should ship with hard budget caps on by default, with removing a cap an explicit opt-in.'
@@ -535,40 +537,40 @@
 # ---------------------------------------------------------------------------
 
 - id: anthropic-start-with-opus
-  claim: 'Anthropic''s docs now recommend starting with Claude Opus 5.5 for most workloads and moving up to Fable 5.1 only when evals at higher effort still fall short.'
-  source: https://platform.claude.com/docs/en/about-claude/models/overview
+  claim: 'Anthropic''s docs recommend starting with Claude Opus 5.6 for most workloads and using Fable 5.2 for demanding reasoning.'
+  source: https://platform.claude.com/docs/en/models/overview
   sourceTitle: 'Claude models overview'
-  date: "2026-11-05"
-  checked: "2026-11-05"
+  date: "2026-12-24"
+  checked: "2026-12-24"
   confidence: primary
-  notes: 'Claude Code''s cost docs still say Sonnet handles most coding tasks well and costs less than Opus. Docs page is undated; `date` is the access date.'
+  notes: 'Docs page is undated; `date` is the access date.'
   tags: [j1, u1]
 
 - id: anthropic-lineup-specs
-  claim: 'All current Claude models (Fable 5.1, Opus 5.5, Sonnet 5.5, Haiku 5.5) have a 1M-token context window, 128K-token maximum output and adaptive thinking steered by an effort setting.'
-  source: https://platform.claude.com/docs/en/about-claude/models/overview
+  claim: 'All current Claude models (Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5) have a 1M-token context window, 128K-token maximum output and adaptive thinking steered by an effort setting.'
+  source: https://platform.claude.com/docs/en/models/overview
   sourceTitle: 'Claude models overview'
-  date: "2026-11-05"
-  checked: "2026-11-05"
+  date: "2026-12-24"
+  checked: "2026-12-24"
   confidence: primary
-  notes: 'Default effort - Fable high, Opus medium, Sonnet high, Haiku medium. Thinking cannot be turned off on Opus 5.5 or Fable 5.1.'
+  notes: 'Default effort differs by model and changes between releases, so check the docs.'
   tags: [j1, u1]
 
 - id: batch-and-cache-discounts
-  claim: 'On the Claude API, batch requests cost 50% less and prompt-cache reads cost 10% of the base input price or less (5% on Opus 5.5 and Sonnet 5.5).'
-  source: https://platform.claude.com/docs/en/about-claude/models/overview
+  claim: 'On the Claude API, batch requests cost 50% less and prompt-cache reads cost 10% of the base input price or less (5% on Opus 5.6 and Sonnet 5.6, 2.5% on Fable 5.2).'
+  source: https://platform.claude.com/docs/en/models/overview
   sourceTitle: 'Claude models overview'
-  date: "2026-11-05"
-  checked: "2026-11-05"
+  date: "2026-12-24"
+  checked: "2026-12-24"
   confidence: primary
   tags: [j4]
 
 - id: openai-lineup-prices
-  claim: 'OpenAI''s current flagship API models are GPT-6 Astra ($10 / $50), GPT-6.1 Sol ($2 / $10), GPT-6.1 Terra ($1 / $5) and GPT-6 Luna ($0.10 / $0.50) per million tokens.'
+  claim: 'OpenAI''s current flagship API models are GPT-6.3 Astra ($8 / $40), GPT-6.2 Sol ($2 / $10), GPT-6.1 Terra ($1 / $5) and GPT-6 Luna ($0.10 / $0.50) per million tokens.'
   source: https://developers.openai.com/api/docs/models
   sourceTitle: 'OpenAI API models page'
-  date: "2026-11-05"
-  checked: "2026-11-05"
+  date: "2026-12-24"
+  checked: "2026-12-24"
   confidence: primary
   tags: [j1, j4]
 
@@ -624,22 +626,23 @@
   tags: [u1]
 
 - id: plan-mode
-  claim: 'In plan mode, Claude reads files and proposes a plan but makes no edits until you approve; you enter it with Shift+Tab or `claude --permission-mode plan`.'
-  source: https://code.claude.com/docs/en/common-workflows
-  sourceTitle: 'Claude Code docs, "Common workflows"'
-  date: "2026-11-05"
-  checked: "2026-11-05"
+  claim: 'In plan mode, Claude explores and writes a plan while its file edits are held until you approve, but a shell command that runs during planning can still change files.'
+  source: https://code.claude.com/docs/en/permission-modes
+  sourceTitle: 'Claude Code docs, "Permission modes"'
+  date: "2026-12-24"
+  checked: "2026-12-24"
   confidence: primary
+  notes: '`claude --permission-mode plan` always works. From v2.1.346, /plan can open a sidebar in fullscreen terminals at least 110 columns wide; the session then keeps its current mode and can edit while planning.'
   tags: [u1]
 
 - id: permission-modes
-  claim: 'Claude Code has six permission modes, from default (only reads run without asking) through acceptEdits, plan, auto and dontAsk to bypassPermissions, which Anthropic says is for isolated containers and VMs only.'
+  claim: 'Claude Code has six permission modes: default (called Manual in the interface), acceptEdits, plan, auto, dontAsk and bypassPermissions. Interactive terminal sessions now start in auto unless a flag or setting says otherwise.'
   source: https://code.claude.com/docs/en/permission-modes
   sourceTitle: 'Claude Code docs, "Permission modes"'
-  date: "2026-11-05"
-  checked: "2026-11-05"
+  date: "2026-12-24"
+  checked: "2026-12-24"
   confidence: primary
-  notes: 'The UI calls `default` "Manual". Shift+Tab cycles default → acceptEdits → plan; dontAsk and bypassPermissions are set by flag.'
+  notes: 'Auto as the starting mode for all plans needs v2.1.283+. `claude -p` still starts in Manual. Labs pass --permission-mode explicitly so they do not depend on this.'
   tags: [u1, u3, j5]
 
 - id: auto-mode-classifier
@@ -809,7 +812,7 @@
   date: "2026-07-27"
   checked: "2026-11-05"
   confidence: primary
-  tags: [u0, j5, p3]
+  tags: [u0, j5, p5]
 
 - id: eu-gpai-and-transparency
   claim: 'EU AI Act obligations for general-purpose AI model providers have applied since August 2, 2025, and the Article 50 transparency duties since August 2, 2026.'
@@ -823,15 +826,15 @@
   tags: [j5]
 
 - id: eu-ai-content-marking-deadline
-  claim: 'Generative AI systems already on the EU market before August 2, 2026 have until December 2, 2026 to meet the Article 50(2) duty to mark AI-generated content, and new Omnibus bans on sexual deepfakes and AI-generated child abuse material apply from the same date.'
+  claim: 'Since December 2, 2026, generative AI systems that were already on the EU market before August 2, 2026 must meet the Article 50(2) duty to mark AI-generated content, and new Omnibus bans on sexual deepfakes and AI-generated child abuse material apply.'
   source: https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/
   sourceTitle: 'Regulation (EU) 2026/1744 text (AI Act Explorer)'
   date: "2026-07-27"
   eventDate: "2026-12-02"
   checked: "2026-11-05"
   confidence: primary
-  notes: 'Art. 111(4) and Art. 113(a) as amended. Exact scope of the new Art. 5 bans was taken from law-firm summaries.'
-  tags: [u0, j5, p3]
+  notes: 'Art. 111(4) and Art. 113(a) as amended. Deadline has passed; no later change to it was found on 2026-12-24, but the text was not reread. Scope of the new Art. 5 bans was taken from law-firm summaries.'
+  tags: [u0, j5, p5]
 
 - id: owasp-llm-top10-2026
   claim: 'OWASP published its 2026 Top 10 for LLM Applications on August 3, 2026, with Excessive Agency rising to number three.'
@@ -845,11 +848,135 @@
   tags: [j5, e3]
 
 - id: colorado-ai-law-replaced
-  claim: 'Colorado repealed and replaced its 2024 AI Act with a narrower, notice-based law on automated decision-making technology (SB 26-189), effective January 1, 2027.'
-  source: https://www.hklaw.com/en/insights/publications/2026/05/colorado-governor-signs-sb-189
-  sourceTitle: 'Holland & Knight, "Colorado Governor Signs SB 189"'
-  date: "2026-05-18"
-  checked: "2026-11-05"
+  claim: 'Colorado''s narrower law on automated decision-making technology (SB 26-189) takes effect January 1, 2027, its rules follow on January 14, and the Attorney General has announced a three-month grace period before enforcement.'
+  source: https://www.privacyworld.blog/2026/12/decisions-decisions-colorado-issues-admt-act-rules/
+  sourceTitle: 'Privacy World, "Decisions, Decisions: Colorado Issues ADMT Act Rules"'
+  date: "2026-12-22"
+  checked: "2026-12-24"
   confidence: secondary
-  notes: 'Law-firm summaries only; bill text and AG rulemaking status not checked.'
+  notes: 'Law-firm summary; statute and rules not read directly. It replaced the 2024 Colorado AI Act.'
+  eventDate: "2027-01-01"
   tags: [j5]
+
+# ---------------------------------------------------------------------------
+# Product management and AI (P1-P5), added 2026-12-24
+# ---------------------------------------------------------------------------
+
+- id: agents-prs-vs-issues-2026
+  claim: 'After adopting AI agents, firms in a study by Chen and Stratton opened 35.7% more pull requests per worker but resolved only 13.7% more issues, a borderline significant change, while time from review submission to merge rose 56.1%.'
+  source: https://fion.ac/jellyfish.pdf
+  sourceTitle: 'Chen and Stratton, job-market paper (December 2026 version)'
+  date: "2026-12-16"
+  checked: "2026-12-24"
+  confidence: primary
+  notes: 'Working paper, not peer reviewed. Press coverage quotes older versions with other numbers.'
+  tags: [j4, e3, p1]
+
+- id: cagan-feature-team-pms
+  claim: 'Marty Cagan argues that AI leaves "less need for feature team product managers", with discovery defined "much more by product sense and judgement".'
+  source: https://www.svpg.com/ai-and-the-future-of-the-product-role/
+  sourceTitle: 'SVPG, "AI and the Future of the Product Role"'
+  date: "2026-11-06"
+  checked: "2026-12-24"
+  confidence: primary
+  notes: 'Opinion. SVPG sells coaching and training.'
+  tags: [p1]
+
+- id: cagan-prototype-as-spec
+  claim: 'Marty Cagan describes the discovery prototype as the primary way to tell engineers what to build, with a PRD supplementing it for things like use cases and non-functional requirements.'
+  source: https://www.svpg.com/build-to-learn-faq/
+  sourceTitle: 'SVPG, "Build to Learn FAQ"'
+  date: "2026-04-27"
+  checked: "2026-12-24"
+  confidence: primary
+  notes: 'Opinion.'
+  tags: [p3, p4]
+
+- id: torres-tested-own-transcripts
+  claim: 'Teresa Torres found that an AI interview coach did well on their own transcripts, which matched the format it expected, and needed student interviews to test it properly.'
+  source: https://www.producttalk.org/ai-evals/
+  sourceTitle: 'Product Talk, "AI Evals"'
+  date: "2026-09-02"
+  checked: "2026-12-24"
+  confidence: primary
+  notes: 'Torres sells courses and partners with Vistaly.'
+  tags: [p1, p5]
+
+- id: torres-synthetic-users
+  claim: 'Teresa Torres argues that interviews with synthetic customers produce generalizations and made-up specifics instead of what real customers need.'
+  source: https://www.producttalk.org/generative-ai-discovery/
+  sourceTitle: 'Product Talk, on generative AI and discovery'
+  date: "2024-06-19"
+  checked: "2026-12-24"
+  confidence: primary
+  notes: 'Older opinion. In December 2025 Torres became more open to AI-assisted synthesis of real interviews.'
+  tags: [p2]
+
+- id: husain-shankar-error-analysis
+  claim: 'Hamel Husain and Shreya Shankar advise starting with error analysis, manually reviewing 20 to 50 outputs after each significant change, and annotating at least 30 traces yourself before looking at suggestions from an agent.'
+  source: https://hamel.dev/blog/posts/evals-faq/
+  sourceTitle: 'Husain and Shankar, AI evals FAQ'
+  date: "2026-09-18"
+  checked: "2026-12-24"
+  confidence: primary
+  notes: 'Both teach a paid course; Husain also works at OpenAI (hamel.dev, checked 2026-12-24).'
+  tags: [j2, p5]
+
+- id: anthropic-activity-overstates-productivity
+  claim: 'The Anthropic Institute says the volume of messages and new code "almost certainly overstates how much more productive agents are."'
+  source: https://www.anthropic.com/institute/scaling-agents
+  sourceTitle: 'Anthropic Institute, on scaling agents'
+  date: "2026-12-15"
+  checked: "2026-12-24"
+  confidence: primary
+  tags: [j4, e3, p1]
+
+- id: anthropic-review-attention
+  claim: 'Anthropic economists report that the difficulty of reviewing AI outputs "came up again and again, as their volume swamped scarce human attention."'
+  source: https://www.anthropic.com/research/working-with-ai
+  sourceTitle: 'Anthropic, "Working with AI"'
+  date: "2026-11-23"
+  checked: "2026-12-24"
+  confidence: primary
+  tags: [l1, e3, p1]
+
+- id: together-agent-credential-leak
+  claim: 'Together AI disclosed that an AI coding agent committed a credential to a public repository, and an outsider used it to download stored customer prompt samples before the commit was reverted.'
+  source: https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026
+  sourceTitle: 'Together AI security notice'
+  date: "2026-11-21"
+  checked: "2026-12-24"
+  confidence: primary
+  notes: 'Exact publication date taken from secondary coverage.'
+  tags: [e3, j5]
+
+# ---------------------------------------------------------------------------
+# November-December 2026 events, added 2026-12-24
+# ---------------------------------------------------------------------------
+
+- id: fable-5-2-release
+  claim: 'Anthropic released Claude Fable 5.2 on November 9, 2026 at $8 / $40 per million tokens, 20% below Fable 5.1, and kept its less restricted twin, Mythos 5.2, for verified organizations.'
+  source: https://www.anthropic.com/claude-fable-and-mythos-5-2
+  sourceTitle: 'Anthropic, "Introducing Claude Fable 5.2 and Claude Mythos 5.2"'
+  date: "2026-11-09"
+  checked: "2026-12-24"
+  confidence: primary
+  tags: [u0, j1, j2]
+
+- id: gpt-6-3-astra-release
+  claim: 'OpenAI made GPT-6.3 Astra available in its API on December 11, 2026, at $8 / $40 per million tokens.'
+  source: https://developers.openai.com/api/docs/changelog
+  sourceTitle: 'OpenAI API changelog'
+  date: "2026-12-11"
+  checked: "2026-12-24"
+  confidence: primary
+  tags: [u0, j1, j2]
+
+- id: opus-5-6-release
+  claim: 'Anthropic released Claude Opus 5.6 and Sonnet 5.6 on December 21, 2026, at the same prices as the models they replace.'
+  source: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+  sourceTitle: 'Anthropic, "Claude Opus 5.6 and Sonnet 5.6"'
+  date: "2026-12-21"
+  checked: "2026-12-24"
+  confidence: primary
+  tags: [u0, j1, j2]

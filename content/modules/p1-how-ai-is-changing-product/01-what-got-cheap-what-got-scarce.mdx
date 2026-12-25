@@ -1,0 +1,159 @@
+<Step>
+
+## The situation
+
+Monday one-to-one. Gwen has the quarterly numbers open. "Your team ships twice as much with AI," she says. "Drafts in an hour, prototypes in an afternoon. So why does activation look exactly like it did in August?"
+
+You have the usage chart in front of you and no good answer. The team has been busy. The pull request list proves it.
+
+<Predict
+  id="p1-1.predict-flat"
+  question="The team produces far more than it did six months ago, and outcomes are flat. What's the most likely place to look first?"
+  options={[
+    "The tools. A stronger model would turn output into results",
+    "The people. Some of the team hasn't adopted AI yet",
+    "What gets chosen and checked before and after the output exists",
+    "The metric. Activation can't move within a quarter",
+  ]}
+  explain="Any of these can be true on a given team, so check. But faster production does nothing for the steps around it. If you were unsure what to build before, you can now build the wrong thing sooner, and someone still has to read all of it."
+/>
+
+</Step>
+
+<Step>
+
+## Cheap and scarce
+
+Four things got much cheaper for a PM and the team around them:
+
+- **Drafts.** A spec, a launch email, a status update.
+- **Prototypes.** Something clickable to put in front of a customer.
+- **Code.** Small changes that used to wait for a sprint.
+- **Synthesis.** A first pass over 200 tickets.
+
+Four things did not, and they now set the pace:
+
+- **Deciding what's worth building.** An <Term id="agent">agent</Term> will build whatever you point it at.
+- **Judging quality.** Knowing that a plausible draft is wrong takes the same knowledge it always did.
+- **Review attention.** Every draft and change lands on a person who has to read it.
+- **Direct customer contact.** A conversation with a clinic manager takes as long as it ever did.
+
+When one step gets fast, the queue forms at the next one. For engineering that queue is often called the <Term id="review-bottleneck">review bottleneck</Term>. Product work has its own version: more options, more drafts, and the same few hours to choose between them.
+
+</Step>
+
+<Step>
+
+## What the evidence can show
+
+Here are four things you could quote to Gwen, and how far each one goes.
+
+| Source | What it says | What it can't show |
+|---|---|---|
+| [Chen and Stratton, December 2026 working paper](https://fion.ac/jellyfish.pdf) | Across several hundred firms, after adopting AI agents, pull requests opened per worker rose 35.7%, issues resolved rose 13.7% (borderline significant), and time from review submission to merge rose 56.1%. "Code review becomes the bottleneck." | Anything about customer outcomes or PM work. It's a working paper, so treat it as early |
+| [Cagan, November 2026](https://www.svpg.com/ai-and-the-future-of-the-product-role/) | "There is less need for feature team product managers", and discovery work is defined "much more by product sense and judgement" | It's an informed opinion, with no measurement behind the sentence. Cagan's firm sells coaching and training to product organizations |
+| [Anthropic Institute, December 2026](https://www.anthropic.com/institute/scaling-agents) | The volume of messages and new code "almost certainly overstates how much more productive agents are" | How much it overstates, or anything about your team. Anthropic sells the agents |
+| [Anthropic Economics, November 2026](https://www.anthropic.com/research/working-with-ai) | Difficulty reviewing AI output "came up again and again, as their volume swamped scarce human attention" | How common that is, or what it costs. Same seller |
+
+Read the first row carefully. Activity rose much more than resolved issues did, and the wait at review grew. That fits what Gwen is seeing, and it doesn't prove that's what is happening at Larkspur. To know, look at your own queue: how long changes wait, what shipped, and whether anyone chose it for a reason you'd repeat.
+
+</Step>
+
+<Step>
+
+## Rework your week
+
+This is your calendar from last week, the 16 hours you had any say over. Before you continue, copy it somewhere and fill in the last column: **keep** (you do it), **hand over** (an agent does it, you check), or **drop**. Write where the freed hours go.
+
+| # | Block | Hours | Keep, hand over or drop? |
+|---|---|---|---|
+| A | One customer call (Harbor Physio) | 1 | |
+| B | Reading and tagging the week's feedback | 3 | |
+| C | Writing the PRD for self-serve rescheduling | 5 | |
+| D | Weekly status update to Gwen and Priya | 1.5 | |
+| E | Scanning competitors' release notes | 2 | |
+| F | Friday meeting where each person reads out status | 1 | |
+| G | Choosing next quarter's bets with Priya and Marcus | 1.5 | |
+| H | Trying the team's builds before they reach customers | 1 | |
+
+</Step>
+
+<Step>
+
+## One reasoned version
+
+| # | Call | Hours now | Why |
+|---|---|---|---|
+| A | **Keep, and grow** | 4 | Nobody can do this for you, and it's where new facts come from |
+| B | **Hand over** | 1 | The agent tags. You read a sample and every item it was unsure about |
+| C | **Hand over the draft** | 3 | You still decide the problem, the scope and what counts as done |
+| D | **Hand over the draft** | 0.5 | Easy to check, since you know what happened. Read it before it goes |
+| E | **Hand over** | 0.5 | A miss is cheap. Ask for links, and open the ones that matter |
+| F | **Drop** | 0 | The written update already says it |
+| G | **Keep, and grow** | 3 | Now that building is cheaper, a wrong bet gets built faster |
+| H | **Keep, and grow** | 4 | More output means more to judge. This is where "looks done" gets caught |
+
+It still adds to 16. Your version can differ. Someone whose team already talks to customers daily might put the hours into review instead. What's worth arguing about is a plan that saves eight hours on B to E and then fills them with more documents.
+
+A second test for your own table: which blocks would a stranger with your tools do just as well? Those are the ones to hand over. The ones left are your job.
+
+<Callout title="Handing over costs time too" kind="note">
+Rows B to E still take five hours. Briefing and checking are work. If you count a handed-over task as free, you'll plan a week that can't happen.
+</Callout>
+
+</Step>
+
+<Step>
+
+<Check
+  id="p1-1.check-queue"
+  objective="p1.shift"
+  question="Your team now produces three spec drafts in the time one used to take. Raj says engineering is waiting on product more than before. What's the best explanation to test first?"
+  options={[
+    "The drafts are cheap, but the decisions and reviews they need haven't sped up",
+    "The drafts are lower quality because an agent wrote them",
+    "Engineering has slowed down since adopting agents",
+    "Three drafts is still too few, so generate more",
+  ]}
+  answer={0}
+  why={{
+    1: "Possible, and worth reading a few to see. But even good drafts wait for someone to pick one and stand behind it.",
+    2: "Raj says they're waiting on you. Check that before assuming the delay is on their side.",
+    3: "More drafts add to the pile that needs a decision.",
+  }}
+  explain="Look for the step that didn't get faster. Here it's likely choosing and approving, which is attention from a small number of people, you included."
+/>
+
+<Check
+  id="p1-1.check-evidence"
+  objective="p1.shift"
+  question="Gwen asks whether the Chen and Stratton paper shows that AI doesn't improve business outcomes. What do you say?"
+  options={[
+    "Yes. Review time went up 56.1%, so outcomes must suffer",
+    "No. It shows AI makes teams 35.7% more productive",
+    "It can't say either way. It measures engineering activity and flow, and it's a working paper",
+    "It's worthless because it hasn't been peer reviewed",
+  ]}
+  answer={2}
+  why={{
+    0: "A slower review step is a real cost, but the paper didn't measure business outcomes, so the conclusion doesn't follow.",
+    1: "That's the rise in pull requests opened. Opening more is activity, and issues resolved rose by much less.",
+    3: "Early evidence is still evidence. Quote it with its status and its limits.",
+  }}
+  explain="Say what was measured: pull requests opened, issues resolved and time to merge. Outcomes for customers weren't in it. Then go and look at your own."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="Take this with you" kind="key">
+- Drafts, prototypes, code and first-pass synthesis got **cheap**.
+- Choosing, judging, **review attention** and customer contact did not. Work queues there.
+- When you quote a number, say **what it measured** and who is selling what.
+- Put freed hours into the scarce things on purpose, or more documents will take them.
+</Callout>
+
+**Try it this week:** mark last week's calendar keep, hand over or drop. Move one hour to a customer, and put it on the calendar now.
+
+</Step>

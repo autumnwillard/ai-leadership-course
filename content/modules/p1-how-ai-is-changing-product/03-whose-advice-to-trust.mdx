@@ -1,0 +1,158 @@
+<Step>
+
+## The situation
+
+Sunday evening. Your feed says PMs must learn to code, that PMs are finished, that synthetic users replace interviews, and that evals are the only skill that matters. Priya has asked you to recommend two or three voices for the team to follow.
+
+You could pick the ones with the biggest audiences. You'd like to be able to defend the list.
+
+<Predict
+  id="p1-3.predict-conflict"
+  question="An author sells a course on the subject they're writing about. What should that do to your reading of a specific claim?"
+  options={[
+    "Discard it. It's marketing",
+    "Nothing. Good ideas stand on their own",
+    "Give it less weight on its own, and check it where you can",
+    "Trust it more, since they've studied it enough to teach it",
+  ]}
+  explain="A conflict of interest is a reason to check, and it doesn't make the claim false. Most people who know a subject well earn money from it somehow. If you discard them all, you're left with people who have nothing to do with the work."
+/>
+
+</Step>
+
+<Step>
+
+## Five questions
+
+Ask these about a claim and the person making it.
+
+1. **Do they do the work?** Have they built, shipped or studied the thing, or are they commenting on it?
+2. **Can you check it?** Is there a method, data or a step you could try yourself?
+3. **What do they sell?** A course, coaching, a tool, the model itself.
+4. **How old is it?** AI advice goes stale fast. Find the date before you quote it.
+5. **Do they show failures?** Someone who tells you what went wrong has usually tried it.
+
+No answer disqualifies a source by itself. Together they set how much weight you give it, and how hard you check before you act.
+
+A specific claim you can test this week is worth more than a confident general one. "Review 20 to 50 outputs by hand after a big change" can be tried. "AI changes everything for PMs" can't.
+
+</Step>
+
+<Step>
+
+## Apply it
+
+Read the first four columns. Before the next step, give each row a verdict: follow, read with care, or use for one thing only.
+
+| Source | What you'd get | Do the work, and can you check it? | What they sell | Date |
+|---|---|---|---|---|
+| Teresa Torres, [on AI evals](https://www.producttalk.org/ai-evals/) | How they tested an AI interview coach they built, including where the first test misled them | Yes. They built it, and you can copy the approach | Courses, and a partnership with Vistaly, a discovery tool company | Sep 2026 |
+| Hamel Husain and Shreya Shankar, [evals FAQ](https://hamel.dev/blog/posts/evals-faq/) | Concrete practice: read your outputs before building <Term id="eval">eval</Term> tooling | Specific enough to try on your own data | Both teach a paid course. Husain also works at OpenAI | Sep 2026 |
+| Marty Cagan, [on the product role](https://www.svpg.com/ai-and-the-future-of-the-product-role/) | A view of where the role is heading | Mostly opinion. Hard to test this quarter | Coaching and training for product organizations | Nov 2026 |
+| Anthropic, [on agent productivity](https://www.anthropic.com/institute/scaling-agents) | A vendor saying message and code volume "almost certainly overstates" productivity gains | Read the method before quoting any figure | The agents themselves | Dec 2026 |
+
+</Step>
+
+<Step>
+
+## One set of verdicts
+
+**Torres: the first follow for product discovery.** They describe a specific failure: their coach did well on their own transcripts, which were "in exactly the format and style that the Coach expected", so they needed real student interviews and released a beta to get them. That's someone doing the work and showing where it fooled them. Discount anything that favors their courses or their partner's tool.
+
+**Husain and Shankar: follow for evals.** The advice is concrete: start by reading errors, annotate at least 30 traces yourself before looking at an agent's suggestions, and use pass or fail. You can try all of it without paying them.
+
+**Cagan: read for the question, not the answer.** A claim that there's less need for feature team PMs is worth thinking about. It's an argument, and nobody can measure your role from it.
+
+**Anthropic and other vendors: use for how their product behaves, and check claims about its value.** This particular statement cuts against the seller's interest, which is a reason to take it a bit more seriously. It still tells you nothing about your team.
+
+<Callout title="Lower weight, same truth value" kind="note">
+A vendor saying their tool cut review time might be right. You just can't settle it from their page. Look for someone with no stake who measured it, or run a small trial of your own.
+</Callout>
+
+</Step>
+
+<Step>
+
+## Dates, and people changing their minds
+
+In June 2024, [Torres wrote against synthetic customers](https://www.producttalk.org/generative-ai-discovery/): interviews with them give generalizations and made-up specifics, "a nice summary of pretend people". In December 2025, [Torres and Petra Wille](https://www.producttalk.org/customer-interview-analysis-all-things-product-podcast-with-teresa-torres-petra-wille/) said that, having pushed back on AI for interview synthesis, they now see a use for it, if your interviews and interviewing skills are already solid.
+
+Those are two different questions. The later piece moves on synthesis and doesn't say the view on synthetic customers changed. Someone quoting only the older caution about synthesis would be out of date, and someone quoting the newer piece as "Torres now endorses AI research" would be wrong.
+
+An author who updates in public is a good sign. So write down the date next to any claim you pass on, with its conditions. "If your interviewing is already solid" is part of the advice.
+
+</Step>
+
+<Step>
+
+<Check
+  id="p1-3.check-vendor"
+  objective="p1.sources"
+  question="A vendor's case study says their triage agent saved a support team 12 hours a week. Priya wants it in the planning deck. What's the right move?"
+  options={[
+    "Label it as the vendor's claim about one team, and size it with a small trial of your own",
+    "Leave it out because vendors can't be trusted",
+    "Include it as evidence of what you'll save",
+    "Include it if the vendor's product is well known",
+  ]}
+  answer={0}
+  why={{
+    1: "It may well be true for that team. Dropping it loses a useful lead about where to look.",
+    2: "One team picked by the seller isn't a forecast for yours.",
+    3: "Reputation doesn't turn a selected example into a measurement of your work.",
+  }}
+  explain="Keep the claim, keep its label, and get your own number before anyone plans headcount around it."
+/>
+
+<Check
+  id="p1-3.check-date"
+  objective="p1.sources"
+  question="A colleague shares an article from mid 2024 saying AI can't help with any part of customer research. What do you do first?"
+  options={[
+    "Reject it. Anything that old about AI is wrong",
+    "Accept it. The limits of research don't change",
+    "Look for whether the author has said more since, and which parts of the claim have moved",
+    "Ask an agent whether it's still true",
+  ]}
+  answer={2}
+  why={{
+    0: "Some old cautions have held up. Age tells you to check, not what you'll find.",
+    1: "Some parts may hold and others may not. Treating the whole thing as settled misses that.",
+    3: "The agent's answer has no better standing than the article unless it points you to sources you read.",
+  }}
+  explain="Split the claim into parts and find the newest statement on each. Authors often move on one part and hold on another."
+/>
+
+<Check
+  id="p1-3.check-failure"
+  objective="p1.sources"
+  question="Which of these should raise your confidence in a practitioner the most?"
+  options={[
+    "They have a large audience",
+    "They describe a test that looked good and turned out to be misleading, and what they changed",
+    "They use precise-sounding percentages",
+    "They have nothing to sell",
+  ]}
+  answer={1}
+  why={{
+    0: "Audience shows reach. Confident wrong advice travels well.",
+    2: "A precise number with no method is harder to check and easier to believe.",
+    3: "It removes one pull on the advice, and someone with nothing to sell may also never have done the work.",
+  }}
+  explain="A reported failure with its cause is hard to invent well and useful to you. It shows they looked at results closely enough to be surprised."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="Take this with you" kind="key">
+- Ask: **do they do the work, can I check it, what do they sell, how old is it, do they show failures?**
+- A conflict of interest **lowers weight**. It doesn't make a claim false.
+- Quote claims with their **date and conditions**.
+- Prefer advice you can **try this week** over predictions about your whole role.
+</Callout>
+
+**Try it this week:** take the last AI claim you repeated to someone and run the five questions on it. If you'd say it differently now, tell them.
+
+</Step>

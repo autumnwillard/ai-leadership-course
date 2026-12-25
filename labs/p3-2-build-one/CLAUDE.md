@@ -1,0 +1,10 @@
+# Lab P3.2: Build one
+
+This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
+
+- "Larkspur" is a B2B scheduling app used by clinics, salons, law firms and tutors.
+- `question.md` holds the one question this prototype has to answer.
+- `customer-notes.md` is raw evidence. Notes can disagree with each other, and not everything in them is in scope.
+- `sample-appointments.json` is made-up sample data.
+- The prototype is a throwaway: a single self-contained `prototype.html` with no network requests, no dependencies and no build step.
+- Only read and write files inside this folder.

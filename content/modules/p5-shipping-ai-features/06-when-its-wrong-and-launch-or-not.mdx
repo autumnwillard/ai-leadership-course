@@ -1,0 +1,172 @@
+<Step>
+
+## The situation
+
+The beta has run for three weeks with a handful of customers, Northwind Dental and Harbor Physio among them. Gwen wants a launch decision on Friday.
+
+Raj's summary says 86% of reviewed answers passed. Jordan says ship it. Sam says one beta customer nearly cancelled a day of appointments on its advice.
+
+<Predict
+  id="p5-6.predict-number"
+  question="What do you most need before deciding?"
+  options={[
+    "The same 86% measured over three more weeks",
+    "Pass rates by type of question, and what the worst failures did",
+    "A comparison with a competitor's assistant",
+    "Customer satisfaction scores for the beta",
+  ]}
+  explain="One overall rate blends safe questions with risky ones. You can't ship an average. You can ship, or hold back, a particular kind of question, so you need the results cut that way and the severe cases in front of you."
+/>
+
+</Step>
+
+<Step>
+
+## Design for the wrong answer
+
+It will be wrong sometimes. Decide what happens then, before launch.
+
+- **Show the source.** Each answer links the help article it used, so the customer can check. An answer with no article is a warning sign.
+- **Say "I don't know."** When the help center doesn't cover it, say so. Write that into the eval, or the assistant will be pushed toward guessing.
+- **Undo.** Any change it makes can be reversed from the same place (P5.1).
+- **Hand off to a person** with the conversation attached, so nobody repeats themselves. Offer it when the customer asks, when the assistant doesn't know, and on a second try at the same problem.
+
+Also check that Sam's team can take the handoffs. A handoff into an unwatched queue is a dead end with a friendly message.
+
+EU law has duties to tell people they're dealing with AI and to mark AI-generated content. Ask Legal what applies to you. J5 covers this.
+
+</Step>
+
+<Step>
+
+## Beta results
+
+The reason for a beta is real input. Torres found that an AI coach which did well on its builders' own transcripts [needed a released beta to get real ones](https://www.producttalk.org/ai-evals/). (Torres sells courses and partners with a discovery tool company.) Your team asks tidy questions. Customers don't.
+
+Before the beta, the team agreed a bar: each question type passes at least 90% of reviewed answers, with no severe failure. Severe means following the answer could cause harm that can't be undone. All numbers are invented.
+
+| Question type | Reviewed | Passed | Pass rate | Severe | Worst failure |
+| --- | --- | --- | --- | --- | --- |
+| General how-to | 60 | 57 | 95% | 0 | Skipped a step |
+| Suggested setting changes | 20 | 18 | 90% | 0 | Suggested the wrong setting; the customer declined |
+| Depends on plan or calendar | 40 | 30 | 75% | 2 | Told Exchange 2016 users sync was fixed |
+| Cancel, message or data | 10 | 7 | 70% | 1 | Said clients wouldn't be notified |
+| **All** | **130** | **112** | **86%** | **3** | |
+
+Ship, ship narrower, or hold? Decide before the next step.
+
+</Step>
+
+<Step>
+
+## Ship narrower
+
+Ship how-to answers and suggested setting changes. Send plan, calendar, cancellation, messaging and data questions to the help article and a person, until they clear the bar.
+
+Three cautions make this real:
+
+- **Something has to recognize the type.** A router that sends a cancellation question down the how-to path brings the failure back. Test it like any other part.
+- **Narrow by what it can do.** Don't rely on an instruction to avoid those topics.
+- **The samples are small.** Suggested settings sit exactly on the bar with 20 reviewed. One more failure would have been 85%. Keep reading them.
+
+Holding everything is defensible if the router can't be trusted. Shipping everything isn't: two types missed a bar you set yourselves, and moving it now means it was never a bar.
+
+<Check
+  id="p5-6.check-narrow"
+  objective="p5.launch"
+  question="Jordan argues: 'It passed 86% overall. Lower the bar to 85% and ship it all.' What's the best reply?"
+  options={[
+    "85% is too low for any AI feature",
+    "Agreed, since the difference from 90% is small",
+    "We should hold everything until all types reach 95%",
+    "Two types are at 75% and 70% with severe failures. Ship the two that met the bar",
+  ]}
+  answer={3}
+  why={{
+    0: "No single number is right for every feature. What matters is what the failures do.",
+    1: "The overall figure is held up by easy questions. The risky types are far below it.",
+    2: "That delays the parts that work, and raises the bar after the fact just as Jordan is lowering it.",
+  }}
+  explain="Argue from the slices and the severe cases. Narrowing gets value out now without exposing customers to the parts that failed."
+/>
+
+</Step>
+
+<Step>
+
+## Agree the rollback before launch
+
+A **rollback trigger** is a condition, written down in advance, that turns the feature off or back without a debate. Name who can pull it, and check that the switch works.
+
+For the assistant:
+
+- Any confirmed case where its answer led a customer to cancel, send or expose something they didn't mean to: that question type goes off the same day.
+- A weekly review of 40 answers below 90%: back to beta.
+
+In week one, watch:
+
+- **The answers.** Read 20 to 50 real ones yourself.
+- **Handoffs and repeats:** how often people ask for a person, or ask again in new words.
+- **Out-of-scope questions** that reached the assistant anyway.
+- **Cost per account,** especially the top ten.
+
+Thumbs-down counts help you find cases. A quiet week proves little, since many people who get a wrong answer don't rate it.
+
+<Check
+  id="p5-6.check-trigger"
+  objective="p5.launch"
+  question="Which is a usable rollback trigger?"
+  options={[
+    "We'll pull it if the team comes to feel that answer quality is slipping below what customers should get",
+    "One answer causing an unintended client message turns that type off that day. You decide",
+    "We'll review the numbers at the end of the quarter",
+    "We'll pull it if customers are unhappy",
+  ]}
+  answer={1}
+  why={{
+    0: "'Comes to feel' starts an argument at the worst moment, with people who want it to stay on.",
+    2: "That's a review date. It gives no condition, and harm can pile up for three months.",
+    3: "Unhappy how, how many, measured where? Nobody can tell whether it has fired.",
+  }}
+  explain="A trigger names the event, the action, the timing and the owner. Anyone can tell whether it has happened."
+/>
+
+</Step>
+
+<Step>
+
+## The one-pager
+
+This is the module's artifact. Fill it for a feature of yours, and attach the eval: the cases, the criteria and the latest results.
+
+<Prompt
+  label="AI feature one-pager"
+  text={`AI FEATURE ONE-PAGER: [name]
+
+User problem: [who, what they're trying to do, evidence they need it]
+Autonomy level: [each action: suggest / draft / act with undo / act and report; how the limit is enforced]
+Pass/fail checks: [list; mark each "code" or "judgment"; who settles disputes]
+Eval results: [cases, date, pass rate by type, severe failures, grader's missed failures]
+Failure design: [source shown, "I don't know", undo, handoff to a person]
+Cost ceiling: [cost per use, per-account limit, what the user sees at the limit]
+Rollback trigger: [condition, action, how fast]
+Owner: [one name]
+
+Attached: eval cases, criteria, latest results
+Ask Legal: [AI disclosure and content marking]`}
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="Take this with you" kind="key">
+- Decide **what happens when it's wrong** before you ship.
+- Read results **by question type,** with the severe cases listed. **Ship narrower** is often the best call.
+- Set the bar and the **rollback trigger** in advance, with an owner.
+- After launch, keep reading answers.
+</Callout>
+
+**Try it this week:** write the rollback trigger for one AI feature that's already live. If you can't, take that to its owner.
+
+</Step>

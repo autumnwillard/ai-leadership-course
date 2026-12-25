@@ -1,14 +1,14 @@
 # Performance analysis: why the course app feels slow locally
 
-Measured 2026-11-05 on the user's machine (22 cores, 30 GB RAM, Linux), Next.js 16.4.5 (Turbopack, `cacheComponents` and `partialPrefetching` on), React 19.3. Measurements came from the user's running `next dev` on :3000 (read-only), a fresh `next dev` in an agent worktree (:3461), and `next build` + `next start` in the same worktree (:3462). The worktree used a copy of `data/course.db`: 18 cards, 1 attempt and 1 lesson-progress row. All instrumentation was temporary and has been removed. This document is the only change.
+Measured 2026-11-05 on a development machine (22 cores, 30 GB RAM, Linux), Next.js 16.4.5 (Turbopack, `cacheComponents` and `partialPrefetching` on), React 19.3. Measurements came from the developer's running `next dev` on :3000 (read-only), a fresh `next dev` in an agent worktree (:3461), and `next build` + `next start` in the same worktree (:3462). The worktree used a copy of `data/course.db`: 18 cards, 1 attempt and 1 lesson-progress row. All instrumentation was temporary and has been removed. This document is the only change.
 
 ## TL;DR
 
 1. **Most of the slowness comes from dev mode, not from the app's data work.** Warm pages take 0.7–4.7 s in `next dev` and 0.2–0.6 s in `next start`. CPU profiles show that dev time goes mostly to React's dev-only debug machinery, which captures owner stacks and source-maps call sites for every server-rendered element. The cost grows with element count. The fix for daily use is to run a production build (`npm run serve`, below). That makes pages 5–10× faster.
 2. **`/map` and `/glossary` render far more server elements than they need.** `/map` renders every lesson list twice (a Suspense fallback plus the real list) and sends 17 identical DB queries per request. A 10-line experiment cut `/map` in dev from 4.5 s to 2.6 s and its HTML from 346 KB to 200 KB.
-3. **Turbopack in the main repo watches `.claude/worktrees/**`.** Each `npm ci` in an agent worktree (about 870 MB) stalls the user's dev server with "waiting for the filesystem to settle" for up to 31.5 s. The log has 90 of these messages. The server holds 2.4 GB RSS (4.0 GB peak), against 1.2 GB for a fresh server, and keeps a 275 MB dev cache that needed a 27.8 s compaction. This is what makes cold compiles and HMR slow while agents are working.
+3. **Turbopack in the main repo watches `.claude/worktrees/**`.** Each `npm ci` in an agent worktree (about 870 MB) stalls the developer's dev server with "waiting for the filesystem to settle" for up to 31.5 s. The log has 90 of these messages. The server holds 2.4 GB RSS (4.0 GB peak), against 1.2 GB for a fresh server, and keeps a 275 MB dev cache that needed a 27.8 s compaction. This is what makes cold compiles and HMR slow while agents are working.
 4. **Some per-request work is duplicated.** `syncCards` runs 2–4 times per page (header plus page), and the dashboard calls `getReviewSummary` twice. The cost in prod is real but small: 27–50 ms per call.
-5. **Machine contention is a minor factor.** Requests are CPU-bound inside the Next process (CPU time per request ≥ wall time). A fresh dev server on the same busy machine matched the user's warm timings. With no agents running, warm latency would barely change. What would disappear is the compile and HMR stalls.
+5. **Machine contention is a minor factor.** Requests are CPU-bound inside the Next process (CPU time per request ≥ wall time). A fresh dev server on the same busy machine matched the developer's warm timings. With no agents running, warm latency would barely change. What would disappear is the compile and HMR stalls.
 
 ## 1. Measurements
 
@@ -16,7 +16,7 @@ Measured 2026-11-05 on the user's machine (22 cores, 30 GB RAM, Linux), Next.js 
 
 Runs 2–5 are warm. "Cold" is the first hit after server start.
 
-| Route | User's dev :3000 (warm, 2.5 h old) | Fresh dev :3461 cold | Fresh dev :3461 warm | Prod :3462 cold | Prod :3462 warm |
+| Route | Existing dev :3000 (warm, 2.5 h old) | Fresh dev :3461 cold | Fresh dev :3461 warm | Prod :3462 cold | Prod :3462 warm |
 |---|---|---|---|---|---|
 | `/` | 1 800–3 600 | 30 600 (compile) | 1 600–1 650 | 6 000 | 320–390 |
 | `/map` | 4 400–4 650 | 8 000 | 4 300–4 950 | 700 | 370–670 |
@@ -161,7 +161,7 @@ Fonts are fine. All four families are variable, each `@font-face` is split by `u
 | `.claude/worktrees` | 875 MB. `agent-ae453e65e16c98669` (873 MB including its own 194 MB `.next`) is **not** listed by `git worktree list`, so it is an orphan folder once its agent finishes. |
 | Other leftovers | `test-results/` 36 KB, `tsconfig.tsbuildinfo` 268 KB. Both are negligible. |
 
-From the user's dev log (`.next/dev/logs/next-development.log`):
+From the developer's dev log (`.next/dev/logs/next-development.log`):
 
 - 90 "Turbopack has seen frequent file updates and is waiting for the filesystem to settle" messages. Every one names a path under `.claude/worktrees/<agent>/node_modules/…` or `.claude/worktrees/<agent>/data/test.db-journal`.
 - Individual waits run up to 31.5 s (back-off steps of 0.5/1.5/3.5/7.5/15.5/31.5 s), typically 16–35 s per `npm ci` in a new worktree.
@@ -169,7 +169,7 @@ From the user's dev log (`.next/dev/logs/next-development.log`):
 - One "Finished filesystem cache database compaction in 27.8s".
 - Spurious "✓ Compiled in 2.6–6.7 s" rebuilds happened when nothing in the main repo had changed.
 
-Tailwind does **not** scan worktrees. A probe class written into a worktree file never appeared in the user's CSS, because Tailwind v4's auto-detection honours `.gitignore`, which lists `/.claude/worktrees/`.
+Tailwind does **not** scan worktrees. A probe class written into a worktree file never appeared in the developer's CSS, because Tailwind v4's auto-detection honours `.gitignore`, which lists `/.claude/worktrees/`.
 
 ## 2. Root causes, ranked by impact
 
@@ -181,7 +181,7 @@ Tailwind does **not** scan worktrees. A probe class written into a worktree file
 | 4 | **Redundant per-request DB and sync work.** `syncCards` runs inside `getReviewSummary` (header, every page) and again in `getReviewQueue`/`getReviewSummary` on `/` and `/review`, so 2–4× per request. These run concurrently, so two can try to insert the same new cards; `onConflictDoNothing` hides that. | Prod: 27–50 ms per call, 100–380 ms summed SQL per request. Dev: 3× everything. | Every page, both modes (small in prod) |
 | 5 | **zod in the lesson client bundle** (via `scenario-player` → `lib/scenarios`). | +140 KB raw / +41 KB gzip on every lesson page. | Lesson page load and hydration |
 | 6 | **Dev cold compile of lessons.** `import(\`@/content/modules/${m.id}/${slug}.mdx\`)` makes Turbopack compile every lesson MDX file into one context on the first lesson hit, and `generateStaticParams` runs in a fresh worker in dev. | First lesson request 10.5 s, including 7.2 s in `generate-params`. Later ones sometimes pay 130–190 ms for `generate-params` plus a 700 ms `getCourse` miss in the worker. | First lesson view after each dev restart |
-| 7 | **Machine contention.** | Load 3–10 on 22 cores, CPU/wall ≥ 1, and a fresh dev server on the busy machine matched the user's warm numbers. | Small for warm requests. It adds to compile time and to `next build`'s 60 s TypeScript step. |
+| 7 | **Machine contention.** | Load 3–10 on 22 cores, CPU/wall ≥ 1, and a fresh dev server on the busy machine matched the developer's warm numbers. | Small for warm requests. It adds to compile time and to `next build`'s 60 s TypeScript step. |
 
 ### Contention against app code
 
@@ -198,7 +198,7 @@ Most of the slowness the user sees on warm pages is dev mode combined with page 
 | P | Fix | Expected gain | Effort | Risk | Files |
 |---|---|---|---|---|---|
 | **P0** | **Use a production server for daily learning.** Add `"serve": "next build && next start -p 3000"` (and optionally `"start:prod": "next start -p 3000"` to skip rebuilding when nothing changed). Mention it in README "Running". Keep `npm run dev` for authoring. | 5–10× faster pages (e.g. `/map` 4.5 s → 0.4–0.6 s, lessons 2 s → 0.25 s), LCP 3–8 s → 0.6–1.7 s, RSS 2.4 GB → 0.24 GB, and no watcher at all. | S | Low. Content edits need a rebuild (~2 min, mostly `tsc`; `next build` could skip type checks via `typescript.ignoreBuildErrors` only for this script, but leave it). | `package.json`, `README.md` |
-| **P0** | **Move agent worktrees out of the repo directory**, e.g. `~/repos/ai-leadership-course.worktrees/<agent>`, via the coordinator's worktree setup or Claude Code worktree settings/hooks. Turbopack cannot be told to ignore a subfolder. If moving them is impossible, stop running `npm ci` in worktrees while the user's dev server runs (for example, hard-link or copy `node_modules` from the main repo). | Removes all settle stalls and spurious recompiles. Dev RSS roughly halves. | S–M | Low. CLAUDE.md "Parallel agents" text and any scripts that assume `.claude/worktrees/` need updating. | coordinator config, `CLAUDE.md`, `.gitignore` (keep the entry) |
+| **P0** | **Move agent worktrees out of the repo directory**, e.g. `~/repos/ai-leadership-course.worktrees/<agent>`, via the coordinator's worktree setup or Claude Code worktree settings/hooks. Turbopack cannot be told to ignore a subfolder. If moving them is impossible, stop running `npm ci` in worktrees while the developer's dev server runs (for example, hard-link or copy `node_modules` from the main repo). | Removes all settle stalls and spurious recompiles. Dev RSS roughly halves. | S–M | Low. CLAUDE.md "Parallel agents" text and any scripts that assume `.claude/worktrees/` need updating. | coordinator config, `CLAUDE.md`, `.gitignore` (keep the entry) |
 | **P1** | **`/map`: one progress read, one Suspense, light fallback.** Read `getLessonProgressMap()` once inside a single Suspense around the module grid (or pass a single promise down), and use a cheap skeleton (or the list without status icons) as the fallback instead of a second full `LessonList` per module. Apply the same pattern to `/labs` (its fallback is a full `LabList`) and to the `ObjectiveList` fallback in `/m/[module]`. | Measured on `/map`: dev 4.5 → 2.6 s, HTML −42 %, 17 → 1 queries. Prod `/map` CPU should drop by ~40 %. | S | Low. The static shell then shows a skeleton for lesson lists instead of status-less lists. Check the a11y/e2e smoke for `/map`. | `app/map/page.tsx`, `app/labs/page.tsx`, `app/m/[module]/page.tsx` |
 | **P1** | **Deduplicate review work per request and stop re-syncing on every read.** Wrap `getReviewSummary` (and the cards/completed-lessons reads) in React `cache()` so the header and the page share one result per request. Make `syncCards` run once per process per content version: keep a module-level fingerprint of `getAllCards()` output and skip when unchanged, but always re-sync when the `cards` table is empty (DB reset, tests). Run it once, not concurrently. | Prod: −50–100 ms CPU per page on `/` and `/review`, −25 ms elsewhere. Dev: removes 2–3 sync passes per request. Fixes the concurrent-insert race. | S | Medium-low. A DB reset with unchanged content must still sync (handled by the empty-table check). e2e tests reset `data/test.db`, so run the review specs. | `lib/review.ts`, `components/shell/site-header.tsx`, `app/page.tsx`, `app/review/page.tsx` |
 | **P1** | **Keep zod out of the client.** Split `lib/scenarios.ts` into `lib/scenarios-core.ts` (types, `replay`, `expertPath`, `scoreRun`, `describeChange`, `initialMeters`; no zod) and keep the schema, `parseScenario` and `validateScenario` in a server-only module. `scenario-player.tsx` imports only the core. | −41 KB gzip (−140 KB raw) and less parse/hydration work on every lesson page. | S | Low. Unit tests in `lib/scenarios.test.ts` need the new import paths. | `lib/scenarios.ts` (split), `components/lesson/scenario-player.tsx`, `lib/scenario-loader.ts`, `lib/scenarios.test.ts` |
@@ -240,7 +240,7 @@ Measured 2026-11-05 in a worktree outside the repo (`../ai-leadership-course-wt/
 | §3 item | Done | Notes |
 |---|---|---|
 | P0 production server | `npm run serve` (`next build && next start -p 3000`); README explains serve against dev, the shared DB and the ~2 min rebuild | `npm start` restarts without rebuilding. |
-| P0 worktrees outside the repo | CLAUDE.md "Parallel agents" now requires `/home/autumn/repos/ai-leadership-course-wt/<name>` | Whoever creates the worktrees must follow it; nothing in the repo creates them. |
+| P0 worktrees outside the repo | CLAUDE.md "Parallel agents" now requires `../ai-leadership-course-wt/<name>` | Whoever creates the worktrees must follow it; nothing in the repo creates them. |
 | P1 `/map` | Lesson lists render once; each module's fallback is one placeholder `div` sized to its list; `getLessonProgressMap` is cached per request (17 queries → 1). `/labs` gets the same placeholder fallback. | The `/m/[module]` objective fallback was left as is: 2–6 rows. |
 | P1 review dedupe | `ensureCardsSynced` keeps a per-process fingerprint of the card content plus the `cards` row count and does the full sync only when either changed (content edit, DB reset, e2e `DELETE FROM cards`). Syncs are serialized per process; inserts stay insert-or-ignore on the primary key, so two server instances can't duplicate a card. `getReviewSummary` is cached per request, so the header's due count and the page share one result. | A no-op sync now costs one `count(*)`. |
 | P1 zod out of the client | `lib/scenarios-core.ts` (types, validation, replay, scoring; no zod) and `lib/scenarios.ts` (schema, `parseScenario`, re-exports the core, compile-time check that the schema output equals the core types). `scenario-player.tsx` imports the core. No other client component reached zod. | |
@@ -293,4 +293,4 @@ Prod CPU per request (10 sequential requests, `/proc/<pid>/stat`): `/map` 269 ms
 - Server probes were temporary `appendFileSync` timers around libsql `execute`, `migrate`, `syncCards`, `getReviewSummary`, the mastery loop, cache-miss markers inside the `"use cache"` bodies, the MDX import, `splitSteps`, `collectCheckIds`, and the glossary scan. They were removed before commit.
 - CPU profiles came from `node --cpu-prof` on `next dev` and `next start`.
 - Client metrics came from Playwright Chromium: navigation timing, `largest-contentful-paint` and `longtask` observers (TBT = Σ(longtask − 50 ms)), CDP `Performance.getMetrics`, and response bodies grouped by resource type.
-- The watcher evidence comes from the user's `.next/dev/logs/next-development.log` and the `/proc/<pid>/fdinfo` inotify counts. The Tailwind check used a probe class in a worktree file, compared against the user's served CSS.
+- The watcher evidence comes from the developer's `.next/dev/logs/next-development.log` and the `/proc/<pid>/fdinfo` inotify counts. The Tailwind check used a probe class in a worktree file, compared against the developer's served CSS.

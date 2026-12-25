@@ -1,0 +1,147 @@
+<Step>
+
+## The situation
+
+Larkspur's help assistant is about to leave prototype. It answers customers' questions from the help center, and it can suggest changes to their settings. In the planning review, Gwen asks: "Why make people click through settings themselves? Let it just make the change."
+
+Marcus says it can. Priya looks at you. How much the assistant does on its own is a product decision, and it's yours.
+
+<Predict
+  id="p5-1.predict-default"
+  question="What should decide whether the assistant may make a change without asking first?"
+  options={[
+    "How accurate the assistant is in testing: high enough, and it acts",
+    "How often customers make that change, since frequent ones save the most time",
+    "What a mistake would cost, whether it can be undone, and who would notice",
+    "Whether the customer asked for it in clear words",
+  ]}
+  explain="Accuracy and time saved matter, but they don't tell you what happens on the day it's wrong. A 95% accurate feature is wrong 1 time in 20. If that time moves a reminder by an hour, you can live with it. If it cancels a clinic's Friday, you can't."
+/>
+
+</Step>
+
+<Step>
+
+## Four levels
+
+There is a ladder of <Term id="autonomy-spectrum">autonomy</Term>. For a product feature, four rungs are enough:
+
+| Level | The assistant | The customer |
+| --- | --- | --- |
+| **Suggest** | says what to do and where | does it |
+| **Draft for approval** | prepares the change and shows it | presses the button |
+| **Act with undo** | makes the change and says so | can reverse it |
+| **Act and report** | does it and tells them after, or just answers | reads it if they care |
+
+Pick the rung for each action separately. One feature can sit on all four. Ask three questions:
+
+1. **What does a mistake cost,** and who pays: the customer, their clients, or you?
+2. **Can it be undone, completely?** A setting can be switched back. A text message can't be unsent.
+3. **Who notices, and when?** A wrong answer on screen is seen at once. A wrong reminder time may surface days later, as no-shows.
+
+The third question is the one teams skip. An undo button helps only if someone sees the mistake while undoing still fixes it.
+
+</Step>
+
+<Step>
+
+## You decide
+
+Six things the assistant could do. Write a level beside each before you read on.
+
+| | Action | Your level |
+| --- | --- | --- |
+| A | Answer a how-to question | |
+| B | Change when appointment reminders go out | |
+| C | Turn on a calendar sync | |
+| D | Send a message to all clients | |
+| E | Cancel appointments | |
+| F | Export client data | |
+
+</Step>
+
+<Step>
+
+## One reasonable set of answers
+
+| Action | Level | Why |
+| --- | --- | --- |
+| A. Answer a how-to | Act and report | It changes nothing. Show the help article it used, so a wrong answer can be caught. |
+| B. Change reminder timing | Act with undo | Easy to reverse. Show the next few send times first, so a bad value is visible before anything goes out. Draft instead if a reminder would fire at once. |
+| C. Turn on a calendar sync | Draft for approval | It writes into a calendar outside Larkspur. Turning it off may leave copied or duplicated events behind. |
+| D. Message all clients | Draft for approval, never send | It can't be unsent, and it goes out in the customer's name. |
+| E. Cancel appointments | Suggest | Clients are told straight away. Link to the screen that already lists what will be cancelled. |
+| F. Export client data | Suggest | Sensitive data leaving the product. The existing Owner-only export is enough. |
+
+You may differ on B or C, and that's fine if you can name the mistake you're accepting. D, E and F have less room: the harm lands on people outside the conversation and can't be taken back.
+
+Autonomy can also move. Start an action one rung lower than you hope to end up, watch how often people accept the draft unchanged, then decide. A high accept rate is evidence only if people read before clicking.
+
+</Step>
+
+<Step>
+
+## The limit has to be in what it can do
+
+The team writes this into the assistant's instructions: "Never send messages or export data without permission." It will mostly obey. Mostly isn't a limit.
+
+Instructions are text the model weighs against other text. A confused request, or wording hidden in something it reads (<Term id="prompt-injection">prompt injection</Term>), can outweigh them. So enforce each level by what the feature is able to do:
+
+- For "suggest", give it **no tool** for that action. It can't export if nothing it can call exports.
+- For "draft for approval", its tool creates a draft. Sending is a button in the product that it can't press.
+- It acts with **the signed-in person's permissions** and no more (<Term id="least-privilege">least privilege</Term>). A front desk user's assistant can't do what that user can't.
+
+When Lena asks what you need, hand over the table of actions and levels, and ask her to show which of them the code enforces.
+
+<Check
+  id="p5-1.check-enforce"
+  objective="p5.autonomy"
+  question="The assistant must never send a client message by itself. Which design holds up?"
+  options={[
+    "Instructions that say, in capitals and with examples, never to send without the customer's approval",
+    "A second model that reads each send and blocks the risky ones",
+    "A log of every message it sends, reviewed each Friday",
+    "Its only messaging tool saves a draft, and sending needs a click in the product",
+  ]}
+  answer={3}
+  why={{
+    0: "Louder instructions are still instructions. The send tool is there, and one bad turn can call it.",
+    1: "A checker can reduce bad sends, but it is also a model and also wrong sometimes. The message is gone if it misses.",
+    2: "A log tells you after clients have read the message. It helps you apologize, not prevent.",
+  }}
+  explain="If the capability doesn't exist, no wording can trigger it. The other ideas can be added on top, but none of them is the limit."
+/>
+
+<Check
+  id="p5-1.check-undo"
+  objective="p5.autonomy"
+  question="Raj proposes 'act with undo' for turning off appointment reminders: one click brings them back. What's the problem?"
+  options={[
+    "There is none, since the setting is fully reversible",
+    "Nobody may notice for days, and reminders missed in that time stay missed",
+    "Undo buttons are too hard to build for settings",
+    "Customers should never have a setting changed for them",
+  ]}
+  answer={1}
+  why={{
+    0: "The setting is reversible. The reminders that didn't go out are not, and those are the damage.",
+    2: "Restoring a setting is about as easy as undo gets. The trouble is when anyone would press it.",
+    3: "That rules out low-risk changes too. The level should follow from the particular mistake.",
+  }}
+  explain="Ask what happens between the mistake and the moment someone notices. If harm piles up silently, draft it for approval instead."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="Take this with you" kind="key">
+- Set autonomy **per action**, not per feature.
+- Three questions: **cost of a mistake, can it be undone, who notices and when.**
+- An undo helps only if someone notices in time.
+- **Enforce limits in what the feature can do.** Instructions are not a limit.
+</Callout>
+
+**Try it this week:** take an AI feature you have or want. List every action it can take, mark a level beside each, and ask an engineer which levels the code enforces today.
+
+</Step>

@@ -1,0 +1,115 @@
+<Step>
+
+## The situation
+
+Six weeks after you built the loop, it still runs every morning. Nobody has sampled it for a month.
+
+Then Sam forwards you a cancellation from Tidewater Yoga. Three weeks ago they wrote that they were "trying another system for the spring classes". It was routed to `scheduling`, marked sure, and closed as a feature comment. "Who was checking this?" Sam asks. Everyone thought someone else was.
+
+<Predict
+  id="p2-4.predict-owner"
+  question="What would most likely have caught this?"
+  options={[
+    "A stronger model",
+    "More detailed routing rules",
+    "A named person reading a few routed items each week, leaning toward risky ones",
+    "A dashboard showing how many items the loop processed",
+  ]}
+  explain="Better rules and models lower the number of misses, and there will still be some. Volume on a dashboard stays healthy while items go to the wrong place. Someone has to read actual outputs against the actual messages."
+/>
+
+</Step>
+
+<Step>
+
+## Six things a running loop needs
+
+Write these on one page next to the rules.
+
+| Need | For the intake loop |
+|---|---|
+| **A named owner** | You, with a named backup. "The team" doesn't count |
+| **A weekly sample** | 10 items: all you can find that mention leaving, money, data or access, then `sure=no`, then random ones from each queue |
+| **One number** | Wrong routes out of 10, after your own review |
+| **A stop rule** | Stop on any missed security, privacy or churn item, or 3 or more wrong out of 10 |
+| **A manual fallback** | Sam's team sorts by hand from the raw list, and knows how |
+| **Re-testing** | Rerun the labeled set when the model or the rules change |
+
+The sample is weighted on purpose. Ten random items out of 25 mostly confirm that easy things are easy. Include a few random ones anyway, or you'll only ever find the failures you already expect.
+
+Ten items is about ten minutes. It won't give a precise error rate, and it doesn't need to. It tells you whether something has changed.
+
+</Step>
+
+<Step>
+
+## Stop, fall back, re-test
+
+Agree the stop rule before anything goes wrong. Afterwards, everyone has a reason why this miss was special.
+
+Stopping only works if the old way still exists. Keep the raw feedback visible in one place, and have someone sort a day by hand now and then, so the fallback is more than a line in a document.
+
+Then treat changes like releases. The rules you edited, a new model behind the same tool, a new channel feeding in: any of these can move results. Rerun your labeled items (an <Term id="eval">eval</Term>, in small form) and compare with last time. Add each real miss to the set with its correct label, so the Tidewater sentence is tested from now on.
+
+Husain and Shankar [recommend](https://hamel.dev/blog/posts/evals-faq/) spending 30 minutes reviewing 20 to 50 outputs by hand after a significant change, with one domain expert deciding what counts as right. Your weekly 10 is the steady check between those.
+
+<Callout title="The number is for deciding" kind="warn">
+Once "wrong out of 10" appears in a leadership deck, someone will want it to be zero, and the easy way is to sample easy items. Keep the sampling rule written down and the number with the owner.
+</Callout>
+
+</Step>
+
+<Step>
+
+<Check
+  id="p2-4.check-stop"
+  objective="p2.own"
+  question="This week's sample has 1 wrong route out of 10, and it's a data deletion request that went to scheduling. Your stop rule is the one above. What do you do?"
+  options={[
+    "Keep running, since 1 of 10 is under the limit of 3",
+    "Fix that one item and note it for next month",
+    "Stop the loop, sort by hand, fix the rule and re-test before restarting",
+    "Sample 10 more to see if it happens again",
+  ]}
+  answer={2}
+  why={{
+    0: "The count limit is one of two triggers. A missed privacy item stops it on its own.",
+    1: "Fixing the row leaves the gap open for the next request.",
+    3: "A second clean sample wouldn't show the gap is gone. It would just not contain that kind of item.",
+  }}
+  explain="Some misses are serious enough that one is enough. That's why the rule names them separately from the count. Also check the past weeks for others like it."
+/>
+
+<Check
+  id="p2-4.check-retest"
+  objective="p2.own"
+  question="The tool's model is updated. Nothing else changed and nobody has complained. What should the owner do?"
+  options={[
+    "Rerun the labeled set and compare with the last result before relying on it",
+    "Nothing until a complaint arrives",
+    "Rewrite the rules for the new model",
+    "Turn off sampling for a week while it settles",
+  ]}
+  answer={0}
+  why={{
+    1: "Silence is what you had before the Tidewater cancellation.",
+    2: "Don't change two things at once. Measure first, then edit if the results say so.",
+    3: "A change is when you want more checking.",
+  }}
+  explain="A new model can be better overall and different on the cases you care about. Your labeled items show that in minutes."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="Take this with you" kind="key">
+- **One named owner** and a backup.
+- **10 items a week**, weighted to risky ones, with a few random.
+- **One number** and a **stop rule** agreed in advance.
+- Keep the **manual way** working, and **re-test** after any change.
+</Callout>
+
+**Try it this week:** pick one AI-assisted process your team already runs. Write its owner, sample, number, stop rule and fallback on half a page. Where you can't fill a line, that's this week's job.
+
+</Step>

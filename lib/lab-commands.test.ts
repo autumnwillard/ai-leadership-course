@@ -17,7 +17,7 @@ function setup() {
   writeFileSync(path.join(labs, "u9-lab", "notes.md"), "original");
   // `claude` is replaced by a stub that prints where it was started.
   const run = (cmd: string) =>
-    execFileSync("bash", ["-c", cmd.replace(/&& claude$/, "&& pwd")], { env: { ...process.env, HOME: home } })
+    execFileSync("bash", ["-c", cmd.replace(/&& claude --permission-mode \w+$/, "&& pwd")], { env: { ...process.env, HOME: home } })
       .toString()
       .trim();
   return { home, labs, run };
@@ -52,6 +52,13 @@ describe("labCommands", () => {
     expect(run(cmds.reset)).toBe(path.join(home, "starboard-labs", "u9-lab"));
     expect(readFileSync(notes, "utf8")).toBe("original");
     expect(existsSync(path.join(home, "starboard-labs", "u9-lab", "extra.md"))).toBe(false);
+  });
+
+  it("starts in an explicit permission mode, manual unless the lab says otherwise", () => {
+    expect(labCommands("/x", "u9-lab").start).toMatch(/claude --permission-mode manual$/);
+    const cmds = labCommands("/x", "u9-lab", "plan");
+    expect(cmds.start).toMatch(/claude --permission-mode plan$/);
+    expect(cmds.reset).toMatch(/claude --permission-mode plan$/);
   });
 
   it("rejects folders that could escape the labs directory", () => {

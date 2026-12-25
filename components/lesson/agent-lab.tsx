@@ -32,7 +32,7 @@ export async function AgentLab({
   id,
   goal,
   setup,
-  permissions = "default (the agent asks before editing files or running commands)",
+  permissions = "Manual (the agent asks before editing files or running commands)",
   questions = DEFAULT_QUESTIONS,
   children,
 }: {
@@ -51,7 +51,7 @@ export async function AgentLab({
   if (!entry) throw new Error(`<AgentLab id="${id}"> has no matching lab in any module.yaml`);
   const { lab, module } = entry;
   const tier = tiers[lab.tier];
-  const cmds = lab.folder ? labCommands(path.join(process.cwd(), "labs"), lab.folder) : undefined;
+  const cmds = lab.folder ? labCommands(path.join(process.cwd(), "labs"), lab.folder, lab.mode) : undefined;
   const folderCmd = cmds?.start;
   const bars = EFFORT_BARS[lab.effort];
 
@@ -107,7 +107,7 @@ export async function AgentLab({
           <ShieldCheck aria-hidden className="mt-0.5 size-4 shrink-0" />
           <span>
             Use only the fictional data in this lab, never real customer data.
-            {lab.where !== "chat" && <> Permission mode: {permissions}.</>}
+            {lab.where !== "chat" && <> Permission mode: {permissions}.{cmds && " The setup command starts in the right mode."}</>}
           </span>
         </p>
 
