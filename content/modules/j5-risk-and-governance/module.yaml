@@ -5,7 +5,17 @@ block: judge
 hours: 1.0
 summary: ""
 artifact: "the one-page team AI policy"
-objectives: []
+objectives:
+  - id: j5.inject
+    text: "Recognize when an agent has private data, untrusted input and a way to send things out, and remove one."
+  - id: j5.access
+    text: "Ask for the permissions, sandboxing and approvals a workflow needs."
+  - id: j5.data
+    text: "Decide which data can go in which tool, and respond when it goes wrong."
+  - id: j5.duty
+    text: "Spot when bias, copyright or regulation means a named person or Legal has to be involved."
+  - id: j5.policy
+    text: "Write a one-page AI policy with an owner for every rule."
 lessons:
   - slug: 01-inject-your-own-agent
     title: "Inject your own agent"
@@ -21,14 +31,14 @@ lessons:
     summary: "Modes, least privilege, MCP and skill approval."
     minutes: 10
   - slug: 03-data-and-shadow-ai
-    title: "Data and shadow AI"
-    summary: "What goes into which tool → the paste incident (branching)."
+    title: "Data, ownership and shadow AI"
+    summary: "What goes into which tool, and who owns what comes out (copyright) → the paste incident (branching)."
     minutes: 10
-  - slug: 04-regulation-nov-2026
-    title: "Regulation (Nov 2026)"
+  - slug: 04-regulation
+    title: "Regulation"
     summary: "EU AI Act dates, US state laws, provider vs. deployer → flag the high-risk features."
     minutes: 10
   - slug: 05-a-one-page-ai-policy
     title: "A one-page AI policy"
-    summary: "An owner per row, stress-tested against 8 incidents."
+    summary: "An owner per row, including who answers for a biased or wrong decision, stress-tested against 8 incidents."
     minutes: 10

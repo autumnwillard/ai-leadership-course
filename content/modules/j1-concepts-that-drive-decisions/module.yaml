@@ -4,7 +4,13 @@ title: "Concepts that drive decisions"
 block: judge
 hours: 0.75
 summary: ""
-objectives: []
+objectives:
+  - id: j1.dial
+    text: "Pick a model tier and effort level for a task, and say what you trade for it."
+  - id: j1.levers
+    text: "Tell whether a problem needs better context, retrieval, tools or fine-tuning."
+  - id: j1.decode
+    text: "Spot a vague AI claim in a meeting and ask the question that tests it."
 lessons:
   - slug: 01-tiers-effort-and-the-costqualityspeed-dial
     title: "Tiers, effort and the cost/quality/speed dial"

@@ -2,47 +2,76 @@ id: u3-scaling-yourself
 code: U3
 title: "Scaling yourself"
 block: use
-hours: 1.0
-summary: ""
-objectives: []
+hours: 1.25
+summary: "Give agents more room as they earn it: two at once, rules that can't be skipped, and work that runs while you're away."
+artifact: "your agent setup from U2, plus one hook and one contract you'd reuse"
+objectives:
+  - id: u3.ladder
+    text: "Decide how much independence a task has earned, from evidence, and say what would move it up or down."
+  - id: u3.parallel
+    text: "Split work between two agents so they don't collide, and plan for the time it takes you to review both."
+  - id: u3.setup
+    text: "Choose between a prompt, CLAUDE.md, a skill, a hook, MCP and a subagent, and use a hook for a rule that must always hold."
+  - id: u3.contract
+    text: "Write a contract for an unattended run and audit the result."
+  - id: u3.debug
+    text: "Trace a bad session to its cause and fix the setup instead of the output."
+
 lessons:
   - slug: 01-the-trust-ladder
     title: "The trust ladder"
     summary: "Local → checked → longer → parallel → unattended. Trust first, then parallel."
     minutes: 10
+    objectives: [u3.ladder]
   - slug: 02-two-agents-at-once
     title: "Two agents at once"
-    summary: "Worktrees, and watching the bottleneck move to your review."
-    minutes: 10
+    summary: "Separate checkouts, a clash git can't see, and the bottleneck moving to your review."
+    minutes: 15
+    objectives: [u3.parallel]
     lab:
       id: u3-2
+      mode: acceptEdits
       title: "Two agents at once"
-      minutes: 10
+      minutes: 15
       where: terminal
+      whereWhy: "Each agent gets its own checkout of a small git repo, and you merge the results yourself."
+      folder: u3-2-two-agents
   - slug: 03-hooks
-    title: "Hooks"
-    summary: "Automate the correction you keep making."
-    minutes: 10
+    title: "Hooks, and picking the right tool"
+    summary: "What each part of your setup is for, then a rule that holds even when you ask to break it."
+    minutes: 15
+    objectives: [u3.setup]
     lab:
       id: u3-3
+      mode: acceptEdits
       title: "Hooks"
       minutes: 10
       where: terminal
+      whereWhy: "Hooks are a Claude Code feature that runs on your machine, before the agent's action goes through."
+      folder: u3-3-hooks
   - slug: 04-the-overnight-contract-small
     title: "The overnight contract, small"
     summary: "A bounded unattended run (goal, finish condition, permissions, escape hatch), then a morning audit."
-    minutes: 10
+    minutes: 20
+    objectives: [u3.contract]
     lab:
       id: u3-4
+      mode: acceptEdits
       title: "The overnight contract, small"
-      minutes: 10
+      minutes: 20
       where: terminal
+      whereWhy: "The run happens with nobody at the keyboard, so its limits have to be set on the command line."
+      folder: u3-4-overnight
   - slug: 05-debug-a-bad-session
     title: "Debug a bad session"
     summary: "Find the root cause in a transcript and fix the setup, not the output."
-    minutes: 10
+    minutes: 15
+    objectives: [u3.debug]
     lab:
       id: u3-5
+      mode: acceptEdits
       title: "Debug a bad session"
-      minutes: 10
+      minutes: 12
       where: terminal
+      whereWhy: "You change the setup files, then rerun the same brief in a fresh session to see if the cause is gone."
+      folder: u3-5-debug-session

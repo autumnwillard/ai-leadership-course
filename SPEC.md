@@ -30,14 +30,14 @@ An interactive, local-first course on AI for product managers and engineering ma
 
 ## 3. Curriculum
 
-**The lesson-level outline is [`docs/TOC.md`](docs/TOC.md), and it is authoritative.** The research tracks ([`curriculum-engineering.md`](docs/research/curriculum-engineering.md), [`curriculum-product.md`](docs/research/curriculum-product.md)) were merged, then restructured after a practitioner review ([`docs/reviews/toc-review.md`](docs/reviews/toc-review.md)). The review cut business fluff and moved hands-on agent use to the front. Taking everything is about 21.5 h with 28 agent labs.
+**The lesson-level outline is [`docs/TOC.md`](docs/TOC.md), and it is authoritative.** The research tracks ([`curriculum-engineering.md`](docs/research/curriculum-engineering.md), [`curriculum-product.md`](docs/research/curriculum-product.md)) were merged, then restructured after a practitioner review ([`docs/reviews/toc-review.md`](docs/reviews/toc-review.md)). The review cut business fluff and moved hands-on agent use to the front. Taking everything is about 22.5 h with 28 agent labs.
 
 ### 3.1 Structure
 | Block | Modules | Hours | Focus |
 |---|---|---|---|
-| **Use** | U0 Start here · U1 Agent craft · U2 Your work with agents · U3 Scaling yourself | 4.5 | Nearly all agent labs. Briefing, context, planning, recovery, review, MCP, skills, parallel and unattended runs, debugging sessions. |
-| **Judge** | J1 Concepts · J2 Tools, vendors and hype · J3 Should this be AI? · J4 Cost and impact · J5 Risk and governance | 4.5 | Decisions, with one real lab per module (personal eval set, dashboard analysis, prompt-injection sandbox). |
-| **Lead** | L1 Leading adoption | 1.5 | Social adoption, session reviews, shared team assets, hard conversations, hiring and roles, staying current. |
+| **Use** | U0 Start here · U1 Agent craft · U2 Your work with agents · U3 Scaling yourself | 5 | Nearly all agent labs. Briefing, context, planning, recovery, review, MCP, skills, parallel and unattended runs, debugging sessions. |
+| **Judge** | J1 Concepts · J2 Tools, vendors and hype · J3 Should this be AI? · J4 Cost and impact · J5 Risk and governance | 5 | Decisions, with one real lab per module (personal eval set, dashboard analysis, prompt-injection sandbox). |
+| **Lead** | L1 Leading adoption | 1.75 | Social adoption, company bottlenecks, session reviews, shared team assets, hard conversations, hiring and roles, staying current. |
 | **Engineering** | E1 Piloting coding agents · E2 Team workflows · E3 Review, quality and security | 3.0 | Pilots, repo-as-interface, compiling review comments into rules, review lanes. |
 | **Product** | P1 How AI is changing product management · P2 AI in your product process · P3 Prototyping · P4 Specs agents can execute · P5 Developing AI features | 4.5 | The changing role, internal processes, prototypes, executable specs, autonomy, evals with an agent grader, cost per use. |
 | **Capstones** | Pick 2 of 5 | 2.5 | Includes an agent-run workflow capstone, graded on the audit and setup files rather than the code. |

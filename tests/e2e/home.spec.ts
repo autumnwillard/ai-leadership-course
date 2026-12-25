@@ -11,7 +11,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 const SHOTS = process.env.SHOT_DIR;
 const NAV = { timeout: 60_000 };
-const U0 = ["u0-start-here/01-what-changed-in-the-last-6-months", "u0-start-here/02-diagnostic"];
+const U0 = ["u0-start-here/01-what-changed-in-the-last-6-months", "u0-start-here/02-diagnostic", "u0-start-here/03-meet-larkspur"];
 const U1 = ["u1-agent-craft/01-the-agent-loop-felt", "u1-agent-craft/02-goal-a-way-to-check-it"];
 
 async function sql(statements: { sql: string; args?: (string | number)[] }[]) {
@@ -65,11 +65,11 @@ test("a brand-new learner gets a Start command, the first lesson and empty instr
   await expect(readout(page).getByRole("heading", { name: "First mission" })).toBeVisible();
   await expect(readout(page).getByRole("link", { name: /Begin/ })).toHaveAttribute("href", `/m/${U0[0]}`);
   await expect(readout(page).getByRole("link", { name: "Take the diagnostic" })).toBeVisible();
-  await expect(item(page, "Missions")).toContainText("0/82");
+  await expect(item(page, "Missions")).toContainText("0/84");
   await expect(item(page, "Review")).toContainText("Unlocks as you finish lessons");
   await expect(page.locator("#deck")).toContainText("No sessions yet this week");
   // The brain: a text alternative naming the current lesson, and a canvas once the renderer loads.
-  await expect(page.getByRole("img", { name: /^Course network shaped like a brain: 82 lessons, 0 done\. Current lesson U0\.1 / })).toBeVisible();
+  await expect(page.getByRole("img", { name: /^Course network shaped like a brain: 84 lessons, 0 done\. Current lesson U0\.1 / })).toBeVisible();
   await expect(brain(page).locator("canvas")).toHaveCount(1, NAV);
   await expect(brain(page)).toHaveAttribute("data-ready", "");
   await expect(brain(page).locator("canvas")).toHaveAttribute("aria-hidden", "true");
@@ -295,8 +295,8 @@ test("finishing a module shows the module-complete state", async ({ page }) => {
   await expect(item(page, "Continue")).toContainText("U0 complete");
   await expect(readout(page).getByRole("heading", { name: "Module complete" })).toBeVisible();
   await expect(readout(page).getByRole("link", { name: /Next: U1\.1/ })).toBeVisible();
-  await expect(item(page, "Missions")).toContainText("2/82");
-  await expect(page.getByRole("img", { name: /^Course network shaped like a brain: 82 lessons, 2 done\. Current lesson U1\.1 / })).toBeVisible();
+  await expect(item(page, "Missions")).toContainText("3/84");
+  await expect(page.getByRole("img", { name: /^Course network shaped like a brain: 84 lessons, 3 done\. Current lesson U1\.1 / })).toBeVisible();
 });
 
 test("every menu item lights its own part of the brain, on hover and on focus", async ({ page }) => {

@@ -679,7 +679,7 @@
   source: https://code.claude.com/docs/en/hooks
   sourceTitle: 'Claude Code docs, "Hooks reference"'
   date: "2026-11-05"
-  checked: "2026-11-05"
+  checked: "2026-12-24"
   confidence: primary
   notes: '33 events, e.g. PreToolUse, PostToolUse, Stop, SessionStart. Handler types - command, http, mcp_tool, prompt, agent (experimental). Exit 1 is a non-blocking error.'
   tags: [u3]
@@ -748,7 +748,7 @@
   source: https://code.claude.com/docs/en/common-workflows
   sourceTitle: 'Claude Code docs, "Common workflows"'
   date: "2026-11-05"
-  checked: "2026-11-05"
+  checked: "2026-12-24"
   confidence: primary
   notes: 'Requires at least one commit. Background agents let you watch several sessions from one screen.'
   tags: [u3]
@@ -777,7 +777,7 @@
   source: https://code.claude.com/docs/en/headless
   sourceTitle: 'Claude Code docs, "Run Claude Code programmatically"'
   date: "2026-11-05"
-  checked: "2026-11-05"
+  checked: "2026-12-24"
   confidence: primary
   notes: 'Anthropic recommends --bare for scripts and CI and says it will become the default for -p.'
   tags: [u3, j5]
@@ -980,3 +980,66 @@
   checked: "2026-12-24"
   confidence: primary
   tags: [u0, j1, j2]
+
+# ---------------------------------------------------------------------------
+# What companies changed as agents took on more work, added 2026-12-24
+# ---------------------------------------------------------------------------
+
+- id: shopify-quick-internal-hosting
+  claim: 'Shopify built Quick, an internal host that turns a folder of files into a site only employees can open. It reports more than 50,000 sites, with over half the company having made one, on a single $200-a-month server.'
+  source: https://shopify.engineering/quick
+  sourceTitle: 'Shopify Engineering, "Quick"'
+  date: "2026-06-10"
+  checked: "2026-12-24"
+  confidence: primary
+  notes: 'Self-reported. Launched July 2025. No per-site permissions: any employee can see and overwrite any site.'
+  tags: [l1, p3]
+
+- id: figma-pm-os
+  claim: 'Figma product managers share PM OS, a toolkit of 31 skills that every PM installs, alongside a private workspace for their own context.'
+  source: https://www.figma.com/blog/inside-a-figma-pms-ai-toolkit/
+  sourceTitle: 'Figma, "Inside a Figma PM''s AI toolkit"'
+  date: "2026-12-09"
+  checked: "2026-12-24"
+  confidence: primary
+  notes: 'An interview. It gives no measured results.'
+  tags: [l1, p1, p2]
+
+- id: stripe-minions
+  claim: 'Stripe says more than 1,000 merged pull requests a week are written entirely by unattended agents and reviewed by people. Each agent runs in an isolated machine with no production or internet access, and gets at most two rounds of automated tests.'
+  source: https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents
+  sourceTitle: 'Stripe, "Minions: Stripe''s one-shot, end-to-end coding agents"'
+  date: "2026-02-09"
+  checked: "2026-12-24"
+  confidence: primary
+  notes: 'Self-reported volume, not quality. Part 2 (Feb 19, 2026) gives 1,300+.'
+  tags: [u3, l1, e2, e3]
+
+- id: anthropic-ci-strain
+  claim: 'Anthropic reported that its CI jobs grew 25 times in six months. Three successive patches lasted 70 days, 29 days and less than one day before a redesign.'
+  source: https://claude.com/blog/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic
+  sourceTitle: 'Anthropic, "Agentic coding is straining CI"'
+  date: "2026-09-14"
+  checked: "2026-12-24"
+  confidence: primary
+  notes: 'Vendor of coding agents, describing its own systems.'
+  tags: [l1, e3]
+
+- id: linear-ci-rework
+  claim: 'Linear said its tests nearly quadrupled between January and September 2026. After a rework, the wait on a pull request went from over six minutes to just over five.'
+  source: https://linear.app/now/ci-bottleneck-reworked.md
+  sourceTitle: 'Linear, "CI bottleneck, reworked"'
+  date: "2026-09-21"
+  checked: "2026-12-24"
+  confidence: primary
+  tags: [l1, e3]
+
+- id: claude-code-which-feature
+  claim: 'Anthropic''s guide suggests adding features as you need them: CLAUDE.md after the same mistake twice, a skill for a prompt you keep retyping, MCP for data you keep copying, a subagent for side tasks that flood the session, and a hook for what must happen every time.'
+  source: https://code.claude.com/docs/en/features-overview
+  sourceTitle: 'Claude Code docs, "Extend Claude Code"'
+  date: "2026-12-24"
+  checked: "2026-12-24"
+  confidence: primary
+  notes: 'Living documentation; date is the date read.'
+  tags: [u1, u2, u3]
