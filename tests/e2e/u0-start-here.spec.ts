@@ -65,7 +65,7 @@ test("U0.1 timeline: sourced events, keyboard lane filter, checks, axe", async (
   await expect(timeline.locator("li:has(> a) time")).toHaveCount(total);
   await expect(timeline.getByRole("link", { name: /^Source: .*opens in a new tab/ })).toHaveCount(total);
   await expect(timeline.getByText("Today · Nov 5, 2026")).toBeVisible();
-  const deadline = events.filter({ hasText: "EU deadline to mark AI-generated content" });
+  const deadline = events.filter({ hasText: "EU duty to mark AI-generated content reaches older systems" });
   await expect(deadline.getByText("Ahead")).toBeVisible();
   await expect(deadline.locator("time")).toHaveAttribute("datetime", "2026-12-02");
 

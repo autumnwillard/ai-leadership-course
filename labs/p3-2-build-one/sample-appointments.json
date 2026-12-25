@@ -1,0 +1,55 @@
+{
+  "now": "2026-11-17T14:00:00",
+  "office": {
+    "name": "Harbor Physio",
+    "phone": "555-0117",
+    "lateCancellationFee": 40
+  },
+  "client": {
+    "name": "Rosa Ibarra",
+    "email": "rosa.ibarra@example.com",
+    "phone": "555-0142"
+  },
+  "appointments": [
+    {
+      "id": "HP-4411",
+      "title": "Follow-up session",
+      "with": "Mira Solis",
+      "start": "2026-11-23T10:00:00",
+      "minutes": 45,
+      "status": "booked"
+    },
+    {
+      "id": "HP-4390",
+      "title": "Knee assessment",
+      "with": "Mira Solis",
+      "start": "2026-11-18T11:30:00",
+      "minutes": 60,
+      "status": "booked",
+      "internalNote": "Two late cancellations this year. Take card details at the desk."
+    },
+    {
+      "id": "HP-4398",
+      "title": "Sports massage",
+      "with": "Owen Pratt",
+      "start": "2026-11-18T16:00:00",
+      "minutes": 30,
+      "status": "booked"
+    },
+    {
+      "id": "HP-4452",
+      "title": "Follow-up session",
+      "with": "Mira Solis",
+      "start": "2026-11-30T10:00:00",
+      "minutes": 45,
+      "status": "booked"
+    }
+  ],
+  "openSlots": [
+    "2026-11-19T09:00:00",
+    "2026-11-19T15:30:00",
+    "2026-11-20T11:00:00",
+    "2026-11-24T08:30:00",
+    "2026-11-25T13:00:00"
+  ]
+}

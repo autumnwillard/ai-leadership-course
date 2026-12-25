@@ -1,0 +1,45 @@
+id: p2-ai-in-your-product-process
+code: P2
+title: "AI in your product process"
+block: product
+hours: 1.0
+summary: "Using AI inside the team: pick the right internal process, keep discovery honest, build one working loop, and run it so it doesn't rot."
+artifact: "a working intake loop: a skill, a routing rule set and a weekly audit you can point at your own feedback"
+objectives:
+  - id: p2.pick
+    text: "Pick the internal process worth handing to AI, using volume, checkability and the cost of a miss."
+  - id: p2.discovery
+    text: "Use AI in customer discovery without replacing customers or your own understanding of them."
+  - id: p2.loop
+    text: "Build a repeatable intake loop that routes feedback, says when it isn't sure, and can be checked against labels."
+  - id: p2.own
+    text: "Run an AI-assisted process as a team, with an owner, an audit and a stop rule."
+lessons:
+  - slug: 01-pick-the-process
+    title: "Pick the process"
+    summary: "Eight internal processes, one slot → choose what to hand over, and to what degree."
+    minutes: 15
+    objectives: [p2.pick]
+  - slug: 02-discovery-without-fake-customers
+    title: "Discovery without fake customers"
+    summary: "Where AI helps with interviews, and why synthetic users can't tell you what you don't know."
+    minutes: 15
+    objectives: [p2.discovery]
+  - slug: 03-build-the-intake-loop
+    title: "Build the intake loop"
+    summary: "Route a week of messy feedback with an agent, then score it against human labels."
+    minutes: 20
+    objectives: [p2.loop]
+    lab:
+      id: p2-3
+      title: "Build the intake loop"
+      minutes: 20
+      where: terminal
+      whereWhy: "The agent reads the feedback file, writes a routing file, and you run a script that scores it against human labels."
+      folder: p2-3-intake-loop
+      mode: acceptEdits
+  - slug: 04-run-it-as-a-team
+    title: "Run it as a team"
+    summary: "Six weeks in, nobody checks it anymore → owner, audit and stop rule."
+    minutes: 10
+    objectives: [p2.own]

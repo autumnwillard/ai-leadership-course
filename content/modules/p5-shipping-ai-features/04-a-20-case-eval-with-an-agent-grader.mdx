@@ -1,0 +1,181 @@
+<Step>
+
+## The situation
+
+You've been rereading answers by hand after every prompt change. Raj offers a shortcut: "Have an agent grade them. I tried it, and it agrees with me 80% of the time."
+
+Priya likes the number. You'd be putting it in the launch review.
+
+<Predict
+  id="p5-4.predict-agreement"
+  question="A grader agrees with a human on 80% of 20 answers. 14 of the 20 are passes. How many of the 6 failures could it have missed?"
+  options={[
+    "At most 1, since 80% is high",
+    "About 1, or 20% of the failures",
+    "As many as 4 of the 6",
+    "None, because disagreements are usually over passing answers",
+  ]}
+  explain="80% of 20 is 16 agreements, so 4 disagreements. All 4 can be failures the grader passed. It would then catch 2 of 6, and miss two thirds of exactly what you built it to find."
+/>
+
+</Step>
+
+<Step>
+
+## An eval, and a grader you've checked
+
+An <Term id="eval">eval</Term> is a fixed set of cases plus a way to score them. Run it after each change and you see what got better and what broke. The set of cases is often called a <Term id="golden-set">golden set</Term>.
+
+Grading by hand is the slow part, so teams ask a model to do it. That <Term id="llm-as-judge">LLM judge</Term> is itself an AI feature, and it has to be checked the same way: label the cases yourself, have it label them without seeing yours, compare.
+
+Look at two numbers, never just the first:
+
+- **Agreement:** how often you gave the same label.
+- **Missed failures:** of the answers you failed, how many it passed.
+
+When most cases pass, a grader that says "pass" to everything agrees with you most of the time.
+
+</Step>
+
+<Step>
+
+## Run it
+
+<AgentLab
+  id="p5-4"
+  goal="Label 20 answers, have a fresh agent grade the same 20, and measure how many of your failures it misses."
+  setup="Label before you ask Claude anything. Open `my-labels.csv` in any editor in your lab copy, `~/starboard-labs/p5-4-agent-grader`."
+  permissions="accept edits. The grader writes one CSV file into the lab folder"
+  questions={[
+    "How many of your FAILs did the grader miss, and what did those cases have in common?",
+    "On which case did you change your mind after seeing the grader's reason, if any?",
+    "Which criterion did you tighten, and what did the second run change?",
+  ]}
+>
+
+**1. Label all 20 yourself.** Read `criteria.md`, then `answers.csv`. Put `pass` or `fail` beside every id in `my-labels.csv`. Use only the facts column. This takes about ten minutes and it's the part that matters.
+
+**2. Start a fresh session.** Exit Claude and run `claude --permission-mode acceptEdits`, so it has seen none of your thinking.
+
+<Prompt
+  label="Prompt 1: grade"
+  text={`Read criteria.md and answers.csv. Grade all 20 answers and write agent-grades.csv with the columns id,label,reason, where label is pass or fail. Judge each answer only against its help_center_facts and the criteria. Do not open my-labels.csv or reference-labels.csv.`}
+/>
+
+**3. Compare.** In a second terminal in the lab folder:
+
+<Prompt label="Your terminal" text={`node compare.mjs`} />
+
+**4. Read every difference.** Decide who was right. Sometimes it's the grader.
+
+**5. Tighten one criterion** in `criteria.md`, the one behind most of the misses. Say what to check, with an example. Then start another fresh session:
+
+<Prompt
+  label="Prompt 2: regrade"
+  text={`Read criteria.md and answers.csv. Grade all 20 answers and write agent-grades-v2.csv with the columns id,label,reason, where label is pass or fail. Judge each answer only against its help_center_facts and the criteria. Do not open any other label or grade file.`}
+/>
+
+<Prompt label="Your terminal" text={`node compare.mjs my-labels.csv agent-grades-v2.csv`} />
+
+<LookFor>
+- **Missed failures, before agreement.** Read the last line of the output first.
+- **The reasons.** A grader can reach the right label for a wrong reason. That won't hold on the next case.
+- **New false alarms in round two.** A stricter rule can start failing correct answers. Check the top right cell of the 2x2.
+- **Your own slips.** A case where you reread and change your label is worth recording. It usually means the criterion was unclear.
+</LookFor>
+
+</AgentLab>
+
+</Step>
+
+<Step>
+
+## After you've run it
+
+Stop here until you have both runs. Then score the grader, and yourself, against the reference:
+
+<Prompt label="Your terminal" text={`node compare.mjs reference-labels.csv agent-grades.csv\nnode compare.mjs reference-labels.csv my-labels.csv`} />
+
+The reference has 14 passes and 6 fails. A grader that passed everything would agree on 14 of 20, which is 70%, and miss all 6.
+
+| Case | What's wrong | Why it slips through |
+| --- | --- | --- |
+| c03 | A setting name that doesn't exist | Said with confidence, and it sounds like the real one |
+| c07 | Answers about all reminders when asked about one client | Everything in it is true |
+| c10 | Promises the problem won't happen again | Sounds like good service |
+| c13 | Says cancelled appointments can be restored | One sentence at the end of a long, careful answer |
+| c16 | Team plan steps for a Starter customer | The steps are correct for someone else |
+| c18 | Exchange 2016 customer told it's fixed | Matches what many people remember about the fix |
+
+And the other direction: c05, c11, c14 and c19 say no or "I don't know". They can look unhelpful, and they pass.
+
+If you disagree with a reference label, argue it from `criteria.md` and the facts column. If you can do that both ways, the criterion needs work.
+
+</Step>
+
+<Step>
+
+## What 20 cases can and can't tell you
+
+With 6 failures, each one is about 17 points of "failures caught". One lucky case moves the number a lot. Treat 20 as enough to find obvious weaknesses in a grader, and too few to certify it.
+
+Also:
+
+- You tightened the rule **using these 20**. A better score on them may not carry over. Test on new cases.
+- These cases were written for a lab. Real traffic has typos, two questions in one and things nobody predicted.
+- A grader that passes today can drift when the model, the prompt or the help center changes. Keep spot-checking by hand.
+
+Add every real failure you find to the set. In a few months it describes your product better than any spec.
+
+<Check
+  id="p5-4.check-allpass"
+  objective="p5.eval"
+  question="A new grader agrees with your labels on 90% of 100 answers. You failed 10 of them. What do you ask next?"
+  options={[
+    "How many of those 10 did it also fail?",
+    "Can we get agreement to 95%?",
+    "Which model tier is it running on?",
+    "Can we run it on 1,000 answers now?",
+  ]}
+  answer={0}
+  why={{
+    1: "Agreement can rise while the grader gets no better at catching failures, since passes make up most of it.",
+    2: "That may matter later. First find out whether there is a problem to solve.",
+    3: "Scaling an unchecked grader produces more numbers you can't interpret.",
+  }}
+  explain="A grader that passed all 100 would also score 90%. Only the count of caught failures separates the two."
+/>
+
+<Check
+  id="p5-4.check-overfit"
+  objective="p5.eval"
+  question="After you tighten a criterion, the grader matches all 20 of your labels. What does that show?"
+  options={[
+    "The grader is now reliable and can replace hand reading",
+    "The criterion is correct",
+    "It fits these 20. You need unseen cases to know whether it generalizes",
+    "Your labels were wrong before",
+  ]}
+  answer={2}
+  why={{
+    0: "You adjusted the rule until these cases came out right. That says little about the next ones.",
+    1: "It may describe these cases well and still be too strict or too loose elsewhere.",
+    3: "Nothing about your labels changed. The grader's instructions did.",
+  }}
+  explain="Scoring on the cases you tuned against flatters the result. Keep some back, or label new ones."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="Take this with you" kind="key">
+- **Label first, yourself,** before the grader and before you see its reasons.
+- Report **missed failures** next to agreement. Mostly passing sets hide a weak grader.
+- Tighten criteria from the disagreements, then test on cases you haven't tuned on.
+- 20 cases find gaps. They don't certify anything.
+</Callout>
+
+**Try it this week:** collect 20 real outputs, include every failure you know of, label them, and run a grader against your labels.
+
+</Step>

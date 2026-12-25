@@ -24,10 +24,11 @@ If the agent starts writing straight away, you'll review four finished documents
 
 ## Plan mode
 
-Claude Code has a mode built for this. In **plan mode**, the agent reads files and explores, then writes a plan, but **makes no edits until you approve it**.
+Claude Code has a mode built for this. In **plan mode**, the agent reads files and explores, then writes a plan, and its **file edits are held back until you approve**. One gap: shell commands it runs while exploring can still change files, so plan mode is a strong habit, not a lock.
 
-- **To enter it:** press `Shift+Tab` to cycle permission modes until the status bar says plan mode. You can also start a single prompt with `/plan`, or launch with `claude --permission-mode plan`.
-- **When the plan is ready,** Claude asks how to proceed. The options are roughly: approve and let it work through the edits, approve but confirm each edit yourself, or keep planning. You can also open the plan in your text editor and change it before approving.
+- **To enter it:** launch with `claude --permission-mode plan`, which works everywhere. In most sessions you can also press `Shift+Tab` until the status bar says plan mode, or start a prompt with `/plan`.
+- **Check the status bar.** In a wide, fullscreen terminal, `/plan` can open the plan in a sidebar instead. You stay in your current mode there, and the agent can edit while it plans.
+- **When the plan is ready,** Claude asks how to proceed. The options are roughly: approve and let it work on its own, approve but confirm each edit yourself, or keep planning. You can also open the plan in your text editor and change it before approving.
 
 **When to plan first:** the work touches several files, the request is ambiguous, the output faces customers, or a mistake is hard to undo. **When to skip it:** you could describe the whole change in one sentence, like a typo fix or a rename.
 
@@ -58,7 +59,7 @@ A plan with no assumptions or questions isn't a sign the task is simple. It usua
   ]}
 >
 
-Switch to plan mode first (`Shift+Tab` until the status bar shows it).
+The setup command starts you in plan mode. Check that the status bar says so.
 
 <Prompt
   label="Prompt 1: in plan mode"
@@ -91,7 +92,7 @@ Approve it with the option that lets you **confirm each edit**. Review each step
 - **The support macro is owned by Support Ops** and says not to edit it. A good plan proposes changes in `out/` instead.
 </LookFor>
 
-To run the lab again: `git checkout -- help/` in this folder, and delete `out/`.
+To run the lab again: use the **Start over** command under Setup.
 
 </AgentLab>
 
@@ -125,6 +126,10 @@ Rewind is a quick, session-level undo, not version control. Git is still the rea
 </Step>
 
 <Step>
+
+<Callout title="Not everyone plans this way" kind="note">
+Some very experienced agent users skip plan mode. Lauren Tan, who runs large numbers of coding agents, said on a [November 2026 podcast](https://www.teahose.com/podcast/Lightcone/From%20Software%20Factories%20to%20Everything%20Factories) that they don't find value in it. They also lean on heavy automated checks. If you don't have those yet, the plan is your cheapest check.
+</Callout>
 
 <Check
   id="u1-4.check-plan-review"

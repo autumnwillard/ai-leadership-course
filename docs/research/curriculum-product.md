@@ -2,7 +2,7 @@
 
 > Status: research draft v2, 2026-11-04. Feeds SPEC.md section 4.
 > Sibling doc: `curriculum-engineering.md`. Modules marked **[shared]** should be co-authored with the engineering track.
-> **Course direction (from the user):** this course is about *using* AI, not *building* AI. Concepts go only as deep as needed to make decisions and talk credibly. The weight is on application: AI in the PM's daily work, choosing tools, judging opportunities and vendors, spotting hype, and leading adoption. "Building AI features" topics (UX, evals, pricing) appear only as the decisions and questions a PM owns. Every module is built around real situations, and exercises are judgment calls, not technical builds.
+> **Course direction (from the course owner):** this course is about *using* AI, not *building* AI. Concepts go only as deep as needed to make decisions and talk credibly. The weight is on application: AI in the PM's daily work, choosing tools, judging opportunities and vendors, spotting hype, and leading adoption. "Building AI features" topics (UX, evals, pricing) appear only as the decisions and questions a PM owns. Every module is built around real situations, and exercises are judgment calls, not technical builds.
 > Recency rule: sources are from Aug–Nov 2026 unless flagged **[older, still current]** or **[foundational]**. Fast-changing facts are collected in section 6 for re-verification.
 
 ---

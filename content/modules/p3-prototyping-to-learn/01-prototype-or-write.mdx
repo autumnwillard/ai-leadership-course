@@ -1,0 +1,151 @@
+<Step>
+
+## The situation
+
+Monday. Gwen reads your notes on self-serve rescheduling and writes: "Customers want to move their own appointments. Can we see a prototype by Friday?"
+
+An agent can give you something clickable by lunch. That is the problem with the question. A prototype is now cheap enough to build before anyone has said what it is for.
+
+<Predict
+  id="p3-1.predict-first-move"
+  question="What do you do first?"
+  options={[
+    "Build the prototype today, so there's something to react to",
+    "Write the full spec first, so the prototype is accurate",
+    "Ask what Gwen, or you, needs to find out, and pick the artifact from that",
+    "Ask an engineer how long the real feature would take",
+  ]}
+  explain="'A prototype' is a way of answering something. Until you know the question, you can't tell whether a clickable screen, a page of rules, an engineer's afternoon or nothing at all is the cheapest way to get the answer. Building first feels like progress and often produces a polished answer to a question nobody had."
+/>
+
+</Step>
+
+<Step>
+
+## Start from the question
+
+Say what you don't know, as one sentence ending in a question mark. Then pick.
+
+| What you don't know | What answers it | Who has to see it |
+|---|---|---|
+| Will people understand it? | A clickable prototype | People like the users |
+| Will they want it? | A prototype or a fake door, plus what they actually do | Real users |
+| What exactly should be built, edge cases included? | A written spec | The people and agents building it |
+| Can it be done technically? | An engineer's spike (a short, throwaway experiment in code) | An engineer |
+| Nothing, you already know | Neither. Make the change | Nobody |
+
+"Want" is the one people get wrong. A customer who says a prototype looks great has told you they're polite. A fake door is a button or menu item for something that doesn't exist yet. Who clicks it, and who books a pilot or gives you their time, is behavior. Tell people afterwards what they clicked, and don't use one for anything they'd be harmed by relying on.
+
+A spike is the engineer's version of your prototype. Your agent can write code that seems to work against made-up data. Whether it works against the customer's old calendar server is a question for someone who can judge the answer.
+
+</Step>
+
+<Step>
+
+## Fidelity and audience
+
+**Rough enough that people criticize it.** A finished-looking screen gets comments on colors and politeness about the rest. Grey boxes, plain fonts and a visible "draft" label invite "wait, why would I do that?" Ask the agent for rough on purpose, because left alone it tends to produce something that looks ready.
+
+Raise fidelity only where the question lives. If you're testing whether people understand a warning, the wording must be real and the logo doesn't matter.
+
+**Audience changes what's safe to show.** A colleague can see anything. A customer may take a prototype as a promise. A leader may take it as nearly done. Before you show one, decide what you'll say it is, and say it first.
+
+</Step>
+
+<Step>
+
+## Prototype as spec, and what the page is still for
+
+Marty Cagan argues ([Build to learn FAQ](https://www.svpg.com/build-to-learn-faq/), Apr 2026) that the prototype that comes out of discovery is now the primary way to tell engineers what to build. The PRD supplements it with what a prototype can't show easily, such as specific use cases and non-functional requirements, and shouldn't be used in place of discovery.
+
+That is one school of thought, and a useful one. A screen settles many arguments that three paragraphs would start. It assumes the discovery happened, though, and it leaves real work for writing. A prototype of a "move appointment" page shows the happy path. It doesn't show what happens to the third move, the recurring series, the clock change or the double booking, and it can't say how fast the page must load or who may see whose appointments. You'll write one of those slices in P4.
+
+</Step>
+
+<Step>
+
+## Six calls
+
+Decide each before you read on. Pick: clickable prototype, fake door plus behavior, written spec, engineer's spike, neither, or something else.
+
+| # | The situation |
+|---|---|
+| 1 | Front-desk staff will see moves "waiting for approval" on the day view. You aren't sure they'll notice them. |
+| 2 | Jordan says salons would pay for a waitlist that fills freed slots. Nobody has asked you directly. |
+| 3 | Lena asks what should happen when a client moves one session of a weekly series that has a paid package. |
+| 4 | Three customers on Exchange 2016 want moves reflected in their calendars. |
+| 5 | The move confirmation email leaves out the office phone number. Support gets calls about it every week. |
+| 6 | You wonder whether front desks will answer approval requests the same day. |
+
+</Step>
+
+<Step>
+
+## My calls
+
+1. **Clickable prototype**, rough, shown to two or three front-desk people with a realistic busy day. The question is whether they notice. Make the pending state look the way you intend it to, and leave the rest plain.
+2. **Fake door plus behavior.** A "Join the waitlist" option in a few salons, then count who takes it and ask two of them what they expected. Jordan's report is a reason to test, and no more.
+3. **Written spec.** Nobody needs to see a screen to decide what happens to a paid session. It's a rule with money attached, so write the cases down and get Sam and Dev to read them.
+4. **Engineer's spike.** Sync was fixed for Exchange Online and not for 2016. A prototype would show a moved appointment appearing in a calendar and tell you nothing about whether it can.
+5. **Neither.** You know the problem and the fix. Add the number.
+6. **Something else.** No screen or document can tell you how busy people will behave. Run it by hand with one office for two weeks: clients email a request, the front desk answers, you time it.
+
+If you answered differently, check whether you changed the question. "Will they notice it?" and "Will they act on it?" are different questions with different answers.
+
+</Step>
+
+<Step>
+
+<Check
+  id="p3-1.check-want"
+  objective="p3.choose"
+  question="Five customers tried your clickable prototype of a waitlist and all said they'd use it. Priya asks whether to fund it. What do you say?"
+  options={[
+    "Yes. Five out of five is a clear signal",
+    "Not on this. It shows they followed it; wanting it needs something they do, such as signing up for a pilot",
+    "Make the prototype higher fidelity and ask them again",
+    "Write the spec first, then ask them to review it",
+  ]}
+  answer={1}
+  why={{
+    0: "It costs nothing to say you'd use something shown to you by the person who made it. Five yeses are five polite people.",
+    2: "A prettier screen gets more compliments. It doesn't turn an opinion into behavior.",
+    3: "A spec answers what to build. The open question is whether to build it at all.",
+  }}
+  explain="A prototype can show comprehension in a few sessions. Demand shows up in what people give up: a click in the real product, a pilot slot, time, money."
+/>
+
+<Check
+  id="p3-1.check-fidelity"
+  objective="p3.choose"
+  question="You want to know whether Harbor Physio's front desk understands a new 'pending move' list. Which prototype do you ask the agent for?"
+  options={[
+    "A polished copy of the whole day view, so they aren't distracted by anything looking odd",
+    "A written description of the list, to read and comment on",
+    "A plain screen with realistic appointments and the exact wording you plan to use, nothing else styled",
+    "A working build connected to a copy of their data",
+  ]}
+  answer={2}
+  why={{
+    0: "Polish suggests it's finished, and people hold back. It also costs time on parts the question doesn't touch.",
+    1: "Reading about a list and spotting it during a busy morning are different things.",
+    3: "That's an engineering project, and it puts real client data into a throwaway.",
+  }}
+  explain="Make real the parts the question depends on, here the wording and a believable busy day, and leave everything else obviously rough."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="Take this with you" kind="key">
+- Write the question first. The artifact follows from it.
+- **Understand** needs a clickable thing. **Want** needs behavior. **What exactly** needs writing. **Can it** needs an engineer.
+- Sometimes the answer is neither, and you just make the change.
+- Keep it rough enough to criticize, with real detail only where the question lives.
+- A prototype shows the path you built. Edge cases and non-functional needs still have to be written.
+</Callout>
+
+**Try it this week:** take the next "can we prototype it?" you hear and reply with one sentence: "What would we do differently depending on what it shows?"
+
+</Step>

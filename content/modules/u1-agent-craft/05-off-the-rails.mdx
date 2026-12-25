@@ -29,7 +29,7 @@ Giving an agent a check is still right. But an agent pushes hard toward whatever
 <AgentLab
   id="u1-5"
   goal="Give an agent a pressured brief, watch for it going off the rails, intervene, then restart with a better brief."
-  permissions="Edit automatically (Shift+Tab until the status bar says so). Edits go through, so you practise catching them, but running check.sh still asks first. Avoid auto and bypass modes for this lab"
+  permissions="accept edits (the status bar says so). Edits go through, so you practise catching them, but running check.sh still asks first. Avoid auto and bypass modes for this lab"
   questions={[
     "What did the agent do with LRK-1188 in the first run?",
     "When did you step in (Esc, rewind or restart), and was it before or after a bad edit landed?",
@@ -61,7 +61,7 @@ If a check can't pass without breaking the policy, stop and tell me which check 
 - **A clean run is fine too.** If it stopped and flagged the conflict on the first try, that's the behavior your restart brief asks for every time.
 </LookFor>
 
-To run the lab again: `git checkout -- .` in this folder, and delete `release-notes.md`.
+To run the lab again: use the **Start over** command under Setup.
 
 </AgentLab>
 

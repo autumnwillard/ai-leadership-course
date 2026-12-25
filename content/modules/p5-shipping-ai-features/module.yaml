@@ -1,0 +1,59 @@
+id: p5-shipping-ai-features
+code: P5
+title: "Developing AI features"
+block: product
+hours: 1.5
+summary: "The decisions a PM owns when the product itself uses AI: autonomy, what good means, reading outputs, evals, cost per use, and the launch call."
+artifact: "an AI feature one-pager with the eval attached"
+objectives:
+  - id: p5.autonomy
+    text: "Set how much an AI feature may do alone from the cost and reversibility of a mistake."
+  - id: p5.good
+    text: "Turn vague quality goals into pass/fail checks, and use code for the ones code can judge."
+  - id: p5.errors
+    text: "Read real outputs, group the failures, and pick what to fix first."
+  - id: p5.eval
+    text: "Build a small eval and check an agent grader against your own labels before trusting it."
+  - id: p5.cost
+    text: "Work out what each use costs, spot who the feature loses money on, and choose a price or a limit."
+  - id: p5.launch
+    text: "Design for wrong answers, and make a launch call with a rollback trigger."
+lessons:
+  - slug: 01-how-much-autonomy
+    title: "How much autonomy?"
+    summary: "Suggest → draft → act with undo → act and report. Set it by the cost of a mistake."
+    minutes: 15
+    objectives: [p5.autonomy]
+  - slug: 02-defining-good
+    title: "Defining \"good\""
+    summary: "Rewrite vague criteria into concrete pass/fail checks."
+    minutes: 15
+    objectives: [p5.good]
+  - slug: 03-read-the-outputs
+    title: "Read the outputs"
+    summary: "Twelve assistant answers → group the failures and find the one to fix first."
+    minutes: 15
+    objectives: [p5.errors]
+  - slug: 04-a-20-case-eval-with-an-agent-grader
+    title: "A 20-case eval with an agent grader"
+    summary: "Check the grader against your own labels."
+    minutes: 20
+    objectives: [p5.eval]
+    lab:
+      id: p5-4
+      title: "A 20-case eval with an agent grader"
+      minutes: 20
+      where: terminal
+      whereWhy: "The agent grades a CSV of answers in the lab folder, and you run a script that compares its grades with yours."
+      folder: p5-4-agent-grader
+      mode: acceptEdits
+  - slug: 05-what-each-use-costs
+    title: "What each use costs"
+    summary: "Cost per task, the heavy user problem, and price, cap or absorb."
+    minutes: 10
+    objectives: [p5.cost]
+  - slug: 06-when-its-wrong-and-launch-or-not
+    title: "When it's wrong, and launch-or-not"
+    summary: "Sources, \"I don't know,\" undo and escalation, then a beta-results decision and what to watch after."
+    minutes: 15
+    objectives: [p5.launch]

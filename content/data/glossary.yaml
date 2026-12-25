@@ -106,9 +106,9 @@ terms:
     term: Plan mode
     aliases: [planning mode]
     category: agents
-    short: A Claude Code permission mode where the agent reads and proposes a plan but edits nothing until you approve it.
+    short: A Claude Code permission mode where the agent reads and proposes a plan, and holds its file edits until you approve.
     long: >-
-      You enter it with Shift+Tab during a session or start with --permission-mode plan, and the status bar shows that plan mode is on.
+      Start with --permission-mode plan, or press Shift+Tab in most sessions; the status bar shows when it is on. Shell commands run while planning can still change files.
       Reviewing a plan takes a minute and catches wrong assumptions before they turn into a large diff you have to unpick.
       Approving a plan is not the same as checking the result; the agent can still drift from the plan while executing it.
     related: [permission-mode, checkpoint, acceptance-criteria]
@@ -132,7 +132,7 @@ terms:
     category: agents
     short: "The setting for what an agent may do without asking. Claude Code's modes range from asking before most actions to running everything unprompted."
     long: >-
-      Claude Code has default (asks before edits and commands), acceptEdits, plan, auto (a classifier approves routine actions), dontAsk (only pre-approved tools run) and bypassPermissions.
+      Claude Code has manual (asks before edits and commands; called default in settings), acceptEdits, plan, auto (a classifier approves or blocks actions, and the usual starting mode), dontAsk (only pre-approved tools run) and bypassPermissions.
       Picking a mode is a risk decision: looser modes trade review effort for speed, and the right choice depends on what the agent can reach.
       The misconception is that a stricter mode makes the output better; it only controls what happens without your approval.
     related: [least-privilege, sandbox, plan-mode, unattended-run]
@@ -329,7 +329,7 @@ terms:
       Ambiguity in the brief becomes variance in the output, so a better brief usually beats a stronger model.
       A useful habit is asking the agent to restate the brief before it starts, which catches misunderstandings early.
     related: [prompt, acceptance-criteria, non-determinism]
-    lessons: [u1-agent-craft/02-goal-a-way-to-check-it, p2-specs-agents-can-execute/01-write-a-prd-slice-with-acceptance-checks]
+    lessons: [u1-agent-craft/02-goal-a-way-to-check-it, p4-specs-agents-can-execute/01-write-a-prd-slice-with-acceptance-checks]
 
   - id: rag
     term: RAG (retrieval-augmented generation)
@@ -486,7 +486,7 @@ terms:
       For a PM or EM, an eval set is the launch-day answer to "should we switch tools or models?" and the gate for shipping AI features.
       An eval is only as good as its cases; a small set of your real tasks beats a large generic benchmark.
     related: [golden-set, llm-as-judge, benchmark, acceptance-criteria]
-    lessons: [j2-tools-vendors-and-hype/04-your-personal-eval-set, p3-shipping-ai-features/04-a-20-case-eval-with-an-agent-grader]
+    lessons: [j2-tools-vendors-and-hype/04-your-personal-eval-set, p5-shipping-ai-features/04-a-20-case-eval-with-an-agent-grader]
 
   - id: golden-set
     term: Golden set
@@ -498,7 +498,7 @@ terms:
       It should include the hard and embarrassing cases, not just typical ones, and grow when production surfaces new failures.
       A golden set that nobody revisits slowly stops representing real use.
     related: [eval, llm-as-judge, error-analysis]
-    lessons: [p3-shipping-ai-features/04-a-20-case-eval-with-an-agent-grader, j2-tools-vendors-and-hype/04-your-personal-eval-set]
+    lessons: [p5-shipping-ai-features/04-a-20-case-eval-with-an-agent-grader, j2-tools-vendors-and-hype/04-your-personal-eval-set]
 
   - id: llm-as-judge
     term: LLM-as-judge
@@ -510,7 +510,7 @@ terms:
       Before trusting it, compare its grades with your own labels on a sample; agreement is what earns it trust.
       Judges share model biases, like favoring longer or more confident answers, so an unchecked judge can approve the wrong thing at scale.
     related: [eval, golden-set, sycophancy]
-    lessons: [p3-shipping-ai-features/04-a-20-case-eval-with-an-agent-grader]
+    lessons: [p5-shipping-ai-features/04-a-20-case-eval-with-an-agent-grader]
 
   - id: benchmark
     term: Benchmark
@@ -534,7 +534,7 @@ terms:
       It turns vague complaints ("the bot is bad") into specific, countable problems you can prioritize.
       Skipping it and jumping to a model swap or fine-tune often fixes the wrong thing.
     related: [eval, golden-set, acceptance-criteria]
-    lessons: [p3-shipping-ai-features/03-read-the-outputs]
+    lessons: [p5-shipping-ai-features/03-read-the-outputs]
 
   - id: cohort
     term: Cohort
@@ -558,7 +558,7 @@ terms:
       Vague criteria like "high quality" can't be checked; rewrite them into observable conditions.
       When an agent builds the wrong thing, fixing the criteria in the spec is often more effective than fixing the output.
     related: [brief, eval, test-gaming]
-    lessons: [p2-specs-agents-can-execute/01-write-a-prd-slice-with-acceptance-checks, p3-shipping-ai-features/02-defining-good]
+    lessons: [p4-specs-agents-can-execute/01-write-a-prd-slice-with-acceptance-checks, p5-shipping-ai-features/02-defining-good]
 
   - id: test-gaming
     term: Test-gaming
@@ -631,7 +631,7 @@ terms:
       Ask what the guardrail actually checks, how it fails, and what happens when it does.
       "We have guardrails" without specifics is a red flag in a proposal or vendor pitch.
     related: [prompt-injection, hooks, human-in-the-loop]
-    lessons: [j5-risk-and-governance/02-permissions-and-sandboxing-you-should-demand, p3-shipping-ai-features/05-when-its-wrong-and-launch-or-not]
+    lessons: [j5-risk-and-governance/02-permissions-and-sandboxing-you-should-demand, p5-shipping-ai-features/06-when-its-wrong-and-launch-or-not]
 
   - id: least-privilege
     term: Least privilege
@@ -727,7 +727,7 @@ terms:
       Rubber-stamping at volume is human-in-the-loop in name only, so design for review load as well as review steps.
       Adding a human doesn't fix a system that is wrong too often; it just moves the cost onto the reviewer.
     related: [autonomy-spectrum, review-lanes, guardrails]
-    lessons: [j3-should-this-be-ai-judging-proposals/01-ai-not-ai-ai-human, p3-shipping-ai-features/01-how-much-autonomy]
+    lessons: [j3-should-this-be-ai-judging-proposals/01-ai-not-ai-ai-human, p5-shipping-ai-features/01-how-much-autonomy]
 
   - id: ai-policy
     term: AI policy (team)
@@ -849,7 +849,7 @@ terms:
       For product decisions, picking the autonomy level is often more important than picking the model.
       More autonomy is not more advanced; for many features, a good draft the user approves is the best design.
     related: [human-in-the-loop, trust-ladder, agent]
-    lessons: [j3-should-this-be-ai-judging-proposals/02-the-autonomy-spectrum, p3-shipping-ai-features/01-how-much-autonomy]
+    lessons: [j3-should-this-be-ai-judging-proposals/02-the-autonomy-spectrum, p5-shipping-ai-features/01-how-much-autonomy]
 
   - id: agent-washing
     term: Agent washing

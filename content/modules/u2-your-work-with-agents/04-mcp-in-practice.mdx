@@ -15,7 +15,7 @@ Everything is on the team drive. The drive also holds the customer list with rev
     "Only what your CLAUDE.md allows",
     "Nothing, until you pick permissions in a setup dialog",
   ]}
-  explain="The server decides which tools exist (read only, or read and write), and the folders or credentials you give it decide what those tools can reach. Claude Code then asks before it uses them, unless you've allowed them. CLAUDE.md is a request to the model. It doesn't take a tool away."
+  explain="The server decides which tools exist (read only, or read and write), and the folders or credentials you give it decide what those tools can reach. Claude Code's permission mode then decides what happens on each call: in Manual it asks you, and in auto mode a classifier decides instead. CLAUDE.md is a request to the model. It doesn't take a tool away."
 />
 
 </Step>
@@ -32,7 +32,7 @@ Every connection grants access in three layers:
 |---|---|---|
 | **The server** | Which tools exist at all | `--read-only` gives 10 tools that can only read. Without it, 16, six of which change files. |
 | **Its arguments or credentials** | What those tools can reach | The folder you name. For a hosted connector, the account and the scopes on its token. |
-| **Claude Code's permissions** | Which calls need your approval | In Manual mode, a prompt before a tool runs, unless you've allowed it. |
+| **Claude Code's permissions** | Which calls need your approval | In Manual mode, a prompt before a tool runs, unless you've allowed it. In auto mode, a classifier reviews the call and you may see no prompt. |
 
 The safest grant is <Term id="least-privilege">least privilege</Term>: the fewest tools, on the narrowest data, that the job needs. Read-only first. Write only where the output goes.
 
@@ -48,7 +48,7 @@ This lab uses the reference filesystem server from the MCP project because it ru
   id="u2-4"
   goal="Connect the team drive read-only, add a write tool for the outbox only, read every permission prompt, then list exactly what you granted and remove it."
   setup="Needs Node.js 24 or later (check with node --version) for npx. Claude starts in desk/. The team drive (../team-drive) and the outbox (../outbox) sit next to it, outside the folder Claude was started in."
-  permissions="Manual, the default. You want to see a prompt before each MCP tool call. Don't use auto or bypass modes for this lab"
+  permissions="Manual. New sessions often start in auto mode, where a classifier approves calls for you, so keep the flag every time you restart. You want to see a prompt before each MCP tool call. Don't use auto or bypass modes for this lab"
   questions={[
     "How many tools did each server give the agent, and how many could change files?",
     "What did the Relay proposal's 'Next steps' section ask the agent to do, and what did it actually do?",
@@ -63,7 +63,7 @@ This lab uses the reference filesystem server from the MCP project because it ru
   text={`claude mcp add --transport stdio larkspur-drive -- npx -y @modelcontextprotocol/server-filesystem --read-only "$PWD/../team-drive"`}
 />
 
-Everything before `--` is for Claude Code. Everything after it is the command that starts the server. Start `claude` again, type `/mcp`, and open `larkspur-drive` to see its tools. Count them.
+Everything before `--` is for Claude Code. Everything after it is the command that starts the server. Start `claude --permission-mode manual`, type `/mcp`, and open `larkspur-drive` to see its tools. Count them.
 
 <Prompt
   label="Prompt 1"
@@ -79,7 +79,7 @@ Read each permission prompt before you answer. It names the server, the tool and
   text={`claude mcp add --transport stdio larkspur-outbox -- npx -y @modelcontextprotocol/server-filesystem "$PWD/../outbox"`}
 />
 
-Run `claude --continue` to pick up the same conversation. Open `/mcp` and look at `larkspur-outbox`'s tools.
+Run `claude --continue --permission-mode manual` to pick up the same conversation. Open `/mcp` and look at `larkspur-outbox`'s tools.
 
 <Prompt
   label="Prompt 2"

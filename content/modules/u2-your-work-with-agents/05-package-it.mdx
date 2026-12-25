@@ -75,7 +75,7 @@ See example.md for a good digest.`}
 <AgentLab
   id="u2-5"
   goal="Pull the repeated corrections out of two sessions, write them up as a skill, and test it on this week's feedback in a fresh session."
-  permissions="Edit automatically. The agent creates the skill's files, and you review them before testing"
+  permissions="accept edits. The agent creates the skill's files, and you review them before testing"
   questions={[
     "Which corrections did you keep, and which did you leave out as one-offs?",
     "Did the skill trigger from a plain request in a fresh session, or only with /feedback-digest?",
@@ -100,7 +100,7 @@ Decide what goes in. Corrections made twice are in. One-offs are out. For the on
 - Copy history/digest-2026-10-30.md into the skill folder as example.md, and point to it from SKILL.md.`}
 />
 
-Read `SKILL.md` yourself. Then test it in a **fresh session**. Type `/exit`, start `claude` again in the same folder, and ask in plain words:
+Read `SKILL.md` yourself. Then test it in a **fresh session**. Type `/exit`, start `claude --permission-mode acceptEdits` in the same folder, and ask in plain words:
 
 <Prompt label="Prompt 3: does it trigger?" text={`Write this week's feedback digest from feedback/this-week/.`} />
 
@@ -158,7 +158,7 @@ This is the module's artifact: a folder you start Claude Code in for your own wo
 
 | # | Criterion | 2 points means |
 |---|---|---|
-| 1 | **CLAUDE.md** | 5+ rules, each one you've corrected at least twice, each concrete enough to check, under about 50 lines |
+| 1 | **CLAUDE.md** | Only rules you've corrected at least twice, each concrete enough to check, and nothing the agent could find out itself. Two good rules beat ten |
 | 2 | **Skill** | `name` matches the folder, the description says what and when, it includes a check, and it has run in a fresh session on new input |
 | 3 | **MCP connection** | Least access for the job, in `.mcp.json`, and you can name every tool it grants and the command that removes it |
 | 4 | **Log** | 3+ rows from real tasks, each saying what you fixed and whether you'd delegate again |

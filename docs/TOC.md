@@ -2,13 +2,15 @@
 
 > **v2, 2026-11-04.** Rebuilt from the practitioner review ([`docs/reviews/toc-review.md`](reviews/toc-review.md)). Once this is approved, Claude drafts all lesson content without further sign-off (SPEC §10).
 >
+> **2026-12-24:** the product track grew from three modules to five at the course owner's request (SPEC §10).
+>
 > **Order:** Use → Judge → Lead, then the two role tracks, then capstones. Nothing is locked.
 >
 > **Lessons:** 10–15 min each, situation first. In the Use block, the hands-on mechanics *are* the skill. Each module ends with a short scenario quiz (mastery at 80%). Where there's an artifact, it is something you keep and use (a setup folder, a skill, a repo diff, an eval set, or a policy), not a memo written for the course.
 >
 > 🧪 marks an **agent lab**, where you do it in your own agent with instructions from the app. The tag shows where: **[T]** terminal (Claude Code, in a `labs/` folder), **[C]** chat, **[T/C]** either. Model tier and effort are given on the lab card only when they matter.
 >
-> **Total ≈ 19.5 h:** Use 4.5 · Judge 4.5 · Lead 1.5 · Engineering 3.0 · Product 2.5 · Capstones 2.5 (with slack for labs running long). **27 agent labs.**
+> **Total ≈ 21.5 h:** Use 4.5 · Judge 4.5 · Lead 1.5 · Engineering 3.0 · Product 4.5 · Capstones 2.5 (with slack for labs running long). **28 agent labs.**
 
 ---
 
@@ -126,22 +128,38 @@
 
 ---
 
-# Product track (2.5 h)
+# Product track (4.5 h)
 
-### P1. Prototyping to learn (0.75 h)
-1. **Prototype or write?** Fidelity and audience → decision drill.
-2. 🧪 [T/C] **Build one.** A 30-minute prototype (Claude Code or a chat artifact) plus reflection. Not graded on code.
+Two different uses of AI, kept apart on purpose: P2 is AI in the team's *own process*, and P5 is AI in the *product customers use*.
+
+### P1. How AI is changing product management (0.75 h)
+1. **What got cheap, what got scarce.** Output is up and outcomes aren't keeping pace → rework one week of a PM's calendar.
+2. **Who builds now?** PMs who ship changes with agents → set the lanes before someone needs them.
+3. **Whose advice to trust.** Vet voices on AI and product by evidence, date and conflicts of interest.
+
+### P2. AI in your product process (1.0 h)
+1. **Pick the process.** Eight internal processes, one slot → choose what to hand over, and to what degree.
+2. **Discovery without fake customers.** Where AI helps with interviews, and why synthetic users can't tell you what you don't know.
+3. 🧪 [T] **Build the intake loop.** Route a week of messy feedback with an agent, then score it against human labels.
+4. **Run it as a team.** Owner, audit and stop rule.
+
+*Artifact: a working intake loop (a skill, routing rules and a weekly audit).*
+
+### P3. Prototyping to learn (0.75 h)
+1. **Prototype or write?** Start from the question → decision drill.
+2. 🧪 [T/C] **Build one.** A 20-minute prototype that answers one question, plus the reflection. Not graded on code.
 3. **The prototype escaped.** Sales promised it to a customer → branching scenario, ending with a prototype-to-production policy.
 
-### P2. Specs agents can execute (0.5 h)
+### P4. Specs agents can execute (0.5 h)
 1. 🧪 [T] **Write a PRD slice with acceptance checks.** Let an agent build it, then fix the spec, not the output.
 
-### P3. Shipping AI features (1.25 h)
-1. **How much autonomy?** Suggest → draft → act with undo → act and report → autonomy dial with failure playback.
-2. **Defining "good."** Rewrite vague criteria into concrete pass/fail checks.
-3. **Read the outputs.** 25 support-bot answers → error analysis with pattern counts.
+### P5. Developing AI features (1.5 h)
+1. **How much autonomy?** Suggest → draft → act with undo → act and report, set by the cost of a mistake.
+2. **Defining "good."** Rewrite vague criteria into concrete pass/fail checks, and use code where code can judge.
+3. **Read the outputs.** Twelve assistant answers → error analysis with pattern counts.
 4. 🧪 [T] **A 20-case eval with an agent grader.** Check the grader against your own labels.
-5. **When it's wrong, and launch-or-not.** Sources, "I don't know," undo, escalation, then a beta-results decision and what to watch after.
+5. **What each use costs.** Cost per task, the heavy user problem, and price, cap or absorb.
+6. **When it's wrong, and launch-or-not.** Sources, "I don't know," undo, escalation, then a beta-results decision and what to watch after.
 
 *Artifact: an AI feature one-pager with the eval attached.*
 
@@ -159,6 +177,6 @@
 ## Reference (always available)
 - **Glossary:** ~90 terms, with hover popovers.
 - **Ask cards:** every "When your team proposes X" card in one place.
-- **Labs index:** all 27 agent labs, filterable by where, model tier and effort.
+- **Labs index:** all 28 agent labs, filterable by where, model tier and effort.
 - **Toolkit:** your artifacts and templates.
 - **Review queue:** spaced-repetition review.

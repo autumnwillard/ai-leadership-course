@@ -1,0 +1,132 @@
+<Step>
+
+## The situation
+
+Tuesday morning. Jordan showed your throwaway "move my appointment" page to Meridian Realty yesterday. The page has sample data and no calendar behind it. You're about to find out what was said.
+
+<Predict
+  id="p3-3.predict-why-escape"
+  question="What makes a prototype most likely to be treated as a product?"
+  options={[
+    "It was built with an agent",
+    "It looks finished and nothing on it, or said with it, shows what it is",
+    "Sales people don't understand software",
+    "It has sample data that looks realistic",
+  ]}
+  explain="People judge what they see and what they're told. A clean screen with no label, demoed without a sentence about what's behind it, reads as nearly done. Realistic sample data adds to that, but the missing label and the missing sentence are the parts you control."
+/>
+
+</Step>
+
+<Step>
+
+## Play it through
+
+Five calls at most. There's no timer. Read each situation before you choose.
+
+<Scenario id="p3-prototype-escaped" />
+
+</Step>
+
+<Step>
+
+## The escape is normal
+
+Nobody in that story was careless on purpose. Jordan saw something that answers a real customer need and showed it to the customer. That will happen again, and telling Sales to stop looking at your work won't prevent it.
+
+What prevents the damage is agreed in advance: what every prototype carries, who may show it, when it dies, and what has to be true before it becomes a product. If you write that after the demo, it sounds like a complaint about Jordan.
+
+</Step>
+
+<Step>
+
+## A one-page policy
+
+Fill this in for your own team. You can paste it into a chat or an agent to tighten the wording, but the choices are yours.
+
+<Prompt
+  label="Prototype-to-production policy (template)"
+  text={`PROTOTYPES AT [team]
+
+While it is a prototype
+- Label: every screen says "[wording, e.g. Prototype. Nothing is saved.]"
+- Data: made-up data only. No real customer data is entered, imported or pasted.
+- Access: it lives [where, e.g. a local file or a sign-in-only address]. No public links.
+- Expiry: deleted by [N] days after it was made unless [name] renews it.
+- Who may demo it to a customer: [roles]. They open with: "[the sentence]". No dates.
+- Creator keeps a note: the one question it tests and what it showed.
+
+To become a product (all of these, before real users)
+- Owner: [a named person in engineering] accepts it.
+- Security review: done by [who], covering sign-in, data and access.
+- Tests: [what must be covered], running automatically.
+- Support plan: who answers, what they say, how to turn it off.
+- Rewrite or keep: decided by [who], written down with the reason.
+
+If one escapes
+- Whoever notices tells [name] the same day.
+- We correct the customer's expectation together with Sales within [N] working days.
+- If anyone is relying on it, take it down first.`}
+/>
+
+Two lines do most of the work. The expiry date kills the prototypes that would otherwise sit at a forgotten address. "Rewrite or keep, decided on purpose" lets an engineer say the code is fine without letting that happen by default.
+
+Keep it to a page. A longer one won't be read by the person about to demo something in ten minutes.
+
+</Step>
+
+<Step>
+
+<Check
+  id="p3-3.check-promotion"
+  objective="p3.graduate"
+  question="Lena reads your prototype and says the code is cleaner than expected. What's still needed before customers use it?"
+  options={[
+    "Nothing, if Lena is satisfied with the code",
+    "A rewrite, because prototype code can never be kept",
+    "A named owner, security review, tests and a support plan, plus a recorded decision to keep it",
+    "A second agent to review it",
+  ]}
+  answer={2}
+  why={{
+    0: "Readable code says nothing about sign-in, data handling, or who gets the call when it breaks.",
+    1: "Keeping it can be a fine decision. The problem is keeping it without deciding.",
+    3: "Another review may find bugs. It can't own the feature or answer a customer.",
+  }}
+  explain="The bar is about what surrounds the code. Good code with no owner and no tests is still a prototype."
+/>
+
+<Check
+  id="p3-3.check-escape"
+  objective="p3.graduate"
+  question="You learn that a customer has started using a prototype for real bookings. What comes first?"
+  options={[
+    "Add the missing features quickly so it works",
+    "Take it down or block new use, tell the customer what it is, and find out what data went into it",
+    "Write the prototype policy so it can't happen again",
+    "Ask Sales to explain why they shared it",
+  ]}
+  answer={1}
+  why={{
+    0: "That builds on unreviewed code while real people rely on it, and adds to the data at risk.",
+    2: "Worth doing this week. The customer is relying on it today.",
+    3: "Useful to understand later. It does nothing for the person with the wrong appointment.",
+  }}
+  explain="Stop the harm, tell the truth, find out what you hold. Cause and policy come after."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="Take this with you" kind="key">
+- A prototype someone relies on is production with none of the protections.
+- Correct a wrong promise early, and with the person who made it.
+- Promise a date for an answer until someone has estimated the work.
+- Keeping prototype code is fine when someone decides it, owns it and tests it.
+- Label it, keep real data out, and give it an expiry date.
+</Callout>
+
+**Try it this week:** find one prototype or mock-up your team made this quarter. Check where it lives, who can open it and whether anyone could mistake it for the product.
+
+</Step>

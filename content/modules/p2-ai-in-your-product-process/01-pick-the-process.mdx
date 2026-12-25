@@ -1,0 +1,162 @@
+<Step>
+
+## The situation
+
+Priya gives your team one slot this month: "Pick one internal process and hand it to AI. Do it properly." By lunch you have eight candidates from the team chat, and Jordan is already sure which one it should be: replying to customers, "because it's the slowest".
+
+<Predict
+  id="p2-1.predict-pick"
+  question="Which property matters most when choosing the first process to hand over?"
+  options={[
+    "How slow it is today",
+    "How impressive it will look to Gwen",
+    "How much people dislike doing it",
+    "Whether you can tell cheaply when it's gone wrong",
+  ]}
+  explain="Slow and disliked are good reasons to want help. If nobody can tell when the output is wrong, though, you've moved the work from doing to hoping. The first loop should be one where mistakes show up fast and cost little."
+/>
+
+</Step>
+
+<Step>
+
+## Four questions for any process
+
+- **Volume.** How often does it happen? A quarterly task won't repay the setup.
+- **Checkability.** Can someone confirm the output in less time than it takes to do the work? Against what?
+- **Cost of a miss.** What happens if one output is wrong and nobody catches it?
+- **Who notices a miss.** The person running it, a colleague next week, a customer, or nobody?
+
+The last one gets skipped. A wrong release note is noticed by the engineer who shipped the feature. A customer's warning filed in the wrong place is noticed by nobody until they've left.
+
+Then choose a degree, not a yes or no:
+
+| Degree | What it means | Fits when |
+|---|---|---|
+| **AI drafts** | A person reads and changes every output before it's used | Output goes outside the team, or one miss is expensive |
+| **AI does, a person samples** | Output is used directly. Someone checks some of it on a schedule | High volume, misses are cheap or recoverable, and you can tell right from wrong |
+| **A person does** | AI may look things up, the person decides and writes | The value is in the deciding, or there's no way to check |
+
+The middle degree is a <Term id="human-in-the-loop">human in the loop</Term> only if the sampling really happens.
+
+</Step>
+
+<Step>
+
+## Your eight
+
+Choose a degree for each, and pick the one that goes first. Write it down before you continue.
+
+| Process | How often | What it looks like at Larkspur |
+|---|---|---|
+| Feedback triage | About 25 items a week | Route tickets, NPS comments and chats to a team |
+| Weekly status | Weekly | Priya and Gwen read what moved and what's stuck |
+| Release notes | Every two weeks | Customers read what changed |
+| Meeting recaps | Several a week | Decisions and owners, sent to the people who attended |
+| Competitive scan | Monthly | What other scheduling tools announced |
+| Roadmap prioritization | Quarterly | Which bets get the team's time |
+| Customer replies | Daily | Answers to clinics and salons about their account |
+| Experiment readouts | A few a month | Did the change move the number? |
+
+</Step>
+
+<Step>
+
+## One reasoned version
+
+| Process | Degree | Check, and who notices |
+|---|---|---|
+| Feedback triage | **AI does, person samples** | Each route is right or wrong. Without sampling, the receiving team notices some misses and nobody notices the rest |
+| Meeting recaps | **AI does, person samples** | Attendees notice a wrong owner quickly |
+| Competitive scan | **AI does, person samples** | Open the links. A miss costs little |
+| Weekly status | **AI drafts** | You know what happened, so reading it is fast. Your name is on it |
+| Release notes | **AI drafts** | A promise the product doesn't keep reaches customers. Check against what shipped |
+| Customer replies | **AI drafts** | Wrong answers about money or data land on a customer. Sam's team reads each one |
+| Experiment readouts | **AI drafts** | A wrong definition looks as tidy as a right one. A person checks the definitions and the query |
+| Roadmap prioritization | **A person does** | No label says the choice was right, and you find out months later |
+
+**First: feedback triage.** It has volume, each output can be marked right or wrong, a single miss is usually recoverable, and you can build a set of past items with human labels to test against. That last property is what makes it a good first loop. You'll build it in the next lab.
+
+Its weak spot is the fourth question. Some misses are silent. That decides what the weekly check has to look at, which is the subject of P2.4.
+
+Jordan's choice, customer replies, has volume too. It stays at "AI drafts" until you've seen enough drafts to know which kinds are safe, because the first person to notice a miss is the customer.
+
+<Callout title="Degrees can move" kind="note">
+Start stricter than you think you need. A process earns the looser degree with a record: enough sampled outputs, few misses, and no expensive ones. It goes back when the record turns.
+</Callout>
+
+</Step>
+
+<Step>
+
+<Check
+  id="p2-1.check-notices"
+  objective="p2.pick"
+  question="Two processes have the same volume and are equally easy to check. In one, a miss is spotted by the engineer who reads the output that day. In the other, nobody would notice for a month. What changes?"
+  options={[
+    "Nothing, if the accuracy is the same",
+    "The second needs a deliberate check, such as scheduled sampling, before it runs unattended",
+    "The second should be automated first, since nobody is watching it anyway",
+    "The first needs a stronger model",
+  ]}
+  answer={1}
+  why={{
+    0: "The same error rate does different damage when the errors pile up unseen.",
+    2: "If nobody looks, a fault can run for weeks. That's a reason for more care.",
+    3: "Model choice is a separate question. The difference here is how fast a miss surfaces.",
+  }}
+  explain="Where nobody naturally notices, you have to create the noticing. Otherwise the loop's real error rate is unknown."
+/>
+
+<Check
+  id="p2-1.check-degree"
+  objective="p2.pick"
+  question="Which of these is the strongest reason to keep roadmap prioritization with people?"
+  options={[
+    "It only happens four times a year",
+    "Agents can't read spreadsheets well enough",
+    "Gwen wouldn't like it",
+    "The value is in making and owning the trade-off, and nothing can check the result at the time",
+  ]}
+  answer={3}
+  why={{
+    0: "Low volume makes it a poor first automation, but the deeper problem is that you couldn't check it even if it ran daily.",
+    1: "Agents can read the inputs. Reading them isn't the hard part.",
+    2: "That may be true, and it wouldn't tell you whether the process suits AI.",
+  }}
+  explain="AI can gather evidence and argue the other side. Someone still has to choose and answer for it, and you won't learn whether the choice was right for a long time."
+/>
+
+<Check
+  id="p2-1.check-first"
+  objective="p2.pick"
+  question="Sam proposes automating the monthly support-trends summary that three leaders skim. It's easy to draft and hard to verify. Triage is daily and each item can be marked right or wrong. Which goes first?"
+  options={[
+    "Triage, because you can measure whether it works",
+    "The summary, because leaders will see it",
+    "Both at once, to compare",
+    "Neither, until the model never makes mistakes",
+  ]}
+  answer={0}
+  why={{
+    1: "Visibility raises the cost of a plausible wrong number, and you'd have no cheap way to catch it.",
+    2: "Two new loops mean two sets of checks, and you were given one slot to do properly.",
+    3: "No process meets that bar, including the human one you have today.",
+  }}
+  explain="A first loop should teach you how to run loops. That needs volume and a way to score it."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="Take this with you" kind="key">
+- Ask about **volume, checkability, cost of a miss, and who notices**.
+- Choose a **degree**: AI drafts, AI does and a person samples, or a person does.
+- Silent misses need a **scheduled check** that someone is named for.
+- Start with a process you can **score against past examples**.
+</Callout>
+
+**Try it this week:** list five recurring processes on your team and answer the four questions for each in one line. Circle any where the answer to "who notices" is "nobody".
+
+</Step>

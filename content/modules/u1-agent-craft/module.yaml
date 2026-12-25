@@ -62,6 +62,7 @@ lessons:
     objectives: [u1.plan]
     lab:
       id: u1-4
+      mode: plan
       title: "Plan first, then execute"
       minutes: 12
       where: terminal
@@ -74,6 +75,7 @@ lessons:
     objectives: [u1.recover]
     lab:
       id: u1-5
+      mode: acceptEdits
       title: "Off the rails"
       minutes: 10
       where: terminal

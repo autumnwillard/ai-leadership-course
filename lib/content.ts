@@ -11,6 +11,8 @@ const Where = z.enum(["terminal", "chat", "either"]);
 const Effort = z.enum(["any", "low", "medium", "high", "max"]);
 const Tier = z.enum(["any", "fast", "workhorse", "frontier"]);
 
+const LabMode = z.enum(["manual", "acceptEdits", "plan"]);
+
 const LabMeta = z.object({
   id: z.string(),
   title: z.string(),
@@ -23,6 +25,8 @@ const LabMeta = z.object({
   effortWhy: z.string().optional(),
   /** Folder under labs/ with sample data and a CLAUDE.md, if any. */
   folder: z.string().optional(),
+  /** Permission mode the setup command starts Claude Code in. Never rely on the built-in default: it changes. */
+  mode: LabMode.default("manual"),
 });
 
 const LessonMeta = z.object({

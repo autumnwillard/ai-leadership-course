@@ -1,0 +1,29 @@
+id: p1-how-ai-is-changing-product
+code: P1
+title: "How AI is changing product management"
+block: product
+hours: 0.75
+summary: "What got cheap, what got scarce, who builds now, and whose advice about it deserves your trust."
+objectives:
+  - id: p1.shift
+    text: "Tell which parts of product work AI makes cheaper and which become the bottleneck, and move your own time accordingly."
+  - id: p1.build
+    text: "Decide which changes a PM can ship with an agent, and what review each kind needs."
+  - id: p1.sources
+    text: "Weigh advice about AI and product work by its evidence, its date and what the author sells."
+lessons:
+  - slug: 01-what-got-cheap-what-got-scarce
+    title: "What got cheap, what got scarce"
+    summary: "Output is up and outcomes aren't keeping pace → rework one week of a PM's calendar."
+    minutes: 15
+    objectives: [p1.shift]
+  - slug: 02-who-builds-now
+    title: "Who builds now?"
+    summary: "PMs who ship changes with agents → set the lanes before someone needs them."
+    minutes: 15
+    objectives: [p1.build]
+  - slug: 03-whose-advice-to-trust
+    title: "Whose advice to trust"
+    summary: "Vet voices on AI and product by evidence, date and conflicts of interest."
+    minutes: 15
+    objectives: [p1.sources]

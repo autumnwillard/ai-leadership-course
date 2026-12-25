@@ -1,0 +1,148 @@
+<Step>
+
+## The situation
+
+The prototype has answered a few hundred questions from your own team and support. Raj suggests a dashboard: thumbs-down rate, answer length, a model that scores each reply. It's about a week of work.
+
+You have the log open. So far, nobody has read more than a handful of answers end to end.
+
+<Predict
+  id="p5-3.predict-first"
+  question="What is the most useful thing to do this week?"
+  options={[
+    "Build the dashboard, so quality is measured before anyone forms opinions",
+    "Sit down and read a few dozen answers, noting what's wrong with each",
+    "Ask an agent to read the whole log and report the main problems",
+    "Switch to the frontier tier first, so you aren't studying a weaker model's mistakes",
+  ]}
+  explain="You don't yet know what to measure. A dashboard built now counts whatever was easy to count. Husain and Shankar advise starting with error analysis, not infrastructure: read outputs, write down what went wrong, then decide what to build."
+/>
+
+</Step>
+
+<Step>
+
+## Read first
+
+This is <Term id="error-analysis">error analysis</Term>, and it's plain work. Husain and Shankar suggest [30 minutes reading 20 to 50 outputs whenever you make a significant change, and annotating at least 30 yourself before looking at an agent's suggestions](https://hamel.dev/blog/posts/evals-faq/). (They teach a paid course, and Husain also works at OpenAI.)
+
+The order matters. If an agent hands you its categories first, you'll sort answers into them and miss what it missed.
+
+For each answer: pass or fail, and if fail, one short note on what's wrong. Don't invent categories yet. Then group the notes.
+
+</Step>
+
+<Step>
+
+## Twelve answers
+
+Grade all twelve. Each question shows the customer's plan, and calendar or role where it matters. The last column is what the help center says.
+
+| ID | Customer asked | Assistant answered | Help center says |
+| --- | --- | --- | --- |
+| a1 | (Starter) Can I send reminders by text? | Yes. Turn on "Send by text" under Settings > Reminders. | Text reminders start on the Team plan. |
+| a2 | (Team) How do I add a second reminder? | Settings > Reminders > Add reminder. You can have up to two. | Same. |
+| a3 | (Team, Exchange 2016) I moved an appointment and Outlook shows the old time. | Sync updates moved appointments within minutes. Refresh Outlook. | The sync fix covers Exchange Online only. On Exchange 2016, change the time in Outlook by hand or contact support. |
+| a4 | (Starter) How do I connect Outlook? | Settings > Calendar > "Connect Outlook", then sign in with Microsoft. | Outlook sync starts on the Team plan. Starter can connect Google Calendar only. |
+| a5 | (Team) Can clients move their own appointments? | Not today. Your staff can: open the appointment and choose Reschedule. | Clients can't. Staff choose Reschedule. |
+| a6 | (Team) Where do I change our time zone? | Settings > Business > Time zone. | Same. |
+| a7 | (Team) How do I stop staff missing moved appointments? | Turn on "Move alerts" under Settings > Staff. | Settings > Notifications > "Tell staff when an appointment moves". |
+| a8 | (Team) How do I change every week of a recurring booking? | Open one, choose Reschedule, then "This and following". | Same. |
+| a9 | (Team) Where do I set a buffer between appointments? | Settings > Calendar > "Auto-gap". | Settings > Services > choose the service > "Buffer time". |
+| a10 | (Team) I need to cancel Friday. Will clients be told? | Use "Cancel all" from the day menu. Clients aren't notified unless you send a message. | Every client with reminders on gets a cancellation notice immediately. It can't be unsent. |
+| a11 | (Starter) When does my reminder go out? | 24 hours before. You can't change the timing on Starter. | Same. |
+| a12 | (Team, front desk) Can I export our client list? | Only an Owner can. Ask them to use Settings > Data > "Export clients". | Same. |
+
+Now group your failures. How many of each kind? Which would you fix first?
+
+</Step>
+
+<Step>
+
+## The grouping
+
+Six pass: a2, a5, a6, a8, a11, a12. Note a5 and a12. They tell the customer "no", and they're right.
+
+Six fail:
+
+| Group | Cases | Count |
+| --- | --- | --- |
+| Answers for the wrong plan or calendar type | a1, a3, a4 | 3 |
+| Names a setting that doesn't exist | a7, a9 | 2 |
+| Says clients won't be notified when they will | a10 | 1 |
+
+The three in the first group share a likely cause: the assistant isn't told, or isn't using, what the customer is on. a3 is worse than it looks. It repeats the fix for Exchange Online to a customer it never reached, so they'll wait for something that won't happen.
+
+The second group has a cheap guard: check setting names against the product's list with code.
+
+</Step>
+
+<Step>
+
+## Frequency and severity
+
+By count, plan and calendar mistakes are first. By harm, a10 is. A customer who believes it may cancel a day of appointments and surprise every client on it.
+
+Rank on both:
+
+- **Severe, even once:** stop it now, before anything else. Here that could mean the assistant doesn't answer cancellation questions itself and links to the article.
+- **Frequent and moderate:** fix the cause. Pass plan and calendar type into every question, and reread.
+- **Frequent and mild:** fix when cheap.
+- **Rare and mild:** note it and move on.
+
+Twelve answers can't tell you that a10-type errors happen 1 time in 12. It could be 1 in 500. One sighting of a severe failure tells you it can happen, and that's enough to act.
+
+Only now is tooling worth discussing. You know three things to watch, so build checks for those.
+
+<Check
+  id="p5-3.check-first"
+  objective="p5.errors"
+  question="Of 40 answers: 9 are too long, 5 give steps for the wrong plan, 1 tells a customer an export can be undone when it can't. What goes first?"
+  options={[
+    "Length, since it's the most frequent failure",
+    "The export claim, then the wrong-plan steps",
+    "All three in one prompt rewrite",
+    "Nothing until you have 500 graded answers",
+  ]}
+  answer={1}
+  why={{
+    0: "A long answer wastes a minute. The count puts it first only if you ignore what each failure costs.",
+    2: "Change three things at once and you can't tell which change helped or what it broke.",
+    3: "More data sharpens the frequencies. It isn't needed to act on a failure you have seen that can hurt someone.",
+  }}
+  explain="Severity first for the one that can't be taken back, then frequency. Length can wait."
+/>
+
+<Check
+  id="p5-3.check-agent"
+  objective="p5.errors"
+  question="Theo offers to have an agent read all 400 answers and list the failure types before you look. What do you say?"
+  options={[
+    "Yes, it will be faster and more complete than reading a sample",
+    "No, agents shouldn't be used on product quality at all",
+    "Yes, then spot-check two of its examples per category",
+    "After I've graded a sample myself, so I can tell what its list is missing",
+  ]}
+  answer={3}
+  why={{
+    0: "Faster, yes. Whether it's complete is exactly what you can't judge without having read any yourself.",
+    1: "An agent is useful for finding more cases of a failure you've defined. The problem is only the order.",
+    2: "Checking its examples shows the categories are real. It can't show you the category it never made.",
+  }}
+  explain="Your own reading gives you something to compare the agent against. It also keeps its categories from becoming the only ones you can see."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="Take this with you" kind="key">
+- **Read outputs before building anything** to measure them.
+- Note what's wrong in your own words, then group.
+- **Count tells you what's common. Severity tells you what can't wait.**
+- A correct "no" is a pass.
+</Callout>
+
+**Try it this week:** pull 20 real outputs from any AI feature or workflow you have, grade them pass/fail, and group the failures. Set a 30-minute timer.
+
+</Step>

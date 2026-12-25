@@ -39,3 +39,7 @@ npm run lint
 npm run test:e2e   # Playwright: every page, axe (WCAG 2.2 AA), and a full lesson flow
 npm run db:generate  # after changing lib/db/schema.ts
 ```
+
+## License
+
+[MIT](LICENSE). It covers the app, the lessons and the labs, so you can reuse and adapt them if you keep the copyright and license notice.

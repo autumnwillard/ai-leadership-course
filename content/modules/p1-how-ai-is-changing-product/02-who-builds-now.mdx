@@ -1,0 +1,160 @@
+<Step>
+
+## The situation
+
+Wednesday, 4:40 pm. Theo, a fellow PM on your team, has opened a pull request. An agent wrote it. It changes the wording of the booking confirmation and, while it was there, adds a "remind me 2 hours before" option to the same screen.
+
+Lena comments: "Who asked for this, and who's going to maintain it?" Then she messages you: "I've got four of my own reviews waiting." Theo messages you too: "It's 30 lines. It would have sat in the backlog until March."
+
+Both of them want you to take their side.
+
+<Predict
+  id="p1-2.predict-theo"
+  question="What's the most useful thing to settle first?"
+  options={[
+    "Whether PMs should be opening pull requests at all",
+    "Which kind of change each part of this is, and what review that kind needs",
+    "Whether the code is any good",
+    "Whether Theo's agent was running on the frontier tier",
+  ]}
+  explain="A yes-or-no rule about PMs will be wrong half the time. The wording change and the new reminder option carry very different risks, and they happen to be in the same pull request. Sorting by risk gives Theo and Lena something to agree on before they argue about the code."
+/>
+
+</Step>
+
+<Step>
+
+## Both of them are right
+
+<Compare title="Two fair positions">
+<Side label="Theo">
+
+- Small fixes that nobody prioritizes add up, and customers see them.
+- A working change is a clearer request than a paragraph in a ticket.
+- Waiting until March for 30 lines is waste.
+- Building it taught him how the booking screen behaves.
+
+</Side>
+<Side label="Lena">
+
+- Every change needs a reader, and her queue is already long.
+- Whoever merges it gets paged when it breaks.
+- "30 lines" says little about what those lines touch.
+- Unplanned features pile up into a product nobody designed.
+
+</Side>
+</Compare>
+
+Lena's first point has numbers behind it. In a [December 2026 working paper](https://fion.ac/jellyfish.pdf) covering several hundred firms, Chen and Stratton found that after AI agents arrived, pull requests opened per worker rose 35.7% and the time from review submission to merge rose 56.1%. Generated code is cheap to write and costs the same attention to read. When you let PMs ship, you're spending someone's review hours, and you should say whose.
+
+Theo has support too. [Cagan argues](https://www.svpg.com/ai-and-the-future-of-the-product-role/) there is now less need for product managers on feature teams, and that discovery is defined much more by product sense and judgement. (That's an opinion from a firm that sells product coaching.) Neither source says PMs should or shouldn't merge code. That's your call to make with Marcus.
+
+</Step>
+
+<Step>
+
+## Lanes by cost of a miss
+
+Set <Term id="review-lanes">lanes</Term> before the next pull request, based on what happens if the change is wrong.
+
+| Lane | Examples | Review it needs | Who owns it afterwards |
+|---|---|---|---|
+| **1. Copy and config** | Wording, a help link, a default label | One engineer reads the diff. Automated checks pass. Whoever owns the words confirms them | The team that owns the screen |
+| **2. Small reversible UI, behind a flag** | A layout tweak, a new filter, an empty-state hint | Engineer review plus someone trying it in the running app. A named flag and a way to turn it off | A named engineer accepts it at review. The PM owns the decision to keep or remove the flag |
+| **3. Data, money, permissions, integrations** | Billing rules, database changes, who can see what, calendar sync, outbound messages | Not a PM's change to ship. Write the problem and, if useful, a prototype. An engineer builds or rebuilds it | Engineering, from the start |
+
+Three rules make the lanes work:
+
+- **The riskiest part sets the lane.** A wording change bundled with a reminder that sends messages is a lane 3 pull request.
+- **If you can't tell, it goes up a lane.** The person asking to move it down has to say why.
+- **A reviewer has to agree in advance.** Agree a weekly budget, for example two lane 1 or 2 changes from PMs, and a named engineer. Without it, PM changes jump or clog the queue.
+
+In Theo's case: split it. The wording goes through lane 1 today. The reminder sends messages to people's phones, so it becomes a problem statement with his working version attached.
+
+</Step>
+
+<Step>
+
+## Why "it's small" isn't a lane
+
+Agents make changes that look tidy and reach further than they seem. A line count won't tell you that a config value is read by billing, or that a "helpful" extra script stores a key.
+
+One real case: [Together AI reported](https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026) that an AI coding agent committed a credential to a public repository, and an outsider used it to download stored customer prompt samples before the commit was reverted. The fixes included short-lived, scoped credentials and checking all pull requests for credentials.
+
+Treat this as a risk of agent-written changes from anyone. Lanes decide who reads a change. Some protections shouldn't depend on any reader: automatic <Term id="secrets">secret</Term> scanning on every pull request, and credentials for agents that expire and can do very little (<Term id="least-privilege">least privilege</Term>). Ask Marcus whether you have both before you open a lane to anyone new.
+
+</Step>
+
+<Step>
+
+<Check
+  id="p1-2.check-lane"
+  objective="p1.build"
+  question="A PM's agent changes the text of a cancellation email and also the number of hours' notice the system requires before it charges a fee. Which lane?"
+  options={[
+    "Lane 1. Both are one-line edits to text and config",
+    "Lane 2, as long as it's behind a flag",
+    "Lane 1 for the pull request, with a note to Finance",
+    "Lane 3. The notice period changes who gets charged, and the riskiest part sets the lane",
+  ]}
+  answer={3}
+  why={{
+    0: "The notice period lives in config, but changing it changes money. Where a value is stored doesn't decide its risk.",
+    1: "A flag helps you turn it off. It doesn't refund the people charged while it was on.",
+    2: "Telling Finance is good, and the change still needs an engineer to build and own it.",
+  }}
+  explain="Lanes follow the cost of a miss. A fee rule touches money and customer promises, so the whole bundle goes to lane 3 unless it's split."
+/>
+
+<Check
+  id="p1-2.check-owner"
+  objective="p1.build"
+  question="A lane 2 change Theo built breaks on a Saturday, three weeks after release. What should have been true before it merged?"
+  options={[
+    "Theo agreed to fix anything he built",
+    "A named engineer accepted it at review, and there was a flag to turn it off",
+    "The agent that wrote it left detailed code comments",
+    "Two PMs had approved it",
+  ]}
+  answer={1}
+  why={{
+    0: "Theo can own the product decision. If he can't debug it on a Saturday, a promise to fix it isn't ownership.",
+    2: "Comments help the next reader, and someone still has to be that reader.",
+    3: "PM approval says the behavior is wanted. It says nothing about who keeps it running.",
+  }}
+  explain="Decide ownership at review time. Someone who can act has accepted the code, and there's a way to switch it off without a deploy in a hurry."
+/>
+
+<Check
+  id="p1-2.check-load"
+  objective="p1.build"
+  question="PMs open ten small pull requests in a week, all in lane 1. Lena's own reviews slip. What's the fix?"
+  options={[
+    "Let PMs merge lane 1 changes without review",
+    "Ask Lena to review faster",
+    "Set a weekly budget for PM changes with Marcus, and batch or drop the rest",
+    "Ban PM pull requests",
+  ]}
+  answer={2}
+  why={{
+    0: "Some of those changes will be wrong, and then nobody has seen them. Low risk is a reason for quick review, and one reader is already quick.",
+    1: "Faster review of more changes means shallower review, including of the risky ones.",
+    3: "That throws away useful small fixes to solve a capacity problem a budget can handle.",
+  }}
+  explain="Review time is a shared, limited thing. Ten cheap changes can still be expensive. A budget makes the trade visible, so PM fixes compete openly with engineering work."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="Take this with you" kind="key">
+- Sort changes by **cost of a miss**: copy and config, reversible UI behind a flag, then data, money, permissions and integrations.
+- **The riskiest part sets the lane.** Split bundles.
+- Name the **owner afterwards** before the merge.
+- Generated code adds **review load to someone**. Agree the budget with them first.
+</Callout>
+
+**Try it this week:** take the last three changes a non-engineer asked for on your team. Put each in a lane, check it with an engineer, and note where you disagreed.
+
+</Step>

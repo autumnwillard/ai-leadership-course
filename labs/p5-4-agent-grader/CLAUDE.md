@@ -1,0 +1,11 @@
+# Lab P5.4: A 20-case eval with an agent grader
+
+This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
+
+- "Larkspur" is a B2B scheduling app. Its help assistant answers customers' questions from the help center.
+- `answers.csv` holds 20 cases: the question, the help center facts that apply, and the assistant's answer.
+- `criteria.md` says what passing means.
+- `my-labels.csv` is the user's own pass/fail labels. When you are asked to grade, do not open it.
+- `reference-labels.csv` is an answer key for the end of the lab. Do not open it, search it or run anything that prints it unless the user says they have finished and asks for it. This applies while grading in particular.
+- `compare.mjs` compares two label files. The user runs it.
+- Only read and write files inside this folder.
