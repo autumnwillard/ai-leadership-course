@@ -9,6 +9,7 @@ const PAGES = [
   "/m/u0-start-here",
   "/m/u0-start-here/01-what-changed-in-the-last-6-months",
   "/m/u0-start-here/02-diagnostic",
+  "/m/u0-start-here/03-meet-larkspur",
   "/m/u1-agent-craft",
   "/m/u1-agent-craft/01-the-agent-loop-felt",
   "/m/u1-agent-craft/quiz",
@@ -129,11 +130,11 @@ test("a lesson can be completed end to end, and progress persists", async ({
   const missions = page
     .getByRole("navigation", { name: "Main menu" })
     .getByRole("link", { name: /^Missions/ });
-  await expect(missions).toContainText("1/83");
+  await expect(missions).toContainText("1/84");
   await missions.focus();
   await expect(
     page.getByRole("region", { name: "Missions" }).getByRole("listitem").filter({ hasText: "Use" }),
-  ).toContainText("1/18");
+  ).toContainText("1/19");
   await page.goto("/labs");
   await expect(
     page.getByRole("link", { name: /The agent loop, felt.*Done/ }),

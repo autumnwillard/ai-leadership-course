@@ -19,6 +19,7 @@ const LABS = [
   "u3-scaling-yourself/04-the-overnight-contract-small",
   "u3-scaling-yourself/05-debug-a-bad-session",
 ];
+const TOYS = ["u3-scaling-yourself/01-the-trust-ladder", "l1-leading-adoption/02-where-it-gets-stuck"];
 const SHOTS = process.env.SHOT_DIR;
 
 // Other specs share the test DB, so leave no progress behind.
@@ -77,10 +78,13 @@ for (const key of LESSONS) {
     if (LABS.includes(key)) await expect(setup).toContainText("claude --permission-mode acceptEdits");
 
     const predict = page.locator("fieldset", { has: page.getByRole("button", { name: "Lock in prediction" }) });
-    await expect(predict).toHaveCount(1);
-    await predict.locator("label").first().click();
-    await predict.getByRole("button", { name: "Lock in prediction" }).click();
-    await expect(page.getByRole("heading", { name: "Here's what usually happens" })).toBeVisible();
+    const hasToy = TOYS.includes(key); // a toy opens the lesson instead of a prediction
+    await expect(predict).toHaveCount(hasToy ? 0 : 1);
+    if (!hasToy) {
+      await predict.locator("label").first().click();
+      await predict.getByRole("button", { name: "Lock in prediction" }).click();
+      await expect(page.getByRole("heading", { name: "Here's what usually happens" })).toBeVisible();
+    }
 
     const graded = page.locator("fieldset", { has: page.getByRole("button", { name: "Check answer" }) });
     const nChecks = await graded.count();

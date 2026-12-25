@@ -49,8 +49,9 @@ for (const slug of LESSONS) {
       await expect(status).toHaveText(`Step ${i + 1} of ${total}`);
     }
 
-    // Every lesson has one prediction, at least two graded checks and a lab.
-    await expect(page.getByRole("button", { name: "Lock in prediction" })).toHaveCount(1);
+    // Every lesson opens with a prediction or a toy, and has at least two graded checks and a lab.
+    const hasToy = slug === "03-context-that-persists";
+    await expect(page.getByRole("button", { name: "Lock in prediction" })).toHaveCount(hasToy ? 0 : 1);
     const graded = page.locator("fieldset", { has: page.getByRole("button", { name: "Check answer" }) });
     const nChecks = await graded.count();
     expect(nChecks).toBeGreaterThanOrEqual(2);
@@ -60,9 +61,11 @@ for (const slug of LESSONS) {
 
     // Answer everything so axe also sees the feedback states.
     const predict = page.locator("fieldset", { has: page.getByRole("button", { name: "Lock in prediction" }) });
-    await predict.locator("label").first().click();
-    await predict.getByRole("button", { name: "Lock in prediction" }).click();
-    await expect(page.getByRole("heading", { name: "Here's what usually happens" })).toBeVisible();
+    if (!hasToy) {
+      await predict.locator("label").first().click();
+      await predict.getByRole("button", { name: "Lock in prediction" }).click();
+      await expect(page.getByRole("heading", { name: "Here's what usually happens" })).toBeVisible();
+    }
     for (let i = 0; i < nChecks; i++) {
       const check = graded.first(); // answered checks drop out of the locator
       await check.locator("label").first().click();

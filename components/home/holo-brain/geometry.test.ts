@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 import { buildGeometry, highlightMask, HL, placeSlots, type BrainLesson } from "./geometry";
 
-// As many lessons as the real course (83), in 20 made-up modules over 6 blocks.
-const SIZES = [2, 5, 5, 4, 4, 4, 5, 4, 4, 4, 4, 5, 4, 4, 4, 4, 4, 4, 4, 5];
+// As many lessons as the real course (84), in 20 made-up modules over 6 blocks.
+const SIZES = [3, 5, 5, 4, 4, 4, 5, 4, 4, 4, 4, 5, 4, 4, 4, 4, 4, 4, 4, 5];
 const LESSONS: BrainLesson[] = SIZES.flatMap((n, m) =>
   Array.from({ length: n }, (_, i) => ({ key: `m${m}/${i}`, code: `M${m}.${i + 1}`, title: `Lesson ${i + 1}`, lab: i === 2, module: `m${m}`, block: Math.min(5, m >> 2) })),
 );
@@ -12,9 +12,9 @@ const dist = (a: { x: number; y: number; z: number }, b: { x: number; y: number;
 describe("holo brain placement", () => {
   const geo = buildGeometry(LESSONS, PARAMS);
 
-  test("there is one slot per lesson: 83", () => {
-    expect(LESSONS).toHaveLength(83);
-    expect(placeSlots(7, 83).slots).toHaveLength(83);
+  test("there is one slot per lesson: 84", () => {
+    expect(LESSONS).toHaveLength(84);
+    expect(placeSlots(7, 84).slots).toHaveLength(84);
     expect(geo.anchors.map((a) => a.key)).toEqual(LESSONS.map((l) => l.key));
   });
 
@@ -39,11 +39,11 @@ describe("holo brain placement", () => {
   });
 
   test("is deterministic for a seed, and the seed matters", () => {
-    expect(placeSlots(7, 83)).toEqual(placeSlots(7, 83));
+    expect(placeSlots(7, 84)).toEqual(placeSlots(7, 84));
     const again = buildGeometry(LESSONS, PARAMS);
     expect(Array.from(again.X)).toEqual(Array.from(geo.X));
     expect(again.anchors.map((a) => [a.x, a.y, a.z])).toEqual(geo.anchors.map((a) => [a.x, a.y, a.z]));
-    expect(placeSlots(8, 83).slots.map((s) => s.d)).not.toEqual(placeSlots(7, 83).slots.map((s) => s.d));
+    expect(placeSlots(8, 84).slots.map((s) => s.d)).not.toEqual(placeSlots(7, 84).slots.map((s) => s.d));
   });
 
   test("the point count follows the intensity scale", () => {

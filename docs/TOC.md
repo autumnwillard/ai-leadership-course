@@ -16,14 +16,15 @@
 
 # Shared: Use (5 h)
 
-### U0. Start here (0.33 h)
+### U0. Start here (0.42 h)
 1. **What changed in the last 6 months.** A skimmable timeline of models, agents, adoption and regulation.
 2. **Diagnostic.** 12 "what would you do?" scenarios. It recommends modules to skip.
+3. **Your first day at Larkspur.** Try the made-up company's product, hit its bug and meet the people. Five minutes.
 
 ### U1. Agent craft (2.0 h)
 1. 🧪 [T] **The agent loop, felt.** A first real run, then the picture of what happened (context window, tools, non-determinism), drawn on your own session.
 2. 🧪 [T] **Goal + a way to check it.** The same task delegated with and without a brief, and the "restate the brief back to me" trick.
-3. 🧪 [T] **Context that persists.** `CLAUDE.md` as "rules I'm tired of repeating," with outputs compared with and without it.
+3. 🧪 [T] **Context that persists.** Sort notes between a prompt, `CLAUDE.md` and a skill, then `CLAUDE.md` as "rules I'm tired of repeating," with outputs compared with and without it.
 4. 🧪 [T] **Plan first, then execute.** Break the work down, approve the plan, use checkpoints.
 5. 🧪 [T] **Off the rails.** Spot loops, scope creep and test-gaming, then interrupt, rewind or restart.
 6. 🧪 [T] **Review output fast.** Demand evidence, read diffs rather than narration, spot-check by risk.
@@ -38,7 +39,7 @@
 *Artifact: your personal agent setup: a folder with a `CLAUDE.md`, one skill, one MCP connection, and a started "what AI did / what I fixed" log.*
 
 ### U3. Scaling yourself (1.25 h)
-1. **The trust ladder.** Local → checked → longer → parallel → unattended. Trust first, then parallel.
+1. **The trust ladder.** Fifty runs, three jobs, one price per mistake → local → checked → longer → parallel → unattended. Trust first, then parallel.
 2. 🧪 [T] **Two agents at once.** Separate checkouts, a clash git can't see, and the bottleneck moving to your review.
 3. 🧪 [T] **Hooks, and picking the right tool.** What prompts, `CLAUDE.md`, skills, hooks, MCP and subagents are each for, then a rule that holds even when you ask to break it.
 4. 🧪 [T] **The overnight contract, small.** A bounded unattended run (goal, finish condition, permissions, escape hatch), then a morning audit.
@@ -91,7 +92,7 @@
 
 ### L1. Leading adoption (1.75 h)
 1. **Adoption is social, and the rollout shape.** Peer effects, why mandates fail, pilot → champions → visible wins → norms.
-2. **Where it gets stuck next.** Sharing, setup, environments, review, tests: what Shopify, Figma, Stripe, Linear and Anthropic hit, and what they changed → find your team's stuck step.
+2. **Where it gets stuck next.** Sharing, setup, environments, review, tests: what Shopify, Figma, Stripe, Linear and Anthropic hit, and what they changed → review simulator, then find your team's stuck step.
 3. **Show your session.** Upskilling by reviewing real agent sessions together, not with slide decks.
 4. 🧪 [T] **Ship the shared asset.** Turn one person's good setup into the team's: what to share, how people join, who prunes it. Includes Figma's PM OS.
 5. 🧪 [C] **Hard conversations.** Role-play the skeptic, the anxious junior and the over-enthusiast in chat (scripted in-app version also available).

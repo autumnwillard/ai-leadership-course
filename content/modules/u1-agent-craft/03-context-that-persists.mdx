@@ -2,51 +2,35 @@
 
 ## The situation
 
-Every Friday you have an agent draft the weekly status update for the Outlook sync project. And every Friday you type the same corrections: lead with the status, use the failure *rate*, don't name customers in a channel with contractors in it, use real dates.
+Your agent is like a brilliant new hire with one odd problem: its desk is cleared after every session. Whatever you told it on Friday is gone by Monday.
 
-The agent isn't being stubborn. It has never seen last Friday.
+So where you put a note matters as much as what it says. Have a go.
 
-<Predict
-  id="u1-3.predict-memory"
-  question="On Friday you corrected the agent's update three times in one session. On Monday you start a new session. What does it remember of Friday's corrections?"
-  options={[
-    "All of them. It learns from corrections",
-    "Nothing, unless they were saved somewhere a new session loads",
-    "Only the most recent correction",
-    "All of them, as long as it's the same folder",
-  ]}
-  explain="Each session starts with a fresh context window. Corrections typed into chat live only in that conversation. Two things do carry over in Claude Code: CLAUDE.md files, which you write, and auto memory, notes Claude may write for itself. This lesson is about the first."
-/>
+<NotesToy />
 
 </Step>
 
 <Step>
 
-## What this file is
+## What just happened
 
-`CLAUDE.md` is a page of notes, in plain text, that you keep in your project folder. Claude Code reads it at the start of every session, before you type anything. It's like the page you'd hand a contractor on their first morning: what this is, how we do things, what to watch out for.
+You found the three places a note can live.
 
-It isn't code, and there's no special format. You can write it in any text editor, or ask the agent to.
+**Saying it** works right now, and only now. That's perfect for thanking Raj, and hopeless for a rule you care about every week.
 
-**`AGENTS.md`** is the same idea under a name that many other agents read. If your team uses a different tool, look for that one.
+**`CLAUDE.md`** is a note waiting on the desk each morning. It's a plain text file in your project folder, and Claude Code reads it before you type anything. Other agents look for the same thing under the name **`AGENTS.md`**.
 
-You'll also hear about **skills**. Here's the short version:
+**A skill** is a recipe card in the drawer. The agent takes it out when that kind of job comes up, so 20 steps for release notes don't crowd the desk while it writes a status update. You'll make one in U2.5.
 
-| | Read | Good for |
-|---|---|---|
-| **Prompt** | Once, now | This task only |
-| **`CLAUDE.md` or `AGENTS.md`** | At the start of every session | Short rules that nearly always apply |
-| **Skill** | Only when that kind of job comes up | The steps for one repeated job |
-
-You'll build a skill in U2.5, and U3.3 has the full map, including hooks. For now, one file is enough.
+Of course, unlike a real new hire, it won't pick up your habits by watching you. If a rule should stick, somebody has to write it down.
 
 </Step>
 
 <Step>
 
-## Run it
+## Now do it for real
 
-The lab has three short rounds: correct by hand, see what a new session forgets, then write the rules down once.
+Every Friday you have an agent draft the status update for the Outlook sync project. Every Friday you type the same corrections. Marcus, the engineering manager, wants the status first and the failure *rate*, and no customer names, because contractors read the channel.
 
 <AgentLab
   id="u1-3"
@@ -113,63 +97,28 @@ To run the lab again, use the **Start over** command under Setup. It replaces yo
 
 <Step>
 
-## What belongs in CLAUDE.md
+## Keep the note short
 
-Think of `CLAUDE.md` as **the rules you're tired of repeating**. Anthropic's own guidance is to add a line when:
+Everything on the desk gets a little of the agent's attention, needed or not. So:
 
-- you've corrected the same thing **twice**,
-- a reviewer catches something the agent should have known,
-- a new teammate would need the same context.
+- **Add a line when you've corrected the same thing twice.**
+- **Make it checkable.** "Report the failure rate next to last week's" works. "Be accurate" doesn't.
+- **Leave out what it can look up itself,** such as which folders exist.
+- **Stay under about 200 lines.** Anthropic suggests the same limit.
 
-It works best short and specific: under about 200 lines, each one concrete enough to check ("report the failure rate with last week's rate," not "be accurate about metrics"). Every line uses a little of the agent's attention on *every* task, relevant or not.
+Where you save the file decides who gets the note:
 
-**What to leave out:**
+| File | Who it's for |
+|---|---|
+| `CLAUDE.md` in the project folder | Everyone on the project, if you share it through git |
+| `CLAUDE.local.md` in the project folder | You, on this project |
+| `~/.claude/CLAUDE.md` | You, on every project |
 
-- **One-offs.** "Thank Raj this week" goes in this week's prompt.
-- **What it can find itself.** Folder layouts, file contents. It will read those anyway.
-- **Long procedures.** A 20-step release checklist belongs in a skill that loads only when needed (U2.5).
-- **Rules that must never break.** `CLAUDE.md` is context, not enforcement: the agent follows it almost every time, not every time. For a hard "never," use an enforced control like a hook or a permission rule (U3.3).
-
-</Step>
-
-<Step>
-
-## Where the file lives decides who it applies to
-
-| File | Applies to | Shared? |
-|---|---|---|
-| `~/.claude/CLAUDE.md` | You, in every project | No, it's only on your machine |
-| `CLAUDE.md` in the project folder | Everyone working in that folder | Yes, if it's committed to git |
-| `CLAUDE.local.md` in the project folder | You, in this project | No, keep it out of git |
-
-Claude Code also loads `CLAUDE.md` files from the folders *above* where you start it, and picks up ones in subfolders when it starts working there. If a repo has an `AGENTS.md` (the cross-tool equivalent) and no `CLAUDE.md`, Claude Code reads that instead.
-
-<Callout title="For a team, this is the cheapest leverage you have" kind="key">
-A project `CLAUDE.md` turns one person's hard-won corrections into everyone's default. When the same review comment comes up for the third time, the fix isn't another comment. It's one line in the file the agent reads every session.
-</Callout>
+One more thing. A note is still only a note: the agent almost always follows it, and now and then it doesn't. For a rule that can never be broken, you want a locked door. That's a hook, in U3.3.
 
 </Step>
 
 <Step>
-
-<Check
-  id="u1-3.check-belongs"
-  objective="u1.context"
-  question="Which of these belongs in your team's project CLAUDE.md?"
-  options={[
-    "This sprint we're focused on the Outlook sync fix.",
-    "The full 20-step checklist for publishing release notes.",
-    "The project has a week-44 folder and a week-45 folder.",
-    "Status updates go to #eng-all, which includes contractors: never name customers; describe them instead.",
-  ]}
-  answer={3}
-  why={{
-    0: "It's true for two weeks and then wrong. Temporary focus goes in the prompt, or it goes stale and misleads later sessions.",
-    2: "The agent can see the folders itself. Writing them down costs attention on every task and adds nothing.",
-    1: "A long procedure that only matters sometimes belongs in a skill that loads when needed, not in a file loaded every session.",
-  }}
-  explain="It's durable, it's something the agent can't discover from the files, and it's a correction you'd otherwise repeat. That's the test."
-/>
 
 <Check
   id="u1-3.check-ignored"
@@ -214,13 +163,9 @@ A project `CLAUDE.md` turns one person's hard-won corrections into everyone's de
 <Step>
 
 <Callout title="Take this with you" kind="key">
-- Every session starts fresh. **Chat corrections don't carry over**; `CLAUDE.md` does.
-- Add a line when you've **corrected the same thing twice**. Keep it short and concrete.
-- Leave out **one-offs**, **what the agent can read itself**, and **long procedures**.
-- `CLAUDE.md` is **guidance, not enforcement**. A hard "never" needs an enforced control.
-- **Where it lives decides who it applies to**: you, your project, or your team.
+Say it once for today. Put it in `CLAUDE.md` for every day. Make it a skill for one kind of job.
 </Callout>
 
-**Try it this week:** next time you type a correction to an agent that you've typed before, stop and add it to a `CLAUDE.md` instead. Check a week later whether you've had to type it again.
+**Try it this week:** the next time you type a correction you've typed before, stop and put it in `CLAUDE.md` instead.
 
 </Step>

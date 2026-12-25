@@ -2,102 +2,59 @@
 
 ## The situation
 
-Six months ago Gwen asked for more people using AI. She got it. Most of Larkspur uses an agent every week, and the demo channel is busy.
+Gwen, Larkspur's VP of Product, wanted everyone using AI, and now they are. She has a new question: "Everyone tells me they're faster. So why isn't anything reaching customers sooner?"
 
-Now she has a different question. "Everyone tells me they're faster. So why does it feel like nothing is reaching customers any sooner?"
+She'd like to buy more agents. Try that first.
 
-She'd like to buy more licenses. You'd like to look first.
-
-<Predict
-  id="l1-2.predict-faster"
-  question="A team makes one step of its work three times faster with agents. What usually happens to the whole process?"
-  options={[
-    "It gets three times faster too",
-    "Work piles up at the next slowest step, and the total improves much less",
-    "It gets slower, because AI work is lower quality",
-    "Nothing changes at all",
-  ]}
-  explain="Speeding up one step moves the queue. Drafts come faster and wait for review. Tools get built and nobody else can open them. The companies in this lesson each found a different place where work piled up."
-/>
+<QueueToy />
 
 </Step>
 
 <Step>
 
-## Five places it got stuck
+## Wide road, narrow bridge
 
-These are real companies describing their own fixes. They picked what to share, so read the numbers as claims and pay more attention to the pattern: what piled up, and what they changed.
+If you widen the road before a narrow bridge, everyone just gets to the bridge sooner.
 
-| Where it stuck | What it feels like | Who wrote about it |
-|---|---|---|
-| **Sharing** | "I built a great little tool. How do I get it to you?" | Shopify |
-| **Setup** | Everyone has their own prompts, and only a few are good | Figma |
-| **A safe place to work** | Agents wait for permission, or have more access than anyone likes | Stripe |
-| **Review** | Lots of drafts, and the same few people reading them | A study of several hundred companies |
-| **Checks** | Tests and approvals built for human speed | Anthropic, Linear |
+You were the bridge. Going from two agents to four filled the waiting pile and shipped nothing extra. Rushing let mistakes out. What worked was deciding that some things didn't need to cross your desk at all.
+
+It happens outside the toy, too. A [December 2026 working paper](https://fion.ac/jellyfish.pdf) looked at several hundred firms using coding agents. Each worker opened 35.7% more pull requests, and the time from asking for review to merging went up 56.1%.
+
+Review is only one bridge. Here are four more, from companies that found theirs. They're telling their own stories, so take the numbers as claims.
 
 </Step>
 
 <Step>
 
-## Sharing: Shopify's Quick
+## "How do I get this to you?" Shopify
 
-Employees at Shopify could build small tools and pages with AI. Then they got stuck. "The hard part was getting those things in front of anyone else," two of its engineers [wrote in June 2026](https://shopify.engineering/quick).
+People at Shopify could build small tools with AI, and then got stuck. "The hard part was getting those things in front of anyone else," two engineers [wrote](https://shopify.engineering/quick).
 
-So Shopify built **Quick**, an internal site host. You give it a folder, and you get back a web address that only employees can open. By their count, it holds more than 50,000 sites, and over half the company has made one. It ran on one server that cost $200 a month.
+So Shopify built **Quick**. Hand it a folder, and you get a web address only employees can open. No approval, no setup. By their count it holds over 50,000 sites, and more than half the company has made one.
 
-What's worth copying is how little it does:
+The catch: any employee can open any site, and overwrite it. Great for a lunch poll. Never for salaries.
 
-- **One gate for everything.** You have to be signed in as an employee. Nobody sets up access for each tool.
-- **No approval step.** Publishing takes seconds.
-- **They keep saying no to features.** "The constraints are the whole point."
+## "Which prompt are you using?" Figma
 
-There's a cost. Any employee can see any site, and can overwrite it too. That works for a team dashboard or a lunch poll. It isn't the place for salaries or customer data, so say so on the first page people see.
+Figma's product managers each had their own prompts and skills. They [built one shared set](https://www.figma.com/blog/inside-a-figma-pms-ai-toolkit/), called PM OS: 31 skills that every PM installs, plus a private space of their own.
 
-## Setup: Figma's PM OS
-
-At Figma, product managers each had their own prompts and skills. PM leader Ezra Mechaber [described in December 2026](https://www.figma.com/blog/inside-a-figma-pms-ai-toolkit/) how they made one shared set, called PM OS: 31 skills that every PM downloads, plus a private space for their own context.
-
-Two choices stand out. They started with far too many skills and **cut** them. And they held an offsite where every PM installed it and "roasted" it, so people had tried it and changed it before anyone called it the standard. The article gives no measured results. L1.4 has you build a small version for your team.
+They started with far too many and cut them. Then every PM installed it at an offsite and "roasted" it. The article doesn't give measured results. You'll build a small version for your team in L1.4.
 
 </Step>
 
 <Step>
 
-## A safe place to work: Stripe
+## "Can I let it run?" Stripe
 
-An agent that asks permission at every step needs someone sitting next to it. One that never asks could do real damage. Stripe [wrote in February 2026](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents) that it changed the room instead of the rules. Each coding agent gets its own throwaway computer, ready in about ten seconds, with no path to live systems or the internet. It can work freely, because there's little it could break.
+An agent that asks before every step needs a babysitter. One that never asks could break something. Stripe [gives each agent its own throwaway computer](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents), with no way to reach live systems or the internet. It doesn't need to ask, because there's so little it could harm.
 
-They also say much of this was built years earlier for their human engineers. "If it's good for humans, it's good for LLMs, too."
+## "Why are the tests so slow?" Anthropic and Linear
 
-## Review: nearly everyone
+Anthropic says its automated test jobs [grew 25 times in six months](https://claude.com/blog/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic). Its first patch lasted 70 days, the second 29, and the third less than one. Then one engineer spent three weeks redesigning it. (Anthropic sells coding agents, so it likes this story.)
 
-There's no neat company story here, because it's the common case. A [working paper from December 2026](https://fion.ac/jellyfish.pdf) looked at several hundred firms using coding agents. Pull requests opened per worker rose 35.7%. The time from asking for review to merging rose 56.1%. More work started, and it waited longer.
+[Linear](https://linear.app/now/ci-bottleneck-reworked.md) had nearly four times as many tests by September as in January. After a rework, each change waited slightly less than before.
 
-What teams try: smaller pieces of work, automatic checks first, a lighter path for low-risk changes, and fewer things started at once. E3 covers this for code. The same applies to documents, campaigns and support replies.
-
-## Checks: Anthropic and Linear
-
-Anthropic [reported](https://claude.com/blog/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic) that its automated test jobs grew 25 times in six months. It patched the system three times. The first patch held for 70 days, the second for 29, and the third for less than one. Then one engineer spent three weeks redesigning it. (Anthropic sells coding agents, so it has a reason to tell this story.)
-
-Linear's number of tests [nearly quadrupled](https://linear.app/now/ci-bottleneck-reworked.md) between January and September 2026. After its rework, the wait on each change was slightly shorter than before.
-
-If your team doesn't write code, your version of this is anything sized for a few requests a week: the legal queue, brand approval, the monthly release meeting.
-
-</Step>
-
-<Step>
-
-## What the fixes have in common
-
-1. **They fixed the step that was stuck.** Another license wouldn't have helped Shopify's employees share a tool.
-2. **They made the safe way the easy way.** One sign-in, one download, one ready-made computer. Nobody had to read a policy to do the right thing.
-3. **They kept it small.** Shopify refuses features. Figma deletes skills. Stripe gives each agent a short list of tools, not the full set.
-4. **It moved again.** Clear one step and the next one shows up. Expect to do this every few months.
-
-<Callout title="Don't copy the solution first" kind="warn">
-These companies have thousands of employees or whole teams for internal tools. If 30 people work at yours, a shared folder and one named owner might do what Quick does. Copy the question they asked: what is work waiting for?
-</Callout>
+If your team doesn't write code, your version is anything built for a few requests a week: legal, brand approval, the monthly release meeting.
 
 </Step>
 
@@ -122,9 +79,11 @@ Then find the **longest gap**. The work itself often took an hour, and the gap w
 | **Approval** | Every item gets the same scrutiny | A lighter path for low-risk work (E3.3 does this for code) |
 | **It reaches people** | No easy way to share or ship | One place to publish, open to your company only |
 
-Here's Priya's, for a customer dashboard Sam built with an agent. Asked for Monday. Working by Monday afternoon. It reached the support team the following Tuesday, because nobody knew where it was allowed to live. Better prompts wouldn't have saved a single day.
+Here's one from Larkspur: a customer dashboard that Sam in Support built with an agent. Asked for Monday. Working by Monday afternoon. It reached the support team the following Tuesday, because nobody knew where it was allowed to live. Better prompts wouldn't have saved a single day.
 
 Do three pieces of work before you change anything. If the longest gap is in the same place each time, that's what to bring to Gwen.
+
+And once you fix it, the queue moves to the next bridge. Look again in a few months.
 
 </Step>
 
@@ -168,37 +127,14 @@ Do three pieces of work before you change anything. If the longest gap is in the
   explain="If everyone can see everything, the risk is what's in the tool. One clear line about customer and employee data, placed where people publish, covers most of it without an approval step."
 />
 
-<Check
-  id="l1-2.check-claim"
-  objective="l1.unblock"
-  question="A colleague wants to copy Stripe's setup because 'it gets them over a thousand AI-written changes a week.' What's the best reply?"
-  options={[
-    "The number is probably made up",
-    "Great, let's set a target of a thousand",
-    "Stripe is too different for us to learn anything",
-    "That's their own count of volume, and it doesn't tell us if we have the same problem. Where does our work wait?",
-  ]}
-  answer={3}
-  why={{
-    0: "No reason to think so. It's their own number, which is a reason for care, not for dismissal.",
-    1: "Counting changes rewards more changes. It says nothing about whether they were worth making.",
-    2: "The scale differs. The idea of a place where mistakes stay small works at any size.",
-  }}
-  explain="A company's story can show you an option. Your own timeline tells you whether you need it."
-/>
-
 </Step>
 
 <Step>
 
 <Callout title="Take this with you" kind="key">
-- Speeding up one step **moves the queue** to the next one.
-- Five common places: **sharing, setup, a safe place to work, review, checks**.
-- Follow **three real pieces of work** and find the longest gap before buying or building anything.
-- Good fixes make **the safe way the easy way**, and stay small.
-- It will **move again**. Look every few months.
+Before you add more agents, find where the work is waiting. Fix that, and keep the fix small.
 </Callout>
 
-**Try it this week:** pick one piece of AI-assisted work your team finished this month and write down its five dates. Show the longest gap to the person who owns that step, and ask what they'd change.
+**Try it this week:** write down the five dates for one piece of work your team finished this month. Show the longest gap to the person who owns that step, and ask what they'd change.
 
 </Step>

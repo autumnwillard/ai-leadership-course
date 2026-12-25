@@ -2,7 +2,7 @@
 
 # Working in this repo
 
-Read `SPEC.md`, `docs/TOC.md` (approved outline; don't restructure it) and `docs/DESIGN.md` before changing anything substantial. `README.md` covers running, authoring and checks.
+Read `SPEC.md`, `docs/TOC.md` (approved outline; don't restructure it) and `docs/DESIGN.md` before changing anything substantial, and `docs/LESSON-GUIDE.md` before writing or rebuilding a lesson. `README.md` covers running, authoring and checks.
 
 ## What the course is
 Teaches PMs and EMs to *use* AI, judge it, and lead adoption — not to build models. Applied and judgment-heavy over mechanics; no business fluff. The app never calls a model and stores no API keys: hands-on practice is agent labs run in the learner's own Claude Code or chat. Lessons name model tiers (`content/data/models.yaml`), never specific models. Claims with numbers, dates or product behavior come from `content/data/facts.yaml` (verified, sourced) or get verified against primary sources first; `docs/research/fact-check.md` lists known corrections.
