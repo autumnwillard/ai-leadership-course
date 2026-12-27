@@ -1,3 +1,6 @@
+import { CohortToy } from "@/components/toys/cohort-toy";
+import { PlausibleRange } from "@/components/visuals/u2a";
+
 <Step>
 
 ## The situation
@@ -94,6 +97,10 @@ Then draft a reply to Priya in five lines or fewer: the number, the accounts beh
 
 The first run wasn't sloppy. It answered the question it was given, on the data it was given, with correct arithmetic. But the question compared the wrong groups, so the answer did too. The team's own definition would have fixed it, and that was in `docs/metric-definitions.md`, which nobody had mentioned to the agent.
 
+Try the choices yourself.
+
+<CohortToy />
+
 <Callout title="Ask these before you trust any number" kind="key">
 - **Who's in it, and who's excluded?** With counts.
 - **What exactly counts as the outcome?**
@@ -102,7 +109,11 @@ The first run wasn't sloppy. It answered the question it was given, on the data 
 - **How many accounts are behind each rate?** A few points on a few dozen accounts is noise.
 </Callout>
 
-A quick sense of scale: with 60 and 30 accounts in the two groups, the true difference behind a measured 3 points could plausibly be anything from about 20 points worse to 25 points better. The honest report is "no detectable effect yet," and when you'll know more.
+The last question matters even when the definitions are right. The team's own version came out at +3 points, on 60 and 30 accounts.
+
+<PlausibleRange />
+
+The honest report is "no detectable effect yet," and when you'll know more.
 
 </Step>
 
@@ -128,9 +139,9 @@ Here, two of those apply: it's going to the board, and it implies a cause. The r
   objective="u2.analysis"
   question="The agent reports 'Week-4 retention: 53% → 64% after the checklist launched.' What's your first reply?"
   options={[
-    "Great. I'll send this to Gwen.",
-    "State the population, the retained definition, the cohort split and how you handled blanks, with row counts for each, and show the code you ran.",
-    "Run it again to make sure.",
+    "Great. I'll send this to Gwen before the board meeting.",
+    "Who did you count, and what counts as retained?",
+    "Run it again to make sure you get the same numbers.",
     "Make a chart of this for the board deck.",
   ]}
   answer={1}
@@ -139,7 +150,7 @@ Here, two of those apply: it's going to the board, and it implies a cause. The r
     2: "A rerun with the same definitions gives the same wrong answer, which feels like confirmation and isn't.",
     3: "A chart makes the number more convincing without making it more correct.",
   }}
-  explain="The arithmetic is rarely the problem. The choices made before it are. Asking for definitions with counts makes those choices visible, and a filter line in the code is easy to check even if you don't write code."
+  explain="The arithmetic is rarely the problem. The choices made before it are. Asking for the definitions, how it split the groups and what it did with blanks, each with a row count, makes those choices visible, and a filter line in the code is easy to check even if you don't write code."
 />
 
 <Check
@@ -166,10 +177,10 @@ Here, two of those apply: it's going to the board, and it implies a cause. The r
   objective="u2.analysis"
   question="The corrected analysis: old flow 50% (60 accounts), checklist 53% (30 accounts). What do you tell Priya?"
   options={[
-    "No detectable effect yet: +3 points on 30 accounts is within noise. Keep a number out of the board update, and look again once the accounts created in October have finished their fourth week.",
+    "No detectable effect yet. Three points on 30 accounts is noise.",
     "The checklist improved retention by 3 points.",
     "The checklist didn't work. We should roll it back.",
-    "Use the original 10-point figure, since the board likes good news.",
+    "Use the original 10-point figure, since that analysis was done first.",
   ]}
   answer={0}
   why={{
@@ -177,7 +188,7 @@ Here, two of those apply: it's going to the board, and it implies a cause. The r
     2: "'No detectable effect yet' isn't 'no effect.' The data can't tell those apart, so rolling back is as unsupported as celebrating.",
     3: "That figure came from the wrong population. Knowingly reporting it to a board is a much bigger problem than a modest update.",
   }}
-  explain="Report what the data can support, with the account counts behind it, and say when you'll know more. That's a stronger position for Priya than a number someone can take apart."
+  explain="Report what the data can support, with the account counts behind it, and say when you'll know more. Here, that's once the October accounts have finished their fourth week. That's a stronger position for Priya than a number someone can take apart."
 />
 
 </Step>

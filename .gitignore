@@ -47,3 +47,6 @@ next-env.d.ts
 
 # agent worktrees
 /.claude/worktrees/
+
+# working notes between sessions (local only)
+/handoff/

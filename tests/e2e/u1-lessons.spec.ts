@@ -1,8 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-// U1 lessons 2–6: step through every lesson, answer every check, and run axe
-// with every step revealed.
+// U1 lessons 2–6: open every lesson, answer every check, and run axe
+// with every step on the page.
 const LESSONS = [
   "02-goal-a-way-to-check-it",
   "03-context-that-persists",
@@ -31,7 +31,7 @@ function collectErrors(page: Page) {
 }
 
 for (const slug of LESSONS) {
-  test(`U1 ${slug}: step through, answer checks, axe`, async ({ page }) => {
+  test(`U1 ${slug}: steps, answer checks, axe`, async ({ page }) => {
     test.setTimeout(120_000); // every step, every check, and axe
     const errors = collectErrors(page);
 
@@ -40,14 +40,10 @@ for (const slug of LESSONS) {
     expect(res?.status()).toBe(200);
     await expect(page.getByText("Not written yet")).toHaveCount(0);
 
-    // Reveal every step. Checks don't block Continue.
+    // Every step is on the page from the start.
     const status = page.getByText(/^Step \d+ of \d+$/);
     const total = Number((await status.textContent())?.match(/of (\d+)/)?.[1]);
     expect(total).toBeGreaterThanOrEqual(5);
-    for (let i = 1; i < total; i++) {
-      await page.getByRole("button", { name: /Continue/ }).click();
-      await expect(status).toHaveText(`Step ${i + 1} of ${total}`);
-    }
 
     // Every lesson opens with a prediction or a toy, and has at least two graded checks and a lab.
     const hasToy = slug === "03-context-that-persists";
@@ -76,7 +72,7 @@ for (const slug of LESSONS) {
 
     // Wait for the completion to be saved (a server action POST) before reloading.
     const saved = page.waitForResponse((r) => r.request().method() === "POST" && r.ok());
-    await page.getByRole("button", { name: "Complete lesson" }).click();
+    await page.getByRole("button", { name: "Mark complete" }).click();
     await saved;
     await expect(page.getByText("Lesson complete")).toBeVisible();
     await expectNoAxeViolations(page);

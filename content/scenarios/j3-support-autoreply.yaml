@@ -115,7 +115,7 @@ nodes:
       A week later Dana's team has run the agent on 200 real tickets from September. Two
       support leads graded every reply as usable as-is, needs edits, or wrong.
 
-      Dana's summary: "76% usable overall. Our team's target was 70%, so we beat it. Can we ship?"
+      Dana's summary: "72% usable overall. Our team's target was 70%, so we beat it. Can we ship?"
     objective: j3.scope
     artifacts:
       - kind: dashboard
@@ -127,10 +127,10 @@ nodes:
             - ["Billing and refunds (44)", "61%", "14%", "4 replies promised refunds outside policy"]
             - ["Sync bugs (48)", "48%", "23%", "Suggested settings that don't exist"]
             - ["Other (16)", "56%", "12%", ""]
-            - ["All (200)", "76%", "9%", ""]
+            - ["All (200)", "72%", "10%", ""]
     choices:
       - id: ship-all
-        text: "Approve auto-send for every ticket type. 76% clears the bar the team set."
+        text: "Approve auto-send for every ticket type. 72% clears the bar the team set."
         to: launched
         grade: poor
         effects: { trust: 10, risk: 25, cost: 10 }

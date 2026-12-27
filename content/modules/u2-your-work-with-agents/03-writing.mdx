@@ -1,3 +1,5 @@
+import { PushbackLines, ThreeJobs } from "@/components/visuals/u2a";
+
 <Step>
 
 ## The situation
@@ -24,17 +26,15 @@ Gwen, the VP of Product, decides. Marcus, the engineering manager, will ask who 
 
 ## Three jobs, three different briefs
 
-An agent can do three different jobs on a document. Each needs a different brief.
+An agent can do three different jobs on a document. Each needs its own brief.
 
-**Drafter.** Fast at structure and first drafts. Give it the evidence and the reader, not just the topic. Watch for drafts that are longer and more confident than the evidence behind them.
+<ThreeJobs />
 
-**Critic.** The most useful job, and the one most often done badly. By default a model is a weak critic because of <Term id="sycophancy">sycophancy</Term>: it tends to agree with you, praise your work and back down when you push. You get real criticism by asking for it in a specific shape:
+The critic is the most useful of the three, and the one most often done badly. By default a model is a weak critic because of <Term id="sycophancy">sycophancy</Term>: it tends to agree with you, praise your work and back down when you push. You get real criticism by asking for it in a specific shape:
+
 - Give it a **role and a reader**: "You're the staff engineer who'll check the estimate."
 - Ask for **objections, ranked**, each quoting the line and the evidence.
 - Say **no praise**, and tell it a short list is fine: "if there are fewer than five real problems, list fewer." Otherwise it pads.
-- Use a **fresh session**, so it isn't defending a draft it just wrote.
-
-**Editor.** Good at cutting and restructuring. Constrain it: a word limit, the ask up front, and **every number traceable to a source**. Unconstrained, an edit tends to harden hedges ("may" becomes "will") and add confident claims nobody checked.
 
 </Step>
 
@@ -104,9 +104,9 @@ Read `memo-v2.md` against the context files. Check every number and every "will.
 | Suggestions are all about wording, none about whether claims hold | Ask "which claims would a skeptical reader challenge, and what's the evidence for each?" |
 | The edit is more confident than the draft | Require a source after every number, and mark anything unsupported |
 
-<Callout title="Agreement after pushback isn't evidence" kind="warn">
-When a model changes its answer just because you disagreed, that tells you nothing about who was right. If you push back, push back with evidence, and expect it to hold its position when your evidence is weaker than its own.
-</Callout>
+<PushbackLines />
+
+When a model changes its answer just because you disagreed, that tells you nothing about who was right. If you push back, bring evidence, and expect it to hold its position when yours is weaker.
 
 The other half is on you. **AI makes documents longer and more confident.** Your job is to make them shorter and truer. Use the agent to find what's wrong and to cut, and keep the claims tied to evidence you could show Dev from Finance.
 
@@ -119,9 +119,9 @@ The other half is on you. **AI makes documents longer and more confident.** Your
   objective="u2.writing"
   question="You ask 'Is this memo ready to send?' and get: 'Yes! It's clear and compelling. A couple of small tweaks would make it even stronger.' What's that worth?"
   options={[
-    "A lot. It read the whole memo",
+    "A lot. It read the whole memo and even suggested tweaks",
     "Some. A model wouldn't call a weak memo compelling",
-    "Little. 'Yes' to 'is it ready?' is what models tend to say. Ask for the strongest objections instead",
+    "Little. 'Yes' is what models tend to say to that",
     "Nothing. Models can't judge writing",
   ]}
   answer={2}
@@ -138,8 +138,8 @@ The other half is on you. **AI makes documents longer and more confident.** Your
   objective="u2.writing"
   question="The critic's top objection is that the three-week estimate ignores a dependency: the feature needs an Outlook calendar fix that isn't finished. You reply 'I don't think that matters.' It answers 'You're right, that's a separate team's concern.' What happened?"
   options={[
-    "You convinced it with a good argument",
-    "It folded without new evidence. Ask what evidence would change its view, or check the source yourself",
+    "You convinced it with a good argument about ownership",
+    "It gave in without any new evidence",
     "The objection was wrong all along",
     "It ran out of context",
   ]}
@@ -159,8 +159,8 @@ The other half is on you. **AI makes documents longer and more confident.** Your
   options={[
     "Make it punchier and more persuasive.",
     "Fix any grammar and spelling.",
-    "Make it sound like a senior PM wrote it.",
-    "Name the source file after every number, and mark anything you can't support [UNSOURCED].",
+    "Make it sound like a careful senior PM wrote every line of it.",
+    "Mark any claim you can't trace to a source file.",
   ]}
   answer={3}
   why={{

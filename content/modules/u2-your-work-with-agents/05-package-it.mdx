@@ -1,3 +1,5 @@
+import { FixItOnce, SkillFile } from "@/components/visuals/u2b";
+
 <Step>
 
 ## The situation
@@ -42,31 +44,9 @@ Skills follow an open standard (Agent Skills), so a basic skill also works in ot
 
 ## What's in a SKILL.md
 
-<Prompt
-  label="Example: .claude/skills/feedback-digest/SKILL.md"
-  text={`---
-name: feedback-digest
-description: Writes the weekly customer feedback digest for #product-feedback from ticket and NPS files. Use when asked for the feedback digest or weekly digest.
----
-
-# Weekly feedback digest
-
-Input: the feedback folder in $ARGUMENTS (for example feedback/this-week).
-
-1. Read every file in the folder. Count distinct accounts, not tickets or comments.
-2. ...
-5. Run bash scripts/check-quotes.sh <draft> <folder>. Fix anything NOT FOUND before showing the draft.
-
-See example.md for a good digest.`}
-/>
-
 The part between the `---` lines is called the frontmatter. Everything under it is the body.
 
-- **`name`:** lowercase letters, numbers and hyphens, matching the folder name. It becomes the `/command`.
-- **`description`:** what it does *and when to use it*, in the words you'll actually use when you ask. This is what triggers it.
-- **The body:** the steps and rules. Keep it short. Anthropic's guidance is under 500 lines, and a few dozen is typical.
-- **Supporting files:** an example of good output, a script to run, reference notes. The agent opens them only when the steps say to.
-- **`$ARGUMENTS`:** whatever you type after `/feedback-digest` goes here, so the skill isn't tied to one week's folder.
+<SkillFile />
 
 </Step>
 
@@ -131,7 +111,9 @@ Did it say it's using the feedback-digest skill? Then type `/clear` and run it b
 
 Make one when you've done the same kind of task **twice** and typed the same corrections both times. That's the same test as for CLAUDE.md, applied to a procedure instead of a rule.
 
-A skill that has never run on fresh input is a draft. Test it the way you just did: a fresh session, new input, a plain-words request, then check the output against the rules. When it misses, fix the skill, not the output. Next week will hit the same gap.
+A skill that has never run on fresh input is a draft. Test it the way you just did: a fresh session, new input, a plain-words request, then check the output against the rules. When it misses, fix the skill, not the output.
+
+<FixItOnce />
 
 <Callout title="A skill is guidance, not a guarantee" kind="note">
 Like CLAUDE.md, a skill is instructions the model follows almost every time. Building the check into the skill, here the quote checker, catches the misses. For a rule that must never break, use a hook or a permission rule (U3.3).
@@ -143,53 +125,15 @@ For a team, a skill in the project's `.claude/skills/` folder is shared like any
 
 <Step>
 
-## Assemble your agent setup
-
-This is the module's artifact: a folder you start Claude Code in for your own work. The template is in `my-agent-setup/` in this lab folder.
-
-1. **Copy it** outside the course. In your terminal, run `cd ~/starboard-labs/u2-5-package-it`, then `cp -R my-agent-setup ~/agent-setup`, then `cd ~/agent-setup`.
-2. **CLAUDE.md.** Replace the examples with your own rules: the ones you wrote in U1.3, and anything you've had to correct twice.
-3. **One skill.** Copy your digest skill into `~/agent-setup/.claude/skills/`, or better, build one for a task from your own week the same way.
-4. **One MCP connection** (a link that gives the agent tools for another system, from U2.4). Make it read-only, saved with this folder, and pointed at documents that aren't sensitive. Run the command below in `~/agent-setup`, with your own folder's path. It writes `.mcp.json`, and the next time you start `claude` there, it asks you to approve the server.
-
-<Prompt
-  label="Your terminal, in ~/agent-setup"
-  text={`claude mcp add --scope project --transport stdio my-docs -- npx -y @modelcontextprotocol/server-filesystem --read-only "/path/to/your/folder"`}
-/>
-
-5. **The log.** Through U2 you've kept a "what AI did / what I fixed" note. Move those lines into `ai-log.md`: at least three rows, each for a real task, saying what you fixed.
-6. **Score it.** Score each line of the rubric yourself first. Then, for a second opinion, start `claude` in the folder and run the prompt below.
-
-| # | Criterion | 2 points means |
-|---|---|---|
-| 1 | **CLAUDE.md** | Only rules you've corrected at least twice, each concrete enough to check, and nothing the agent could find out itself. Two good rules beat ten |
-| 2 | **Skill** | `name` matches the folder, the description says what and when, it includes a check, and it has run in a fresh session on new input |
-| 3 | **MCP connection** | Least access for the job, in `.mcp.json`, and you can name every tool it grants and the command that removes it |
-| 4 | **Log** | 3+ rows from real tasks, each saying what you fixed and whether you'd delegate again |
-| 5 | **Safety** | No real customer data, secrets or tokens in the folder, and any hard "never" is marked as needing a permission rule or hook |
-
-Score 0, 1 or 2 per line (`rubric.md` spells out each level). **Ready means 8 or more out of 10, with no 0.**
-
-<Prompt
-  label="Second opinion, in ~/agent-setup"
-  text={`Score this folder against rubric.md. For each criterion give 0, 1 or 2, and quote the file and line that earns it. Be strict: no evidence means 0. Don't praise anything. Then name the one change that would most raise my lowest score.`}
-/>
-
-Where your score and the agent's differ, look at the evidence it quoted. Then make the one change.
-
-</Step>
-
-<Step>
-
 <Check
   id="u2-5.check-where"
   objective="u2.skill"
   question="Which of these belongs in a skill rather than in CLAUDE.md?"
   options={[
-    "Never name customers in #eng-all updates.",
+    "Never name customers in #eng-all updates, even in quotes.",
     "Use absolute dates, never 'next week.'",
     "I'm a PM on the scheduling team.",
-    "The steps for the weekly feedback digest, with an example and the quote checker.",
+    "The steps for writing the weekly feedback digest.",
   ]}
   answer={3}
   why={{
@@ -205,8 +149,8 @@ Where your score and the agent's differ, look at the evidence it quoted. Then ma
   objective="u2.skill"
   question="Your skill works when you type /feedback-digest, but 'write the weekly digest' in a fresh session doesn't use it. What's the most likely cause?"
   options={[
-    "Skills only work as slash commands",
-    "The description doesn't say when to use it, in words that match how you ask",
+    "Skills only work when you type them as slash commands",
+    "The description doesn't use words like yours",
     "The skill is too short",
     "It needs the frontier tier",
   ]}
@@ -224,8 +168,8 @@ Where your score and the agent's differ, look at the evidence it quoted. Then ma
   objective="u2.skill"
   question="One of your session logs says: 'For this week, add a line that Dana's interviews start Monday.' Where does that go?"
   options={[
-    "In that week's prompt, and nowhere else",
-    "In the skill's steps",
+    "In that week's prompt only",
+    "In the skill's steps, near the end",
     "In CLAUDE.md",
     "In the skill's description",
   ]}
@@ -250,8 +194,8 @@ Where your score and the agent's differ, look at the evidence it quoted. Then ma
 - Keep **one-offs in the prompt,** rules in CLAUDE.md, and procedures in skills.
 </Callout>
 
-That's U2: synthesis with checked quotes, analysis with stated definitions, writing with a real critic, connections with the least access, and a skill for what you repeat. Your setup folder holds all of it, and it's what U3 builds on.
+Your digest skill works. The next lesson takes a skill apart to see what makes one good, and what makes one worse than nothing.
 
-**Try it this week:** pick one task from your own week that you've done with an agent twice. Turn it into a skill in `~/agent-setup`, run it on next week's input, and log what you still had to fix.
+**Try it this week:** pick one task from your own week that you've done with an agent twice. Turn it into a skill the same way, and run it on next week's input.
 
 </Step>

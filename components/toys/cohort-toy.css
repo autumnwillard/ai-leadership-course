@@ -1,0 +1,31 @@
+/* U2.2 toy: the same accounts under different definitions. */
+.cohort-find { display: flex; flex-wrap: wrap; gap: 0.375rem 1.25rem; margin-bottom: 1rem; color: var(--dim); }
+.cohort-find .is-found { color: var(--teal); font-weight: 700; }
+.cohort-ctl { display: grid; gap: 0.75rem 1.5rem; }
+.cohort-ctl .toy-seg { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; }
+.cohort-ctl .toy-seg-l { margin: 0; }
+.cohort-stage {
+  margin-top: 1rem; padding: 1rem; border: 1px solid var(--line);
+  background: radial-gradient(ellipse 70% 80% at 50% 60%, rgb(90 162 255 / 0.13), transparent 75%), linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 50% 0 / 24px 100%, var(--void);
+}
+.cohort-gs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.cohort-g { min-width: 0; }
+.cohort-g .toy-n { margin-right: 0.375rem; color: var(--cyan); }
+.cohort-g span { font-size: 0.9375rem; color: var(--dim); white-space: nowrap; }
+.cohort-dots { display: flex; flex-wrap: wrap; align-content: start; gap: 5px; min-height: 8.75rem; margin-top: 0.5rem; }
+.cohort-dots i, .cohort-key i { display: inline-block; width: 11px; height: 11px; border: 1.5px solid var(--flt); border-radius: 50%; }
+.cohort-dots .is-in, .cohort-key .is-in { border-color: var(--teal); background: var(--teal); box-shadow: 0 0 6px var(--glow-t); }
+.cohort-dots .is-blank, .cohort-key .is-blank { border: 1.5px dashed var(--amber); border-radius: 0; }
+.cohort-key { margin-top: 0.75rem; font-size: 0.9375rem; color: var(--dim); }
+.cohort-key i { margin: 0 0.25rem 0 0.75rem; vertical-align: -1px; }
+.cohort-key i:first-child { margin-left: 0; }
+.cohort-scale { position: relative; height: 4.25rem; margin: 0.75rem 1.25rem 0; }
+.cohort-scale::before { content: ""; position: absolute; inset: 2.25rem -1rem auto; border-top: 2px solid var(--flt); }
+.cohort-scale > * { position: absolute; transform: translateX(-50%); }
+.cohort-scale i { top: 1.9375rem; width: 0.625rem; height: 0.625rem; border: 1.5px solid var(--cyan); border-radius: 50%; background: var(--void); }
+.cohort-zero { top: 2.75rem; color: var(--dim); }
+.cohort-zero::before { content: ""; position: absolute; left: 50%; top: -0.75rem; height: 0.625rem; border-left: 2px solid var(--flt); }
+.cohort-scale b { top: 0; font-family: var(--font-mono); font-size: 1.125rem; color: var(--cyan); transition: left var(--dur-slow); }
+.cohort-scale b::after { content: ""; position: absolute; left: calc(50% - 7px); top: 1.75rem; width: 14px; height: 14px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--glow); }
+.cohort-end { top: 2.75rem; color: var(--dim); }
+@media (min-width: 40rem) { .cohort-dots { min-height: 5rem; } }

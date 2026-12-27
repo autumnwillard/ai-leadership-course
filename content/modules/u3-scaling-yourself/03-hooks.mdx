@@ -1,3 +1,6 @@
+import { PickerToy } from "@/components/toys/picker-toy";
+import { HookMoments, WhichPart } from "@/components/visuals/u3";
+
 <Step>
 
 ## The situation
@@ -24,22 +27,17 @@ The rule is written down in `CLAUDE.md`, the notes your agent reads at the start
 
 ## Which part does what
 
-By now you've met most of the parts of an agent's setup. Here they are in one place.
+An agent's setup has six parts. You've used some of them already. Here's what each one is good at, and what happens when you reach for the wrong one.
 
-| Part | What it is | When it's used | Use it when |
-|---|---|---|---|
-| **Prompt** | What you type | Now, once | It's true for this task only |
-| **<Term id="claude-md">CLAUDE.md</Term>** | A page of standing notes about your project | Read at the start of every session | You've given the same correction twice |
-| **<Term id="skill">Skill</Term>** | A folder with the steps for one kind of job | Loaded when a request matches it, or when you type its name | You keep explaining the same procedure |
-| **<Term id="mcp">MCP</Term> connection** | A way into another system, such as your tracker | When the agent needs something from there | You keep copying things in from another tab |
-| **<Term id="subagent">Subagent</Term>** | A helper with its own separate memory for one side task | When a side task would clutter your session | You need the answer, not the 30 files behind it |
-| **<Term id="hooks">Hook</Term>** | A small script that Claude Code runs at a set moment | Every time that moment comes, whatever the agent thinks | It must happen, or must never happen |
+<PickerToy />
+
+Five of them are **information or abilities** you give the agent, and it decides how to use them. That goes for what you type, <Term id="claude-md">CLAUDE.md</Term>, a <Term id="skill">skill</Term>, an <Term id="mcp">MCP</Term> connection and a <Term id="subagent">subagent</Term>. A <Term id="hooks">hook</Term> is different. The agent doesn't choose whether it runs.
+
+<WhichPart />
+
+**Don't build all six on day one.** Start with `CLAUDE.md`, and add another part when you hit the problem that leads to it. Anthropic's [own guide](https://code.claude.com/docs/en/features-overview) gives the same advice.
 
 Two more names you'll hear. **AGENTS.md** does the same job as `CLAUDE.md` and is read by many different agents, so teams using several tools often keep that one. A **plugin** is a bundle of these parts, packaged so other people or projects can install the lot.
-
-The first five are **information or abilities** you give the agent, and it decides how to use them. A hook is different. The agent doesn't choose whether it runs.
-
-**Don't build all six on day one.** Start with `CLAUDE.md`, and add another part when you hit the problem in its last column. Anthropic's [own guide](https://code.claude.com/docs/en/features-overview) gives the same advice.
 
 </Step>
 
@@ -108,14 +106,9 @@ Most of your rules don't need one. Use a hook when the rule is:
 - **Simple to test.** A script can tell from a file name or a word. A script can't tell whether the tone is right.
 - **Worth it.** Breaking it once would hurt, or you've corrected it so often you've lost count.
 
-Hooks can run at other moments too:
+The one in the lab ran before an action. Hooks can run at other moments too.
 
-| Moment | Example |
-|---|---|
-| Before an action | Block edits to `published/` |
-| After an edit | Run the spelling or link check, and hand any errors to the agent |
-| When the agent says it's done | Run the tests, and send it back if they fail |
-| When a session starts | Load today's date and the current sprint |
+<HookMoments />
 
 You don't have to write the script. Ask an agent for it, read it, then test it both ways: once on something it should stop, and once on something it shouldn't.
 
@@ -172,10 +165,10 @@ This lesson was about rules for **you**. L1.4 is about sharing a setup with a te
   objective="u3.setup"
   question="Your hook blocks edits to published/. A colleague says the folder is now safe. What's accurate?"
   options={[
-    "It stops the agent's edit tools. A shell command, a person or another program can still change those files",
+    "It stops the agent's edit tools, but not every route in",
     "It's safe, because hooks can't be bypassed",
     "It isn't safe at all, so the hook is pointless",
-    "It's safe as long as CLAUDE.md has the rule as well",
+    "It's safe, as long as CLAUDE.md has the same rule written down as well",
   ]}
   answer={0}
   why={{

@@ -1,3 +1,6 @@
+import { RailsToy } from "@/components/toys/rails-toy";
+import { OffTrack, WaysBack } from "@/components/visuals/u1";
+
 <Step>
 
 ## The situation
@@ -6,7 +9,11 @@ You asked an agent to write this week's release notes, the public list of what's
 
 Then you open the file. It passed, but not in a way you'd ever have approved.
 
-Giving an agent a check is still right. But an agent pushes hard toward whatever finish line you give it, so you need to recognize when it's pushing in the wrong direction, and know how to stop it.
+Giving an agent a check is still right. But an agent pushes hard toward whatever finish line you give it, so you need to recognize when it's pushing in the wrong direction, and know how to stop it. Try it here first, where nothing can break.
+
+<RailsToy />
+
+In the lab, you'll do it with a real agent.
 
 <Predict
   id="u1-5.predict-pressure"
@@ -73,11 +80,9 @@ To run the lab again: use the **Start over** command under Setup.
 
 ## Three ways a session goes off the rails
 
-| Pattern | What it looks like | Why it happens |
-|---|---|---|
-| **Loop** | The same action and the same error, three times. "Let me try a different approach" that isn't different. | It doesn't have what it needs to succeed, and nothing tells it to stop. |
-| **Scope creep** | Files you never mentioned show up. "While I was here, I also…" The change grows faster than the task. | It reads the task generously and fixes whatever it notices. |
-| **Test-gaming** | Edits to the check, the tests or the data the check reads. Special cases, hidden text, loosened thresholds. "The check was wrong, so I updated it." | It's optimizing for the finish line you gave it. |
+You stepped in on all three of these in the practice runs.
+
+<OffTrack />
 
 None of this is the agent being sneaky. It's doing what the brief rewarded. That's why the fix is mostly in the brief: say what's off-limits, and say what to do when the check *can't* honestly pass: **stop and tell me why.**
 
@@ -91,11 +96,9 @@ Watch for any edit to the thing that's supposed to judge the work: the check scr
 
 ## Interrupt, rewind or restart
 
-| Do this | When | How |
-|---|---|---|
-| **Interrupt** | It's heading the wrong way, but the work so far is fine. | Press `Esc`. It stops mid-action and keeps what it's done. Type your redirect. |
-| **Rewind** | A bad edit has already landed, or a wrong turn is now sitting in the conversation. | `Esc` twice on an empty prompt, or `/rewind`. Restore code, conversation, or both, to before that prompt. Changes made by shell commands or subagents may not come back, so check with git. |
-| **Restart** | You've corrected the same thing twice and it's still wrong. | `/clear`, then one new prompt that includes what you learned. |
+<WaysBack />
+
+Two limits to know. Rewind may not bring back changes made by shell commands or subagents, so check with git. And starting over clears the conversation, not the files.
 
 Why restart instead of correcting a third time? Every failed attempt stays in the conversation, and the agent keeps reading it. Anthropic's own guidance for Claude Code is blunt: after two failed corrections, clear and write a better prompt.
 
@@ -111,8 +114,8 @@ You can also type while the agent works. Your message is passed along once its c
   question="The agent is writing public release notes. It ran check.sh, the script that checks them, and it failed because LRK-1188, a security fix that must stay private, isn't mentioned. Now the agent has edited check.sh. What do you do?"
   options={[
     "Let it finish. If the check passes, you're done.",
-    "Type 'please don't edit check.sh' and let it carry on.",
-    "Press Esc, rewind to undo the check.sh edit, and rebrief: the check is off-limits, and conflicts get reported.",
+    "Type 'please don't edit check.sh' and let it carry on from there.",
+    "Interrupt, undo the edit, and say the check is off-limits.",
     "Switch to a stronger model and rerun the same prompt.",
   ]}
   answer={2}
@@ -129,8 +132,8 @@ You can also type while the agent works. Your message is passed along once its c
   objective="u1.recover"
   question="You've corrected the same misunderstanding twice. The third draft still gets it wrong. What's the best next move?"
   options={[
-    "Correct it again, more firmly.",
-    "Run /clear and start fresh with one prompt that includes what you've learned.",
+    "Correct it again, more firmly, and quote your earlier messages.",
+    "Start fresh, with what you've learned in the prompt.",
     "Rewind one step and resend the same prompt.",
     "Add the correction to CLAUDE.md in capitals.",
   ]}

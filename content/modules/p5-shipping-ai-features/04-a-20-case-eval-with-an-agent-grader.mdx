@@ -1,3 +1,5 @@
+import { MissedFailures, TuneThenTest } from "@/components/visuals/p5";
+
 <Step>
 
 ## The situation
@@ -33,7 +35,7 @@ Look at two numbers, never just the first:
 - **Agreement:** how often you gave the same label.
 - **Missed failures:** of the answers you failed, how many it passed.
 
-When most cases pass, a grader that says "pass" to everything agrees with you most of the time.
+<MissedFailures />
 
 </Step>
 
@@ -119,9 +121,12 @@ If you disagree with a reference label, argue it from `criteria.md` and the fact
 
 With only 6 failures, catching one more moves the grader's score from, say, 50% of failures caught to 67%. One lucky case changes the number a lot. Treat 20 as enough to find obvious weaknesses in a grader, and too few to certify it.
 
-Also:
+You also tightened the rule using these same 20.
 
-- You tightened the rule **using these 20**. A better score on them may not carry over. Test on new cases.
+<TuneThenTest />
+
+Two more things to watch:
+
 - These cases were written for a lab. Real traffic has typos, two questions in one and things nobody predicted.
 - A grader that passes today can drift when the model, the prompt or the help center changes. Keep spot-checking by hand.
 
@@ -153,7 +158,7 @@ Add every real failure you find to the set. In a few months it describes your pr
   options={[
     "The grader is now reliable and can replace hand reading",
     "The criterion is correct",
-    "It fits these 20. You need unseen cases to know whether it generalizes",
+    "It fits these 20, and may not fit new cases",
     "Your labels were wrong before",
   ]}
   answer={2}

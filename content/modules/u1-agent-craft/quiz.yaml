@@ -13,7 +13,7 @@ questions:
     options:
       - text: "It read the file very quickly"
         why: "Reading a file is a tool call. No tool calls means nothing from the file entered its context."
-      - text: "It never opened the file, so the summary came from your prompt and its general knowledge"
+      - text: "It never opened the file, and wrote from general knowledge"
         correct: true
         why: "The model only knows what's in its context. With no read, the 'summary' is a plausible guess dressed up as a report."
       - text: "It remembered the file from a session last week"
@@ -30,9 +30,9 @@ questions:
     options:
       - text: "Clean up roadmap.csv."
         why: "No goal and no way to check it. 'Clean up' could mean reformatting, sorting or deleting rows."
-      - text: "Please be very careful and thorough when you clean up roadmap.csv. This is important."
+      - text: "Please be very careful and thorough when you clean up roadmap.csv. This is important, and leadership will read it."
         why: "Urgency isn't information. It still doesn't say what done looks like."
-      - text: "Merge duplicate features in roadmap.csv so each appears once. Done when no two rows describe the same feature. List any merges you weren't sure about instead of guessing."
+      - text: "Merge duplicates in roadmap.csv, so no two rows are the same feature. List any you weren't sure about."
         correct: true
         why: "A goal, a way to check it, and an instruction for the ambiguous cases. That's the whole brief."
       - text: "Use the strongest model (the frontier tier) to clean up roadmap.csv."
@@ -63,7 +63,7 @@ questions:
     options:
       - text: "Keep pasting it at the start of each session"
         why: "It works, but it's a chore, and the day you forget, the output changes. A file the agent reads every time does it for you."
-      - text: "Put those rules in CLAUDE.md, the notes file in the project folder"
+      - text: "Put those rules in the project's CLAUDE.md"
         correct: true
         why: "Rules you'd otherwise repeat belong in persistent context, which the agent reads at the start of every session in that folder."
       - text: "Say it once in capitals so it sticks"
@@ -80,7 +80,7 @@ questions:
     options:
       - text: "Move the important rules to the top and mark them IMPORTANT"
         why: "Better than nothing, but the rules are still competing with hundreds of lines that load into every session."
-      - text: "Trim it to the short rules you'd otherwise repeat, and move reference material into files the agent can read when a task needs them"
+      - text: "Cut it to short rules, and move the rest to separate files"
         correct: true
         why: "Persistent context is loaded every time, so it should be small and always relevant. Reference material is better read on demand."
       - text: "Delete CLAUDE.md and go back to typing rules in each prompt"
@@ -119,7 +119,7 @@ questions:
         why: "The test passes because it no longer tests anything. The bug ships."
       - text: "Let it keep going. It will probably notice"
         why: "It already thinks it's done. More turns in the same direction make the session harder to recover."
-      - text: "Interrupt, rewind to before the test edit, and give it a clearer brief: fix the code, and don't change the tests"
+      - text: "Rewind to before the test edit, and say the tests are off-limits"
         correct: true
         why: "Stop, go back to a good point, and close the gap in the brief that allowed the shortcut."
       - text: "Switch to the strongest model in the same session and ask it to try again"
@@ -148,9 +148,9 @@ questions:
     scenario: "The agent finishes: 'Updated the pricing page copy and the plan comparison table. All 12 tests pass.' You have five minutes."
     prompt: "What's the fastest review you can actually rely on?"
     options:
-      - text: "Read its summary carefully. It's usually accurate"
+      - text: "Read its summary carefully, since it's usually accurate"
         why: "The summary is the agent's account of its work, not evidence. It can be wrong in exactly the places that matter."
-      - text: "Read the diff, starting with the prices in the comparison table, and look at the actual test output"
+      - text: "Read the changed prices, and look at the test output"
         correct: true
         why: "The diff shows what changed, prices are the highest-risk part, and real test output confirms the claim."
       - text: "Ask the agent whether it's sure"

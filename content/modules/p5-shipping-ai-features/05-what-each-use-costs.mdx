@@ -1,3 +1,6 @@
+import { CostToy } from "@/components/toys/cost-toy";
+import { GrowingTurns, HeavyFew } from "@/components/visuals/p5";
+
 <Step>
 
 ## The situation
@@ -30,13 +33,11 @@ All numbers in this lesson are invented for the story. Use them for the method, 
 
 A question costs what the model calls behind it cost. That's the <Term id="cost-per-task">cost per task</Term>, and the headline figure usually leaves things out:
 
-| What happens | Cost |
-| --- | --- |
-| One question, one call | $0.040 |
-| 1 answer in 10 fails a check and is generated again | $0.044 on average |
-| Six-turn conversation, with retries | $0.594, or $0.099 a question |
+**Long conversations.** One question and its answer cost $0.04. But a follow-up sends the earlier turns back to the model, so each turn costs more than the last.
 
-A follow-up sends the earlier turns back to the model, so each turn costs more than the last. In the story, turn one is $0.04 and each later turn adds $0.02: $0.04, $0.06, and so on to $0.14, which sums to $0.54 before retries.
+<GrowingTurns />
+
+**Retries.** In the story, 1 answer in 10 fails a check and is generated again. That takes the six-turn conversation from $0.54 to $0.594, or $0.099 a question. That's more than double the cost of a single question.
 
 Failed and abandoned attempts cost money too. <Term id="prompt-caching">Prompt caching</Term> can lower the cost of repeated text, so ask your engineers whether your figure assumes it.
 
@@ -48,17 +49,11 @@ This is the bill for the product. J4 covers the other one, what your own team sp
 
 ## Who you lose money on
 
-A Larkspur Team seat in this story brings in $12 a month. Other costs of serving it are $4, leaving $8 per seat before AI. The table shows one month. "Left per account" is that $8 for each seat, minus the AI cost.
+Now spread that over a month of real customers. Some accounts barely touch the assistant, and some ask all day.
 
-| Accounts | How many | Seats each | Questions per seat | Cost per question | AI cost per account | Left per account |
-| --- | --- | --- | --- | --- | --- | --- |
-| Light | 150 | 5 | 20 | $0.05 | $5 | $35 |
-| Regular | 40 | 10 | 60 | $0.06 | $36 | $44 |
-| Heavy | 10 | 5 | 150 | $0.10 | $75 | **−$35** |
+<HeavyFew />
 
-Across all 200 accounts: 1,200 seats, $2,940 of AI cost, $2.45 a seat. Against $8, that looks comfortable.
-
-The 10 heavy accounts are 5% of accounts and about a quarter of the AI cost. Each one loses $35 a month. They ask more often, and their conversations run longer, so each question costs more too.
+On average, AI costs $2.45 a seat. Against the $8 a seat you have left before AI, that looks comfortable. The average hides the heavy accounts: they ask more often, and their conversations run longer, so each question costs more too.
 
 Before you price anything, read some of their conversations. A heavy account may love the feature. It may also be stuck, asking the same thing five ways because the product or the answer is confusing. That's a bug with a bill attached.
 
@@ -68,16 +63,20 @@ Before you price anything, read some of their conversations. A heavy account may
 
 ## The options
 
+Here's one of those heavy accounts. You have two things to change: which model answers, and a cap on how many questions each person gets.
+
+<CostToy />
+
+Those aren't your only choices. For the same heavy account:
+
 | Option | In the story | The catch |
 | --- | --- | --- |
 | **Absorb** it | Heavy accounts cost $350 a month in total | Fine while they're rare and stay rare |
 | **Cap** it | 60 questions a seat: a heavy account costs $30 and leaves $10 | A regular account averages 60, so some of its users will hit the cap too |
 | **Meter** it | 60 included, then $0.15 each: a heavy account leaves $32.50 if it keeps asking | Customers dislike surprise bills, and someone has to build billing |
 | **Charge per outcome** | Price each resolved question | You must agree what "resolved" means, and it's hard to do for help |
-| **Use a cheaper tier** (a smaller, cheaper model) for questions where it still passes your eval, your set of test questions | 70% of questions are simple how-tos at 40% of the cost: a heavy account costs $43.50, still −$3.50 | Only as good as your eval, per question type |
+| **Use a cheaper tier** (a smaller, cheaper model) where it still passes your eval, your set of test questions | $43.50 of AI cost, still −$3.50 | Only as good as your eval, per question type |
 | **Don't ship** it, or not to everyone | No cost | No benefit either |
-
-Options combine. Cheaper tier plus a cap of 60 brings a heavy account to $17.40 of AI cost.
 
 A cap is a product experience. Decide what happens at question 61: a clear message and a path to a person, or silence. A <Term id="budget-cap">spending limit</Term> on your own side also protects you if the assistant gets stuck in a loop or someone abuses it.
 
@@ -94,7 +93,7 @@ Public advice on pricing AI features is thin, and much of it comes from companie
   options={[
     "The same average for last month, to see the trend",
     "A lower figure from a cheaper tier",
-    "The cost per account spread out, with the most expensive ones named",
+    "The cost of each account, highest first",
     "The total annual cost",
   ]}
   answer={2}
@@ -111,8 +110,8 @@ Public advice on pricing AI features is thin, and much of it comes from companie
   objective="p5.cost"
   question="A cheaper tier (a smaller model) would cut cost by more than half on the questions it takes. When do you switch?"
   options={[
-    "For the question types where it passes your eval as well as the current one does",
-    "At once for everything, and watch for complaints",
+    "Where it passes your eval as well as the current one does",
+    "At once for everything, and watch for complaints in the first month",
     "Never, because quality always drops",
     "Only for light accounts, since they matter less",
   ]}

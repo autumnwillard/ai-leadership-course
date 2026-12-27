@@ -1,3 +1,5 @@
+import { HandoverMap } from "@/components/visuals/p12";
+
 <Step>
 
 ## The situation
@@ -64,16 +66,18 @@ These are the processes the team suggested. For each, choose a degree (AI drafts
 
 ## One reasoned version
 
-| Process | Degree | Check, and who notices |
-|---|---|---|
-| Feedback triage | **AI does, person samples** | Each route is right or wrong. Without sampling, the receiving team notices some misses and nobody notices the rest |
-| Meeting recaps | **AI does, person samples** | Attendees notice a wrong owner quickly |
-| Competitive scan | **AI does, person samples** | Open the links. A miss costs little |
-| Weekly status | **AI drafts** | You know what happened, so reading it is fast. Your name is on it |
-| Release notes | **AI drafts** | A promise the product doesn't keep reaches customers. Check against what shipped |
-| Customer replies | **AI drafts** | Wrong answers about money or data land on a customer. Sam's support team reads each one |
-| Experiment readouts | **AI drafts** | If the agent counts the wrong thing, the report looks just as tidy. A person checks what was counted, and how |
-| Roadmap prioritization | **A person does** | Nothing can tell you today that the choice was right. You find out months later |
+<HandoverMap />
+
+| Process | Check, and who notices |
+|---|---|
+| Feedback triage | Each route is right or wrong. Without sampling, the receiving team notices some misses and nobody notices the rest |
+| Meeting recaps | Attendees notice a wrong owner quickly |
+| Competitive scan | Open the links. A miss costs little |
+| Weekly status | You know what happened, so reading it is fast. Your name is on it |
+| Release notes | A promise the product doesn't keep reaches customers. Check against what shipped |
+| Customer replies | Wrong answers about money or data land on a customer. Sam's support team reads each one |
+| Experiment readouts | If the agent counts the wrong thing, the report looks just as tidy. A person checks what was counted, and how |
+| Roadmap prioritization | Nothing can tell you today that the choice was right. You find out months later |
 
 **First: feedback triage.** It has volume, each output can be marked right or wrong, a single miss is usually recoverable, and you can test it on past items that people have already sorted by hand. That last property is what makes it a good first choice. You'll build it in P2.3.
 
@@ -114,9 +118,9 @@ Start stricter than you think you need. Give AI more of the work once you've che
   question="Which of these is the strongest reason to keep roadmap prioritization with people?"
   options={[
     "It only happens four times a year",
-    "Agents can't read spreadsheets well enough",
+    "Agents can't read spreadsheets well enough to compare the options",
     "Gwen wouldn't like it",
-    "The value is in making and owning the trade-off, and nothing can check the result at the time",
+    "Someone has to make the trade-off and own it",
   ]}
   answer={3}
   why={{

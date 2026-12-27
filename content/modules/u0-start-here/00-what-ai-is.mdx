@@ -1,0 +1,96 @@
+import { NextWordToy } from "@/components/toys/next-word-toy";
+import { ChatOrAgent, CourseRoute, JaggedWall, WordsNest } from "@/components/visuals/u0";
+
+<Step>
+
+## Write like an AI
+
+Forget the headlines for a minute. The easiest way to see what today's AI does is to do its job.
+
+<NextWordToy />
+
+</Step>
+
+<Step>
+
+## What you just did
+
+That's the heart of how ChatGPT, Claude and the rest write. Three things follow from it, and they explain a lot.
+
+**It writes a piece at a time.** Each piece is picked because it fits what came before, going by patterns in everything the model learned from.
+
+**You can ask twice and get two answers.** There's some chance in every pick, so the same question can come out differently.
+
+**Sounding right isn't the same as being right.** The bars show what's *likely to come next*, not what's *true*. "Sydney" scored well because it's often mentioned alongside Australia. When an AI states something false as smoothly as something true, people call it a <Term id="hallucination">hallucination</Term>.
+
+</Step>
+
+<Step>
+
+## So what is AI?
+
+Most software follows rules that people wrote. If the password is wrong, don't open the door.
+
+The AI everyone's talking about works the other way round. Nobody wrote it a rule for what makes a good email. It was shown an enormous number of examples, and picked up the patterns. That's why it can handle a request nobody planned for, and why nobody can point to the line that made it go wrong.
+
+You'll hear several names for this, often used as if they were the same. They fit inside each other.
+
+<WordsNest />
+
+</Step>
+
+<Step>
+
+## From answering to doing
+
+A chatbot gives you words. An <Term id="agent">agent</Term> can also open files, use other software, look at the result and try again. Most of this course is about agents, because that's where the work is moving.
+
+<ChatOrAgent />
+
+</Step>
+
+<Step>
+
+## Good at what, exactly?
+
+Here's the awkward part. If a person can explain a contract, you'd trust them to quote from it. AI doesn't work like that. What it can do is like a jagged wall you can't see: two jobs that look equally easy can land on opposite sides.
+
+<JaggedWall />
+
+You find the wall by trying things and checking. That's a skill, and you'll get plenty of practice.
+
+<Check
+  id="u0-0.check-fluent"
+  question="An AI sends you a polished summary of a report, with a perfect-looking quote from page 12. What do you do before you share it?"
+  options={[
+    "Share it: a quote with a page number must have come from the report",
+    "Open page 12 and see if the quote is there",
+    "Ask the AI if it's sure, and share it if it says yes",
+    "Write it yourself, since AI can't summarize",
+  ]}
+  answer={1}
+  why={{
+    0: "A page number is just another likely-looking piece of text. It can be made up as easily as the quote.",
+    2: "“Yes, I'm sure” is also a likely next thing to say. It isn't a check.",
+    3: "Summaries are often well inside the wall. It's the exact quote that needs a look.",
+  }}
+  explain="Good writing tells you nothing about whether the quote is real. Looking does, and it takes a few seconds."
+/>
+
+</Step>
+
+<Step>
+
+## What this course is for
+
+You won't build an AI model here, and you don't need to code. The course is for people who manage products or engineering teams, and for anyone curious about how they do it. By the end you should be able to use AI well, judge it with a clear head, and help a team do the same.
+
+<CourseRoute />
+
+**How it works.** Scroll wherever you like. Nothing is locked, and you can skip any question.
+
+Some lessons ask you to try things in your own AI tool, either a chat or Claude Code, which is an agent that works on your computer. This app never talks to an AI itself. It just gives you things to try and helps you make sense of what happens.
+
+**Next:** what changed in the last six months, and what it does to a plan. If you'd rather get your hands on an agent, go straight to U1.
+
+</Step>

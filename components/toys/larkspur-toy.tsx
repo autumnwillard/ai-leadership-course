@@ -15,7 +15,7 @@ const PEOPLE = [
   { name: "Sam", role: "Support", ask: "I answer the tickets. If something changes and nobody tells me, I find out from a customer." },
 ];
 
-/** U0.3: the made-up company in two minutes. Book an appointment, hit the bug, meet the people it matters to. */
+/** U0.4: the made-up company in two minutes. Book an appointment, hit the bug, meet the people it matters to. */
 export function LarkspurToy() {
   const [booked, setBooked] = useState<string[]>([]);
   const [met, setMet] = useState<string[]>([]);

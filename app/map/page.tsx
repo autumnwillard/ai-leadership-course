@@ -4,42 +4,42 @@ import { getCourse } from "@/lib/content";
 import { getDiagnosticResult, getLessonProgressMap } from "@/lib/progress";
 import { TickRail } from "@/components/ui/panel";
 import { buildMapModel } from "@/components/map/model";
-import { HoloRing } from "@/components/map/holo-ring";
-import { MissionIndex } from "@/components/map/mission-index";
+import { BlockNav, Legend, MissionIndex, PickUp } from "@/components/map/mission-index";
 import "@/components/map/map.css";
 
-export const metadata: Metadata = { title: "Course map" };
+export const metadata: Metadata = { title: "Missions" };
 
 /**
- * The course map (DESIGN.md §5.6): the holo-ring with its list-twin panels, then the mission
- * index. One Suspense boundary over one progress read and the diagnostic result; the fallback
- * is a single sized box, not a second copy of the lists (docs/perf-analysis.md).
+ * Missions (DESIGN.md §5.6): the whole course as one list, with the lesson to pick up on top.
+ * One Suspense boundary over one progress read and the diagnostic result; the fallback is a
+ * single sized box, not a second copy of the list (docs/perf-analysis.md).
  */
-export default async function MapPage() {
-  const course = await getCourse();
+export default function MapPage() {
   return (
     <div className="map">
       <header className="m-head">
-        <h1>Course map</h1>
-        <p>{course.tagline} Nothing is locked; the order is a recommendation.</p>
+        <h1>Missions</h1>
+        <p>Every lesson in the course, in the order we recommend. Nothing is locked.</p>
       </header>
-      <Suspense fallback={<div className="m-skeleton" aria-busy="true" aria-label="Loading your progress" />}>
-        <MapStage />
+      <Suspense fallback={<div className="m-skeleton" role="status" aria-busy="true" aria-label="Loading your progress" />}>
+        <Missions />
       </Suspense>
     </div>
   );
 }
 
-async function MapStage() {
+async function Missions() {
   const [course, progress, diagnostic] = await Promise.all([getCourse(), getLessonProgressMap(), getDiagnosticResult()]);
   const model = buildMapModel(course, progress, diagnostic);
   return (
     <>
       <p className="m-count">
-        <span className="num">{model.done}</span> of {model.total} lessons done
+        <span className="num">{model.done}</span> of <span className="num">{model.total}</span> lessons done
       </p>
       <TickRail lit={model.total ? model.done / model.total : 0} className="m-rail" />
-      <HoloRing model={model} />
+      <PickUp model={model} />
+      <BlockNav blocks={model.blocks} />
+      <Legend unwritten={model.total - model.written} />
       <MissionIndex model={model} />
     </>
   );

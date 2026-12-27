@@ -4,8 +4,8 @@ import { createClient } from "@libsql/client";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-// U3 and L1: step through every written lesson, answer every check, and run axe
-// with every step revealed.
+// U3 and L1: open every written lesson, answer every check, and run axe
+// with every step on the page.
 const MODULES = ["u3-scaling-yourself", "l1-leading-adoption"];
 const LESSONS = MODULES.flatMap((m) =>
   readdirSync(path.join("content/modules", m))
@@ -51,14 +51,10 @@ function collectErrors(page: Page) {
   return errors;
 }
 
-async function revealAll(page: Page) {
+async function expectSteps(page: Page) {
   const status = page.getByText(/^Step \d+ of \d+$/);
   const total = Number((await status.textContent())?.match(/of (\d+)/)?.[1]);
   expect(total).toBeGreaterThanOrEqual(4);
-  for (let i = 1; i < total; i++) {
-    await page.getByRole("button", { name: /Continue/ }).click();
-    await expect(status).toHaveText(`Step ${i + 1} of ${total}`);
-  }
 }
 
 test("U3 has 5 lessons and L1 has 1 so far", () => {
@@ -66,12 +62,12 @@ test("U3 has 5 lessons and L1 has 1 so far", () => {
 });
 
 for (const key of LESSONS) {
-  test(`${key}: step through, answer checks, axe`, async ({ page }) => {
+  test(`${key}: steps, answer checks, axe`, async ({ page }) => {
     const errors = collectErrors(page);
     const res = await page.goto(`/m/${key}`);
     expect(res?.status()).toBe(200);
     await expect(page.getByText("Not written yet")).toHaveCount(0);
-    await revealAll(page);
+    await expectSteps(page);
 
     const setup = page.getByRole("region", { name: /Setup · shell/ });
     await expect(setup).toHaveCount(LABS.includes(key) ? 1 : 0);
@@ -98,7 +94,7 @@ for (const key of LESSONS) {
     await expect(page.getByRole("heading", { name: /Correct\.|Not quite\./ })).toHaveCount(nChecks);
 
     const saved = page.waitForResponse((r) => r.request().method() === "POST" && r.ok());
-    await page.getByRole("button", { name: "Complete lesson" }).click();
+    await page.getByRole("button", { name: "Mark complete" }).click();
     await saved;
     await expect(page.getByText("Lesson complete")).toBeVisible();
     await expectNoAxeViolations(page);

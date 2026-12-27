@@ -22,7 +22,30 @@ There are three ways to tell a forgetful new hire something.
 
 **Leave a note they read every morning.** That's **`CLAUDE.md`**, a plain text file you keep in your project folder. Claude Code reads it at the start of every session, before you type anything. Some other AI tools look for a file called **`AGENTS.md`**, which does the same job.
 
-**Write a how-to they look up when they need it.** That's a **skill**: written steps for one kind of job. The agent opens it only when that job comes up, so it isn't rereading 20 publishing steps every time you want a status update. You'll make one in U2.5.
+**Write a how-to they look up when they need it.** That's a **skill**: written steps for one kind of job. The agent opens it only when that job comes up, so it isn't rereading 20 publishing steps every time you want a status update. You'll make one in U2.5, and learn what separates a good one from a bad one in U2.6.
+
+<DecisionFlow
+  title="Where does this instruction go?"
+  steps={[
+    {
+      ask: "Is it only for right now?",
+      hint: "“Thank Raj in this week's update.”",
+      yes: { title: "Just say it", text: "Type it in the prompt. It's gone next session, and that's fine.", icon: "speech", tone: "azure" },
+    },
+    {
+      ask: "Does it apply to nearly everything you do here?",
+      hint: "“Never name customers.”",
+      yes: { title: "CLAUDE.md", text: "The agent reads it at the start of every session.", icon: "note", tone: "cyan" },
+    },
+    {
+      ask: "Is it how to do one kind of job you'll repeat?",
+      hint: "“The steps for publishing release notes.”",
+      yes: { title: "Make it a skill", text: "The agent opens it only when that job comes up.", icon: "book", tone: "teal" },
+    },
+  ]}
+  otherwise={{ title: "Leave it out", text: "Every extra note makes the important ones harder to spot.", icon: "cross", tone: "amber" }}
+  caption="If a rule must never be broken, writing it down isn't enough. That takes a hook, which is in U3.3."
+/>
 
 Of course, unlike a real new hire, an agent won't pick up your habits by watching you. If a rule should stick, somebody has to write it down.
 
@@ -129,8 +152,8 @@ One more thing. A note is still only a note: the agent almost always follows it,
   objective="u1.context"
   question="Your CLAUDE.md says to never name customers in status updates. On one run, the agent named one anyway, and the update was about to go to partners. What's the best response?"
   options={[
-    "Rewrite the line in capitals with IMPORTANT in front.",
-    "Keep the line, and add an enforced check before anything is posted, because CLAUDE.md is guidance, not a guarantee.",
+    "Rewrite the line in capitals, with IMPORTANT in front of it, so it stands out.",
+    "Keep the line, and add an enforced check before anything posts.",
     "Delete CLAUDE.md. It obviously doesn't work.",
     "Paste the rule into every prompt as well as CLAUDE.md.",
   ]}
@@ -148,10 +171,10 @@ One more thing. A note is still only a note: the agent almost always follows it,
   objective="u1.context"
   question="A teammate who also writes the weekly update wants your rules. Where should they live?"
   options={[
-    "In CLAUDE.md in the team's shared project folder",
+    "In CLAUDE.md in the team's shared folder",
     "In your ~/.claude/CLAUDE.md",
     "In CLAUDE.local.md in the project",
-    "In a Slack message pinned to the channel",
+    "In a Slack message pinned to the team's channel",
   ]}
   answer={0}
   why={{

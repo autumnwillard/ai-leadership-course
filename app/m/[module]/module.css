@@ -92,6 +92,8 @@
 .mod-row-t { font-weight: 700; font-size: 1rem; line-height: 1.35; }
 .mod-row:hover .mod-row-t { text-decoration: underline; text-underline-offset: 3px; }
 .mod-row[data-state="now"] .mod-row-t { color: var(--cyan); }
+.mod-row[data-unwritten] .mod-row-t { color: var(--dim); }
+.mod-unwritten { color: var(--dim); border-style: dashed; padding-left: 0.5625rem; }
 .mod-row-s { font-size: 0.875rem; line-height: 1.45; color: var(--dim); }
 .mod-row-meta { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0.375rem 0.625rem; max-width: 15rem; }
 .mod-min { font-size: 0.8125rem; color: var(--dim); white-space: nowrap; }

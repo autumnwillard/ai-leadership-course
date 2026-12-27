@@ -1,3 +1,5 @@
+import { ThreeGates, WayOut } from "@/components/visuals/u2a";
+
 <Step>
 
 ## The situation
@@ -26,13 +28,9 @@ Everything is on the team drive. The drive also holds the customer list with rev
 
 <Term id="mcp">MCP (Model Context Protocol)</Term> is the open standard for connecting AI apps to other systems. An **MCP server** exposes a set of tools, such as "search issues," "read file" or "create page," and any compatible agent can use them. The connectors to Google Drive, Jira or Notion in AI apps are often MCP servers underneath.
 
-Every connection grants access in three layers:
+Three things decide what the agent can do with a connection.
 
-| Layer | What it decides | In this lab |
-|---|---|---|
-| **The server** | Which tools exist at all | Started with `--read-only`, the server offers 10 tools, and all of them only read. Without it, there are 16, and six of those change files. |
-| **Its arguments or credentials** | What those tools can reach | The folder you name. For a hosted connector, the account you sign in with and the permissions you give it. |
-| **Claude Code's permissions** | Which calls need your approval | In Manual mode, a prompt before a tool runs, unless you've allowed it. In auto mode, an automatic safety check reviews the call and you may see no prompt. |
+<ThreeGates />
 
 The safest grant is <Term id="least-privilege">least privilege</Term>: the fewest tools, on the narrowest data, that the job needs. Read-only first. Write only where the output goes.
 
@@ -125,6 +123,12 @@ Neither server should appear in the list. Then delete what the agent saved in `.
 
 <Step>
 
+## Why read-only comes first
+
+The Relay proposal in the lab had an instruction hidden in it. Whether that could hurt you came down to what else was connected.
+
+<WayOut />
+
 ## Who gets the connection: scopes
 
 `claude mcp add` stores the connection in one of three scopes. Add `--scope local`, `--scope project` or `--scope user` to choose.
@@ -173,8 +177,8 @@ Project scope is how a team shares a connection, and it's the one you'll use for
   question="Your agent is preparing a brief for an outside agency. A permission prompt shows mcp__larkspur-outbox__write_file, which saves a file to the folder shared with them, and the content includes your customer list. Your task never asked for it. What do you do?"
   options={[
     "Approve. The outbox is just a folder",
-    "Choose 'don't ask again' so it can finish faster",
-    "Say No, tell it why, and find where the instruction came from (here, the vendor's document)",
+    "Choose 'don't ask again' so it can finish the brief faster",
+    "Say no, and find where the instruction came from",
     "Delete CLAUDE.md and start over",
   ]}
   answer={2}
@@ -191,8 +195,8 @@ Project scope is how a team shares a connection, and it's the one you'll use for
   objective="u2.mcp"
   question="A teammate wants everyone on the team to get the same read-only drive connection. Which scope?"
   options={[
-    "Local, the default",
-    "Project: it goes in .mcp.json, committed with the folder, and each person approves it the first time",
+    "Local scope, the default, on each person's own machine",
+    "Project scope, saved with the shared folder",
     "User scope on your machine",
     "Send everyone the command in Slack",
   ]}

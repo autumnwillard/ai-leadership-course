@@ -1,3 +1,5 @@
+import { ByType } from "@/components/visuals/u2b";
+
 <Step>
 
 ## The situation
@@ -18,7 +20,32 @@ Five things, and you can ask for each in one sentence:
 4. **An owner, a measure and a stop rule.** One name, one number checked weekly, and the line that pauses it.
 5. **Cost per task at real volume.** AI companies charge by the token (a small chunk of text), which tells you little. Ask what one finished task costs, and what the bill would be at next quarter's volume.
 
-Your answer can be more than yes or no: **approve**, **approve with conditions**, **scope down** to where the evidence is strong, **send back** with specific asks, or **kill** it.
+That gives you more to say than yes or no.
+
+<DecisionFlow
+  title="Five answers, and when to give each one"
+  steps={[
+    {
+      ask: "Is one of the five missing?",
+      hint: "“It got 9 out of 10 in the demo.”",
+      yes: { title: "Send it back", text: "Ask for exactly what's missing.", icon: "speech", tone: "azure" },
+    },
+    {
+      ask: "Does it do badly on every type of case?",
+      yes: { title: "Kill it", text: "And ask what else would solve the problem.", icon: "cross", tone: "red" },
+    },
+    {
+      ask: "Does it do well on only some types?",
+      yes: { title: "Scope it down", text: "Start with the types where the evidence is strong.", icon: "search", tone: "cyan" },
+    },
+    {
+      ask: "Could a bad output reach a customer before anyone sees it?",
+      yes: { title: "Approve with conditions", text: "Put a person in between until the numbers say otherwise.", icon: "eye", tone: "amber" },
+    },
+  ]}
+  otherwise={{ title: "Approve it", text: "With its owner, its measure and its stop rule.", icon: "check", tone: "teal" }}
+  caption="These can stack up. You might scope it down and add conditions."
+/>
 
 </Step>
 
@@ -32,10 +59,11 @@ Your answer can be more than yes or no: **approve**, **approve with conditions**
 
 <Step>
 
+<ByType />
+
 <Callout title="Take this with you" kind="key">
 - A demo shows that it *can* work. Results on real cases show *where* it works.
-- Read results **by type**. Approve the types that pass, not the average.
-- Put a person between the output and the customer until the numbers say otherwise.
+- Approve the **types** that pass, not the average.
 - Every approval gets an **owner**, a **measure** and a **stop rule**.
 - Ask questions before you say no, too. If you turn an idea down flat, people still have the problem, and some will turn to AI tools you haven't approved.
 </Callout>

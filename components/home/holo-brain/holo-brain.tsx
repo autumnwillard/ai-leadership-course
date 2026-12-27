@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { HomeModel } from "@/lib/home";
 import { motionOK } from "@/lib/prefs";
+import { sfx } from "@/lib/sound";
 import type { Highlight, HoloApi, HoloData, Palette } from "./render";
+import type * as CardModule from "./lesson-card";
 
 const MONO = '"Kode Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace';
 
@@ -72,12 +74,26 @@ function resolveHighlight(hl: string | undefined, brain: HomeModel["brain"]): { 
  * renderer (`./render`) loads lazily after the boot sequence and draws into a canvas. The menu
  * sets `data-hl` on this element; it maps to a highlight (`resolveHighlight`), mirrored as
  * `data-highlight`.
+ *
+ * Clicking a node locks on to it and opens its lesson card (`./lesson-card`, loaded with the
+ * renderer). The card, the "Explore lessons" button that opens it from the keyboard and the live
+ * region sit beside the wrapper, not in it: everything inside a role="img" is presentational.
  */
 export function HoloBrain({ brain, id }: { brain: HomeModel["brain"]; id: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const tipRef = useRef<HTMLDivElement>(null);
   const apiRef = useRef<HoloApi | null>(null);
+  const uiRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const exploreRef = useRef<HTMLButtonElement>(null);
+
+  // The open lesson. `opened` counts openings (not steps), each of which moves focus into the card.
+  const [sel, setSel] = useState<string | null>(null);
+  const [opened, setOpened] = useState(0);
+  const [said, setSaid] = useState("");
+  const [card, setCard] = useState<typeof CardModule | null>(null);
+  const wantRef = useRef<string | null>(null); // opened from the keyboard before the renderer loaded
 
   const { lessons, done, current, due } = brain;
   const data = useMemo<HoloData>(
@@ -109,6 +125,80 @@ export function HoloBrain({ brain, id }: { brain: HomeModel["brain"]; id: string
     apiRef.current?.setData(data);
     apiRef.current?.setView({ highlight: value });
   }, [data, brain]);
+
+  const open = useCallback((key: string, face: boolean) => {
+    wantRef.current = key;
+    apiRef.current?.select(key, face);
+    if (tipRef.current) tipRef.current.hidden = true;
+    setSel(key);
+    setOpened((n) => n + 1);
+    setSaid("");
+    sfx.tick();
+  }, []);
+
+  /** Closes the card. Focus returns to "Explore lessons" unless it has moved elsewhere on the page. */
+  const close = useCallback(() => {
+    const at = document.activeElement;
+    if (!at || at === document.body || uiRef.current?.contains(at)) exploreRef.current?.focus({ preventScroll: true });
+    wantRef.current = null;
+    apiRef.current?.select(null);
+    setSel(null);
+    setSaid("");
+  }, []);
+
+  const step = (by: 1 | -1) => {
+    const i = lessons.findIndex((l) => l.key === sel);
+    const to = lessons[(i + by + lessons.length) % lessons.length];
+    apiRef.current?.select(to.key, true);
+    setSel(to.key);
+    if (card) setSaid(`${to.code} ${to.title}, ${card.stateWord(to)}`);
+    sfx.tick();
+  };
+
+  const index = card && sel ? lessons.findIndex((l) => l.key === sel) : -1;
+  const shown = index >= 0;
+
+  // Tell the renderer how big the card is and where it may go; it places it and draws the line.
+  useLayoutEffect(() => {
+    const el = cardRef.current, ui = uiRef.current, host = hostRef.current;
+    if (!shown || !el || !ui || !host) return;
+    const measure = () => {
+      const h = host.getBoundingClientRect(), a = ui.getBoundingClientRect();
+      const x = a.left - h.left, y = a.top - h.top;
+      if (getComputedStyle(ui).getPropertyValue("--dock").trim()) {
+        el.style.transform = "";
+        const c = el.getBoundingClientRect();
+        apiRef.current?.setCard({ docked: { x: c.left - h.left, y: c.top - h.top, w: c.width, h: c.height } });
+      } else apiRef.current?.setCard({ size: { w: el.offsetWidth, h: el.offsetHeight }, area: { x, y, w: a.width, h: a.height } });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    for (const t of [el, ui, host]) ro.observe(t);
+    return () => {
+      ro.disconnect();
+      apiRef.current?.setCard(null);
+    };
+  }, [shown]);
+
+  useEffect(() => {
+    if (!shown || !opened) return;
+    cardRef.current?.focus({ preventScroll: true });
+    cardRef.current?.scrollIntoView({ block: "nearest", behavior: motionOK() ? "smooth" : "auto" });
+  }, [shown, opened]);
+
+  // Esc closes the card from anywhere on the page, except inside another dialog.
+  useEffect(() => {
+    if (!shown) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || e.defaultPrevented || e.isComposing) return;
+      const other = (e.target as Element | null)?.closest?.("dialog, [role=dialog]");
+      if (other && other !== cardRef.current) return;
+      e.preventDefault();
+      close();
+    };
+    document.addEventListener("keydown", onKey, true);
+    return () => document.removeEventListener("keydown", onKey, true);
+  }, [shown, close]);
 
   useEffect(() => {
     const wrap = wrapRef.current!, host = hostRef.current!, tip = tipRef.current!;
@@ -147,14 +237,27 @@ export function HoloBrain({ brain, id }: { brain: HomeModel["brain"]; id: string
     const load = async () => {
       if (loading || html.classList.contains("boot-pending")) return;
       loading = true;
-      const { mountHolo } = await import("./render");
+      const [{ mountHolo }, cardModule] = await Promise.all([import("./render"), import("./lesson-card")]);
       if (disposed) return;
-      api = apiRef.current = mountHolo(host, dataRef.current, {
-        palette: readPalette(),
-        motion: motionOK(),
-        highlight: highlight(),
-        mono: mono(),
-      });
+      api = apiRef.current = mountHolo(
+        host,
+        dataRef.current,
+        { palette: readPalette(), motion: motionOK(), highlight: highlight(), mono: mono() },
+        {
+          onPick: (a) => (a ? open(a.key, false) : wantRef.current && close()),
+          onLost: close,
+          onPlace: (x, y) => {
+            const el = cardRef.current, ui = uiRef.current;
+            if (!el || !ui) return;
+            el.style.transform = `translate(${x - (ui.offsetLeft - wrap.offsetLeft)}px, ${y - (ui.offsetTop - wrap.offsetTop)}px)`;
+            el.dataset.placed = "";
+          },
+        },
+      );
+      // For tests: where each node is on the canvas right now.
+      Object.assign(host, { holoNodes: api.nodes });
+      if (wantRef.current) api.select(wantRef.current, true);
+      setCard(cardModule);
       wrap.dataset.ready = "";
       sync();
     };
@@ -187,19 +290,24 @@ export function HoloBrain({ brain, id }: { brain: HomeModel["brain"]; id: string
     const ro = new ResizeObserver(([e]) => api?.resize(e.contentRect.width, e.contentRect.height));
     ro.observe(host);
 
-    // Hover tooltip on pointer devices: the lesson under the cursor.
+    // Hover on pointer devices: ring the node under the cursor and name it.
     const onHover = (e: PointerEvent) => {
       if (e.pointerType !== "mouse" || e.buttons || !api) return;
       const r = host.getBoundingClientRect();
       const a = api.hit(e.clientX - r.left, e.clientY - r.top);
-      if (!a) return void (tip.hidden = true);
+      api.hover(a?.key ?? null);
+      if (!a || a.key === wantRef.current) return void (tip.hidden = true);
       tip.textContent = `${a.code} ${a.title}`;
       tip.style.transform = `translate(${Math.round(a.sx + 12)}px, ${Math.round(a.sy - 30)}px)`;
       tip.hidden = false;
     };
     const hideTip = () => (tip.hidden = true);
+    const onLeave = () => {
+      hideTip();
+      api?.hover(null);
+    };
     host.addEventListener("pointermove", onHover);
-    host.addEventListener("pointerleave", hideTip);
+    host.addEventListener("pointerleave", onLeave);
     host.addEventListener("pointerdown", hideTip);
 
     sync();
@@ -214,23 +322,52 @@ export function HoloBrain({ brain, id }: { brain: HomeModel["brain"]; id: string
       mq.removeEventListener("change", onMotion);
       document.removeEventListener("visibilitychange", sync);
       host.removeEventListener("pointermove", onHover);
-      host.removeEventListener("pointerleave", hideTip);
+      host.removeEventListener("pointerleave", onLeave);
       host.removeEventListener("pointerdown", hideTip);
       api?.destroy();
       apiRef.current = null;
       delete wrap.dataset.ready;
+      wantRef.current = null;
+      setSel(null); // leaving the page closes the card
     };
-  }, []);
+  }, [open, close]);
 
   return (
-    <div id={id} ref={wrapRef} className="holo boot-fade" role="img" aria-label={label} data-hl="continue">
-      <div className="holo-fallback" aria-hidden="true">
-        <i />
-        <i />
-        <i />
+    <>
+      <div id={id} ref={wrapRef} className="holo boot-fade" role="img" aria-label={label} data-hl="continue">
+        <div className="holo-fallback" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </div>
+        <div className="holo-host" ref={hostRef} />
+        <div className="holo-tip" ref={tipRef} aria-hidden="true" hidden />
       </div>
-      <div className="holo-host" ref={hostRef} />
-      <div className="holo-tip" ref={tipRef} aria-hidden="true" hidden />
-    </div>
+      <div className="holo-ui" ref={uiRef}>
+        <button
+          type="button"
+          ref={exploreRef}
+          className="holo-explore btn btn-sm"
+          aria-haspopup="dialog"
+          onClick={() => open(brain.current ?? lessons[0].key, true)}
+        >
+          Explore lessons
+        </button>
+        {shown && card && (
+          <card.LessonCard
+            ref={cardRef}
+            lesson={lessons[index]}
+            due={due.includes(lessons[index].key)}
+            position={index + 1}
+            total={lessons.length}
+            onStep={step}
+            onClose={close}
+          />
+        )}
+        <p className="sr-only" aria-live="polite">
+          {said}
+        </p>
+      </div>
+    </>
   );
 }

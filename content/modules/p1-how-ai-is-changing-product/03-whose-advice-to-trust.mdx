@@ -1,3 +1,5 @@
+import { SourceScale, TwoQuestions } from "@/components/visuals/p12";
+
 <Step>
 
 ## The situation
@@ -42,14 +44,14 @@ A specific claim you can test this week is worth more than a confident general o
 
 ## Apply it
 
-Read the first four columns. The third answers the first two of the five questions. Before the next step, give each row a verdict: follow, read with care, or use for one thing only.
+The third column answers the first two of the five questions. Before the next step, give each row a verdict: follow, read with care, or use for one thing only.
 
-| Source | What you'd get | Do the work, and can you check it? | What they sell | Date |
-|---|---|---|---|---|
-| Teresa Torres, [on AI evals](https://www.producttalk.org/ai-evals/) | How they tested an AI interview coach they built, including where the first test misled them | Yes. They built it, and you can copy the approach | Courses, and a partnership with Vistaly, a discovery tool company | Sep 2026 |
-| Hamel Husain and Shreya Shankar, [evals FAQ](https://hamel.dev/blog/posts/evals-faq/) | Concrete practice: read your outputs before building <Term id="eval">eval</Term> tooling | Specific enough to try on your own data | Both teach a paid course. Husain also works at OpenAI | Sep 2026 |
-| Marty Cagan, [on the product role](https://www.svpg.com/ai-and-the-future-of-the-product-role/) | A view of where the role is heading | Mostly opinion. Hard to test this quarter | Coaching and training for product organizations | Nov 2026 |
-| Anthropic, [on agent productivity](https://www.anthropic.com/institute/scaling-agents) | A vendor saying message and code volume "almost certainly overstates" productivity gains | Read the method before quoting any figure | The agents themselves | Dec 2026 |
+| Source | What you'd get | Do the work, and can you check it? | What they sell |
+|---|---|---|---|
+| Teresa Torres, [on AI evals](https://www.producttalk.org/ai-evals/), Sep 2026 | How they tested an AI interview coach they built, including where the first test misled them | Yes. They built it, and you can copy the approach | Courses, and a partnership with Vistaly, a discovery tool company |
+| Hamel Husain and Shreya Shankar, [evals FAQ](https://hamel.dev/blog/posts/evals-faq/), Sep 2026 | Concrete practice: read your outputs before building <Term id="eval">eval</Term> tooling | Specific enough to try on your own data | Both teach a paid course. Husain also works at OpenAI |
+| Marty Cagan, [on the product role](https://www.svpg.com/ai-and-the-future-of-the-product-role/), Nov 2026 | A view of where the role is heading | Mostly opinion. Hard to test this quarter | Coaching and training for product organizations |
+| Anthropic, [on agent productivity](https://www.anthropic.com/institute/scaling-agents), Dec 2026 | A vendor saying message and code volume "almost certainly overstates" productivity gains | Read the method before quoting any figure | The agents themselves |
 
 </Step>
 
@@ -57,7 +59,9 @@ Read the first four columns. The third answers the first two of the five questio
 
 ## One set of verdicts
 
-**Torres: the first follow for product discovery.** They describe a specific failure. Their AI coach did well on their own interview transcripts, but those were "in exactly the format and style that the Coach expected". That made the test too easy, so they released a beta to get real interviews from students. That's someone doing the work and showing where it fooled them. Discount anything that favors their courses or their partner's tool.
+<SourceScale />
+
+**Torres: the first follow for product discovery.** They describe a specific failure. Their AI coach did well on their own interview transcripts, but those were "in exactly the format and style that the Coach expected". That made the test too easy, so they released a beta to get real interviews from students. That's someone doing the work and showing where it fooled them.
 
 **Husain and Shankar: follow for evals.** The advice is concrete: start by reading errors, write notes on at least 30 traces (records of what the AI did) yourself before looking at an agent's suggestions, and mark each one pass or fail. You can try all of it without paying them.
 
@@ -75,9 +79,11 @@ A vendor saying their tool cut review time might be right. You just can't settle
 
 ## Dates, and people changing their minds
 
-In June 2024, [Torres wrote against synthetic customers](https://www.producttalk.org/generative-ai-discovery/): interviewing an AI that plays your customer gives you generalizations and made-up specifics, "a nice summary of pretend people". In December 2025, [Torres and Petra Wille](https://www.producttalk.org/customer-interview-analysis-all-things-product-podcast-with-teresa-torres-petra-wille/) said that, having pushed back on using AI for interview synthesis (pulling themes out of real interviews), they now see a use for it, if your interviews and interviewing skills are already solid.
+Torres wrote about AI and customer research [in June 2024](https://www.producttalk.org/generative-ai-discovery/), and again [in December 2025](https://www.producttalk.org/customer-interview-analysis-all-things-product-podcast-with-teresa-torres-petra-wille/) with Petra Wille, a product coach. It's easy to read that as one opinion that changed. It's two questions.
 
-Those are two different questions. The later piece moves on synthesis and doesn't say the view on synthetic customers changed. Someone quoting only the older caution about synthesis would be out of date, and someone quoting the newer piece as "Torres now endorses AI research" would be wrong.
+<TwoQuestions />
+
+Someone quoting only the older caution about synthesis would be out of date, and someone quoting the newer piece as "Torres now endorses AI research" would be wrong.
 
 An author who updates in public is a good sign. So write down the date next to any claim you pass on, with its conditions. "If your interviewing is already solid" is part of the advice.
 
@@ -90,9 +96,9 @@ An author who updates in public is a good sign. So write down the date next to a
   objective="p1.sources"
   question="A vendor's case study says their triage agent, which sorts incoming support tickets, saved a support team 12 hours a week. Priya wants the claim in the planning deck. What's the right move?"
   options={[
-    "Label it as the vendor's claim about one team, and size it with a small trial of your own",
-    "Leave it out because vendors can't be trusted",
-    "Include it as evidence of what you'll save",
+    "Label it as the vendor's claim, and run a small trial",
+    "Leave it out, because numbers from vendors can't be trusted",
+    "Include it as evidence of the hours you'll save",
     "Include it if the vendor's product is well known",
   ]}
   answer={0}
@@ -109,10 +115,10 @@ An author who updates in public is a good sign. So write down the date next to a
   objective="p1.sources"
   question="A colleague shares an article from mid 2024 saying AI can't help with any part of customer research. What do you do first?"
   options={[
-    "Reject it. Anything that old about AI is wrong",
+    "Reject it. Anything that old about AI is wrong by now",
     "Accept it. The limits of research don't change",
-    "Look for whether the author has said more since, and which parts of the claim have moved",
-    "Ask an agent whether it's still true",
+    "Look for what the author has said since",
+    "Ask an agent whether the article is still true",
   ]}
   answer={2}
   why={{
@@ -128,9 +134,9 @@ An author who updates in public is a good sign. So write down the date next to a
   objective="p1.sources"
   question="Which of these should raise your confidence in a practitioner the most?"
   options={[
-    "They have a large audience",
-    "They describe a test that looked good and turned out to be misleading, and what they changed",
-    "They use precise-sounding percentages",
+    "They have a large audience of experienced product managers",
+    "They describe a test that misled them, and what they changed",
+    "They give precise percentages for every result they mention",
     "They have nothing to sell",
   ]}
   answer={1}

@@ -1,0 +1,97 @@
+import { FolderLoop } from "@/components/visuals/u2b";
+
+<Step>
+
+## The situation
+
+Through U2 you've used an agent for research, numbers and writing. You've connected it to other systems and taught it a job. All of that happened in practice folders with Larkspur's made-up data.
+
+Now you'll set up a folder for **your own** work. You start Claude Code there, and it already knows your rules, how you like one job done, and where your documents are.
+
+<Predict
+  id="u2-7.predict-size"
+  question="Which starting setup is most likely to still be helping you in three months?"
+  options={[
+    "A long CLAUDE.md that covers every situation you can think of",
+    "Two rules, one skill and one connection, all of which you've needed",
+    "Ten popular skills from other people",
+    "An empty folder. The agent will learn how you work",
+  ]}
+  explain="Start with what you've already needed. A long file is harder to follow and keep up to date, and an agent doesn't pick up your habits by itself. You can add a rule the second time you make the same correction."
+/>
+
+</Step>
+
+<Step>
+
+## Build it
+
+<AgentLab
+  id="u2-7"
+  goal="Make a folder for your own work, with your rules, one skill, one connection and a log, then score it."
+  permissions="Manual. This folder is for real work, so look at each change"
+  questions={[
+    "What did you leave out, and why?",
+    "Where did your score and the agent's differ, and who had the better evidence?",
+    "What will you use this folder for first?",
+  ]}
+>
+
+The lab folder has a template in `my-agent-setup/`. Keep real customer data, passwords and tokens out of it.
+
+1. **Copy it** outside the course. Type `/exit` to leave Claude. In the same terminal, run `cp -R my-agent-setup ~/agent-setup`, then `cd ~/agent-setup`.
+2. **CLAUDE.md.** Replace the examples with your own rules: the ones you wrote in U1.3, and anything you've had to correct twice.
+3. **One skill.** Best is one for a task from your own week, checked against the list at the end of U2.6. If you don't have one yet, bring the digest skill you made in U2.5: `mkdir -p .claude/skills`, then `cp -R ~/starboard-labs/u2-5-package-it/.claude/skills/feedback-digest .claude/skills/`.
+4. **One MCP connection** (a link that gives the agent tools for another system, from U2.4). Make it read-only, saved with this folder, and pointed at documents that aren't sensitive. Run the command below in `~/agent-setup`, with your own folder's path. It writes `.mcp.json`, and the next time you start `claude` there, it asks you to approve the server.
+
+<Prompt
+  label="Your terminal, in ~/agent-setup"
+  text={`claude mcp add --scope project --transport stdio my-docs -- npx -y @modelcontextprotocol/server-filesystem --read-only "/path/to/your/folder"`}
+/>
+
+5. **The log.** Through U2 you've kept a "what AI did / what I fixed" note. Move those lines into `ai-log.md`: at least three rows, each for a real task, saying what you fixed.
+6. **Score it.** Score each line of the rubric yourself first. Then, for a second opinion, start `claude` in the folder and run the prompt below.
+
+| # | Criterion | 2 points means |
+|---|---|---|
+| 1 | **CLAUDE.md** | Only rules you've corrected at least twice, each concrete enough to check, and nothing the agent could find out itself. Two good rules beat ten |
+| 2 | **Skill** | `name` matches the folder, the description says what and when, it includes a check, and it has run in a fresh session on new input |
+| 3 | **MCP connection** | Least access for the job, in `.mcp.json`, and you can name every tool it grants and the command that removes it |
+| 4 | **Log** | 3+ rows from real tasks, each saying what you fixed and whether you'd delegate again |
+| 5 | **Safety** | No real customer data, secrets or tokens in the folder, and any hard "never" is marked as needing a permission rule or hook |
+
+Score 0, 1 or 2 per line (`rubric.md` spells out each level). **Ready means 8 or more out of 10, with no 0.**
+
+<Prompt
+  label="Second opinion, in ~/agent-setup"
+  text={`Score this folder against rubric.md. For each criterion give 0, 1 or 2, and quote the file and line that earns it. Be strict: no evidence means 0. Don't praise anything. Then name the one change that would most raise my lowest score.`}
+/>
+
+Where your score and the agent's differ, look at the evidence it quoted. Then make the one change.
+
+<LookFor>
+- **Rules that aren't yours yet.** The template's examples are placeholders. A rule you've never needed is clutter.
+- **A generous score.** The agent may give a 2 for a skill that has never run on new input. Ask it to show the evidence.
+- **The connection.** Type `/mcp` in the new folder. You should be able to say what each tool listed there can do.
+</LookFor>
+
+</AgentLab>
+
+</Step>
+
+<Step>
+
+Score it once and you know where it stands today. What keeps it useful is the log.
+
+<FolderLoop />
+
+<Callout title="Take this with you" kind="key">
+- Start **small**, with rules and skills you've already needed.
+- Keep the **log** going. It also tells you what to hand over next, and what to keep.
+</Callout>
+
+That's U2: research with checked quotes, numbers with stated definitions, writing with a real critic, connections with the least access, and skills that earn their place. U3 builds on this folder, with more agents, longer runs and less watching.
+
+**Try it this week:** do one real task in `~/agent-setup`, and log what you had to fix.
+
+</Step>

@@ -35,26 +35,23 @@ function collectErrors(page: Page) {
   return errors;
 }
 
-async function revealAll(page: Page) {
+async function expectSteps(page: Page) {
   const status = page.getByText(/^Step \d+ of \d+$/);
   await expect(status).toBeVisible(NAV);
   const total = Number((await status.textContent())?.match(/of (\d+)/)?.[1]);
-  for (let i = 1; i < total; i++) {
-    await page.getByRole("button", { name: /Continue/ }).click();
-    await expect(status).toHaveText(`Step ${i + 1} of ${total}`);
-  }
+  await expect(page.getByRole("region", { name: /^Step \d+ of \d+$/ })).toHaveCount(total);
 }
 
 test.describe.configure({ timeout: 240_000 });
 
-test("U0.1 timeline: sourced events, keyboard lane filter, checks, axe", async ({ page }) => {
+test("U0.2 timeline: sourced events, keyboard lane filter, checks, axe", async ({ page }) => {
   const errors = collectErrors(page);
   // Pin "today" so the Today marker and the Ahead label are deterministic.
   await page.clock.setFixedTime(new Date("2026-11-05T12:00:00"));
   const res = await page.goto(TIMELINE);
   expect(res?.status()).toBe(200);
   await expect(page.getByText("Not written yet")).toHaveCount(0);
-  await revealAll(page);
+  await expectSteps(page);
 
   const timeline = page.getByRole("region", { name: "May to December 2026" });
   await expect(timeline).toBeVisible();
@@ -110,7 +107,7 @@ test("U0.1 timeline: sourced events, keyboard lane filter, checks, axe", async (
   await expect(page.getByRole("heading", { name: /Correct\.|Not quite\./ })).toHaveCount(nChecks);
 
   const saved = page.waitForResponse((r) => r.request().method() === "POST" && r.ok());
-  await page.getByRole("button", { name: "Complete lesson" }).click();
+  await page.getByRole("button", { name: "Mark complete" }).click();
   await saved;
   await expect(page.getByText("Lesson complete")).toBeVisible();
   await expectNoAxeViolations(page);
@@ -145,7 +142,7 @@ async function answer(page: Page, q: Q, correct: boolean) {
   await page.getByRole("button", { name: "Check answer" }).click();
 }
 
-test("U0.2 diagnostic: keyboard, recommendations, no mastery, badges on map and dashboard", async ({ page }) => {
+test("U0.3 diagnostic: keyboard, recommendations, no mastery, badges on map and dashboard", async ({ page }) => {
   const errors = collectErrors(page);
   await skipBoot(page);
   await page.goto(DIAGNOSTIC);

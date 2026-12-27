@@ -1,3 +1,5 @@
+import { TwoGates, TwoPassLines } from "@/components/visuals/p5";
+
 <Step>
 
 ## The situation
@@ -24,7 +26,11 @@ Raj, an engineer, has written two versions of the assistant's instructions and a
 
 ## From adjectives to checks
 
-A good check is one that two people would apply the same way, and that ends in pass or fail. Hamel Husain and Shreya Shankar, who write about testing AI products, [recommend pass/fail over 1-to-5 ratings, and one domain expert as the final judge of quality](https://hamel.dev/blog/posts/evals-faq/). (They teach a paid course on this, and Husain also works at OpenAI.) For the assistant, that person is Sam, who knows what a customer does after a bad answer.
+A good check is one that two people would apply the same way, and that ends in pass or fail.
+
+<TwoPassLines />
+
+Hamel Husain and Shreya Shankar, who write about testing AI products, [recommend pass/fail over 1-to-5 ratings, and one domain expert as the final judge of quality](https://hamel.dev/blog/posts/evals-faq/). (They teach a paid course on this, and Husain also works at OpenAI.) For the assistant, that person is Sam, who knows what a customer does after a bad answer.
 
 <Compare title="The same standard, two ways">
 <Side label="Vague" tone="worse">
@@ -61,15 +67,7 @@ You can still argue with the checkable list. That's useful: "120 words" is a cho
 
 Some checks need no judgment at all. An ordinary script decides them the same way every time, for free.
 
-| Check | Who decides |
-| --- | --- |
-| The linked help article exists | Code |
-| Every setting name matches the product's list | Code (if answers mark setting names, for example as links, so a script can find them) |
-| The answer is under 120 words | Code |
-| No email addresses or phone numbers in it | Code |
-| It answers the question asked | Judgment |
-| The steps suit this customer's plan and calendar | Judgment, against the help center |
-| Saying "I don't know" was the right call | Judgment |
+<TwoGates />
 
 Teresa Torres, a product discovery coach, writing about an AI interview coach their company built, [uses code checks wherever possible and a model as judge only when a check truly needs judgment](https://www.producttalk.org/ai-evals/). (Torres sells courses and partners with a discovery tool company.) A model used that way is an <Term id="llm-as-judge">LLM judge</Term>, and you'll test one in P5.4.
 
@@ -127,10 +125,10 @@ Don't try to write every check in advance. The ones worth having come from failu
   objective="p5.good"
   question="Which is the best rewrite of 'answers should be accurate'?"
   options={[
-    "Every product statement is supported by a help center article for this customer's plan and calendar",
-    "Accuracy is rated at least 4 out of 5 by a reviewer",
+    "A help center article supports every product statement",
+    "A reviewer rates the answer's accuracy at least 4 out of 5",
     "The answer contains no hallucinations of any kind",
-    "The answer is factually correct and up to date",
+    "The answer is factually correct, complete and up to date",
   ]}
   answer={0}
   why={{

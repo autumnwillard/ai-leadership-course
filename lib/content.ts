@@ -284,4 +284,8 @@ export async function getTiers() {
   return readYaml("data/models.yaml", TierData);
 }
 
+/** Whether a lesson has a body yet. The outline lists every planned lesson, written or not. */
+export const isLessonWritten = (moduleId: string, slug: string) =>
+  existsSync(path.join(CONTENT_DIR, "modules", moduleId, `${slug}.mdx`));
+
 export const lessonKey = (moduleId: string, slug: string) => `${moduleId}/${slug}`;

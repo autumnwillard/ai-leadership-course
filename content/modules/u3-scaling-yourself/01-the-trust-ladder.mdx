@@ -1,3 +1,5 @@
+import { PriceOfMistake, TrustLadder } from "@/components/visuals/u3";
+
 <Step>
 
 ## The situation
@@ -14,7 +16,11 @@ Fair question. How much should you let go?
 
 ## Same agent, different answer
 
-The agent made the same three mistakes every time. What changed was the price of a mistake. A wrong digest is a quick correction. A wrong email to 40 clinics can't be taken back.
+The agent made the same three mistakes every time. What changed was the price of a mistake.
+
+<PriceOfMistake />
+
+A wrong digest is a quick correction. A wrong email to 40 clinics can't be taken back.
 
 Now look at when the mistakes came: **runs 9, 23 and 41.** After three good runs, you'd have seen none of them. After eight, you'd have been sure.
 
@@ -28,19 +34,13 @@ So Jordan is asking whether the agent is good enough. A better question is what 
 
 You wouldn't teach someone to drive by handing over the keys and leaving town. First an empty parking lot, then quiet roads with you beside them, then short trips alone.
 
-Agents work the same way. Each step up is a rung on the <Term id="trust-ladder">trust ladder</Term>:
+Agents work the same way. Each step up is a rung on the <Term id="trust-ladder">trust ladder</Term>.
 
-| Rung | You're… | Before you go up |
-|---|---|---|
-| **1. Watched** | Approving each step | Start here |
-| **2. Checked** | Reading each result | You know what its mistakes look like |
-| **3. Longer** | Handing over a bigger job | You've agreed a plan, and when it should stop |
-| **4. Parallel** | Running two or more | The jobs don't depend on each other, and you have time to read them all |
-| **5. Unattended** | Somewhere else | It has limits it can't cross, and someone reads a sample |
+<TrustLadder />
 
 The rung belongs to the **job**. Your ticket sorting can be on rung 5 while customer emails stay on rung 2 for good.
 
-And unlike a driver, an agent can change overnight. A new model or an edited skill means your record describes the old one. Go down a rung, watch a few runs, and climb again.
+And unlike a driver, an agent can change overnight. A new model or an edited skill means your record describes the old one.
 
 </Step>
 
@@ -87,7 +87,7 @@ For the digest: three good runs, no bad day yet, easy to undo, and your team wou
   options={[
     "Nothing. New models are better than old ones",
     "Turn it off for good, since you can't trust it now",
-    "Drop a rung: rerun it on tickets you've already sorted by hand, and read more of the output for a few days",
+    "Read more of its output again for a few days",
     "Wait for a miss, then decide",
   ]}
   answer={2}

@@ -1,3 +1,5 @@
+import { CountTickets, WhoChecks } from "@/components/visuals/u1";
+
 <Step>
 
 ## The situation
@@ -51,7 +53,9 @@ Summarize the customer feedback about sync problems.
 </Side>
 </Compare>
 
-Most people write some of the first three. The fourth is the one that changes results. Practitioners who run many agents put it bluntly: *give the agent a goal and a way to check it.* Without a check, the agent stops when the work *looks* done, and you become the checker.
+Most people write some of the first three. The fourth is the one that changes results. Practitioners who run many agents put it bluntly: *give the agent a goal and a way to check it.*
+
+<WhoChecks />
 
 <Callout title="Checks for work that isn't code" kind="note">
 Engineers often have automatic tests. You don't need those. A check is anything that comes back clearly right or wrong:
@@ -124,6 +128,10 @@ It's the oldest move in delegation: before a new report starts, you ask them to 
 - **It tests your brief, not just the agent.** If the restatement is wrong, often your brief was ambiguous. Fix the brief, because you'll reuse it.
 - **It's nearly free.** One short reply versus re-reviewing a finished document.
 
+Here's how much one silent decision can move the answer. These are the 14 tickets from the lab:
+
+<CountTickets />
+
 When you don't yet know what you want, flip it: ask the agent to **interview you** until it could write the brief, then start a fresh session with that brief.
 
 <Callout title="The brief is the deliverable you keep" kind="key">
@@ -139,10 +147,10 @@ A good brief outlives the task. Next quarter, when someone asks the same questio
   objective="u1.brief"
   question="You can add one sentence to 'Summarize the sync feedback.' Which one improves the result most?"
   options={[
-    "Be thorough and accurate.",
-    "Count distinct accounts with open Outlook tickets, and list the ticket IDs behind each number.",
+    "Be thorough and accurate, and double-check everything before you finish.",
+    "Count accounts, and list the ticket IDs behind each number.",
     "Make it suitable for an executive audience.",
-    "Use your best reasoning on this.",
+    "Use your best reasoning on this, and take your time.",
   ]}
   answer={1}
   why={{
@@ -179,7 +187,7 @@ A good brief outlives the task. Next quarter, when someone asks the same questio
   options={[
     "Trust it. It said it verified.",
     "Redo the analysis yourself in a spreadsheet.",
-    "Look at the ticket IDs and arithmetic it showed, and spot-check one or two against the tickets file.",
+    "Check one or two of its ticket IDs against the file.",
     "Run the same brief again and see if the numbers match.",
   ]}
   answer={2}

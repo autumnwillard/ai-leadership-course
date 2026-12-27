@@ -16,10 +16,11 @@
 
 # Shared: Use (5 h)
 
-### U0. Start here (0.42 h)
-1. **What changed in the last 6 months.** A skimmable timeline of models, agents, adoption and regulation.
-2. **Diagnostic.** 12 "what would you do?" scenarios. It recommends modules to skip.
-3. **Your first day at Larkspur.** Try the made-up company's product, hit its bug and meet the people. Five minutes.
+### U0. Start here (0.6 h)
+1. **What AI is, and what this course is for.** The basics with no background assumed: how today's AI works, chat vs. agent, what it's good and bad at, and where the course takes you.
+2. **What changed in the last 6 months.** A skimmable timeline of models, agents, adoption and regulation.
+3. **Diagnostic.** 12 "what would you do?" scenarios. It recommends modules to skip.
+4. **Your first day at Larkspur.** Try the made-up company's product, hit its bug and meet the people. Five minutes.
 
 ### U1. Agent craft (2.0 h)
 1. 🧪 [T] **The agent loop, felt.** A first real run, then the picture of what happened (context window, tools, non-determinism), drawn on your own session.
@@ -29,12 +30,14 @@
 5. 🧪 [T] **Off the rails.** Spot loops, scope creep and test-gaming, then interrupt, rewind or restart.
 6. 🧪 [T] **Review output fast.** Demand evidence, read diffs rather than narration, spot-check by risk.
 
-### U2. Your work with agents (1.25 h)
+### U2. Your work with agents (2 h)
 1. 🧪 [T] **Research and synthesis.** Tickets, NPS comments and transcripts → catch the fabricated quote.
 2. 🧪 [T] **Data analysis.** A usage export → catch the wrong cohort definition.
 3. 🧪 [T/C] **Writing.** The agent as drafter, critic and editor, and how to beat sycophancy.
 4. 🧪 [T] **MCP in practice.** Connect a read-only server, then a write tool, and see exactly what you granted.
 5. 🧪 [T] **Package it.** Turn a task you've done twice into a skill.
+6. 🧪 [T] **Make a skill good.** Descriptions that trigger, what to leave out, testing against no skill, and vetting other people's.
+7. 🧪 [T] **Your agent setup.** Your rules, a skill and a connection in one folder for your own work.
 
 *Artifact: your personal agent setup: a folder with a `CLAUDE.md`, one skill, one MCP connection, and a started "what AI did / what I fixed" log.*
 

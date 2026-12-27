@@ -1,3 +1,5 @@
+import { HiddenClash, YourTimeDoesnt } from "@/components/visuals/u3";
+
 <Step>
 
 ## The situation
@@ -110,9 +112,11 @@ The second merge stops on `changelog.md`, because both agents added a line in th
 
 ## What "independent" means
 
-These two jobs looked separate: different articles, different questions. They shared a **fact**. That's the kind of link to look for before you split work.
+These two jobs looked separate: different articles, different questions. They shared a **fact**.
 
-Ask of any two jobs:
+<HiddenClash />
+
+So before you split work, ask of any two jobs:
 
 - **Do they change the same file?** Git will probably tell you.
 - **Does one rely on something the other is changing?** A number, a name, a rule, a decision. Nobody will tell you.
@@ -128,9 +132,11 @@ Good pairs to start with: two unrelated articles, or research on one topic while
 
 ## The queue moves to you
 
-With one agent, you wait for it. With two, they wait for you. That's the <Term id="review-bottleneck">review bottleneck</Term>, and you just met it at the smallest possible size.
+With one agent, you wait for it. With two, they wait for you. That's the <Term id="review-bottleneck">review bottleneck</Term>, at the smallest possible size.
 
-It's the same at the scale of a company. In a [December 2026 working paper](https://fion.ac/jellyfish.pdf) on several hundred firms, Chen and Stratton found that after coding agents arrived, pull requests (proposed code changes) opened per worker rose 35.7%, while the time from asking for review to merging rose 56.1%.
+<YourTimeDoesnt />
+
+The same thing happens to whole companies. In a [December 2026 working paper](https://fion.ac/jellyfish.pdf) on several hundred firms, Chen and Stratton found that after coding agents arrived, pull requests (proposed code changes) opened per worker rose 35.7%, while the time from asking for review to merging rose 56.1%.
 
 So set the number of agents by how much you can read well, not by how many you can start. For most people doing work they care about, that's two or three. If you notice you're skimming, stop one.
 
@@ -167,7 +173,7 @@ No. A <Term id="subagent">subagent</Term> is a helper your agent starts for a si
   question="Three agents finished, and all three branches merged with no conflicts. What do you know?"
   options={[
     "The three pieces of work agree with each other",
-    "No two of them changed the same lines. Whether they agree is still for you to check",
+    "No two of them changed the same lines",
     "Each agent checked its work against the others",
     "It's ready to publish",
   ]}
@@ -188,7 +194,7 @@ No. A <Term id="subagent">subagent</Term> is a helper your agent starts for a si
     "Add a fifth agent to review the other four, and stop reading",
     "Ask the agents for shorter summaries",
     "Work longer hours until the queue clears",
-    "Run fewer at once, and put the reading time you get back into the risky ones",
+    "Run fewer at once, and read the risky work properly",
   ]}
   answer={3}
   why={{

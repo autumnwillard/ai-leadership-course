@@ -3,7 +3,7 @@ import { cache } from "react";
 import { connection } from "next/server";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { getAllLessons, getCourse, getQuiz, lessonKey, type LabMeta } from "./content";
+import { getAllLessons, getCourse, getQuiz, isLessonWritten, lessonKey, type LabMeta } from "./content";
 import { getGlossary } from "./glossary";
 import {
   getCompletedLabIds,
@@ -38,8 +38,24 @@ export type HomeLesson = {
   lab?: Pick<LabMeta, "where" | "minutes" | "title">;
 };
 
-/** One lesson as the brain draws it. `block` is the index into `brain.blockIds`. */
-export type BrainLesson = { key: string; code: string; title: string; lab: boolean; module: string; block: number };
+/** One lesson as the brain draws it and its card describes it. `block` is the index into `brain.blockIds`. */
+export type BrainLesson = {
+  key: string;
+  code: string;
+  title: string;
+  lab: boolean;
+  module: string;
+  block: number;
+  href: string;
+  moduleTitle: string;
+  minutes: number;
+  summary: string;
+  /** Where its agent lab runs, if it has one. */
+  where?: LabMeta["where"];
+  state: "done" | "started" | "new";
+  /** False while the lesson is only planned: there is nothing to open yet. */
+  written: boolean;
+};
 
 export type HomeModel = {
   /** new: nothing started · active: mid-course · module-done: just finished a module · course-done */
@@ -142,9 +158,12 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
   const started = last?.status === "started" ? lessons.find((l) => key(l) === last.lessonKey) : undefined;
   // Continue: the lesson in progress, else the next unfinished lesson after the last one opened, else the first unfinished.
   const lastIdx = last ? lessons.findIndex((l) => key(l) === last.lessonKey) : -1;
+  // Lessons that aren't written yet come last, once every written one is done.
+  const isOpen = (l: (typeof lessons)[number]) => !isDone(key(l)) && isLessonWritten(l.module.id, l.lesson.slug);
   const nextLesson =
     started ??
-    lessons.slice(lastIdx + 1).find((l) => !isDone(key(l))) ??
+    lessons.slice(lastIdx + 1).find(isOpen) ??
+    lessons.find(isOpen) ??
     lessons.find((l) => !isDone(key(l)));
 
   // Did the last lesson opened complete its module?
@@ -253,6 +272,13 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
         lab: !!l.lesson.lab,
         module: l.module.id,
         block: blockOf(l.module.id),
+        href: `/m/${l.module.id}/${l.lesson.slug}`,
+        moduleTitle: l.module.title,
+        minutes: l.lesson.minutes,
+        summary: l.lesson.summary,
+        where: l.lesson.lab?.where,
+        state: isDone(key(l)) ? "done" : progress[key(l)]?.status === "started" ? "started" : "new",
+        written: isLessonWritten(l.module.id, l.lesson.slug),
       })),
       blockIds: course.blocks.map((b) => b.id),
       done: doneKeys,

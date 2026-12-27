@@ -1,3 +1,5 @@
+import { DayLine, TestScale } from "@/components/visuals/p34";
+
 <Step>
 
 ## The situation
@@ -24,7 +26,11 @@ Marcus, the engineering manager, wants the design by next week. You have twenty 
 
 ## One question, throwaway
 
-This prototype exists to answer one thing: **do clients understand that moves inside 24 hours need the office's approval?** Every choice in the build follows from that. Anything that doesn't help answer it is cost, and it's also something a tester can get distracted by.
+This prototype exists to answer one thing: **do clients understand that moves inside 24 hours need the office's approval?** Every choice in the build follows from that, starting with the sample data. It has two appointments for the same day, one on each side of the line.
+
+<DayLine />
+
+Anything that doesn't help answer the question is cost, and something for a tester to get distracted by.
 
 Three things to hold on to:
 
@@ -100,9 +106,11 @@ Write down their exact words. Then write up what you learned in a new file in th
 
 ## What a 5-minute test can carry
 
-One colleague is not a client. They work near you, read carefully and want you to do well. So the results are lopsided. If they get it wrong, you've found a real problem, because an easier audience than your users still missed it. If they get it right, you've learned that the flow isn't obviously broken, and little else.
+One colleague is not a client. They work near you, read carefully and want you to do well. So the results are lopsided.
 
-It also says nothing about whether clients want to move their own appointments, whether front desks will answer in time, or whether the calendar will update. Those are different questions with different tools, as in the last lesson. Write them under "did not show" so nobody reads your prototype as covering them.
+<TestScale />
+
+Either way, the test says nothing about whether clients want to move their own appointments, whether front desks will answer in time, or whether the calendar will update. Those are different questions with different tools, as in the last lesson. Write them under "did not show" so nobody reads your prototype as covering them.
 
 </Step>
 
@@ -114,9 +122,9 @@ It also says nothing about whether clients want to move their own appointments, 
   question="Your colleague completed all three tasks correctly. Which sentence belongs in learned.md, your write-up of the test?"
   options={[
     "Clients understand the approval rule",
-    "The flow is validated and ready for engineering",
-    "One colleague understood which move was still waiting for approval; we haven't tried it on clients, or anyone in a hurry",
-    "The test was inconclusive, so it showed nothing",
+    "The flow is validated with a real person and ready for engineering",
+    "One colleague could tell which move was waiting for approval",
+    "The test was inconclusive, so it showed nothing about the flow",
   ]}
   answer={2}
   why={{
@@ -132,7 +140,7 @@ It also says nothing about whether clients want to move their own appointments, 
   objective="p3.build"
   question="The agent's prototype also has a slick 'AI suggests your best time' panel. You like it. What do you do before testing?"
   options={[
-    "Remove it, and note it separately as an idea with its own question",
+    "Remove it, and note it as a separate idea",
     "Keep it, and see whether the tester likes it too",
     "Keep it but don't mention it",
     "Ask the agent to make it smaller",

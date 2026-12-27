@@ -1,0 +1,163 @@
+/* Figures for P5, Developing AI features. */
+.hz-p5-key { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-bottom: 1rem; font-size: 0.9375rem; }
+.hz-p5-key > span { display: inline-flex; align-items: center; gap: 0.5rem; }
+.hz-p5-key svg.hz-i { width: 1.5rem; height: 1.5rem; }
+
+/* AutonomyRungs */
+.hz-p5-rungs { display: grid; gap: 1.25rem; }
+.hz-p5-rungs li { display: grid; gap: 0.5rem 1.25rem; align-items: center; }
+.hz-p5-rungs b { display: block; color: var(--fg); }
+.hz-p5-rungs p { font-size: 0.9375rem; }
+.hz-p5-relay { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.hz-p5-relay span { display: grid; justify-items: center; gap: 0.125rem; padding: 0.5rem 0 0.375rem; border: 1px solid var(--t); border-left-width: 0; background: rgb(6 18 31 / 0.85); font-size: 0.875rem; color: var(--t); }
+.hz-p5-relay span:first-child { border-left-width: 1px; }
+.hz-p5-relay [data-tone="violet"] { background: rgb(183 156 255 / 0.13); box-shadow: inset 0 0 16px -6px var(--tg); }
+.hz-p5-relay [data-tone="violet"] + [data-tone="cyan"] { border-left: 3px solid var(--cyan); box-shadow: -4px 0 12px -2px var(--tg); }
+.hz-p5-relay .is-none { border-style: dashed; }
+.hz-p5-relay svg.hz-i { width: 2.125rem; height: 2.125rem; }
+@media (min-width: 40rem) { .hz-p5-rungs li { grid-template-columns: minmax(0, 1fr) 20rem; } }
+
+/* SignOrWall */
+.hz-p5-walls { gap: 1.5rem; }
+.hz-p5-walls svg:not(.hz-i) { display: block; width: 100%; max-width: 20rem; margin: 0 auto 0.5rem; }
+.hz-p5-walls p b { display: block; color: var(--t); }
+
+/* TwoPassLines */
+.hz-p5-line { max-width: 25rem; margin: 0 auto; }
+.hz-p5-line + .hz-p5-line { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.hz-p5-line svg { display: block; width: 100%; margin: 0.5rem 0 0.25rem; }
+.hz-p5-line b { color: var(--fg); }
+
+/* TwoGates */
+.hz-p5-gates { display: grid; gap: 0.75rem; }
+.hz-p5-gate { display: grid; gap: 0.75rem; }
+.hz-p5-gate-h { display: flex; align-items: center; gap: 0.75rem; }
+.hz-p5-gate-h small { display: block; font-size: 0.875rem; line-height: 1.3; color: var(--dim); }
+.hz-p5-gate ul { display: grid; gap: 0.375rem; margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.35; }
+.hz-p5-gate li { padding-left: 0.75rem; border-left: 2px solid var(--t); }
+.hz-p5-sheets { position: relative; display: flex; align-items: center; gap: 0.75rem; font-size: 0.875rem; color: var(--ink); }
+.hz-p5-sheets > span { display: flex; gap: 0.25rem; }
+.hz-p5-out { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.875rem; font-size: 0.875rem; color: var(--t); }
+.hz-p5-out span { display: flex; gap: 0.25rem; }
+.hz-p5-sheets i, .hz-p5-out i { width: 0.875rem; height: 1.125rem; border: 1.5px solid var(--t); background: rgb(6 18 31 / 0.85); box-shadow: 0 0 8px -2px var(--tg); }
+.hz-p5-sheets::before { content: "↓"; color: var(--t); font-size: 1.625rem; line-height: 1; }
+@media (min-width: 40rem) {
+  .hz-p5-gates { grid-template-columns: 3.75rem minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  .hz-p5-gate { grid-template-columns: minmax(0, 1fr) 3.5rem; align-items: center; }
+  .hz-p5-gate .hz-card { display: flex; flex-direction: column; min-height: 19rem; }
+  .hz-p5-out { margin-top: auto; padding-top: 0.75rem; }
+  .hz-p5-sheets { flex-direction: column; gap: 0.375rem; text-align: center; line-height: 1.25; }
+  .hz-p5-sheets > span { flex-wrap: wrap; justify-content: center; width: 2.25rem; }
+  .hz-p5-sheets::before { content: "→"; order: 3; }
+  .hz-p5-gate:last-child .hz-p5-sheets::before { content: none; }
+}
+
+/* HarmMap */
+.hz-p5-map { display: grid; grid-template-columns: 1.75rem minmax(0, 2fr) minmax(0, 3fr); gap: 0.5rem; }
+.hz-p5-map > div { display: grid; align-content: center; gap: 0.5rem; padding: 0.75rem; border: 1px solid var(--t); background: rgb(6 18 31 / 0.85); box-shadow: inset 0 0 22px -8px var(--tg); font-size: 0.9375rem; }
+.hz-p5-map b { display: block; color: var(--t); }
+.hz-p5-map .is-stop { grid-area: 1 / 2 / 2 / 4; min-height: 7rem; box-shadow: 0 0 16px -4px var(--tg), inset 0 0 26px -6px var(--tg); }
+.hz-p5-map .is-cause { grid-area: 2 / 3; }
+.hz-p5-map .is-cheap { grid-area: 3 / 3; }
+.hz-p5-map .is-note { grid-area: 2 / 2 / 4 / 3; border-style: dashed; align-content: end; }
+.hz-p5-y, .hz-p5-xl { position: relative; font-family: var(--font-display); font-weight: 700; font-size: 0.9375rem; color: var(--dim); }
+.hz-p5-y { grid-area: 1 / 1 / 4 / 2; writing-mode: vertical-rl; transform: rotate(180deg); display: flex; align-items: center; gap: 0.5rem; }
+.hz-p5-xl { grid-area: 4 / 2 / 5 / 4; display: flex; align-items: center; gap: 0.5rem; }
+.hz-p5-y::after, .hz-p5-xl::after { content: ""; flex: 1; background: var(--flt); }
+.hz-p5-y::after { width: 2px; clip-path: none; }
+.hz-p5-xl::after { height: 2px; }
+.hz-p5-y::before, .hz-p5-xl::before { content: ""; order: 3; border: 5px solid transparent; }
+.hz-p5-y::before { border-top: 8px solid var(--flt); border-bottom: 0; margin-top: -0.5rem; }
+.hz-p5-xl::before { border-left: 8px solid var(--flt); border-right: 0; margin-left: -0.5rem; }
+.hz-p5-ids { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.hz-p5-ids i { display: grid; place-items: center; min-width: 2.5rem; height: 1.75rem; border: 1px solid var(--t); box-shadow: 0 0 10px -3px var(--tg); font-style: normal; font-size: 0.875rem; color: var(--t); }
+
+/* MissedFailures */
+.hz-p5-graders { display: grid; gap: 1.25rem; max-width: 34rem; margin: 0 auto; }
+.hz-p5-cols, .hz-p5-marks { display: grid; grid-template-columns: 3fr 7fr; gap: 0.75rem; }
+.hz-p5-cols { margin-bottom: -0.75rem; font-size: 0.9375rem; color: var(--dim); }
+.hz-p5-marks { margin-top: 0.5rem; }
+.hz-p5-marks span { display: grid; gap: 0.25rem; }
+.hz-p5-marks span:first-child { grid-template-columns: repeat(3, 1fr); }
+.hz-p5-marks span:last-child { grid-template-columns: repeat(7, 1fr); }
+.hz-p5-marks i { display: grid; place-items: center; height: 1.75rem; border: 1px solid var(--t); background: rgb(6 18 31 / 0.85); font-style: normal; font-size: 0.875rem; color: var(--t); }
+.hz-p5-marks [data-tone="azure"] { opacity: 0.6; }
+.hz-p5-marks .is-miss { border-width: 2px; background: rgb(255 133 149 / 0.2); box-shadow: 0 0 12px -2px var(--tg); }
+.hz-p5-graders b { color: var(--fg); }
+.hz-p5-graders em { font-style: normal; font-weight: 700; color: var(--t); }
+
+/* TuneThenTest */
+.hz-stage > svg.hz-p5-tune { max-width: 28rem; }
+
+/* GrowingTurns */
+.hz-p5-block { display: block; width: 100%; height: 1.125rem; border: 1.5px solid var(--t); background: rgb(95 230 255 / 0.22); box-shadow: 0 0 10px -3px var(--tg); }
+.hz-p5-block.is-old { background: repeating-linear-gradient(135deg, rgb(255 182 72 / 0.28) 0 3px, transparent 3px 7px); }
+.hz-p5-key .hz-p5-block { width: 1.5rem; }
+.hz-p5-turns { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.625rem; max-width: 32rem; margin: 0 auto; }
+.hz-p5-turns li { display: flex; flex-direction: column; justify-content: flex-end; gap: 0.25rem; text-align: center; }
+.hz-p5-turns b { font-size: 0.875rem; color: var(--fg); }
+.hz-p5-turns small { margin-top: 0.25rem; padding-top: 0.25rem; border-top: 1px solid var(--flt); font-size: 0.875rem; color: var(--dim); white-space: nowrap; }
+.hz-p5-total { max-width: 32rem; margin: 0.75rem auto 0; text-align: right; }
+.hz-p5-total b { font-size: 1.25rem; color: var(--cyan); }
+
+/* HeavyFew */
+.hz-p5-accounts { display: grid; gap: 1.125rem; }
+.hz-p5-accounts li { display: grid; gap: 0.5rem 1.5rem; }
+.hz-p5-accounts p { font-size: 0.9375rem; }
+.hz-p5-accounts b, .hz-p5-accounts strong { display: block; }
+.hz-p5-accounts b { font-size: 1rem; color: var(--fg); }
+.hz-p5-accounts strong { color: var(--t); }
+.hz-p5-accounts li > span { display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); gap: 0.25rem; align-content: center; }
+.hz-p5-accounts i { aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--t); }
+.hz-p5-accounts [data-tone="red"] i { background: var(--t); box-shadow: 0 0 8px 1px var(--tg); }
+@media (min-width: 40rem) { .hz-p5-accounts li { grid-template-columns: 14rem minmax(0, 1fr); } }
+.hz-p5-bill-h { margin-top: 1.5rem; }
+.hz-p5-bill { display: flex; gap: 0.25rem; margin-top: 0.375rem; }
+.hz-p5-bill li { flex-basis: 0; min-width: 0; padding: 0.375rem 0.5rem; border: 1.5px solid var(--t); background: rgb(6 18 31 / 0.85); box-shadow: inset 0 0 18px -6px var(--tg); font-size: 0.875rem; }
+.hz-p5-bill li::first-letter { text-transform: uppercase; }
+.hz-p5-bill b { display: block; font-size: 1rem; color: var(--t); }
+
+/* BetaBars */
+.hz-p5-axis { position: relative; height: 1.5rem; margin-right: 3rem; font-weight: 700; font-size: 0.9375rem; color: var(--cyan); }
+.hz-p5-axis span { position: absolute; right: 10%; padding-right: 0.375rem; white-space: nowrap; }
+.hz-p5-beta { position: relative; display: grid; gap: 1.25rem; }
+.hz-p5-beta-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+.hz-p5-beta-h b { color: var(--fg); }
+.hz-p5-beta-h span, .hz-p5-worst { font-size: 0.9375rem; }
+.hz-p5-track { display: grid; grid-template-columns: minmax(0, 1fr) 3rem; align-items: center; margin: 0.375rem 0; }
+.hz-p5-track > div { position: relative; height: 1.5rem; background: rgb(6 18 31 / 0.85); border-bottom: 1px solid var(--flt); }
+.hz-p5-track i { position: absolute; inset: 0.25rem auto 0.25rem 0; border: 1.5px solid var(--t); border-left: 0; background: linear-gradient(90deg, transparent, var(--tg)); box-shadow: 0 0 12px -3px var(--tg); }
+.hz-p5-track > div::after { content: ""; position: absolute; left: 90%; top: -0.125rem; bottom: -0.125rem; border-left: 2px dashed var(--cyan); }
+.hz-p5-track span { text-align: right; font-weight: 700; color: var(--t); }
+.hz-p5-worst { display: flex; align-items: flex-start; gap: 0.75rem; }
+.hz-p5-worst strong { display: inline-flex; align-items: center; gap: 0.25rem; flex: none; color: var(--t); }
+.hz-p5-worst svg.hz-i { width: 1.25rem; height: 1.25rem; }
+.hz-p5-worst small { font-size: inherit; color: var(--dim); }
+
+/* RouterSplit */
+.hz-p5-router { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); align-items: center; }
+.hz-p5-in { text-align: center; font-size: 0.9375rem; line-height: 1.3; }
+.hz-p5-in > p { display: grid; justify-items: center; margin-right: 0.875rem; }
+.hz-p5-in > p::after { content: ""; height: 1.5rem; margin-top: 0.25rem; border-left: 2px solid var(--azure); }
+.hz-p5-in .is-router { display: grid; grid-template-columns: minmax(0, 1fr) 0.875rem; align-items: center; }
+.hz-p5-in .is-router p { padding: 0.75rem 0.25rem; border: 1.5px solid var(--t); background: rgb(6 18 31 / 0.9); box-shadow: 0 0 16px -3px var(--tg), inset 0 0 18px -8px var(--tg); }
+.hz-p5-in .is-router b { display: block; color: var(--t); }
+.hz-p5-in .is-router i { border-top: 2px solid var(--t); }
+.hz-p5-router ul { display: grid; gap: 0.875rem; font-size: 0.9375rem; }
+.hz-p5-router li { position: relative; padding-left: 1.75rem; }
+.hz-p5-router li::before { content: ""; position: absolute; left: 0; width: 1.25rem; top: calc(50% - 1px); border-top: 2px solid var(--t); }
+.hz-p5-router li::after { content: ""; position: absolute; left: 1.25rem; top: calc(50% - 6px); border: 6px solid transparent; border-left: 8px solid var(--t); border-right: 0; }
+/* The rail between the three rows. */
+.hz-p5-router li > div::before { content: ""; position: absolute; left: 0; top: 0; bottom: -0.875rem; border-left: 2px solid var(--cyan); }
+.hz-p5-router li:first-child > div::before { top: 50%; }
+.hz-p5-router li:last-child > div::before { bottom: 50%; }
+/* The leak: a dashed line from the rail up into the assistant's box. */
+.hz-p5-router .is-leak { padding-left: 3.5rem; }
+.hz-p5-router .is-leak::before { width: 2.5rem; top: -0.5rem; height: calc(50% + 0.5rem); border: 2px dashed var(--t); border-width: 0 2px 2px 0; }
+.hz-p5-router .is-leak::after { left: calc(2.5rem - 7px); top: -0.875rem; border: 6px solid transparent; border-bottom: 8px solid var(--t); border-top: 0; }
+.hz-p5-router .hz-card { display: grid; gap: 0.375rem; }
+.hz-p5-router li b { display: block; color: var(--t); }
+@media (min-width: 40rem) {
+  .hz-p5-router { grid-template-columns: 10rem minmax(0, 1fr); }
+  .hz-p5-router .hz-card { display: flex; align-items: center; gap: 0.75rem; }
+}

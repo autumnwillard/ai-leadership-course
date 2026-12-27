@@ -1,3 +1,5 @@
+import { RiskNotSize, ThreeLayers } from "@/components/visuals/u1";
+
 <Step>
 
 ## The situation
@@ -24,13 +26,11 @@ The files include an email that goes to every Team customer on Dec 1, and the pr
 
 ## Narration, evidence, diff
 
-When an agent says it's done, you have three things to look at, from weakest to strongest:
+When an agent says it's done, you have three things to look at.
 
-1. **The narration.** Its summary of what it did. Useful as a map, and not proof of anything.
-2. **Evidence it shows you.** The exact command it ran and the full output, or a file and line for each claim. "All checks pass" on its own tells you very little. The output tells you what was checked.
-3. **The diff.** What actually changed in the files, line by line. For file work, this is the ground truth, and it doesn't depend on anyone's memory of what they did.
+<ThreeLayers />
 
-So don't ask "are you sure?", which only invites reassurance. Ask for evidence: **"Show me the command and its output."** Then read the diff, starting where a mistake would cost the most. In a diff, lines starting with `-` were removed and lines starting with `+` were added.
+So don't ask "are you sure?", which only invites reassurance. Ask for evidence: **"Show me the command and its output."** Then read the diff, starting where a mistake would cost the most.
 
 </Step>
 
@@ -85,14 +85,13 @@ This lists the files that changed, then shows the changed lines in the three tha
 
 ## Spot-check by risk
 
-You rarely have time to read every line, and you don't need to. Read in this order:
+You rarely have time to read every line, and you don't need to. Start with the list of changed files (`git diff --stat`). A file the request said not to touch is a finding on its own. Then sort the rest by what a mistake would cost.
 
-1. **The list of changed files and sizes** (`git diff --stat`). Is anything here that shouldn't be? A file the request said not to touch is a finding on its own.
-2. **High-risk lines, every one:** money and billing data, legal terms, dates and promises to customers, permissions and security, anything hard to take back once it's sent.
-3. **Medium risk, skim:** customer-facing copy that's easy to fix later.
-4. **Low risk, skip or sample:** formatting, whitespace, typo fixes.
+<RiskNotSize />
 
-Size and risk don't line up. In the lab, the 28-line `pricing.md` change was mostly harmless tidying, and the most serious problems were one line each in `plans.csv` and `terms.md`. Big, noisy diffs in low-risk files are exactly what hides small diffs in high-risk ones.
+Read every line about money and billing data, legal terms, dates and promises to customers, permissions and security, and anything hard to take back once it's sent. Skim customer-facing copy that's easy to fix later. Formatting, whitespace and typo fixes can wait.
+
+Big, noisy diffs in low-risk files are exactly what hides small diffs in high-risk ones.
 
 <Callout title="A check covers only what it was written for" kind="warn">
 `check-prices.sh` only looks at the Team price. Once that passes, you know the Team price is consistent, and nothing else. The diff shows you everything that changed, which is why you read it even when the checks are green.
@@ -146,7 +145,7 @@ Size and risk don't line up. In the lab, the 28-line `pricing.md` change was mos
   question="In the lab, the agent fixes the old price left in faq.md, and check-prices.sh, which only checks the Team price, now passes. Nothing else has been fixed. Is the change ready to ship?"
   options={[
     "Yes. The change request says done means the check passes.",
-    "No. The check only covers the Team price; the Starter discount, the terms.md edit and the email's wrong date are all outside it.",
+    "No. The check only covers the Team price.",
     "No. Checks written for agents can't be trusted at all.",
     "Yes, if a second agent reviews it and agrees.",
   ]}

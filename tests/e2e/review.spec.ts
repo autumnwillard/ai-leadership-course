@@ -99,16 +99,13 @@ test("completing a lesson unlocks its cards; reviewing them by keyboard updates 
 
   // Complete lesson 6, missing one check with "Sure" (the confident-wrong path).
   await page.goto(LESSON);
-  const cont = page.getByRole("button", { name: /^Continue/ });
   const check = page.locator("fieldset", { hasText: "Which reply gets you evidence fastest?" });
-  await expect(cont).toBeVisible(NAV);
-  while (!(await check.isVisible())) await saving(page, () => cont.click());
+  await expect(check).toBeVisible(NAV);
   await check.getByText("Are you sure?", { exact: true }).click();
   await check.getByText("Sure", { exact: true }).click();
   await saving(page, () => check.getByRole("button", { name: "Check answer" }).click());
   await expect(check.getByRole("heading", { name: "Not quite." })).toBeFocused();
-  while (await cont.isVisible()) await saving(page, () => cont.click());
-  await saving(page, () => page.getByRole("button", { name: "Complete lesson" }).click());
+  await saving(page, () => page.getByRole("button", { name: "Mark complete" }).click());
   await expect(page.getByText("Lesson complete")).toBeVisible();
 
   // The confident miss cost some mastery: not Proficient any more.

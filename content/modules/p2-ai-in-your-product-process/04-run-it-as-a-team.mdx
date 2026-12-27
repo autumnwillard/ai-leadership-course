@@ -1,3 +1,6 @@
+import { SampleToy } from "@/components/toys/sample-toy";
+import { OldRoad } from "@/components/visuals/p12";
+
 <Step>
 
 ## The situation
@@ -35,7 +38,9 @@ Write these on one page, next to the routing rules (the file that tells the agen
 | **A manual fallback** | Sam's team sorts by hand from the raw list, and knows how |
 | **Re-testing** | Keep a set of past items a person has sorted correctly. Run the loop on it again when the model or the rules change |
 
-The sample is weighted on purpose. About 25 items come in each week, and most are easy. Ten picked at random would mostly show you that the agent gets easy ones right. Include a few random ones anyway, or you'll only ever find the failures you already expect.
+The sample is weighted on purpose. Try the other ways of picking ten and see what gets past you.
+
+<SampleToy />
 
 Ten items is about ten minutes. It won't give a precise error rate, and it doesn't need to. It tells you whether something has changed.
 
@@ -47,7 +52,9 @@ Ten items is about ten minutes. It won't give a precise error rate, and it doesn
 
 Agree the stop rule before anything goes wrong. After a miss, someone will always argue that this one was a special case and the loop should keep running.
 
-Stopping only works if the old way still exists. Keep the raw feedback visible in one place, and have someone sort a day by hand now and then, so the fallback is more than a line in a document.
+<OldRoad />
+
+Keep the raw feedback visible in one place, and have someone sort a day by hand now and then, so the fallback is more than a line in a document.
 
 Then treat changes like releases. The rules you edited, a new model behind the same tool, a new channel feeding in: any of these can move results. Rerun your labeled items (an <Term id="eval">eval</Term>, in small form) and compare with last time. Add each real miss to the set with its correct label, so that messages like Tidewater's are tested from now on.
 
@@ -66,9 +73,9 @@ Once "wrong out of 10" appears in a leadership deck, someone will want it to be 
   objective="p2.own"
   question="This week's sample has 1 wrong route out of 10, and it's a data deletion request that went to scheduling. Your stop rule says to stop on any missed security, privacy or customer-leaving item, or on 3 or more wrong out of 10. What do you do?"
   options={[
-    "Keep running, since 1 of 10 is under the limit of 3",
+    "Keep running, since 1 wrong out of 10 is under the limit of 3",
     "Fix that one item and note it for next month",
-    "Stop the loop, sort by hand, fix the rule and re-test before restarting",
+    "Stop the loop, fix the rule and re-test before restarting",
     "Sample 10 more to see if it happens again",
   ]}
   answer={2}
@@ -85,9 +92,9 @@ Once "wrong out of 10" appears in a leadership deck, someone will want it to be 
   objective="p2.own"
   question="The tool's model is updated. Nothing else changed and nobody has complained. What should the owner do?"
   options={[
-    "Rerun it on the past items you've already sorted by hand, and compare with the last result before relying on it",
-    "Nothing until a complaint arrives",
-    "Rewrite the rules for the new model",
+    "Rerun it on past items you've sorted by hand",
+    "Nothing until someone complains or a routing number moves",
+    "Rewrite the rules to suit the new model",
     "Turn off sampling for a week while it settles",
   ]}
   answer={0}

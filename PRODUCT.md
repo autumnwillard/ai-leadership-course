@@ -22,14 +22,14 @@ A course built around real agent labs: the app gives precise instructions, the l
 
 ## Operating Context
 
-- Mostly reading: lesson steps revealed one at a time, with an interaction every 1–3 minutes (predict, scenario checks, centerpiece interactions).
+- Mostly reading: lesson steps on one scrolling page, with an interaction every 1–3 minutes (predict, scenario checks, centerpiece interactions).
 - Agent labs happen beside the app, in a terminal (`cd labs/... && claude`) or a chat window. Lab tags: [T] terminal, [C] chat, [T/C] either.
 - Short, frequent sessions with a weekly rhythm goal. The dashboard answers "what next?" and the lesson page is where the time goes.
 - Single user, localhost, works offline. Fonts are self-hosted via Fontsource.
 
 ## Capabilities and Constraints
 
-- Screens: Dashboard, Course map, Lesson (stepped reveal, sticky step bar), Module quiz (80% to pass, retake any time), Review (FSRS queue), Glossary, Progress, Settings, Labs index.
+- Screens: Dashboard, Course map, Lesson (one scrolling page, sticky bar with Mark complete and Next), Module quiz (80% to pass, retake any time), Review (FSRS queue), Glossary, Progress, Settings, Labs index.
 - Curriculum: Use (U0–U3) → Judge (J1–J5) → Lead (L1) → Engineering (E1–E3) / Product (P1–P5) → Capstones. 84 lessons, 28 agent labs. Nothing is locked.
 - Per-objective mastery: Not started → Attempted → Familiar → Proficient → Mastered. Mastered needs a correct answer on a later spaced check, and levels decay.
 - Confidence rating (Guess / Unsure / Sure) on every check; confident wrong answers come back sooner.

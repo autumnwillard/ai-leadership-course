@@ -16,6 +16,7 @@ import {
   type Highlight,
   type HighlightMask,
 } from "./geometry";
+import { covers, faceAngles, FACING, leader, LOST, nearestTurn, pickNode, placeCard, type Pt, type Rect, type Side, type Size } from "./card-layout";
 
 export type { Highlight };
 
@@ -30,12 +31,32 @@ export type HoloView = {
   /** Monospace font stack for the callout and HUD text. */
   mono: string;
 };
+/** What the canvas tells the component. */
+export type HoloEvents = {
+  /** A click or tap (never a drag): the node under it, or null for empty space. */
+  onPick(a: Anchor | null): void;
+  /** The selected node turned to the far side: it is no longer selected. */
+  onLost(): void;
+  /** Where the floating card goes this frame, in canvas coordinates. */
+  onPlace(x: number, y: number): void;
+};
+/** The open card: its size and the area it may use, or (docked) where the page has put it. */
+export type CardBox = { size: Size; area: Rect } | { docked: Rect };
 export type HoloApi = {
   setData(d: HoloData): void;
   setView(v: Partial<HoloView>): void;
   frame(t: number, dt: number): void;
   resize(w: number, h: number): void;
-  hit(x: number, y: number): Anchor | null;
+  /** The node facing the viewer nearest to (x, y), within reach of a mouse or a finger. */
+  hit(x: number, y: number, touch?: boolean): Anchor | null;
+  /** Rings a node and holds the brain still under the cursor. */
+  hover(key: string | null): void;
+  /** Locks on to a node and stops the spin; `face` also turns the brain so it faces the viewer. */
+  select(key: string | null, face?: boolean): void;
+  /** Tells the renderer about the open card, so it can place it and draw the line to it. */
+  setCard(box: CardBox | null): void;
+  /** Every node's position on the canvas, and whether it can be picked. */
+  nodes(): { key: string; x: number; y: number; front: boolean }[];
   destroy(): void;
 };
 
@@ -48,6 +69,10 @@ const GROUPS = 3; // 0 neutral, 1 lit, 2 scan
 const CAM = 4.2; // camera distance (world units)
 const STILL_YAW = 0.8; // the 3/4 angle of the still frame
 const FADE = 300; // ms to fade from one highlight to the next
+const TURN = 620; // ms to turn a lesson to the front
+const LOCK = 260; // ms for the lock-on brackets to close
+const FRONT_X = -0.2; // where a lesson turned to the front sits: left of centre, leaving room for its card
+const SLOP = { mouse: 5, touch: 10 }; // px a press may wander and still be a click
 const ARC_Q = 8; // arc alpha levels, for batching
 const ARC_LO = 0.18,
   ARC_HI = 0.95,
@@ -64,7 +89,7 @@ function rgba(hex: string, a: number) {
   return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + clamp(a, 0, 1).toFixed(3) + ")";
 }
 
-export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): HoloApi {
+export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView, events: HoloEvents): HoloApi {
   const cvs = document.createElement("canvas");
   cvs.setAttribute("aria-hidden", "true");
   cvs.className = "holo-cvs";
@@ -101,7 +126,18 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
     yawVel = 0,
     pitchOff = 0;
   const autoSpeed = P.spin * 0.9;
-  let drag: { x: number; y: number; t: number; id: number } | null = null;
+  /** A press; it only turns the brain (and stops being a click) once `moved` past the slop. */
+  let drag: { x: number; y: number; t: number; id: number; moved: boolean; slop: number; touch: boolean } | null = null;
+  // Selection: the locked node, the turn that is bringing it to the front, and its card.
+  let hovKey: string | null = null,
+    selKey: string | null = null,
+    selIdx = -1,
+    hovIdx = -1,
+    lock = 1, // the lock-on brackets' progress
+    turn: { yaw0: number; yaw1: number; pitch0: number; pitch1: number; e: number } | null = null,
+    faced = false, // turned to the front by `select`, so its card stays put instead of following
+    card: CardBox | null = null,
+    cardAt: (Pt & { side: Side }) | null = null;
   let glitchUntil = 0,
     nextGlitch = 2500,
     glitchY = 0,
@@ -166,6 +202,7 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
       if (a.now) nowIdx = k;
       if (a.done) doneCount++;
     });
+    findMarked();
     arcMeta.forEach((m) => (m.done = anchors[m.ia].done && anchors[m.ib].done));
     const R = Math.min(0.17, spacing * 0.62);
     for (let i = 0; i < N; i++) {
@@ -261,6 +298,65 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
     out[3] = k;
   }
 
+  function aim(y: number, pitch: number) {
+    cyw = Math.cos(y);
+    syw = Math.sin(y);
+    cp = Math.cos(pitch);
+    sp = Math.sin(pitch);
+  }
+
+  function findMarked() {
+    selIdx = selKey ? geo.anchors.findIndex((a) => a.key === selKey) : -1;
+    hovIdx = hovKey ? geo.anchors.findIndex((a) => a.key === hovKey) : -1;
+  }
+
+  /** Turns the selected node to the front: over TURN ms, or at once when motion is off. */
+  function face() {
+    const to = faceAngles(geo.anchors[selIdx], card && "docked" in card ? 0 : FRONT_X, P.tilt);
+    const yaw1 = nearestTurn(yaw, to.yaw);
+    faced = true;
+    yawVel = 0;
+    if (view.motion) turn = { yaw0: yaw, yaw1, pitch0: pitchOff, pitch1: to.pitch, e: 0 };
+    else {
+      turn = null;
+      yaw = yaw1;
+      pitchOff = to.pitch;
+    }
+    settle();
+  }
+
+  /** Places the card for where a turned node will end up, so it (and its buttons) stay put between lessons. */
+  function settle() {
+    if (!faced || selIdx < 0 || !card || "docked" in card) return;
+    const a = geo.anchors[selIdx],
+      { size, area } = card;
+    aim(turn ? turn.yaw1 : yaw, P.tilt + (turn ? turn.pitch1 : pitchOff));
+    proj(a.x, a.y, a.z, tmp);
+    const n = { x: tmp[0], y: tmp[1] };
+    const stays = cardAt && cardAt.x + size.w <= area.x + area.w && cardAt.y + size.h <= area.y + area.h && !covers({ ...cardAt, ...size }, n);
+    // Leave room for the longest card, so a longer summary next doesn't push the buttons up.
+    if (!stays) cardAt = placeCard(n, { w: size.w, h: Math.min(area.h, Math.max(size.h, 330)) }, area, cardAt?.side);
+  }
+
+  /** The card's box this frame: it follows its node, except after a turn. Null until it is measured. */
+  function cardRect(): Rect | null {
+    if (selIdx < 0 || !card) return null;
+    if ("docked" in card) return card.docked;
+    const a = geo.anchors[selIdx];
+    if (!faced || !cardAt) cardAt = placeCard({ x: a.sx, y: a.sy }, card.size, card.area, cardAt?.side);
+    events.onPlace(Math.round(cardAt.x), Math.round(cardAt.y));
+    return { x: Math.round(cardAt.x), y: Math.round(cardAt.y), ...card.size };
+  }
+
+  function unlock() {
+    selKey = null;
+    selIdx = -1;
+    turn = null;
+    faced = false;
+    card = null;
+    cardAt = null;
+  }
+
   function render(t: number, live: boolean) {
     if (!geo) return;
     const p = colors;
@@ -272,11 +368,7 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
       AT = hlTo.anchors,
       RF = hlFrom.arcs,
       RT = hlTo.arcs;
-    const pitch = P.tilt + pitchOff;
-    cyw = Math.cos(yaw);
-    syw = Math.sin(yaw);
-    cp = Math.cos(pitch);
-    sp = Math.sin(pitch);
+    aim(yaw, P.tilt + pitchOff);
     let flick = 1;
     if (live && P.flicker) {
       flick = 0.93 + 0.05 * Math.sin(t * 0.013) * Math.sin(t * 0.0071) + 0.02 * Math.sin(t * 0.091);
@@ -453,6 +545,14 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
     }
     const AM = anchorMul;
     for (let k = 0; k < anchors.length; k++) AM[k] = he < 1 ? AF[k] + (AT[k] - AF[k]) * he : AT[k];
+    if (hovIdx >= 0) AM[hovIdx] = 1;
+    if (selIdx >= 0) {
+      AM[selIdx] = 1;
+      if (!turn && anchors[selIdx].f < LOST) {
+        unlock();
+        events.onLost();
+      }
+    }
     const order = anchors.map((_, k) => k).sort((a, b) => anchors[a].sz - anchors[b].sz);
     // halos first (additive); they fade out with the anchor as a highlight dims it
     g.globalCompositeOperation = "lighter";
@@ -499,6 +599,8 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
     g.globalAlpha = 1;
 
     if (nowIdx >= 0) drawNow(anchors[nowIdx], t, live, asz * sc, flick);
+    if (hovIdx >= 0 && hovIdx !== selIdx) drawHover(anchors[hovIdx], asz * sc);
+    if (selIdx >= 0) drawLock(anchors[selIdx], live, asz * sc, flick);
 
     if (motes.length && P.disc && live) drawMotes(t, flick);
 
@@ -542,32 +644,121 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
     } else g.arc(x, y, r, 0, TAU);
   }
 
-  function drawNow(a: Anchor, t: number, live: boolean, sz: number, flick: number) {
-    const p = colors,
-      MONO = view.mono;
-    const pulse = live ? (t % 1800) / 1800 : 0.35;
-    const r = 4.2 * sz * a.p;
-    const vis = 0.45 + 0.55 * a.f;
-    // beam + label
-    const topY = Math.max(16, OY - 0.9 * S);
-    const bx = a.sx;
+  /** The node under the cursor: a bright ring and a soft glow. */
+  function drawHover(a: Anchor, sz: number) {
+    const r = 4 * sz * a.p,
+      hr = 22 * sz * a.p;
     g.globalCompositeOperation = "lighter";
-    const lg = g.createLinearGradient(0, a.sy, 0, topY);
-    lg.addColorStop(0, rgba(p.now, 0.22 * flick));
-    lg.addColorStop(1, rgba(p.now, 0));
-    g.fillStyle = lg;
-    g.fillRect(bx - 5, topY, 10, a.sy - topY);
-    const hr = 34 * sz * a.p * (0.9 + 0.2 * Math.sin(pulse * TAU));
-    g.globalAlpha = clamp(0.9 * vis * flick, 0, 1);
+    g.globalAlpha = 0.55;
     g.drawImage(halo.now, a.sx - hr, a.sy - hr, hr * 2, hr * 2);
     g.globalAlpha = 1;
     g.globalCompositeOperation = "source-over";
-    g.strokeStyle = rgba(p.now, 0.85 * flick);
-    g.lineWidth = 1;
-    g.beginPath();
-    g.moveTo(bx + 0.5, a.sy - r - 3);
-    g.lineTo(bx + 0.5, topY + 8);
+    g.strokeStyle = colors.now;
+    g.lineWidth = 1.5;
+    shape(a.lab, a.sx, a.sy, a.lab ? r * 1.7 : r * 1.35);
     g.stroke();
+  }
+
+  /** The selected node: square brackets that close on it, a white-hot core, and the line to its card. */
+  function drawLock(a: Anchor, live: boolean, sz: number, flick: number) {
+    const p = colors,
+      e = live ? 1 - (1 - lock) ** 3 : 1;
+    const r = 4.2 * sz * a.p,
+      b = (r + 7) * (1 + 1.1 * (1 - e)),
+      cl = b * 0.55;
+    const hr = 30 * sz * a.p;
+    g.globalCompositeOperation = "lighter";
+    g.globalAlpha = 0.85 * flick;
+    g.drawImage(halo.now, a.sx - hr, a.sy - hr, hr * 2, hr * 2);
+    g.globalCompositeOperation = "source-over";
+    g.globalAlpha = 1;
+    shape(a.lab, a.sx, a.sy, a.lab ? r * 1.2 : r * 0.9);
+    g.fillStyle = p.fg;
+    g.fill();
+    g.strokeStyle = a.done ? p.lit : p.now;
+    g.lineWidth = 2;
+    g.stroke();
+    g.lineCap = "square";
+    g.globalAlpha = e;
+    g.strokeStyle = p.now;
+    g.beginPath();
+    for (const sx of [-1, 1])
+      for (const sy of [-1, 1]) {
+        g.moveTo(a.sx + sx * b, a.sy + sy * (b - cl));
+        g.lineTo(a.sx + sx * b, a.sy + sy * b);
+        g.lineTo(a.sx + sx * (b - cl), a.sy + sy * b);
+      }
+    g.stroke();
+    const c = cardRect(),
+      line = c && leader({ x: a.sx, y: a.sy }, b + 3, c);
+    if (line) {
+      g.beginPath();
+      g.moveTo(line[0].x, line[0].y);
+      g.lineTo(line[1].x, line[1].y);
+      g.lineTo(line[2].x, line[2].y);
+      g.globalCompositeOperation = "lighter";
+      g.lineJoin = "round";
+      g.strokeStyle = rgba(p.now, 0.22 * flick);
+      g.lineWidth = 6;
+      g.stroke();
+      g.globalCompositeOperation = "source-over";
+      g.strokeStyle = rgba(p.now, 0.95 * flick);
+      g.lineWidth = 1.5;
+      g.stroke();
+      g.fillStyle = p.now;
+      g.fillRect(line[0].x - 2, line[0].y - 2, 4, 4);
+    }
+    g.globalAlpha = 1;
+  }
+
+  function drawNow(a: Anchor, t: number, live: boolean, sz: number, flick: number) {
+    const p = colors;
+    const pulse = live ? (t % 1800) / 1800 : 0.35;
+    const r = 4.2 * sz * a.p;
+    const vis = 0.45 + 0.55 * a.f;
+    if (a.key !== selKey) drawCallout(a, r, flick); // its card says the same
+    g.globalCompositeOperation = "lighter";
+    const hr = 34 * sz * a.p * (0.9 + 0.2 * Math.sin(pulse * TAU));
+    g.globalAlpha = clamp(0.9 * vis * flick, 0, 1);
+    g.drawImage(halo.now, a.sx - hr, a.sy - hr, hr * 2, hr * 2);
+    g.globalCompositeOperation = "source-over";
+    // anchor flare
+    g.globalAlpha = vis;
+    for (let k = 0; k < 2; k++) {
+      const pp = (pulse + k * 0.5) % 1;
+      g.strokeStyle = rgba(p.now, (1 - pp) * 0.8);
+      g.lineWidth = 1.4;
+      g.beginPath();
+      g.arc(a.sx, a.sy, r + 3 + pp * 18 * sz, 0, TAU);
+      g.stroke();
+    }
+    // crosshair ticks
+    const rot = live ? t * 0.0012 : 0.4,
+      cr = r + 7;
+    g.strokeStyle = p.now;
+    g.lineWidth = 1.5;
+    g.beginPath();
+    for (let k = 0; k < 4; k++) {
+      const an = rot + (k * Math.PI) / 2;
+      g.moveTo(a.sx + Math.cos(an) * cr, a.sy + Math.sin(an) * cr);
+      g.lineTo(a.sx + Math.cos(an) * (cr + 5), a.sy + Math.sin(an) * (cr + 5));
+    }
+    g.stroke();
+    shape(a.lab, a.sx, a.sy, a.lab ? r * 1.3 : r);
+    g.fillStyle = p.now;
+    g.fill();
+    g.strokeStyle = p.bg;
+    g.lineWidth = 1.2;
+    g.stroke();
+    g.globalAlpha = 1;
+  }
+
+  /** The beam up from the current lesson and its bracketed label. */
+  function drawCallout(a: Anchor, r: number, flick: number) {
+    const p = colors,
+      MONO = view.mono;
+    const topY = Math.max(16, OY - 0.9 * S);
+    const bx = a.sx;
     // label
     const small = W < 560;
     const code = a.code || "";
@@ -583,6 +774,25 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
     let lx = right ? bx + 8 : bx - 8 - lw;
     lx = clamp(lx, 8, W - 8 - lw);
     const ly = topY - lh / 2;
+    // An open card over the label would cut it in half: drop it (the flare still marks the lesson).
+    if (selIdx >= 0 && card && "size" in card && cardAt) {
+      const c = cardAt,
+        z = card.size;
+      if (lx < c.x + z.w && lx + lw > c.x && ly - 16 < c.y + z.h && ly + lh > c.y) return;
+    }
+    g.globalCompositeOperation = "lighter";
+    const lg = g.createLinearGradient(0, a.sy, 0, topY);
+    lg.addColorStop(0, rgba(p.now, 0.22 * flick));
+    lg.addColorStop(1, rgba(p.now, 0));
+    g.fillStyle = lg;
+    g.fillRect(bx - 5, topY, 10, a.sy - topY);
+    g.globalCompositeOperation = "source-over";
+    g.strokeStyle = rgba(p.now, 0.85 * flick);
+    g.lineWidth = 1;
+    g.beginPath();
+    g.moveTo(bx + 0.5, a.sy - r - 3);
+    g.lineTo(bx + 0.5, topY + 8);
+    g.stroke();
     g.beginPath();
     g.moveTo(bx + 0.5, topY + 8);
     g.lineTo(bx + 0.5, topY);
@@ -621,35 +831,6 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
       g.font = "500 9px " + MONO;
       g.fillText(tag + " ▸ LESSON", lx, ly - 9);
     }
-    // anchor flare
-    g.globalAlpha = vis;
-    for (let k = 0; k < 2; k++) {
-      const pp = (pulse + k * 0.5) % 1;
-      g.strokeStyle = rgba(p.now, (1 - pp) * 0.8);
-      g.lineWidth = 1.4;
-      g.beginPath();
-      g.arc(a.sx, a.sy, r + 3 + pp * 18 * sz, 0, TAU);
-      g.stroke();
-    }
-    // crosshair ticks
-    const rot = live ? t * 0.0012 : 0.4,
-      cr = r + 7;
-    g.strokeStyle = p.now;
-    g.lineWidth = 1.5;
-    g.beginPath();
-    for (let k = 0; k < 4; k++) {
-      const an = rot + (k * Math.PI) / 2;
-      g.moveTo(a.sx + Math.cos(an) * cr, a.sy + Math.sin(an) * cr);
-      g.lineTo(a.sx + Math.cos(an) * (cr + 5), a.sy + Math.sin(an) * (cr + 5));
-    }
-    g.stroke();
-    shape(a.lab, a.sx, a.sy, a.lab ? r * 1.3 : r);
-    g.fillStyle = p.now;
-    g.fill();
-    g.strokeStyle = p.bg;
-    g.lineWidth = 1.2;
-    g.stroke();
-    g.globalAlpha = 1;
   }
 
   function drawHud(t: number, live: boolean, flick: number, fadeY: number | null) {
@@ -830,15 +1011,23 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
   };
 
   /* ---------- interaction: drag to rotate (pointer only; no keys, no tab stop) ---------- */
+  const cursor = () => (cvs.style.cursor = drag?.moved ? "grabbing" : hovIdx >= 0 ? "pointer" : "");
+  const at = (e: PointerEvent) => {
+    const b = cvs.getBoundingClientRect();
+    return { x: e.clientX - b.left, y: e.clientY - b.top };
+  };
+  const hit = (x: number, y: number, touch = false) => pickNode(geo.anchors, x, y, (touch ? 13 : 9) * P.anchor);
+
   function onDown(e: PointerEvent) {
-    drag = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId };
+    if (e.button !== 0 || !e.isPrimary) return;
+    const touch = e.pointerType !== "mouse";
+    drag = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, moved: false, slop: touch ? SLOP.touch : SLOP.mouse, touch };
     yawVel = 0;
     try {
       cvs.setPointerCapture(e.pointerId);
     } catch {
       /* ignore */
     }
-    cvs.style.cursor = "grabbing";
   }
   function onMove(e: PointerEvent) {
     if (!drag || e.pointerId !== drag.id) return;
@@ -846,25 +1035,38 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
       dt = Math.max(8, now - drag.t);
     const dx = e.clientX - drag.x,
       dy = e.clientY - drag.y;
-    const dYaw = dx * 0.008;
-    yaw += dYaw;
-    yawVel = yawVel * 0.5 + (dYaw / dt) * 1000 * 0.5;
-    pitchOff = clamp(pitchOff + dy * 0.004, -0.6, 0.6);
+    if (!drag.moved) {
+      if (Math.hypot(dx, dy) < drag.slop) return;
+      drag.moved = true;
+      // Turning by hand: the card goes back to following its node.
+      turn = null;
+      faced = false;
+      cursor();
+    } else {
+      const dYaw = dx * 0.008;
+      yaw += dYaw;
+      yawVel = yawVel * 0.5 + (dYaw / dt) * 1000 * 0.5;
+      pitchOff = clamp(pitchOff + dy * 0.004, -0.6, 0.6);
+    }
     drag.x = e.clientX;
     drag.y = e.clientY;
     drag.t = now;
     still();
   }
   function onUp(e: PointerEvent) {
-    if (!drag) return;
+    if (!drag || e.pointerId !== drag.id) return;
     try {
       cvs.releasePointerCapture(e.pointerId);
     } catch {
       /* ignore */
     }
     if (performance.now() - drag.t > 100) yawVel = 0; // released while still: no fling
+    const { moved, touch } = drag;
     drag = null;
-    cvs.style.cursor = "";
+    cursor();
+    if (moved || e.type === "pointercancel") return;
+    const { x, y } = at(e);
+    events.onPick(hit(x, y, touch));
   }
   cvs.addEventListener("pointerdown", onDown);
   cvs.addEventListener("pointermove", onMove);
@@ -905,17 +1107,30 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
       if (recolor) applyPalette();
       if (relit) retarget(view.motion);
       if (wasMotion && !view.motion) {
-        yaw = STILL_YAW;
-        pitchOff = 0;
+        turn = null;
+        if (selIdx >= 0) face();
+        else {
+          yaw = STILL_YAW;
+          pitchOff = 0;
+        }
       }
       still();
     },
     frame(t, dt) {
       dt = Math.min(dt || 16, 64);
-      if (!drag) {
-        yawVel += (autoSpeed - yawVel) * (1 - Math.exp(-dt / 900));
+      if (lock < 1) lock = Math.min(1, lock + dt / LOCK);
+      if (turn) {
+        turn.e = Math.min(1, turn.e + dt / TURN);
+        const e = ease(turn.e);
+        yaw = turn.yaw0 + (turn.yaw1 - turn.yaw0) * e;
+        pitchOff = turn.pitch0 + (turn.pitch1 - turn.pitch0) * e;
+        if (turn.e === 1) turn = null;
+      } else if (!drag) {
+        // A selected or hovered node stays put; otherwise the brain drifts back to its spin.
+        const held = selIdx >= 0 || hovIdx >= 0;
+        yawVel += ((held ? 0 : autoSpeed) - yawVel) * (1 - Math.exp(-dt / (selIdx >= 0 ? 200 : held ? 60 : 900)));
         yaw += (yawVel * dt) / 1000;
-        pitchOff *= Math.exp(-dt / 2500);
+        if (!held) pitchOff *= Math.exp(-dt / 2500);
       }
       render(t, true);
     },
@@ -923,22 +1138,37 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView): 
       sizeTo(w, h);
       still();
     },
-    hit(x, y) {
-      let best: Anchor | null = null,
-        bd = 1e9;
-      const r = 9 * P.anchor;
-      for (const a of geo.anchors) {
-        if (a.f < 0.3) continue;
-        const dx = a.sx - x,
-          dy = a.sy - y,
-          d = dx * dx + dy * dy;
-        if (d < r * r && d < bd) {
-          bd = d;
-          best = a;
+    hit,
+    hover(key) {
+      if (key === hovKey) return;
+      hovKey = key;
+      findMarked();
+      cursor();
+      still();
+    },
+    select(key, turnToFace = false) {
+      if (key === null) unlock();
+      else {
+        if (key !== selKey) lock = 0;
+        selKey = key;
+        findMarked();
+        if (selIdx < 0) unlock();
+        else if (turnToFace) face();
+        else {
+          turn = null;
+          faced = false;
+          yawVel = 0;
         }
       }
-      return best;
+      still();
     },
+    setCard(box) {
+      card = box;
+      settle();
+      if (view.motion) cardRect();
+      still();
+    },
+    nodes: () => geo.anchors.map((a) => ({ key: a.key, x: a.sx, y: a.sy, front: a.f >= FACING })),
     destroy() {
       cvs.removeEventListener("pointerdown", onDown);
       cvs.removeEventListener("pointermove", onMove);

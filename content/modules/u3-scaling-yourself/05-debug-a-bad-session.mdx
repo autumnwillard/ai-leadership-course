@@ -1,3 +1,5 @@
+import { UpstreamFix } from "@/components/visuals/u3";
+
 <Step>
 
 ## The situation
@@ -25,6 +27,10 @@ You could fix the notice and move on. But whatever caused this would still be th
 ## Symptom, cause, setup
 
 What you see in a bad session is the symptom. The fix belongs wherever the problem gets in.
+
+<UpstreamFix />
+
+Other problems get in other ways:
 
 | Symptom | Common cause | Where to fix it |
 |---|---|---|
@@ -94,7 +100,7 @@ People often start at the bottom of that table. A stronger model reading a wrong
 
 After a bad session it's tempting to add ten new rules. Then nobody knows which one helped, and `CLAUDE.md` gets longer and easier to ignore.
 
-1. **Find where the problem first got in.** Not where you noticed it. The bad date was in the files before anyone typed a word.
+1. **Find where the problem first got in,** not where you noticed it.
 2. **Make the smallest change** that would have stopped it there. Deleting a line counts, and is often the best one.
 3. **Rerun the same request in a fresh session.** The old session remembers your corrections, so it can't tell you if the files are fixed.
 4. **Write one line in your log:** symptom, cause, change.
@@ -152,8 +158,8 @@ Dates, prices, names and "current" priorities don't belong in `CLAUDE.md`. Write
   objective="u3.debug"
   question="In a transcript, you see 'Error: file does not exist', then 'I have what I need', then a confident draft. What should you suspect?"
   options={[
-    "Nothing. It found another way",
-    "Whatever that file held was filled in from somewhere else, so check those facts first",
+    "Nothing. It hit an error, recovered and found another way",
+    "It filled in what that file held from somewhere else",
     "The agent is broken and needs reinstalling",
     "The draft is wrong from top to bottom",
   ]}

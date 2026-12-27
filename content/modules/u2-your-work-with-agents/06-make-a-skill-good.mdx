@@ -1,0 +1,299 @@
+import { PathWidths, SkillLoads, WithAndWithout } from "@/components/visuals/u2b";
+
+<Step>
+
+## The situation
+
+In the last lesson you wrote a skill, a how-to your agent looks up when a certain job comes along. It has one weakness. The agent has to realize it needs it.
+
+It decides from the skill's **description**, a line or two at the top of the file. That's all it sees until it opens the skill. So before anything else, get that line right.
+
+<TriggerToy />
+
+</Step>
+
+<Step>
+
+## Writing a description that works
+
+Think of how you'd label a how-to in a shared binder. Someone flicking through should know at a glance whether it's the page they need.
+
+A good description has up to three parts:
+
+- **What it does**, plainly: "Writes the weekly digest of customer feedback."
+- **When to use it**, in the words people type. If your team says "Friday roundup", put that in.
+- **What it's not for**, if something similar keeps setting it off.
+
+Put the most important words first, because long descriptions can get cut short. Write it as "Writes the digest", rather than "I can help you write".
+
+Louder isn't better. "ALWAYS use this!" fixes a skill that gets missed by making it barge in everywhere else.
+
+</Step>
+
+<Step>
+
+## What a finished skill looks like
+
+Here's a complete one. It writes the note you send round after a meeting.
+
+<Prompt
+  label="meeting-followup/SKILL.md"
+  text={`---
+name: meeting-followup
+description: Writes the follow-up note after a meeting. Use when someone asks for a follow-up, a recap or the action items from meeting notes. Not for agendas or invitations.
+---
+
+# Meeting follow-up
+
+1. Read the notes file named in the request.
+2. Write the note to out/, in this layout:
+
+   # Follow-up: <meeting>
+   ## Decisions
+   ## Actions
+   - Name: what (due YYYY-MM-DD)
+   ## Open questions
+
+3. Run scripts/check-followup.sh on the note. Fix every FAIL before showing it.
+
+Rules:
+- Write "None." under an empty heading.
+- If nobody took an action, the name is UNASSIGNED.
+- If the notes change their mind partway, only the final decision counts.
+- 150 words at most.`}
+/>
+
+It's short, and almost every line says something the agent couldn't have guessed.
+
+A skill can also grow without getting in the way. Say your company has 12 pages of rules for writing to customers. Keep them in a file of their own, and step through what the agent opens, and when.
+
+<SkillLoads />
+
+Point to each extra file straight from `SKILL.md`. If one file sends the agent to another, which sends it to a third, it may not read them all.
+
+</Step>
+
+<Step>
+
+## Six habits of a good skill
+
+**1. Leave out what it already knows.** It knows what a meeting is, and that writing should be clear. Test each line: would the agent get this wrong without it? If not, cut it.
+
+**2. Be as strict as the job needs.** Some steps need judgment, and some have one right way.
+
+<PathWidths />
+
+**3. Pick one way.** "A table or bullets are both fine" gets you a table one week and bullets the next. Choose a default.
+
+**4. Show an example.** For tone or layout, one good sample does more than a paragraph describing it.
+
+**5. Build in a check.** Have it test its own work, fix what failed, and test again. A script is best, and a short checklist is still useful.
+
+**6. Leave out anything that expires.** This week's date, a colleague's vacation and the current project belong in your prompt.
+
+And use one word for one thing. If you write "actions", "tasks" and "next steps", the agent may think you want three lists.
+
+</Step>
+
+<Step>
+
+## Fix a skill that isn't helping
+
+A colleague at Larkspur, the course's made-up scheduling company, wrote a meeting follow-up skill in a hurry. You'll test it, rewrite it, and prove yours is better.
+
+<AgentLab
+  id="u2-6"
+  goal="Compare a hurried skill with no skill at all, rewrite it, then test the new one on three different meetings."
+  permissions="accept edits. It will still ask before it changes anything in .claude/, where skills live, so read those and say yes"
+  questions={[
+    "Was the hurried skill better or worse than no skill?",
+    "Which line of your rewrite made the most difference?",
+    "What did the check miss that you caught by reading?",
+  ]}
+>
+
+**1. Read it first.** Open `.claude/skills/meeting-followup/SKILL.md`. Which of the six habits does it break? Make a quick list before you run anything.
+
+**2. Run the old skill.** Its notes for this test come from a messy meeting where plans changed halfway.
+
+<Prompt label="Prompt 1: the hurried skill" text={`/meeting-followup meetings/messy.md`} />
+
+**3. Now try with no skill.** Type `/clear` to start fresh, then:
+
+<Prompt
+  label="Prompt 2: no skill"
+  text={`Without using any skill, write a follow-up note for the meeting in meetings/messy.md. Save it as out/no-skill.md.`}
+/>
+
+Put the two notes side by side. Which would you rather receive? This is the comparison most people skip, and it's the one that tells you whether a skill earns its place.
+
+**4. Rewrite it.** Rename the first note to `out/old-skill.md`, so your new one doesn't overwrite it. Type `/clear`. Change anything below that doesn't match what you saw or what you'd want:
+
+<Prompt
+  label="Prompt 3: the rewrite"
+  text={`Rewrite the skill in .claude/skills/meeting-followup/. Keep SKILL.md under 30 lines.
+
+What went wrong when I ran it:
+- The note was long, with an opening and a summary nobody needs.
+- "A table or bullets" means the layout changes from run to run.
+- Nothing checked the result.
+
+What I want instead:
+- Description: writes the follow-up note after a meeting. Use when someone asks for a follow-up, a recap or the action items from meeting notes. Not for agendas or invitations.
+- Take the notes file from what I asked for. No meeting names or dates in the steps.
+- Three "##" headings, always, in this order: Decisions, Actions, Open questions. Write "None." under an empty one.
+- One action per line: "- Name: what (due YYYY-MM-DD)", or "(no date)" at the end. If nobody took it, the name is UNASSIGNED.
+- If the notes change their mind partway, only the final decision counts.
+- 150 words at most, and nothing before the first heading except a title.
+- Copy kit/check-followup.sh into the skill's scripts/ folder. Run it on the note and fix every FAIL before showing me.
+- Leave out anything you'd do well without being told.`}
+/>
+
+Read what it wrote, and cut any line that doesn't earn its place.
+
+**5. Test it on three meetings.** Type `/clear` before each one, so every test starts fresh. Ask in plain words, without naming the skill:
+
+<Prompt label="An ordinary meeting" text={`Write the recap for meetings/ordinary.md`} />
+<Prompt label="The messy one" text={`Write the recap for meetings/messy.md`} />
+<Prompt label="A meeting where nothing was decided" text={`Write the recap for meetings/nothing-decided.md`} />
+
+**6. Check that it stays out of the way.** Type `/clear` once more. This one should *not* use the skill:
+
+<Prompt
+  label="A request it should ignore"
+  text={`Draft an agenda for next week's Outlook sync meeting, based on meetings/messy.md. Just show it to me.`}
+/>
+
+<LookFor>
+- **The hurried skill may be worse than nothing.** When we tried it, its notes ran to about 240 words, and the agent alone wrote about 150. "Open with a friendly line", "sum up the discussion" and "be thorough" all ask for more words. Yours may differ.
+- **It probably didn't get the facts wrong.** The old skill says to give every action an owner, even when nobody took it. A strong agent tends to write "not assigned" anyway. A weaker one may pick somebody. Your skill shouldn't depend on which one you get.
+- **The changed date.** The customer email moved from November 24 to December 1 partway through the notes. Only December 1 is a decision.
+- **Work nobody took.** Telling Brightpath, and fixing the support script. Sam raised the script, but never agreed to change it.
+- **What the check can't see.** It confirms the name is somewhere in the notes. It can't tell whether that person agreed. Read the owners yourself.
+- **The empty meeting.** "None." under Decisions and Actions is the right answer.
+</LookFor>
+
+</AgentLab>
+
+</Step>
+
+<Step>
+
+## Testing a skill, in general
+
+You just did what good skill authors do. Pick about three test cases: an ordinary one, a messy one, and one where there's nothing to do. Run each one **without the skill first**, and write down what goes wrong. Those are the only problems it needs to solve.
+
+<WithAndWithout />
+
+**Use a fresh session for every run.** The one that wrote the skill already knows what you meant. And try two or three requests that should set it off, plus one that shouldn't.
+
+If your team uses different models, test on the smallest one too. It may need a step spelled out that a bigger one works out alone.
+
+Anthropic's free `skill-creator` plugin can run these with-and-without comparisons for you. Start by hand, so you know what you're looking for.
+
+| What you see | Try this |
+|---|---|
+| It never uses the skill | Type its name with a slash. If that works, the description is the problem. If it doesn't, type `/skills` to see whether it's listed |
+| It uses it for the wrong things | Say what it's not for |
+| It skips a step | Cut the lines around it, or turn that step into a script |
+| It follows a rule most of the time, and you need every time | Use a hook, a script that runs whether or not the agent remembers (U3.3) |
+
+</Step>
+
+<Step>
+
+## Skills that act, and skills from other people
+
+**Some skills should wait to be asked.** If a skill posts, sends or deletes, you don't want the agent deciding it's a good moment. Add this line at the top, under the description, and it only runs when you type its name:
+
+<Prompt label="Add to the frontmatter" text={`disable-model-invocation: true`} />
+
+**A skill from someone else is a stranger's instructions, running with your access.** It can include scripts, and it can tell your agent to read files or send things out. Stars and downloads don't tell you it's safe. Before you install one:
+
+- **Read every file**, not only `SKILL.md`. If you can't read a file, don't install it.
+- **Look for** anything it downloads, anywhere it sends data, and any request for passwords or keys.
+- **Check `allowed-tools`** near the top. That's a list of things it may do without asking you.
+- **Ask whether you need it.** Often you can borrow the idea and write 20 lines of your own.
+
+**Skills go stale.** Give each one a named owner. Every few months, or when your model changes, rerun your test cases with and without it. If the agent now does fine alone, delete the skill.
+
+</Step>
+
+<Step>
+
+<Check
+  id="u2-6.check-baseline"
+  objective="u2.skill-quality"
+  question="Your new skill for writing release notes gives good results on three tests. What would best show that the skill is worth keeping?"
+  options={[
+    "Running the same three tests again to see if the results hold up",
+    "Running the same three tests without it",
+    "Asking the agent to rate how useful the skill was",
+    "Adding more rules, then checking that they're followed",
+  ]}
+  answer={1}
+  why={{
+    0: "Worth doing, but it only shows the results are steady. The agent might do just as well alone.",
+    2: "It will probably say yes. That's an opinion, and you can look at the outputs.",
+    3: "More rules make the skill longer. They don't show that it helps.",
+  }}
+  explain="Good results with a skill might be good results without it. The difference between the two is what the skill is adding."
+/>
+
+<Check
+  id="u2-6.check-cut"
+  objective="u2.skill-quality"
+  question="You're trimming a skill that writes customer refund emails. Which line should go first?"
+  options={[
+    "Refunds over $500 need Sam's approval. Stop and ask.",
+    "Say when the money will arrive: 5 to 7 business days.",
+    "Emails should be clear, polite and free of spelling mistakes.",
+    "Never mention other customers' refunds.",
+  ]}
+  answer={2}
+  why={{
+    0: "The agent can't guess your approval limit. Keep it, and if it must never be missed, enforce it outside the skill too.",
+    1: "That's your company's policy. Without it, the agent will leave it out or make up a number.",
+    3: "It's a short rule with a real cost if it's broken.",
+  }}
+  explain="Keep what's particular to you: limits, policies, names and formats. Cut advice the agent would follow anyway."
+/>
+
+<Check
+  id="u2-6.check-install"
+  objective="u2.skill-quality"
+  question="A popular public skill turns meeting recordings into notes. It has 12,000 stars, a short SKILL.md that looks fine, and a 300-line script. What do you do?"
+  options={[
+    "Install it, since that many people would have noticed a problem",
+    "Read the script before you install it",
+    "Install it, and watch closely the first time it runs",
+    "Skip the script, since only SKILL.md gives instructions",
+  ]}
+  answer={1}
+  why={{
+    0: "Stars show interest. They don't show that anyone read the script, or that it hasn't changed since.",
+    2: "By the time you see something odd, it has already run with your access.",
+    3: "The script is the part that runs on your computer. It matters most.",
+  }}
+  explain="Read it, or have an agent explain it to you without running it. If it sends your recordings somewhere, you want to know that first."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="A checklist for your next skill" kind="key">
+- The description says **what it does and when to use it**, in words people type.
+- Every line is something the agent **wouldn't have known**.
+- There's **one default**, with a template or example where the shape matters.
+- It **checks its own work**.
+- Nothing in it **expires**.
+- It beat **no skill** on three test cases, in fresh sessions.
+- If it sends, posts or deletes, it **waits for you to type its name**.
+</Callout>
+
+**Try it this week:** take one skill you already have and run its job without it. Keep the skill only if you can see the difference.
+
+If you want to go deeper, read Anthropic's [best practices for writing skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) and the [Claude Code skills guide](https://code.claude.com/docs/en/skills).
+
+</Step>

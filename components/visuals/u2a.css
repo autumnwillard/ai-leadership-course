@@ -1,0 +1,16 @@
+/* U2.1–U2.4 figures. Widths are capped because the scenes are drawn for a phone. */
+.hz-stage > svg.hz-u2a-svg { max-width: 29rem; }
+.hz-u2a-gates { max-width: 34rem; margin: 0 auto; }
+.hz-u2a-gates li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: center; gap: 1rem; }
+.hz-u2a-gates li > svg { display: block; width: 6.5rem; height: auto; }
+.hz-u2a-gates b { display: block; color: var(--t); }
+.hz-u2a-gates p span { display: block; }
+.hz-u2a-gates p { padding-block: 0.5rem; }
+.hz-u2a-gates code { white-space: nowrap; }
+/* The beam runs behind the gates, from the agent to the last row, however tall the text gets. */
+.hz-u2a-gates li, .hz-u2a-gates li > svg { position: relative; }
+.hz-u2a-gates li::before { content: ""; position: absolute; left: calc(3.25rem - 1px); top: 0; bottom: 0; border-left: 2px solid var(--cyan); filter: drop-shadow(0 0 4px var(--cyan)); }
+.hz-u2a-gates li:first-child::before { top: 50%; }
+.hz-u2a-gates li:last-child::before { bottom: 50%; }
+.hz-u2a-gates .is-end > svg { width: 3.25rem; height: 3.25rem; margin: 0.25rem auto; background: var(--void); filter: none; }
+.hz-u2a-gates li:not(.is-end) { padding-block: 0.5rem; }

@@ -1,3 +1,5 @@
+import { SplitTheBundle } from "@/components/visuals/p12";
+
 <Step>
 
 ## The situation
@@ -69,7 +71,9 @@ Three rules make the lanes work:
 - **If you can't tell, it goes up a lane.** The person asking to move it down has to say why.
 - **A reviewer has to agree in advance.** Agree a weekly budget, for example two lane 1 or 2 changes from PMs, and a named engineer. Without it, PM changes jump or clog the queue.
 
-In Theo's case: split it. The wording goes through lane 1 today. The reminder sends messages to people's phones, so it's lane 3: he writes up the problem, attaches his working version, and an engineer takes it from there.
+So Theo should split his. The reminder sends messages to people's phones, which makes it lane 3: he writes up the problem and attaches his working version.
+
+<SplitTheBundle />
 
 </Step>
 
@@ -94,8 +98,8 @@ Treat this as a risk of agent-written changes from anyone. Lanes decide who read
   options={[
     "Lane 1. Both are one-line edits to text and config",
     "Lane 2, as long as it's behind a flag",
-    "Lane 1 for the pull request, with a note to Finance",
-    "Lane 3. The notice period changes who gets charged, and the riskiest part sets the lane",
+    "Lane 1 for the pull request, with a note to Finance about the fee",
+    "Lane 3. The notice period changes who gets charged",
   ]}
   answer={3}
   why={{
@@ -111,9 +115,9 @@ Treat this as a risk of agent-written changes from anyone. Lanes decide who read
   objective="p1.build"
   question="A lane 2 change Theo built breaks on a Saturday, three weeks after release. What should have been true before it merged?"
   options={[
-    "Theo agreed to fix anything he built",
-    "A named engineer accepted it at review, and there was a flag to turn it off",
-    "The agent that wrote it left detailed code comments",
+    "Theo had agreed to be on call for anything he built",
+    "A named engineer had accepted it, behind an off switch",
+    "The agent that wrote it had left detailed comments in the code",
     "Two PMs had approved it",
   ]}
   answer={1}
@@ -130,10 +134,10 @@ Treat this as a risk of agent-written changes from anyone. Lanes decide who read
   objective="p1.build"
   question="PMs open ten small pull requests in a week, all in lane 1. Lena's own reviews slip. What's the fix?"
   options={[
-    "Let PMs merge lane 1 changes without review",
+    "Let PMs merge lane 1 changes without a review",
     "Ask Lena to review faster",
-    "Set a weekly budget for PM changes with Marcus, and batch or drop the rest",
-    "Ban PM pull requests",
+    "Agree a weekly limit on PM changes with Marcus",
+    "Ban PM pull requests until Lena's reviews catch up",
   ]}
   answer={2}
   why={{

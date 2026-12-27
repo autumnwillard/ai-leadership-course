@@ -52,16 +52,6 @@ function serverAction(page: Page) {
   return page.waitForResponse((r) => r.request().method() === "POST" && r.request().headers()["next-action"] !== undefined, NAV);
 }
 
-/** Clicks Continue until `target` is on the page (a no-op if it already is). */
-async function revealUntil(page: Page, target: Locator) {
-  for (let i = 0; i < 12 && (await target.count()) === 0; i++) {
-    const saved = serverAction(page);
-    await page.getByRole("button", { name: /Continue/ }).click();
-    await saved;
-  }
-  await expect(target.first()).toBeVisible(NAV);
-}
-
 /** Picks option `index` (0-based) with the keyboard and commits it with Enter. */
 async function decide(page: Page, scenario: Locator, index: number) {
   const radios = scenario.getByRole("radio");
@@ -84,7 +74,7 @@ test("the J3 scenario plays to two endings by keyboard, resumes after reload, an
   const errors = collectErrors(page);
   await page.goto(LESSON);
   const scenario = page.getByRole("region", { name: "The support auto-reply pitch" });
-  await revealUntil(page, scenario);
+  await expect(scenario.first()).toBeVisible(NAV);
   await expect(scenario.getByRole("heading", { name: "The pitch" })).toBeVisible();
 
   // Artifacts are native disclosures: open them by keyboard so axe sees their tables.
@@ -177,7 +167,7 @@ test("Trap, Compare and setup code render accessibly", async ({ page }) => {
   // <Compare> in U1.2.
   await page.goto("/m/u1-agent-craft/02-goal-a-way-to-check-it");
   const compare = page.getByRole("group", { name: "The same ask, two ways" });
-  await revealUntil(page, compare);
+  await expect(compare.first()).toBeVisible(NAV);
   await expect(compare.getByRole("region", { name: "One-line ask" })).toContainText("Summarize the customer feedback");
   await expect(compare.getByRole("region", { name: "With a brief" })).toContainText("Stronger");
   await expect(compare.getByRole("region", { name: "One-line ask" })).toContainText("Weaker");
@@ -187,7 +177,7 @@ test("Trap, Compare and setup code render accessibly", async ({ page }) => {
   // <Trap> and code in `setup` in U1.6.
   await page.goto("/m/u1-agent-craft/06-review-output-fast");
   const lab = page.getByRole("region", { name: "Review output fast", exact: true });
-  await revealUntil(page, lab);
+  await expect(lab.first()).toBeVisible(NAV);
   await expect(lab.locator("code", { hasText: "! bash setup.sh" })).toBeVisible();
   const traps = lab.locator("li", { hasText: "Planted trap" });
   await expect(traps).toHaveCount(4);

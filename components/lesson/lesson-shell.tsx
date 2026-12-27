@@ -2,29 +2,24 @@
 
 import { Fragment, useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, CircleCheck, CornerDownLeft } from "lucide-react";
-import { saveLessonStep } from "@/app/actions";
+import { ArrowLeft, ArrowRight, CircleCheck } from "lucide-react";
+import { reopenLesson, saveLessonStep } from "@/app/actions";
 import { Button, buttonClass } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { SavedAnswersProvider, type SavedAnswer } from "./saved-answers";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Decorative step pips: done teal, current cyan, ahead outlined. */
-function Pips({ total, revealed, done }: { total: number; revealed: number; done: boolean }) {
-  return (
-    <span aria-hidden className="lsn-pips">
-      {Array.from({ length: total }, (_, i) => (
-        <i key={i} className={i < revealed || (done && i === revealed) ? "on" : i === revealed ? "now" : undefined} />
-      ))}
-    </span>
-  );
-}
+/** How long the learner has to stay on a new step before it's saved, so a jump past a step doesn't count. */
+const SETTLE_MS = 800;
+
+export type LessonLink = { href: string; title: string };
 
 /**
- * Stepped reveal (DESIGN §5.4, §5.6): one step at a time, progress saved as you go.
- * Renders the lesson frame below the server-rendered title block (`header`):
- * the header band's pips, the steps rail, the reading plate and the sticky step bar.
+ * The lesson frame below the server-rendered title block (DESIGN §5.6): steps rail, reading
+ * plate and sticky bar. The whole lesson is on the page and nothing is gated: steps fade in as
+ * they're scrolled to, the rail jumps to any of them, and "Mark complete" is always available.
+ * The furthest step reached is saved, so home can say where the learner is.
  */
 export function LessonShell({
   lessonKey,
@@ -33,49 +28,87 @@ export function LessonShell({
   header,
   initialStep,
   completed,
+  prev,
   next,
+  quiz,
   savedAnswers = {},
 }: {
   lessonKey: string;
   steps: ReactNode[];
-  /** One short title per step, for the rail and the step bar. */
+  /** One short title per step, for the rail and the bar. */
   titles: string[];
   /** The header band's title block (h1 and meta), rendered on the server. */
   header: ReactNode;
   initialStep: number;
   completed: boolean;
-  next?: { href: string; title: string };
+  prev?: LessonLink;
+  next?: LessonLink;
+  /** The module's quiz, on the module's last lesson. */
+  quiz?: LessonLink;
   /** Latest answer per check/predict id, restored when the lesson is revisited. */
   savedAnswers?: Record<string, SavedAnswer>;
 }) {
   const last = steps.length - 1;
-  const [revealed, setRevealed] = useState(completed ? last : Math.min(initialStep, last));
+  const [current, setCurrent] = useState(0);
   const [done, setDone] = useState(completed);
+  // Where the learner left off last time. Fixed at load: progress saved during this visit doesn't move it.
+  const [leftOff] = useState(completed ? 0 : Math.min(initialStep, last));
   const [, startTransition] = useTransition();
   const stepRefs = useRef<(HTMLElement | null)[]>([]);
-  const lastRevealed = useRef(revealed);
+  const furthest = useRef(completed ? last : Math.min(initialStep, last));
 
-  // Only move focus when the learner reveals a new step, not on first load.
+  // The current step is the last one whose top has reached the upper part of the window.
   useEffect(() => {
-    if (revealed === lastRevealed.current) return;
-    lastRevealed.current = revealed;
-    const el = stepRefs.current[revealed];
-    if (!el) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-    el.focus({ preventScroll: true });
-  }, [revealed]);
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.4;
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      const passed = stepRefs.current.filter((el) => el && el.getBoundingClientRect().top <= line).length;
+      setCurrent(atEnd ? last : Math.max(0, passed - 1));
+    };
+    const onScroll = () => {
+      frame ||= requestAnimationFrame(measure);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [last]);
 
-  function advance() {
-    if (revealed >= last) return;
-    const nextStep = revealed + 1;
-    setRevealed(nextStep);
-    startTransition(() => saveLessonStep(lessonKey, nextStep, false));
-  }
+  // Each step fades in the first time it's scrolled to. Until then it's plain, visible content, so
+  // find-in-page, printing and a page without JavaScript all see the whole lesson.
+  useEffect(() => {
+    const seen = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add("animate-hud-reveal");
+        seen.unobserve(e.target);
+      }
+    });
+    for (const el of stepRefs.current) if (el && el.getBoundingClientRect().top > window.innerHeight) seen.observe(el);
+    return () => seen.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (done || current <= furthest.current) return;
+    const t = setTimeout(() => {
+      furthest.current = current;
+      startTransition(() => saveLessonStep(lessonKey, current, false));
+    }, SETTLE_MS);
+    return () => clearTimeout(t);
+  }, [current, done, lessonKey]);
 
   function complete() {
     setDone(true);
+    furthest.current = last;
     startTransition(() => saveLessonStep(lessonKey, last, true));
+  }
+
+  function undo() {
+    setDone(false);
+    startTransition(() => reopenLesson(lessonKey));
   }
 
   const title = (i: number) => titles[i] ?? `Step ${i + 1}`;
@@ -83,51 +116,37 @@ export function LessonShell({
 
   return (
     <>
-      <header className="lsn-hd hud-grid">
-        {header}
-        <div aria-hidden className="lsn-hd-r">
-          <span className="lsn-count">
-            <b>{pad(revealed + 1)}</b> / {pad(steps.length)}
-          </span>
-          <Pips total={steps.length} revealed={revealed} done={done} />
-        </div>
-      </header>
+      <header className="lsn-hd hud-grid">{header}</header>
 
       <div className="lsn-grid">
-        <aside className="lsn-rail" aria-labelledby="lsn-rail-h">
+        <nav className="lsn-rail" aria-labelledby="lsn-rail-h">
           <div className="lsn-rail-in">
             <h2 id="lsn-rail-h" className="hud-title">
-              Steps
+              In this lesson
             </h2>
             <ol>
-              {steps.map((_, i) => {
-                const isDone = i < revealed || (done && i === revealed);
-                const isNow = i === revealed && !done;
-                return (
-                  <li key={i} className={isDone ? "done" : undefined} aria-current={isNow ? "step" : undefined}>
-                    {isDone ? <Icon name="ok" /> : isNow ? <Icon name="go" /> : <span aria-hidden className="ahead-mark" />}
-                    {i <= revealed ? (
-                      <a href={`#${stepId(i)}`}>
-                        {title(i)}
-                        {isDone && <span className="sr-only"> (done)</span>}
-                      </a>
-                    ) : (
-                      <span>
-                        {title(i)}
-                        <span className="sr-only"> (not yet open)</span>
-                      </span>
-                    )}
-                  </li>
-                );
-              })}
+              {steps.map((_, i) => (
+                <li key={i} aria-current={i === current ? "step" : undefined}>
+                  {i === current ? <Icon name="go" /> : <span aria-hidden className="ahead-mark" />}
+                  <a href={`#${stepId(i)}`}>{title(i)}</a>
+                </li>
+              ))}
             </ol>
           </div>
-        </aside>
+        </nav>
 
         <div className="lsn-wrap">
           <div className="lsn-plate">
+            {leftOff > 0 && (
+              <p className="lsn-resume">
+                <span>
+                  You left off at step {leftOff + 1}: {title(leftOff)}.
+                </span>{" "}
+                <a href={`#${stepId(leftOff)}`}>Jump back in</a>
+              </p>
+            )}
             <SavedAnswersProvider value={savedAnswers}>
-              {steps.slice(0, revealed + 1).map((step, i) => (
+              {steps.map((step, i) => (
                 <Fragment key={i}>
                   {i > 0 && (
                     <div aria-hidden className="lsn-sep">
@@ -141,7 +160,7 @@ export function LessonShell({
                     }}
                     tabIndex={-1}
                     aria-label={`Step ${i + 1} of ${steps.length}`}
-                    className={`lsn-step prose prose-starboard max-w-reading ${i > 0 ? "animate-hud-reveal" : ""}`}
+                    className="lsn-step prose prose-starboard max-w-reading"
                   >
                     {step}
                   </section>
@@ -149,54 +168,85 @@ export function LessonShell({
               ))}
             </SavedAnswersProvider>
 
-            {revealed < last && (
-              <div aria-hidden className="lsn-ahead">
-                {[80, 65, 72].map((w) => (
-                  <span key={w} style={{ width: `${w}%` }} />
-                ))}
-              </div>
-            )}
-
-            {done && (
-              <div className="lsn-done">
-                <p role="status" className="flex items-center gap-2 font-semibold text-teal">
-                  <CircleCheck aria-hidden className="size-5" /> Lesson complete
-                </p>
-                {next && (
-                  <Link href={next.href} className={buttonClass("primary", "md")}>
-                    Next: {next.title} <ArrowRight aria-hidden className="size-4" />
-                  </Link>
+            <div className="lsn-end">
+              <p role="status" className="lsn-done">
+                {done && (
+                  <>
+                    <CircleCheck aria-hidden className="size-5" /> Lesson complete
+                  </>
                 )}
-              </div>
-            )}
+              </p>
+              <LessonLinks prev={prev} next={next} quiz={quiz} />
+            </div>
           </div>
         </div>
       </div>
 
       <div className="lsn-bar">
         <div className="lsn-bar-mid">
-          <Pips total={steps.length} revealed={revealed} done={done} />
+          <span aria-hidden className="lsn-pips">
+            {steps.map((_, i) => (
+              <i key={i} className={i === current ? "now" : i < current ? "on" : undefined} />
+            ))}
+          </span>
           <div className="lsn-bar-lbl">
-            <p aria-live="polite">
-              Step {revealed + 1} of {steps.length}
+            <p>
+              Step {current + 1} of {steps.length}
             </p>
-            <span aria-hidden>· {title(revealed)}</span>
+            <span aria-hidden>· {title(current)}</span>
           </div>
         </div>
-        {revealed < last ? (
-          <Button onClick={advance}>
-            Continue <CornerDownLeft aria-hidden className="hidden size-4 md:block" />
-          </Button>
-        ) : !done ? (
-          <Button onClick={complete}>
-            <CircleCheck aria-hidden className="size-4" /> Complete lesson
-          </Button>
-        ) : next ? (
-          <Link href={next.href} className={buttonClass("secondary", "md")}>
-            Next lesson <ArrowRight aria-hidden className="size-4" />
+        {/* One button that changes, so keyboard focus stays put after pressing it. */}
+        <Button variant={done ? "ghost" : "primary"} onClick={done ? undo : complete}>
+          <CircleCheck aria-hidden className={`size-4 ${done ? "text-teal" : ""}`} />
+          {done ? (
+            <>
+              Completed <span className="lsn-undo">Undo</span>
+            </>
+          ) : (
+            "Mark complete"
+          )}
+        </Button>
+        {next && (
+          <Link href={next.href} className={buttonClass(done ? "primary" : "secondary", "md")}>
+            <span>
+              Next<span className="lsn-next-w"> lesson</span>
+            </span>
+            <ArrowRight aria-hidden className="size-4" />
           </Link>
-        ) : null}
+        )}
       </div>
     </>
+  );
+}
+
+/** Previous and next lesson by name, and the module quiz after a module's last lesson. */
+export function LessonLinks({ prev, next, quiz }: { prev?: LessonLink; next?: LessonLink; quiz?: LessonLink }) {
+  if (!prev && !next && !quiz) return null;
+  return (
+    <nav aria-label="Previous and next" className="lsn-links">
+      {quiz && (
+        <Link href={quiz.href} className="lsn-quiz">
+          <span className="k">Module quiz</span>
+          {quiz.title}
+        </Link>
+      )}
+      {prev && (
+        <Link href={prev.href}>
+          <span className="k">
+            <ArrowLeft aria-hidden className="size-4" /> Previous
+          </span>
+          {prev.title}
+        </Link>
+      )}
+      {next && (
+        <Link href={next.href} className="nx">
+          <span className="k">
+            Next <ArrowRight aria-hidden className="size-4" />
+          </span>
+          {next.title}
+        </Link>
+      )}
+    </nav>
   );
 }

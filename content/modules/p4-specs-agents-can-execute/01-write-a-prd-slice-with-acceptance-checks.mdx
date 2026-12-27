@@ -1,3 +1,6 @@
+import { PinToy } from "@/components/toys/pin-toy";
+import { PinnedLines } from "@/components/visuals/p34";
+
 <Step>
 
 ## The situation
@@ -33,7 +36,13 @@ You don't need to specify the whole feature. Take one **slice**, small enough to
 5. **Examples.** Six to eight rows of inputs and expected results, including the awkward ones.
 6. **Stop and ask.** What the builder must bring back to you instead of deciding.
 
-The examples become <Term id="acceptance-criteria">acceptance checks</Term>: tests a computer can run to see whether the build does what you asked. A rule says "a day's notice". A row says "Tuesday 17:00, appointment Wednesday 09:00, expected: needs approval", and no one can read that two ways.
+The examples become <Term id="acceptance-criteria">acceptance checks</Term>: tests a computer can run to see whether the build does what you asked. No one can read a row two ways. Some rows are worth far more than others, though.
+
+<PinToy />
+
+The useful rows sit where two readings disagree. Do that for each rule in the slice, and look for the rules that have no row at all.
+
+<PinnedLines />
 
 Marty Cagan, who writes about product management, says a prototype can now tell engineers much of what to build. The PRD (product requirements document) covers what a prototype can't show easily, such as specific use cases ([Build to learn FAQ](https://www.svpg.com/build-to-learn-faq/), Apr 2026). Rules like these are that part. A clickable page won't show anyone what should happen on the weekend the clocks go back.
 
@@ -108,13 +117,24 @@ Read this after you have run the hidden cases.
 
 ## Fix the spec, not the output
 
-When the result is wrong, there are three usual causes:
+When the result is wrong, look at the spec before you look at the code.
 
-- **The spec was silent.** Add the rule, and an example that would have caught it.
-- **The spec was ambiguous.** Rewrite the sentence, and use an example to pin the reading.
-- **The spec was clear and the build ignored it.** Then ask for a fix, and ask why no check caught it.
+<DecisionFlow
+  title="Why did the build get it wrong?"
+  steps={[
+    {
+      ask: "Did the spec say nothing about this?",
+      yes: { title: "Add the rule", text: "And an example that would have caught it.", icon: "note" },
+    },
+    {
+      ask: "Could the sentence be read two ways?",
+      yes: { title: "Rewrite the sentence", text: "Use an example to pin the reading.", icon: "speech" },
+    },
+  ]}
+  otherwise={{ title: "The build ignored a clear spec", text: "Now ask for a fix, and ask why no check caught it.", icon: "agent", tone: "amber" }}
+/>
 
-Most of your lab misses will be the first two. The third is real, and you can only tell it apart if the spec says something definite.
+Most of your lab misses will be one of the first two. You can only spot the third if the spec says something definite.
 
 Fixing the spec also guards against <Term id="test-gaming">test-gaming</Term>, where an agent passes the test without doing the real job. An agent told to make one failing case pass may do exactly that. An agent rebuilding from a better rule has to get the whole rule right.
 
@@ -128,7 +148,7 @@ Fixing the spec also guards against <Term id="test-gaming">test-gaming</Term>, w
   question="A case fails: a client with two earlier moves was allowed a third. Your slice says 'limit repeated moves.' What do you do?"
   options={[
     "Ask the agent to add a check for two moves in the code",
-    "Rewrite the rule with the number, what happens after it and whose moves count, add an example, and rebuild",
+    "Rewrite the rule with the number and an example, and rebuild",
     "Delete the failing case, since the rule already covers it",
     "Switch to a more capable model and run the same spec again",
   ]}
@@ -138,7 +158,7 @@ Fixing the spec also guards against <Term id="test-gaming">test-gaming</Term>, w
     2: "The rule doesn't cover it. 'Limit' leaves the number open, which is why the build missed.",
     3: "A better guesser is still guessing your policy. It can't know which number your offices agreed.",
   }}
-  explain="Put the decision where every future build reads it, with an example that fails if it's lost."
+  explain="Say how many moves, whose count and what happens after that. Put it where every future build reads it, with an example that fails if it's lost."
 />
 
 <Check
@@ -146,10 +166,10 @@ Fixing the spec also guards against <Term id="test-gaming">test-gaming</Term>, w
   objective="p4.spec"
   question="All seven of your examples pass on the first build. What can you tell Lena?"
   options={[
-    "The rules are correct and ready",
+    "The rules are correct, and the feature is ready to release",
     "The agent followed the spec exactly",
-    "The build agrees with my seven examples; rules and cases I didn't write are still untested",
-    "Nothing until a person reads every line of code",
+    "The build agrees with the seven examples I wrote",
+    "Nothing, until a person has read every line of the code",
   ]}
   answer={2}
   why={{

@@ -1,3 +1,5 @@
+import { EscapeRoute } from "@/components/visuals/p34";
+
 <Step>
 
 ## The situation
@@ -36,7 +38,11 @@ Five calls at most. There's no timer. Read each situation before you choose.
 
 Nobody in that story was careless on purpose. Jordan saw something that answers a real customer need and showed it to the customer. That will happen again, and telling Sales to stop looking at your work won't prevent it.
 
-What prevents the damage is a few rules agreed in advance: how every prototype is labeled, who may show it, when it gets deleted, and what has to be true before it becomes a product. If you write them after the demo, they sound like a complaint about Jordan.
+What prevents the damage is a few rules agreed in advance.
+
+<EscapeRoute />
+
+If you write the rules after the demo, they sound like a complaint about Jordan.
 
 </Step>
 
@@ -85,8 +91,8 @@ Keep it to a page. A longer one won't be read by the person about to demo someth
   question="Lena, a staff engineer, reads your prototype's code and says the code is cleaner than expected. What's still needed before customers use it?"
   options={[
     "Nothing, if Lena is satisfied with the code",
-    "A rewrite, because prototype code can never be kept",
-    "A named owner, security review, tests and a support plan, plus a recorded decision to keep it",
+    "A complete rewrite, because prototype code can never be kept",
+    "An owner, a security review, tests and a support plan",
     "A second agent to review it",
   ]}
   answer={2}
@@ -103,9 +109,9 @@ Keep it to a page. A longer one won't be read by the person about to demo someth
   objective="p3.graduate"
   question="You learn that a customer has started using a prototype for real bookings. What comes first?"
   options={[
-    "Add the missing features quickly so it works",
-    "Take it down or block new use, tell the customer what it is, and find out what data went into it",
-    "Write the prototype policy so it can't happen again",
+    "Add the missing features quickly, so it works for them",
+    "Block new use, and tell the customer what it is",
+    "Write a prototype policy so this can't happen again",
     "Ask Sales to explain why they shared it",
   ]}
   answer={1}

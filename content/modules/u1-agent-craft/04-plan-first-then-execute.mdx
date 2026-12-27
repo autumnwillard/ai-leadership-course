@@ -1,3 +1,5 @@
+import { CatchItEarly, RewindReach } from "@/components/visuals/u1";
+
 <Step>
 
 ## The situation
@@ -6,7 +8,7 @@ You work at Larkspur, the course's made-up scheduling company. A bug kept discon
 
 That's four documents for seven customers. And they don't all need the same message, because some run an older version of Outlook's server that the fix doesn't cover yet.
 
-If the agent starts writing straight away, you'll review four finished documents. If one early assumption is wrong, all four are wrong in the same way.
+If the agent starts writing straight away, the first thing you'll review is four finished documents.
 
 <Predict
   id="u1-4.predict-cheapest"
@@ -25,6 +27,8 @@ If the agent starts writing straight away, you'll review four finished documents
 <Step>
 
 ## Plan mode
+
+<CatchItEarly />
 
 Claude Code has a mode built for this. In **plan mode**, the agent reads files and explores, then writes a plan, and its **file edits are held back until you approve**. One gap: shell commands it runs while exploring can still change files, so plan mode is a strong habit, not a lock.
 
@@ -116,14 +120,7 @@ It can also summarize part of a long conversation to free up space.
 
 That's what makes bold attempts cheap: try the riskier approach, and rewind if it doesn't work.
 
-<Callout title="What rewind won't undo" kind="warn">
-Checkpoints track edits the main agent makes with its own file-editing tools. These aren't reliably restored:
-- files changed only by **shell commands** (a script, a move, a delete),
-- most edits made by **subagents** the agent hands work to,
-- edits **you** make outside the session.
-
-Rewind is a quick, session-level undo, not version control. Git is still the real undo, so for anything that matters, keep it in git too.
-</Callout>
+<RewindReach />
 
 </Step>
 
@@ -141,7 +138,7 @@ Some very experienced agent users skip plan mode. Lauren Tan, who runs large num
     "Approve it. It's detailed, so it's ready.",
     "Ask it to break the plan into more steps.",
     "Skip the plan and let it run. You'll review the output anyway.",
-    "Ask it to list its assumptions, open questions and anything it won't touch, then decide.",
+    "Ask for its assumptions and open questions, then decide.",
   ]}
   answer={3}
   why={{
@@ -157,9 +154,9 @@ Some very experienced agent users skip plan mode. Lauren Tan, who runs large num
   objective="u1.plan"
   question="Which of these most deserves plan mode?"
   options={[
-    "Fixing a typo in one help article",
+    "Fixing a typo in one help article that a lot of customers read",
     "Renaming a file in the lab folder",
-    "Updating a price across the pricing page, the billing data and the FAQ, and drafting the customer email",
+    "Updating a price in the pricing page, billing data and FAQ",
     "Asking what a column in a CSV means",
   ]}
   answer={2}
@@ -177,7 +174,7 @@ Some very experienced agent users skip plan mode. Lauren Tan, who runs large num
   question="The agent ran a shell script that rewrote 30 files. You don't like the result, so you rewind to before that prompt and restore code. What should you expect?"
   options={[
     "All 30 files are restored, because every prompt creates a checkpoint.",
-    "Files changed only by the shell script may not be restored. Check, and use git if needed.",
+    "Files that only the script changed may not come back.",
     "The rewind deletes the whole session.",
     "Rewind only works while you're in plan mode.",
   ]}

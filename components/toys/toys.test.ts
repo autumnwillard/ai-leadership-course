@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import { LINES, score as triggerScore } from "./trigger-model";
 import { DAY, queueAt, queueSolved, simulateQueue } from "./queue-model";
 import { draft, notesFor, problems, type Places } from "./notes-model";
 import { cheapest, cost } from "./trust-model";
@@ -44,5 +45,17 @@ describe("trust toy", () => {
   });
   test("not looking always costs more than a sample", () => {
     for (const t of ["digest", "tickets", "emails"] as const) expect(cost(t, "alone").total).toBeGreaterThan(cost(t, "sampled").total);
+  });
+});
+
+describe("skill trigger", () => {
+  test("has exactly one description that wakes for the digest and nothing else", () => {
+    const wins: string[][] = [];
+    for (let mask = 0; mask < 1 << LINES.length; mask++) {
+      const on = LINES.filter((_, i) => mask & (1 << i)).map((l) => l.id);
+      const s = triggerScore(new Set(on));
+      if (!s.missed && !s.barged) wins.push(on);
+    }
+    expect(wins).toEqual([["what", "when", "nick", "not"]]);
   });
 });

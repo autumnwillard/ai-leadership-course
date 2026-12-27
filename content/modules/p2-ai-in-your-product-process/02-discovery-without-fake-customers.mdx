@@ -1,3 +1,5 @@
+import { FiftyEchoes, TwoReadings } from "@/components/visuals/p12";
+
 <Step>
 
 ## The situation
@@ -24,10 +26,12 @@ You're a product manager at <Term id="larkspur">Larkspur</Term>, whose schedulin
 
 ## Why fifty isn't more than two
 
+<FiftyEchoes />
+
 Teresa Torres, who teaches customer discovery, wrote in June 2024 that interviews with synthetic customers give [generalizations and made-up specifics](https://www.producttalk.org/generative-ai-discovery/), "a nice summary of pretend people". Tools have changed since, so treat the date as part of the claim. The reason behind it is still worth holding:
 
-- **You learn from surprise.** A real manager might say the phone calls happen because older clients distrust the link, or because the link can't move a two-person booking. You didn't think to ask. A generated persona mostly returns what's already plausible.
-- **Fifty runs aren't fifty people.** They come from one model and one description. Agreement among them isn't a count of anything.
+- **You learn from surprise.** A real manager might tell you why older clients avoid the link. You didn't think to ask. A generated persona mostly returns what's already plausible.
+- **Fifty runs aren't fifty people.** Agreement among them isn't a count of anything.
 - **Invented specifics look like findings.** A made-up detail is a <Term id="hallucination">hallucination</Term> that fits your expectations, so you're unlikely to question it.
 - **The model tends to go along.** Ask whether a feature would help and you may well hear yes. See <Term id="sycophancy">sycophancy</Term>.
 
@@ -63,24 +67,15 @@ Before you ask AI for the themes in your interviews, write your own. It can be r
 
 Then paste in the transcripts, ask for its themes, and compare. Do not show it yours first, or you'll get yours back, politely expanded.
 
-<Compare title="Two orders, same transcripts">
-<Side label="AI first" tone="worse">
+If you read its themes first, they sound right. You skim the transcripts looking for them, and you find them. The offhand remark that didn't fit any theme never gets noticed.
 
-You read its five themes. They sound right. You skim the transcripts looking for them and find them.
+If you write yours first, you have two readings to compare:
 
-The offhand remark that didn't fit any theme never gets noticed.
+<TwoReadings />
 
-</Side>
-<Side label="You first" tone="better">
+It spotted managers moving bookings for two family members together. You check, and it's there, once. You noticed that a manager called the online link "fine" only after a long pause. The transcript doesn't show the pause. You were in the room.
 
-You write your themes. It returns its own. One it has and you don't: managers moving bookings for two family members together. You go back to the transcript. It's there, once.
-
-One you have and it doesn't: a manager said the online link was "fine", but only after a long pause. You were there, and the transcript doesn't show it.
-
-</Side>
-</Compare>
-
-Each difference sends you back to the source, which is where the learning is. It also keeps the understanding in your head. In the next planning meeting you'll be asked what customers said, and "the summary says" is a weak answer.
+Going back to the source is where the learning is. It also keeps the understanding in your head. In the next planning meeting you'll be asked what customers said, and "the summary says" is a weak answer.
 
 For Jordan, offer something useful: "Keep the 50 as a list of guesses to test. Get me three more front desk managers." A guess labeled as a guess is fine to have.
 
@@ -112,8 +107,8 @@ For Jordan, offer something useful: "Keep the 50 as a list of guesses to test. G
   objective="p2.discovery"
   question="Why write your own synthesis before reading the agent's?"
   options={[
-    "So differences between them point you to places to re-read, and your view isn't set by its framing",
-    "Because the agent's version is usually wrong",
+    "So its framing doesn't set your view before you have one",
+    "Because the agent's version is usually wrong, and yours will replace it",
     "Because it saves tokens",
     "So you can score the agent against your answer as the truth",
   ]}

@@ -4,8 +4,8 @@ import { createClient } from "@libsql/client";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-// The product track (P1–P5): step through every lesson, answer every check, and run axe
-// with every step revealed. Then play the P3 scenario along the expert path.
+// The product track (P1–P5): open every lesson, answer every check, and run axe
+// with every step on the page. Then play the P3 scenario along the expert path.
 const MODULES = [
   "p1-how-ai-is-changing-product",
   "p2-ai-in-your-product-process",
@@ -58,14 +58,10 @@ function collectErrors(page: Page) {
   return errors;
 }
 
-async function revealAll(page: Page) {
+async function expectSteps(page: Page) {
   const status = page.getByText(/^Step \d+ of \d+$/);
   const total = Number((await status.textContent())?.match(/of (\d+)/)?.[1]);
   expect(total).toBeGreaterThanOrEqual(4);
-  for (let i = 1; i < total; i++) {
-    await page.getByRole("button", { name: /Continue/ }).click();
-    await expect(status).toHaveText(`Step ${i + 1} of ${total}`);
-  }
 }
 
 test("the product track has 17 lessons", () => {
@@ -73,12 +69,12 @@ test("the product track has 17 lessons", () => {
 });
 
 for (const key of LESSONS) {
-  test(`${key}: step through, answer checks, axe`, async ({ page }) => {
+  test(`${key}: steps, answer checks, axe`, async ({ page }) => {
     const errors = collectErrors(page);
     const res = await page.goto(`/m/${key}`);
     expect(res?.status()).toBe(200);
     await expect(page.getByText("Not written yet")).toHaveCount(0);
-    await revealAll(page);
+    await expectSteps(page);
 
     const setup = page.getByRole("region", { name: /Setup · shell/ });
     await expect(setup).toHaveCount(LABS.includes(key) ? 1 : 0);
@@ -102,7 +98,7 @@ for (const key of LESSONS) {
     await expect(page.getByRole("heading", { name: /Correct\.|Not quite\./ })).toHaveCount(nChecks);
 
     const saved = page.waitForResponse((r) => r.request().method() === "POST" && r.ok());
-    await page.getByRole("button", { name: "Complete lesson" }).click();
+    await page.getByRole("button", { name: "Mark complete" }).click();
     await saved;
     await expect(page.getByText("Lesson complete")).toBeVisible();
     await expectNoAxeViolations(page);
@@ -115,10 +111,6 @@ test("the escaped-prototype scenario reaches its good ending on the expert path"
   const errors = collectErrors(page);
   await page.goto(`/m/${SCENARIO}`);
   const scenario = page.getByRole("region", { name: "The prototype escaped", exact: true });
-  for (let i = 0; i < 8 && (await scenario.count()) === 0; i++) {
-    await page.getByRole("button", { name: /Continue/ }).click();
-    await page.waitForTimeout(300);
-  }
   const path: [index: number, next: string][] = [
     [1, "Can they play with it?"],
     [1, "Why not just ship it?"],

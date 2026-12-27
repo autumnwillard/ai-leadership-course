@@ -1,0 +1,65 @@
+/* Figures for U1, agent craft. HUD tokens only. */
+.hz-u1-tip { fill: var(--t); }
+/* Glow for a dead-straight line. The --bloom filter's box has no height there, so the line would vanish. */
+.hz-u1-g { filter: drop-shadow(0 0 4px var(--tg)); }
+.hz-stage > svg.hz-u1-cap { max-width: 27rem; }
+.hz-u1-dot { fill: var(--flt); }
+.hz-u1-dot.is-start { fill: var(--ink); }
+.hz-u1-side svg { display: block; width: 100%; max-width: 20rem; height: auto; margin: 0 auto 0.75rem; }
+.hz-u1-side p b, .hz-u1-back b, .hz-u1-layers b { color: var(--t); }
+.hz-row:has(> .hz-u1-side) { gap: 2rem 1.75rem; }
+.hz-u1-back kbd { padding: 0 0.25rem; border: 1px solid var(--edge); font-family: var(--font-code); font-size: 0.875rem; white-space: nowrap; }
+
+@media (max-width: 40rem) {
+  .hz-row.hz-u1-tri:has(> .hz-u1-side) { gap: 1.25rem; }
+  .hz-u1-tri .hz-u1-side { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 0.875rem; align-items: center; }
+  .hz-u1-tri svg { margin: 0; }
+}
+
+/* The agent loop */
+.hz-u1-loop { display: grid; gap: 1rem; align-items: center; }
+.hz-u1-loop > svg { display: block; width: 100%; max-width: 24rem; margin: 0 auto; }
+.hz-u1-big text { fill: var(--fg); font-family: var(--font-display); font-weight: 700; font-size: 27px; filter: drop-shadow(0 0 7px var(--glow-2)); }
+.hz-u1-window { border: 1px solid var(--cyan); background: rgb(6 18 31 / 0.85); box-shadow: inset 0 0 22px -8px var(--glow); }
+.hz-u1-window > p { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--line); }
+.hz-u1-window b { color: var(--cyan); }
+.hz-u1-window ul { display: grid; gap: 0.375rem; padding: 0.625rem; }
+.hz-u1-window li { min-height: 2.125rem; border: 1px dashed var(--line); }
+.hz-u1-window li span { display: block; margin: -1px; padding: 0.25rem 0.625rem; border: 1px solid var(--edge); background: var(--hover); }
+@media (max-width: 40rem) { .hz-u1-loop > svg { max-width: 18rem; } .hz-u1-window ul { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 40rem) { .hz-u1-loop { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); } }
+
+.hz-u1-count text:first-child { fill: var(--t); font-family: var(--font-display); font-weight: 700; font-size: 64px; filter: drop-shadow(0 0 9px var(--tg)); }
+
+.hz-u1-key { display: grid; gap: 0.75rem 1.5rem; margin-top: 0.75rem; }
+.hz-u1-key dt { font-weight: 700; color: var(--t); }
+@media (min-width: 40rem) { .hz-u1-key { grid-template-columns: 1fr 1fr; } }
+
+/* Rows with a drawing on the left */
+.hz-u1-back, .hz-u1-layers { display: grid; }
+.hz-u1-back { gap: 1.25rem; }
+.hz-u1-back li, .hz-u1-layers li { display: grid; gap: 0.5rem 1.5rem; align-items: center; }
+.hz-u1-back svg { display: block; width: 100%; max-width: 15rem; }
+.hz-u1-layers li { position: relative; grid-template-columns: 6rem minmax(0, 1fr); }
+.hz-u1-layers svg { display: block; width: 100%; overflow: visible; }
+.hz-u1-layers li + li { padding-top: 1.25rem; }
+@media (min-width: 40rem) {
+  .hz-u1-back li { grid-template-columns: 14rem minmax(0, 1fr); }
+  .hz-u1-layers li { grid-template-columns: 11rem minmax(0, 1fr); }
+  .hz-u1-layers li + li { padding-top: 0; margin-top: -0.5rem; }
+}
+
+/* Risk against size */
+.hz-u1-risk { display: grid; gap: 1rem; }
+.hz-u1-risk section { padding-left: 0.875rem; border-left: 2px solid var(--t); }
+.hz-u1-band { display: flex; align-items: center; gap: 0.5rem; }
+.hz-u1-band b { color: var(--t); }
+.hz-u1-band svg.hz-i { width: 1.5rem; height: 1.5rem; stroke-width: 2.5; }
+.hz-u1-risk li { display: grid; gap: 0.25rem 1rem; margin-top: 0.5rem; }
+.hz-u1-risk li p b { font-family: var(--font-code); font-weight: 600; font-size: 0.9375rem; color: var(--fg); }
+.hz-u1-risk li p span { display: block; font-size: 0.9375rem; color: var(--dim); }
+.hz-u1-risk li > div { display: flex; align-items: center; gap: 0.625rem; }
+.hz-u1-risk li > div > span:last-child { font-size: 0.9375rem; white-space: nowrap; }
+.hz-u1-marks { display: flex; gap: 3px; }
+.hz-u1-marks i { width: 4px; height: 1.25rem; background: var(--t); box-shadow: 0 0 6px var(--tg); }
+@media (min-width: 40rem) { .hz-u1-risk li { grid-template-columns: 12rem minmax(0, 1fr); } .hz-u1-marks i { width: 6px; } }

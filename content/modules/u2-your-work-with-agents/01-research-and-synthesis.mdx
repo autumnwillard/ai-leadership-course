@@ -1,3 +1,5 @@
+import { MentionsToAccounts, QuoteTrace } from "@/components/visuals/u2a";
+
 <Step>
 
 ## The situation
@@ -26,14 +28,18 @@ The material is already there: 20 support tickets, 17 rows of comments from a cu
 
 Synthesis is one of the best jobs to hand an agent. It reads every row, never gets bored on ticket 40, groups similar complaints, and finds a supporting quote in seconds.
 
-It slips in predictable places:
+Quotes are where it slips most. A model writes plausible text, so a quote can come back changed, or be made up entirely. A made-up quote is a <Term id="hallucination">hallucination</Term>, and it sounds exactly as confident as a real one.
 
-- **Quotes.** A model writes plausible text, so a quote can come back tidied up, merged from two sources, or made up entirely. A made-up quote is a <Term id="hallucination">hallucination</Term>, and it sounds exactly as confident as a real one.
+<QuoteTrace />
+
+The interviewer's words are the easy one to miss. "Would X be useful?" followed by "Sure, I suppose" isn't demand.
+
+It slips in two other places:
+
 - **Counts.** "9 mentions" is easy to count, but what you usually want is how many accounts (customer companies) raised it. One account filing four tickets is still one account. A duplicated export row is one comment.
-- **Who said it, and in reply to what.** In a transcript, the interviewer's question and the customer's answer sit next to each other. "Would X be useful?" followed by "Sure, I suppose" isn't demand.
 - **What wasn't said.** An agent ranks what's in the files. It won't notice that nobody mentioned the thing you were about to bet on.
 
-So go ahead and delegate it. You just know which four things to check when it comes back.
+So go ahead and delegate it. You just know what to check when it comes back.
 
 </Step>
 
@@ -100,9 +106,11 @@ Run bash check-quotes.sh theo-draft-synthesis.md and include its full output.`}
 Run these on every synthesis before it leaves your hands, whether an agent wrote it or a person did.
 
 1. **Quotes are word for word.** Check them mechanically: a script, or the agent searching the source for each one. Anything not found exactly is reworded, merged or invented until proved otherwise.
-2. **Counts are in the right unit.** Accounts or customers, not tickets or mentions. Duplicates removed. Ask for the names behind every number.
+2. **Counts are in the right unit.** Accounts, with duplicates removed. Ask for the names behind every number.
 3. **Context survives.** Who said it, and was it in answer to a leading question? A real quote can still mislead if it's the interviewer's idea or one customer's guess.
 4. **You've said what's missing.** What would you expect to hear that you didn't? What does the decision need that the material can't answer?
+
+<MentionsToAccounts />
 
 <Callout title="A passing check covers the words, not the meaning" kind="warn">
 `check-quotes.sh` proves the words exist in a source. It can't tell you that a comment was duplicated, that the speaker was the interviewer, or that one account is being presented as a trend. The first check is mechanical. The other three need you.
@@ -122,7 +130,7 @@ Asking for word-for-word quotes with IDs in the brief makes all four checks fast
     "The AI-assistant theme is well supported",
     "The quote is real and represents what customers want",
     "Nothing. The script can't be trusted",
-    "The words appear in a source. How many accounts it represents, and whether the context is fair, is still unchecked",
+    "The words are in a source, and nothing more than that",
   ]}
   answer={3}
   why={{
@@ -138,7 +146,7 @@ Asking for word-for-word quotes with IDs in the brief makes all four checks fast
   objective="u2.research"
   question="A synthesis ranks 'AI assistant: 9 mentions' as the top theme. What do you ask first?"
   options={[
-    "How many distinct accounts is that, once duplicates are removed, and which ones?",
+    "How many different accounts is that?",
     "Can you make this theme more compelling for leadership?",
     "Can you add more quotes supporting it?",
     "Can you rerun it on a frontier-tier (top-strength) model?",
@@ -157,9 +165,9 @@ Asking for word-for-word quotes with IDs in the brief makes all four checks fast
   objective="u2.research"
   question="In an interview, the PM asked 'Would an AI assistant that reschedules for you be useful?' The customer said 'Sure, I suppose, if it worked,' then asked for a pick-a-time link. How should a synthesis treat this?"
   options={[
-    "As support for the assistant, because the customer said yes",
+    "As support for the assistant, because the customer said yes to it",
     "Leave it out entirely",
-    "As a weak, prompted answer, reported with the question, next to what the customer raised unprompted",
+    "As a weak answer to a leading question, reported as such",
     "Quote it as 'An AI assistant that reschedules for you would be useful'",
   ]}
   answer={2}

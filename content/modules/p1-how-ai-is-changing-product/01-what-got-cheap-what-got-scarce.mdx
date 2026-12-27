@@ -1,3 +1,5 @@
+import { BottleneckMoves, WeekShift } from "@/components/visuals/p12";
+
 <Step>
 
 ## The situation
@@ -24,21 +26,18 @@ You have the usage chart in front of you and no good answer. The team has been b
 
 ## Cheap and scarce
 
-Four things got much cheaper for a PM and the team around them:
+Four things got much cheaper for a PM and the team around them: drafts, prototypes, small code changes, and a first pass over a pile of feedback.
 
-- **Drafts.** A spec, a launch email, a status update.
-- **Prototypes.** Something clickable to put in front of a customer.
-- **Code.** Small changes that used to wait for a sprint.
-- **Synthesis.** A first pass over 200 tickets.
+<BottleneckMoves />
 
-Four things did not, and they now set the pace:
+Four things didn't get cheaper, and they now set the pace:
 
 - **Deciding what's worth building.** An <Term id="agent">agent</Term> will build whatever you point it at.
 - **Judging quality.** Knowing that a plausible draft is wrong takes the same knowledge it always did.
 - **Review attention.** Every draft and change lands on a person who has to read it.
 - **Direct customer contact.** A conversation with a clinic manager takes as long as it ever did.
 
-When one step gets fast, the queue forms at the next one. For engineering that queue is often called the <Term id="review-bottleneck">review bottleneck</Term>. Product work has its own version: more options, more drafts, and the same few hours to choose between them.
+For engineering, that queue is often called the <Term id="review-bottleneck">review bottleneck</Term>. Product work has its own version: more options, more drafts, and the same few hours to choose between them.
 
 </Step>
 
@@ -82,6 +81,8 @@ Back to your week as a Larkspur PM. This is last week's calendar, or at least th
 
 ## One reasoned version
 
+<WeekShift />
+
 | # | Decision | New hours | Why |
 |---|---|---|---|
 | A | **Keep, and grow** | 4 | Nobody can do this for you, and it's where new facts come from |
@@ -93,7 +94,7 @@ Back to your week as a Larkspur PM. This is last week's calendar, or at least th
 | G | **Keep, and grow** | 3 | Now that building is cheaper, a wrong bet gets built faster |
 | H | **Keep, and grow** | 4 | More output means more to judge. This is where "looks done" gets caught |
 
-It still adds to 16. Your version can differ. Someone whose team already talks to customers daily might put the hours into review instead. The plan to worry about is one that frees up hours on B to F and then fills them with more documents.
+Your version can differ. Someone whose team already talks to customers daily might put the hours into review instead. The plan to worry about is one that frees up hours on B to F and then fills them with more documents.
 
 Try one more question on your own table: which blocks would a stranger with your tools do just as well? Those are the ones to hand over. The ones left are your job.
 
@@ -110,8 +111,8 @@ Rows B to E still take five hours. Briefing and checking are work. If you count 
   objective="p1.shift"
   question="Your team now produces three spec drafts in the time one used to take. Raj, an engineer, says engineering is waiting on product more than before. What's the best explanation to test first?"
   options={[
-    "The drafts are cheap, but the decisions and reviews they need haven't sped up",
-    "The drafts are lower quality because an agent wrote them",
+    "The decisions and reviews behind each draft haven't sped up",
+    "The drafts are lower quality because an agent wrote them, so they bounce",
     "Engineering has slowed down since adopting agents",
     "Three drafts is still too few, so generate more",
   ]}
@@ -131,7 +132,7 @@ Rows B to E still take five hours. Briefing and checking are work. If you count 
   options={[
     "Yes. Review time went up 56.1%, so outcomes must suffer",
     "No. It shows AI makes teams 35.7% more productive",
-    "It can't say either way. It measures engineering activity and flow, and it's a working paper",
+    "It can't say either way, because it didn't measure them",
     "It's worthless because it hasn't been peer reviewed",
   ]}
   answer={2}

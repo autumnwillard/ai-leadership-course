@@ -87,12 +87,12 @@ questions:
     options:
       - text: "Cut licenses for the lightest users until the bill is back to where it was two months ago"
         why: "You lose the usage that's paying off along with the waste, and you still don't know which is which."
-      - text: "Look at cost per task by type of work, then set a default model, how hard it thinks (its effort setting) and budget caps, and use the top model where your own tests show it's needed"
+      - text: "Find which kinds of work cost the most per task, then set a default model and budget caps"
         correct: true
         why: "Cost per task shows where the money goes. Defaults and caps fix the common case without banning the useful one."
       - text: "Move everyone to the top tier, since stronger models finish tasks in fewer tries and retries cost money"
         why: "Sometimes true for hard tasks, but as a blanket rule it usually raises the bill."
-      - text: "Ask the vendor for a discount"
+      - text: "Ask the vendor for a discount, and hold off on any other changes until they answer"
         why: "Worth doing eventually, but it doesn't tell you whether the spending is worth it."
     explain: "Agent bills grow with tasks and retries, not seats. Measure cost per task, set sensible defaults for tier and effort, cap budgets, and save the top tier for work that needs it."
 
@@ -121,7 +121,7 @@ questions:
     options:
       - text: "Approve it. Fine-tuning is the most thorough option, and the assistant won't need to look anything up"
         why: "Thorough isn't the point. A fine-tuned model is a snapshot, and these articles change weekly."
-      - text: "Retrieve the relevant articles at answer time and give them to the model, then measure answer quality before considering anything heavier"
+      - text: "Look up the relevant articles at answer time, and give them to the model"
         correct: true
         why: "Knowledge that changes belongs in context the model is given, which you can update and check. Fine-tuning is for behavior and style."
       - text: "Use the frontier tier with no articles, since the strongest models already know most public products well"
@@ -140,7 +140,7 @@ questions:
         why: "Easy to measure and easy to game. PR counts rise whether or not customers get anything better."
       - text: "Say the post is hype: careful studies found developers were slower with AI tools, so the gains aren't real"
         why: "The evidence is mixed, not empty, and the best-known 'slower' study has been called out of date by its own authors. Dismissing the gains costs you credibility."
-      - text: "Propose outcome measures with a baseline, like how long work takes to ship and how many bugs reach customers, with PR counts as context, and say what the evidence does and doesn't show"
+      - text: "Propose tracking outcomes, such as time to ship and bugs that reach customers"
         correct: true
         why: "Outcomes with a baseline show whether anything improved. Output counts alone reward volume."
       - text: "Ask the team to use agents more until the numbers go up"
@@ -158,10 +158,10 @@ questions:
         why: "Mandates get usage, not skill, and the people who gave up will do the minimum."
       - text: "Book a full-day vendor training with hands-on exercises for the people who stopped"
         why: "Generic training rarely fixes problems specific to your codebase and your work."
-      - text: "Have the strong users walk through real sessions with the others, and save what makes them work (written rules, how-tos, checks) in the team's shared code folder, the repo"
+      - text: "Have the strong users walk the others through real sessions"
         correct: true
         why: "Peers showing real work spreads skill, and shared setup makes the good way the default for everyone."
-      - text: "Leave it. Adoption is a personal choice"
+      - text: "Leave it. Adoption is a personal choice, and people will come round"
         why: "Half the team missing out is a team problem, and usually a fixable one."
     explain: "Adoption spreads through peers and shared setup, not mandates. Make the good way the easy way: keep the team's rules and how-tos in the shared repo, where everyone's agent reads them."
 
@@ -176,7 +176,7 @@ questions:
         why: "That doubles the load on the bottleneck."
       - text: "Ban agent-written PRs until review catches up"
         why: "You lose the throughput and the problem comes back the day you lift it."
-      - text: "Sort PRs by risk, so risky ones get a closer review, and turn the comments reviewers keep repeating into automatic checks or written instructions for the agents"
+      - text: "Sort PRs by risk, and turn repeated review comments into automatic checks"
         correct: true
         why: "Low-risk changes move fast, high-risk ones get real attention, and repeated feedback stops needing a human."
       - text: "Have a second agent review and approve every PR automatically, so people are out of the queue"
@@ -192,9 +192,9 @@ questions:
     options:
       - text: "Yes. The prototype already works"
         why: "It worked on the demo cases. You don't know how it does on real messages, or how it fails."
-      - text: "No. Prototypes never ship"
+      - text: "No. A prototype should never turn into something customers use"
         why: "Too absolute. Some do, after the work that makes them safe to rely on."
-      - text: "Not yet: first define what a good draft is, test it on real messages, and decide how much it does on its own (draft for a person to send, or send itself)"
+      - text: "Not yet: first define a good draft, and test it on real messages"
         correct: true
         why: "A clear definition of good, a test on real cases, and a deliberate choice about how much it does alone are what turn a demo into a feature."
       - text: "Yes, as long as engineering hardens it first with error handling, logging and retries"

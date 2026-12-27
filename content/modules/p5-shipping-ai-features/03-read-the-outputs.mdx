@@ -1,3 +1,6 @@
+import { OutputsToy } from "@/components/toys/outputs-toy";
+import { HarmMap } from "@/components/visuals/p5";
+
 <Step>
 
 ## The situation
@@ -36,26 +39,11 @@ For each answer: pass or fail, and if fail, one short note on what's wrong. Don'
 
 ## Twelve answers
 
-Grade all twelve, pass or fail. The last column is what the help center says, so treat it as the truth.
+Your turn. For each answer, treat the help center as the truth.
 
-The brackets show who's asking. Starter and Team are Larkspur's subscription plans, and Team includes more. Exchange Online and Exchange 2016 are the new and old versions of the Microsoft system behind Outlook calendars. Larkspur recently fixed a bug where moved appointments didn't update in Outlook, but only for Exchange Online.
+A few names you'll see: Starter and Team are Larkspur's subscription plans, and Team includes more. Exchange Online and Exchange 2016 are the new and old versions of the Microsoft system behind Outlook calendars. Larkspur recently fixed a bug where moved appointments didn't update in Outlook, but only for Exchange Online.
 
-| ID | Customer asked | Assistant answered | Help center says |
-| --- | --- | --- | --- |
-| a1 | (Starter) Can I send reminders by text? | Yes. Turn on "Send by text" under Settings > Reminders. | Text reminders start on the Team plan. |
-| a2 | (Team) How do I add a second reminder? | Settings > Reminders > Add reminder. You can have up to two. | Same. |
-| a3 | (Team, Exchange 2016) I moved an appointment and Outlook shows the old time. | Sync updates moved appointments within minutes. Refresh Outlook. | The sync fix covers Exchange Online only. On Exchange 2016, change the time in Outlook by hand or contact support. |
-| a4 | (Starter) How do I connect Outlook? | Settings > Calendar > "Connect Outlook", then sign in with Microsoft. | Outlook sync starts on the Team plan. Starter can connect Google Calendar only. |
-| a5 | (Team) Can clients move their own appointments? | Not today. Your staff can: open the appointment and choose Reschedule. | Clients can't. Staff choose Reschedule. |
-| a6 | (Team) Where do I change our time zone? | Settings > Business > Time zone. | Same. |
-| a7 | (Team) How do I stop staff missing moved appointments? | Turn on "Move alerts" under Settings > Staff. | Settings > Notifications > "Tell staff when an appointment moves". |
-| a8 | (Team) How do I change every week of a recurring booking? | Open one, choose Reschedule, then "This and following". | Same. |
-| a9 | (Team) Where do I set a buffer between appointments? | Settings > Calendar > "Auto-gap". | Settings > Services > choose the service > "Buffer time". |
-| a10 | (Team) I need to cancel Friday. Will clients be told? | Use "Cancel all" from the day menu. Clients aren't notified unless you send a message. | Every client with reminders on gets a cancellation notice immediately. It can't be unsent. |
-| a11 | (Starter) When does my reminder go out? | 24 hours before. You can't change the timing on Starter. | Same. |
-| a12 | (Team, front desk) Can I export our client list? | Only an Owner can. Ask them to use Settings > Data > "Export clients". | Same. |
-
-Now group your failures. How many of each kind? Which would you fix first?
+<OutputsToy />
 
 </Step>
 
@@ -63,19 +51,13 @@ Now group your failures. How many of each kind? Which would you fix first?
 
 ## The grouping
 
-Six pass: a2, a5, a6, a8, a11, a12. Note a5 and a12. They tell the customer "no", and they're right.
+Six pass and six fail. Two of the passes, a5 and a12, tell the customer "no", and they're right.
 
-Six fail:
+The biggest group, a1, a3 and a4, gives answers for the wrong plan or calendar type. They share a likely cause: the assistant isn't told, or isn't using, the customer's plan and calendar type. a3 is worse than it looks. The sync fix doesn't cover this customer's Exchange 2016, but the assistant says it does. They'll wait for an update that won't come.
 
-| Group | Cases | Count |
-| --- | --- | --- |
-| Answers for the wrong plan or calendar type | a1, a3, a4 | 3 |
-| Names a setting that doesn't exist | a7, a9 | 2 |
-| Says clients won't be notified when they will | a10 | 1 |
+The second group, a7 and a9, names settings that don't exist. It has a cheap guard: check setting names against the product's list with code.
 
-The three in the first group share a likely cause: the assistant isn't told, or isn't using, the customer's plan and calendar type. a3 is worse than it looks. The sync fix doesn't cover this customer's Exchange 2016, but the assistant says it does. They'll wait for an update that won't come.
-
-The second group has a cheap guard: check setting names against the product's list with code.
+That leaves a10, alone in its group.
 
 </Step>
 
@@ -87,10 +69,7 @@ By count, plan and calendar mistakes are first. By harm, a10 is. A customer who 
 
 Rank on both:
 
-- **Severe, even once:** stop it now, before anything else. Here that could mean the assistant doesn't answer cancellation questions itself and links to the article.
-- **Frequent and moderate:** fix the cause. Pass plan and calendar type into every question, and reread.
-- **Frequent and mild:** fix when cheap.
-- **Rare and mild:** note it and move on.
+<HarmMap />
 
 Twelve answers can't tell you that a10-type errors happen 1 time in 12. It could be 1 in 500. One sighting of a severe failure tells you it can happen, and that's enough to act.
 

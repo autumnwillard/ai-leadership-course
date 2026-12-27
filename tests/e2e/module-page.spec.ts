@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { createClient } from "@libsql/client";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
@@ -58,7 +59,7 @@ test("module page: progress, current lesson, keyboard and axe", async ({ page })
   const main = page.locator("#main");
   await expect(main.getByRole("heading", { level: 1 })).toContainText("U2", NAV);
   await expect(main.getByText(/block · module/)).toBeVisible();
-  await expect(main.getByText("1/5")).toBeVisible();
+  await expect(main.getByText("1/7")).toBeVisible();
 
   // Rows carry status as text, and the lesson in progress is the current one.
   const rows = main.getByRole("list").filter({ has: page.locator(".mod-row") }).getByRole("link");
@@ -108,4 +109,22 @@ test("module page: the quiz entry follows the lessons and opens by keyboard", as
   await expect(quiz).toContainText("80% to pass");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/m\/u1-agent-craft\/quiz$/, NAV);
+});
+
+test("module page: lessons not written yet are labelled and never up next", async ({ page }) => {
+  await skipBoot(page);
+  await page.goto("/m/l1-leading-adoption");
+  const rows = page.locator("#main .mod-row");
+  await expect(rows.first()).toBeVisible(NAV);
+  const hrefs = await rows.evaluateAll((els) => els.map((e) => e.getAttribute("href")!));
+  for (const [i, href] of hrefs.entries()) {
+    const written = existsSync(`content/modules/${href.replace("/m/", "")}.mdx`);
+    await expect(rows.nth(i).getByText("Not written yet")).toHaveCount(written ? 0 : 1);
+    if (!written) await expect(rows.nth(i)).not.toHaveAttribute("aria-current");
+  }
+  await expectNoAxeViolations(page);
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/module-unwritten-1280.png`, fullPage: true });
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/module-unwritten-390.png`, fullPage: true });
 });

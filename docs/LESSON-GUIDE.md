@@ -9,6 +9,7 @@ Read this before writing or rebuilding a lesson. The models are U1.3, U3.1 and L
 3. **Give it a goal.** "Can you ship 30 by 5 pm?" beats "Move the sliders." The learner should only be able to win by using the idea.
 4. **Vary it.** One lesson can be a single big toy, another a mystery, another a story with choices. Don't give every lesson a predict, a table, three checks and a takeaway box.
 5. **Keep only the checks that earn their place.** Two is plenty after a good toy. Cut any check the toy already covers.
+6. **Show it.** Every lesson has at least one figure that carries an idea. See [VISUALS.md](VISUALS.md).
 
 ## Toys
 
@@ -49,7 +50,7 @@ Assume the reader opened this lesson on its own, a week after the last one.
 
 ## Larkspur
 
-Larkspur is the made-up scheduling company, introduced in U0.3. Keep it thin.
+Larkspur is the made-up scheduling company, introduced in U0.4. Keep it thin.
 
 - The **problem** builds over time (the Outlook sync bug). The characters don't need backstories.
 - **Every detail affects a decision.** If it's only there for colour, cut it.

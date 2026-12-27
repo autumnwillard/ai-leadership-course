@@ -1,3 +1,5 @@
+import { AutonomyRungs, SignOrWall } from "@/components/visuals/p5";
+
 <Step>
 
 ## The situation
@@ -26,12 +28,7 @@ Marcus, the engineering manager, says that's possible. Priya, a senior product m
 
 There is a ladder of <Term id="autonomy-spectrum">autonomy</Term>. For a product feature, four rungs are enough:
 
-| Level | The assistant | The customer |
-| --- | --- | --- |
-| **Suggest** | says what to do and where | does it |
-| **Draft for approval** | prepares the change and shows it | presses the button |
-| **Act with undo** | makes the change and says so | can reverse it |
-| **Act and report** | does it and tells them after, or just answers | reads it if they care |
+<AutonomyRungs />
 
 Pick the rung for each action separately. One feature can sit on all four. Ask three questions:
 
@@ -85,7 +82,9 @@ Autonomy can also move. Start an action one rung lower than you hope to end up, 
 
 The team writes this into the assistant's instructions: "Never send messages or export data without permission." It will mostly obey. Mostly isn't a limit.
 
-Instructions are text the model weighs against other text. A confused request, or wording hidden in something it reads (<Term id="prompt-injection">prompt injection</Term>), can outweigh them. So enforce each level by what the feature is able to do:
+<SignOrWall />
+
+Instructions are text the model weighs against other text. A confused request, or wording hidden in something it reads (<Term id="prompt-injection">prompt injection</Term>), can outweigh them. So build the wall:
 
 - For "suggest", give it **no tool** for that action. (A tool is something the software lets the assistant do, such as "export the client list".) With no export tool, it can't export.
 - For "draft for approval", its tool creates a draft. Sending is a button in the product that it can't press.
@@ -118,9 +117,9 @@ When Lena, a staff engineer, asks what you need, hand over the table of actions 
   question="Raj, an engineer, proposes 'act with undo' for turning off appointment reminders: one click brings them back. What's the problem?"
   options={[
     "There is none, since the setting is fully reversible",
-    "Nobody may notice for days, and reminders missed in that time stay missed",
+    "Nobody may notice for days, and missed reminders stay missed",
     "Undo buttons are too hard to build for settings",
-    "Customers should never have a setting changed for them",
+    "Customers should never have a setting changed for them by an assistant",
   ]}
   answer={1}
   why={{

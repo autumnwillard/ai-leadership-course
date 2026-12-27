@@ -106,13 +106,10 @@ test("a check answer is restored after reload, and can be retried", async ({ pag
   await skipBoot(page);
   await page.goto(LESSON);
   const check = page.locator("fieldset", { hasText: "ignores a rule from your first message" });
-  const cont = page.getByRole("button", { name: /^Continue/ });
   await expect(page.locator("#main")).toBeVisible(NAV);
-  await expect(cont.or(page.getByText("Lesson complete"))).toBeVisible(NAV);
-  // Server actions run one at a time, so let each step save land before answering.
-  while (!(await check.isVisible())) await saving(page, () => cont.click());
+  await expect(check).toBeVisible(NAV);
 
-  await check.getByText("The rule is buried under a lot of later context", { exact: false }).click();
+  await check.getByText("The rule is buried, or was lost", { exact: false }).click();
   await check.getByText("Unsure", { exact: true }).click();
   await saving(page, () => check.getByRole("button", { name: "Check answer" }).click());
   await expect(check.getByRole("heading", { name: "Correct." })).toBeFocused();
@@ -128,7 +125,7 @@ test("a check answer is restored after reload, and can be retried", async ({ pag
   await check.getByRole("button", { name: "Try again" }).click();
   await expect(check.getByRole("radio").first()).toBeFocused();
   await expect(check.getByRole("button", { name: "Check answer" })).toBeDisabled();
-  await check.getByText("The model is being disobedient", { exact: true }).click();
+  await check.getByText("The model understood the rule and decided not to follow it", { exact: true }).click();
   await check.getByText("Sure", { exact: true }).click();
   await saving(page, () => check.getByRole("button", { name: "Check answer" }).click());
   await expect(check.getByRole("heading", { name: "Not quite." })).toBeFocused();

@@ -1,3 +1,5 @@
+import { IntakeLoop, ThreeThatMatter } from "@/components/visuals/p12";
+
 <Step>
 
 ## The situation
@@ -24,11 +26,15 @@ You have something useful. You already sorted this week's 24 yourself, so you ca
 
 ## The loop
 
-You're building a small process you can repeat every week: feedback comes in, the agent sorts it, you check the result and improve the rules. It has four parts, all plain files in the lab folder:
+You're building a small process you can repeat every week.
+
+<IntakeLoop />
+
+It has four parts, all plain files in the lab folder:
 
 - **Input:** `week-45.csv`, this week's 24 items, with `id, date, channel, account, text`.
 - **Rules:** `routing-rules.md`. Five queues: `scheduling`, `integrations`, `billing`, `support-ops` and `needs-human`.
-- **Output:** `routes.csv`, with a line for every item: which queue it goes to (its route), whether the agent is `sure`, which earlier item it repeats (if any), and a short reason.
+- **Output:** `routes.csv`, with a line for every item and the queue it goes to (its route).
 - **Check:** `score-routes.sh` compares the output with `answer-key.csv`, your human labels. That's a small <Term id="golden-set">golden set</Term>.
 
 `needs-human` and `sure=no` matter as much as the routes. A loop that always sounds certain gives you nothing to prioritize when you review it.
@@ -76,7 +82,7 @@ Edit what it proposes until you'd agree to it as team policy. Then type `/exit`,
 
 <Prompt label="Score the new batch" text={`! bash score-routes.sh routes-46.csv answer-key-46.csv week-46.csv`} />
 
-Last, turn it into a skill: a folder of instructions the agent can find and follow whenever you ask for this job. (U2.5 covers skills in more depth.)
+Last, turn it into a skill: a folder of instructions the agent can find and follow whenever you ask for this job. (U2.5 and U2.6 cover skills in depth.)
 
 <Prompt
   label="Prompt 4: make it a skill"
@@ -104,7 +110,11 @@ Read `SKILL.md`. You now have two copies of the rules. From now on, edit only th
 
 ## Read the score
 
-Overall agreement is the number people repeat, and on its own it misleads. 21 of 24 sounds fine. But suppose the three misses are the clinic that could see another clinic's notes, the request to delete someone's data, and the customer who's thinking of leaving. Then you can't use this loop.
+Overall agreement is the number people repeat, and on its own it misleads. Suppose your score looked like this:
+
+<ThreeThatMatter />
+
+You can't use this loop yet, whatever the percentage says.
 
 So read in this order:
 
@@ -157,10 +167,10 @@ Week 46 tells you which kind you wrote. If you then change the rules to fix week
   objective="p2.loop"
   question="Which change to routing-rules.md is most likely to hold next week?"
   options={[
-    "Items mentioning 'deposits charged twice' go to billing",
+    "Items that mention 'deposits charged twice' go to the billing queue",
     "Summit Dental items about money go to billing",
     "Use your best judgment on items that involve two teams",
-    "If a customer was charged wrongly or is owed money, route to billing, whatever caused it",
+    "Any item where a customer is owed money goes to billing",
   ]}
   answer={3}
   why={{

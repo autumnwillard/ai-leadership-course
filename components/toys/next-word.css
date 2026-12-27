@@ -1,0 +1,30 @@
+/* The next-word toy (U0.1). Violet is the model, as in the figures. */
+.nw-line { min-height: 4.5rem; padding: 1rem 1.125rem; border: 1px solid var(--line); background: var(--void); font-size: 1.25rem; line-height: 1.6; color: var(--fg); }
+.nw-new { color: var(--violet); text-shadow: 0 0 12px rgb(183 156 255 / 0.55); animation: nw-in 0.45s ease-out; }
+@keyframes nw-in { from { opacity: 0; filter: blur(5px); } }
+.nw-caret { display: inline-block; width: 0.625rem; height: 1.25rem; vertical-align: -0.1875rem; background: var(--violet); box-shadow: 0 0 10px rgb(183 156 255 / 0.7); animation: nw-blink 1.2s steps(2, jump-none) infinite; }
+@keyframes nw-blink { to { opacity: 0.15; } }
+.nw-stage { display: grid; align-items: center; min-height: 9.75rem; margin-top: 0.75rem; }
+.nw-opts { display: grid; gap: 0.5rem; align-self: start; }
+.nw-opts button { display: grid; grid-template-columns: minmax(0, 13.5rem) minmax(0, 1fr) 2.75rem; align-items: center; gap: 0.25rem 1rem; width: 100%; min-height: 2.75rem; padding: 0.375rem 0.875rem; border: 1px solid var(--edge); text-align: left; cursor: pointer; }
+.nw-opts button:hover { background: var(--sel-fill); border-color: var(--violet); }
+.nw-word { font-weight: 700; }
+.nw-bar { height: 0.625rem; background: var(--hover); }
+.nw-bar i { display: block; height: 100%; background: var(--violet); box-shadow: 0 0 12px rgb(183 156 255 / 0.65); transform-origin: left; animation: nw-grow 0.5s ease-out; }
+@keyframes nw-grow { from { transform: scaleX(0); } }
+.nw-pct { text-align: right; color: var(--dim); }
+.nw-end { padding: 0.875rem 1rem; border: 1px solid var(--nw, var(--edge)); }
+.nw-v { display: inline-flex; align-items: center; gap: 0.375rem; color: var(--nw); white-space: nowrap; }
+.nw-end .nw-v { margin-right: 0.25rem; vertical-align: bottom; }
+.nw-v svg { width: 1.125rem; height: 1.125rem; }
+.toy .is-true { --nw: var(--teal); }
+.toy .is-false { --nw: var(--red); }
+.toy .is-opinion { --nw: var(--azure); }
+.nw-log { margin-top: 1rem; padding-top: 0.875rem; border-top: 1px solid var(--line); }
+.nw-log li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.375rem 0; }
+.nw-dim { color: var(--dim); }
+@media (max-width: 40rem) {
+  .nw-stage { min-height: 10.75rem; }
+  .nw-opts button { grid-template-columns: minmax(0, 1fr) auto; }
+  .nw-bar { grid-row: 2; grid-column: 1 / -1; height: 0.5rem; }
+}
