@@ -929,7 +929,7 @@ terms:
     short: The made-up company in this course. It makes a scheduling app for clinics, salons, law firms and tutors.
     long: >-
       Larkspur, its people and its customers are fictional, and so are the numbers in its stories.
-      Its long-running problem is that some bookings never reach clients' Outlook calendars, which gives the lessons real decisions to work on.
+      Its long-running problem is that some bookings never reach the Outlook calendars of its customers' staff, which gives the lessons real decisions to work on.
       You can meet it in a five-minute lesson, but every other lesson makes sense without it.
     related: []
     lessons: [u0-start-here/03-meet-larkspur]

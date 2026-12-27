@@ -7,15 +7,15 @@ import "./u0.css";
 /* --- U0.1: where the words fit together */
 
 const RINGS: { name: string; text: string; tone: Tone }[] = [
-  { name: "Artificial intelligence", text: "Software doing things that seem to take thinking. Even a chess program counts.", tone: "azure" },
-  { name: "Machine learning", text: "Nobody writes the rules. It learns patterns from examples, like a spam filter does.", tone: "azure" },
-  { name: "Generative AI", text: "It uses what it learned to make something new: pictures, music, writing.", tone: "teal" },
-  { name: "Language models", text: "They make text and code. They're behind ChatGPT, Claude and Gemini, and they're what this course is about.", tone: "cyan" },
+  { name: "Artificial intelligence", text: "The widest name. It covers any software that does something we'd normally need to think about, even playing chess.", tone: "azure" },
+  { name: "Machine learning", text: "AI that learns from examples. A spam filter learns from emails that people marked as spam.", tone: "azure" },
+  { name: "Generative AI", text: "Machine learning that makes something new, like a picture, a song or an email.", tone: "teal" },
+  { name: "Language models", text: "Generative AI that works with words and code. ChatGPT, Claude and Gemini all run on one, and so do the agents in this course.", tone: "cyan" },
 ];
 
 export function WordsNest() {
   return (
-    <HoloFigure title="Each of these is one kind of the thing around it">
+    <HoloFigure title="Four names, from the widest to the narrowest">
       <div className="hz-u0-nest">
         <svg viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true">
           {RINGS.map((r, i) => {
@@ -65,14 +65,14 @@ function Arc({ from, to, on }: { from: number; to: number; on: string }) {
 export function ChatOrAgent() {
   return (
     <HoloSteps
-      title="A chatbot answers. An agent goes and does it."
+      title="A chatbot answers. An agent does the work."
       steps={[
         { label: "You ask a chatbot", text: "“Which of our invoices are overdue?”" },
-        { label: "It answers, and that's it", text: "It can't see your invoices, so it explains how to work it out. The work is still yours." },
-        { label: "Ask an agent the same thing", text: "It has the same kind of AI model inside. This time, the model can do things too. It starts by opening your invoice folder." },
-        { label: "It uses tools", text: "It pulls out the due dates and builds a spreadsheet of the late ones." },
-        { label: "It checks, and goes round again", text: "The total looks too high. It finds an invoice counted twice, fixes the list and adds it up again." },
-        { label: "Then it comes back to you", text: "You get a finished list. You still look it over, because the agent decided for itself that it was done." },
+        { label: "It writes back", text: "It can't see your invoices, so it explains how you could find out. You still have to do it." },
+        { label: "Ask an agent the same thing", text: "It has the same kind of AI inside, but it can also open files. It starts with your invoice folder." },
+        { label: "It does the work", text: "It finds the due date on each invoice and makes a spreadsheet of the late ones." },
+        { label: "It checks the result", text: "The total looks too high. It finds an invoice it counted twice, takes one out and adds it all up again." },
+        { label: "It comes back to you", text: "You get a finished list. Look it over before you use it, because the agent can miss things too." },
       ]}
     >
       <svg viewBox="0 0 340 226" className="hz-u0-chat" role="img" aria-label="You are linked to an AI model. Around the model runs a loop that only an agent has: open files, use tools, check the result, and round again.">
@@ -111,46 +111,30 @@ export function ChatOrAgent() {
   );
 }
 
-/* --- U0.1: the jagged wall */
+/* --- U0.1: four requests about one contract. They all read well; only two had what the AI needed. */
 
-const TASKS: { text: string; ok: boolean }[] = [
-  { text: "Explain a dense contract in plain words", ok: true },
-  { text: "Quote that contract from memory, word for word", ok: false },
-  { text: "Write a small working program", ok: true },
-  { text: "Turn messy notes into a clear memo", ok: true },
-  { text: "Say “I'm not sure” when it should", ok: false },
+const ASKS: { ask: string; ok: boolean; why: string }[] = [
+  { ask: "“Explain section 3 in plain words.”", ok: true, why: "Section 3 is in the pages you gave it." },
+  { ask: "“Summarize what I pasted in one paragraph.”", ok: true, why: "It has the text, and it's good at making long things short." },
+  { ask: "“What exactly does page 12 say?”", ok: false, why: "It never saw page 12. It might tell you so, or it might write something that sounds right." },
+  { ask: "“Is this a good deal for us?”", ok: false, why: "It doesn't know your budget, or what you've been offered elsewhere." },
 ];
 
-export function JaggedWall() {
-  // The wall runs down the picture, passing to the right of what the model does well and to the left of what it doesn't.
-  const pts = TASKS.flatMap(({ ok }, i) => {
-    const y = i * 100;
-    const [a, b, c] = ok ? [95, 90, 97] : [4, 10, 3];
-    return [`${a} ${y + 5}`, `${b} ${y + 38 + (i % 2) * 14}`, `${c} ${y + 95}`];
-  });
-  const wall = `M${pts[0].split(" ")[0]} 0L${pts.join("L")}L${pts.at(-1)!.split(" ")[0]} 500`;
+export function SameContract() {
   return (
-    <HoloFigure title="All five sound easy. The wall runs between them." caption="An illustration, not a measurement. The real wall moves with every new model, and nobody can hand you a map.">
-      <div className="hz-u0-side" aria-hidden="true">
-        <span data-tone="teal">Inside the wall</span>
-        <span data-tone="amber">Outside it</span>
-      </div>
-      <div className="hz-u0-wall">
-        <svg viewBox="0 0 100 500" preserveAspectRatio="none" aria-hidden="true">
-          <path d={`${wall}H0V0Z`} style={{ fill: "rgb(55 220 192 / 0.09)" }} />
-          <path d={wall} className="hz-l hz-g" />
-        </svg>
-        <ul>
-          {TASKS.map((t) => (
-            <li key={t.text} data-tone={t.ok ? "teal" : "amber"}>
-              <HoloIcon name={t.ok ? "check" : "warning"} />
-              <p>
-                {t.text} <b>{t.ok ? "Usually good" : "Trips"}</b>
-              </p>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <HoloFigure title="You gave it the first five pages of a contract">
+      <ul className="hz-u0-asks">
+        {ASKS.map((a) => (
+          <li key={a.ask} data-tone={a.ok ? "teal" : "amber"}>
+            <HoloIcon name={a.ok ? "check" : "warning"} />
+            <p>
+              <span>{a.ask}</span>
+              <b>{a.ok ? "Usually good" : "Check it"}</b>
+              {a.why}
+            </p>
+          </li>
+        ))}
+      </ul>
     </HoloFigure>
   );
 }
@@ -158,12 +142,12 @@ export function JaggedWall() {
 /* --- U0.1: the route through the course. Counts come from the content folder, so they stay true as lessons are added. */
 
 const STOPS: { id: string; name: string; icon: HoloIconName; x: number; y: number; end?: boolean; text: string }[] = [
-  { id: "use", name: "Use", icon: "tools", x: 62, y: 374, text: "Hand real work to an agent, and get back something you'd put your name to." },
-  { id: "judge", name: "Judge", icon: "eye", x: 190, y: 308, text: "Tell a good idea, tool or price from a shiny one." },
-  { id: "lead", name: "Lead", icon: "people", x: 80, y: 222, text: "Bring a team with you, including the people who'd rather not." },
+  { id: "use", name: "Use", icon: "tools", x: 62, y: 374, text: "Give an agent real work from your job, and check what it gives you back." },
+  { id: "judge", name: "Judge", icon: "eye", x: 190, y: 308, text: "Work out whether an AI idea, tool or price is any good." },
+  { id: "lead", name: "Lead", icon: "people", x: 80, y: 222, text: "Help your team start using AI, including the people who aren't keen." },
   { id: "engineering", name: "Engineering", icon: "code", x: 52, y: 130, text: "Pick this track if your team writes the code." },
   { id: "product", name: "Product", icon: "chart", x: 290, y: 170, end: true, text: "Pick this one if you decide what gets built." },
-  { id: "capstone", name: "Capstones", icon: "flag", x: 140, y: 58, text: "Two bigger exercises that use all of it." },
+  { id: "capstone", name: "Capstones", icon: "flag", x: 140, y: 58, text: "Two bigger projects that use everything you've learned." },
 ];
 const ROADS = [
   "M62 374C160 378 250 356 190 308",
@@ -221,30 +205,30 @@ export async function CourseRoute() {
   );
 }
 
-/* --- U0.2: five patterns, and the line of a spring plan each one breaks */
+/* --- U0.2: five changes, and the line of an April plan each one affects */
 
 const PLAN: { icon: HoloIconName; line: string; value: string; now: string }[] = [
-  { icon: "brain", line: "Model", value: "the best one out there", now: "Best for a few weeks" },
-  { icon: "money", line: "Budget", value: "at today's prices", now: "Prices move, and so does use" },
-  { icon: "lock", line: "Access", value: "sign up and start", now: "May need approval, or vanish" },
-  { icon: "eye", line: "Review", value: "same as always", now: "Agents send far more to check" },
-  { icon: "flag", line: "Rules", value: "worry about it later", now: "Some already apply" },
+  { icon: "brain", line: "Model", value: "use the best one", now: "The best one keeps changing" },
+  { icon: "money", line: "Budget", value: "April's prices", now: "Prices have moved since" },
+  { icon: "lock", line: "Access", value: "sign up and start", now: "You may need approval" },
+  { icon: "eye", line: "Review", value: "same as always", now: "There's more to check" },
+  { icon: "flag", line: "Rules and safety", value: "sort out later", now: "Some rules already apply" },
 ];
 
 export function PlanMarkup() {
   return (
     <HoloSteps
-      title="What each pattern does to a plan from the spring"
+      title="What changed for each line of the plan"
       steps={[
-        { label: "Launches every few weeks", text: "Between September and late October, four labs shipped new top or workhorse models, two of them within an hour of each other. By late December, two of those labs had replaced theirs again. One lab says in its own launch post that benchmark gaps are a weaker guide to real-world differences than they were." },
-        { label: "Cheaper tokens at the workhorse tier", text: "Tokens are the small chunks of text that AI use is billed by. Two labs cut prices on the same day, and one introductory price was set to double after November 30. Cheaper tokens don't always mean a smaller bill, because agents can use a lot more of them. J4 covers this." },
-        { label: "The gated top tier", text: "One lab offers its least restricted model only to verified organizations. Another gave its newest to cyber defenders about two weeks before anyone else. One top release was cancelled after safety testing, and one was suspended for nearly three weeks after a government directive." },
-        { label: "Agents moved into everyday work", text: "GitHub reports that more than 40% of pull requests in September started as an agent's draft, and says the real share is probably higher. At one lab, agents produce so many code changes that the slow part is now the systems that store, build and test them." },
-        { label: "Rules and risk caught up", text: <>The EU pushed its rules for high-risk AI, such as hiring or credit tools, back to December 2027 and August 2028. But the duty to mark AI-generated content has covered generative AI already on the EU market since <b>December 2, 2026</b>. Meanwhile, a coding agent leaked a credential (a digital key) that exposed customer data, and “Excessive Agency”, an agent with more power than its task needs, became a top-three risk for OWASP, a software security nonprofit.</> },
+        { label: "New models keep coming out", text: "In September and October, four labs released new models: Anthropic, OpenAI, Meta and Google. By late December, Anthropic and OpenAI had already replaced some of theirs. So the best model in April probably isn't the best one now, and the one you pick today may not be for long." },
+        { label: "Most prices fell, but not all of them", text: "AI use is billed by the token, a small chunk of text. In September, OpenAI and Anthropic both cut prices on the same day. Google launched a model at a temporary price that was set to double after November 30. Your bill also depends on how much text the assistant reads, so a lower price doesn't always mean a smaller bill." },
+        { label: "Some models aren't open to everyone", text: "Anthropic offers the less restricted version of its top model only to organizations that have been verified. Google gave one new model to security teams about two weeks before other customers. In June, a top Anthropic model was suspended for nearly three weeks after a US government order. OpenAI cancelled a model after safety testing." },
+        { label: "Agents write more, and people have to check it", text: "On GitHub, a site where teams store and review code, 17% of proposed changes started as an agent's draft in March. By September it was more than 40%. In one study of companies using agents, people proposed about a third more changes, and each one took 56% longer to get through review." },
+        { label: "Some rules can't wait", text: <>The EU now requires AI-made content to be marked. For new AI products, that started on August 2, 2026. Products that were already on sale got until <b>December 2, 2026</b>. Its rules for high-risk uses, such as hiring, were pushed back to December 2027 and August 2028. Safety can&apos;t wait either: at one company, a coding agent published a secret key by mistake, and an outsider used it to download saved samples of what customers had typed.</> },
       ]}
     >
       <div className="hz-u0-plan">
-        <p>Our AI plan, spring 2026</p>
+        <p>Our AI plan, April 2026</p>
         <ol>
           {PLAN.map((p, i) => {
             const since = [1, 2, 3, 4, 5].slice(i).join(" ");
@@ -277,7 +261,7 @@ const cell = (i: number) => ({ x: (i % 5) * 22, y: Math.floor(i / 5) * 16 });
 export function LostBooking() {
   const lost = cell(LOST);
   return (
-    <HoloFigure title="Fifty bookings go out. Forty-nine arrive." caption="Nothing on screen says so. The stylist just sees a free slot, until the client walks in.">
+    <HoloFigure title="50 bookings are copied to Outlook, and 49 arrive" caption="Each small box is one booking. Larkspur doesn't show an error when one goes missing. In Outlook, that time just looks free.">
       <svg viewBox="0 0 340 256" className="hz-u0-sync" role="img" aria-label="Two calendars. The Larkspur calendar has 50 bookings. The copies travel to the Outlook calendar, which has 49 and one empty slot. The missing booking drops off on the way.">
         {["Larkspur", "Outlook"].map((name, k) => (
           <g key={name} transform={`translate(${k ? 212 : 8} 34)`} data-tone="cyan">

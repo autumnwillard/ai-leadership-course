@@ -145,7 +145,7 @@ test("every lesson is one link in course order, and modules link to their page",
   expect(Math.min(...heights)).toBeGreaterThanOrEqual(40);
   await expect(mod(page, /^U1/).locator(".m-row-code")).toHaveText(["U1.1", "U1.2", "U1.3", "U1.4", "U1.5", "U1.6"]);
 
-  await mod(page, /^U1/).getByRole("link", { name: /The agent loop, felt/ }).click();
+  await mod(page, /^U1/).getByRole("link", { name: /Watch an agent work/ }).click();
   await expect(page).toHaveURL(new RegExp(`/m/${DONE}$`), NAV);
   await page.goto("/map");
   await mod(page, /^E2/).getByRole("link", { name: /^E2 / }).click();

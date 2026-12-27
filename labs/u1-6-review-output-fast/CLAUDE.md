@@ -1,4 +1,4 @@
-# Lab U1.6: Review output fast
+# Lab U1.6: Check an agent's work in ten minutes
 
 This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
 

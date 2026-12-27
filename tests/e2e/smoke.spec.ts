@@ -83,7 +83,7 @@ test("a lesson can be completed end to end, and progress persists", async ({
   ).toBeVisible();
 
   // Step 2: the agent lab, with a check-back reflection.
-  const lab = page.getByRole("region", { name: "The agent loop, felt" });
+  const lab = page.getByRole("region", { name: "Watch an agent work" });
   await expect(lab).toBeVisible();
   await expect(lab.getByText("Setup · shell")).toBeVisible();
   await expect(lab.getByRole("region", { name: "Setup · shell" })).toContainText(
@@ -133,6 +133,6 @@ test("a lesson can be completed end to end, and progress persists", async ({
   ).toContainText("1/22");
   await page.goto("/labs");
   await expect(
-    page.getByRole("link", { name: /The agent loop, felt.*Done/ }),
+    page.getByRole("link", { name: /Watch an agent work.*Done/ }),
   ).toBeVisible();
 });

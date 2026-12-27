@@ -166,22 +166,22 @@ test("Trap, Compare and setup code render accessibly", async ({ page }) => {
 
   // <Compare> in U1.2.
   await page.goto("/m/u1-agent-craft/02-goal-a-way-to-check-it");
-  const compare = page.getByRole("group", { name: "The same ask, two ways" });
+  const compare = page.getByRole("group", { name: "The same request, two ways" });
   await expect(compare.first()).toBeVisible(NAV);
-  await expect(compare.getByRole("region", { name: "One-line ask" })).toContainText("Summarize the customer feedback");
+  await expect(compare.getByRole("region", { name: "In one sentence" })).toContainText("Summarize the customer feedback");
   await expect(compare.getByRole("region", { name: "With a brief" })).toContainText("Stronger");
-  await expect(compare.getByRole("region", { name: "One-line ask" })).toContainText("Weaker");
+  await expect(compare.getByRole("region", { name: "In one sentence" })).toContainText("Weaker");
   await expectNoAxeViolations(page);
   if (SHOTS) await compare.screenshot({ path: `${SHOTS}/compare.png` });
 
   // <Trap> and code in `setup` in U1.6.
   await page.goto("/m/u1-agent-craft/06-review-output-fast");
-  const lab = page.getByRole("region", { name: "Review output fast", exact: true });
+  const lab = page.getByRole("region", { name: "Check an agent's work in ten minutes", exact: true });
   await expect(lab.first()).toBeVisible(NAV);
   await expect(lab.locator("code", { hasText: "! bash setup.sh" })).toBeVisible();
   const traps = lab.locator("li", { hasText: "Planted trap" });
   await expect(traps).toHaveCount(4);
-  await expect(traps.first()).toContainText('"Verified ✅" with no evidence.');
+  await expect(traps.first()).toContainText("The prices don't all match.");
   await expect(lab.locator("li", { hasText: "A big change that hardly matters." })).not.toContainText("Planted trap");
   await expectNoAxeViolations(page);
   if (SHOTS) await lab.screenshot({ path: `${SHOTS}/trap-setup.png` });

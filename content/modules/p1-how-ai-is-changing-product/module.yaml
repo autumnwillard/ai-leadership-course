@@ -3,7 +3,7 @@ code: P1
 title: "How AI is changing product management"
 block: product
 hours: 0.75
-summary: "What got cheap, what got scarce, who builds now, and whose advice about it deserves your trust."
+summary: "Which parts of the job AI speeds up, who builds things now, and how to tell whose advice to trust."
 objectives:
   - id: p1.shift
     text: "Tell which parts of product work AI makes cheaper and which become the bottleneck, and move your own time accordingly."
@@ -13,8 +13,8 @@ objectives:
     text: "Weigh advice about AI and product work by its evidence, its date and what the author sells."
 lessons:
   - slug: 01-what-got-cheap-what-got-scarce
-    title: "What got cheap, what got scarce"
-    summary: "Output is up and outcomes aren't keeping pace → rework one week of a PM's calendar."
+    title: "What AI speeds up, and what it doesn't"
+    summary: "Your team makes more than ever, but customers aren't noticing. Find out why, and plan a better week."
     minutes: 15
     objectives: [p1.shift]
   - slug: 02-who-builds-now

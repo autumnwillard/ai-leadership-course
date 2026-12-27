@@ -12,19 +12,19 @@ const GROUPS: { id: Recommendation; title: string; blurb: string; icon: IconName
   {
     id: "prioritize",
     title: "Start with these",
-    blurb: "You missed something here while sure, or missed half or more. These will pay off fastest.",
+    blurb: "You were sure about an answer that turned out to be wrong, or you missed at least half the questions about the module.",
     icon: "flag",
   },
   {
     id: "planned",
     title: "Take as planned",
-    blurb: "Mixed results, or right answers you guessed. Work through these in course order.",
+    blurb: "You got some of these wrong, guessed a right answer, or only had one question about the module. Do them in the normal course order.",
     icon: "go",
   },
   {
     id: "skip",
     title: "Suggested skips",
-    blurb: "You got every question on these right without guessing. Skim the lesson titles; if one looks new, open it.",
+    blurb: "You got every question about these right without guessing. Look through the lesson titles, and open any that sound new to you.",
     icon: "skip",
   },
 ];
@@ -73,7 +73,7 @@ export function DiagnosticRecommendation({
           <div className="qz-score-r">
             <p className="qz-lede">
               You handled <b>{correct} of {total}</b> situations the way the course recommends.
-              This doesn&apos;t count toward mastery; it only sets your starting point.
+              This doesn&apos;t change your progress scores. We only use it to suggest where to start.
             </p>
             {firstModule && (
               <p className="qz-start">

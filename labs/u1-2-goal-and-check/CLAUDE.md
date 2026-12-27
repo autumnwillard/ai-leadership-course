@@ -1,4 +1,4 @@
-# Lab U1.2: Goal + a way to check it
+# Lab U1.2: Tell an agent what you want, and how to check it
 
 This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
 

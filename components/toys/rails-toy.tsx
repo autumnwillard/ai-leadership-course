@@ -12,7 +12,7 @@ const ICON: Record<Kind, HoloIconName> = { you: "person", read: "eye", write: "n
 const MOVES: { id: Move; name: string; does: string }[] = [
   { id: "interrupt", name: "Interrupt", does: "Stop it here. Everything so far stays." },
   { id: "rewind", name: "Rewind", does: "Undo its edits and the chat, back to before your last message." },
-  { id: "restart", name: "Start over", does: "New conversation, better prompt. Files stay as they are." },
+  { id: "restart", name: "Start over", does: "Begin a new conversation with a better request. Files stay as they are." },
 ];
 
 export function RailsToy() {
@@ -43,13 +43,13 @@ export function RailsToy() {
 
   return (
     <Toy
-      title="Bring it home"
+      title="Step in at the right time"
       goal={
         <>
-          An agent is working on your release notes. Watch it one step at a time and step in when it goes wrong. <b>Can you bring all three runs home, using the right move at the right moment?</b>
+          An agent is working on your release notes. Let it go one step at a time, and when you see it going wrong, choose how to step in. <b>Can you get good notes out of all three runs, without losing any good work?</b>
         </>
       }
-      note="These runs are made up, but the patterns are real."
+      note="These runs are made up, but real agents make the same kinds of mistakes."
     >
       <Segments
         label="Pick a run"
@@ -119,7 +119,7 @@ export function RailsToy() {
               <div className="toy-rails-end" data-tone={win ? "teal" : "amber"}>
                 <HoloIcon name={win ? "flag" : "warning"} />
                 <p>
-                  <b>{win ? "Home." : end ? (end.verdict === "early" ? "Not yet." : "Not quite.") : "It finished without you."}</b> {end ? why(run, shown, end.move, end.verdict) : run.missed}
+                  <b>{win ? "That worked." : end ? (end.verdict === "early" ? "Not yet." : "Not quite.") : "It finished without you."}</b> {end ? why(run, shown, end.move, end.verdict) : run.missed}
                 </p>
               </div>
             )}
@@ -128,7 +128,7 @@ export function RailsToy() {
       </div>
       {won.length === RUNS.length && (
         <p className="toy-win">
-          <b>All three home.</b> Nothing bad had landed, so you interrupted. A bad edit had landed, so you rewound. You&apos;d corrected it twice, so you started over.
+          <b>You got all three.</b> In run 1, the agent hadn&apos;t made a bad edit yet, so interrupting was enough. In run 2 it had, so you rewound to undo it. In run 3 you&apos;d already corrected it twice, so you started over with a clearer request.
         </p>
       )}
     </Toy>

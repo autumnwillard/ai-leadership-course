@@ -99,7 +99,7 @@ test("completing a lesson unlocks its cards; reviewing them by keyboard updates 
 
   // Complete lesson 6, missing one check with "Sure" (the confident-wrong path).
   await page.goto(LESSON);
-  const check = page.locator("fieldset", { hasText: "Which reply gets you evidence fastest?" });
+  const check = page.locator("fieldset", { hasText: "You haven't seen what it checked. What do you reply?" });
   await expect(check).toBeVisible(NAV);
   await check.getByText("Are you sure?", { exact: true }).click();
   await check.getByText("Sure", { exact: true }).click();

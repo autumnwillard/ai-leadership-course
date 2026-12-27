@@ -8,73 +8,78 @@ const SLOTS = ["9:00", "10:30", "1:00", "3:30"];
 const RIGGED = 2; // the booking that fails to reach Outlook
 
 const PEOPLE = [
-  { name: "Priya", role: "Product manager", ask: "Every idea sounds good in a meeting. Bring me what customers actually said." },
-  { name: "Marcus", role: "Engineering manager", ask: "The Outlook fix is close. I need updates I can paste into a channel without editing them." },
-  { name: "Gwen", role: "VP of Product", ask: "The board asks me for numbers. Please make sure they're right before I say them." },
-  { name: "Jordan", role: "Sales", ask: "I've got a big customer asking when this gets fixed. What can I promise?" },
-  { name: "Sam", role: "Support", ask: "I answer the tickets. If something changes and nobody tells me, I find out from a customer." },
+  { name: "Priya", role: "Product manager", job: "decides what the team works on next.", ask: "If we fix this first, the new setup screens have to wait. How many customers does the bug really affect?" },
+  { name: "Marcus", role: "Engineering manager", job: "leads the engineers who are fixing the bug.", ask: "Send me a short update every Friday. I want to see whether fewer bookings are going missing than last week." },
+  { name: "Gwen", role: "VP of Product", job: "is in charge of the whole product, and reports to the board.", ask: "I repeat the numbers you give me to the board. Please check them before you send them." },
+  { name: "Jordan", role: "Sales", job: "sells Larkspur to new customers.", ask: "A big customer is asking when this will be fixed. What can I promise them?" },
+  { name: "Sam", role: "Support", job: "helps customers when something goes wrong.", ask: "Customers write to me about this bug. If something changes, tell me first, so I don't hear it from them." },
 ];
 
-/** U0.4: the made-up company in two minutes. Book an appointment, hit the bug, meet the people it matters to. */
+/** U0.4: book an appointment in the made-up company's product and hit its bug. */
 export function LarkspurToy() {
   const [booked, setBooked] = useState<string[]>([]);
+  const failed = booked.length >= RIGGED ? booked[RIGGED - 1] : null;
+
+  return (
+    <Toy title="Try the product" goal={<>These are the salon&apos;s free times on Tuesday. <b>Book two of them, one at a time,</b> and see whether each one shows up in both calendars.</>}>
+      <div className="toy-slots" role="group" aria-label="Open times on Tuesday">
+        {SLOTS.map((s) => (
+          <button key={s} type="button" aria-pressed={booked.includes(s)} onClick={() => setBooked((b) => (b.includes(s) ? b : [...b, s]))}>
+            {s}
+          </button>
+        ))}
+      </div>
+      <div className="toy-cols">
+        {["Larkspur", "Outlook"].map((cal) => (
+          <div className="toy-col" key={cal}>
+            <h4>{cal} calendar</h4>
+            <ul className="toy-cal">
+              {booked.map((s) => {
+                const bad = cal === "Outlook" && s === failed;
+                return (
+                  <li key={s} className={bad ? "is-bad" : ""}>
+                    {bad ? <CircleX aria-hidden /> : <CircleCheck aria-hidden />}
+                    <span>{s} {bad ? "is missing" : "haircut"}</span>
+                  </li>
+                );
+              })}
+              {!booked.length && <li className="is-empty">Nothing yet</li>}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p className="toy-say" role="status">
+        {failed
+          ? `The ${failed} never reached Outlook. The client thinks it's booked, but the stylist sees that time as free.`
+          : booked.length
+            ? "That one is in both calendars. Now book another."
+            : ""}
+      </p>
+    </Toy>
+  );
+}
+
+/** U0.4: the five people who ask for things in later lessons, and what each needs because of the bug. */
+export function LarkspurPeople() {
   const [met, setMet] = useState<string[]>([]);
   const [now, setNow] = useState<string | null>(null);
-  const failed = booked.length >= RIGGED ? booked[RIGGED - 1] : null;
   const person = PEOPLE.find((p) => p.name === now);
 
   return (
-    <>
-      <Toy title="Try the product" goal={<>You&apos;re a client booking a haircut. The salon takes bookings in Larkspur, which should copy each one to the stylist&apos;s Outlook calendar. <b>Pick a couple of times and watch both calendars.</b></>}>
-        <div className="toy-slots" role="group" aria-label="Open times on Tuesday">
-          {SLOTS.map((s) => (
-            <button key={s} type="button" aria-pressed={booked.includes(s)} onClick={() => setBooked((b) => (b.includes(s) ? b : [...b, s]))}>
-              {s}
-            </button>
-          ))}
-        </div>
-        <div className="toy-cols">
-          {["Larkspur", "Outlook"].map((cal) => (
-            <div className="toy-col" key={cal}>
-              <h4>{cal} calendar</h4>
-              <ul className="toy-cal">
-                {booked.map((s) => {
-                  const bad = cal === "Outlook" && s === failed;
-                  return (
-                    <li key={s} className={bad ? "is-bad" : ""}>
-                      {bad ? <CircleX aria-hidden /> : <CircleCheck aria-hidden />}
-                      <span>{s} {bad ? "didn't arrive" : "haircut"}</span>
-                    </li>
-                  );
-                })}
-                {!booked.length && <li className="is-empty">Nothing yet</li>}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <p className="toy-say" role="status">
-          {failed
-            ? `The ${failed} never reached Outlook, so the stylist thinks they're free then. You'll be hearing about this bug a lot.`
-            : booked.length
-              ? "So far so good. Book one more."
-              : ""}
-        </p>
-      </Toy>
-      <Toy title="Meet the people" goal="Each of them wants something different from the same bug. Say hello.">
-        <div className="toy-people" role="group" aria-label="People at Larkspur">
-          {PEOPLE.map((p) => (
-            <button key={p.name} type="button" aria-pressed={now === p.name} onClick={() => { setNow(p.name); setMet((m) => (m.includes(p.name) ? m : [...m, p.name])); }}>
-              <i aria-hidden>{p.name[0]}</i>
-              <b>{p.name}</b>
-              <small>{p.role}</small>
-            </button>
-          ))}
-        </div>
-        <p className="toy-say" role="status">
-          {person ? <><b>{person.name}:</b> “{person.ask}”</> : ""}
-        </p>
-        <p className="toy-note num">{met.length} of {PEOPLE.length} met</p>
-      </Toy>
-    </>
+    <Toy title="Meet the people" goal="Choose each person to see what they do and what they'd ask you for.">
+      <div className="toy-people" role="group" aria-label="People at Larkspur">
+        {PEOPLE.map((p) => (
+          <button key={p.name} type="button" aria-pressed={now === p.name} onClick={() => { setNow(p.name); setMet((m) => (m.includes(p.name) ? m : [...m, p.name])); }}>
+            <i aria-hidden>{p.name[0]}</i>
+            <b>{p.name}</b>
+            <small>{p.role}</small>
+          </button>
+        ))}
+      </div>
+      <p className="toy-say" role="status">
+        {person ? <><b>{person.name}</b> {person.job} “{person.ask}”</> : ""}
+      </p>
+      <p className="toy-note num">{met.length} of {PEOPLE.length} met</p>
+    </Toy>
   );
 }

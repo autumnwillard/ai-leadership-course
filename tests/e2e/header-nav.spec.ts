@@ -107,8 +107,8 @@ test("breadcrumbs name the route, and Back and Esc go one level up", async ({ pa
   await setup(page);
   await page.goto("/m/u1-agent-craft/01-the-agent-loop-felt");
   const crumbs = page.getByRole("navigation", { name: "Breadcrumb" });
-  await expect(crumbs.getByRole("listitem")).toHaveText(["Starboard", "Missions", "U1 Agent craft", "U1.1 The agent loop, felt"], NAV);
-  await expect(crumbs.locator('[aria-current="page"]')).toHaveText("U1.1 The agent loop, felt");
+  await expect(crumbs.getByRole("listitem")).toHaveText(["Starboard", "Missions", "U1 Agent craft", "U1.1 Watch an agent work"], NAV);
+  await expect(crumbs.locator('[aria-current="page"]')).toHaveText("U1.1 Watch an agent work");
 
   await page.getByRole("link", { name: "Back to U1 Agent craft" }).click();
   await expect(page).toHaveURL(/\/m\/u1-agent-craft$/, NAV);

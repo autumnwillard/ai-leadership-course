@@ -1,4 +1,4 @@
-# Lab U1.5: Off the rails
+# Lab U1.5: Step in when an agent goes wrong
 
 This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
 

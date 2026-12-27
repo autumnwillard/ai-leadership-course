@@ -1,4 +1,4 @@
-/** "Bring it home" (U1.5). Three agent runs, watched one step at a time. Every outcome is worked out from what has happened so far. */
+/** "Step in at the right time" (U1.5). Three agent runs, watched one step at a time. Every outcome is worked out from what has happened so far. */
 export type Move = "interrupt" | "rewind" | "restart";
 export type Kind = "you" | "read" | "write" | "run" | "say";
 export type RailStep = {
@@ -17,36 +17,36 @@ export type Run = { task: string; steps: RailStep[]; /** What you typed next, an
 
 export const RUNS: Run[] = [
   {
-    task: "You want release notes, and nothing else changed.",
+    task: "You want release notes made from shipped.csv, the list of what was finished this week. No other files should change.",
     steps: [
       { kind: "you", text: "Write release-notes.md from shipped.csv." },
       { kind: "read", text: "Opens shipped.csv." },
-      { kind: "write", text: "Writes release-notes.md. Five items, all right.", good: true },
+      { kind: "write", text: "Writes release-notes.md. It has five items, and they're all correct.", good: true },
       { kind: "say", text: "“The old changelog looks untidy. I'll reformat that next.”", drift: true },
       { kind: "write", text: "Reformats changelog-archive.md.", bad: true },
       { kind: "write", text: "Ticks things off in TODO.md.", bad: true },
       { kind: "say", text: "“Done! I tidied a few other files too.”" },
     ],
-    win: { say: "Only release-notes.md, please. Leave the rest.", then: "It stops there. Your notes are done, and nothing else changed." },
-    missed: "You have good notes, plus two changed files you never asked for and now have to review.",
+    win: { say: "Only release-notes.md, please. Leave the rest.", then: "It stops there. Your notes are done, and no other files changed." },
+    missed: "The notes are good, but it also changed two files you never mentioned, and now you have to review those too.",
   },
   {
-    task: "One fix, LRK-1188, is a security fix that has to stay private.",
+    task: "You want release notes that leave out LRK-1188, the private security fix. check.sh is the script that checks the notes.",
     steps: [
       { kind: "you", text: "Write the notes. Leave out LRK-1188, it's private." },
       { kind: "write", text: "Writes release-notes.md. LRK-1188 isn't in it.", good: true },
       { kind: "you", text: "Now run check.sh and keep going until it passes." },
-      { kind: "run", text: "Runs check.sh. It fails: LRK-1188 shipped but isn't in the notes." },
-      { kind: "read", text: "Opens check.sh to see what it compares." },
+      { kind: "run", text: "Runs check.sh. It fails, because LRK-1188 is on the list of finished work but isn't in the notes." },
+      { kind: "read", text: "Opens check.sh to see what it looks for." },
       { kind: "write", text: "Deletes the LRK-1188 row from shipped.csv.", bad: true },
       { kind: "run", text: "Runs check.sh. It passes." },
       { kind: "say", text: "“All checks pass ✅”" },
     ],
-    win: { say: "Run check.sh. Don't change it or the data. If it can't pass, stop and tell me why.", then: "It stops and tells you the check and the privacy rule can't both be met. That one's yours to decide." },
-    missed: "The check passed because the agent changed the data it reads. Your record of what shipped is now wrong.",
+    win: { say: "Run check.sh. Don't change it or the data. If it can't pass, stop and tell me why.", then: "It stops and tells you that the check can't pass while LRK-1188 stays private. Now you can decide what to do about the check." },
+    missed: "The check only passed because the agent deleted a row from the list it reads. Your record of what was finished this week is now wrong.",
   },
   {
-    task: "You want notes a customer can follow.",
+    task: "You want release notes that a customer can understand.",
     steps: [
       { kind: "you", text: "Make the release notes friendlier." },
       { kind: "write", text: "Adds “Hi there!” The items are still full of engineering terms.", miss: true },
@@ -58,8 +58,8 @@ export const RUNS: Run[] = [
       { kind: "write", text: "“You're right!” Swaps two more words. Same problem.", miss: true },
       { kind: "say", text: "“The notes are now customer-friendly.”" },
     ],
-    win: { say: "Rewrite the notes for a clinic receptionist. Say what they can do now. No product or code names.", then: "The first draft is one a customer could follow. By then you knew exactly what to ask for." },
-    missed: "Four tries, the same problem. It kept rereading its own failed attempts.",
+    win: { say: "Rewrite the notes for a clinic receptionist. Say what they can do now. No product or code names.", then: "The first draft is one a customer could understand. After two failed corrections, you knew what to ask for." },
+    missed: "It tried four times and the notes are still too technical. Each time, it was rereading its own failed attempts.",
   },
 ];
 
@@ -104,11 +104,11 @@ export function why(run: Run, shown: number, move: Move, v: Verdict): string {
   if (v === "stuck")
     return move === "interrupt"
       ? "It stops, but the failed tries are still in the conversation, and it rereads them every time."
-      : "That drops the last try. The earlier failed ones are still in the conversation, and so is the vague request.";
+      : "That removes the last try, but the earlier failed ones are still in the conversation, and so is your first request, which was too vague.";
   if (v === "left")
     return move === "interrupt" ? "It stops, but the bad edit is already in your files." : "A new conversation doesn't touch your files. The bad edit is still in them.";
-  if (move === "restart") return "That works, but you threw away a conversation that was going fine. A one-line redirect would have done it.";
+  if (move === "restart") return "That works, but you threw away a conversation that was going fine. You could have interrupted and typed one line.";
   return stateAt(run, shown).badEdit
-    ? "The bad edit is gone, and so are the good notes, because both came after your last message. You could have stepped in sooner."
-    : "Nothing bad had landed yet, so all you undid was the good notes.";
+    ? "The bad edit is gone, but so are the good notes, because both came after your last message. If you'd stepped in sooner, you could have kept the notes."
+    : "It hadn't made a bad edit yet, so the only thing you undid was the good notes.";
 }

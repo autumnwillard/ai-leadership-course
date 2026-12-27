@@ -10,15 +10,11 @@
 .hz-stage > .hz-u0-chat { max-width: 30rem; }
 .hz-stage > .hz-u0-sync { max-width: 28rem; }
 
-.hz-u0-side { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-family: var(--font-display); font-weight: 700; font-size: 0.875rem; }
-.hz-u0-side span { color: var(--t); }
-.hz-u0-wall { position: relative; }
-.hz-u0-wall svg:not(.hz-i) { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.hz-u0-wall > svg path { vector-effect: non-scaling-stroke; }
-.hz-u0-wall ul { position: relative; display: grid; grid-auto-rows: 1fr; justify-items: center; }
-.hz-u0-wall li { display: flex; align-items: center; gap: 0.75rem; width: 74%; margin: 0.5rem 0; padding: 0.5rem 0.75rem; border: 1px solid var(--t); background: rgb(6 18 31 / 0.9); }
-.hz-u0-wall li svg { width: 2rem; height: 2rem; }
-.hz-u0-wall b { display: block; font-size: 0.9375rem; color: var(--t); }
+.hz-u0-asks { display: grid; gap: 0.75rem; max-width: 34rem; margin: 0 auto; }
+.hz-u0-asks li { display: flex; align-items: flex-start; gap: 0.875rem; padding: 0.75rem 0.875rem; border: 1px solid var(--t); background: rgb(6 18 31 / 0.9); }
+.hz-u0-asks svg { flex: none; width: 2rem; height: 2rem; }
+.hz-u0-asks :is(span, b) { display: block; }
+.hz-u0-asks b { color: var(--t); }
 
 .hz-u0-route { display: grid; gap: 1.25rem; align-items: center; }
 .hz-u0-route svg { width: 100%; max-width: 26rem; margin: 0 auto; }

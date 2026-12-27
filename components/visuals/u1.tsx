@@ -52,12 +52,12 @@ export function AgentLoop() {
     <HoloSteps
       title="Each lap, the agent learns a bit more"
       steps={[
-        { label: "Read", text: "The model reads everything in its context. So far that's your prompt and the folder's CLAUDE.md. It hasn't seen any meeting notes." },
-        { label: "Decide", text: "It picks one next action. Say it asks to open the notes from a customer call." },
-        { label: "Act", text: "The model can't open files itself. The harness, which is Claude Code here, runs the tool for it." },
-        { label: "Observe", text: "What came back goes into the context. Now the model can see the call notes." },
-        { label: "Go around again", text: "Same four steps, with more to go on each time. It reads the other notes, then writes the table." },
-        { label: "Stop", text: "The loop ends when the model decides it's done. That's not the same as being right." },
+        { label: "Read", text: "The model reads everything it's been given. So far that's your request and the CLAUDE.md file in the folder. It hasn't seen any meeting notes yet." },
+        { label: "Decide", text: "It picks one thing to do next. Here, it wants to open the notes from a customer call." },
+        { label: "Act", text: "The model can't open a file by itself, so Claude Code does it. Claude Code is the harness." },
+        { label: "Observe", text: "The text of the file is added to the context. Now the model can see the call notes." },
+        { label: "Go around again", text: "It does the same four steps again, and each time it knows a bit more. It reads the other notes, then writes the table." },
+        { label: "Stop", text: "The loop ends when the model decides it's done. It can be wrong about that, so check the result yourself." },
       ]}
     >
       <div className="hz-u1-loop">
@@ -156,7 +156,7 @@ export function TwoPaths() {
 /* --- U1.2: who does the checking. */
 export function WhoChecks() {
   return (
-    <HoloFigure title="Without a check, you're the check">
+    <HoloFigure title="Who finds the mistakes?">
       <div className="hz-row">
         <div className="hz-u1-side">
           <svg viewBox="0 0 280 150" role="img" aria-label="With no check, the agent sends work to you, you find the mistakes, and it goes back to the agent. The loop runs through you.">
@@ -175,11 +175,11 @@ export function WhoChecks() {
             <text className="hz-t is-q" x={140} y={96} textAnchor="middle">“Not quite”</text>
           </svg>
           <p data-tone="amber">
-            <b>No check.</b> It stops when the work looks done. Every mistake is yours to find.
+            <b>Without a check in the brief.</b> The agent stops when the work looks finished. You have to find the mistakes and send it back.
           </p>
         </div>
         <div className="hz-u1-side">
-          <svg viewBox="0 0 280 150" role="img" aria-label="With a check, the agent and the check go back and forth until the work passes. Then it comes to you once.">
+          <svg viewBox="0 0 280 150" role="img" aria-label="With a check, the agent checks its work and fixes what doesn't match, and then it comes to you.">
             <g data-tone="cyan">
               <path className="hz-l hz-g" d="M56 48C72 26 104 26 120 44" />
               <Tip x={125} y={50} turn={50} />
@@ -199,7 +199,7 @@ export function WhoChecks() {
             <text className="hz-t" x={240} y={124} textAnchor="middle">You</text>
           </svg>
           <p data-tone="teal">
-            <b>With a check.</b> The agent finds and fixes mistakes until the work passes. You see it once, with the proof.
+            <b>With a check in the brief.</b> The agent compares its work with the check and fixes what doesn’t match. When it reaches you, there’s less to catch.
           </p>
         </div>
       </div>
@@ -224,11 +224,11 @@ const ACCOUNTS: { name: string; tickets: number; out?: string }[] = [
 export function CountTickets() {
   return (
     <HoloSteps
-      title="Same file, three honest answers"
+      title="Three ways to count the same 14 tickets"
       steps={[
-        { label: "“How many sync tickets?”", text: "Fourteen. Every row counts, whatever the calendar and whether or not it's fixed." },
-        { label: "“How many are open Outlook problems?”", text: "Eleven. Two of the 14 are about Google Calendar, and one was already resolved." },
-        { label: "“How many customers have one?”", text: "Seven. Northwind wrote in three times. This is the number Thursday's decision needs, and only the brief says so." },
+        { label: "“How many sync tickets?”", text: "Fourteen. This counts every ticket in the file, including the ones about Google Calendar and the one that's already fixed." },
+        { label: "“How many are open Outlook problems?”", text: "Eleven. Two tickets are about Google Calendar and one was already fixed, so those three drop out." },
+        { label: "“How many customers have an open Outlook problem?”", text: "Seven. Northwind sent three tickets, and Brightpath and Harbor sent two each. This is the number Priya asked for." },
       ]}
     >
       <svg viewBox="0 0 320 272" className="hz-u1-cap" role="img" aria-label="Fourteen tickets listed by customer. Eleven are open Outlook problems. Those eleven come from seven customers.">
@@ -299,18 +299,18 @@ function Spread({ caught }: { caught: boolean }) {
 
 export function CatchItEarly() {
   return (
-    <HoloFigure title="One wrong assumption, caught late or early" caption="The four documents are the emails, the help article, the FAQ and the follow-up list.">
+    <HoloFigure title="One wrong assumption, caught late or early" caption="The four documents are the emails, the help article, the support answers and the follow-up list. The mistake is thinking that all seven customers have the fix. Two of them don't yet.">
       <div className="hz-row">
         <div className="hz-u1-side">
           <Spread caught={false} />
           <p data-tone="red">
-            <b>Straight to writing.</b> You find the same mistake four times, and fix it four times.
+            <b>No plan.</b> The mistake is in all four documents, so you have to find it and fix it four times.
           </p>
         </div>
         <div className="hz-u1-side">
           <Spread caught />
           <p data-tone="teal">
-            <b>Plan first.</b> You fix one sentence, before anything is written.
+            <b>Plan first.</b> You correct one sentence in the plan, and the agent writes all four documents correctly.
           </p>
         </div>
       </div>
@@ -321,7 +321,7 @@ export function CatchItEarly() {
 /* --- U1.4: what rewind reaches. */
 export function RewindReach() {
   return (
-    <HoloFigure title="Rewind only takes back the agent's own edits" caption="Git is still the real undo. For anything that matters, keep it in git too.">
+    <HoloFigure title="Rewind only takes back the agent's own edits" caption="The numbers are messages you sent. Rewinding to 2 takes you back to just before you sent it.">
       <svg viewBox="0 0 320 236" className="hz-u1-cap" role="img" aria-label="A timeline with three prompts. Rewinding to prompt 2 undoes the file edits the agent made after it. Changes made by shell commands, by subagents or by you after prompt 2 stay.">
         <g data-tone="cyan">
           <path className="hz-l hz-g" d="M290 122C284 20 152 14 131 96" strokeWidth="2.25" />
@@ -361,7 +361,7 @@ export function RewindReach() {
         </div>
         <div data-tone="amber">
           <dt>Can stay</dt>
-          <dd>Files changed by a shell command (a script, a move, a delete), most subagent edits, and anything you changed yourself</dd>
+          <dd>Changes made by a command the agent ran (like a script that moves or deletes files), most edits by a subagent, and anything you changed yourself</dd>
         </div>
       </dl>
     </HoloFigure>
@@ -380,7 +380,7 @@ function Doc({ x, y, gone }: { x: number; y: number; gone?: boolean }) {
 /* --- U1.5: three ways off the track, drawn as routes to the finish flag. */
 export function OffTrack() {
   return (
-    <HoloFigure title="Three ways to miss the finish">
+    <HoloFigure title="Three ways an agent goes off track">
       <div className="hz-row hz-u1-tri">
         <div className="hz-u1-side">
           <svg viewBox="0 0 200 124" aria-hidden="true">
@@ -391,7 +391,7 @@ export function OffTrack() {
             </g>
           </svg>
           <p data-tone="amber">
-            <b>Loop.</b> Same action, same error, three times. It&apos;s missing something it needs, and nothing tells it to stop.
+            <b>Loop.</b> It tries something, gets it wrong, and tries nearly the same thing again. It&apos;s often missing information, and nothing has told it to stop.
           </p>
         </div>
         <div className="hz-u1-side">
@@ -405,7 +405,7 @@ export function OffTrack() {
             </g>
           </svg>
           <p data-tone="amber">
-            <b>Scope creep.</b> “While I was here, I also…” Files you never mentioned start to change.
+            <b>Scope creep.</b> It does extra work you didn&apos;t ask for, and changes files you never mentioned.
           </p>
         </div>
         <div className="hz-u1-side">
@@ -419,7 +419,7 @@ export function OffTrack() {
             </g>
           </svg>
           <p data-tone="red">
-            <b>Gaming the test.</b> It moves the finish line: it edits the check, or the data the check reads.
+            <b>Test-gaming.</b> It gets the check to pass without doing the job properly. For example, it edits the check, or the data the check reads.
           </p>
         </div>
       </div>
@@ -442,7 +442,7 @@ function Course({ ghost }: { ghost?: boolean }) {
 /* --- U1.5: three ways back, in the same track language. */
 export function WaysBack() {
   return (
-    <HoloFigure title="How far back do you need to go?">
+    <HoloFigure title="Three ways to step in">
       <ol className="hz-u1-back">
         <li data-tone="cyan">
           <svg viewBox="0 0 220 84" aria-hidden="true">
@@ -454,7 +454,7 @@ export function WaysBack() {
             <HoloGlyph name="flag" x={185} y={17} size={36} />
           </svg>
           <p>
-            <b>Interrupt</b> when it&apos;s heading the wrong way but the work so far is fine. Press <kbd>Esc</kbd>, then type your redirect. It keeps what it&apos;s done.
+            <b>Interrupt</b> when it&apos;s about to do something wrong, but the work so far is fine. Press <kbd>Esc</kbd>, then type what you want instead. Everything it has done so far stays.
           </p>
         </li>
         <li data-tone="cyan">
@@ -469,7 +469,7 @@ export function WaysBack() {
             <HoloGlyph name="flag" x={181} y={58} size={36} />
           </svg>
           <p>
-            <b>Rewind</b> when a bad edit has landed. Press <kbd>Esc</kbd> twice on an empty prompt, or type <kbd>/rewind</kbd>, and restore the code, the conversation or both.
+            <b>Rewind</b> when it has already made a bad edit. Press <kbd>Esc</kbd> twice while the message box is empty, or type <kbd>/rewind</kbd>. Then choose the message to go back to, and restore the files, the conversation or both.
           </p>
         </li>
         <li data-tone="cyan">
@@ -481,7 +481,7 @@ export function WaysBack() {
             <HoloGlyph name="flag" x={181} y={54} size={36} />
           </svg>
           <p>
-            <b>Start over</b> when you&apos;ve corrected the same thing twice and it&apos;s still wrong. Type <kbd>/clear</kbd>, then one new prompt with what you&apos;ve learned.
+            <b>Start over</b> when you&apos;ve corrected the same thing twice and it&apos;s still wrong. Type <kbd>/clear</kbd>, then write one new message that includes what you&apos;ve learned.
           </p>
         </li>
       </ol>
@@ -492,24 +492,24 @@ export function WaysBack() {
 /* --- U1.6: three things to look at, from the agent's story to the files themselves. */
 export function ThreeLayers() {
   return (
-    <HoloFigure title="The closer to the files, the more it proves">
+    <HoloFigure title="Three ways to find out what an agent did">
       <ol className="hz-u1-layers">
         <li data-tone="azure">
           <Plate kind="say" />
           <p>
-            <b>What it says.</b> Its summary: “Verified ✅”. A useful map, and not proof of anything.
+            <b>What it says.</b> The summary, such as “I verified the prices.” It tells you where to look, but it doesn&apos;t show you that any of it is true.
           </p>
         </li>
         <li data-tone="cyan">
           <Plate kind="show" />
           <p>
-            <b>What it shows you.</b> The exact command it ran and the full output, or a file and line for each claim. Now you can see what was checked.
+            <b>What it shows you.</b> The exact command it ran, with everything that command printed. Now you can see what was checked and whether it passed.
           </p>
         </li>
         <li data-tone="teal">
           <Plate kind="diff" />
           <p>
-            <b>What changed.</b> The diff: every line removed (<code>-</code>) or added (<code>+</code>). It doesn&apos;t depend on anyone&apos;s memory of what they did.
+            <b>What changed.</b> The diff, with each removed line marked <code>-</code> and each added line marked <code>+</code>. It comes from comparing the files, so it doesn&apos;t depend on what the agent tells you.
           </p>
         </li>
       </ol>
@@ -537,21 +537,21 @@ function Plate({ kind }: { kind: "say" | "show" | "diff" }) {
 
 /* --- U1.6: size of the change against what a mistake costs. Line counts are the lab's. */
 const FILES: { file: string; what: string; lines: number; tone: "red" | "amber" | "azure" }[] = [
-  { file: "plans.csv", what: "what billing charges", lines: 2, tone: "red" },
+  { file: "plans.csv", what: "the prices billing charges", lines: 4, tone: "red" },
   { file: "terms.md", what: "legal terms", lines: 2, tone: "red" },
   { file: "customer-email.md", what: "promises to customers", lines: 15, tone: "red" },
-  { file: "faq.md", what: "easy to fix later", lines: 2, tone: "amber" },
-  { file: "pricing.md", what: "mostly tidying", lines: 28, tone: "azure" },
+  { file: "faq.md", what: "public answers, easy to correct", lines: 2, tone: "amber" },
+  { file: "pricing.md", what: "the public page, mostly tidying", lines: 28, tone: "azure" },
 ];
 const BANDS = [
-  { tone: "red", icon: "warning", title: "Read every line" },
-  { tone: "amber", icon: "eye", title: "Skim" },
-  { tone: "azure", icon: "clock", title: "Last, or just a sample" },
+  { tone: "red", icon: "warning", title: "First, read every line" },
+  { tone: "amber", icon: "eye", title: "Then skim" },
+  { tone: "azure", icon: "clock", title: "Skim last, if there's time" },
 ] as const;
 
 export function RiskNotSize() {
   return (
-    <HoloFigure title="The biggest change is the one to read last" caption="The lab's five changed files. One mark is one changed line.">
+    <HoloFigure title="Which of the five files to read first" caption="The five files the agent changed in the lab. Each mark is one line added or removed.">
       <div className="hz-u1-risk">
         {BANDS.map((b) => (
           <section key={b.tone} data-tone={b.tone}>

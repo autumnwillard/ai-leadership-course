@@ -9,7 +9,7 @@ import "./next-word.css";
 
 const VERDICT: Record<Verdict, { label: string; Icon: typeof CircleX; say: string }> = {
   true: { label: "True", Icon: CircleCheck, say: "That one's true. Write another, and see if you can end up somewhere false." },
-  false: { label: "False", Icon: CircleX, say: "It reads perfectly well, and it's false. The capital is Canberra. Nothing on the way told you it had gone wrong." },
+  false: { label: "False", Icon: CircleX, say: "It reads well, but it's wrong. The capital is Canberra. Notice that nothing warned you along the way." },
   opinion: { label: "Opinion", Icon: CircleHelp, say: "That's more of an opinion. Write another, and see if you can end up somewhere false." },
 };
 
@@ -44,10 +44,10 @@ export function NextWordToy() {
       title="What comes next?"
       goal={
         <>
-          You&apos;re the AI, and you write one small piece at a time. The bars show how likely each piece is to come next. <b>Finish the sentence a few times. Can you get one that sounds right and isn&apos;t?</b>
+          You&apos;re the AI. <b>Finish the sentence a few times, and see if you can write one that sounds fine but is wrong.</b>
         </>
       }
-      note="The numbers are invented, and this is a tiny model with a few choices. A real one weighs up a huge number of pieces at every step, and would find this question easy."
+      note="We made up the numbers and kept the choices short. A real AI has thousands of options for every word, and it would almost certainly get this question right."
     >
       <p className="nw-line">
         {PROMPT}{" "}

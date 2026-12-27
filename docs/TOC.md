@@ -18,17 +18,17 @@
 
 ### U0. Start here (0.6 h)
 1. **What AI is, and what this course is for.** The basics with no background assumed: how today's AI works, chat vs. agent, what it's good and bad at, and where the course takes you.
-2. **What changed in the last 6 months.** A skimmable timeline of models, agents, adoption and regulation.
-3. **Diagnostic.** 12 "what would you do?" scenarios. It recommends modules to skip.
-4. **Your first day at Larkspur.** Try the made-up company's product, hit its bug and meet the people. Five minutes.
+2. **Does your AI plan still hold?** What changed in the last six months, line by line in a real plan, then a timeline of models, agents, adoption and regulation.
+3. **Find out where to start.** The diagnostic: 12 "what would you do?" scenarios. It recommends modules to skip.
+4. **Meet Larkspur, the company in the examples.** Try the made-up company's product, hit its bug and meet the people. Five minutes.
 
 ### U1. Agent craft (2.0 h)
-1. 🧪 [T] **The agent loop, felt.** A first real run, then the picture of what happened (context window, tools, non-determinism), drawn on your own session.
-2. 🧪 [T] **Goal + a way to check it.** The same task delegated with and without a brief, and the "restate the brief back to me" trick.
-3. 🧪 [T] **Context that persists.** Sort notes between a prompt, `CLAUDE.md` and a skill, then `CLAUDE.md` as "rules I'm tired of repeating," with outputs compared with and without it.
-4. 🧪 [T] **Plan first, then execute.** Break the work down, approve the plan, use checkpoints.
-5. 🧪 [T] **Off the rails.** Spot loops, scope creep and test-gaming, then interrupt, rewind or restart.
-6. 🧪 [T] **Review output fast.** Demand evidence, read diffs rather than narration, spot-check by risk.
+1. 🧪 [T] **Watch an agent work.** A first real run, then the picture of what happened (context window, tools, non-determinism), drawn on your own session.
+2. 🧪 [T] **Tell an agent what you want, and how to check it.** The same task delegated with and without a brief, and the "restate the brief back to me" trick.
+3. 🧪 [T] **Stop repeating yourself to an agent.** Sort notes between a prompt, `CLAUDE.md` and a skill, then `CLAUDE.md` as "rules I'm tired of repeating," with outputs compared with and without it.
+4. 🧪 [T] **Check the plan before the work starts.** Break the work down, approve the plan, use checkpoints.
+5. 🧪 [T] **Step in when an agent goes wrong.** Spot loops, scope creep and test-gaming, then interrupt, rewind or restart.
+6. 🧪 [T] **Check an agent's work in ten minutes.** Demand evidence, read diffs rather than narration, spot-check by risk.
 
 ### U2. Your work with agents (2 h)
 1. 🧪 [T] **Research and synthesis.** Tickets, NPS comments and transcripts → catch the fabricated quote.
@@ -138,7 +138,7 @@
 Two different uses of AI, kept apart on purpose: P2 is AI in the team's *own process*, and P5 is AI in the *product customers use*.
 
 ### P1. How AI is changing product management (0.75 h)
-1. **What got cheap, what got scarce.** Output is up and outcomes aren't keeping pace → rework one week of a PM's calendar.
+1. **What AI speeds up, and what it doesn't.** Output is up and outcomes aren't keeping pace → rework one week of a PM's calendar.
 2. **Who builds now?** PMs who ship changes with agents → set the lanes before someone needs them.
 3. **Whose advice to trust.** Vet voices on AI and product by evidence, date and conflicts of interest.
 

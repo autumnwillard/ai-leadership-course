@@ -1,4 +1,4 @@
-# Lab U1.1: The agent loop, felt
+# Lab U1.1: Watch an agent work
 
 This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
 

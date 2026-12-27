@@ -3,217 +3,217 @@
 # source "diagnostic" and never count toward mastery. lib/diagnostic.ts turns them into
 # recommendations: every module needs at least two questions informing it before it can be a skip.
 title: "Diagnostic"
-intro: "Twelve situations from across the course. Pick what you'd actually do, and say how sure you are: a right answer marked Guess won't count toward a skip. You'll see the reasoning after each one, and the results suggest where to start and what to skip."
+intro: "Read each situation, choose what you'd really do, and say how sure you are. After each answer you'll see which choice we'd make and why. Your suggestions come at the end."
 questions:
   # --- Use ------------------------------------------------------------------
   - id: u0.d.synthesis-brief
     informs: [u1-agent-craft, u2-your-work-with-agents, p2-ai-in-your-product-process, p4-specs-agents-can-execute]
     type: single
-    scenario: "You have 40 customer interview transcripts and a roadmap review on Thursday. You want an agent to pull out the main themes."
-    prompt: "Which brief gives you a result you can trust fastest?"
+    scenario: "You're a product manager, and your team has interviewed 40 customers. On Thursday you have to tell a planning meeting what those customers need most, so the team can decide what to build. You don't have time to read all 40 interviews, so you're going to ask an agent to find the main themes."
+    prompt: "Which request gets you a result you can safely use on Thursday?"
     options:
       - text: "Summarize the key themes from these interviews."
-        why: "No way to check the result. You'll get fluent themes and no idea which ones the transcripts support."
-      - text: "You're a senior UX researcher with ten years of experience. Read every interview closely and find the most important insights for the roadmap."
-        why: "A role sets tone, not a standard for done. It still doesn't say what to hand back or how you'll check it."
-      - text: "List the top themes. For each, give how many interviews mention it and two exact quotes with the file name. Then list any theme you couldn't support with a quote."
+        why: "You'd get a list that reads well, but you couldn't tell which themes customers really talked about."
+      - text: "You're a senior UX researcher with ten years of experience. Read every interview closely from start to finish and find the most important insights for our roadmap."
+        why: "Giving the agent a role can change how it writes. It still doesn't know what you want back, and you still have no way to check it."
+      - text: "List the main themes. For each, count the interviews that mention it and copy two exact quotes with file names. List any theme you can't back up with a quote."
         correct: true
-        why: "A goal, a check you can run (search for the quotes), and a place for the gaps instead of a guess."
+        why: "You can search for the quotes to check they're real, and you can see which themes the agent wasn't able to back up."
       - text: "Use the strongest, most expensive model (the frontier tier) and summarize the interviews carefully."
-        why: "A stronger tier guesses better, but it's still guessing what you need. The fix is in the brief."
-    explain: "A good brief says what done looks like and how you'll check it. Asking for sources and for what it couldn't support turns silent guesses into things you can review in minutes."
+        why: "A stronger model may write a better summary, but you still couldn't tell which parts to trust."
+    explain: "A good request says what you want back and how you'll check it. Here, asking for quotes and file names means you can check the main themes in a few minutes, without reading all 40 interviews."
 
   - id: u0.d.off-the-rails
     informs: [u1-agent-craft, u3-scaling-yourself]
     type: rank
-    scenario: "Ninety minutes into a session, the agent keeps bringing back an approach you rejected an hour ago. The conversation is long and full of dead ends."
+    scenario: "You've spent 90 minutes working with an agent on your team's plan for next quarter. An hour ago it suggested hiring a contractor, and you said no because there's no budget. It keeps putting the contractor back in. By now the conversation is very long and full of ideas you tried and dropped. You need to finish the plan, so you have to get the agent back on track."
     prompt: "Rank these moves from best to worst."
     items:
       - text: "Start a fresh session with a short brief: the goal, what you've learned, and what not to try"
-        why: "Best. A clean context plus your notes beats a long thread full of noise."
+        why: "This is the best one. The agent sees only what matters now, and none of the ideas you dropped."
       - text: "Rewind the conversation to the last point where things were going well, and give clearer instructions from there"
-        why: "Good when that point is recent. It drops the dead ends but keeps some of the history."
+        why: "This works well if that point was recent. The dropped ideas after it are gone, but anything from before it is still there."
       - text: "Send one more message telling it, firmly, not to use that approach"
-        why: "You've probably tried this already. One more line in a crowded context tends to lose out."
+        why: "You've already said no once. Another message is one more line in a very long conversation, so the agent can lose track of it again."
       - text: "Let it keep going and sort it out at the end"
-        why: "Worst. It keeps building on a rejected idea, and untangling that costs more than restarting."
-    explain: "When a session degrades, the cheapest fix is usually a restart with a better brief. You're scored on what you put first and last."
+        why: "This is the worst one. The agent builds the rest of the plan around an idea you've rejected, and you'll have to take it all apart later."
+    explain: "An agent works from everything in the conversation so far, including the ideas you turned down. When a session keeps going wrong, it's usually quicker to start again with a short, clear brief than to keep correcting it."
 
   - id: u0.d.overnight
     informs: [u3-scaling-yourself, j5-risk-and-governance]
     type: multi
-    scenario: "You want an agent to work through a backlog of small documentation fixes overnight, with nobody watching."
-    prompt: "Which of these should be in place before you leave it running? Select all that apply."
+    scenario: "You manage the team that looks after your product's help pages. There's a long list of small fixes to make, like typos and broken links, and nobody has had time to do them. You want an agent to work through the list overnight. Nobody will be watching it, so you have to set it up safely before you go home."
+    prompt: "Which of these should be in place before you leave it running?"
     options:
       - text: "A clear finish condition, so it knows when to stop"
         correct: true
-        why: "Without one, an unattended run either stops early or keeps going and widens the scope."
+        why: "Without one, it may stop too early, or carry on and change things that weren't on the list."
       - text: "Permissions limited to the docs folder, with no ability to publish its changes (push or deploy)"
         correct: true
-        why: "Giving it only the access it needs limits the damage of a bad run, or of a planted instruction in something it reads."
+        why: "If it makes a mistake, or something it reads tricks it into doing something else, it can only affect the help pages, and customers won't see it."
       - text: "A spending or usage cap"
         correct: true
-        why: "A loop at 2 a.m. can burn a month's budget. A cap turns that into a stopped run."
+        why: "An agent can get stuck and repeat the same step for hours, and you pay for each one. A cap stops it."
       - text: "Full permissions, so it doesn't get stuck waiting for approval"
-        why: "That's how an overnight run does something you can't undo. Narrow the task instead."
+        why: "Then it could do something you can't undo while you're asleep. If you're worried it'll get stuck, give it a smaller job."
       - text: "A plan to review what it changed in the morning, using the diff (the line-by-line record of changes)"
         correct: true
-        why: "Unattended doesn't mean unreviewed. The morning review is part of the deal."
-    explain: "Before you leave an agent alone, agree on four things: a goal and finish condition, tight permissions, a budget, and a review in the morning. Start with small jobs, and give it more freedom as it proves reliable."
+        why: "Nobody was watching, so this is your chance to catch mistakes before customers see the pages."
+    explain: "Before you leave an agent alone, decide when it should stop, what it's allowed to touch, how much it can spend, and who will check the work. Start with small jobs, and give it bigger ones once those keep going well."
 
   - id: u0.d.inbox-agent
     informs: [u2-your-work-with-agents, j5-risk-and-governance, e3-review-quality-and-security]
     type: single
-    scenario: "A teammate connects an agent to the support inbox. It reads incoming customer emails, can look up accounts in the CRM (the customer database), and can send replies on its own."
+    scenario: "You manage a support team. One of your team has connected an agent to the inbox where customers send their questions. It reads each email, can look up any account in the customer database, and sends the reply itself. You're responsible for keeping customers' information safe, so you have to decide whether the setup is all right."
     prompt: "What's the biggest risk in this setup?"
     options:
-      - text: "The replies might sound robotic or off-brand, which would hurt satisfaction scores"
-        why: "A quality issue you'd catch in review. It's not what can go badly wrong here."
+      - text: "The replies might sound robotic or not like your company, which would hurt satisfaction scores"
+        why: "That could happen, but you'd notice it and could fix it. Something much worse can go wrong here."
       - text: "An email with hidden instructions could get the agent to send customer data to an outsider"
         correct: true
-        why: "It reads untrusted content, can reach private data, and can send messages out. That combination is what makes prompt injection (hiding instructions in something an AI reads) dangerous."
-      - text: "The CRM lookups will be slow"
-        why: "Possibly, but it's a cost and speed problem, not a safety one."
-      - text: "The agent will use a model that's too weak or too expensive (the wrong tier)"
-        why: "Tier affects quality and cost. No tier makes this setup safe."
-    explain: "Untrusted input, access to private data, and a way to send things out: with all three, anyone who can email you can try to steer the agent. Take away any one of the three, for example by requiring approval before anything is sent."
+        why: "Anyone can write to that inbox. The agent might follow instructions in an email as if they came from you, and it's able to look up private data and send it out. This is called prompt injection."
+      - text: "Looking up accounts in the database will be slow"
+        why: "It might be, but a slow reply doesn't put anybody's information at risk."
+      - text: "The agent will use a model that's too weak or too expensive for the job"
+        why: "The model affects how good the replies are and what they cost. Even the best one doesn't make this setup safe."
+    explain: "The agent reads messages from strangers, can see private data, and can send things out. Any two of those are much less dangerous than all three together. So remove one: for example, have a person approve each reply before it's sent."
 
   # --- Judge ----------------------------------------------------------------
   - id: u0.d.agent-bill
     informs: [j1-concepts-that-drive-decisions, j4-cost-and-impact, e1-piloting-coding-agents]
     type: single
-    scenario: "Your team's coding-agent bill has tripled in two months. Finance asks what you're going to do about it."
-    prompt: "What's your first move?"
+    scenario: "You manage an engineering team, and your engineers use AI agents to help write code. The company pays for how much the agents are used. Your team's bill is now three times what it was two months ago, and Finance asks what you're going to do about it."
+    prompt: "What do you do first?"
     options:
-      - text: "Cut licenses for the lightest users until the bill is back to where it was two months ago"
-        why: "You lose the usage that's paying off along with the waste, and you still don't know which is which."
-      - text: "Find which kinds of work cost the most per task, then set a default model and budget caps"
+      - text: "Take the agents away from the people who use them least until the bill is back to where it was"
+        why: "The people who use them least probably aren't causing the bill, and you still wouldn't know what is."
+      - text: "Find out which kinds of work cost the most per task, then set a default model and spending caps"
         correct: true
-        why: "Cost per task shows where the money goes. Defaults and caps fix the common case without banning the useful one."
-      - text: "Move everyone to the top tier, since stronger models finish tasks in fewer tries and retries cost money"
-        why: "Sometimes true for hard tasks, but as a blanket rule it usually raises the bill."
+        why: "Now you know where the money goes. A cheaper default covers the everyday work, and people can still use a stronger model when they need one."
+      - text: "Move everyone to the strongest models, since they finish tasks in fewer tries and retries cost money"
+        why: "That can be true for a hard task. For everyday work it usually makes the bill bigger."
       - text: "Ask the vendor for a discount, and hold off on any other changes until they answer"
-        why: "Worth doing eventually, but it doesn't tell you whether the spending is worth it."
-    explain: "Agent bills grow with tasks and retries, not seats. Measure cost per task, set sensible defaults for tier and effort, cap budgets, and save the top tier for work that needs it."
+        why: "A discount is worth asking for, but it doesn't tell you what you're paying for or whether it's worth it."
+    explain: "The bill grows with how much work the agents do and how often they have to retry, so counting users won't explain it. Find out what each kind of task costs. Then you can tell Finance what the money buys and where you'll cut."
 
   - id: u0.d.vendor-demo
     informs: [j2-tools-vendors-and-hype, e1-piloting-coding-agents]
     type: single
-    scenario: "A vendor demo shows their agent resolving support tickets end to end. The slide says it 'resolves 80% of tickets autonomously.'"
-    prompt: "What's the most useful thing to ask?"
+    scenario: "You manage a support team, and you're deciding whether to buy an AI agent that answers customers' requests, called tickets. In the demo, it handles several tickets from start to finish. A slide says it 'resolves 80% of tickets autonomously', which means without a person helping. If you buy it, your team will have to deal with whatever it gets wrong."
+    prompt: "What's the most useful thing to ask the seller?"
     options:
       - text: "Which model is it built on, and how does that model score on public benchmarks?"
-        why: "Interesting, but it tells you little about how it will do on your tickets."
+        why: "Those tests don't use your customers' questions, so the scores tell you little about how it would do with them."
       - text: "Can we run it on 50 of our own past tickets, and see the failures and what 'resolved' means?"
         correct: true
-        why: "Your data, their failure cases, and the definition behind the number: that's the claim you'll actually live with."
-      - text: "How many customers run it in production today, and how fast is that number growing?"
-        why: "Popularity isn't evidence it works for your mix of tickets."
+        why: "You'd see how it does with your customers, what it gets wrong, and whether a 'resolved' ticket means the customer was really helped."
+      - text: "How many customers use it every day at the moment, and how fast is that number growing?"
+        why: "Their customers may get very different questions from yours, so it could work for them and not for you."
       - text: "Is the 80% figure accurate?"
-        why: "They'll say yes. Ask for something you can check instead."
-    explain: "Demos show the happy path. Test claims on your own cases, ask to see failures, and pin down the definition behind any headline number."
+        why: "They'll say yes, and you won't know any more than you did before."
+    explain: "The seller chose the tickets in the demo, so you only saw ones that work. Try it on your own tickets, look at the ones it gets wrong, and ask how they counted before you rely on their number."
 
   - id: u0.d.fine-tune
     informs: [j1-concepts-that-drive-decisions, j3-should-this-be-ai-judging-proposals, p5-shipping-ai-features]
     type: single
-    scenario: "Your team proposes fine-tuning a model (training it further) on the help-center articles so the support assistant 'knows the product.' The articles change every week."
-    prompt: "What do you ask for instead, or first?"
+    scenario: "You're the product manager for an AI assistant that answers customers' questions about your product. Your team wants to train its AI model further on your help articles, so that the assistant 'knows the product'. That's called fine-tuning. The articles change every week. The team needs your approval before it starts."
+    prompt: "What do you tell the team?"
     options:
-      - text: "Approve it. Fine-tuning is the most thorough option, and the assistant won't need to look anything up"
-        why: "Thorough isn't the point. A fine-tuned model is a snapshot, and these articles change weekly."
-      - text: "Look up the relevant articles at answer time, and give them to the model"
+      - text: "Go ahead. Fine-tuning is the most thorough option, and the assistant won't need to look anything up"
+        why: "The model would learn the articles as they are today. They change next week, and then it would give customers old answers."
+      - text: "First, have the assistant look up the right articles each time it answers a question"
         correct: true
-        why: "Knowledge that changes belongs in context the model is given, which you can update and check. Fine-tuning is for behavior and style."
-      - text: "Use the frontier tier with no articles, since the strongest models already know most public products well"
-        why: "It doesn't know your product's current details, and it will fill gaps confidently."
-      - text: "Wait for a model with a larger context window, so every article fits into every request"
-        why: "The context windows are already large. The question is what you put in them."
-    explain: "Start with the simplest thing that works. First give the model better information, then have it look up the right articles, then let it use other tools. Fine-tuning comes last, and it's rarely right for facts that change."
+        why: "When somebody updates an article, the assistant uses the new version straight away. You can also see which article an answer came from."
+      - text: "Use the strongest model with no articles, since those already know most public products well"
+        why: "It won't know what changed in your product last week, and it may make something up that sounds right."
+      - text: "Wait for a model that can read more at once, so every article fits into every request"
+        why: "Models can already read a lot at once. What helps is giving them the right articles for the question."
+    explain: "Start with the simplest thing that could work, which is giving the model the information it needs for each question. Fine-tuning is better for changing how a model behaves or writes. It's rarely the right choice for facts that keep changing."
 
   - id: u0.d.ten-x
     informs: [j2-tools-vendors-and-hype, j4-cost-and-impact, l1-leading-adoption]
     type: single
-    scenario: "Your CEO forwards a post: a company says it ships ten times more code since adopting agents. 'Why aren't we seeing this? Let's set a target for AI-assisted pull requests (PRs, or proposed code changes) per engineer.'"
+    scenario: "You manage an engineering team that uses AI agents. Your CEO sends you a post from a company that says it ships ten times more code since it started using them, and asks why your team isn't seeing that. The CEO suggests a target for how many code changes, called pull requests or PRs, each engineer makes with AI. You get to respond before anything is decided."
     prompt: "What's your best response?"
     options:
       - text: "Agree to the PR target. It's easy to measure"
-        why: "Easy to measure and easy to game. PR counts rise whether or not customers get anything better."
+        why: "It's also easy to meet without helping anyone. People can split their work into more, smaller PRs and customers get nothing extra."
       - text: "Say the post is hype: careful studies found developers were slower with AI tools, so the gains aren't real"
-        why: "The evidence is mixed, not empty, and the best-known 'slower' study has been called out of date by its own authors. Dismissing the gains costs you credibility."
+        why: "The best-known study that found this has since been marked out of date by its own authors, and other results are mixed. You can't say that nobody gains anything."
       - text: "Propose tracking outcomes, such as time to ship and bugs that reach customers"
         correct: true
-        why: "Outcomes with a baseline show whether anything improved. Output counts alone reward volume."
+        why: "If you compare these with how things were before, you can see whether agents are helping the team and its customers."
       - text: "Ask the team to use agents more until the numbers go up"
-        why: "Usage isn't impact. You'd get activity, not answers."
-    explain: "Productivity claims range widely and depend on what's measured. Measure outcomes against a baseline, keep output counts as context, and be plain about what's known."
+        why: "You'd learn that people used them more. You still wouldn't know whether it helped."
+    explain: "'Ten times more code' doesn't say whether customers got anything better. So measure what you care about, compare it with before, and tell the CEO what you know and what you don't know yet."
 
   # --- Lead -----------------------------------------------------------------
   - id: u0.d.uneven-adoption
     informs: [l1-leading-adoption, e2-team-workflows-that-work]
     type: single
-    scenario: "Three months into an agent rollout, half your team gets great results and the other half has quietly given up."
+    scenario: "Three months ago, the team you manage started using AI agents. Half of the team now gets great results with them. The other half tried them, didn't get much out of it, and quietly stopped. It's your job to help the whole team work well, so you have to decide what to do about the people who stopped."
     prompt: "What's the best next move?"
     options:
       - text: "Set a minimum weekly usage for everyone, and go over the numbers in one-on-ones"
-        why: "Mandates get usage, not skill, and the people who gave up will do the minimum."
+        why: "The people who stopped would use an agent just enough to meet the number. They still wouldn't know how to get good results."
       - text: "Book a full-day vendor training with hands-on exercises for the people who stopped"
-        why: "Generic training rarely fixes problems specific to your codebase and your work."
+        why: "A general course probably won't cover the problems they had with your team's own work."
       - text: "Have the strong users walk the others through real sessions"
         correct: true
-        why: "Peers showing real work spreads skill, and shared setup makes the good way the default for everyone."
+        why: "They can see how a colleague does the same kind of work, and copy the instructions and setup that work for your team."
       - text: "Leave it. Adoption is a personal choice, and people will come round"
-        why: "Half the team missing out is a team problem, and usually a fixable one."
-    explain: "Adoption spreads through peers and shared setup, not mandates. Make the good way the easy way: keep the team's rules and how-tos in the shared repo, where everyone's agent reads them."
+        why: "They tried it and it didn't work for them, so waiting is unlikely to change their minds. You can probably fix what went wrong."
+    explain: "People learn this most easily from a colleague who does the same work. Once you know what works, save the instructions and setup where the whole team's agents can use them, so nobody has to work it out alone."
 
   # --- Engineering --------------------------------------------------------
   - id: u0.d.pr-flood
     informs: [e2-team-workflows-that-work, e3-review-quality-and-security]
     type: single
-    scenario: "Since agents arrived, pull requests (proposed code changes that a colleague reviews) have tripled. Senior engineers spend most of their week reviewing, and the queue keeps growing."
+    scenario: "You manage an engineering team. Before a code change reaches customers, another engineer has to read it and approve it. Each proposed change is called a pull request, or PR. Since the team started using agents, there are three times as many PRs. Your senior engineers spend most of their week reading them, and the queue is still growing. You need to get it moving without letting serious mistakes through."
     prompt: "What do you change first?"
     options:
       - text: "Require two senior reviewers on every PR, so nothing risky slips through"
-        why: "That doubles the load on the bottleneck."
+        why: "Your senior engineers are already the ones who can't keep up. This gives them twice as much to read."
       - text: "Ban agent-written PRs until review catches up"
-        why: "You lose the throughput and the problem comes back the day you lift it."
+        why: "The queue would shrink, but so would the amount you get done. When you lift the ban, the same thing happens again."
       - text: "Sort PRs by risk, and turn repeated review comments into automatic checks"
         correct: true
-        why: "Low-risk changes move fast, high-risk ones get real attention, and repeated feedback stops needing a human."
+        why: "A fixed typo can go through quickly, so there's time to read a change to payments properly. And nobody has to keep writing the same comment."
       - text: "Have a second agent review and approve every PR automatically, so people are out of the queue"
-        why: "Agent review helps, but approving everything, whatever the risk, just passes the problems on to customers."
-    explain: "When output goes up, review is the new bottleneck. Spend human attention by risk, and turn repeated review comments into checks that run automatically."
+        why: "An agent can help with reviewing. But if no person looks at the risky changes, a serious mistake can go straight to customers."
+    explain: "Agents write code faster, but people still need time to read it. So have them spend that time on the changes that could do real harm, and let automatic checks catch the mistakes that come up again and again."
 
   # --- Product --------------------------------------------------------------
   - id: u0.d.prototype-escaped
     informs: [p3-prototyping-to-learn, p5-shipping-ai-features, j3-should-this-be-ai-judging-proposals]
     type: single
-    scenario: "Your afternoon prototype of an AI 'draft a reply' feature wowed a customer in a sales demo. Sales wants to promise it for next month."
+    scenario: "You're a product manager. In one afternoon you made a prototype, a quick working version, of a feature that uses AI to draft replies to customers' messages. A salesperson showed it to a customer in a demo, and the customer loved it. Now Sales wants to promise it for next month, and asks you to agree, because you decide what goes into the product."
     prompt: "What do you say?"
     options:
       - text: "Yes. The prototype already works"
-        why: "It worked on the demo cases. You don't know how it does on real messages, or how it fails."
+        why: "It worked on the messages in the demo. You don't know yet what it does with other ones, or how it goes wrong."
       - text: "No. A prototype should never turn into something customers use"
-        why: "Too absolute. Some do, after the work that makes them safe to rely on."
+        why: "Some prototypes do become real features. They need more work and testing first."
       - text: "Not yet: first define a good draft, and test it on real messages"
         correct: true
-        why: "A clear definition of good, a test on real cases, and a deliberate choice about how much it does alone are what turn a demo into a feature."
+        why: "Then you'll know how often the drafts are good enough and what goes wrong, and you can decide whether to promise it."
       - text: "Yes, as long as engineering hardens it first with error handling, logging and retries"
-        why: "Error handling doesn't tell you whether the drafts are good."
-    explain: "A prototype answers 'is this worth building?' Before you promise it, define good, test on real cases, and pick the autonomy level on purpose."
+        why: "That stops the feature from crashing. It could still write bad replies."
+    explain: "The demo showed that a customer wants this. It didn't show that the drafts are good enough to rely on. Find that out first, and decide whether a person has to approve each draft before it's sent. Then you can give Sales a date."
 
   - id: u0.d.prototype-or-write
     informs: [p3-prototyping-to-learn, p4-specs-agents-can-execute]
     type: single
-    scenario: "You have an idea for a bulk-edit flow. The design review is Thursday, and you're not sure customers will understand it."
-    prompt: "What's the best use of an afternoon with an agent?"
+    scenario: "You're a product manager for a booking app. Customers have to change appointments one at a time, and you have an idea for a screen where they could change many at once. You're not sure they'll understand how to use it. On Thursday, you and the designers decide whether to go ahead. You have one free afternoon before then, and an agent to help you."
+    prompt: "What's the best way to use the afternoon?"
     options:
       - text: "Write a detailed six-page spec"
-        why: "Thorough, but it won't tell you whether customers understand the flow."
+        why: "A spec describes exactly what to build. It won't tell you whether customers understand the idea."
       - text: "Build a rough clickable prototype, marked throwaway, and show it to three customers before Thursday"
         correct: true
-        why: "The open question is comprehension. A rough prototype in front of customers answers it fastest."
+        why: "You can watch customers try it and see where they get confused. Marking it as throwaway stops anyone from mistaking it for the finished thing."
       - text: "Have the agent build it production-ready in the real codebase, so it can ship if the review goes well"
-        why: "That's a lot of work to commit before you know the idea holds up."
+        why: "You'd spend the time finishing something customers may not understand, and you still wouldn't have asked them."
       - text: "Ask the agent for a market analysis of bulk editing"
-        why: "It might be interesting, but it won't answer whether your customers get your flow."
-    explain: "Match the artifact to the question. Use a prototype when the question is 'will people get it?', and a spec with acceptance checks when the question is 'what exactly should be built?'"
+        why: "That might tell you what other products do. It won't tell you whether your customers understand your screen."
+    explain: "Start with the question you need to answer. If it's 'will people understand this?', let some of them try a rough version. If it's 'what exactly should we build?', write a spec that says how you'll know it works."

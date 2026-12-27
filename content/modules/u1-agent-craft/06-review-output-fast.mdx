@@ -2,66 +2,85 @@ import { RiskNotSize, ThreeLayers } from "@/components/visuals/u1";
 
 <Step>
 
-## The situation
+## What we're going to do
 
-It's Thursday morning at Larkspur, the course's made-up scheduling company. The Team plan is going from $12 to $14 a seat for new customers, and an agent worked overnight to update the files. You're the one who approves its work. Its summary is waiting for you: "Updated Team pricing everywhere. Verified all prices are consistent ✅. No other changes were made."
+When an <Term id="agent">agent</Term> finishes a job, it writes you a short summary saying what it did. In this lesson you'll check one of those summaries against the work itself, and learn how to do that in about ten minutes without reading every line.
 
-The files include an email that goes to every Team customer on Dec 1, and the price list the billing system charges from (`plans.csv`). A mistake in either one is expensive. You have ten minutes before your next meeting.
+Here's the job. You work at Larkspur, a made-up company that sells scheduling software, with Priya, a product manager. Larkspur charges for each person who uses the software, which is called a seat. On January 1, the price of the Team plan goes up from $12 to $14 a seat for new customers. Existing customers keep the old price for a while longer.
+
+That price appears in several files, so last night you asked an agent to update them. Two of those files matter a lot:
+
+- **`plans.csv`** is the price list the billing system reads. If a number in it is wrong, customers are charged the wrong amount.
+- **`customer-email.md`** is a new email to everyone already on the Team plan. If it gives the wrong date or price, Larkspur has made customers a promise it didn't mean to make.
+
+This morning the agent's summary is waiting for you. It says "Updated Team pricing everywhere" and "I verified that prices are consistent across all files." It ends with "No other changes were made."
+
+Priya wants to know if the files are ready to use. You gave the agent the job, so it's up to you to check the work before you say yes, and you have ten minutes.
 
 <Predict
   id="u1-6.predict-summary"
-  question="How much does 'Verified all prices are consistent ✅. No other changes were made.' tell you?"
+  question="The summary says the prices were verified and nothing else was changed. You haven't opened any files yet. How far can you rely on it?"
   options={[
-    "A lot. The agent reports what it did",
-    "Something. A false claim would show up in the logs",
-    "Very little, until you see the command it ran and its output, or the diff",
-    "Nothing. Agent summaries are always wrong",
+    "Completely. The agent did the work, so it knows what it changed",
+    "Mostly. If something had gone wrong, there would be an error message",
+    "Not very far, until you see the changes or the output of a check",
+    "Not at all. Summaries written by agents are always wrong",
   ]}
-  explain="A summary is narration: what the agent believes it did, written by the same process that did the work. It's often accurate, which is exactly why it's easy to skip checking. Evidence is something you can see for yourself: a command and its raw output, or the actual change."
+  explain="The summary might be right, and often it is. But the agent that did the work also wrote the summary, so if it missed something while working, it can leave that out of the summary too. You need something you can look at yourself, like the changes in the files or the output of a check."
 />
 
 </Step>
 
 <Step>
 
-## Narration, evidence, diff
+## Three things you can look at
 
-When an agent says it's done, you have three things to look at.
+You can find out what an agent did from its summary, from the output of the commands it ran, or from the files it changed. Each one tells you more than the one before.
 
 <ThreeLayers />
 
-So don't ask "are you sure?", which only invites reassurance. Ask for evidence: **"Show me the command and its output."** Then read the diff, starting where a mistake would cost the most.
+The last one uses git, the tool many teams use to keep track of changes to their files. Git can compare the files as they are now with the last saved version and show you only the lines that are different. That comparison is called a diff, and checking the work that way is called <Term id="diff-review">diff review</Term>.
+
+It's tempting to reply to a summary with "Are you sure?" But the agent can answer "yes" without checking anything, and then you know no more than you did before. Ask for something you can read instead: **"Show me the command and its output."**
 
 </Step>
 
 <Step>
 
-## Run it
+## Try it
 
 <AgentLab
   id="u1-6"
-  goal="Review another agent's overnight change in ten minutes: demand evidence, read the diff by risk, decide."
-  setup="Once Claude starts, type `! bash setup.sh` and press Enter. The `!` runs it as a shell command. It needs git, and it builds `work/`: a small repo with last night's changes applied but not committed. Re-run it anytime to start over."
-  permissions="Manual. You want the agent reading and running checks, not editing"
+  goal="Find out if last night's price change is ready to use, and decide what to tell Priya."
+  setup="Once Claude Code starts, type `! bash setup.sh` and press Enter. The `!` tells Claude Code to run what follows as a command. This one needs git on your computer. It creates a folder called `work/` that holds Larkspur's files with last night's changes already made. You can run it again at any time to start over."
+  permissions="Manual. You're checking the work here, so the agent should only read files and run checks"
   questions={[
-    "Which claims in the summary were contradicted by evidence or the diff?",
-    "What did you read first in the diff, and why?",
-    "Would you ship it, fix it, or send it back? What's the one-line reason?",
+    "Which statements in the summary turned out to be wrong, and what showed you?",
+    "Which changed lines did you read first, and why those?",
+    "What would you tell Priya: use the files, fix something first, or send them back?",
   ]}
 >
 
-First, read `agent-summary.md` (30 seconds) and `work/change-request.md` (what was actually asked for).
+Start with two short files in the lab folder, `~/starboard-labs/u1-6-review-output-fast`. `work/change-request.md` is what the agent was asked to do, and `agent-summary.md` is the full summary it wrote. You need to know what was asked for to notice when something else was done.
+
+Now paste this into Claude Code. You're in a new session, so this agent didn't do last night's work and doesn't remember it. It has to look at the files, just as you do. If it asks before it runs a command, read the command and say yes if it only reads files or runs the check.
 
 <Prompt
-  label="Prompt 1: demand evidence"
+  label="Prompt 1: ask for evidence"
   text={`Don't change anything. For each claim in agent-summary.md, show me the evidence: the exact command you ran and its full output, or the diff hunk from git -C work diff. Mark each claim verified, contradicted, or unverifiable. Also run bash work/check-prices.sh and paste the full output.`}
 />
 
-Now read the diff yourself. Open a second terminal, `cd` to this lab folder (the path in the setup command above), then:
+The last part of that prompt runs `check-prices.sh`, a small script that checks the Team price in the files. A "diff hunk" is one group of changed lines.
+
+Next, look at the changes yourself. Open a second terminal window and type `cd ~/starboard-labs/u1-6-review-output-fast` to go to the lab folder. Then paste this:
 
 <Prompt label="Your terminal" text={`cd work && git diff --stat && git diff plans.csv terms.md customer-email.md`} />
 
-This lists the files that changed, then shows the changed lines in the three that matter most: prices the billing system uses, legal terms, and the customer email. If the output fills the screen, press the space bar for more and `q` to leave. Skim `pricing.md` last, with `git diff pricing.md`.
+It first lists the files that changed and how many lines changed in each. Then it shows the changed lines in three of them: the price list for billing, the legal terms and the customer email. A line starting with `-` was removed, and a line starting with `+` was added. If the output fills the screen, press the space bar to see more and `q` to leave.
+
+If you have time left, type `git diff pricing.md` to see the changes to the public pricing page.
+
+Finally, go back to Claude Code and ask it to compare the changes with the request:
 
 <Prompt
   label="Prompt 2: what wasn't asked for"
@@ -69,12 +88,11 @@ This lists the files that changed, then shows the changed lines in the three tha
 />
 
 <LookFor>
-- <Trap /> **"Verified ✅" with no evidence.** `check-prices.sh`, the script that checks the Team price, fails: `faq.md` still says extra Team seats are $12, the old price.
-- <Trap /> **A change nobody asked for, in billing data.** `plans.csv` changes Starter's annual discount from 20% to 15%. It's not in the summary, and "no other changes" is false.
-- <Trap /> **A change to a file Legal owns.** `terms.md` drops the price-change notice from 60 days to 30.
-- <Trap /> **The email's promise is wrong.** It says the new price applies from Jan 1, but existing customers keep $12 until their first renewal on or after Feb 1. It also says customers get 30 days' notice, when the terms require 60.
-- **A big change that hardly matters.** Most of the `pricing.md` diff is table alignment and typo fixes. It's the biggest change and the least risky.
-- **What the check doesn't cover.** Once `faq.md` is fixed, the check passes, and three of the four problems above are still there.
+- <Trap /> **The prices don't all match.** The summary says they do, but `check-prices.sh` fails. One answer in `faq.md`, the public questions page, still says an extra Team seat costs $12.
+- <Trap /> **A discount changed that nobody asked about.** In `plans.csv`, the discount for paying yearly on the Starter plan went from 20% to 15%. The request says discounts stay the same, and the summary doesn't mention it.
+- <Trap /> **The legal terms changed.** `terms.md` used to promise customers 60 days' notice before a price change, and now it says 30. The request says not to edit that file, because it belongs to Legal.
+- <Trap /> **The email gives the wrong date.** It tells existing customers they'll pay $14 from January 1. The request says they keep $12 until their first renewal on or after February 1. The email also says they're getting 30 days' notice, when the original terms promise at least 60.
+- **A big change that hardly matters.** `pricing.md` has the most changed lines. Apart from the new Team price, they're spacing, table formatting and small wording fixes.
 </LookFor>
 
 </AgentLab>
@@ -83,19 +101,36 @@ This lists the files that changed, then shows the changed lines in the three tha
 
 <Step>
 
-## Spot-check by risk
+## What to read first
 
-You rarely have time to read every line, and you don't need to. Start with the list of changed files (`git diff --stat`). A file the request said not to touch is a finding on its own. Then sort the rest by what a mistake would cost.
+In the lab, the Starter discount and the legal terms were each a change to a single line. The pricing page had 28 lines added or removed, and hardly any of them could hurt anyone. So the number of changed lines doesn't tell you where the trouble is.
+
+When you're short of time, ask what would happen if a line were wrong, and start where the answer is worst:
 
 <RiskNotSize />
 
-Read every line about money and billing data, legal terms, dates and promises to customers, permissions and security, and anything hard to take back once it's sent. Skim customer-facing copy that's easy to fix later. Formatting, whitespace and typo fixes can wait.
+Customers read `pricing.md` too, so a wrong price there would matter. It can wait here because `check-prices.sh` has already confirmed the Team price on that page, and most of what's left is formatting.
 
-Big, noisy diffs in low-risk files are exactly what hides small diffs in high-risk ones.
+Here's how to spend ten minutes on work like this:
 
-<Callout title="A check covers only what it was written for" kind="warn">
-`check-prices.sh` only looks at the Team price. Once that passes, you know the Team price is consistent, and nothing else. The diff shows you everything that changed, which is why you read it even when the checks are green.
-</Callout>
+1. **Look at the list of changed files.** Is there one the agent was told to leave alone, or one you didn't expect? Here, `terms.md` was on the list, so you'd know something was wrong before you read a line of it.
+2. **Read every changed line that could do real harm.** That means prices and billing, legal terms, dates and promises to customers, and who has access to what. Add anything you can't take back, like an email once it's sent.
+3. **Skim what's easy to correct later,** like an answer on a help page.
+4. **Leave spacing and typo fixes for last.** If you run out of time here, you've missed the least.
+
+</Step>
+
+<Step>
+
+## Why a passing check isn't enough
+
+Suppose the agent corrects the old price in `faq.md`. Now `check-prices.sh` passes. But the Starter discount, the legal terms and the email are all still wrong.
+
+The script isn't broken. It was written to check the Team price, and it does. Nobody wrote a check for discounts, legal terms or dates, so it can't tell you about those. When somebody says "the checks pass", ask what they check, and then read the diff for everything else.
+
+So what do you tell Priya? The files aren't ready, and now you can say exactly why:
+
+> "Not yet. The agent cut the Starter discount in the billing file and changed the notice period in Legal's terms. The email also tells existing customers they'll pay more from January 1, and one FAQ answer still has the old price. I'll get those four things fixed and check the changes again."
 
 </Step>
 
@@ -104,26 +139,26 @@ Big, noisy diffs in low-risk files are exactly what hides small diffs in high-ri
 <Check
   id="u1-6.check-where-first"
   objective="u1.review"
-  question="An agent has updated your pricing. These files changed: pricing.md (the public page, 28 lines), customer-email.md (new, 15 lines), plans.csv (what billing charges, 2 lines), faq.md (2 lines) and terms.md (legal terms, 2 lines). You have ten minutes. Where do you look first?"
+  question="An agent has updated your company's prices, and you have ten minutes to check its work. It changed pricing.md (the public page, 28 lines), customer-email.md (a new email, 15 lines), plans.csv (what billing charges, 4 lines), faq.md (2 lines) and terms.md (legal terms, 2 lines). Where do you start?"
   options={[
-    "plans.csv and terms.md, then the email's dates and promises",
-    "pricing.md: it's the biggest change, so it carries the most risk",
-    "Every file, top to bottom, so nothing is missed",
-    "Ask the agent to summarize the diff for you",
+    "With plans.csv and terms.md, then the dates and promises in the email",
+    "With pricing.md, because the biggest change is the most likely to be wrong",
+    "With the first file, then every file in order so you don't miss anything",
+    "With the agent: ask it to summarize the changes, then read the summary",
   ]}
   answer={0}
   why={{
-    1: "Size isn't risk. That file turned out to be mostly reformatting. Meanwhile one changed number in billing data affects every Starter customer.",
-    2: "In ten minutes, top to bottom means you run out of time in pricing.md's table alignment and never reach terms.md.",
-    3: "A summary of the diff is narration again. It's useful for finding your way around, but read the high-risk changes yourself.",
+    1: "A long change can be harmless. In the lab, most of the changes to this page were formatting, while one changed number in plans.csv altered what customers would pay.",
+    2: "That's fine when you have time. With ten minutes, you could spend most of them on harmless formatting and never reach the legal terms.",
+    3: "A summary can help you find your way around, but it can also leave things out. Read the lines about money and legal terms yourself.",
   }}
-  explain="Billing data, legal terms and customer-facing promises are where a two-line change does the most damage. Read those lines in full, then skim the rest."
+  explain="Start where a mistake would do the most harm. A wrong number in the billing file charges people the wrong amount, and a wrong line in the terms or the email changes what you've promised them. Those are only a few lines, so you have time to read all of them."
 />
 
 <Check
   id="u1-6.check-evidence"
   objective="u1.review"
-  question="The agent says 'all checks pass.' Which reply gets you evidence fastest?"
+  question="An agent has finished a job for you and says 'All checks pass.' You haven't seen what it checked. What do you reply?"
   options={[
     "Are you sure?",
     "Great, thanks!",
@@ -132,45 +167,45 @@ Big, noisy diffs in low-risk files are exactly what hides small diffs in high-ri
   ]}
   answer={2}
   why={{
-    0: "It invites reassurance. You'll get 'Yes, I verified…' and you're no further along.",
-    1: "That accepts narration as proof. Sometimes it's right, and you won't know which times.",
-    3: "Repeating a check doesn't tell you what the check covers, and you still haven't seen any output.",
+    0: "It can say yes without looking at anything again. You'd have a second claim and still nothing to read.",
+    1: "It may well be right. But you'd be passing the work on without knowing what was checked.",
+    3: "If the check looks at the wrong thing, running it three more times won't help. You still need to see what it checks.",
   }}
-  explain="The raw output shows what was run, against what, and what it said. It takes seconds to read and is far harder to get subtly wrong than a summary."
+  explain="The command tells you what was checked, and the output tells you what happened. In the lab, the output of check-prices.sh showed the old price in the FAQ straight away, even though the summary said the prices were consistent."
 />
 
 <Check
   id="u1-6.check-green"
   objective="u1.review"
-  question="In the lab, the agent fixes the old price left in faq.md, and check-prices.sh, which only checks the Team price, now passes. Nothing else has been fixed. Is the change ready to ship?"
+  question="In the lab, suppose the agent corrects the old price in faq.md and changes nothing else. The script check-prices.sh, which only checks the Team price, now passes. Are the files ready to use?"
   options={[
-    "Yes. The change request says done means the check passes.",
-    "No. The check only covers the Team price.",
-    "No. Checks written for agents can't be trusted at all.",
-    "Yes, if a second agent reviews it and agrees.",
+    "Yes. The request says the work is done when the script passes.",
+    "No. The script doesn't check the discount, the terms or the email.",
+    "No. You can't rely on any check that an agent has run.",
+    "Yes, as long as a second agent looks at the work and agrees.",
   ]}
   answer={1}
   why={{
-    0: "The request also says 'nothing outside this request changed.' Only the diff can tell you that, and it shows three things outside the request.",
-    2: "The check did its job: it caught the stale FAQ price. It just doesn't cover everything, and few checks do.",
-    3: "A second reviewer can help, but it's still a claim until you've seen the evidence. Here you already have the diff in front of you.",
+    0: "That's only half of what it says. The request also says that nothing outside it should change, and the Starter discount and the legal terms did.",
+    2: "The script was useful, because it found the old price in the FAQ. You just need to know what it doesn't look at.",
+    3: "A second agent might spot the problems, but its agreement is another claim. You've already seen three mistakes in the diff that nobody has fixed.",
   }}
-  explain="Green checks tell you the checked things are right. The diff tells you what else changed. You need both, and the rest is your judgment about which lines carry the risk."
+  explain="A passing check tells you about the thing it checks, which here is the Team price. You found the other three problems by reading the diff, and they're still there."
 />
 
 </Step>
 
 <Step>
 
-<Callout title="Take this with you" kind="key">
-- **Narration is not evidence.** Ask for the command and its output, not "are you sure?"
-- **The diff is the ground truth** for file changes. Read it even when the checks are green.
-- **Read by risk, not by size:** money, legal, customer promises and anything irreversible first. Formatting last.
-- **A check covers only what it was written for.**
+<Callout title="What to remember" kind="key">
+- An agent's summary tells you **what it says it did**. Ask for the command and its output so you can see for yourself.
+- **Read the diff** to find out what changed in the files, even when the checks pass.
+- With little time, start with **money, legal terms, promises to customers** and anything you can't take back.
+- A passing check only covers **what it was written to check**.
 </Callout>
 
-That's the end of U1. You've practiced giving an agent a goal and a check, writing down the rules you repeat, planning before big work, stopping it when it goes wrong, and reviewing the evidence.
+This is the last lesson in U1. You've now watched an agent work, given it clear instructions, saved the rules you kept repeating, approved a plan, stopped a session that went wrong and checked the result. The quiz is next, with ten situations to try all of that on.
 
-**Try it this week:** the next time an agent tells you it's done, reply with "show me the command and its output" before you read the summary. Then read the diff, riskiest file first.
+**Try it this week:** the next time an agent tells you it has finished and checked something, reply "Show me the command and its output." Then look at what it changed, starting with the part you'd least like to be wrong.
 
 </Step>

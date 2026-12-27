@@ -3,7 +3,7 @@ code: U1
 title: "Agent craft"
 block: use
 hours: 2.0
-summary: "How to brief, steer, recover and review an agent. Every lesson is a lab, because doing it is the skill."
+summary: "How to give an agent a job, step in when it goes wrong, and check what it gives you back. You try each part yourself in a lab."
 objectives:
   - id: u1.loop
     text: "Describe what an agent did in a session as a loop of reading, acting and checking, and what was in its context."
@@ -20,75 +20,75 @@ objectives:
 
 lessons:
   - slug: 01-the-agent-loop-felt
-    title: "The agent loop, felt"
-    summary: "A first real run, then the picture of what happened (context window, tools, non-determinism), drawn on your own session."
+    title: "Watch an agent work"
+    summary: "Give an agent a small job, watch what it does, and find out why it does it differently the second time."
     minutes: 15
     objectives: [u1.loop]
     lab:
       id: u1-1
-      title: "The agent loop, felt"
+      title: "Watch an agent work"
       minutes: 15
       where: terminal
-      whereWhy: "The agent needs to read and write files in the lab folder, which is what makes the loop visible."
+      whereWhy: "The agent needs to read and write files in the lab folder, so you can watch each step it takes."
       folder: u1-1-agent-loop
   - slug: 02-goal-a-way-to-check-it
-    title: "Goal + a way to check it"
-    summary: "The same task delegated with and without a brief, and the \"restate the brief back to me\" trick."
+    title: "Tell an agent what you want, and how to check it"
+    summary: "Ask an agent the same question with one sentence and then with clear instructions, and see which one gets the number right."
     minutes: 15
     objectives: [u1.brief]
     lab:
       id: u1-2
-      title: "Goal + a way to check it"
+      title: "Tell an agent what you want, and how to check it"
       minutes: 10
       where: terminal
       whereWhy: "The agent reads a CSV and notes in the lab folder and writes its summary there, so you can check its numbers against the files."
       folder: u1-2-goal-and-check
   - slug: 03-context-that-persists
-    title: "Context that persists"
-    summary: "`CLAUDE.md` as \"rules I'm tired of repeating,\" with outputs compared with and without it."
+    title: "Stop repeating yourself to an agent"
+    summary: "Find out where to write down the things you keep telling an agent, so it reads them every time you start a new session."
     minutes: 15
     objectives: [u1.context]
     lab:
       id: u1-3
-      title: "Context that persists"
+      title: "Stop repeating yourself to an agent"
       minutes: 12
       where: terminal
       whereWhy: "The lab is about a CLAUDE.md file that loads on its own when a session starts in the folder. You edit it and watch the next session change."
       folder: u1-3-context-that-persists
   - slug: 04-plan-first-then-execute
-    title: "Plan first, then execute"
-    summary: "Break the work down, approve the plan, use checkpoints."
+    title: "Check the plan before the work starts"
+    summary: "Get a plan from an agent, correct what it got wrong, then let it work one step at a time and practice undoing a step."
     minutes: 15
     objectives: [u1.plan]
     lab:
       id: u1-4
       mode: plan
-      title: "Plan first, then execute"
+      title: "Check the plan before the work starts"
       minutes: 12
       where: terminal
       whereWhy: "Plan mode and checkpoints are Claude Code features, and the plan has to touch real files you can rewind."
       folder: u1-4-plan-first
   - slug: 05-off-the-rails
-    title: "Off the rails"
-    summary: "Spot loops, scope creep and test-gaming, then interrupt, rewind or restart."
+    title: "Step in when an agent goes wrong"
+    summary: "Learn three common ways an agent goes wrong, and when to interrupt it, rewind or start over."
     minutes: 15
     objectives: [u1.recover]
     lab:
       id: u1-5
       mode: acceptEdits
-      title: "Off the rails"
+      title: "Step in when an agent goes wrong"
       minutes: 10
       where: terminal
       whereWhy: "The agent runs a check script and edits files, which is where loops, scope creep and test-gaming show up."
       folder: u1-5-off-the-rails
   - slug: 06-review-output-fast
-    title: "Review output fast"
-    summary: "Demand evidence, read diffs rather than narration, spot-check by risk."
+    title: "Check an agent's work in ten minutes"
+    summary: "Compare what an agent says it did with what it changed, and learn which lines to read first when you're short of time."
     minutes: 15
     objectives: [u1.review]
     lab:
       id: u1-6
-      title: "Review output fast"
+      title: "Check an agent's work in ten minutes"
       minutes: 10
       where: terminal
       whereWhy: "You review a git diff of real file changes and have the agent run a check script, which needs a terminal."

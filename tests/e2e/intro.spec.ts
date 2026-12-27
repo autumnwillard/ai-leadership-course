@@ -85,7 +85,7 @@ for (const width of [1280, 390]) {
     // Step the chatbot into an agent, all the way round.
     const steps = page.getByRole("figure", { name: /^A chatbot answers/ });
     for (let i = 0; i < 5; i++) await steps.getByRole("button", { name: "Next step" }).press("Enter");
-    await expect(steps).toContainText("6/6 Then it comes back to you");
+    await expect(steps).toContainText("6/6 It comes back to you");
 
     // The route map says how much of each part is written.
     await expect(page.getByRole("img", { name: /^A route map\. Use: \d+ of \d+ ready\./ })).toBeVisible();

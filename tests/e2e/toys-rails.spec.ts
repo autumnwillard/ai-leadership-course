@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-// "Bring it home" (U1.5): lose, retry and win with the keyboard, on a phone and a desktop, then run axe.
+// "Step in at the right time" (U1.5): lose, retry and win with the keyboard, on a phone and a desktop, then run axe.
 const SHOTS = process.env.SHOT_DIR;
 test.describe.configure({ timeout: 90_000 });
 
@@ -16,7 +16,7 @@ for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/m/u1-agent-craft/05-off-the-rails");
     await page.waitForLoadState("networkidle"); // hydrated, so the first key press counts
-    const t = page.getByRole("region", { name: "Bring it home", exact: true });
+    const t = page.getByRole("region", { name: "Step in at the right time", exact: true });
     const main = t.locator(".toy-rails-ctl button").first();
     const move = (name: string) => t.getByRole("button", { name: new RegExp(`^${name}`) });
     const shot = async (n: string) => { if (SHOTS) { await page.waitForTimeout(500); await t.screenshot({ path: `${SHOTS}/rails-${width}-${n}.png` }); } };
@@ -31,21 +31,21 @@ for (const width of [1280, 390]) {
     await page.keyboard.press("Enter"); // try again
     await letItRun(3);
     await move("Interrupt").press("Space");
-    await expect(t.getByRole("status")).toContainText("Home.");
+    await expect(t.getByRole("status")).toContainText("That worked.");
     await shot("interrupt");
 
     await page.keyboard.press("Enter"); // on to run 2
     await letItRun(5);
     await move("Rewind").press("Enter");
-    await expect(t.getByRole("status")).toContainText("Home.");
+    await expect(t.getByRole("status")).toContainText("That worked.");
     await expect(t.getByText("Undone")).toHaveCount(4);
     await shot("rewind");
 
     await page.keyboard.press("Enter"); // on to run 3
     await letItRun(5);
     await move("Start over").press("Enter");
-    await expect(t.getByRole("status")).toContainText("Home.");
-    await expect(t.getByText("All three home.")).toBeVisible();
+    await expect(t.getByRole("status")).toContainText("That worked.");
+    await expect(t.getByText("You got all three.")).toBeVisible();
     await shot("restart");
     await clean(page);
   });
@@ -54,7 +54,7 @@ for (const width of [1280, 390]) {
 test("rails: never stepping in loses the run", async ({ page }) => {
   await page.goto("/m/u1-agent-craft/05-off-the-rails");
   await page.waitForLoadState("networkidle");
-  const t = page.getByRole("region", { name: "Bring it home", exact: true });
+  const t = page.getByRole("region", { name: "Step in at the right time", exact: true });
   for (let i = 0; i < 6; i++) await t.getByRole("button", { name: "Let it keep going" }).click();
   await expect(t.getByRole("status")).toContainText("It finished without you.");
   await t.getByRole("button", { name: "Try this run again" }).click();
