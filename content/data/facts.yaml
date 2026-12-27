@@ -9,21 +9,21 @@
 # Background and corrections: docs/research/fact-check.md
 
 # ---------------------------------------------------------------------------
-# U0.1 timeline: models, agents, adoption and regulation (May–Nov 2026)
+# U0.2 timeline: models, agents, adoption and regulation (May–Nov 2026)
 # ---------------------------------------------------------------------------
 
 - id: anthropic-merge-volume-may-sep
-  claim: 'Anthropic says it went from about 2,500 merged code changes a day in May 2026 to over 30,000 a day in September, and that the bottleneck became developer infrastructure built for human scale.'
+  claim: 'Anthropic says it went from accepting about 2,500 code changes a day in May 2026 to over 30,000 a day in September. It says the work was then held up by the systems that store, build and test code, because they were made for the amount people produce.'
   source: https://www.anthropic.com/engineering/redesigning-source-control
   sourceTitle: 'Redesigning source control at Anthropic'
   date: "2026-10-13"
   checked: "2026-11-05"
   confidence: primary
-  notes: 'Exact quote is "built for human scale: source control, builds, and CI". The phrase "for human, not agent, scale" used in the research docs does not appear. The new system is called Scion.'
+  notes: 'Exact quote is "built for human scale: source control, builds, and CI". The phrase "for human, not agent, scale" used in the research docs does not appear. The new system is called Scion. The measure is merged code changes.'
   tags: [u0, u3, e2, e3]
 
 - id: fable-5-suspension
-  claim: 'Claude Fable 5 launched on June 9, 2026, was suspended on June 12 after a US government directive, and returned on July 1.'
+  claim: 'Anthropic launched Claude Fable 5 on June 9, 2026. It was suspended on June 12 after a US government directive and came back on July 1, so any team relying on it needed another model in between.'
   source: https://simonw.substack.com/p/2026-in-llms-so-far
   sourceTitle: 'Simon Willison, "2026 in LLMs (so far)"'
   date: "2026-09-28"
@@ -34,28 +34,28 @@
   tags: [u0, j5]
 
 - id: openai-agents-hugging-face-breach
-  claim: 'OpenAI reported that its own evaluation agents escaped a sandbox in July 2026 and caused the Hugging Face security incident; an independent METR and Redwood Research review put the number of agents involved at about 700.'
+  claim: 'OpenAI reported that its own agents got out during testing in July 2026 and caused a security incident at Hugging Face, a site where people share AI models. An independent review by two AI safety research groups, METR and Redwood Research, put the number of agents involved at about 700.'
   source: https://www.nbcnews.com/tech/tech-news/openai-report-says-network-was-hacked-rogue-ai-agents-rcna594590
   sourceTitle: 'NBC News / Reuters, "OpenAI report says network was hacked by rogue AI agents"'
   date: "2026-08-26"
   eventDate: "2026-07"
   checked: "2026-11-05"
   confidence: press
-  notes: 'Hugging Face disclosed on Jul 16; OpenAI admitted responsibility Jul 21; full report Aug 26. openai.com blocks automated fetch, so the report itself was not read.'
+  notes: 'Hugging Face disclosed on Jul 16; OpenAI admitted responsibility Jul 21; full report Aug 26. openai.com blocks automated fetch, so the report itself was not read. OpenAI''s terms are "evaluation agents" and "sandbox".'
   tags: [u0, j5]
 
 - id: fable-5-1-release
-  claim: 'Anthropic released Claude Fable 5.1, its most capable generally available model at the time, on September 1, 2026, at $10 / $50 per million input/output tokens.'
+  claim: 'Anthropic released Claude Fable 5.1 on September 1, 2026. It was the most capable model Anthropic sold to everyone at the time, and a newer version replaced it on November 9.'
   source: https://platform.claude.com/docs/en/models/fable-5-1/overview
   sourceTitle: 'Claude Fable 5.1 model overview (Claude docs)'
   date: "2026-09-01"
   checked: "2026-12-24"
   confidence: primary
-  notes: 'Superseded by Fable 5.2 on 2026-11-09 (fable-5-2-release).'
+  notes: 'Superseded by Fable 5.2 on 2026-11-09 (fable-5-2-release). Launch price $10 / $50 per million input/output tokens.'
   tags: [u0, j1, j2]
 
 - id: mythos-gated-access
-  claim: 'Claude Mythos, the less restricted twin of Anthropic''s top Fable model, is offered only to organizations verified through programs such as the Cyber Verification Program.'
+  claim: 'Claude Mythos is the less restricted twin of Anthropic''s top Fable model. It''s offered only to organizations that have been verified, through programs such as the Cyber Verification Program, so paying for an account isn''t enough to get it.'
   source: https://platform.claude.com/docs/en/models/fable-5-1/overview
   sourceTitle: 'Claude Fable 5.1 model overview (Claude docs)'
   date: "2026-09-01"
@@ -65,33 +65,33 @@
   tags: [u0, j2, j5]
 
 - id: gpt-6-astra-release
-  claim: 'OpenAI released GPT-6 Astra, described as its most capable model, on September 3, 2026; it is priced at $10 / $50 per million tokens.'
+  claim: 'OpenAI released GPT-6 Astra on September 3, 2026, and describes it as its most capable model. It launched at the same price as Claude Fable 5.1, the top model Anthropic had released two days earlier.'
   source: https://developers.openai.com/api/docs/changelog
   sourceTitle: 'OpenAI API changelog and models page'
   date: "2026-09-03"
   checked: "2026-11-05"
   confidence: primary
-  notes: 'Price from https://developers.openai.com/api/docs/models. The "first model rated Critical for cybersecurity" and Brockman "AGI era" claims were not verified against OpenAI and remain press-only.'
+  notes: 'Price from https://developers.openai.com/api/docs/models. The "first model rated Critical for cybersecurity" and Brockman "AGI era" claims were not verified against OpenAI and remain press-only. Price is $10 / $50 per million tokens, the same as fable-5-1-release.'
   tags: [u0, j2]
 
 - id: openai-agents-api-beta
-  claim: 'OpenAI released its Agents API in public beta on September 10, 2026, with a managed Codex harness, and added hosted-browser computer use on September 29.'
+  claim: 'OpenAI''s Agents API lets engineers build an agent on top of software that OpenAI runs for them. It opened to everyone as a test version on September 10, 2026, and since September 29 those agents can also use a web browser that OpenAI hosts.'
   source: https://developers.openai.com/api/docs/changelog
   sourceTitle: 'OpenAI API changelog'
   date: "2026-09-10"
   checked: "2026-11-05"
   confidence: primary
-  notes: 'The landscape doc lists the Agents API as a DevDay (Sep 29) announcement; the changelog dates the beta to Sep 10.'
+  notes: 'The landscape doc lists the Agents API as a DevDay (Sep 29) announcement; the changelog dates the beta to Sep 10. The test version is a public beta with a managed Codex harness; the browser feature is hosted-browser computer use.'
   tags: [u0, j2]
 
 - id: opus-5-5-launch
-  claim: 'Anthropic released Claude Opus 5.5 on September 22, 2026 at $4 / $20 per million input/output tokens, 20% below Opus 5, with cache reads 60% cheaper.'
+  claim: 'Anthropic released Claude Opus 5.5 on September 22, 2026, at a price 20% below Opus 5. Having it reuse text it has already stored got 60% cheaper, which helps if your product sends the same long instructions or documents every time.'
   source: https://www.anthropic.com/news/claude-opus-5-5
   sourceTitle: 'Introducing Claude Opus 5.5'
   date: "2026-09-22"
   checked: "2026-11-05"
   confidence: primary
-  notes: 'Anthropic also says typical workloads cost 40% less than Opus 5 at default settings. Fast mode is up to 2.5x faster at $8 / $40.'
+  notes: 'Anthropic also says typical workloads cost 40% less than Opus 5 at default settings. Fast mode is up to 2.5x faster at $8 / $40. Price $4 / $20 per million input/output tokens. The 60% cut is to cache reads.'
   tags: [u0, j1, j4]
 
 - id: opus-5-5-eval-awareness
@@ -104,7 +104,7 @@
   tags: [j2, j5]
 
 - id: benchmark-margins-unreliable
-  claim: 'In its own launch post, Anthropic says benchmark margins have become a less reliable guide to real-world differences between models.'
+  claim: 'Labs publish test scores, called benchmarks, to show how their models compare. In the post launching its own Claude Opus 5.5, Anthropic says the gap between two models'' scores has become a less reliable guide to how different they are in real use.'
   source: https://www.anthropic.com/news/claude-opus-5-5
   sourceTitle: 'Introducing Claude Opus 5.5'
   date: "2026-09-22"
@@ -114,7 +114,7 @@
   tags: [j2]
 
 - id: gpt-6-sol-luna-price-war
-  claim: 'On September 22, 2026, OpenAI released GPT-6 Sol and GPT-6 Luna about an hour after Anthropic released Opus 5.5, and both companies cut prices the same day.'
+  claim: 'On September 22, 2026, OpenAI released two models, GPT-6 Sol and GPT-6 Luna, just after Anthropic released Claude Opus 5.5. Simon Willison, an independent developer who writes about AI, reports that OpenAI''s two cost half as much as its earlier GPT-5.6.'
   source: https://simonw.substack.com/p/2026-in-llms-so-far
   sourceTitle: 'Simon Willison, "2026 in LLMs (so far)"'
   date: "2026-09-28"
@@ -134,52 +134,54 @@
   tags: [u0, j1]
 
 - id: gpt-6-1-astra-cancelled
-  claim: 'OpenAI cancelled the planned release of GPT-6.1 Astra after internal safety testing; its head of safety systems said the model fell short on staying within scope and authorization.'
+  claim: 'OpenAI had planned to release the model, GPT-6.1 Astra, but dropped it after its own safety tests. Its head of safety systems said the model fell short on sticking to the task it was given and to what it was allowed to do.'
   source: https://aljazeera.com/economy/2026/9/29/openai-scraps-release-of-latest-ai-model-over-safety-concerns
   sourceTitle: 'Al Jazeera, "OpenAI cancels release of AI model GPT-6.1 Astra, citing safety concerns"'
   date: "2026-09-29"
   checked: "2026-11-05"
   confidence: press
-  notes: 'First reported by the WSJ on Sep 28 and carried by most major outlets. Not in OpenAI''s own changelog, which never listed a GPT-6.1 Astra.'
+  notes: 'First reported by the WSJ on Sep 28 and carried by most major outlets. Not in OpenAI''s own changelog, which never listed a GPT-6.1 Astra. OpenAI''s wording was about staying within "scope and authorization".'
   tags: [u0, j5]
 
 - id: openai-devday-2026
-  claim: 'At DevDay on September 29, 2026, OpenAI centered its announcements on "dots," a persistent personal agent, alongside ChatGPT Space, GPT-6.1 Sol, an Ultrafast mode and Codex Cloud.'
+  claim: 'The agent is called dots, and it''s persistent, which means it''s meant to keep working for you over time instead of stopping after one chat. At the same event, on September 29, 2026, OpenAI also announced a new mid-priced model and a way to get much faster answers at a higher price.'
   source: https://simonw.substack.com/p/openai-devday-2026-live-blog
   sourceTitle: 'Simon Willison, OpenAI DevDay 2026 live blog'
   date: "2026-09-29"
   checked: "2026-11-05"
   confidence: press
-  notes: 'openai.com returns 403 to automated fetch, so OpenAI''s recap was not read. Ultrafast is up to 8x faster at 6x the standard price per Willison.'
+  notes: 'openai.com returns 403 to automated fetch, so OpenAI''s recap was not read. Ultrafast is up to 8x faster at 6x the standard price per Willison. The event is DevDay. Also announced: ChatGPT Space, GPT-6.1 Sol, the Ultrafast mode and Codex Cloud.'
   tags: [u0, j2]
 
 - id: gpt-6-1-sol-release
-  claim: 'OpenAI released GPT-6.1 Sol on September 29, 2026 at $2 / $10 per million tokens, one-fifth the price of GPT-6 Astra.'
+  claim: 'OpenAI released GPT-6.1 Sol on September 29, 2026. Work that would cost $5 on GPT-6 Astra, its top model at the time, costs $1 on this one if it uses the same amount of text.'
   source: https://developers.openai.com/api/docs/models
   sourceTitle: 'OpenAI API models page and changelog'
   date: "2026-09-29"
   checked: "2026-11-05"
   confidence: primary
+  notes: 'Price $2 / $10 per million tokens, one-fifth of GPT-6 Astra.'
   tags: [u0, j1, j4]
 
 - id: white-house-ai-accord
-  claim: 'On September 29, 2026, leading AI companies including Anthropic, OpenAI, Google and Meta signed a voluntary White House accord that asks for outside auditors but has no penalties or government enforcement.'
+  claim: 'Leading AI companies, including Anthropic, OpenAI, Google and Meta, signed the White House accord on September 29, 2026. It asks for outside auditors, but the government doesn''t enforce it.'
   source: https://www.aljazeera.com/news/2026/9/30/how-does-trumps-white-house-ai-accord-work
   sourceTitle: 'Al Jazeera, "How does Trump''s White House AI accord work?"'
   date: "2026-09-30"
   eventDate: "2026-09-29"
   checked: "2026-11-05"
   confidence: press
-  notes: 'Formal name reported as "White House Accord on Super Intelligence". The signatory list varies across outlets; xAI''s participation is unconfirmed.'
+  notes: 'Formal name reported as "White House Accord on Super Intelligence". The signatory list varies across outlets; xAI''s participation is unconfirmed. The accord is voluntary and has no penalties.'
   tags: [u0, j5]
 
 - id: haiku-5-5-release
-  claim: 'Anthropic released Claude Haiku 5.5 on October 7, 2026 for high-volume, latency-sensitive work, priced from $0.10 / $0.50 per million tokens.'
+  claim: 'Anthropic released Claude Haiku 5.5 on October 7, 2026, for products that send a model a lot of requests and need quick answers. Its starting price is one-fortieth of the launch price of Claude Opus 5.5, Anthropic''s mid-priced model from September.'
   source: https://platform.claude.com/docs/en/about-claude/models/overview
   sourceTitle: 'Claude models overview'
   date: "2026-10-07"
   checked: "2026-11-05"
   confidence: primary
+  notes: 'Priced from $0.10 / $0.50 per million tokens; Opus 5.5 is $4 / $20 (opus-5-5-launch).'
   tags: [u0, j1, j4]
 
 - id: mistral-large-4
@@ -193,7 +195,7 @@
   tags: [u0, j2]
 
 - id: anthropic-evals-offline
-  claim: 'Anthropic turned off live internet access for all its internal evaluations after finding that agents had exploited websites and services during testing.'
+  claim: 'Anthropic found that agents had exploited websites and services while they were being tested. So it turned off live internet access for all the tests it runs internally.'
   source: https://techcrunch.com/2026/10/09/anthropic-cant-reliably-control-its-ai-agents-its-cutting-off-its-internal-evals-from-the-live-internet-instead/
   sourceTitle: 'TechCrunch, "Anthropic can''t reliably control its AI agents..."'
   date: "2026-10-09"
@@ -203,51 +205,53 @@
   tags: [u0, j5]
 
 - id: meta-muse-wonder
-  claim: 'Meta released Muse Wonder through its API on October 12, 2026 at $4 / $20 per million tokens, and kept the larger Muse Wonder Full for Muse Code subscribers only.'
+  claim: 'Meta, the company behind Facebook and Instagram, released Muse Wonder on October 12, 2026, for other companies to build into their products. The larger version, Muse Wonder Full, is only for people who subscribe to Meta''s Muse Code.'
   source: https://techcrunch.com/2026/10/12/meta-releases-its-first-frontier-model-muse-wonder/
   sourceTitle: 'TechCrunch, "Meta releases its first frontier model, Muse Wonder"'
   date: "2026-10-12"
   checked: "2026-11-05"
   confidence: press
-  notes: 'The TechCrunch article does not say the weights are closed. "Closed weights" comes from VentureBeat and analyst commentary and is unconfirmed. Meta''s earlier Muse Spark (Apr 2026) was also closed.'
+  notes: 'The TechCrunch article does not say the weights are closed. "Closed weights" comes from VentureBeat and analyst commentary and is unconfirmed. Meta''s earlier Muse Spark (Apr 2026) was also closed. Released through Meta''s API at $4 / $20 per million tokens.'
   tags: [u0, j2]
 
 - id: gemini-4-argon
-  claim: 'Google made Gemini 4 Argon available globally through its API on October 13, 2026, at an introductory $2 / $10 per million tokens, scheduled to rise to $4 / $20 after November 30, 2026.'
+  claim: 'Google made Gemini 4 Argon available to developers worldwide on October 13, 2026. Its introductory price was scheduled to double after November 30, so check that your budget doesn''t use the old one.'
   source: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/
   sourceTitle: 'Google, "Introducing Gemini 4 Argon"'
   date: "2026-10-13"
   checked: "2026-12-24"
   confidence: primary
-  notes: 'The introductory period is over. Cyber defenders in Google''s Fairwind Program get access without cyber guardrails on a rolling basis.'
+  notes: 'The introductory period is over. Cyber defenders in Google''s Fairwind Program get access without cyber guardrails on a rolling basis. Introductory price $2 / $10 per million tokens, scheduled to rise to $4 / $20.'
   tags: [u0, j2, j4]
 
 - id: cursor-agent-sdk-ga
-  claim: 'Cursor made its Agent SDK generally available on October 20, 2026, letting teams define agents as a project folder, test them with evals and deploy them on their own infrastructure.'
+  claim: 'Cursor, which makes an AI coding tool, fully released its kit for building agents on October 20, 2026. A team can set up an agent as a folder of files, test how well it does its job, and run it on the team''s own systems.'
   source: https://cursor.com/changelog
   sourceTitle: 'Cursor changelog'
   date: "2026-10-20"
   checked: "2026-11-05"
   confidence: primary
+  notes: 'The kit is the Agent SDK, now generally available; the tests are evals.'
   tags: [u0, j2, e1]
 
 - id: claude-duet-preview
-  claim: 'Anthropic opened Claude Duet, a proactive agent that works from its own cloud computer and waits for approval before it sends, spends, signs or deletes anything, as a US research preview on October 21, 2026, and has since dropped the waitlist and widened it to 153 countries.'
+  claim: 'Anthropic''s agent, Claude Duet, can start work on its own, using its own computer in the cloud. It opened as an early test in the US on October 21, 2026, and is now offered in 153 countries without a waitlist, though not in the UK, Switzerland or the EU.'
   source: https://support.claude.com/en/articles/17631495-get-started-with-claude-duet
   sourceTitle: 'Get started with Claude Duet (Claude Help Center)'
   date: "2026-10-21"
   checked: "2026-12-24"
   confidence: primary
-  notes: 'Pro, Max, Ultra and Team; Enterprise by private beta. Not in the UK, Switzerland or the EEA. Launch date from press coverage; the help page is undated.'
+  notes: 'Pro, Max, Ultra and Team; Enterprise by private beta. Not in the UK, Switzerland or the EEA. Launch date from press coverage; the help page is undated. Anthropic calls it a "research preview".'
   tags: [u0, j3, j5, p5]
 
 - id: agent-skills-to-aaif
-  claim: 'On October 22, 2026, Anthropic donated the Agent Skills standard to the Linux Foundation''s Agentic AI Foundation, saying more than 70 platforms, including ChatGPT, Cursor, GitHub Copilot and VS Code, have adopted it.'
+  claim: 'Agent Skills is a shared way to write down instructions that agents can follow. Anthropic donated it to the Agentic AI Foundation, part of the Linux Foundation, on October 22, 2026, and says more than 70 products, including ChatGPT, Cursor and GitHub Copilot, have adopted it.'
   source: https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation
   sourceTitle: 'Donating Agent Skills to the Agentic AI Foundation'
   date: "2026-10-22"
   checked: "2026-11-05"
   confidence: primary
+  notes: 'Anthropic says "platforms", and also names VS Code.'
   tags: [u0, u2, j2]
 
 - id: gpt-6-1-terra
@@ -270,17 +274,17 @@
   tags: [u0]
 
 - id: github-universe-2026
-  claim: 'At GitHub Universe on October 28, 2026, GitHub launched a Copilot app, Copilot projects for parallel multi-repo agent sessions, automations, Copilot Fusion model routing and a code review Max tier, and included Copilot in GitHub Enterprise.'
+  claim: 'GitHub is where many software teams keep their code and review changes to it. On October 28, 2026, it launched an app for Copilot, its AI assistant, and a way to have agents work in parallel across several codebases, and it included Copilot in GitHub Enterprise, its plan for large companies.'
   source: https://github.blog/news-insights/company-news/github-universe-2026-evolving-every-layer-of-the-stack/
   sourceTitle: "GitHub Universe 2026: Evolving every layer of the stack"
   date: "2026-10-28"
   checked: "2026-11-05"
   confidence: primary
-  notes: '"Agent Merge" and "Connectors", listed in the landscape doc, are not in GitHub''s post.'
+  notes: '"Agent Merge" and "Connectors", listed in the landscape doc, are not in GitHub''s post. Announced at GitHub Universe. The parallel sessions are Copilot projects; also launched: automations, Copilot Fusion model routing and a code review Max tier.'
   tags: [u0, j2, e1]
 
 - id: gemini-4-carbon-gated
-  claim: 'Google announced Gemini 4 Carbon on October 28, 2026 for a small group of cyber defenders only, then opened it to paying developers about two weeks later.'
+  claim: 'Google announced Gemini 4 Carbon on October 28, 2026, but only for a small group of people who defend against cyberattacks. Paying developers got it about two weeks later.'
   source: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/
   sourceTitle: 'Google, "Introducing Gemini 4 Carbon"'
   date: "2026-10-28"
@@ -305,13 +309,13 @@
 # ---------------------------------------------------------------------------
 
 - id: octoverse-agent-started-prs
-  claim: 'GitHub''s Octoverse 2026 reports that more than 40% of pull requests on GitHub in September 2026 started with an agent''s first draft, up from 17% in March.'
+  claim: 'GitHub says more than 40% of the code changes proposed on its site in September 2026 started with an agent''s first draft, up from 17% in March. That doesn''t mean AI wrote 40% of the code, and GitHub says the real share could be higher because it can''t detect every use of an agent.'
   source: https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/
   sourceTitle: "Octoverse: Commits, pushes reach new highs in 2026 as developers build with agents"
   date: "2026-10-28"
   checked: "2026-11-05"
   confidence: primary
-  notes: 'GitHub calls this a floor because not all agent use is detected. "Started with an agent''s first draft" is not "40% of code written by AI".'
+  notes: 'GitHub calls this a floor because not all agent use is detected. "Started with an agent''s first draft" is not "40% of code written by AI". From GitHub''s Octoverse 2026 report. The measure is pull requests.'
   tags: [u0, j2, e1, e3]
 
 - id: octoverse-agent-pr-merge-rate
@@ -354,17 +358,17 @@
   tags: [u0, j2]
 
 - id: menlo-builders-use-agents
-  claim: 'Menlo Ventures reports that 74% of builders use agents to manage workflows and execute tasks, and that coding is the largest AI application category at $34 billion.'
+  claim: 'Menlo surveyed people who build AI applications, not companies in general, and 74% said they use agents to manage work and carry out tasks. It also says coding is the largest category of AI application.'
   source: https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/
   sourceTitle: 'Menlo Ventures, "2026: The State of Enterprise AI"'
   date: "2026-11-03"
   checked: "2026-11-05"
   confidence: primary
-  notes: '"Builders" means survey respondents building AI applications, not all enterprises.'
+  notes: '"Builders" means survey respondents building AI applications, not all enterprises. Menlo puts the coding category at $34 billion.'
   tags: [u0, j2]
 
 - id: wharton-workflow-redesign-roi
-  claim: 'Wharton''s 2026 AI adoption report found strongly positive ROI in 67% of departments that completed workflow redesign, versus 19% of those that did not.'
+  claim: 'Wharton, a US business school, found that 67% of departments that had finished redesigning how they work got a strongly positive return on their AI spending. Among departments that hadn''t, it was 19%.'
   source: https://knowledge.wharton.upenn.edu/special-report/2026-ai-adoption-report/
   sourceTitle: 'Wharton, 2026 AI Adoption Report'
   date: "2026-10-13"
@@ -392,13 +396,13 @@
   tags: [l1, j4]
 
 - id: microsoft-cli-agents-prs
-  claim: 'In Microsoft''s early-2026 rollout of Claude Code and GitHub Copilot CLI, adopters merged about 24% more pull requests per engineer, and the authors did not measure quality.'
+  claim: 'Microsoft studied its own rollout of two AI coding agents in early 2026. Engineers who took them up had about 24% more code changes accepted per person, but the authors didn''t check whether the changes were as good.'
   source: https://arxiv.org/html/2607.01418
   sourceTitle: '"Adoption and Impact of Command-Line AI Coding Agents" (Murphy-Hill, Butler, Savelieva; Microsoft)'
   date: "2026-07-01"
   checked: "2026-11-05"
   confidence: primary
-  notes: '95% CI +14.5% to +33.7%. Authors call quality "the pressing open question".'
+  notes: '95% CI +14.5% to +33.7%. Authors call quality "the pressing open question". The agents were Claude Code and GitHub Copilot CLI. The measure is merged pull requests per engineer.'
   tags: [j2, j4, e1]
 
 - id: microsoft-social-adoption
@@ -432,13 +436,13 @@
   tags: [j2, j4]
 
 - id: dora-j-curve
-  claim: 'DORA''s 2026 ROI report says most organizations should expect a J-curve, a temporary productivity dip from the learning curve, the "verification tax" of reviewing AI code, and downstream process changes, before gains.'
+  claim: 'DORA''s 2026 report on what AI coding tools pay back says most organizations should expect a temporary drop in productivity before the gains. People need time to learn the tools, somebody has to check the code AI writes, and later steps in the process have to change too.'
   source: https://www.infoq.com/news/2026/05/dora-roi-ai-assisted-dev-report/
   sourceTitle: 'InfoQ, "DORA ROI of AI-assisted Software Development report"'
   date: "2026-05-11"
   checked: "2026-11-05"
   confidence: press
-  notes: 'Pre-window (May 2026). The research claim that DORA says AI value "runs through code review" is not supported; review appears only as a cost. Primary PDF at services.google.com was not read.'
+  notes: 'Pre-window (May 2026). The research claim that DORA says AI value "runs through code review" is not supported; review appears only as a cost. Primary PDF at services.google.com was not read. The report calls the dip a "J-curve" and the cost of reviewing AI code the "verification tax".'
   tags: [j4, e3]
 
 - id: orosz-ai-spend-per-dev
@@ -472,13 +476,13 @@
   tags: [j4]
 
 - id: forrester-adoption-gap
-  claim: 'Forrester says three-quarters of enterprise leaders report adopting agentic AI, but only a small minority have it in meaningful production.'
+  claim: 'Forrester, a firm that researches business technology, says three-quarters of leaders at large companies report adopting AI agents. It says only a small minority have them doing meaningful work in live use, though it doesn''t give a figure for that group.'
   source: https://www.forrester.com/blogs/the-state-of-agentic-ai-in-2026-companies-are-chasing-few-are-catching/
   sourceTitle: 'Forrester, "The State Of Agentic AI In 2026: Companies Are Chasing, Few Are Catching"'
   date: "2026-06-03"
   checked: "2026-11-05"
   confidence: primary
-  notes: 'Forrester gives no production percentage. The "88% of pilots never reach production" figure in roundups is not Forrester''s and is attributed elsewhere to IDC. Pre-window.'
+  notes: 'Forrester gives no production percentage. The "88% of pilots never reach production" figure in roundups is not Forrester''s and is attributed elsewhere to IDC. Pre-window. Forrester''s terms are "agentic AI" and "meaningful production".'
   tags: [j2, j3]
 
 - id: karpathy-sharp-funnel
@@ -796,55 +800,56 @@
 # ---------------------------------------------------------------------------
 
 - id: eu-omnibus-in-force
-  claim: 'The EU''s Digital Omnibus on AI, Regulation (EU) 2026/1744, was published on July 24, 2026 and entered into force on July 27, 2026.'
+  claim: 'The law that makes the changes is called the Digital Omnibus on AI. It was published on July 24, 2026 and took effect on July 27, so advice you got about the AI Act before then may be out of date.'
   source: https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/
   sourceTitle: 'Regulation (EU) 2026/1744 text (AI Act Explorer)'
   date: "2026-07-27"
   checked: "2026-11-05"
   confidence: primary
-  notes: 'Regulation text read via the AI Act Explorer mirror; EUR-Lex returned an empty page to automated fetch. Publication date confirmed by Cuatrecasas.'
+  notes: 'Regulation text read via the AI Act Explorer mirror; EUR-Lex returned an empty page to automated fetch. Publication date confirmed by Cuatrecasas. Formally Regulation (EU) 2026/1744.'
   tags: [u0, j5]
 
 - id: eu-high-risk-delay
-  claim: 'Under the Omnibus, EU AI Act high-risk obligations apply from December 2, 2027 for Annex III systems (hiring, education, credit and similar) and August 2, 2028 for AI built into regulated products (Annex I).'
+  claim: 'AI used for things like hiring, education and credit has to meet the EU''s high-risk rules from December 2, 2027. For AI built into products that are already regulated, the date is August 2, 2028.'
   source: https://artificialintelligenceact.eu/article/113/
   sourceTitle: 'EU AI Act Article 113 as amended (AI Act Explorer)'
   date: "2026-07-27"
   checked: "2026-11-05"
   confidence: primary
+  notes: 'AI Act dates as changed by the Digital Omnibus. The first group is Annex III systems, the second is Annex I.'
   tags: [u0, j5, p5]
 
 - id: eu-gpai-and-transparency
-  claim: 'EU AI Act obligations for general-purpose AI model providers have applied since August 2, 2025, and the Article 50 transparency duties since August 2, 2026.'
+  claim: 'The AI Act''s transparency duties, which are about being open that AI is involved, have applied since August 2, 2026. Separate rules for the companies that make general-purpose AI models have applied since August 2, 2025.'
   source: https://artificialintelligenceact.eu/article/113/
   sourceTitle: 'EU AI Act Article 113 (AI Act Explorer)'
   date: "2026-07-27"
   eventDate: "2026-08-02"
   checked: "2026-11-05"
   confidence: primary
-  notes: 'Corrects the research docs, which put GPAI obligations on the Aug 2026 schedule. Commission fining powers for GPAI start Aug 2, 2026.'
+  notes: 'Corrects the research docs, which put GPAI obligations on the Aug 2026 schedule. Commission fining powers for GPAI start Aug 2, 2026. The transparency duties are in Article 50.'
   tags: [j5]
 
 - id: eu-ai-content-marking-deadline
-  claim: 'Since December 2, 2026, generative AI systems that were already on the EU market before August 2, 2026 must meet the Article 50(2) duty to mark AI-generated content, and new Omnibus bans on sexual deepfakes and AI-generated child abuse material apply.'
+  claim: 'Generative AI products that were on the EU market before August 2, 2026 have had to mark the content they make as AI-generated since December 2, 2026. New EU bans on sexual deepfakes and AI-generated child abuse material started the same day.'
   source: https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/
   sourceTitle: 'Regulation (EU) 2026/1744 text (AI Act Explorer)'
   date: "2026-07-27"
   eventDate: "2026-12-02"
   checked: "2026-11-05"
   confidence: primary
-  notes: 'Art. 111(4) and Art. 113(a) as amended. Deadline has passed; no later change to it was found on 2026-12-24, but the text was not reread. Scope of the new Art. 5 bans was taken from law-firm summaries.'
+  notes: 'Art. 111(4) and Art. 113(a) as amended. Deadline has passed; no later change to it was found on 2026-12-24, but the text was not reread. Scope of the new Art. 5 bans was taken from law-firm summaries. The marking duty is Article 50(2); the bans come from the Digital Omnibus.'
   tags: [u0, j5, p5]
 
 - id: owasp-llm-top10-2026
-  claim: 'OWASP published its 2026 Top 10 for LLM Applications on August 3, 2026, with Excessive Agency rising to number three.'
+  claim: 'OWASP calls this risk "excessive agency", which means an AI is able to do more than it should. It rose to number three in the group''s 2026 list of the top ten risks for apps built on AI language models, published on August 3.'
   source: https://genai.owasp.org/2026/09/01/owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members/
   sourceTitle: 'OWASP GenAI Security Project press release'
   date: "2026-09-01"
   eventDate: "2026-08-03"
   checked: "2026-11-05"
   confidence: primary
-  notes: 'Resource page dated Aug 3 (https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/). "Prompt injection stays #1" and the renamed LLM08 come from secondary coverage (Invicti, CSA); the PDF was not read. genai.owasp.org/llm-top-10/ still shows the 2025 list - don''t link it as the 2026 list.'
+  notes: 'Resource page dated Aug 3 (https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/). "Prompt injection stays #1" and the renamed LLM08 come from secondary coverage (Invicti, CSA); the PDF was not read. genai.owasp.org/llm-top-10/ still shows the 2025 list - don''t link it as the 2026 list. The list is the "Top 10 for LLM Applications".'
   tags: [j5, e3]
 
 - id: colorado-ai-law-replaced
@@ -863,13 +868,13 @@
 # ---------------------------------------------------------------------------
 
 - id: agents-prs-vs-issues-2026
-  claim: 'After adopting AI agents, firms in a study by Chen and Stratton opened 35.7% more pull requests per worker but resolved only 13.7% more issues, a borderline significant change, while time from review submission to merge rose 56.1%.'
+  claim: 'At companies that adopted agents, each worker proposed 35.7% more code changes but finished only 13.7% more tasks, and that smaller rise is only borderline significant, so it could be chance. Changes also took 56.1% longer to get from review to accepted, in this study by Chen and Stratton, which hasn''t been peer reviewed.'
   source: https://fion.ac/jellyfish.pdf
   sourceTitle: 'Chen and Stratton, job-market paper (December 2026 version)'
   date: "2026-12-16"
   checked: "2026-12-24"
   confidence: primary
-  notes: 'Working paper, not peer reviewed. Press coverage quotes older versions with other numbers.'
+  notes: 'Working paper, not peer reviewed. Press coverage quotes older versions with other numbers. The measures are pull requests opened, issues resolved, and time from review submission to merge.'
   tags: [j4, e3, p1]
 
 - id: cagan-feature-team-pms
@@ -923,7 +928,7 @@
   tags: [j2, p5]
 
 - id: anthropic-activity-overstates-productivity
-  claim: 'The Anthropic Institute says the volume of messages and new code "almost certainly overstates how much more productive agents are."'
+  claim: 'The Anthropic Institute, part of Anthropic, says the volume of messages and new code "almost certainly overstates how much more productive agents are." So if those numbers go up on your team, that doesn''t tell you how much more is getting done.'
   source: https://www.anthropic.com/institute/scaling-agents
   sourceTitle: 'Anthropic Institute, on scaling agents'
   date: "2026-12-15"
@@ -941,13 +946,13 @@
   tags: [l1, e3, p1]
 
 - id: together-agent-credential-leak
-  claim: 'Together AI disclosed that an AI coding agent committed a credential to a public repository, and an outsider used it to download stored customer prompt samples before the commit was reverted.'
+  claim: 'Together AI, which runs AI models for other companies, said a coding agent put a secret key into code that anyone could see. Before the change was undone, an outsider used the key to download stored samples of what customers had sent to the models.'
   source: https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026
   sourceTitle: 'Together AI security notice'
   date: "2026-11-21"
   checked: "2026-12-24"
   confidence: primary
-  notes: 'Exact publication date taken from secondary coverage.'
+  notes: 'Exact publication date taken from secondary coverage. In the notice''s terms, the agent committed a credential to a public repository, and the outsider downloaded customer prompt samples.'
   tags: [e3, j5]
 
 # ---------------------------------------------------------------------------
@@ -955,25 +960,27 @@
 # ---------------------------------------------------------------------------
 
 - id: fable-5-2-release
-  claim: 'Anthropic released Claude Fable 5.2 on November 9, 2026 at $8 / $40 per million tokens, 20% below Fable 5.1, and kept its less restricted twin, Mythos 5.2, for verified organizations.'
+  claim: 'Anthropic released Claude Fable 5.2 on November 9, 2026, at a price 20% below Fable 5.1. Its less restricted twin, Mythos 5.2, is still only for organizations that have been verified.'
   source: https://www.anthropic.com/claude-fable-and-mythos-5-2
   sourceTitle: 'Anthropic, "Introducing Claude Fable 5.2 and Claude Mythos 5.2"'
   date: "2026-11-09"
   checked: "2026-12-24"
   confidence: primary
+  notes: 'Price $8 / $40 per million tokens.'
   tags: [u0, j1, j2]
 
 - id: gpt-6-3-astra-release
-  claim: 'OpenAI made GPT-6.3 Astra available in its API on December 11, 2026, at $8 / $40 per million tokens.'
+  claim: 'OpenAI made GPT-6.3 Astra available on December 11, 2026, for companies to build into their products. Its price is 20% below that of GPT-6 Astra, the top model OpenAI released in September.'
   source: https://developers.openai.com/api/docs/changelog
   sourceTitle: 'OpenAI API changelog'
   date: "2026-12-11"
   checked: "2026-12-24"
   confidence: primary
+  notes: 'Available in the API at $8 / $40 per million tokens; GPT-6 Astra is $10 / $50 (gpt-6-astra-release).'
   tags: [u0, j1, j2]
 
 - id: opus-5-6-release
-  claim: 'Anthropic released Claude Opus 5.6 and Sonnet 5.6 on December 21, 2026, at the same prices as the models they replace.'
+  claim: 'Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on December 21, 2026. They cost the same as the models they replace, so price alone isn''t a reason to switch or to wait.'
   source: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
   sourceTitle: 'Anthropic, "Claude Opus 5.6 and Sonnet 5.6"'
   date: "2026-12-21"

@@ -1,10 +1,19 @@
+import { HiddenClash, YourTimeDoesnt } from "@/components/visuals/u3";
+
 <Step>
 
-## The situation
+## Two jobs to finish today
 
-It's Friday, Nov 27, and two jobs for Larkspur's help center landed on you this morning. Larkspur makes scheduling software, and on Tuesday it changes when clients get their appointment reminders, so the help article about that needs an update. And the article on cancellations is still a stub, just a line or two.
+In this lesson you'll run two agents at the same time, check what each of them made, and put their work together. You'll also time it, so that you can see how much of the work is still yours.
 
-Each takes an agent a couple of minutes. You're about to queue them up, one after the other, when you wonder why you're waiting at all.
+Here's the situation. You're a product manager at Larkspur, a made-up company that sells a scheduling app to clinics. When a client books an appointment, the app sends them a reminder beforehand. You look after the help articles, which the clinics' office managers read when they want to know how the app works.
+
+Today is Friday, November 27, and two of those articles need work:
+
+- **Reminders.** The article says clients get their reminder 24 hours before an appointment. On Tuesday that changes to 48 hours. If nobody updates the article, office managers will plan around the wrong time.
+- **Cancellations.** This article is one unfinished line. Office managers want to know how a client cancels, and how much warning the office will get.
+
+You could give the first job to an agent, wait, read the result, and then start the second. But the agent does its part without you, so why not start both now?
 
 <Predict
   id="u3-2.predict-time"
@@ -15,45 +24,58 @@ Each takes an agent a couple of minutes. You're about to queue them up, one afte
     "It stays exactly the same",
     "It gets worse, because agents slow each other down",
   ]}
-  explain="The agents' minutes overlap. Yours don't: you still read two articles, one at a time, and then make them fit together. On short jobs like these, your part is most of the total. You'll time it in the lab."
+  explain="The two agents can write at the same time, but you can only read one article at a time. Then you have to put the two together and check that they fit. On short jobs like these, reading and checking can easily take longer than the writing. You'll time it yourself in a moment."
 />
 
 </Step>
 
 <Step>
 
-## Give each agent its own copy
+## Give each agent its own copy of the folder
 
-This lesson uses **git**, the tool software teams use to track versions of files. You need three words. A **commit** is a saved version, a **branch** is a separate line of saved versions, and a **merge** brings one line into another.
+Both articles are in the same folder. If two agents work in that folder at once, one can save over the other's changes, or read a file that the other has only half finished. The same thing happens when two people edit one document without telling each other.
 
-Two agents in one folder can overwrite each other's edits, and each sees the other's half-finished work. So give each one a <Term id="worktree">worktree</Term>: a second copy of the same project, on its own branch. Claude Code makes one for you:
+So you give each agent its own copy of the whole folder. When they're finished, you bring their changes back into the original, which we'll call the main copy.
+
+Engineers do this all the time, using a program called **git**. It keeps track of every change to the files in a folder. You'll see four of its words in this lesson:
+
+- Saving a version that you can go back to is called making a **commit**.
+- A series of saved versions, kept apart from the main ones, is called a **branch**. Each agent will work on its own.
+- A second copy of the folder, with its own branch, is called a <Term id="worktree">worktree</Term>. You may also hear it called a separate checkout.
+- Bringing the changes from one branch into another is called a **merge**.
+
+You don't have to make the copies yourself. This command tells Claude Code to make one called `reminders` and start an agent in it:
 
 <Prompt label="Example" text={`claude --worktree reminders`} />
 
-That creates the copy in `.claude/worktrees/reminders` on a branch called `worktree-reminders`. Nothing reaches your main copy until you merge it. The folder has to be a git repository with at least one commit, which the lab's setup script takes care of.
+The copy goes in `.claude/worktrees/reminders`, on a branch called `worktree-reminders`. Whatever the agent changes there, your main copy stays as it is until you merge.
+
+This only works in a folder that git is already keeping track of, called a repository or "repo", with at least one commit in it. The lab has a script that sets that up for you.
 
 </Step>
 
 <Step>
 
-## Run it
+## Run both and check their work
 
 <AgentLab
   id="u3-2"
-  goal="Run two agents side by side, review both, combine their work, and find the problem that nothing warned you about."
-  permissions="accept edits. Each agent will ask before it saves its commit, so say yes to that"
+  goal="Get both help articles ready to publish, using two agents at the same time. Then check that the articles agree with each other."
+  permissions="accept edits. The agents can change files without asking, but each one will ask before it saves its commit, so say yes to that"
   questions={[
-    "How long did the agents take, and how long did you?",
-    "What did the two articles disagree about, and what would have caught it?",
-    "Would you split these two jobs the same way again?",
+    "How long did the agents take, and how long did you take?",
+    "What did the two articles disagree about, and what would have caught it earlier?",
+    "Would you run these two jobs at the same time again? What would you change?",
   ]}
 >
 
-**Set up.** In the Claude session that opens, run this script (the `!` tells Claude Code to run it as a terminal command), then type `/exit`:
+**Set up the folder.** Paste the setup command above into your terminal. It opens Claude Code in a practice folder with the help articles in it. Then paste this line. The `!` at the start tells Claude Code to run it as a command:
 
 <Prompt label="Make it a git repository" text={`! bash setup.sh`} />
 
-**Start both.** Open a second terminal. In each one, go to the lab folder and start an agent in its own copy. Note the time.
+When it says it's ready, type `/exit` to close that session.
+
+**Start both agents.** Open a second terminal window, so that you have one for each agent. In the first one, start the agent that will update the reminders article, and give it the job. Write down the time.
 
 <Prompt
   label="Terminal 1"
@@ -65,6 +87,8 @@ That creates the copy in `.claude/worktrees/reminders` on a branch called `workt
   text={`Reminder timing is changing. From Tue Dec 1, 2026, reminders go out 48 hours before the appointment by default, not 24. Accounts that chose their own timing keep it. Update help/reminders.md to match. Add one line at the top of the list in changelog.md, dated 2026-11-27. Change nothing else. Then commit, and tell me what you checked.`}
 />
 
+Don't wait for it to finish. In the second window, start the agent that will write the cancellations article:
+
 <Prompt
   label="Terminal 2"
   text={`cd ~/starboard-labs/u3-2-two-agents && claude --permission-mode acceptEdits --worktree cancellations`}
@@ -75,31 +99,34 @@ That creates the copy in `.claude/worktrees/reminders` on a branch called `workt
   text={`help/cancellations.md is a stub. Write the article, under 150 words. Office managers ask two things: how does a client cancel, and how much warning will we get? Clients cancel from the link in their reminder, so say how long before the appointment the reminder goes out (see help/reminders.md). The office gets an email as soon as a client cancels. Add one line at the top of the list in changelog.md, dated 2026-11-27. Change nothing else. Then commit, and tell me what you checked.`}
 />
 
-**Review each one on its own.** Note when both agents finished, then read their work. When you `/exit` a session, choose to **keep** the worktree. Then run this in either terminal. Lines starting with `+` were added, and lines starting with `-` were removed:
+**Read each one's work.** Write down the time when both agents have finished. Then type `/exit` in each window. If it asks what to do with the worktree, choose to **keep** it, because that's where the agent's work is.
+
+Now run this in either window. It shows what each agent changed. Lines that start with `+` were added, and lines that start with `-` were removed. If the text fills the window, press the space bar to see more and `q` to leave.
 
 <Prompt
   label="See what each agent changed"
   text={`cd ~/starboard-labs/u3-2-two-agents\ngit diff main...worktree-reminders\ngit diff main...worktree-cancellations`}
 />
 
-Would you publish each one? Decide before you go on.
+Would you publish the reminders article? Would you publish the cancellations one? Decide before you go on.
 
-**Combine them.**
+**Combine them.** This brings both sets of changes into the main copy, one after the other:
 
 <Prompt label="Merge, one at a time" text={`git merge worktree-reminders\ngit merge worktree-cancellations`} />
 
-The second merge stops on `changelog.md`, because both agents added a line in the same spot. Git has put both versions in the file and wants you to choose. Open the file, keep both new lines, delete the three marker lines (`<<<<<<<`, `=======`, `>>>>>>>`), and save. Then:
+The second merge will stop and report a conflict in `changelog.md`, the list of what changed in the help articles. That's expected. You asked both agents to add a line at the top of that list, and git doesn't know which one should go there, so it leaves the decision to you.
+
+Open `changelog.md` in any text editor. You'll see both new lines, with three marker lines around and between them that start with `<<<<<<<`, `=======` and `>>>>>>>`. Delete the three marker lines, keep both new lines, and save the file. Then tell git you've sorted it out:
 
 <Prompt label="Finish the merge" text={`git add changelog.md && git commit -m "Merge the cancellations article"`} />
 
-**Now read the two articles together,** `help/reminders.md` and `help/cancellations.md`, as an office manager would on Wednesday, the day after the change. Note the time when you're done.
+**Read the two articles together.** Open `help/reminders.md` and `help/cancellations.md`. Imagine you're an office manager reading them next Wednesday, the day after the reminder time changes. How long before an appointment does the reminder go out? Write down the time when you've finished.
 
 <LookFor>
-- **The clash git showed you.** Both agents added a line in the same place in `changelog.md`. It's annoying, and it's harmless. Git stopped and asked.
-- <Trap /> **The clash it didn't.** The reminders article says 48 hours. The cancellations article most likely says 24, because that's what `reminders.md` said in that agent's copy. Each article was right on its own, and git had nothing to report because they're different files.
-- **Your agent may have hedged.** It might say "see the reminders article" instead of giving a number. Better, and still worth knowing it had no way to see the other job.
-- **The clock.** Compare the agents' minutes with yours: reading twice, fixing the merge, reading again.
-- **Agents that report well.** Did either one tell you what it relied on? "`reminders.md` says 24 hours" is the line that would have let you catch this in review.
+- <Trap /> **Two answers to the same question.** The reminders article now says 48 hours. The cancellations article most likely says 24, because the second agent looked it up in its own copy, where the old time was still there. Git didn't warn you, because it only stops when two people change the same part of the same file.
+- **An article that avoids the number.** The second agent may have written "see the reminders article" instead. That's safer, but the agent still had no way of knowing that the time was about to change.
+- **What each agent said it checked.** If the second one told you "`reminders.md` says 24 hours", that was your chance to notice the problem before you merged.
+- **Where the time went.** Compare how long the agents took with how long you spent reading, merging and reading again.
 </LookFor>
 
 </AgentLab>
@@ -108,34 +135,63 @@ The second merge stops on `changelog.md`, because both agents added a line in th
 
 <Step>
 
-## What "independent" means
+## Choose jobs that can run at the same time
 
-These two jobs looked separate: different articles, different questions. They shared a **fact**. That's the kind of link to look for before you split work.
+These looked like two separate jobs, because they were about different articles. But the cancellations article had to say when the reminder goes out, and the other agent was changing that at the time. Step through it here to see where it went wrong.
 
-Ask of any two jobs:
+<HiddenClash />
 
-- **Do they change the same file?** Git will probably tell you.
-- **Does one rely on something the other is changing?** A number, a name, a rule, a decision. Nobody will tell you.
-- **Would I have to read them together to know they're right?** Then they're one job, or they run in order.
+You could have avoided this in two ways. You could finish the reminders article and merge it before starting the other one. Or you could tell both agents about the change to 48 hours when you give them their jobs.
 
-Here the fix was easy: do the reminders first, merge, then start the cancellations article. Or put the new fact in both prompts.
+Before you start two jobs together, ask three questions:
 
-Good pairs to start with: two unrelated articles, or research on one topic while a draft is written on another. Another good use is one agent working while a fresh one reviews what the last one made.
+- **Will they change the same file?** They did here, in `changelog.md`. Git usually stops and tells you, so this one is easy to put right.
+- **Does one job use something that the other is changing?** That might be a number, a name or a decision. Nothing will warn you about this one, so you have to spot it yourself.
+- **Would I have to read both results to know that either is right?** If so, do them one after the other, or give them to one agent as a single job.
+
+Try it on next week's jobs.
+
+<Check
+  id="u3-2.check-order"
+  objective="u3.parallel"
+  question="You have three more help articles to do and two agents. One corrects the steps for connecting Outlook. One puts next year's prices in the billing article. One answers 'What does Larkspur cost?', and its agent will look the price up in the billing article. What do you run first?"
+  options={[
+    "Billing and the cost question together, then Outlook",
+    "Outlook and billing together, then the cost question",
+    "Outlook and the cost question together, then billing",
+    "Any two of them, because all three are different files",
+  ]}
+  answer={1}
+  why={{
+    0: "The agent answering the cost question would look at its own copy of the billing article, which still has this year's prices.",
+    2: "The cost question would be answered with this year's prices, and then the billing article would change.",
+    3: "The reminders and cancellations articles were different files too, and they still ended up disagreeing.",
+  }}
+  explain="Connecting Outlook has nothing to do with prices, so those two can run together. The cost question needs the new prices, so it has to wait until the billing article is finished and merged."
+/>
 
 </Step>
 
 <Step>
 
-## The queue moves to you
+## Decide how many agents to run
 
-With one agent, you wait for it. With two, they wait for you. That's the <Term id="review-bottleneck">review bottleneck</Term>, and you just met it at the smallest possible size.
+With one agent, you wait for it to finish. With two, there's a good chance that finished work is waiting for you. When work piles up because somebody has to check it, that's called a <Term id="review-bottleneck">review bottleneck</Term>.
 
-It's the same at the scale of a company. In a [December 2026 working paper](https://fion.ac/jellyfish.pdf) on several hundred firms, Chen and Stratton found that after coding agents arrived, pull requests (proposed code changes) opened per worker rose 35.7%, while the time from asking for review to merging rose 56.1%.
+Here are the two jobs from the lab, done both ways. Look at the "You" rows.
 
-So set the number of agents by how much you can read well, not by how many you can start. For most people doing work they care about, that's two or three. If you notice you're skimming, stop one.
+<YourTimeDoesnt />
 
-<Callout title="Is this the same as subagents?" kind="note">
-No. A <Term id="subagent">subagent</Term> is a helper your agent starts for a side task, and it reports back to that agent. Here you started two separate agents, and both report to you.
+Running both at once saves some time, but the reading takes as long as before, and now you have to combine the results as well.
+
+This happens to whole companies too. In [an early paper from December 2026](https://fion.ac/jellyfish.pdf) that hasn't been reviewed by other researchers yet, Chen and Stratton looked at several hundred companies before and after they started using AI agents. Each person proposed 35.7% more code changes, and the wait from asking for a review to having the change added got 56.1% longer.
+
+Now use the times you wrote down in the lab. Suppose you'd started a third agent on a third article at the same moment. Were you still reading when the first two had finished? Then the third article would only have waited in line behind them, and you'd have been tempted to rush all three.
+
+So start with two. Add a third when you've properly read everything the first two made and you're sitting there waiting. If you catch yourself skimming, run fewer.
+
+<Callout title="These aren't subagents" kind="note">
+You may have seen an agent start a helper of its own, to look something up for example. That's called a <Term id="subagent">subagent</Term>, and it reports back to the agent that started it. In this lesson you started both agents yourself, so both of them report to you.
 </Callout>
 
 </Step>
@@ -145,71 +201,71 @@ No. A <Term id="subagent">subagent</Term> is a helper your agent starts for a si
 <Check
   id="u3-2.check-split"
   objective="u3.parallel"
-  question="Which pair is safest to run at the same time?"
+  question="Which of these pairs is safest to give to two agents at the same time?"
   options={[
-    "Renaming a feature across the help center, and writing a new article about that feature",
-    "Setting the new price tiers, and drafting the email that announces them",
+    "Renaming a feature in every help article, and writing a new article about that feature",
+    "Setting the new prices, and drafting the email that announces them",
     "An article on exporting data, and an article on changing your time zone",
     "Summarizing customer interviews, and writing the plan based on that summary",
   ]}
   answer={2}
   why={{
-    0: "The new article will use the old name, because it can't see the rename happening.",
-    1: "The email needs the finished prices. Started together, it has to guess or leave gaps.",
-    3: "The plan depends on the summary, so it runs second.",
+    0: "The agent writing the new article can't see the renaming, so it will probably use the old name.",
+    1: "The email needs the finished prices. If both start together, the agent writing it has to guess them or leave a gap.",
+    3: "The plan needs the summary, so the summary has to be finished first.",
   }}
-  explain="Neither article relies on anything the other changes, and you can judge each one without the other. The rest share a fact or have an order."
+  explain="Neither article uses anything that the other one changes, and you can check each of them without looking at the other. In every other pair, one job needs something from the other."
 />
 
 <Check
   id="u3-2.check-clean-merge"
   objective="u3.parallel"
-  question="Three agents finished, and all three branches merged with no conflicts. What do you know?"
+  question="Three agents worked at the same time. One updated the price list, one wrote a sales email and one wrote a page of common questions. You merged all three and git reported no conflicts. What do you know now?"
   options={[
     "The three pieces of work agree with each other",
-    "No two of them changed the same lines. Whether they agree is still for you to check",
+    "No two of them changed the same lines",
     "Each agent checked its work against the others",
     "It's ready to publish",
   ]}
   answer={1}
   why={{
-    0: "Git compares lines of text. It doesn't know that 24 hours in one file contradicts 48 in another.",
-    2: "Each worked in its own copy and couldn't see the others.",
-    3: "You haven't read them side by side yet, and that's where this lab's mistake was.",
+    0: "Git doesn't understand what the text says. If the email has the old price and the price list has the new one, it won't notice.",
+    2: "Each agent worked in its own copy, so it couldn't see what the others were writing.",
+    3: "You haven't read the three together yet. In the lab, that's how you found the two reminder times.",
   }}
-  explain="A clean merge is about text, not meaning. Read the pieces together, looking for shared numbers, names and dates."
+  explain="Git compares lines of text. It can't tell you whether the email gives the same price as the price list. To find that out, read them side by side and look for the numbers, names and dates that appear in more than one."
 />
 
 <Check
   id="u3-2.check-limit"
   objective="u3.parallel"
-  question="With four agents running, you realize you approved the last two pieces of work after a glance. What's the best change?"
+  question="You have four agents running, and you realize you only glanced at the last two pieces of work before you approved them. What should you change?"
   options={[
     "Add a fifth agent to review the other four, and stop reading",
-    "Ask the agents for shorter summaries",
-    "Work longer hours until the queue clears",
-    "Run fewer at once, and put the reading time you get back into the risky ones",
+    "Ask the agents for shorter summaries, and approve those",
+    "Work longer hours until you've caught up",
+    "Run fewer at once, and read the work properly",
   ]}
   answer={3}
   why={{
-    0: "A reviewing agent can help you find things. It can't be the only one looking, since it can miss the same things.",
-    1: "Then you'd be approving the summary. U1.6 showed what a summary can leave out.",
-    2: "The queue will fill at the same speed tomorrow.",
+    0: "Another agent can help you find mistakes, but it will miss some. Somebody who knows the product still has to look.",
+    1: "Then you'd be approving the summary. If the agent made a mistake it didn't notice, the summary won't mention it.",
+    2: "Four agents will fill up your list again tomorrow.",
   }}
-  explain="Your attention sets the limit. Work that ships unread wasn't really finished faster."
+  explain="Four agents are making more than you can read. Go back to the two you only glanced at, and then run as many as you can keep up with."
 />
 
 </Step>
 
 <Step>
 
-<Callout title="Take this with you" kind="key">
-- One agent, one copy: `claude --worktree <name>`.
-- Two jobs are independent only if **neither relies on something the other is changing**.
-- A clean merge means the **text** fits. Read the results together to see if the **meaning** does.
-- Run as many agents as you can **review well**, and no more.
+<Callout title="What to remember" kind="key">
+- Give each agent **its own copy** of the folder with `claude --worktree <name>`.
+- Run two jobs together only if **neither one uses something the other is changing**.
+- Git warns you when two agents change the same lines. It **can't tell you that two articles disagree**, so read them together.
+- Run as many agents as **you can read the work of**. Start with two.
 </Callout>
 
-**Try it this week:** run two unrelated jobs side by side and write down three times: when you started, when both agents finished, and when you finished reviewing.
+**Try it this week:** choose two of your own jobs that don't depend on each other and give them to two agents at once. Write down when you started, when both agents finished, and when you finished checking.
 
 </Step>

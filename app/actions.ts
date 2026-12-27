@@ -42,6 +42,16 @@ export async function saveLessonStep(lessonKey: string, step: number, completed:
   refresh();
 }
 
+/** Undoes "Mark complete". The furthest step reached is kept. */
+export async function reopenLesson(lessonKey: string) {
+  await dbReady();
+  await db
+    .update(schema.lessonProgress)
+    .set({ status: "started", completedAt: null })
+    .where(eq(schema.lessonProgress.lessonKey, lessonKey));
+  refresh();
+}
+
 export async function recordAttempt(input: {
   itemId: string;
   objectiveId?: string;

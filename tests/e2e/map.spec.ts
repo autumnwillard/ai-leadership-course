@@ -1,19 +1,19 @@
+import { existsSync } from "node:fs";
 import { createClient } from "@libsql/client";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-// The course map (DESIGN.md §5.6): the holo-ring's three rings are one tab stop each with
-// roving focus (arrows move and select, Enter goes in, Esc goes out), every ring has a list
-// twin, the mission index links every lesson, and it passes axe at 1280 and
-// 390 without sideways scroll. It seeds a little progress so the ring shows its states and
-// removes it afterwards.
+// Missions, /map (DESIGN.md §5.6): the lesson to pick up, jump links to each block, then every
+// block, module and lesson as plain links. Progress is seeded in the test DB only, and removed
+// after each test, so every test starts as a new learner.
 
 const SHOTS = process.env.SHOT_DIR;
 const NAV = { timeout: 60_000 };
-const SEEDED = ["u1-agent-craft/01-the-agent-loop-felt", "u1-agent-craft/02-goal-a-way-to-check-it"];
+const DONE = "u1-agent-craft/01-the-agent-loop-felt";
+const NOW = "u1-agent-craft/02-goal-a-way-to-check-it";
 
 async function sql(statements: { sql: string; args?: (string | number)[] }[]) {
-  const db = createClient({ url: "file:data/test.db" });
+  const db = createClient({ url: "file:data/test.db", timeout: 5000 });
   try {
     for (const s of statements) await db.execute(s);
   } finally {
@@ -21,134 +21,198 @@ async function sql(statements: { sql: string; args?: (string | number)[] }[]) {
   }
 }
 
+const seeded = new Set<string>();
+async function seed(rows: [key: string, status: "started" | "completed"][]) {
+  const now = Date.now();
+  for (const [key] of rows) seeded.add(key);
+  await sql(
+    rows.map(([key, status], i) => ({
+      sql: "INSERT OR REPLACE INTO lesson_progress (lesson_key, status, started_at, completed_at) VALUES (?, ?, ?, " + (status === "completed" ? "?)" : "NULL)"),
+      args: status === "completed" ? [key, status, now + i, now + i] : [key, status, now + i],
+    })),
+  );
+}
+
+test.beforeAll(async ({ browser }) => {
+  // The first request migrates the test DB.
+  const page = await browser.newPage();
+  await page.goto("/map");
+  await expect(pick(page)).toBeVisible(NAV);
+  await page.close();
+});
+
 // First compiles under `next dev` are slow.
 test.beforeEach(() => test.slow());
 
-test.afterAll(() =>
-  sql([{ sql: `DELETE FROM lesson_progress WHERE lesson_key IN (?, ?)`, args: SEEDED }]).catch(() => {}),
-);
+test.afterEach(async () => {
+  await sql([...seeded].map((key) => ({ sql: "DELETE FROM lesson_progress WHERE lesson_key = ?", args: [key] })));
+  seeded.clear();
+});
 
 async function open(page: Page) {
   await page.addInitScript(() => sessionStorage.setItem("sb-boot", "1"));
   await page.goto("/map");
-  await expect(ring(page, "Blocks").getByRole("radio", { checked: true })).toBeVisible(NAV);
+  await expect(pick(page)).toBeVisible(NAV);
 }
 
-const ring = (page: Page, name: string | RegExp) => page.getByRole("radiogroup", { name });
+const pick = (page: Page) => page.getByRole("region", { name: /^(Start with this lesson|Pick up here|All caught up)$/ });
+const mod = (page: Page, name: RegExp) => page.getByRole("article").filter({ has: page.getByRole("heading", { level: 3, name }) });
 
 async function expectNoAxeViolations(page: Page) {
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
   expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
 }
 
-test("each ring is one tab stop: arrows move and select, Enter goes in, Esc goes out", async ({ page }) => {
+test("a new learner is told where to start", async ({ page }) => {
   await open(page);
-  const blocks = ring(page, "Blocks");
-  await blocks.getByRole("radio", { checked: true }).focus();
-  await page.keyboard.press("Home");
-  await expect(blocks.getByRole("radio", { name: /^Use,/ })).toBeFocused();
-  await page.keyboard.press("ArrowRight");
-  const judge = blocks.getByRole("radio", { name: /^Judge,/ });
-  await expect(judge).toBeFocused();
-  await expect(judge).toHaveAttribute("aria-checked", "true");
-  await expect(blocks.getByRole("radio", { checked: true })).toHaveCount(1);
-  await expect(page.getByRole("heading", { level: 2, name: "Judge" })).toBeVisible();
-
-  // One tab stop per ring: Tab leaves the blocks ring for the selected module.
-  await page.keyboard.press("Tab");
-  const modules = ring(page, "Modules in Judge");
-  await expect(modules.getByRole("radio", { name: /^J1 / })).toBeFocused();
-  await page.keyboard.press("Shift+Tab");
-  await expect(judge).toBeFocused();
-
-  // Enter goes inward: blocks → modules → lessons → the lesson's action.
-  await page.keyboard.press("Enter");
-  await expect(modules.getByRole("radio", { name: /^J1 / })).toBeFocused();
-  await page.keyboard.press("ArrowRight");
-  await expect(modules.getByRole("radio", { name: /^J2 / })).toBeFocused();
-  await expect(modules.getByRole("radio", { name: /^J2 / })).toHaveAttribute("aria-checked", "true");
-  await page.keyboard.press("Enter");
-  const lessons = ring(page, "Lessons in J2");
-  await expect(lessons.getByRole("radio", { name: /^J2\.1 / })).toBeFocused();
-  await page.keyboard.press("ArrowRight");
-  await expect(lessons.getByRole("radio", { name: /^J2\.2 / })).toBeFocused();
-  await page.keyboard.press("ArrowLeft");
-  await page.keyboard.press("ArrowLeft"); // wraps to the last lesson
-  await expect(lessons.getByRole("radio", { checked: true })).toBeFocused();
-  await expect(lessons.getByRole("radio", { name: /^J2\.1 / })).toHaveAttribute("aria-checked", "false");
-  await page.keyboard.press("Home");
-  await page.keyboard.press("ArrowRight");
-  await page.keyboard.press("Enter");
-  const action = page.getByRole("link", { name: /^Start lesson J2\.2 / });
-  await expect(action).toBeFocused();
-  await expect(action).toHaveAttribute("href", /^\/m\/j2-[^/]+\/[^/]+$/);
-
-  // Esc goes outward, and never leaves the page until past the blocks ring.
-  await page.keyboard.press("Escape");
-  await expect(lessons.getByRole("radio", { name: /^J2\.2 / })).toBeFocused();
-  await page.keyboard.press("Escape");
-  await expect(modules.getByRole("radio", { name: /^J2 / })).toBeFocused();
-  await page.keyboard.press("Escape");
-  await expect(judge).toBeFocused();
-  await expect(page).toHaveURL(/\/map$/);
-  await page.keyboard.press("Escape"); // the top bar's Back
-  await expect(page).toHaveURL(/\/$/, NAV);
+  await expect(page).toHaveTitle(/Missions/);
+  await expect(page.getByRole("heading", { level: 1, name: "Missions" })).toBeVisible();
+  await expect(page.locator("#main").getByText(/^0 of \d+ lessons done$/)).toBeVisible();
+  const strip = page.getByRole("region", { name: "Start with this lesson" });
+  await expect(strip).toContainText(/U0\.1\s*What AI is/);
+  await expect(strip).toContainText(/\d+ min/);
+  await expect(strip.getByRole("link")).toHaveCount(1);
+  const current = page.getByRole("article").locator("[aria-current]");
+  await expect(current).toHaveCount(1);
+  await expect(current).toContainText("Up next");
+  await strip.getByRole("link", { name: "Start U0.1" }).click();
+  await expect(page).toHaveURL(/\/m\/u0-start-here\/00-/, NAV);
 });
 
-test("every ring has a list twin, and the lists link to modules and lessons", async ({ page }) => {
+test("a returning learner continues the lesson in progress", async ({ page }) => {
+  await seed([[DONE, "completed"], [NOW, "started"]]);
   await open(page);
-  const left = page.locator(".m-left");
-  await left.getByRole("button", { name: /^Lead/ }).click();
-  await expect(ring(page, "Blocks").getByRole("radio", { name: /^Lead,/ })).toHaveAttribute("aria-checked", "true");
-  await expect(left.getByRole("button", { name: /^Lead/ })).toBeFocused();
+  await expect(page.locator("#main").getByText(/^1 of \d+ lessons done$/)).toBeVisible();
+  const strip = page.getByRole("region", { name: "Pick up here" });
+  await expect(strip).toContainText("In progress");
+  await expect(strip.getByRole("link", { name: "Continue U1.2" })).toHaveAttribute("href", `/m/${NOW}`);
 
-  await left.getByRole("button", { name: /^Engineering track/ }).click();
-  const e2 = left.getByRole("button", { name: /^E2 / });
-  await e2.click();
-  await expect(e2).toHaveAttribute("aria-pressed", "true");
-  await expect(ring(page, "Modules in Engineering track").getByRole("radio", { name: /^E2 / })).toHaveAttribute("aria-checked", "true");
+  const u1 = mod(page, /^U1/);
+  await expect(u1).toContainText(/1 of \d+ done/);
+  await expect(u1.locator(`a[href="/m/${DONE}"]`)).toContainText("Completed");
+  const current = page.getByRole("article").locator("[aria-current]");
+  await expect(current).toHaveCount(1);
+  await expect(current).toHaveAttribute("href", `/m/${NOW}`);
+  await expect(current.locator(".chip-signal")).toHaveText("In progress");
+});
 
-  const detail = page.locator(".m-right");
-  const third = detail.getByRole("button", { name: /^E2\.3 / });
-  await third.click();
-  await expect(third).toHaveAttribute("aria-pressed", "true");
-  await expect(ring(page, "Lessons in E2").getByRole("radio", { name: /^E2\.3 / })).toHaveAttribute("aria-checked", "true");
+test("after a finished lesson, the next one in order is up", async ({ page }) => {
+  await seed([[DONE, "completed"]]);
+  await open(page);
+  await expect(page.getByRole("region", { name: "Pick up here" }).getByRole("link", { name: "Start U1.2" })).toBeVisible();
+});
 
-  // Esc from a list goes to its ring.
-  await page.keyboard.press("Escape");
-  await expect(ring(page, "Lessons in E2").getByRole("radio", { name: /^E2\.3 / })).toBeFocused();
+test("with every written lesson done, the strip points to Review", async ({ page }) => {
+  await open(page);
+  const hrefs = await page.locator(".m-row").evaluateAll((els) => els.map((e) => e.getAttribute("href")!));
+  const written = hrefs.map((h) => h.replace("/m/", "")).filter((k) => existsSync(`content/modules/${k}.mdx`));
+  expect(written.length).toBeGreaterThan(0);
+  await seed(written.map((k) => [k, "completed"]));
+  await page.reload();
+  const strip = page.getByRole("region", { name: "All caught up" });
+  await expect(strip).toContainText("finished every lesson", NAV);
+  await expect(strip.getByRole("link", { name: "Go to Review" })).toHaveAttribute("href", "/review");
+  await expect(page.getByRole("article").locator("[aria-current]")).toHaveCount(0);
+});
 
-  await detail.getByRole("link", { name: /^Module overview/ }).click();
-  await expect(page).toHaveURL(/\/m\/e2-[^/]+$/, NAV);
+for (const width of [1280, 390]) {
+  test(`jump links land each block clear of the top bar at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await open(page);
+    const links = page.getByRole("navigation", { name: "Jump to" }).getByRole("link");
+    const n = await links.count();
+    expect(n).toBeGreaterThan(1);
+    for (let i = 0; i < n; i++) {
+      const link = links.nth(i);
+      await expect(link).toHaveAccessibleName(/\d+\/\d+ done$/);
+      const id = (await link.getAttribute("href"))!.slice(1);
+      await link.click();
+      await expect(page).toHaveURL(new RegExp(`#${id}$`));
+      const heading = page.locator(`#${id}-h`);
+      await expect(heading).toBeInViewport();
+      const gap = await heading.evaluate((h) => h.getBoundingClientRect().top - document.querySelector(".topbar")!.getBoundingClientRect().bottom);
+      expect(gap, `${id} hidden by the top bar`).toBeGreaterThanOrEqual(0);
+    }
+  });
+}
 
-  // The mission index lists every lesson as a plain link.
+test("every lesson is one link in course order, and modules link to their page", async ({ page }) => {
+  await open(page);
+  const rows = page.locator(".m-row");
+  const total = Number((await page.locator(".m-count").innerText()).match(/of (\d+)/)![1]);
+  await expect(rows).toHaveCount(total);
+  const heights = await rows.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height));
+  expect(Math.min(...heights)).toBeGreaterThanOrEqual(40);
+  await expect(mod(page, /^U1/).locator(".m-row-code")).toHaveText(["U1.1", "U1.2", "U1.3", "U1.4", "U1.5", "U1.6"]);
+
+  await mod(page, /^U1/).getByRole("link", { name: /Watch an agent work/ }).click();
+  await expect(page).toHaveURL(new RegExp(`/m/${DONE}$`), NAV);
   await page.goto("/map");
-  const index = page.getByRole("region", { name: "Mission index" });
-  await expect(index.getByRole("article")).toHaveCount(19, NAV);
-  await index.getByRole("link", { name: /The agent loop, felt/ }).click();
-  await expect(page).toHaveURL(/\/m\/u1-agent-craft\/01-the-agent-loop-felt$/, NAV);
+  await mod(page, /^E2/).getByRole("link", { name: /^E2 / }).click();
+  await expect(page).toHaveURL(/\/m\/e2-[^/]+$/, NAV);
+});
+
+test("lessons not written yet say so, once per module when none are", async ({ page }) => {
+  await open(page);
+  let unwritten = 0;
+  for (const m of await page.getByRole("article").all()) {
+    const hrefs = await m.locator(".m-row").evaluateAll((els) => els.map((e) => e.getAttribute("href")!));
+    const missing = hrefs.filter((h) => !existsSync(`content/modules/${h.replace("/m/", "")}.mdx`));
+    unwritten += missing.length;
+    const label = m.getByText("Not written yet", { exact: true });
+    if (missing.length === hrefs.length) {
+      await expect(label).toHaveCount(1);
+      await expect(m.locator(".m-row").getByText("Not written yet")).toHaveCount(0);
+    } else {
+      await expect(label).toHaveCount(missing.length);
+      for (const h of missing) await expect(m.locator(`a[href="${h}"]`)).toContainText("Not written yet");
+    }
+  }
+  if (unwritten) await expect(page.getByText(`${unwritten} lessons aren’t written yet`)).toBeVisible();
+});
+
+test("keyboard: strip, jump links, then modules and lessons in order", async ({ page }) => {
+  await open(page);
+  const start = pick(page).getByRole("link");
+  await start.focus();
+  const jumps = page.getByRole("navigation", { name: "Jump to" }).getByRole("link");
+  const n = await jumps.count();
+  for (let i = 0; i < n; i++) {
+    await page.keyboard.press("Tab");
+    await expect(jumps.nth(i)).toBeFocused();
+  }
+  const first = page.getByRole("article").first().getByRole("link");
+  for (let i = 0; i < 3; i++) {
+    await page.keyboard.press("Tab");
+    await expect(first.nth(i)).toBeFocused();
+  }
+  expect(await page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle)).not.toBe("none");
+
+  // A jump link moves the tab order with it.
+  await jumps.nth(1).focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#judge$/);
+  await page.keyboard.press("Tab");
+  await expect(mod(page, /^J1/).getByRole("link").first()).toBeFocused();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/m\/j1-[^/]+\/01-/, NAV);
 });
 
 for (const width of [1280, 390]) {
   test(`passes axe and fits at ${width}px`, async ({ page }) => {
-    await sql([
-      {
-        sql: "INSERT OR REPLACE INTO lesson_progress (lesson_key, status, started_at, completed_at) VALUES (?, 'completed', ?, ?), (?, 'started', ?, NULL)",
-        args: [SEEDED[0], Date.now() - 60_000, Date.now(), SEEDED[1], Date.now()],
-      },
-    ]).catch(() => {}); // the table appears on the first request; the checks below don't need the seed
     await page.setViewportSize({ width, height: 900 });
     await open(page);
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/map-new-${width}.png` });
+    await seed([[DONE, "completed"], [NOW, "started"]]);
+    await page.reload();
+    await expect(page.getByRole("region", { name: "Pick up here" })).toBeVisible(NAV);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     expect(overflow, "page scrolls sideways").toBeLessThanOrEqual(0);
     await expectNoAxeViolations(page);
-    // Labs only filters without breaking anything.
-    await page.getByRole("button", { name: "Labs only" }).click();
-    await expect(page.getByRole("button", { name: "Labs only" })).toHaveAttribute("aria-pressed", "true");
-    await page.getByRole("button", { name: "Labs only" }).click();
-    // The focus ring on the ring shows.
-    await ring(page, "Blocks").getByRole("radio", { checked: true }).focus();
-    await page.keyboard.press("ArrowRight");
-    if (SHOTS) await page.screenshot({ path: `${SHOTS}/map-${width}.png`, fullPage: true });
+    if (SHOTS) {
+      await page.screenshot({ path: `${SHOTS}/map-top-${width}.png` });
+      await page.screenshot({ path: `${SHOTS}/map-${width}.png`, fullPage: true });
+    }
   });
 }

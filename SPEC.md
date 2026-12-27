@@ -30,7 +30,7 @@ An interactive, local-first course on AI for product managers and engineering ma
 
 ## 3. Curriculum
 
-**The lesson-level outline is [`docs/TOC.md`](docs/TOC.md), and it is authoritative.** The research tracks ([`curriculum-engineering.md`](docs/research/curriculum-engineering.md), [`curriculum-product.md`](docs/research/curriculum-product.md)) were merged, then restructured after a practitioner review ([`docs/reviews/toc-review.md`](docs/reviews/toc-review.md)). The review cut business fluff and moved hands-on agent use to the front. Taking everything is about 22.5 h with 28 agent labs.
+**The lesson-level outline is [`docs/TOC.md`](docs/TOC.md), and it is authoritative.** The research tracks ([`curriculum-engineering.md`](docs/research/curriculum-engineering.md), [`curriculum-product.md`](docs/research/curriculum-product.md)) were merged, then restructured after a practitioner review ([`docs/reviews/toc-review.md`](docs/reviews/toc-review.md)). The review cut business fluff and moved hands-on agent use to the front. Taking everything is about 25 h with 28 agent labs.
 
 ### 3.1 Structure
 | Block | Modules | Hours | Focus |
@@ -64,7 +64,7 @@ Detail: [`interactivity.md`](docs/research/interactivity.md).
 
 ### 4.1 Lesson shape (5–15 min)
 1. Situation hook + an ungraded **predict** question.
-2. Short explanation steps revealed one at a time, with an interaction every 1–3 minutes.
+2. Short explanation steps on one scrolling page, with an interaction every 1–3 minutes.
 3. Interactive centerpiece (see 4.2).
 4. 3–5 scenario checks with instant feedback. Feedback explains why each tempting wrong answer is wrong.
 5. "Ask" card and review prompts added to the review queue.
@@ -132,7 +132,7 @@ Detail, including wireframes: [`ui.md`](docs/research/ui.md).
 **Screens:**
 - **Dashboard (`/`):** continue, reviews due, weekly rhythm, skill-map summary.
 - **Course map (`/map`):** modules and tracks, mastery per module.
-- **Lesson (`/m/[module]/[lesson]`):** stepped reveal, sticky progress.
+- **Lesson (`/m/[module]/[lesson]`):** steps on one scrolling page, nothing gated, with Mark complete and Next always in a sticky bar.
 - **Quiz:** module scenario quiz and results.
 - **Review (`/review`):** the flashcard queue.
 - **Glossary**, **Progress** and **Settings** (sound, motion, export/import).

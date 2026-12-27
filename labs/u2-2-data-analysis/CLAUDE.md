@@ -1,4 +1,4 @@
-# Lab U2.2: Data analysis
+# Lab U2.2: Find out what's behind a number
 
 This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
 

@@ -2,44 +2,66 @@ id: p2-ai-in-your-product-process
 code: P2
 title: "AI in your product process"
 block: product
-hours: 1.0
-summary: "Using AI inside the team: pick the right internal process, keep discovery honest, build one working loop, and run it so it doesn't rot."
-artifact: "a working intake loop: a skill, a routing rule set and a weekly audit you can point at your own feedback"
+hours: 1.25
+summary: "Use AI for your team's own work: choose the right job to start with, keep talking to real customers, have an agent sort your feedback, and make sure somebody keeps checking it."
+artifact: "an agent that sorts customer feedback by your rules, and a one-page plan for checking it every week"
 objectives:
   - id: p2.pick
-    text: "Pick the internal process worth handing to AI, using volume, checkability and the cost of a miss."
+    text: "Choose which of your team's jobs to hand to AI first, from how often it happens, how easy it is to check and what a mistake costs."
   - id: p2.discovery
-    text: "Use AI in customer discovery without replacing customers or your own understanding of them."
+    text: "Use AI to help you interview customers, without letting it answer for them or do your thinking."
   - id: p2.loop
-    text: "Build a repeatable intake loop that routes feedback, says when it isn't sure, and can be checked against labels."
+    text: "Have an agent sort customer feedback, compare its choices with yours, and write rules that still work next week."
   - id: p2.own
-    text: "Run an AI-assisted process as a team, with an owner, an audit and a stop rule."
+    text: "Write a plan for an agent that runs every week: who checks it, what they read, and when to switch it off."
 lessons:
   - slug: 01-pick-the-process
-    title: "Pick the process"
-    summary: "Eight internal processes, one slot → choose what to hand over, and to what degree."
+    title: "Choose which job to hand to AI first"
+    summary: "Sort eight of a product team's regular jobs by how much AI should do, and pick a safe one to start with."
+    goals:
+      - text: "Decide how much of a job to hand to AI: let it write drafts, let it do the work while you check some of it, or keep the job yourself."
+        practice: "Sort the other seven"
+      - text: "Choose the first job your team should hand to AI, and explain why it's a safe place to start."
+        practice: "Sort the other seven"
     minutes: 15
     objectives: [p2.pick]
   - slug: 02-discovery-without-fake-customers
-    title: "Discovery without fake customers"
-    summary: "Where AI helps with interviews, and why synthetic users can't tell you what you don't know."
+    title: "Interview real customers with AI's help"
+    summary: "Turn an AI's guesses into questions for real customers, and compare its reading of an interview with your own."
+    goals:
+      - text: "Turn something an AI made up about your customers into a question for a real one, without hinting at the answer."
+        practice: "Turn a guess into a good question"
+      - text: "Write your own notes on an interview before you see an AI's, then use the transcript to settle where they differ."
+        practice: "Write down what you noticed first"
     minutes: 15
     objectives: [p2.discovery]
   - slug: 03-build-the-intake-loop
-    title: "Build the intake loop"
-    summary: "Route a week of messy feedback with an agent, then score it against human labels."
-    minutes: 20
+    title: "Get an agent to sort customer feedback"
+    summary: "Have an agent sort a week of customer messages, compare its choices with yours, and write rules that still work the next week."
+    minutes: 30
+    goals:
+      - text: "Compare an agent's sorting with your own, and pick out the mistakes that matter most."
+        practice: "Try it on two weeks of messages"
+      - text: "Turn an agent's mistake into a written rule that also works on next week's messages."
+        practice: "Try it on two weeks of messages"
+      - text: "Decide what to do when a customer's message contains orders for your agent."
+        practice: "Try it on two weeks of messages"
     objectives: [p2.loop]
     lab:
       id: p2-3
-      title: "Build the intake loop"
+      title: "Get an agent to sort customer feedback"
       minutes: 20
       where: terminal
-      whereWhy: "The agent reads the feedback file, writes a routing file, and you run a script that scores it against human labels."
+      whereWhy: "The agent reads the messages from a file and writes its choices to another. Then you run a script that compares them with yours."
       folder: p2-3-intake-loop
       mode: acceptEdits
   - slug: 04-run-it-as-a-team
-    title: "Run it as a team"
-    summary: "Six weeks in, nobody checks it anymore → owner, audit and stop rule."
-    minutes: 10
+    title: "Keep checking an agent's work"
+    summary: "An agent's mistake cost you a customer, and nobody noticed. Choose what to check each week, and when to switch the agent off."
+    minutes: 15
+    goals:
+      - text: "Choose which ten pieces of an agent's work to read each week, so a serious mistake doesn't slip past."
+        practice: "Which messages should you read?"
+      - text: "Write a one-page plan for an agent that runs every week: who checks it, when to switch it off, and when to test it again."
+        practice: "Write a plan you and Sam can agree on"
     objectives: [p2.own]

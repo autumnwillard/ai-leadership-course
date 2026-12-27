@@ -2,58 +2,92 @@ id: p5-shipping-ai-features
 code: P5
 title: "Developing AI features"
 block: product
-hours: 1.5
-summary: "The decisions a PM owns when the product itself uses AI: autonomy, what good means, reading outputs, evals, cost per use, and the launch call."
-artifact: "an AI feature one-pager with the eval attached"
+hours: 1.75
+summary: "The decisions you make when your own product uses AI: what it may do without asking, what a good answer looks like, what to fix first, what it costs, and whether to launch it."
+artifact: "a one-page plan for an AI feature, with your test results attached"
 objectives:
   - id: p5.autonomy
-    text: "Set how much an AI feature may do alone from the cost and reversibility of a mistake."
+    text: "Decide what an AI feature may do without asking, from what a mistake would cost and whether it can be undone."
   - id: p5.good
-    text: "Turn vague quality goals into pass/fail checks, and use code for the ones code can judge."
+    text: "Turn words like \"helpful\" into pass or fail checks, and let code do the ones it can."
   - id: p5.errors
-    text: "Read real outputs, group the failures, and pick what to fix first."
+    text: "Read an AI feature's answers, sort the bad ones by what went wrong, and choose what to fix first."
   - id: p5.eval
-    text: "Build a small eval and check an agent grader against your own labels before trusting it."
+    text: "Mark a set of answers yourself, and use them to find out whether an AI grader can be trusted."
   - id: p5.cost
-    text: "Work out what each use costs, spot who the feature loses money on, and choose a price or a limit."
+    text: "Work out what an AI feature costs each time it's used, find the customers you'd lose money on, and choose what to do."
   - id: p5.launch
-    text: "Design for wrong answers, and make a launch call with a rollback trigger."
+    text: "Plan for wrong answers, decide what's ready to launch, and agree what would make you switch it off."
 lessons:
   - slug: 01-how-much-autonomy
-    title: "How much autonomy?"
-    summary: "Suggest → draft → act with undo → act and report. Set it by the cost of a mistake."
+    title: "Decide what an AI feature may do without asking"
+    summary: "Choose how much an AI assistant may do by itself for six actions, then make sure it can't go further."
+    goals:
+      - text: "Choose how much an AI feature may do by itself, from what a mistake would cost, whether it can be undone and who would notice."
+        practice: "Choose a level for six actions"
+      - text: "Tell your engineers what to build so that an AI feature can't go past a limit you set."
+        practice: "Make sure it can't go further"
     minutes: 15
     objectives: [p5.autonomy]
   - slug: 02-defining-good
-    title: "Defining \"good\""
-    summary: "Rewrite vague criteria into concrete pass/fail checks."
+    title: "Define what a good AI answer looks like"
+    summary: "Turn words like \"accurate and helpful\" into checks that two people would use the same way."
+    goals:
+      - text: "Rewrite a vague word like \"helpful\" as a pass or fail check that two people would use the same way."
+        practice: "Rewrite three pieces of feedback"
+      - text: "Sort your checks into the ones a computer program can do and the ones that need a person's judgment."
+        practice: "Rewrite three pieces of feedback"
     minutes: 15
     objectives: [p5.good]
   - slug: 03-read-the-outputs
-    title: "Read the outputs"
-    summary: "Twelve assistant answers → group the failures and find the one to fix first."
+    title: "Read AI answers and choose what to fix first"
+    summary: "Mark twelve answers pass or fail, sort the bad ones by what went wrong, and choose which problem to fix first."
+    goals:
+      - text: "Mark an AI feature's answers pass or fail, and sort the bad ones by what went wrong."
+        practice: "Read and sort twelve answers"
+      - text: "Choose which kind of mistake to fix first, from how often it happens and how much harm it does."
+        practice: "Read and sort twelve answers"
     minutes: 15
     objectives: [p5.errors]
   - slug: 04-a-20-case-eval-with-an-agent-grader
-    title: "A 20-case eval with an agent grader"
-    summary: "Check the grader against your own labels."
-    minutes: 20
+    title: "Check whether an AI can grade answers for you"
+    summary: "Mark 20 answers yourself, have an AI mark the same 20, and count how many of the bad ones it misses."
+    goals:
+      - text: "Measure how many bad answers an AI grader misses, by marking the same answers yourself."
+        practice: "Grade 20 answers, then check the grader"
+      - text: "Decide whether a grader's score is a good reason to trust it, and what to test next."
+        practice: "Would you trust these two graders?"
+    minutes: 25
     objectives: [p5.eval]
     lab:
       id: p5-4
-      title: "A 20-case eval with an agent grader"
+      title: "Check whether an AI can grade answers for you"
       minutes: 20
       where: terminal
       whereWhy: "The agent grades a CSV of answers in the lab folder, and you run a script that compares its grades with yours."
       folder: p5-4-agent-grader
       mode: acceptEdits
   - slug: 05-what-each-use-costs
-    title: "What each use costs"
-    summary: "Cost per task, the heavy user problem, and price, cap or absorb."
-    minutes: 10
+    title: "Find out what an AI feature costs you"
+    summary: "Work out what one question really costs, find the customers you'd lose money on, and choose what to do about them."
+    goals:
+      - text: "Work out what a conversation with an AI feature costs, including the follow-up questions."
+        practice: "What does one question cost?"
+      - text: "Choose a cheaper model, a limit or both, so your heaviest customers don't cost more than they pay."
+        practice: "Make the heaviest account pay its way"
+      - text: "Ask for the numbers that show which customers you lose money on, when all you have is an average."
+        practice: "Try it on another feature"
+    minutes: 15
     objectives: [p5.cost]
   - slug: 06-when-its-wrong-and-launch-or-not
-    title: "When it's wrong, and launch-or-not"
-    summary: "Sources, \"I don't know,\" undo and escalation, then a beta-results decision and what to watch after."
+    title: "Decide whether an AI feature is ready to launch"
+    summary: "Use the results of a trial to decide what to launch, plan for questions it can't answer, and agree what would make you switch it off."
+    goals:
+      - text: "Use the results for each type of question to decide whether to launch all of an AI feature, part of it or none."
+        practice: "Would you launch it?"
+      - text: "Choose what the feature should do when it can't give a good answer."
+        practice: "Decide what it does when it can't answer"
+      - text: "Write down, before launch, what would make you switch it off and who does it."
+        practice: "Agree what would make you switch it off"
     minutes: 15
     objectives: [p5.launch]

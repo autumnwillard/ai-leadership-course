@@ -1,162 +1,178 @@
+import { HandoverMap } from "@/components/visuals/p12";
+
 <Step>
 
-## The situation
+## Which job should go first?
 
-You're a product manager at <Term id="larkspur">Larkspur</Term>, which makes a scheduling app. Priya, a senior product manager, says your team has time for one AI project this month: "Pick one internal process and hand it to AI. Do it properly." By lunch the team chat has suggested eight, and Jordan from Sales is already sure which one it should be: replying to customers, "because it's the slowest".
+Every team has jobs that come round again and again, like writing release notes or sorting customer feedback. AI can help with most of them, but some are much safer to hand over than others. In this lesson you'll sort eight of these jobs by how much AI should do, and then choose the one to start with.
+
+Here's the situation. You're a product manager at <Term id="larkspur">Larkspur</Term>, a made-up company that sells a scheduling app to clinics and salons. Priya, a senior product manager, says your team has time to hand one job to AI this month, and asks you to choose it. Setting it up means writing instructions, trying them out and fixing what goes wrong, so there isn't time to do that for two.
+
+You ask the team for ideas and get eight. Jordan, from Sales, wants AI to answer customers' emails. Customers complain to Jordan that replies are slow, and an agent could write one in seconds.
+
+That's a real problem, but there's a risk too. Say the agent tells a clinic it will get a refund, and it won't. You'd find out when the clinic complains. So before you say yes to Jordan, you need a way to compare the eight ideas and explain your choice to Priya.
 
 <Predict
   id="p2-1.predict-pick"
-  question="Which property matters most when choosing the first process to hand over?"
+  question="What matters most when you choose the first job to hand over?"
   options={[
     "How slow it is today",
-    "How impressive it will look to Gwen",
+    "How impressive it will look to Gwen, the VP of Product",
     "How much people dislike doing it",
-    "Whether you can tell cheaply when it's gone wrong",
+    "Whether you can tell quickly and cheaply when it's gone wrong",
   ]}
-  explain="Slow and disliked are good reasons to want help. But if nobody can tell when the output is wrong, you're just hoping it's right. Start with a process where mistakes show up fast and cost little."
+  explain="If a job is slow or nobody likes doing it, that's a good reason to want help. But AI will make some mistakes, and if you can't tell when that happens, you can't fix them or know whether the setup is working. So start with a job where you can spot a mistake quickly, before it does much harm."
 />
 
 </Step>
 
 <Step>
 
-## Four questions for any process
+## Four questions to ask about any job
 
-- **Volume.** How often does it happen? A quarterly task won't repay the setup.
-- **Checkability.** Can someone confirm the output in less time than it takes to do the work? Against what?
-- **Cost of a miss.** What happens if one output is wrong and nobody catches it?
-- **Who notices a miss.** The person running it, a colleague next week, a customer, or nobody?
+Let's try Jordan's idea first. Ask these four questions about answering customers' emails:
 
-The last one gets skipped. A wrong release note is noticed by the engineer who shipped the feature. A customer's warning filed in the wrong place is noticed by nobody until they've left.
+1. **How often does it happen?** Every day. That's good, because the time you spend setting it up gets paid back many times. A job you do four times a year might never pay it back.
+2. **Can you check the result faster than you could do the job yourself?** Usually. Somebody in Support who knows the customer's account can read a reply and see whether it's right.
+3. **What happens if one mistake gets through?** It could be serious. A customer might be told the wrong thing about their bill or their data.
+4. **Who would notice the mistake?** The customer, because they're the first person to read the reply.
 
-Then decide how much to hand over. There are three degrees:
+It's easy to forget the fourth question. If the release notes describe a feature wrongly, the engineer who built it will probably tell you. But if a customer writes that they're thinking of leaving, and that message goes to the wrong team, there may be nobody who knows it's missing. You find out when the customer leaves.
 
-| Degree | What it means | Fits when |
-|---|---|---|
-| **AI drafts** | A person reads and changes every output before it's used | Output goes outside the team, or one miss is expensive |
-| **AI does, a person samples** | Output is used directly. Someone checks some of it on a schedule | High volume, misses are cheap or recoverable, and you can tell right from wrong |
-| **A person does** | AI may look things up, the person decides and writes | The value is in the deciding, or there's no way to check |
+Once you have your answers, decide how much of the job to hand over. You have three choices:
 
-The middle degree is a <Term id="human-in-the-loop">human in the loop</Term> only if the sampling really happens.
+- **AI drafts.** A person reads every result, and fixes it if needed, before anyone uses it. Choose this when one mistake could do real harm.
+- **AI does it, and a person samples.** The results are used straight away, and somebody checks a few of them on a regular day. Choose this when the job happens often, you can tell right from wrong, and a single mistake is easy to put right.
+- **A person does it.** AI can look things up for them, but the person decides. Choose this when the job is mostly a decision, or when nobody could tell you whether the result was right.
 
-</Step>
+For customers' emails, that gives us "AI drafts". An agent can write the reply, but somebody in Support has to read it before it's sent. Jordan's customers may still get faster answers, and a wrong promise can be caught before it reaches them.
 
-<Step>
-
-## Your eight
-
-These are the processes the team suggested. For each, choose a degree (AI drafts, AI does and a person samples, or a person does), and pick the one that goes first. Write it down before you continue.
-
-| Process | How often | What it looks like at Larkspur |
-|---|---|---|
-| Feedback triage | About 25 items a week | Send each support ticket, survey comment and chat to the right team |
-| Weekly status | Weekly | Priya and Gwen read what moved and what's stuck |
-| Release notes | Every two weeks | Customers read what changed |
-| Meeting recaps | Several a week | Decisions and owners, sent to the people who attended |
-| Competitive scan | Monthly | What other scheduling tools announced |
-| Roadmap prioritization | Quarterly | Which bets get the team's time |
-| Customer replies | Daily | Answers to clinics and salons about their account |
-| Experiment readouts | A few a month | Did the change move the number? |
+In the first two choices, a person is still checking the work. You'll hear that called having a <Term id="human-in-the-loop">human in the loop</Term>. It's only true if the checking really happens, so give the job to somebody by name.
 
 </Step>
 
 <Step>
 
-## One reasoned version
+## Sort the other seven
 
-| Process | Degree | Check, and who notices |
+Here are the rest of the team's ideas. For each one, go through the four questions and choose **AI drafts**, **AI does it and a person samples**, or **a person does it**. Then pick the one you'd set up first. Write your answers down before you go on, so you can compare them with ours.
+
+| Job | How often | What's involved |
 |---|---|---|
-| Feedback triage | **AI does, person samples** | Each route is right or wrong. Without sampling, the receiving team notices some misses and nobody notices the rest |
-| Meeting recaps | **AI does, person samples** | Attendees notice a wrong owner quickly |
-| Competitive scan | **AI does, person samples** | Open the links. A miss costs little |
-| Weekly status | **AI drafts** | You know what happened, so reading it is fast. Your name is on it |
-| Release notes | **AI drafts** | A promise the product doesn't keep reaches customers. Check against what shipped |
-| Customer replies | **AI drafts** | Wrong answers about money or data land on a customer. Sam's support team reads each one |
-| Experiment readouts | **AI drafts** | If the agent counts the wrong thing, the report looks just as tidy. A person checks what was counted, and how |
-| Roadmap prioritization | **A person does** | Nothing can tell you today that the choice was right. You find out months later |
+| Sorting feedback | About 25 messages a week | Send each ticket, survey comment and chat to the right team |
+| Weekly status update | Every week | Tell Priya and Gwen what moved and what's stuck |
+| Release notes | Every two weeks | Tell customers what changed in the app |
+| Meeting recaps | Several a week | Send the people who were there a list of what was decided and who's doing what |
+| Competitor news | Every month | Tell the team what other scheduling apps have announced |
+| Choosing what to build | Every quarter | Decide which projects get the team's time |
+| Experiment reports | A few a month | Say whether a change to the app made the difference you hoped for |
 
-**First: feedback triage.** It has volume, each output can be marked right or wrong, a single miss is usually recoverable, and you can test it on past items that people have already sorted by hand. That last property is what makes it a good first choice. You'll build it in P2.3.
+</Step>
 
-Its weak spot is the fourth question, who notices a miss. Sometimes nobody does. So someone has to check a few items every week and look for those on purpose. P2.4 covers how.
+<Step>
 
-Jordan's choice, customer replies, has volume too. It stays at "AI drafts" until you've seen enough drafts to know which kinds are safe, because the first person to notice a miss is the customer.
+## One way to sort them
 
-<Callout title="Degrees can move" kind="note">
-Start stricter than you think you need. Give AI more of the work once you've checked enough outputs and found few misses, none of them expensive. If the results get worse, go back to the stricter degree.
+Here's our answer, with customers' emails included. Some of these are close calls, so yours can be different if you can say why.
+
+<HandoverMap />
+
+**A person does it: choosing what to build.** You can't check this one when you need to, because you only find out months later whether it was a good choice. AI can still collect the evidence for you.
+
+**AI drafts:**
+
+- **Release notes** go to customers. If they promise something the app doesn't do, customers will try it and be let down. Check the draft against what was really released.
+- **Experiment reports** can count the wrong thing and still look tidy. A person needs to check what was counted, and how, before the team acts on the answer.
+- **The weekly status update** has your name on it, and Priya and Gwen rely on it. You know what happened that week, so reading the draft is quick.
+
+**AI does it, and a person samples:**
+
+- **Meeting recaps** go to the people who were in the meeting. If the wrong person is down for a task, somebody will usually say so.
+- **Competitor news** can be checked by opening the links, and it costs little if something is missed.
+- **Sorting feedback** is easy to check, because each message either went to the right team or it didn't. If one goes to the wrong team, that team can usually pass it on.
+
+So which one do you tell Priya? We'd start with **sorting feedback**. It happens often and one mistake can usually be put right. You can also test it before you rely on it: give the agent messages that people have already sorted by hand, and count how often it agrees with them. You'll do that in P2.3.
+
+It has one weakness, which is the fourth question. The team that gets a message by mistake might notice, or might ignore it. That's why somebody has to check a few messages every week and look for the ones that went wrong. P2.4 shows how to set that up.
+
+<Callout title="You can change how much you hand over" kind="note">
+If you aren't sure, start with "AI drafts". Once you've read a lot of drafts and found few mistakes, none of them serious, let the agent do more. If it starts making more mistakes, go back to reading every one.
 </Callout>
 
 </Step>
 
 <Step>
 
+## Try it on some new jobs
+
 <Check
   id="p2-1.check-notices"
   objective="p2.pick"
-  question="Two processes have the same volume and are equally easy to check. In one, a miss is spotted by the engineer who reads the output that day. In the other, nobody would notice for a month. What changes?"
+  question="An agent does two jobs, and it makes mistakes equally often in both. It writes a summary of each bug for the engineer who fixes it that day. It also updates phone numbers in the customer list, and people only find a wrong number when they try to call, often weeks later. What should you do about the phone numbers?"
   options={[
-    "Nothing, if the accuracy is the same",
-    "The second needs a deliberate check, such as scheduled sampling, before it runs unattended",
-    "The second should be automated first, since nobody is watching it anyway",
-    "The first needs a stronger model",
+    "Nothing extra, because the mistakes are just as rare as in the summaries",
+    "Have a named person check some of the changes every week",
+    "Leave the agent to it, because nobody needs to watch this job",
+    "Give the phone numbers to a stronger model and carry on",
   ]}
   answer={1}
   why={{
-    0: "The same error rate does different damage when the errors pile up unseen.",
-    2: "If nobody looks, a fault can run for weeks. That's a reason for more care.",
-    3: "Model choice is a separate question. The difference here is how fast a miss surfaces.",
+    0: "The engineer catches a bad summary the same day. Wrong phone numbers can pile up for weeks before anybody knows.",
+    2: "If nobody is looking, the agent could be getting it wrong for weeks. That's a reason to check more.",
+    3: "A stronger model might make fewer mistakes, but you still wouldn't know about the ones it made.",
   }}
-  explain="If nobody would notice a mistake in the normal course of work, you have to give someone the job of looking. Otherwise you won't know how often it's wrong."
+  explain="The engineer reads every summary anyway, so mistakes there get noticed. Nobody reads the phone numbers, so you have to ask somebody to look. Otherwise you won't know how often the agent is wrong."
 />
 
 <Check
   id="p2-1.check-degree"
   objective="p2.pick"
-  question="Which of these is the strongest reason to keep roadmap prioritization with people?"
+  question="An engineer is leaving, so Marcus, the engineering manager, has to stop one of the team's two projects. Somebody suggests letting an agent choose. What's the strongest reason for a person to do it?"
   options={[
-    "It only happens four times a year",
-    "Agents can't read spreadsheets well enough",
-    "Gwen wouldn't like it",
-    "The value is in making and owning the trade-off, and nothing can check the result at the time",
+    "It only happens once or twice a year",
+    "Agents can't read project plans well enough to compare them",
+    "The people on the project that stops won't like it",
+    "Somebody has to weigh up what's lost and answer for the choice",
   ]}
   answer={3}
   why={{
-    0: "Low volume makes it a poor first automation, but the deeper problem is that you couldn't check it even if it ran daily.",
-    1: "Agents can read the inputs. Reading them isn't the hard part.",
-    2: "That may be true, and it wouldn't tell you whether the process suits AI.",
+    0: "That makes it a poor job to spend setup time on. But even if it happened every day, you couldn't check whether the agent chose well.",
+    1: "An agent can read both plans and compare them. Marcus could ask it to, and then decide.",
+    2: "They probably won't like it whoever decides, so this doesn't tell you whether AI should do it.",
   }}
-  explain="AI can gather evidence and argue the other side. Someone still has to choose and answer for it, and you won't learn whether the choice was right for a long time."
+  explain="The agent can collect the facts and argue for each side. But there's no right answer to check its choice against, and it may be months before anyone knows how it turned out. Marcus has to decide and be able to explain why."
 />
 
 <Check
   id="p2-1.check-first"
   objective="p2.pick"
-  question="Sam, who leads Support, proposes automating the monthly support-trends summary that three leaders skim. It's easy to draft and hard to verify. Feedback triage (sending each item to the right team) is daily and each item can be marked right or wrong. Which goes first?"
+  question="Sam, who leads Support, has time to hand over one job. One idea is labeling every closed ticket with its topic, which happens all day, and anyone on the team can see at a glance if a label is right. The other is a monthly summary of support trends for three leaders. It's quick to draft, but checking it means going back through the whole month's tickets. Which should go first?"
   options={[
-    "Triage, because you can measure whether it works",
-    "The summary, because leaders will see it",
-    "Both at once, to compare",
-    "Neither, until the model never makes mistakes",
+    "The labels, because Sam can measure how often they're right",
+    "The summary, because the company's leaders will see it",
+    "Both at once, so that Sam can compare them",
+    "Neither, until the agent stops making mistakes",
   ]}
   answer={0}
   why={{
-    1: "Visibility raises the cost of a plausible wrong number, and you'd have no cheap way to catch it.",
-    2: "Two new loops mean two sets of checks, and you were given one slot to do properly.",
-    3: "No process meets that bar, including the human one you have today.",
+    1: "That makes a mistake worse. A wrong number could reach three leaders, and Sam has no quick way to catch it.",
+    2: "Each job needs its own setup and its own checks, and Sam only has time for one.",
+    3: "It will always make some. People make mistakes when they label tickets too, so what matters is whether Sam can find them and fix them.",
   }}
-  explain="A first loop should teach you how to run loops. That needs volume and a way to score it."
+  explain="Labels happen often and are quick to check, so Sam will soon know how often the agent gets them right. With the summary, Sam would have to redo most of the work each month to find out."
 />
 
 </Step>
 
 <Step>
 
-<Callout title="Take this with you" kind="key">
-- Ask about **volume, checkability, cost of a miss, and who notices**.
-- Choose a **degree**: AI drafts, AI does and a person samples, or a person does.
-- Silent misses need a **scheduled check** that someone is named for.
-- Start with a process you can **score against past examples**.
+<Callout title="What to remember" kind="key">
+- Ask four things about a job: **how often** it happens, whether you can **check it quickly**, what **a mistake costs**, and **who would notice**.
+- Then choose how much to hand over: **AI drafts**, **AI does it and a person samples**, or **a person does it**.
+- If nobody would notice a mistake, **ask somebody by name** to check a few results every week.
+- For your first one, choose a job you can **test on past examples**.
 </Callout>
 
-**Try it this week:** list five recurring processes on your team and answer the four questions for each in one line. Circle any where the answer to "who notices" is "nobody".
+**Try it this week:** list five jobs your team does again and again, and answer the four questions for each. If the answer to "who would notice a mistake?" is "nobody", put a mark next to it. Those jobs need regular checks before you hand them over.
 
 </Step>

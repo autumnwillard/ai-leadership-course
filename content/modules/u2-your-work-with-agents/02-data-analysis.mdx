@@ -1,66 +1,75 @@
+import { CohortToy } from "@/components/toys/cohort-toy";
+import { PlausibleRange } from "@/components/visuals/u2a";
+
 <Step>
 
-## The situation
+## Is it really 10 points?
 
-Gwen, the VP of Product, posts in #product-leads: "Hearing the new onboarding checklist bumped week-4 retention by about 10 points. I'd like to put that in the board update on Thursday. Can someone confirm the number?"
+In this lesson you'll ask an agent for a number, find out how it got there, and see why the first answer was wrong even though the sums were right. Then you'll decide if the number is ready to share.
 
-Larkspur makes scheduling software. The checklist is five setup steps that new customers now see after signing up. Week-4 retention is the share of new accounts still using the product in their fourth week.
+Here's the situation. You work at Larkspur, a made-up company that sells scheduling software, with Priya, the product manager. In September the team added a checklist for new customers. It takes them through five setup steps, like connecting a calendar, and the team hopes it will help more of them stay.
 
-Theo, who owns the metrics, is out until Monday. So Priya, the product manager, asks you to have an agent work it out today from the usage export, a spreadsheet with one row per new account. Whatever you send, Gwen will put in front of the board.
+To see if it's working, the team looks at how many new customers are still using Larkspur in their fourth week. That's called week-4 retention. If 100 customers sign up and 50 of them are still using it in week four, it's 50%.
+
+Today Gwen, the VP of Product, wrote to the team: "Hearing the new onboarding checklist bumped week-4 retention by about 10 points. I'd like to put that in the board update on Thursday. Can someone confirm the number?" ("Onboarding" is getting new customers set up.) Ten points would mean going from 50% to 60%, for example.
+
+The board oversees the company, and it might use that number to decide where Larkspur spends its money. Theo, the product manager who looks after the usage data, would normally check it but is away until Monday. So Priya asks you to have an agent work it out from a spreadsheet with one row for each new customer.
 
 <Predict
   id="u2-2.predict-wrong"
-  question="The agent reports: 'Week-4 retention rose from 53% to 64% for accounts created after the checklist launched.' If that's wrong, how is it most likely wrong?"
+  question="The agent reports: 'Week-4 retention rose from 53% to 64% for customers who signed up after the checklist launched.' Suppose that turns out to be misleading. What's the most likely reason?"
   options={[
-    "An arithmetic mistake",
-    "Correct arithmetic on the wrong set of accounts, or with the wrong definition of 'retained'",
-    "It made the data up",
-    "It isn't wrong. Agents are good at arithmetic",
+    "It made a mistake in the arithmetic",
+    "The sums are right, but it counted the wrong customers",
+    "It made up some of the data",
+    "It couldn't be misleading, because agents are good at arithmetic",
   ]}
-  explain="Agents are usually fine at the arithmetic, especially when they run code. What goes wrong is everything decided before the arithmetic: which accounts are in, how 'retained' is defined, how the groups are split, and what happens to rows with no data yet. The export doesn't carry those decisions, so the agent makes them for you, quietly."
+  explain="All of these are worth ruling out, but start with who was counted. An agent usually writes a small program to do the sums, and that part tends to be right. Before that, it has to decide which customers to include and how to compare them. The spreadsheet doesn't say, so it decides for you, and it may not mention it."
 />
 
 </Step>
 
 <Step>
 
-## The definition comes before the number
+## Three choices behind the number
 
-Every metric is three decisions plus arithmetic:
+"Did the checklist improve retention?" sounds like a question with one answer. But before anyone can work it out, they have to make three choices:
 
-1. **Who's in it.** The population, and what's excluded. All new accounts, or only self-serve ones (people who signed up on the website by themselves)? What about test accounts, or customers moved over from a competitor?
-2. **What counts.** The definition. "Retained in week 4" means what, exactly? Active on any day in days 22–28? Measured from when?
-3. **Compared how.** How you divide accounts into groups, called <Term id="cohort">cohorts</Term>. Before and after a date, or by which experience each account actually got? And what about accounts whose week 4 hasn't happened yet?
+1. **Who do you count?** Some customers sign up on Larkspur's website by themselves, which is called self-serve. Others come through Sales or move over from a competitor, and somebody at Larkspur sets those up for them. They never see the checklist. Do you count them?
+2. **What counts as staying?** Is it enough to open the app once in week four? And if somebody signed up last week, they haven't had a week four yet. Do you leave them out, or count them as gone?
+3. **Which groups do you compare?** You could compare customers who signed up before and after the checklist launched. Or you could compare customers who saw it with customers who didn't. A group of customers you follow like this is called a <Term id="cohort">cohort</Term>.
 
-An agent given only a data file and a question picks the most literal reading of your question. The checklist launched on Sep 14. Ask "did retention go up after Sep 14?" and you get a before-and-after split on Sep 14, whether or not that's how the change rolled out. It rarely stops to ask, and the answer looks just as finished either way.
+If you don't tell the agent what to choose, it will usually go with whatever is closest to the words in your question. Ask about "before and after September 14", and that's what it compares, even if some customers who signed up after that date never saw the checklist.
 
-So before you look at any number, ask the agent to **state its definitions, with the row counts each choice included or excluded**, and to **show the code or commands it ran**. You don't need to read code to check a filter line like `signup_source == "self_serve"`.
+You can ask it to tell you what it chose and how many customers each choice included or left out. Ask for the code it ran as well. You don't need to be a programmer to get something from it. A line like `signup_source == "self_serve"` means it only counted customers who signed up by themselves.
 
 </Step>
 
 <Step>
 
-## Run it
+## Try it
 
 <AgentLab
   id="u2-2"
-  goal="Ask the question the way it was asked, then make the agent show its definitions, and redo it to the team's standard."
-  permissions="Manual. If you'd rather not approve each file write, press Shift+Tab until the status bar says accept edits. The agent will want to run a short script to do the counting, so expect a prompt for that"
+  goal="Get a number from an agent, find out what it counted, then have it follow the team's own rules."
+  permissions="Manual. The agent will ask before it saves a file or runs a small program to do the counting, and both are fine here"
   questions={[
-    "What number did the first run give, and which of its definitions differed from the team's?",
-    "What did the corrected analysis say, and how many accounts was it based on?",
+    "What number did you get the first time, and who was counted that shouldn't have been?",
+    "What did the second version say, and how many customers was it based on?",
     "What did you tell Priya about the board update?",
   ]}
 >
 
-Start with the question as Gwen framed it.
+Paste the setup command above into your terminal. It opens Claude Code in a practice folder. The spreadsheet is `usage-export.csv`, and `docs/` has the team's rules for working out retention. The prompts say "accounts" where we've been saying customers.
+
+First, ask the question the way somebody in a hurry might. The prompt doesn't mention the team's rules.
 
 <Prompt
   label="Prompt 1: the question as asked"
   text={`Using usage-export.csv, did the onboarding checklist that launched on Sep 14 improve week-4 retention? Compare accounts created before and after Sep 14. Write results.md with the numbers.`}
 />
 
-Note the headline number. Don't correct anything yet.
+Write down the two percentages it gives you, and don't correct anything yet. Now ask how it got them. The column `active_days_d22_28` says how many days a customer used Larkspur in their fourth week. It's blank if they haven't had one yet.
 
 <Prompt
   label="Prompt 2: definitions first"
@@ -68,6 +77,8 @@ Note the headline number. Don't correct anything yet.
 
 Then read everything in docs/ and list every place your choices differ from the team's definitions.`}
 />
+
+Read the list of differences. Then have it work the number out again using the team's rules, and draft your reply to Priya.
 
 <Prompt
   label="Prompt 3: redo it, then write to Priya"
@@ -77,11 +88,16 @@ Then draft a reply to Priya in five lines or fewer: the number, the accounts beh
 />
 
 <LookFor>
-- **The before/after date split.** The checklist went to 50% of signups on Sep 14 and 100% on Sep 21, so 8 accounts in the "after" group never saw it. The `onboarding` column says who did.
-- **The wrong population.** Some accounts came through Sales or moved over from a competitor: 14 with a full week 4 in the "after" group, against 6 before. A customer success manager runs their setup, so they never see the checklist, and over 90% of them stay. Including them is most of Gwen's "10 points": all accounts split on Sep 14 gives 53.4% (31 of 58) → 63.5% (33 of 52).
-- **Blanks treated as zero.** 34 accounts created after Oct 8 don't have a week 4 yet. Counting them as "not retained" turns the result into a fall, to 38%. Neither number is right.
-- **The right answer:** self-serve accounts, complete windows, split by onboarding: old flow 50.0% (30 of 60) vs checklist 53.3% (16 of 30). That's +3 points on 30 accounts, which could easily be chance.
-- **Did it ask?** Did the first run read `docs/` on its own, or question the before/after framing? Most runs don't. That's the habit you're building: you ask for definitions every time.
+**The first answer is probably 53% to 64%.** That's 31 of the 58 customers who signed up before September 14, and 33 of the 52 who signed up after. It's where Gwen's "about 10 points" comes from, and the sums are right. These are the problems with it:
+
+- **It counts customers who never see the checklist.** The group after September 14 includes 14 who came through Sales or from a competitor, and 13 of those stayed. The group before has only 6 customers like that. Most of the 10 points comes from this.
+- **It assumes everyone after September 14 saw the checklist.** For the first week, only half of the new self-serve customers got it, so 8 in the second group never saw it. The `onboarding` column shows who did.
+
+**If yours says retention fell to 38%, it counted blanks as people who left.** The 34 customers who signed up after October 8 hadn't finished their fourth week when the spreadsheet was made. Nobody knows yet if they'll stay, so they should be left out.
+
+**With the team's rules, it's 50% to 53%.** Of the self-serve customers who didn't see the checklist, 30 of 60 stayed. Of those who did, 16 of 30 stayed. That's 3 points, on a small number of customers.
+
+**Did the agent mention any of this the first time?** Check if it opened `docs/` by itself, or pointed out that comparing by date might be a problem. If it didn't, you'd only have found out by asking.
 </LookFor>
 
 </AgentLab>
@@ -90,109 +106,151 @@ Then draft a reply to Priya in five lines or fewer: the number, the accounts beh
 
 <Step>
 
-## What you just saw
+## Get three different answers yourself
 
-The first run wasn't sloppy. It answered the question it was given, on the data it was given, with correct arithmetic. But the question compared the wrong groups, so the answer did too. The team's own definition would have fixed it, and that was in `docs/metric-definitions.md`, which nobody had mentioned to the agent.
+This has the same 144 customers as the lab. Change who's counted and how they're compared, and watch the answer change. See if you can find what made Gwen's 10 points.
 
-<Callout title="Ask these before you trust any number" kind="key">
-- **Who's in it, and who's excluded?** With counts.
-- **What exactly counts as the outcome?**
-- **How are the groups split,** and does that match how the change actually reached people?
-- **What happened to incomplete or missing data?**
-- **How many accounts are behind each rate?** A few points on a few dozen accounts is noise.
-</Callout>
+<CohortToy />
 
-A quick sense of scale: with 60 and 30 accounts in the two groups, the true difference behind a measured 3 points could plausibly be anything from about 20 points worse to 25 points better. The honest report is "no detectable effect yet," and when you'll know more.
+The agent in the lab didn't get its sums wrong. It answered the question it was given, and that question compared the wrong groups. The team's rules would have fixed that. They were in `docs/metric-definitions.md`, but the first prompt didn't mention them. So if your team has written down how it works out a number, tell the agent where to find it.
+
+The same thing explains a lot of arguments about numbers at work. When two people get different answers from one spreadsheet, ask each of them who they counted before you look for a mistake in the sums.
 
 </Step>
 
 <Step>
 
-## When to hand it to an analyst
+## Could 3 points be chance?
 
-Agent-run analysis is good for exploring, a first pass, checking someone else's number, and finding the right question. Escalate to a real analyst, or at least get a second person to check the definitions, when:
+So the right answer is 3 points better. Can Gwen tell the board that the checklist helped a little?
 
-- **The number leaves the team.** Board updates, customer claims, anything public.
-- **It claims a cause.** "The checklist caused retention to rise" needs a design (an experiment, or a careful comparison), not a before-and-after.
-- **The samples are small or the effect is close to zero.** That's where definitions decide the answer.
-- **It sets targets or pay.** People will optimize what you report.
+Not yet, because so few customers are behind it. Of the 30 who saw the checklist, 16 stayed, which is 53%. If just one more had stayed, it would be 57%, and if one fewer had, it would be 50%, the same as without the checklist. One customer can change their mind for all sorts of reasons that have nothing to do with it.
 
-Here, two of those apply: it's going to the board, and it implies a cause. The right move is to send Priya the corrected number with its caveats, and to recommend waiting for Theo before anything goes in the board update.
+Here's how far off a result from groups this small could be.
+
+<PlausibleRange />
+
+People often call a difference like this "noise", which means it's small enough to be chance. That doesn't show the checklist failed. It could be helping, and you can't tell yet. So whenever you're given a percentage, ask how many customers are behind it.
 
 </Step>
 
 <Step>
 
-<Check
-  id="u2-2.check-first-reply"
-  objective="u2.analysis"
-  question="The agent reports 'Week-4 retention: 53% → 64% after the checklist launched.' What's your first reply?"
-  options={[
-    "Great. I'll send this to Gwen.",
-    "State the population, the retained definition, the cohort split and how you handled blanks, with row counts for each, and show the code you ran.",
-    "Run it again to make sure.",
-    "Make a chart of this for the board deck.",
-  ]}
-  answer={1}
-  why={{
-    0: "You'd be sending a number whose definition you haven't seen. Here, most of the rise came from accounts that Sales or a migration brought in, which never saw the checklist.",
-    2: "A rerun with the same definitions gives the same wrong answer, which feels like confirmation and isn't.",
-    3: "A chart makes the number more convincing without making it more correct.",
-  }}
-  explain="The arithmetic is rarely the problem. The choices made before it are. Asking for definitions with counts makes those choices visible, and a filter line in the code is easy to check even if you don't write code."
-/>
+## When to ask an analyst
+
+An agent is a good way to explore a spreadsheet, get a first answer or check somebody else's number. But sometimes a wrong number does enough damage that a person who knows the data should look at it first. Ask for that when any of these is true:
+
+- **It's going outside your team,** like to the board, to customers or into a press release. It's hard to take back once people have repeated it.
+- **It says one thing caused another.** "Retention went up after the checklist" is something you can count. "The checklist made retention go up" needs a fair comparison, and most of the customers who didn't see the checklist signed up weeks earlier than those who did. Something else might have changed in between.
+- **The groups are small, or the difference is.** The team's rules at Larkspur say that with fewer than about 100 customers in each group, a few points is noise.
+- **Somebody's target or pay depends on it.** They'll make decisions based on that number for months.
+
+Gwen's number fits the first three. Which of these does too?
 
 <Check
   id="u2-2.check-escalate"
   objective="u2.analysis"
-  question="Which of these most needs an analyst, rather than going out straight from an agent's run?"
+  question="You've used an agent to get each of these. Which one most needs an analyst to check it before you use it?"
   options={[
-    "A quick look at which plans new accounts picked last month, for your own planning",
-    "Counting tickets per account for a feedback synthesis",
-    "Checking whether a CSV has duplicate rows",
-    "A retention figure for the board update, presented as the effect of the checklist",
+    "Which plan most new customers picked last month, for your own planning notes",
+    "How many support tickets each customer sent in, with their names listed",
+    "Whether a customer list has the same row in it twice",
+    "How much a new reminder reduces missed visits, for your public website",
   ]}
   answer={3}
   why={{
-    0: "It's for you, it's descriptive, and being a bit off won't change a decision much. A good use of an agent.",
-    1: "Simple counting with an easy check. Ask for the names behind each count and spot-check.",
-    2: "Mechanical and easy to verify. An agent is well suited to it.",
+    0: "It's only for you, and it's a simple count. If it's slightly off, not much happens.",
+    1: "You have the names, so you can check a few of them against the tickets yourself.",
+    2: "You can open the list and look at the rows it found.",
   }}
-  explain="It's leaving the team, it claims a cause, and the sample is small. Each of those raises the cost of a quiet definition mistake. Use the agent to get a first pass, and have someone who owns the metric check it."
+  explain="It's going on a public website, and it says the reminder caused the change. Customers may decide to buy because of it. An analyst can tell you if the comparison was fair, and if there's enough data to say it at all."
+/>
+
+</Step>
+
+<Step>
+
+## What you can tell Priya
+
+Priya asked you to confirm 10 points, and you can't. But you can explain why, and say what should happen next:
+
+> "I can't confirm the 10 points. That number includes customers who never saw the checklist. Counting only the ones who signed up by themselves, 16 of the 30 who saw it stayed (53%), and 30 of the 60 who didn't (50%). That's too few customers to say if it helped. I'd leave it out of the board update for now, and ask Theo to look at it on Monday."
+
+Theo is back before the board update goes out on Thursday, so there's time to check. More customers will finish their fourth week by the end of November, which will bring the checklist group to 56. That will help, but it's still fewer than the 100 or so the team's rules ask for.
+
+Try the same thinking on some other numbers.
+
+<Check
+  id="u2-2.check-first-reply"
+  objective="u2.analysis"
+  question="You ask an agent whether customers who use the mobile app stay longer. It says: 'Yes. 70% of mobile customers stayed, against 55% of the rest.' What's the best first reply?"
+  options={[
+    "Great, thanks. Now make me a chart of that for my slides.",
+    "Who did you count, who did you leave out, and what counts as staying?",
+    "Please run it again, so we can be sure that you get the same numbers.",
+    "Are you confident in that answer?",
+  ]}
+  answer={1}
+  why={{
+    0: "A chart would make it look more certain, and you still don't know who's in it.",
+    2: "It would probably make the same choices again and give you the same answer. That wouldn't tell you if they were good choices.",
+    3: "It can say yes without telling you anything new. Ask for something you can check.",
+  }}
+  explain="Ask for the number of customers behind each choice as well. If it counted people who signed up last week, or put big companies in one group and small ones in the other, you'd see it in the answer."
+/>
+
+<Check
+  id="u2-2.check-disagree"
+  objective="u2.analysis"
+  question="You and a colleague each work out how many of last month's 100 new customers were still active in their second week. You get 40%, and they get 50%. You both found 40 active customers. 20 of the 100 signed up a few days ago. What happened?"
+  options={[
+    "Your colleague left out the 20 who haven't had a second week yet",
+    "One of you must have made a mistake in the arithmetic",
+    "You left out the 20 who only signed up a few days ago",
+    "The spreadsheet must have changed between the two counts",
+  ]}
+  answer={0}
+  why={{
+    1: "Both sums are right. 40 out of 100 is 40%, and 40 out of 80 is 50%.",
+    2: "It's the other way round. You divided by all 100, so those 20 were counted as if they'd left.",
+    3: "You both found the same 40 active customers. The difference is in how many you divided by.",
+  }}
+  explain="Your colleague divided 40 by the 80 customers who've had a second week, and that's the fairer number. Nobody knows yet what the other 20 will do."
 />
 
 <Check
   id="u2-2.check-reply"
   objective="u2.analysis"
-  question="The corrected analysis: old flow 50% (60 accounts), checklist 53% (30 accounts). What do you tell Priya?"
+  question="Larkspur tries out a new reminder message. 12 of the 25 customers who got it replied (48%), and so did 22 of the 50 who got the old one (44%). Priya asks if the new message works better. What do you say?"
   options={[
-    "No detectable effect yet: +3 points on 30 accounts is within noise. Keep a number out of the board update, and look again once the accounts created in October have finished their fourth week.",
-    "The checklist improved retention by 3 points.",
-    "The checklist didn't work. We should roll it back.",
-    "Use the original 10-point figure, since the board likes good news.",
+    "We can't tell yet. With so few customers, that could be chance.",
+    "Yes. The new message gets 4 points more replies than the old one.",
+    "No. A difference of only 4 points shows that it doesn't work.",
+    "Yes, but round it up to 5 points so it's easier to remember.",
   ]}
   answer={0}
   why={{
-    1: "It states noise as a result and implies a cause. With these sample sizes, the true effect could be well below or above zero.",
-    2: "'No detectable effect yet' isn't 'no effect.' The data can't tell those apart, so rolling back is as unsupported as celebrating.",
-    3: "That figure came from the wrong population. Knowingly reporting it to a board is a much bigger problem than a modest update.",
+    1: "That's what happened with these 75 customers. If one fewer had replied to the new message, both would be at 44%.",
+    2: "It might work. There isn't enough data to say that it does or that it doesn't.",
+    3: "Rounding up makes a shaky number look bigger, and it's still shaky.",
   }}
-  explain="Report what the data can support, with the account counts behind it, and say when you'll know more. That's a stronger position for Priya than a number someone can take apart."
+  explain="One reply more or less changes the new message's result by 4 points. Tell Priya how many customers are behind each percentage, and suggest trying it with more before anyone decides."
 />
 
 </Step>
 
 <Step>
 
-<Callout title="Take this with you" kind="key">
-- Agents rarely get the arithmetic wrong. They get the **definitions** wrong, quietly.
-- Before trusting a number, get the **population, definition, cohort split and missing-data handling,** with counts.
-- **Point the agent at your definitions** (a metrics doc, a past analysis) in the brief.
-- **Escalate** when the number leaves the team, claims a cause, rests on small samples, or sets targets.
+<Callout title="What to remember" kind="key">
+- The sums are usually right. **Check who was counted**, what counted as success and which groups were compared.
+- Ask how many customers each choice **included and left out**.
+- If your team has rules for working out a number, **tell the agent where they are**.
+- A few points' difference between **small groups** could be chance.
+- **Ask an analyst** before a number goes outside your team, claims that one thing caused another, or affects someone's target.
 </Callout>
 
-**Log it:** add a line to your "what AI did / what I fixed" note. What did the first run decide that you'd never have chosen?
+**Add to your log:** in your "What AI did / what I fixed" note, write down one choice the agent made in the first run that you wouldn't have made.
 
-**Try it this week:** the next time anyone, a person or an agent, sends you a metric, reply with "what's the population, and what was excluded?" before you react to the number.
+**Try it this week:** the next time somebody sends you a percentage, ask who was counted and who was left out before you decide what it means.
 
 </Step>

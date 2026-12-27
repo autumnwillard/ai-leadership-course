@@ -1,4 +1,4 @@
-# Lab U3.5: Debug a bad session
+# Lab U3.5: Find what caused an agent's mistake, and fix it
 
 This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
 

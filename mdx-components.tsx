@@ -12,7 +12,9 @@ import { Diagnostic } from "@/components/quiz/diagnostic";
 import { LarkspurToy } from "@/components/toys/larkspur-toy";
 import { NotesToy } from "@/components/toys/notes-toy";
 import { QueueToy } from "@/components/toys/queue-toy";
+import { TriggerToy } from "@/components/toys/trigger-toy";
 import { TrustToy } from "@/components/toys/trust-toy";
+import { DecisionFlow } from "@/components/visuals/holo";
 
 const components: MDXComponents = {
   Step,
@@ -32,7 +34,9 @@ const components: MDXComponents = {
   LarkspurToy,
   NotesToy,
   QueueToy,
+  TriggerToy,
   TrustToy,
+  DecisionFlow,
 };
 
 export function useMDXComponents(): MDXComponents {

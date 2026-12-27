@@ -1,141 +1,173 @@
+import { CostToy } from "@/components/toys/cost-toy";
+import { GrowingTurns, HeavyFew } from "@/components/visuals/p5";
+
 <Step>
 
-## The situation
+## Can you afford to include it for free?
 
-You're a product manager at <Term id="larkspur">Larkspur</Term>, a scheduling app. Customers pay a monthly price for each person who uses it (a "seat"). The app now has an AI help assistant that answers their questions, at no extra charge.
+In this lesson you'll work out what an AI feature costs each time somebody uses it, find the customers you'd lose money on, and choose what to do about them.
 
-Dev from Finance stops by. "The help assistant is included in every seat. What does it cost us?"
+Here's the example. You're a product manager at <Term id="larkspur">Larkspur</Term>, a made-up company that sells a scheduling app to clinics and salons. Customers pay $12 a month for each person who uses it. That's called a seat, so a salon with five staff pays $60 a month, however much they use the app.
 
-Raj, an engineer, has given you a figure: about six cents a question. It sounds like nothing.
+Your team is building an AI help assistant. A customer types a question, like "How do I add a second reminder?", and the assistant answers it from the articles in Larkspur's help center. You plan to include it in the price. But Larkspur has to pay the company that runs the AI model for every answer, so the more a customer asks, the more that customer costs you.
+
+Dev, who works in Finance, asks whether Larkspur can afford that. Raj, an engineer, says an answer costs about six cents on average. That sounds too small to worry about. But if some customers turn out to cost more than they pay, it's much easier to fix before launch than to take something away from them later. So Dev needs a proper answer from you.
+
+All the numbers in this lesson are invented. Use them to learn the method, and get your own prices from your engineers.
 
 <Predict
   id="p5-5.predict-average"
-  question="The average account costs far less in AI than it pays. What does that tell you about losses?"
+  question="Raj works out that the average customer would cost far less in AI than they pay. What does that tell you about whether you'd lose money on anyone?"
   options={[
-    "There are none, since the average is what reaches the books",
-    "Very little, because some accounts may cost more than they pay",
-    "Losses are certain, since AI features always have heavy users",
-    "Nothing matters here until usage doubles",
+    "You wouldn't, since the average is what reaches the books",
+    "Very little, because some customers may cost more than they pay",
+    "You certainly would, since AI features always have heavy users",
+    "It doesn't matter until usage doubles",
   ]}
-  explain="Seat pricing charges everyone the same. AI cost follows use, and use is rarely even. A healthy average can sit on top of accounts that cost you money every month, and if there are more of them next year, the average gets worse too."
+  explain="Everybody pays the same for a seat, but some people will ask far more questions than others. So the average can look healthy while a few customers cost you money every month. And if more customers start using it that way, the average gets worse too."
 />
 
 </Step>
 
 <Step>
 
-## The cost of one question
+## What does one question cost?
 
-All numbers in this lesson are invented for the story. Use them for the method, never as prices.
+Six cents is an average, so some questions cost less and some cost more. The biggest reason is how long the conversation is.
 
-A question costs what the model calls behind it cost. That's the <Term id="cost-per-task">cost per task</Term>, and the headline figure usually leaves things out:
+Say a customer asks one question, and it costs four cents to answer. Then they ask a follow-up. The AI model doesn't remember the first question, so the assistant has to send it the whole conversation again, along with the new question. Larkspur pays for all of that text, so each follow-up costs more than the one before.
 
-| What happens | Cost |
-| --- | --- |
-| One question, one call | $0.040 |
-| 1 answer in 10 fails a check and is generated again | $0.044 on average |
-| Six-turn conversation, with retries | $0.594, or $0.099 a question |
+<GrowingTurns />
 
-A follow-up sends the earlier turns back to the model, so each turn costs more than the last. In the story, turn one is $0.04 and each later turn adds $0.02: $0.04, $0.06, and so on to $0.14, which sums to $0.54 before retries.
+Next, count the answers that had to be done twice. Say 1 answer in 10 fails an automatic check, for example because it links to an article that doesn't exist, and the assistant writes it again. The customer sees one answer and you pay for two. That adds a tenth to the bill, so the six questions cost $0.594 instead of $0.54.
 
-Failed and abandoned attempts cost money too. <Term id="prompt-caching">Prompt caching</Term> can lower the cost of repeated text, so ask your engineers whether your figure assumes it.
+Divide that by six and you get about ten cents a question. That's more than double the four cents you started with, and well above Raj's average. What you end up paying to get one question answered, with all of that included, is called the <Term id="cost-per-task">cost per task</Term>.
 
-This is the bill for the product. J4 covers the other one, what your own team spends on AI tools.
+So when an engineer gives you a cost, ask what's in it: follow-up questions, second attempts, and conversations the customer gave up on. Also ask whether it assumes <Term id="prompt-caching">prompt caching</Term>, which makes text that's sent again and again cheaper.
 
-</Step>
-
-<Step>
-
-## Who you lose money on
-
-A Larkspur Team seat in this story brings in $12 a month. Other costs of serving it are $4, leaving $8 per seat before AI. The table shows one month. "Left per account" is that $8 for each seat, minus the AI cost.
-
-| Accounts | How many | Seats each | Questions per seat | Cost per question | AI cost per account | Left per account |
-| --- | --- | --- | --- | --- | --- | --- |
-| Light | 150 | 5 | 20 | $0.05 | $5 | $35 |
-| Regular | 40 | 10 | 60 | $0.06 | $36 | $44 |
-| Heavy | 10 | 5 | 150 | $0.10 | $75 | **−$35** |
-
-Across all 200 accounts: 1,200 seats, $2,940 of AI cost, $2.45 a seat. Against $8, that looks comfortable.
-
-The 10 heavy accounts are 5% of accounts and about a quarter of the AI cost. Each one loses $35 a month. They ask more often, and their conversations run longer, so each question costs more too.
-
-Before you price anything, read some of their conversations. A heavy account may love the feature. It may also be stuck, asking the same thing five ways because the product or the answer is confusing. That's a bug with a bill attached.
+<Check
+  id="p5-5.check-turns"
+  objective="p5.cost"
+  question="A different assistant charges the same way: the first question costs $0.05, and each follow-up costs $0.03 more than the one before it. A customer asks three questions in one conversation. What does the conversation cost?"
+  options={[
+    "$0.11",
+    "$0.15",
+    "$0.18",
+    "$0.24",
+  ]}
+  answer={3}
+  why={{
+    0: "That's what the third question costs. You also pay for the first two.",
+    1: "That's three times the first question. Follow-ups cost more, because the earlier text is sent again.",
+    2: "Check the third question. It costs $0.03 more than the second, so it's $0.11.",
+  }}
+  explain="The three questions cost $0.05, $0.08 and $0.11, which adds up to $0.24. That's $0.08 a question, and nobody would guess it from being told that a question costs five cents."
+/>
 
 </Step>
 
 <Step>
 
-## The options
+## Which customers would you lose money on?
 
-| Option | In the story | The catch |
-| --- | --- | --- |
-| **Absorb** it | Heavy accounts cost $350 a month in total | Fine while they're rare and stay rare |
-| **Cap** it | 60 questions a seat: a heavy account costs $30 and leaves $10 | A regular account averages 60, so some of its users will hit the cap too |
-| **Meter** it | 60 included, then $0.15 each: a heavy account leaves $32.50 if it keeps asking | Customers dislike surprise bills, and someone has to build billing |
-| **Charge per outcome** | Price each resolved question | You must agree what "resolved" means, and it's hard to do for help |
-| **Use a cheaper tier** (a smaller, cheaper model) for questions where it still passes your eval, your set of test questions | 70% of questions are simple how-tos at 40% of the cost: a heavy account costs $43.50, still −$3.50 | Only as good as your eval, per question type |
-| **Don't ship** it, or not to everyone | No cost | No benefit either |
+Now let's look at a whole month. Raj estimates what would happen if all of Larkspur's 200 customers had the assistant, based on how much the people trying it out have used it. In the figure, an account is one customer, such as a clinic, with all its seats.
 
-Options combine. Cheaper tier plus a cap of 60 brings a heavy account to $17.40 of AI cost.
+<HeavyFew />
 
-A cap is a product experience. Decide what happens at question 61: a clear message and a path to a person, or silence. A <Term id="budget-cap">spending limit</Term> on your own side also protects you if the assistant gets stuck in a loop or someone abuses it.
+The AI bill is $2,940 for the month. Spread over every seat, that's $2.45 each. Larkspur has $8 left from each seat after its other costs, so on average there's plenty of room.
 
-Public advice on pricing AI features is thin, and much of it comes from companies that sell billing tools. Work from your own numbers.
+But look at the 10 heavy accounts. Each of their people asks 150 questions a month, and their conversations are long, so each question costs ten cents. That's $15 a seat, when you only have $8. You'd lose $35 a month on each of those accounts, and the average doesn't show it.
+
+Before you do anything about a customer like that, read some of their conversations. They may love the assistant. Or they may be stuck, and asking the same thing five different ways because the answer is confusing. In that case, fix the answer. It helps the customer and it lowers the bill.
 
 </Step>
 
 <Step>
+
+## Make the heaviest account pay its way
+
+Here's one of those 10 accounts. You can change two things: which AI model answers, and a cap, which is the most questions each person can ask in a month.
+
+<CostToy />
+
+You need a bit of both. The cheaper model by itself still leaves you $3.50 short. A cap of 60 makes money, but it turns away more than half of what these people ask. It would also catch people in the regular accounts, because they ask 60 on average, so some of them ask more.
+
+If you do set a cap, decide what happens when somebody reaches it. At the least, tell them why the assistant has stopped and how to reach a person. It's also wise to set a <Term id="budget-cap">spending limit</Term> for the whole feature, in case a fault makes the assistant repeat itself or somebody abuses it.
+
+</Step>
+
+<Step>
+
+## What else could you do?
+
+You don't have to use a cap and a cheaper model. Here are the other choices, for the same 10 accounts:
+
+- **Accept the loss.** All 10 together lose you $350 a month, and the other 190 bring in much more than that. This is reasonable while there are only a few heavy accounts, so check every month that it stays that way.
+- **Charge for extra questions.** Say 60 are included and each one after that costs $0.15. If a heavy account keeps asking, you'd make $32.50 on it instead of losing $35. But customers dislike surprise bills, and somebody has to build the billing.
+- **Charge for each problem solved.** Customers only pay when the assistant helped. The two of you have to agree on what counts as solved, and that's hard to pin down for help questions.
+- **Don't launch it,** or don't give it to everyone. It costs nothing, and nobody gets the benefit.
+
+You'll find plenty of advice online about pricing AI features. Much of it comes from companies that sell billing tools, so start from your own numbers.
+
+Now you can answer Dev. Yes, Larkspur can afford to include it: about $2,940 a month, or $2.45 a seat. Ten heavy accounts would lose $350 a month between them. A cheaper model for simple how-to questions and a cap of 120 questions a person would fix that, as long as the cheaper model's answers are good enough.
+
+This lesson was about what a product costs to run. What your own team spends on AI tools is a separate bill.
+
+</Step>
+
+<Step>
+
+## Try it on another feature
 
 <Check
   id="p5-5.check-distribution"
   objective="p5.cost"
-  question="Raj reports 'average cost per account is $14.70 a month.' What do you ask for?"
+  question="Larkspur is also trying out an AI feature that writes reminder emails. Raj says it costs $9 a month for the average account, which is less than even the smallest account pays. What do you ask for?"
   options={[
     "The same average for last month, to see the trend",
-    "A lower figure from a cheaper tier",
-    "The cost per account spread out, with the most expensive ones named",
-    "The total annual cost",
+    "A lower figure, from a cheaper model",
+    "The cost of each account, highest first",
+    "The total cost for a year",
   ]}
   answer={2}
   why={{
-    0: "A trend in the average still hides which accounts cost more than they pay.",
-    1: "Cutting cost may help, but you don't yet know where the problem is.",
-    3: "The total tells Finance the size of the bill, and nothing about which accounts lose money.",
+    0: "It's good to know if the average is rising, but it still won't show you which accounts cost more than they pay.",
+    1: "A cheaper model may help. You don't know yet whether you have a problem, or where.",
+    3: "The total tells Finance how big the bill is. It doesn't say who is running it up.",
   }}
-  explain="The losses come from a few expensive accounts. A list of the top accounts, with what each pays and costs, is what lets you choose between a cap, a price and a fix."
+  explain="If you're losing money, it's probably on a few expensive accounts. A list with what each one costs and pays shows you who they are, and then you can find out why."
 />
 
 <Check
   id="p5-5.check-cheaper"
   objective="p5.cost"
-  question="A cheaper tier (a smaller model) would cut cost by more than half on the questions it takes. When do you switch?"
+  question="Raj finds a cheaper AI model that would cut the cost of each reminder email by more than half. When do you switch to it?"
   options={[
-    "For the question types where it passes your eval as well as the current one does",
-    "At once for everything, and watch for complaints",
-    "Never, because quality always drops",
-    "Only for light accounts, since they matter less",
+    "For each kind of email where it does as well in your tests",
+    "At once for everything, and watch for complaints in the first month",
+    "Never, because a cheaper model always writes worse emails",
+    "Only for accounts that send few emails, since they matter less",
   ]}
   answer={0}
   why={{
-    1: "Complaints arrive late and from few people. You have an eval so you don't need to learn this from customers.",
-    2: "It drops on some tasks and not on others. You can measure which.",
-    3: "Account size isn't what decides quality. The kind of question is.",
+    1: "Most people who get a bad email won't tell you, and by then it has gone out. Test it first.",
+    2: "It'll be worse at some jobs and just as good at others. You can test which.",
+    3: "The size of the account doesn't change how hard the email is to write. The kind of email does.",
   }}
-  explain="Route by question type and let the eval decide. Recheck when the model or the help center changes."
+  explain="Run the same test on both models and compare them for each kind of email. Use the cheaper one where it does as well, and keep the other one for the rest. Test again if you change the model or its instructions."
 />
 
 </Step>
 
 <Step>
 
-<Callout title="Take this with you" kind="key">
-- Count **retries, failed attempts and long conversations** in cost per question.
-- **Look at the spread,** not the average. Name the accounts that lose money.
-- Read what heavy users are doing before you limit them.
-- Absorb, cap, meter, per outcome, cheaper tier, or don't ship: pick from your own numbers.
+<Callout title="What to remember" kind="key">
+- One question can cost far more than you're told. Count **follow-ups and second attempts.**
+- **Look at each customer's cost,** because an average hides the ones you lose money on.
+- **Read what your heaviest users ask** before you limit them. They may be stuck.
+- You can accept the loss, set a cap, charge for extra use, or use a cheaper model where it does the job.
 </Callout>
 
-**Try it this week:** for one AI feature, ask for monthly cost and revenue for the ten most expensive accounts.
+**Try it this week:** pick one AI feature your company offers. Ask for its ten most expensive customers, with what each one costs and pays in a month.
 
 </Step>

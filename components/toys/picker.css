@@ -1,0 +1,50 @@
+/* The "Which one would you use?" toy (U3.3). HUD tokens only. */
+.pick-tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.pick-tabs button { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; padding: 0.375rem 0.5rem; border: 1px solid var(--edge); font-size: 0.9375rem; color: var(--ink); cursor: pointer; }
+.pick-tabs button:hover { background: var(--sel-fill); }
+.pick-tabs button[aria-pressed="true"] { border-color: var(--cyan); background: var(--sel-fill); box-shadow: inset 0 0 0 1px var(--cyan); color: var(--fg); }
+.pick-tabs i { display: grid; place-items: center; width: 1rem; font-style: normal; font-weight: 700; color: var(--dim); }
+.pick-tabs svg { width: 1rem; height: 1rem; color: var(--teal); }
+.pick-ask { min-height: 5rem; margin: 0.875rem 0; padding: 0.875rem 1rem; border-left: 3px solid var(--cyan); background: var(--plate); font-size: 1.125rem; line-height: 1.4; color: var(--fg); }
+
+.pick-parts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+.pick-parts label { --t: var(--azure); --tg: rgb(90 162 255 / 0.4); position: relative; display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.75rem; border: 1px solid var(--edge); background: var(--void); cursor: pointer; }
+.pick-parts label:hover { background: var(--sel-fill); }
+.pick-parts label:has(input:checked) { --t: var(--cyan); --tg: rgb(95 230 255 / 0.5); border-color: var(--cyan); background: var(--sel-fill); box-shadow: inset 0 0 0 1px var(--cyan), 0 0 14px -4px var(--tg); }
+.pick-parts input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pick-parts label:has(input:focus-visible) { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.pick-parts svg.hz-i { width: 2.25rem; height: 2.25rem; }
+.pick-parts span { min-width: 0; line-height: 1.3; }
+.pick-parts small { display: block; font-size: 0.875rem; color: var(--dim); }
+@media (min-width: 40rem) {
+  .pick-parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pick-parts legend { grid-column: 1 / -1; }
+}
+
+.pick-h { margin: 1.125rem 0 0.375rem; }
+.pick-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.25rem; }
+.pick-strip li { --w: var(--flt); display: grid; justify-items: center; min-width: 0; padding: 0.375rem 0 0.25rem; border: 1px solid var(--w); background: var(--void); text-align: center; }
+.pick-strip li[data-went] { animation: pick-in 0.25s ease-out both; }
+.pick-strip li[data-went="ok"] { --w: var(--teal); }
+.pick-strip li[data-went="bad"] { --w: var(--red); }
+.pick-strip li[data-went="waste"] { --w: var(--amber); }
+.pick-strip li[data-went="ok"], .pick-strip li[data-went="bad"], .pick-strip li[data-went="waste"] { box-shadow: inset 0 0 18px -8px var(--w); }
+.pick-strip small { font-size: 0.875rem; line-height: 1.3; color: var(--dim); }
+.pick-strip i { height: 2rem; font-style: normal; font-weight: 700; font-size: 1.5rem; line-height: 2rem; color: var(--w); }
+.pick-strip b { min-height: 1.25rem; font-size: 0.875rem; line-height: 1.25rem; color: var(--w); }
+.pick-strip li[data-went="none"] :is(b, i) { color: var(--dim); }
+@keyframes pick-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pick-strip li[data-went] { animation: none; } }
+:root[data-motion="off"] .pick-strip li[data-went] { animation: none; }
+.pick-say { min-height: 4.5rem; }
+.pick-fit { color: var(--teal); }
+/* On a phone, keep the choices and what follows on one screen. */
+@media (max-width: 40rem) {
+  .pick-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pick-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pick-parts legend { grid-column: 1 / -1; }
+  .pick-parts label { display: block; padding: 0.5rem 0.625rem; }
+  .pick-parts svg.hz-i { position: absolute; top: 0.375rem; right: 0.5rem; width: 1.5rem; height: 1.5rem; }
+  .pick-say { min-height: 7.5rem; }
+  .pick-strip small { font-size: 0.8125rem; }
+}

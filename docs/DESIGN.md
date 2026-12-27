@@ -235,11 +235,11 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
 
 ### 5.3 The holo brain
 
-`components/home/holo-brain/`: `geometry.ts` (pure, deterministic, unit-tested), `render.ts` (the canvas2d renderer) and `holo-brain.tsx` (the client component). Ported from the approved playground renderer, `docs/design/reference/brain-lab2/holo.js`; keep its algorithms and look.
+`components/home/holo-brain/`: `geometry.ts` and `card-layout.ts` (pure, deterministic, unit-tested), `render.ts` (the canvas2d renderer), `holo-brain.tsx` (the client component) and `lesson-card.tsx` (the card a node opens). Ported from the approved playground renderer, `docs/design/reference/brain-lab2/holo.js`; keep its algorithms and look.
 
 - **Picture:** a rotating point-cloud brain hologram above a projector disc. Canvas2d with a hand-rolled 3D pipeline: a parametric cortex (noise gyri, an open Sylvian fissure), cerebellum and stem; rotation, perspective, and alpha from facing and depth; points batched by colour and alpha level.
 - **Settings** (fixed; no on-page controls): 4500 points × the intensity scale (intensity 0.6, so 3510), spin 0.3, tilt 0.2, gyri 0.7, anchor size 1.75, seed 7; scanlines, flicker, projector disc and HUD arcs on. Night only: additive glow throughout.
-- **Lessons are anchors**, spread evenly over the visible cortex and the back of the cerebellum, in course order: left hemisphere, then right, then cerebellum. Placement samples candidate points weighted by surface area, then farthest-point seeding, weighted Lloyd relaxation and a repulsion polish give 84 near-uniform slots; each part's slots are ordered as a short path (nearest neighbour plus 2-opt), so consecutive lessons sit side by side. Blocks are no longer lobes, so there are no region labels.
+- **Lessons are anchors**, spread evenly over the visible cortex and the back of the cerebellum, in course order: left hemisphere, then right, then cerebellum. Placement samples candidate points weighted by surface area, then farthest-point seeding, weighted Lloyd relaxation and a repulsion polish give one near-uniform slot per lesson; each part's slots are ordered as a short path (nearest neighbour plus 2-opt), so consecutive lessons sit side by side. Blocks are no longer lobes, so there are no region labels.
 - **Marks:**
   - done: a filled `--teal` dot, and the surface points around it light up (with a halo at night);
   - current: a `--cyan` flare with pulse rings and crosshair ticks, and a beam up to a bracketed callout ("NOW ▸ LESSON", the code and title; the code only under 560px);
@@ -261,9 +261,21 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
   | `codex` | lessons that use glossary terms (`brain.terms`) | `codex` |
 
   A key set that matches nothing (no reviews due, say) dims the whole brain gently instead (`data-highlight="dim"`), so hover still visibly responds. With no block to light (course done), Continue lights everything (`all`).
-- **Interaction:** drag rotates it (pointer only, with a short fling); it's not a tab stop and takes no keys. On a mouse, hovering an anchor shows its code and title in a small tooltip.
+- **Interaction:**
+  - **Drag** rotates it (pointer only, with a short fling). A press becomes a drag after 5px (10px for touch), and a drag is never a click.
+  - **Hover** (mouse): the node gets a cyan ring, a pointer cursor and a tooltip with its code and title, and the spin pauses so it can be clicked.
+  - **Click or tap** a node facing the viewer (reach about 31px across for a mouse, 45px for touch; the nearest wins): it locks on and its **lesson card** opens. The lock is four square `--cyan` brackets that close on the node over 260ms, a `--fg` core, and a leader line to the card. Clicking another node swaps the card.
+  - **The card** (`.holo-card`): place in the course, Previous/Next/Close, code and title, module, state in words, minutes, lab tag, "Review due", the summary, and one primary link: Start lesson, Continue lesson or Open again. A lesson that isn't written says so and links to its module instead.
+  - While a card is open **the spin stops**; scanlines, disc, motes and HUD arcs carry on. The card stays beside its node, clear of the menu and legend, as you drag, and closes when the node turns to the far side. If the card would cover the "NOW" callout, the callout hides.
+  - **Previous/Next** go through the course in order and wrap. The brain turns the lesson to the front over 620ms while the card stays put, so its buttons don't move under the cursor.
+  - **Under 860px** the card docks below the brain, over the projector disc, with the line dropping to it.
+  - **Close:** the close button, Esc, or a click on empty space.
+  - **Motion off:** the lock, the turn and the line snap; each change redraws one still frame.
 - **Accessibility:** the wrapper is `role="img"` with an `aria-label`: lessons, done count, the current lesson's code and title, reviews due, "Agent-lab lessons are diamonds". The canvas and tooltip are `aria-hidden`. The menu and readouts carry the same information, and the visible legend (aria-hidden) keys the shapes.
-- **Loading:** the server renders the wrapper and a CSS placeholder (the projector-disc rings) at the final size, so nothing shifts. After the boot sequence ends, the component imports `render.ts` (its own chunk, not in the first-paint JS), builds the geometry once (about 30–90ms) and sets `data-ready`. New progress data relights the anchors without a rebuild.
+  - The canvas is not a tab stop. **Explore lessons**, a button beside the wrapper that shows only on keyboard focus, opens the card on the current lesson; Previous/Next walk the rest, and a polite live region names each lesson and its state.
+  - The card is a non-modal `role="dialog"` named by its heading, outside the `role="img"` element. Focus moves into it when it opens. Closing returns focus to Explore lessons, unless focus has already moved elsewhere on the page.
+  - Missions (`/map`) is the full keyboard and screen-reader path to every lesson.
+- **Loading:** the server renders the wrapper and a CSS placeholder (the projector-disc rings) at the final size, so nothing shifts. After the boot sequence ends, the component imports `render.ts` and `lesson-card.tsx` (their own chunks, not in the first-paint JS), builds the geometry once (about 30–90ms) and sets `data-ready`. New progress data relights the anchors without a rebuild.
 - **Cost:** one canvas at `devicePixelRatio` capped at 2; about 1.5ms per frame at 1280px (p95 under 3ms). The loop runs only while motion is allowed, the tab is visible and the canvas is on screen (IntersectionObserver).
 
 ### 5.4 Shared components (`components/ui/`)
@@ -301,9 +313,9 @@ Restyle these routes with the components above and the demo parts in `design/ref
 | Route | Design | Notes |
 |---|---|---|
 | `/` | §5.2 | Done in phase 1 |
-| `/map` | The demo's holo-ring (`07-map.js`, `03-map.css`) plus list twins | Three focus rings, each one tab stop with roving focus (arrows move and select, Enter goes in, Esc goes out). Every ring has a plain list twin; the ring is never the only path. Under 500px it crops. Keep the perf fix (one progress read, one Suspense, light fallbacks; `docs/perf-analysis.md`). Diagnostic chips from `getDiagnosticResult()` |
+| `/map` (Missions) | One server-rendered list of plain links; no graphic | It replaced a holo-ring whose rings nobody could read. Progress in words over a `TickRail`; a "Pick up here" strip with the view's one primary button (Start / Continue, or Go to Review when every written lesson is done); jump links to each block with done/total; a legend for the status glyphs; then every block > module > lesson in course order. A lesson is one link at least 40px tall: glyph, code, title, lab tag, minutes. The current lesson says "Up next" or "In progress" and has `aria-current="step"`. Unwritten lessons are dimmed to `--dim` and say "Not written yet" (once at module level when none are written); they are never the current lesson. Keep the perf fix (one progress read, one Suspense, light fallback, CSS glyphs; `docs/perf-analysis.md`). Diagnostic chips from `getDiagnosticResult()` |
 | `/m/[module]` | Module header in a `HudFrame`, module rows, objective gauges (`RingGauge`) | |
-| `/m/[module]/[lesson]` | `08-lesson.js`, `04-lesson.css` | A HUD frame in the header band (grid texture, ticks, step pips) and a steps rail. Prose on `--plate`, nothing behind it. The step bar sticks to the bottom. Check card: fieldset, [A]–[D] radio labels, a Guess/Unsure/Sure segmented radio group, and feedback as icon plus word plus explanation |
+| `/m/[module]/[lesson]` | `08-lesson.js`, `04-lesson.css` | A HUD frame in the header band (grid texture, ticks) and an "In this lesson" rail that links to every step. Prose on `--plate`, nothing behind it. **The whole lesson is on the page and nothing is gated:** no placeholder lines, no button to get more. Each step fades in the first time it's scrolled to. The current step follows the scroll, and the furthest one is saved, so a return visit offers "Jump back in". The bar sticks to the bottom: pips and step name, **Mark complete** (always available, then "Completed · Undo") and **Next lesson**. Previous and next, by name, close the page; they skip unwritten lessons, and a module's last lesson also links its quiz. Check card: fieldset, [A]–[D] radio labels, a Guess/Unsure/Sure segmented radio group, and feedback as icon plus word plus explanation |
 | `/review` | `07-review.js` | Source chip, question, Show answer (charge), then Again/Hard/Good/Easy each with its real next interval, then a queue-clear state |
 | `/glossary` (Codex), `/labs`, `/m/[module]/quiz`, `/settings` | Panels, lists and chips from §5.4 | Settings also hosts Sound and Motion |
 

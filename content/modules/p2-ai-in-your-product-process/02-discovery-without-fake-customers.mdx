@@ -1,161 +1,208 @@
+import { FiftyEchoes, TwoReadings } from "@/components/visuals/p12";
+
 <Step>
 
-## The situation
+## Can AI stand in for your customers?
 
-You're a product manager at <Term id="larkspur">Larkspur</Term>, whose scheduling app is used by clinics. You need to learn why clinic front desks still move appointments by phone, even where clients have an online link. You've booked interviews with two front desk managers. Jordan from Sales has a faster idea: "I can get you 50 synthetic interviews by tomorrow. Tell an AI to play a busy front desk manager, and ask it everything."
+Interviewing customers takes time, and AI can help with parts of it. It can also do something that looks like interviewing but isn't: play the customer and make up the answers. In this lesson you'll turn those made-up answers into good questions for real people. Then you'll read part of an interview and compare what you noticed with what an AI noticed.
 
-"Fifty beats two," adds Gwen, the VP of Product.
+Here's the situation. You're a product manager at <Term id="larkspur">Larkspur</Term>, a made-up company that sells a scheduling app to clinics. When a client needs to move an appointment, the clinic can send them a link to do it online. But at a lot of clinics, clients still phone, and somebody at the front desk moves the appointment for them.
+
+Your team could spend the next few months improving that link. Before it does, you need to find out why people phone, because if the link isn't the reason, that work won't change anything. So you've booked interviews with two front desk managers.
+
+Jordan, from Sales, has a faster idea: "I can get you 50 interviews by tomorrow. We tell an AI to play a busy front desk manager, and ask it everything." Gwen, the VP of Product, likes that. "Fifty is better than two," Gwen says. They'd like to know if you agree.
 
 <Predict
   id="p2-2.predict-synthetic"
-  question="What will the 50 synthetic interviews most likely give you?"
+  question="What will you most likely get from Jordan's 50 AI interviews?"
   options={[
-    "A representative sample of what front desk managers think",
-    "Mostly random noise that's obviously useless",
-    "Believable answers built from general patterns, including specifics nobody ever experienced",
-    "The same as real interviews, a bit less detailed",
+    "A fair picture of what front desk managers think",
+    "Random answers that are obviously no use",
+    "Believable answers, with details that never happened to anyone",
+    "The same answers as real interviews, with a bit less detail",
   ]}
-  explain="The output will read well, which is the risk. It reflects what is commonly written about front desks, plus whatever your persona description assumed. Details like 'we lose an hour every Monday' can be produced on the spot, with no person behind them."
+  explain="The answers will probably sound right, and that makes them risky. The AI builds them from what people commonly write about front desks and from how you described the manager. It might say 'we lose an hour every Monday', but there's no front desk where that happened."
 />
 
 </Step>
 
 <Step>
 
-## Why fifty isn't more than two
+## Why 50 AI interviews don't beat two real ones
 
-Teresa Torres, who teaches customer discovery, wrote in June 2024 that interviews with synthetic customers give [generalizations and made-up specifics](https://www.producttalk.org/generative-ai-discovery/), "a nice summary of pretend people". Tools have changed since, so treat the date as part of the claim. The reason behind it is still worth holding:
+When an AI plays a customer, it's called a synthetic user. Here's what you get from 50 of them, next to what you get from two real managers.
 
-- **You learn from surprise.** A real manager might say the phone calls happen because older clients distrust the link, or because the link can't move a two-person booking. You didn't think to ask. A generated persona mostly returns what's already plausible.
-- **Fifty runs aren't fifty people.** They come from one model and one description. Agreement among them isn't a count of anything.
-- **Invented specifics look like findings.** A made-up detail is a <Term id="hallucination">hallucination</Term> that fits your expectations, so you're unlikely to question it.
-- **The model tends to go along.** Ask whether a feature would help and you may well hear yes. See <Term id="sycophancy">sycophancy</Term>.
+<FiftyEchoes />
 
-The harm is rarely the document itself. It's the slide that says "managers told us", and the roadmap decision built on it.
+There are three problems with using the 50 to decide what to build:
 
-</Step>
+- **They mostly tell you what you'd expect.** You interview people to hear what you didn't think of. A real manager might say that the doctors work from a paper list, so somebody at the desk has to write the change down anyway. An AI is unlikely to bring that up, because nothing in your description mentioned paper.
+- **You can't count them.** If 40 of the 50 say the link is confusing, that isn't 40 people. It's the same AI, given the same description 40 times.
+- **They tend to agree with you.** Ask an AI manager whether a better link would help, and there's a good chance it says yes. AI often goes along with whatever you seem to want, which is called <Term id="sycophancy">sycophancy</Term>.
 
-<Step>
+Teresa Torres, who teaches product teams how to interview customers, made a similar point in June 2024. Torres wrote that synthetic customers give you [generalizations and made-up specifics](https://www.producttalk.org/generative-ai-discovery/), and called the result "a nice summary of pretend people". AI tools have changed since then, but a newer one still hasn't worked at your customers' front desks.
 
-## Where AI does help
-
-Use it around the conversation, on your material and your own thinking.
-
-| Job | How | What stays yours |
-|---|---|---|
-| **Draft questions** | "Draft questions about the last time they moved an appointment" | Choosing, ordering, and cutting |
-| **Catch leading questions** | "Flag every question that suggests its own answer" | Rewriting them |
-| **Rehearse** | Practice follow-ups against a pretend manager, to warm up | Nothing from it goes in a document |
-| **Search transcripts** | "Find every place someone mentions calling" | Reading the surrounding lines |
-| **Second synthesis** | After you've written up the themes you see, ask for its own and compare | The first pass, and the judgment on differences |
-
-Always check its quotes and counts against the transcripts (U2.1 shows how). What this lesson adds is who goes first: you do.
-
-Torres and Petra Wille, a product coach, said in December 2025 that they [now see a use for AI in interview synthesis](https://www.producttalk.org/customer-interview-analysis-all-things-product-podcast-with-teresa-torres-petra-wille/), after earlier pushing back on it, **if your interviews and interviewing skills are already solid**. Note the condition. A summary can't recover a question you never asked.
+So your answer to Gwen is that 50 isn't more than two here, because none of the 50 is a person. The danger is that somebody puts "managers told us the link is confusing" on a slide, and the team spends months on a problem nobody has confirmed.
 
 </Step>
 
 <Step>
 
-## Write yours first
+## Turn a guess into a good question
 
-Before you ask AI for the themes in your interviews, write your own. It can be rough: five bullets from each interview, within an hour of finishing.
+You don't have to throw Jordan's idea away. What the AI says is a guess, and a guess can remind you to ask about something. The trick is to ask in a way that doesn't give the guess away.
 
-Then paste in the transcripts, ask for its themes, and compare. Do not show it yours first, or you'll get yours back, politely expanded.
+Say the AI manager tells you, "Clients find the link confusing." You could ask a real manager, "Do clients find the link confusing?" But that suggests the answer, and it's easy to just say yes. It's called a leading question. Ask this one instead: "Tell me about the last time a client phoned to move an appointment. What did they say?" If the link confused them, you'll probably hear about it. If it was something else, you'll hear that too.
 
-<Compare title="Two orders, same transcripts">
-<Side label="AI first" tone="worse">
+Now try it yourself. Here are two more things the AI manager said. For each one, write a question for a real manager that doesn't suggest an answer.
 
-You read its five themes. They sound right. You skim the transcripts looking for them and find them.
-
-The offhand remark that didn't fit any theme never gets noticed.
-
-</Side>
-<Side label="You first" tone="better">
-
-You write your themes. It returns its own. One it has and you don't: managers moving bookings for two family members together. You go back to the transcript. It's there, once.
-
-One you have and it doesn't: a manager said the online link was "fine", but only after a long pause. You were there, and the transcript doesn't show it.
-
-</Side>
-</Compare>
-
-Each difference sends you back to the source, which is where the learning is. It also keeps the understanding in your head. In the next planning meeting you'll be asked what customers said, and "the summary says" is a weak answer.
-
-For Jordan, offer something useful: "Keep the 50 as a list of guesses to test. Get me three more front desk managers." A guess labeled as a guess is fine to have.
+1. "We lose about an hour every Monday to phone calls."
+2. "I'd love it if clients got a second reminder with the link in it."
 
 </Step>
 
 <Step>
+
+## Compare your questions with ours
+
+1. **"What was last Monday morning like at the desk?"** Follow up with "How long did the calls take?" if they mention calls. If you ask "Do you lose a lot of time on Mondays?", you've told them both the day and the problem.
+2. **"What happens after you send a client the link?"** If you ask "Would a second reminder help?", most people will politely say yes. That doesn't tell you what they'd do.
+
+Yours can be worded differently. Check that each one asks about something that really happened, and that it would still make sense if the AI's guess was wrong.
+
+AI is useful for checking your questions, too. Paste in your list and ask it, "Flag every question that suggests its own answer." Then rewrite those yourself. You can also practice by letting the AI play a manager, so you get used to asking follow-up questions. Just don't write down its answers as if a customer said them.
+
+</Step>
+
+<Step>
+
+## Write down what you noticed first
+
+Now it's a week later, and you've done your first real interview. Here's part of the transcript. (We made this up for the lesson, like the rest of Larkspur.)
+
+**You:** Tell me about the last time somebody phoned to move an appointment.
+
+**Manager:** This morning. A client wanted to move their own visit and their son's together. The link only does one at a time, so I did both.
+
+**You:** Does that happen often?
+
+**Manager:** No, that's the only one I can remember. Mostly it's our older clients. We send them the link and they phone anyway, because they don't trust it. One of them thought it was a scam.
+
+**You:** What's the link like for you to use?
+
+**Manager:** It's fine.
+
+That's the end of the transcript. But you were in the room, so you know one more thing. Before the manager said "It's fine", there was a long pause.
+
+Write two or three short notes on what you learned. Do that before you go on, because next you'll see what an AI made of the same transcript.
+
+</Step>
+
+<Step>
+
+## Compare your notes with the AI's
+
+You paste the transcript into an AI and ask for the main themes. It gives you three:
+
+1. Older clients don't trust the link.
+2. Managers move bookings for two family members together.
+3. The link works well for managers.
+
+Here's how that might compare with your own notes.
+
+<TwoReadings />
+
+You both noticed the first one. The other two need checking, so go back to the interview:
+
+- **Bookings for two family members.** Maybe you missed this one, and it's useful. But the AI wrote "managers", as if it happens a lot. In the transcript, one manager remembers it happening once.
+- **The link works well for managers.** All the AI had to go on was "It's fine", because this transcript doesn't show the pause. You heard it, so you have a reason to doubt that answer. Ask the manager to show you how they use the link.
+
+Now imagine you'd read the AI's list first. It sounds sensible, so you'd probably look through the transcript for those three themes, and find all three. You might never think about the pause again. That's why it helps to do it in this order:
+
+1. **Write your own notes** within an hour of the interview, while you still remember it. Five rough bullets are enough.
+2. **Ask the AI for its themes.** Don't show it your notes, or it may just agree with them.
+3. **Look up every difference** in the transcript. Check the AI's quotes and numbers there too, which U2.1 shows you how to do.
+
+Torres used to be against using AI to find themes in interviews. In December 2025, Torres and Petra Wille, a product coach, said they [now see a use for it](https://www.producttalk.org/customer-interview-analysis-all-things-product-podcast-with-teresa-torres-petra-wille/), **but only if the interviews were good and you tell the AI what it needs to know about them**. That condition matters, because AI can't find an answer to something you never asked.
+
+So what do you tell Jordan and Gwen? One real interview has already given you a reason to look into: some older clients don't trust a link in a message. It's only one clinic, so you'll ask about it in the second interview. And Jordan can help, because Sales knows a lot of customers: "Let's keep the 50 as a list of guesses. Could you get me three more front desk managers to talk to?"
+
+</Step>
+
+<Step>
+
+## Try it on a new project
+
+These questions are about another team at Larkspur. They want to know why salon owners turn off the reminder texts that go to their clients.
 
 <Check
   id="p2-2.check-use"
   objective="p2.discovery"
-  question="Which of these is a sound use of AI before your two interviews?"
+  question="The team has three interviews with salon owners next week. Which is a good way to use AI before then?"
   options={[
-    "Generate likely answers so you can skip the questions you already know",
-    "Run 50 synthetic interviews and use the interviews to confirm the themes",
-    "Have it flag leading questions in your guide",
-    "Have it write the findings section in advance",
+    "Have it predict the owners' answers, and skip the questions it can answer",
+    "Run 50 AI interviews, then use the real ones to confirm the themes",
+    "Have it point out questions that suggest their own answer",
+    "Have it write the summary now, and fix it after the interviews",
   ]}
   answer={2}
   why={{
-    0: "You'd be removing the places where a real person might contradict the guess.",
-    1: "Going in to confirm themes makes you hear them. The interviews are where new ones should appear.",
-    3: "A findings section written before the findings will shape what you notice.",
+    0: "The questions you skip might be the ones where a real owner would have surprised you.",
+    1: "If you go in looking for certain themes, you're likely to hear them and miss the rest.",
+    3: "Once you've read a summary, you'll tend to notice the things that fit it.",
   }}
-  explain="Improving your questions works on your own material. It makes the real conversation better without standing in for it."
+  explain="This makes the questions better, and the answers still come from real owners. In the other three, the AI's guesses decide what the team asks or what it notices."
 />
 
 <Check
   id="p2-2.check-order"
   objective="p2.discovery"
-  question="Why write your own synthesis before reading the agent's?"
+  question="After the interviews, Priya, the product manager, asks an AI for the themes and reads its list. Then Priya goes through the transcripts and finds every theme on it. Why isn't that a good check?"
   options={[
-    "So differences between them point you to places to re-read, and your view isn't set by its framing",
-    "Because the agent's version is usually wrong",
-    "Because it saves tokens",
-    "So you can score the agent against your answer as the truth",
+    "The list told Priya what to look for, so other things are easy to miss",
+    "The AI's themes are usually wrong, so Priya should have ignored them",
+    "Priya should have asked a second AI whether it agreed with the list",
+    "Only the themes that Priya comes up with alone can be trusted",
   ]}
   answer={0}
   why={{
-    1: "It may well be good. That's part of why reading it first is so persuasive.",
-    2: "Cost isn't the point here.",
-    3: "Yours isn't ground truth either. Both are readings of the same source, and the source settles it.",
+    1: "The themes may well be right. But Priya still doesn't know what the list left out.",
+    2: "A second AI would be reading the same transcripts, so it can't know what only Priya saw or heard.",
+    3: "Priya can miss things too. When two lists differ, go back to the transcript to see which one is right.",
   }}
-  explain="Two independent readings are worth more than one reading and an edit of it."
+  explain="Priya checked that the themes are there, but not whether anything is missing. If Priya had written notes first, there would be two separate lists to compare, and the differences would show where to look again."
 />
 
 <Check
   id="p2-2.check-claim"
   objective="p2.discovery"
-  question="A synthetic persona says 'we lose about an hour every Monday to reschedule calls'. What can you do with it?"
+  question="An AI playing a salon owner says, 'About a third of my clients complain about the reminder texts.' What should the team do with that?"
   options={[
-    "Quote it as an illustrative customer voice",
-    "Use it to estimate the size of the problem",
-    "Delete it because synthetic output is never useful",
-    "Turn it into a question for real managers",
+    "Put it in the slides as an example of what owners say",
+    "Use it to work out how many clients are unhappy",
+    "Delete it, because nothing an AI customer says is useful",
+    "Ask real owners what clients have said about the texts",
   ]}
   answer={3}
   why={{
-    0: "Readers will take a quoted voice as a customer. Nobody said this.",
-    1: "The number has no source. Multiplying it by your account list gives a precise-looking fiction.",
-    2: "As a guess it can still prompt a good question, as long as it stays labeled as a guess.",
+    0: "People who see the slide will think a real owner said it.",
+    1: "Nobody counted anything to get 'a third', so whatever you work out from it is made up too.",
+    2: "You can't use it as evidence, but it can still remind you to ask about complaints.",
   }}
-  explain="Synthetic output can suggest what to ask. Only a person can tell you what happens at their desk on Monday."
+  explain="It's a guess, so use it to choose what to ask. Notice that the question doesn't mention 'a third' or suggest that clients complain, so an owner can give a different answer."
 />
 
 </Step>
 
 <Step>
 
-<Callout title="Take this with you" kind="key">
-- Synthetic users give **plausible generalities**, not new facts about real people.
-- Use AI on **your questions, your transcripts and your reasoning**.
-- **Synthesize first yourself**, then compare.
-- Label guesses as guesses, and never put them in quotation marks.
+<Callout title="What to remember" kind="key">
+- An AI playing a customer gives you **believable guesses**. It can't tell you what happened to a real person.
+- Turn a guess into a question about **something that really happened**, and don't hint at the answer.
+- **Write your own notes first.** Then ask the AI for its themes, and look up every difference.
+- Never put an AI's words **in quotation marks as if a customer said them**.
 </Callout>
 
-**Try it this week:** paste your next interview guide into a chat and ask it to flag leading questions. Rewrite two of them, then book one more real conversation than you planned.
+**Try it this week:** paste the questions for your next customer interview into a chat and ask it to flag any that suggest their own answer. Rewrite two of them, and then book one more customer than you'd planned.
 
 </Step>

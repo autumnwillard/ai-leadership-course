@@ -28,18 +28,18 @@ export function TrustToy() {
   const said = !over
     ? ""
     : c.caught
-      ? `You caught all three mistakes. Looking took ${hrs(c.looking)}.`
-      : `${info.hit} That happened three times, and cleaning up took ${hrs(c.cleanup)}.`;
+      ? `You caught all three mistakes before they got out. Checking took ${hrs(c.looking)}.`
+      : `${info.hit} That happened three times, and putting it right took ${hrs(c.cleanup)}.${c.looking ? ` Reading a sample took ${hrs(c.looking)}, and it helped you find the mistakes sooner.` : ""}`;
 
   return (
     <Toy
       title="Fifty runs"
       goal={
         <>
-          One agent does three jobs, 50 times each, and makes three mistakes in every job. You pay in hours: time spent checking, plus time cleaning up any mistake that gets out. <b>Find the setting that costs you the fewest hours for each job.</b>
+          An agent does each of these jobs 50 times and gets it wrong three times. Checking its work takes you time, and so does putting right a mistake you didn’t catch. <b>For each job, find the setting that takes the fewest hours in total.</b>
         </>
       }
-      note="Hours and mistakes are invented to show the pattern."
+      note="The hours and mistakes are made up."
     >
       <Segments
         label="The job"
@@ -49,7 +49,7 @@ export function TrustToy() {
       />
       <p className="toy-hint">{info.blurb}</p>
       <fieldset className="toy-rungs">
-        <legend className="toy-seg-l">How much do you let go?</legend>
+        <legend className="toy-seg-l">How closely do you check?</legend>
         {SETTINGS.map((s) => (
           <label key={s.id}>
             <input type="radio" name="toy-setting" checked={setting === s.id} onChange={() => { setSetting(s.id); jump(0); }} />
@@ -83,7 +83,7 @@ export function TrustToy() {
         })}
       </dl>
       {solved === TASKS.length && over && (
-        <p className="toy-win">All three. The agent never got better or worse. The right amount of checking came from the job.</p>
+        <p className="toy-win">All three. The agent made the same number of mistakes in every job. How closely to check depended on how long a mistake took to put right.</p>
       )}
     </Toy>
   );

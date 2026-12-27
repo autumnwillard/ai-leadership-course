@@ -1,0 +1,189 @@
+import { FolderLoop } from "@/components/visuals/u2b";
+
+<Step>
+
+## One folder with everything the agent needs
+
+In this lesson you'll set up a folder for your own work. When you start Claude Code in that folder, the agent will already have your rules, the steps for one job you do often, and a way to open documents you choose. Then you'll score the folder to find out what's still missing.
+
+Here's an example of why that helps. Say you're a product manager at Larkspur, a made-up company that sells a scheduling app to clinics. Every Friday you post a summary of what customers said that week, and your team uses it to decide what to fix next. An agent writes the first draft.
+
+This Friday you started the agent in a new, empty folder, and three things went wrong:
+
+- It said five customers had the same problem. In fact, one customer had written in five times.
+- It left out the section on what customers *didn't* mention, which your team uses to see whether an old problem has gone away.
+- It asked you to paste in the survey comments, because it couldn't open the folder where your team keeps them.
+
+You'd corrected the first two last Friday as well. But an agent starts fresh in every new session, so it had no way of knowing that, and you had to explain it all again. If you miss one of those mistakes on a busy Friday, your team could spend its time on a problem that only one customer has.
+
+Each of these has a fix you can keep in a folder:
+
+- **A rule** in `CLAUDE.md`, the file Claude Code reads at the start of every session. For example, "Count customers, not messages."
+- **A skill**, which is a set of written steps for one kind of job. It would list the sections your summary always has. The agent opens it when that job comes up.
+- **An MCP connection**, which gives the agent tools for reaching something outside the folder. Here, that's the survey comments.
+
+<Predict
+  id="u2-7.predict-size"
+  question="You're setting up a folder like this for your own work. Which starting point is most likely to still be helping you in three months?"
+  options={[
+    "A long CLAUDE.md that covers every situation you can think of",
+    "Two rules, one skill and one connection, all of which you've needed",
+    "Ten popular skills that other people wrote",
+    "An empty folder, because the agent will learn how you work",
+  ]}
+  explain="Start with what you've already needed. The agent has to read a long CLAUDE.md every time, and it follows a long file less well. Other people's skills describe how they work, which may not suit you. And in an empty folder, the agent starts without anything you've told it before, so you're back to explaining. You can always add a rule later, when you find yourself making the same correction twice."
+/>
+
+</Step>
+
+<Step>
+
+## Build your folder
+
+You'll start from a template and replace the examples with your own. It doesn't have to be finished today. If you don't have something yet, leave it out, and the score at the end will remind you.
+
+<AgentLab
+  id="u2-7"
+  goal="Make a folder with your rules, one skill, one connection and a record of what you've had to fix. Then score it."
+  permissions="Manual. This folder is for real work, so look at each change before you say yes"
+  questions={[
+    "What did you leave out of the folder, and why?",
+    "Where did the agent give you a different score from your own, and which of you had better evidence?",
+    "What job will you use this folder for first?",
+  ]}
+>
+
+The note above says to use only made-up data. In this lab the rules and the jobs should be your own, but **keep customer data, passwords and access tokens out of the folder**.
+
+**1. Copy the template.** Paste the setup command above into your terminal. It opens Claude Code in the lab folder, which has a template called `my-agent-setup/`. Your own folder should live somewhere else, so type `/exit` to leave Claude Code. Then, in the same terminal, run `cp -R my-agent-setup ~/agent-setup` to make a copy in your home folder, and `cd ~/agent-setup` to go there.
+
+**2. Write your rules.** Open `CLAUDE.md` in the new folder. Say what your job is and who reads your work. Then replace the example rules with corrections you've had to make at least twice. If you wrote rules in U1.3 that you'd use at work, bring those. Delete any example you haven't needed yourself.
+
+**3. Add one skill.** The best choice is one for a job from your own week. If you don't have one, you can borrow the customer summary skill you made in U2.5. (A summary like that is also called a digest.) To copy it, run `mkdir -p .claude/skills`, then `cp -R ~/starboard-labs/u2-5-package-it/.claude/skills/feedback-digest .claude/skills/`.
+
+**4. Add one connection.** Pick a folder of documents that you often need and that aren't sensitive. The command below lets the agent read the files in it, but not change them. Put your folder's path in place of `/path/to/your/folder`, and run it in `~/agent-setup`. As in U2.4, you need Node.js 24 or later.
+
+<Prompt
+  label="Your terminal, in ~/agent-setup"
+  text={`claude mcp add --scope project --transport stdio my-docs -- npx -y @modelcontextprotocol/server-filesystem@2.6.0 --read-only "/path/to/your/folder"`}
+/>
+
+This saves the connection in a file called `.mcp.json` in your folder. The next time you start Claude Code there, it will ask you to approve the connection. That's expected, so say yes. If you ever want to remove it, run `claude mcp remove my-docs`.
+
+**5. Start a log.** Open `ai-log.md`. It's a table with one row for each job you give an agent, where you write down what it did and what you had to fix. Fill in the jobs from your own work that you remember. If you only have one or two, that's fine. You'll add more as you go.
+
+**6. Score it yourself.** The template includes `rubric.md`, which describes what earns 0, 1 or 2 points for each part. This is what earns 2:
+
+**Rules:** Each one is a correction you've made at least twice, and you could look at a piece of work and tell whether it was followed. The agent couldn't have found it out for itself.
+
+**Skill:** Its description says what it does and when to use it, and its `name` matches its folder. It includes a way to check the result. You've run it in a new session, on something it hadn't seen before.
+
+**Connection:** It gives the agent only the access the job needs. You can name every tool it adds, and you know the command that removes it.
+
+**Log:** It has three or more jobs from your own work. Each says what you fixed and whether you'd give the agent that job again.
+
+**Safety:** There's no customer data, password or access token in the folder. If something must *never* happen, you've noted that it needs a permission rule or a hook, because an agent can miss a line in `CLAUDE.md`.
+
+A permission rule or a hook can stop the agent before it does something. You'll make a hook in U3.3, so a note is enough for now.
+
+The folder is ready to use when it has **8 points or more out of 10, and no zeros**. If you're not there yet, that's normal on the first day. The log and the skill need some real use before they can score a 2.
+
+**7. Get a second opinion.** Run `claude --permission-mode manual` in the folder, approve the connection, and paste this:
+
+<Prompt
+  label="Second opinion, in ~/agent-setup"
+  text={`Score this folder against rubric.md. For each criterion give 0, 1 or 2, and quote the file and line that earns it. Be strict: no evidence means 0. Don't praise anything. Then name the one change that would most raise my lowest score.`}
+/>
+
+Where the agent's score is different from yours, look at the line it quoted and decide who's right. Then make the one change that would help your lowest score most. It may not be the one the agent picked.
+
+<LookFor>
+- **Rules you copied but never needed.** The template's rules are only examples. If you've never made that correction yourself, delete it.
+- **A score with nothing behind it.** The agent can't see whether you've run the skill on something new unless you wrote that down. If it gives the skill a 2, ask what it's basing that on.
+- **What the connection can do.** Type `/mcp` and open `my-docs`. You should be able to say what each tool in the list does. They should all be for looking at files, because you asked for read-only.
+</LookFor>
+
+</AgentLab>
+
+</Step>
+
+<Step>
+
+## Use the log to decide what to add
+
+Your score tells you how the folder is doing today. The log helps you improve it, because it shows you which corrections keep coming up.
+
+<FolderLoop />
+
+Go back to the Friday summary at Larkspur. The folder now has the counting rule, a skill that lists the sections, and a connection to the survey comments. The next Friday, you don't have to explain any of that. You still read the draft before you post it, because an agent can miss a rule. Over the next week, you write down what you had to fix:
+
+| Job | What you fixed |
+|---|---|
+| Friday summary | Took out a project's code name, because the sales team didn't know what it meant |
+| Notes from a customer call | Added that the customer is away next week |
+| Update for the VP of Product | Took out a code name again |
+
+You removed code names twice, in two different jobs. So it's worth a line in `CLAUDE.md`, where it applies to everything: "Describe a project by what it does. Don't use its code name."
+
+If you'd fixed the same thing twice in the *same* kind of job, you'd add it to the skill for that job. And the customer being away only matters this week, so it stays in the log.
+
+Now try it with a different log.
+
+<Check
+  id="u2-7.check-log"
+  objective="u2.setup"
+  question="You manage a team of engineers. An agent drafts your outage reports using a skill, and it helps with other writing too. Your log has three fixes. Two outage reports didn't say how many customers were affected, so you added it. A note to a job candidate was too long to read on a phone while they were traveling, so you shortened it. What should you change?"
+  options={[
+    "Add a step to the outage report skill: say how many customers were affected",
+    "Put both corrections in CLAUDE.md, so that every new session starts with them",
+    "Nothing yet, because no correction has come up in three different jobs",
+    "Make a second skill for writing short notes to candidates who are traveling",
+  ]}
+  answer={0}
+  why={{
+    1: "Then the agent would read about outages when it's writing to a candidate. And you've only shortened a note once, for one person's trip.",
+    2: "Twice is enough. If you wait, you'll make the same correction in the next outage report.",
+    3: "You've done that once, for one candidate. If it keeps coming up, you can write it down then.",
+  }}
+  explain="You made the same correction twice, and it only matters for one kind of job, so it belongs in the steps for that job. The short note was for one candidate. Leave it in the log, where you'll notice if it happens again."
+/>
+
+</Step>
+
+<Step>
+
+<Check
+  id="u2-7.check-evidence"
+  objective="u2.setup"
+  question="A colleague asks you to look over their folder. They have a skill for writing interview summaries. Its name matches its folder, its description says when to use it, and it checks its own result. They wrote it this morning and haven't used it yet. How would you score the skill?"
+  options={[
+    "2, because everything the rubric asks for is written in the file",
+    "0, because a skill that hasn't been used isn't worth anything yet",
+    "1, until they've run it in a new session on a new interview",
+    "Whatever the agent gives it, because it knows skills better than you do",
+  ]}
+  answer={2}
+  why={{
+    0: "The file looks good, but a 2 also needs a run on something new. The agent might not pick the skill up, or might skip a step.",
+    1: "The skill is there, and it has a clear description. A 0 is for one that's missing or isn't set up properly.",
+    3: "The agent can read the file, but it can't tell whether your colleague has tried it. You can ask them.",
+  }}
+  explain="Reading the file shows that the skill is well written. It doesn't show that it works. Your colleague can find out in a few minutes: start a new session, ask for a summary of an interview the skill hasn't seen, and read what comes back."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- Keep your **rules, skills and connections in one folder**, so that the agent has them every time you start it there.
+- Start with a few things **you've already needed**.
+- Give a connection **only the access the job needs**.
+- **Write down what you fix.** When you've fixed the same thing twice, add it to `CLAUDE.md` if it applies to everything, or to a skill if it's about one kind of job.
+</Callout>
+
+That's the end of U2. You now have a folder you can use for real work. In U3 you'll decide how closely to check what the agent does there, and which jobs it can do while you're busy with something else.
+
+**Try it this week:** do one real job in `~/agent-setup`, and add a row to the log that says what you had to fix.
+
+</Step>

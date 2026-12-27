@@ -1,0 +1,23 @@
+/* Figures for P3 and P4. */
+.hz-p34-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 34rem; margin: 0.75rem auto 0; font-size: 0.9375rem; }
+.hz-p34-pair p { min-width: 0; }
+.hz-p34-pair b { display: block; color: var(--t); }
+
+.hz-p34-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; max-width: 34rem; margin: 0.5rem auto 0; }
+@media (min-width: 40rem) { .hz-p34-keys { grid-template-columns: repeat(4, auto); } }
+.hz-p34-keys li { display: flex; align-items: center; justify-content: center; gap: 0.375rem; padding: 0.375rem 0.5rem; border: 1px solid var(--t); color: var(--t); font-size: 0.9375rem; font-weight: 700; }
+
+.hz-p34-pins { display: grid; gap: 1.25rem; }
+.hz-p34-pins li { display: grid; }
+.hz-p34-pins small { display: block; font-size: 0.875rem; color: var(--dim); }
+.hz-p34-pins .is-gap .hz-card { border-style: dashed; }
+.hz-p34-pin { position: relative; display: grid; place-items: center; min-height: 2.5rem; }
+.hz-p34-pin::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 1px); border-left: 2px solid var(--t); filter: drop-shadow(0 0 4px var(--tg)); }
+.is-gap .hz-p34-pin::before { border-left-style: dashed; }
+.hz-p34-pin i { position: relative; display: grid; place-items: center; width: 1.625rem; height: 1.625rem; border: 1.5px solid var(--t); border-radius: 50%; background: var(--void); color: var(--t); font-style: normal; font-weight: 700; box-shadow: 0 0 10px -1px var(--tg); }
+@media (min-width: 40rem) {
+  .hz-p34-pins li { grid-template-columns: minmax(0, 1fr) 4.5rem minmax(0, 1fr); }
+  .hz-p34-pins .hz-card { align-content: center; display: grid; }
+  .hz-p34-pin::before { inset: calc(50% - 1px) 0 auto; border-left: 0; border-top: 2px solid var(--t); }
+  .is-gap .hz-p34-pin::before { border-top-style: dashed; }
+}

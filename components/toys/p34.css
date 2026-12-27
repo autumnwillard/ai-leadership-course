@@ -1,0 +1,97 @@
+/* Toys in P3.1 and P4.1. HUD tokens only. */
+
+/* How rough should it be? */
+.rough { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
+@media (min-width: 40rem) { .rough { grid-template-columns: 15rem minmax(0, 1fr); align-items: center; } }
+.rough-phone { display: grid; align-content: start; gap: 0.75rem; width: 15rem; height: 18.5rem; margin: 0 auto; padding: 1rem 0.875rem; overflow: hidden; border: 2px solid var(--azure); border-radius: 1.5rem; background: var(--void); box-shadow: 0 0 22px -6px var(--azure); }
+.rough-draft { margin: -0.25rem 0; padding: 0.125rem; border: 1px dashed var(--amber); color: var(--amber); font-size: 0.875rem; text-align: center; }
+.rough-top { display: flex; align-items: center; gap: 0.625rem; }
+.rough-top i { width: 2rem; height: 2rem; border: 1px dashed var(--flt); }
+.rough-top span { width: 6rem; height: 0.75rem; border: 1px dashed var(--flt); }
+.rough-card { display: grid; gap: 0.5rem; padding: 0.875rem; border: 1px dashed var(--flt); }
+.rough-card span { height: 0.625rem; background: var(--flt); opacity: 0.5; }
+.rough-card span:last-child { width: 60%; }
+.rough-btn { display: grid; place-items: center; height: 2.5rem; border: 1px dashed var(--flt); }
+.rough-btn span { width: 5rem; height: 0.625rem; background: var(--flt); opacity: 0.5; }
+.rough-warn { padding: 0.75rem; border: 1px solid var(--flt); font-size: 0.9375rem; line-height: 1.4; }
+.rough-warn[data-words="real"] { border-color: var(--cyan); box-shadow: 0 0 14px -3px var(--cyan); }
+.rough-phone[data-rest="finished"] .rough-top { margin: -1rem -0.875rem 0; padding: 1rem 0.875rem; background: linear-gradient(120deg, #1d4f9e, #2b7fd0); }
+.rough-phone[data-rest="finished"] .rough-top i { border: 0; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #a9d4ff); }
+.rough-phone[data-rest="finished"] .rough-top span { border: 0; border-radius: 1rem; background: #fff; }
+.rough-phone[data-rest="finished"] .rough-draft + .rough-top { margin-top: 0; }
+.rough-phone[data-rest="finished"] .rough-card { border: 0; border-radius: 0.75rem; background: var(--hover); }
+.rough-phone[data-rest="finished"] .rough-card span { border-radius: 1rem; background: var(--azure); opacity: 0.9; }
+.rough-phone[data-rest="finished"] .rough-warn { border-radius: 0.75rem; }
+.rough-phone[data-rest="finished"] .rough-btn { border: 0; border-radius: 2rem; background: linear-gradient(120deg, #1d4f9e, #2b7fd0); }
+.rough-phone[data-rest="finished"] .rough-btn span { border-radius: 1rem; background: #fff; opacity: 1; }
+.rough-said { display: grid; gap: 0.75rem; }
+.rough-said li { position: relative; padding: 0.625rem 0.875rem; border: 1px solid var(--amber); background: var(--plate); }
+.rough-said li.is-ok { border-color: var(--teal); box-shadow: 0 0 14px -5px var(--teal); }
+.rough-said b { display: flex; align-items: center; gap: 0.375rem; margin-top: 0.25rem; font-size: 0.875rem; color: var(--amber); }
+.rough-said .is-ok b { color: var(--teal); }
+.rough-said svg { width: 1rem; height: 1rem; flex: none; }
+
+/* What would answer it? */
+.ans-nav { display: flex; gap: 0.375rem; }
+.ans-nav button { flex: 1; max-width: 3.5rem; min-height: 2.75rem; border: 1px solid var(--edge); font-family: var(--font-mono); color: var(--ink); cursor: pointer; }
+.ans-nav button:hover { background: var(--sel-fill); }
+.ans-nav button[aria-pressed="true"] { border-color: var(--cyan); box-shadow: inset 0 0 0 1px var(--cyan); }
+.ans-nav .is-lit { color: var(--teal); border-color: var(--teal); text-shadow: 0 0 8px var(--teal); }
+.ans-case { min-height: 4.5rem; margin: 1rem 0; font-size: 1.0625rem; }
+.ans-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.ans-tools legend { grid-column: 1 / -1; }
+@media (min-width: 40rem) { .ans-tools { grid-template-columns: repeat(3, 1fr); } }
+.ans-tools label { --t: var(--azure); --tg: rgb(90 162 255 / 0.4); position: relative; display: flex; align-items: center; gap: 0.625rem; min-height: 3.5rem; padding: 0.5rem 0.75rem; border: 1px solid var(--edge); line-height: 1.25; cursor: pointer; }
+.ans-tools label:hover { background: var(--sel-fill); }
+.ans-tools input { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.ans-tools svg.hz-i { width: 2rem; height: 2rem; }
+.ans-tools label:has(input:checked) { --t: var(--cyan); --tg: rgb(95 230 255 / 0.5); border-color: var(--cyan); background: var(--sel-fill); box-shadow: inset 0 0 0 1px var(--cyan); }
+.ans-tools label:has(input:focus-visible) { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.ans-link { --c: var(--flt); display: grid; margin-top: 1.25rem; }
+.ans-link:not(.is-ok, .is-bad) > i::before { mask: none; }
+.ans-link.is-ok { --c: var(--teal); }
+.ans-link.is-bad { --c: var(--red); }
+.ans-link p { padding: 0.625rem 0.875rem; border: 1px solid var(--c); background: var(--void); font-weight: 700; }
+.ans-link.is-ok p { box-shadow: 0 0 14px -4px var(--c); }
+.ans-link small { display: block; font-size: 0.875rem; font-weight: 400; color: var(--dim); }
+.ans-link > i { position: relative; display: grid; place-items: center; min-height: 2.75rem; font-style: normal; font-weight: 700; color: var(--c); }
+.ans-link > i::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 1px); border-left: 2px dashed var(--c); mask: linear-gradient(#000 calc(50% - 0.8rem), #0000 0 calc(50% + 0.8rem), #000 0); }
+.ans-link.is-ok > i::before { border-left-style: solid; filter: drop-shadow(0 0 4px var(--c)); }
+@media (min-width: 40rem) {
+  .ans-link { grid-template-columns: minmax(0, 1fr) 6rem minmax(0, 1fr); }
+  .ans-link > i::before { inset: calc(50% - 1px) 0 auto; border-left: 0; border-top: 2px dashed var(--c); mask: linear-gradient(90deg, #000 calc(50% - 0.8rem), #0000 0 calc(50% + 0.8rem), #000 0); }
+  .ans-link.is-ok > i::before { border-top-style: solid; }
+}
+.ans-say { display: grid; justify-items: start; align-content: start; gap: 0.75rem; margin-top: 0.875rem; }
+.ans-link:is(.is-ok, .is-bad) + .ans-say { min-height: 8rem; }
+.ans-next { min-height: 2.75rem; padding: 0.5rem 1rem; border: 1px solid var(--cyan); color: var(--cyan); font-weight: 700; cursor: pointer; }
+.ans-next:hover { background: var(--sel-fill); }
+
+/* Pin it down */
+.pin-rows { display: grid; gap: 0 1.5rem; }
+@media (min-width: 40rem) { .pin-rows { grid-template-columns: 1fr 1fr; } }
+.pin-rows .toy-tick { margin: 0; }
+.pin-rows .toy-tick > i, .pin-mark { display: grid; place-items: center; width: 1.375rem; height: 1.375rem; flex: none; border: 1px solid var(--ink); border-radius: 50%; background: var(--void); font-style: normal; font-weight: 700; font-size: 0.875rem; line-height: 1; color: var(--ink); }
+.pin-rows b { display: block; font-size: 0.9375rem; color: var(--teal); }
+.pin-rows b[data-out="needs_approval"] { color: var(--amber); }
+.pin-allow { background: var(--teal); }
+.pin-ask { background: repeating-linear-gradient(135deg, var(--amber) 0 2px, transparent 2px 7px); }
+.pin-key { margin-top: 1rem; }
+.pin-key > span { display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
+.pin-key i { width: 1.5rem; height: 0.875rem; }
+.pin-key .pin-ask { border: 1px solid var(--amber); }
+.pin-builds { display: grid; gap: 1rem; margin-top: 0.75rem; }
+.pin-builds p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin-bottom: 0.375rem; }
+.pin-builds p span { color: var(--teal); }
+.pin-builds .is-out p b { color: var(--dim); text-decoration: line-through; }
+.pin-builds .is-out p span { color: var(--red); }
+.pin-bar { position: relative; height: 2.25rem; border: 1px solid var(--edge); background: var(--void); }
+.pin-bar .pin-allow { position: absolute; inset: 0 auto 0 0; opacity: 0.45; }
+.pin-bar .pin-ask { position: absolute; inset: 0 0 0 auto; opacity: 0.7; }
+.is-out .pin-allow, .is-out .pin-ask { opacity: 0.16; }
+.pin-edge { position: absolute; top: 50%; width: 0.875rem; height: 0.875rem; border: 2px solid var(--amber); border-radius: 50%; background: var(--void); transform: translate(-50%, -50%); }
+.pin-edge.is-in { border-color: var(--teal); background: var(--teal); }
+.pin-mark { position: absolute; top: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 10px var(--cyan); }
+.pin-mark.is-bad { border-color: var(--red); border-radius: 0; background: var(--red); color: var(--on-cyan); box-shadow: 0 0 12px var(--red); }
+.pin-axis { display: flex; margin-top: 0.25rem; font-size: 0.875rem; color: var(--dim); }
+.pin-axis span { padding-left: 0.25rem; border-left: 1px solid var(--edge); }

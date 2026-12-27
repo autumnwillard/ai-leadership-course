@@ -1,4 +1,4 @@
-# Lab U1.3: Context that persists
+# Lab U1.3: Stop repeating yourself to an agent
 
 This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
 

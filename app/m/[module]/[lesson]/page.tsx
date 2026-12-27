@@ -3,10 +3,11 @@ import path from "node:path";
 import { Suspense, type ReactNode } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getAllLessons, getLesson, lessonKey } from "@/lib/content";
+import { getAllLessons, getLesson, getQuiz, isLessonWritten, lessonKey } from "@/lib/content";
 import { getLatestAttempts, getLessonProgress } from "@/lib/progress";
+import { stepTitlesFromSource } from "@/lib/step-titles";
 import { collectCheckIds, splitSteps } from "@/lib/split-steps";
-import { LessonShell } from "@/components/lesson/lesson-shell";
+import { LessonLinks, LessonShell, type LessonGoal, type LessonLink } from "@/components/lesson/lesson-shell";
 import { LabTag } from "@/components/course/lab-tag";
 import "@/components/lesson/lesson.css";
 
@@ -25,24 +26,6 @@ export async function generateMetadata({ params }: { params: Params }) {
 const mdxPath = (moduleId: string, slug: string) =>
   path.join(process.cwd(), "content", "modules", moduleId, `${slug}.mdx`);
 
-/** A short title per step for the rail, read from the MDX source: the step's first `##`
- *  heading, else a callout title or bold lead-in, else what the step holds. */
-function stepTitlesFromSource(source: string): string[] {
-  const chunks = source.split(/^<Step>\s*$/m);
-  if (chunks.length < 2) return [];
-  const steps = chunks.slice(1);
-  steps[0] = chunks[0] + steps[0];
-  const clean = (t: string) => t.replace(/[*_`]/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/:$/, "").trim();
-  return steps.map((body, i) => {
-    const h = body.match(/^##\s+(.+)$/m) ?? body.match(/<Callout[^>]*\btitle="([^"]+)"/) ?? body.match(/^\*\*([^*]+?)\*\*/m);
-    if (h) return clean(h[1]);
-    if (/<AgentLab\b/.test(body)) return "Agent lab";
-    if (/<Scenario\b/.test(body)) return "Scenario";
-    if (/<(Check|Predict)\b/.test(body)) return "Check";
-    return `Step ${i + 1}`;
-  });
-}
-
 export default function LessonPage({ params }: { params: Params }) {
   return (
     <Suspense fallback={<div aria-hidden className="lsn mx-auto h-96" />}>
@@ -59,11 +42,17 @@ async function LessonContent({ params }: { params: Params }) {
 
   const all = await getAllLessons();
   const pos = all.findIndex((x) => x.module.id === m.id && x.lesson.slug === slug);
-  const nextLesson = all[pos + 1];
-  const next = nextLesson && {
-    href: `/m/${nextLesson.module.id}/${nextLesson.lesson.slug}`,
-    title: nextLesson.lesson.title,
-  };
+  // Previous and next skip lessons that aren't written yet, so they never lead to a placeholder.
+  const written = (x: (typeof all)[number]) => isLessonWritten(x.module.id, x.lesson.slug);
+  const link = (x?: (typeof all)[number]): LessonLink | undefined =>
+    x && {
+      href: `/m/${x.module.id}/${x.lesson.slug}`,
+      title: `${x.module.code}.${x.module.lessons.indexOf(x.lesson) + 1} ${x.lesson.title}`,
+    };
+  const prev = link(all.slice(0, pos).findLast(written));
+  const next = link(all.slice(pos + 1).find(written));
+  const hasQuiz = index === m.lessons.length - 1 && !!(await getQuiz(m.id));
+  const quiz = hasQuiz ? { href: `/m/${m.id}/quiz`, title: `Check what you kept from ${m.code}` } : undefined;
 
   let steps: ReactNode[] | null = null;
   let titles: string[] = [];
@@ -74,6 +63,12 @@ async function LessonContent({ params }: { params: Params }) {
     titles = stepTitlesFromSource(readFileSync(file, "utf8"));
     if (titles.length !== steps.length) titles = [];
   }
+
+  const goals = lesson.goals.map((g) => {
+    const step = titles.indexOf(g.practice);
+    if (step < 0) throw new Error(`${m.id}/${slug}: goal "${g.text}" is practiced in "${g.practice}", which isn't a step title`);
+    return { text: g.text, step };
+  });
 
   // The header band's title block. The site header carries the breadcrumb trail.
   const titleBlock = (
@@ -114,8 +109,11 @@ async function LessonContent({ params }: { params: Params }) {
             lessonKeyValue={lessonKey(m.id, slug)}
             steps={steps}
             titles={titles}
+            goals={goals}
             header={titleBlock}
+            prev={prev}
             next={next}
+            quiz={quiz}
           />
         </Suspense>
       ) : (
@@ -125,11 +123,7 @@ async function LessonContent({ params }: { params: Params }) {
             <div className="lsn-plate lsn-todo">
               <p className="hud-title">Not written yet</p>
               <p className="mt-2 text-prose text-ink">{lesson.summary}</p>
-              {next && (
-                <Link href={next.href} className="mt-4 inline-block text-cyan underline underline-offset-4">
-                  Next: {next.title} →
-                </Link>
-              )}
+              <LessonLinks prev={prev} next={next} />
             </div>
           </div>
         </>
@@ -142,14 +136,20 @@ async function LessonWithProgress({
   lessonKeyValue,
   steps,
   titles,
+  goals,
   header,
+  prev,
   next,
+  quiz,
 }: {
   lessonKeyValue: string;
   steps: ReactNode[];
   titles: string[];
+  goals: LessonGoal[];
   header: ReactNode;
-  next?: { href: string; title: string };
+  prev?: LessonLink;
+  next?: LessonLink;
+  quiz?: LessonLink;
 }) {
   const [progress, savedAnswers] = await Promise.all([
     getLessonProgress(lessonKeyValue),
@@ -160,10 +160,13 @@ async function LessonWithProgress({
       lessonKey={lessonKeyValue}
       steps={steps}
       titles={titles}
+      goals={goals}
       header={header}
       initialStep={progress?.step ?? 0}
       completed={progress?.status === "completed"}
+      prev={prev}
       next={next}
+      quiz={quiz}
       savedAnswers={savedAnswers}
     />
   );

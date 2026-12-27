@@ -7,6 +7,7 @@ const PAGES = [
   "/map",
   "/labs",
   "/m/u0-start-here",
+  "/m/u0-start-here/00-what-ai-is",
   "/m/u0-start-here/01-what-changed-in-the-last-6-months",
   "/m/u0-start-here/02-diagnostic",
   "/m/u0-start-here/03-meet-larkspur",
@@ -82,8 +83,7 @@ test("a lesson can be completed end to end, and progress persists", async ({
   ).toBeVisible();
 
   // Step 2: the agent lab, with a check-back reflection.
-  await page.getByRole("button", { name: /Continue/ }).click();
-  const lab = page.getByRole("region", { name: "The agent loop, felt" });
+  const lab = page.getByRole("region", { name: "Watch an agent work" });
   await expect(lab).toBeVisible();
   await expect(lab.getByText("Setup · shell")).toBeVisible();
   await expect(lab.getByRole("region", { name: "Setup · shell" })).toContainText(
@@ -104,21 +104,17 @@ test("a lesson can be completed end to end, and progress persists", async ({
   if (SHOTS) await lab.screenshot({ path: `${SHOTS}/lab-card.png` });
 
   // Steps 3–5, including two graded checks.
-  await page.getByRole("button", { name: /Continue/ }).click();
-  await page.getByRole("button", { name: /Continue/ }).click();
-  await page.getByRole("button", { name: /Continue/ }).click();
-  const check = page.locator("fieldset", { hasText: "Run 1 lists Marcus" });
-  await check.getByText("The input is ambiguous").click();
+  const check = page.locator("fieldset", { hasText: "it only opened two of the six files" });
+  await check.getByText("Ask it to open the other four", { exact: false }).click();
   await check.getByText("Sure", { exact: true }).click();
   await check.getByRole("button", { name: "Check answer" }).click();
   await expect(check.getByRole("heading", { name: "Correct." })).toBeVisible();
   if (SHOTS)
     await check.screenshot({ path: `${SHOTS}/check-card.png` });
 
-  await page.getByRole("button", { name: /Continue/ }).click();
-  await page.getByRole("button", { name: "Complete lesson" }).click();
+  await page.getByRole("button", { name: "Mark complete" }).click();
   await expect(page.getByText("Lesson complete")).toBeVisible();
-  // Every step is now revealed, so axe sees the lab card, checks and callouts too.
+  // Every step is on the page, so axe sees the lab card, checks and callouts too.
   await expectNoAxeViolations(page);
   if (SHOTS)
     await page.screenshot({
@@ -130,13 +126,13 @@ test("a lesson can be completed end to end, and progress persists", async ({
   const missions = page
     .getByRole("navigation", { name: "Main menu" })
     .getByRole("link", { name: /^Missions/ });
-  await expect(missions).toContainText("1/84");
+  await expect(missions).toContainText("1/87");
   await missions.focus();
   await expect(
     page.getByRole("region", { name: "Missions" }).getByRole("listitem").filter({ hasText: "Use" }),
-  ).toContainText("1/19");
+  ).toContainText("1/22");
   await page.goto("/labs");
   await expect(
-    page.getByRole("link", { name: /The agent loop, felt.*Done/ }),
+    page.getByRole("link", { name: /Watch an agent work.*Done/ }),
   ).toBeVisible();
 });

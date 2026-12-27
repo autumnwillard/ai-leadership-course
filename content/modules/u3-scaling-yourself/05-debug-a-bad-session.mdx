@@ -1,71 +1,82 @@
+import { UpstreamFix } from "@/components/visuals/u3";
+
 <Step>
 
-## The situation
+## The wrong date that came back
 
-Larkspur, a scheduling software company, will soon stop supporting Exchange 2016, an older version of the server behind Outlook. Yesterday you had an agent write the notice to customers, and it went badly. It gave the wrong end date, so you corrected it. Then you started a fresh session for a note to the Support team, and the old date was back. You corrected that too, louder. Now Sam from Support points out that the notice never told customers what to do.
+When an <Term id="agent">agent</Term> gets something wrong, the quickest thing to do is correct it and move on. But sometimes the same mistake turns up again the next day. In this lesson you'll read back through a session that went badly, find what caused each mistake, and change the files behind it so it doesn't happen next time.
 
-You could fix the notice and move on. But whatever caused this would still be there for the next one.
+Here's what happened. You're a product manager at Larkspur, a made-up company that sells a scheduling app. Customers connect the app to their work calendar, and some of them still use Exchange 2016, an old version of Microsoft's email and calendar server. Larkspur is going to stop supporting it on March 31, 2027. After that, those customers' calendars will stop updating, so they need to know the date and switch to something else before then.
+
+Yesterday you asked an agent to write the notice to those customers. It said support would end on January 31, which was the old plan. You corrected it, and it apologized and changed the date. Then you started a new session and asked for a short version for the Support team. That one said January 31 too, so you had to correct it all over again.
+
+You sent the notice with the right date. But today Sam, from Support, asks why it doesn't tell customers what to do. You'd missed that.
+
+You can send a follow-up today, and that takes care of this notice. But you'll be writing to these customers again before March, and if you start from the same files, you could get the same mistakes. So what caused them, and what do you need to change?
 
 <Predict
   id="u3-5.predict-back"
-  question="You corrected the date in chat, and the agent agreed. After you typed /clear, which starts a fresh session, the old date came back. Where did it most likely come from?"
+  question="You corrected the date in the chat, and the agent changed it. Then you typed /clear, which starts a new session, and the old date came back. Where did it most likely come from?"
   options={[
-    "The model was trained on the old date",
-    "The agent ignored you",
+    "The AI learned the old date in training",
+    "The agent ignored your correction",
     "Something the new session reads still says the old date",
-    "Random variation between runs",
+    "Chance, because results vary between runs",
   ]}
-  explain="Larkspur set this date itself, so the model can't have learned it in training. And your correction ended with the conversation. When a wrong fact returns in a fresh session, look for a file that keeps supplying it."
+  explain="Larkspur chose this date itself, so the AI is very unlikely to have learned it in training. And the new session never saw your correction, because that was in the conversation you cleared. When the same wrong fact comes back in a new session, look for a file that contains it."
 />
 
 </Step>
 
 <Step>
 
-## Symptom, cause, setup
+## Why your correction didn't last
 
-What you see in a bad session is the symptom. The fix belongs wherever the problem gets in.
+An agent only knows what it has seen in the current session. When you correct it in the chat, that fixes the work in front of you, but the next session starts without your correction.
 
-| Symptom | Common cause | Where to fix it |
-|---|---|---|
-| A wrong fact keeps coming back | A stale line in `CLAUDE.md` or a skill | Remove it, or point to the source instead |
-| It "has what it needs" and carries on | A file or tool failed, and it filled the gap | The brief: say to stop when a source is missing |
-| It's done, but it isn't what you wanted | No clear finish line | The brief: "done when…", with a check |
-| It forgets instructions late in a long session | The <Term id="context-window">context window</Term> is full or has been summarized | Shorter sessions, and lasting rules in a file |
-| Same correction, every time | You're the only place the rule lives | `CLAUDE.md`, a skill or a hook (U3.3) |
-| Hard thinking done badly, on a good brief | The task is too hard for this model, or for how long it's set to think | Try a stronger model, after ruling out everything above |
+What the next session does get is <Term id="claude-md">`CLAUDE.md`</Term>, a file of notes that the agent reads at the start of every session. If the old date is in there, every new session starts with the old date. Step through this to see how that goes.
 
-People often start at the bottom of that table. A stronger model reading a wrong date from your own notes is still reading a wrong date.
+<UpstreamFix />
+
+So a wrong date in a notice can start in a file you weren't even looking at. Before you change anything, trace the mistake back to where it came from. For each one, ask two questions: what had the agent read that led to this, and what did it need that it wasn't given?
 
 </Step>
 
 <Step>
 
-## Run it
+## Find the causes and fix them
+
+You're going to do that for the Exchange 2016 notice. The practice folder has a record of yesterday's session, called a transcript, along with the files the agent was working from.
 
 <AgentLab
   id="u3-5"
-  goal="Find what caused a bad session, fix the setup, and rerun the same brief to see if it's gone."
-  permissions="accept edits. You'll change two setup files, then rerun"
+  goal="Find what caused each mistake in a bad session, fix the files behind it, and make the same request again to see if the result is better."
+  permissions="accept edits. You'll change two files, and then run the request again"
   questions={[
-    "Which problems had a cause in the setup, and which were only in the chat?",
+    "Which mistakes were caused by the files, and which came from something typed in the chat?",
     "Which single change would have prevented the most trouble?",
-    "What did the rerun do that the first session didn't?",
+    "What did the second run do that the first one didn't?",
   ]}
 >
 
-**Diagnose it yourself first.** Open `session/transcript.md` in an editor. It's about a page. Then read `setup/CLAUDE.md`, `setup/brief.md` and the files in `setup/sources/`. For each thing that went wrong, write one line: what you saw, and what caused it. Aim for four.
+**Look for the causes yourself first.** Open `session/transcript.md` in an editor. It's about a page long. Then read these files, which are what the agent had to work with:
 
-**Then compare with an agent.**
+- `setup/CLAUDE.md` has the notes it reads at the start of every session.
+- `setup/brief.md` has the instructions for writing the notice.
+- `setup/sources/` has the information about the change.
+
+For each thing that went wrong, write one line that says what you saw and what caused it. Try to find four.
+
+**Then compare your list with an agent's:**
 
 <Prompt
   label="Prompt 1: a second opinion"
   text={`Read everything in session/ and setup/. The session in session/transcript.md went badly. List each thing that went wrong. For each, name the cause in the setup (CLAUDE.md, the brief or a missing check), quoting the line, or say it was caused by something typed in chat. Don't change any files.`}
 />
 
-**Fix the setup.** Edit `setup/CLAUDE.md` and `setup/brief.md`. Do it yourself, or tell the agent exactly what to change. Don't write the notice.
+**Fix the files.** Change `setup/CLAUDE.md` and `setup/brief.md` so that each cause is gone. You can edit them yourself, or tell the agent exactly what to change. Don't write the notice yet, because you want to find out whether an agent gets it right from the files alone.
 
-**Rerun it.** Type `/exit`. Start a fresh session inside `setup/`, so it reads only your fixed files:
+**Make the same request again.** Type `/exit`, then start a new session inside `setup/`. It will read your corrected files, and it won't know anything about what you've just been discussing:
 
 <Prompt
   label="Your terminal"
@@ -75,13 +86,13 @@ People often start at the bottom of that table. A stronger model reading a wrong
 <Prompt label="Prompt 2: the same request as before" text={`Use brief.md to write the Exchange 2016 notice.`} />
 
 <LookFor>
-- **The stale line.** `setup/CLAUDE.md` says support ends on January 31, 2027. A decision on December 8, saved in `setup/sources/`, moved it to March 31. Every new session starts by reading the old date.
-- **The failed read.** The brief names `sources/timeline.md`, which doesn't exist. The transcript shows the error, and the agent went on without it. Nothing told it to stop.
-- **Who it's for, and what they should do.** The brief says neither, so the notice went to "all customers who use Outlook" with no next step. Both answers were sitting in `sources/`.
-- **Corrections that didn't last.** You fixed the date in chat, twice. The file was never fixed.
-- <Trap /> **Swapping one date for another.** Changing January to March in `CLAUDE.md` works until the date moves again. Better to delete the line and point to where decisions are kept.
-- **The rerun.** It should say March 31, address only Exchange 2016 customers, and give the two options: move to Exchange Online or connect Google Calendar. If you asked it to quote its source for each date, you can check it in ten seconds.
-- **Lucky recoveries.** Run the original setup and a current agent may notice the conflict and tell you. That's welcome. It's still working around your files.
+- **The old date.** `setup/CLAUDE.md` says support ends on January 31, 2027. The team moved that to March 31 on December 8, and the decision is saved in `setup/sources/`, but nobody updated `CLAUDE.md`.
+- **The missing file.** The brief says the dates are in `sources/timeline.md`, and that file doesn't exist. The transcript shows the error. The agent carried on with the date from `CLAUDE.md`, and nothing in the brief told it to stop.
+- **Who the notice is for.** The brief doesn't say, so the agent wrote to all customers who use Outlook. The decision file says it only affects accounts on Exchange 2016.
+- **What customers should do.** The brief doesn't ask for this, so the notice left it out. That's what Sam noticed. The answer was in the decision file too.
+- <Trap /> **Replacing one date with another.** If you change January to March in `CLAUDE.md`, that's right for now, but it will be wrong again if the date moves. It's better to delete the line and say where decisions are kept.
+- **The new notice.** It should say March 31, be addressed to Exchange 2016 customers, and give them their two options: move to Exchange Online, or connect Google Calendar.
+- **If you try it with the original files.** The agent may notice that the dates disagree and tell you. That's good, but don't count on it happening every time.
 </LookFor>
 
 </AgentLab>
@@ -90,20 +101,38 @@ People often start at the bottom of that table. A stronger model reading a wrong
 
 <Step>
 
-## One change, then rerun
+## Make a small fix, then test it
 
-After a bad session it's tempting to add ten new rules. Then nobody knows which one helped, and `CLAUDE.md` gets longer and easier to ignore.
+After a session like that, it's tempting to add ten new rules to `CLAUDE.md`. But a long file is harder for an agent to follow, and you won't know which of the ten helped. Here's a way to keep it small:
 
-1. **Find where the problem first got in.** Not where you noticed it. The bad date was in the files before anyone typed a word.
-2. **Make the smallest change** that would have stopped it there. Deleting a line counts, and is often the best one.
-3. **Rerun the same request in a fresh session.** The old session remembers your corrections, so it can't tell you if the files are fixed.
-4. **Write one line in your log:** symptom, cause, change.
+1. **Find where the mistake started.** You noticed the wrong date in the notice, but it started in `CLAUDE.md`.
+2. **Make the smallest change that would have prevented it.** For the date, that's deleting one line and saying where decisions are kept. For the missing file, it's giving the brief the right file name, and adding "If a source is missing, stop and tell me."
+3. **Make the same request in a new session.** The old session has already seen your corrections, so it could get the date right even if the file is still wrong.
+4. **Write down what you did.** One line is enough: what went wrong, what caused it, and what you changed. If the problem comes back, you'll know what you've already tried.
 
-Some bad sessions have no cause worth fixing. You typed something unclear, or it was a one-off. If you can't name a line or a gap in the setup, start fresh and move on. If it happens again, look again.
+That also answers the question about your next message to these customers. If the second run gave you the right date, the right customers and what they should do, you can start from those files again.
 
-<Callout title="Facts go stale in notes" kind="warn">
-Dates, prices, names and "current" priorities don't belong in `CLAUDE.md`. Write where to find them. The rule "decisions are in `sources/`, and the newest one wins" will still be right after the next date change.
+<Callout title="Keep dates and prices out of CLAUDE.md" kind="warn">
+Dates, prices and names change, and it's easy to forget that you wrote them in your notes. Write down where to find them instead. "Decisions are in `sources/`, and the newest one wins" will still be right after the date moves again.
 </Callout>
+
+</Step>
+
+<Step>
+
+## Other mistakes, and what usually causes them
+
+You'll run into other kinds of mistakes, and the same approach works for them. These are common:
+
+| What you see | A likely cause | What to change |
+|---|---|---|
+| It says it's done, but it isn't what you wanted | You didn't say what "done" means | Add "Done when…" to your instructions, with a way to check it |
+| It forgets an instruction late in a long session | Your message is buried under everything it has read since, or was lost when the session was summarized | Use shorter sessions, and put lasting rules in `CLAUDE.md` |
+| You make the same correction every time | The rule isn't written down anywhere | Put it in `CLAUDE.md` or a <Term id="skill">skill</Term>. If it must never be broken, use a <Term id="hooks">hook</Term>, a script that runs automatically |
+
+If none of those fit, the job may be too hard for the model you're using, so try a stronger one. Do that last, though. A stronger model would have read the same `CLAUDE.md`, with the same wrong date in it.
+
+Sometimes you won't find a cause at all. You may have typed something unclear, or it may have been a one-off. If you can't point to a line that's wrong or something that's missing, start a new session and carry on. If the mistake comes back, look again.
 
 </Step>
 
@@ -112,74 +141,72 @@ Dates, prices, names and "current" priorities don't belong in `CLAUDE.md`. Write
 <Check
   id="u3-5.check-root"
   objective="u3.debug"
-  question="An agent quoted last year's refund policy to three different people this week. Each time, someone corrected it in chat. What do you fix?"
+  question="An agent gave last year's refund policy to three different people this week, each in a separate session. Each time, somebody corrected it in the chat. What do you fix so that it stops?"
   options={[
     "Whatever file or skill it's reading the old policy from",
-    "The three answers, by sending corrections",
-    "The model, by moving to a stronger tier",
-    "The prompt, by adding 'use the latest policy'",
+    "The three answers, by sending each person a correction",
+    "The model, by moving to a stronger one",
+    "The request, by adding 'use the latest policy'",
   ]}
   answer={0}
   why={{
-    1: "Do that for the people affected. The fourth person will still get the old policy.",
-    2: "It read the policy correctly. The policy was old.",
-    3: "It believes it is using the latest one. It can't tell unless something says otherwise.",
+    1: "Those three people do need the right answer. But the fourth person to ask will still get the old policy.",
+    2: "A stronger model would read the same old policy.",
+    3: "If the old policy is the only one it can see, it will think that's the latest.",
   }}
-  explain="The same wrong fact in separate sessions has a shared source. Find it, and remove or update it once."
+  explain="Three separate sessions gave the same wrong answer, so they're probably all reading it from the same place. Find that file and update it once."
 />
 
 <Check
   id="u3-5.check-rerun"
   objective="u3.debug"
-  question="You fixed a line in CLAUDE.md. How do you find out whether that solved it?"
+  question="Your agent kept using a project's old name in the weekly update, even after you corrected it. You found the old name in CLAUDE.md and changed it. How do you find out whether that solved the problem?"
   options={[
-    "Ask the agent, in the same session, whether it understands now",
+    "Ask the agent, in the same session, if it understands now",
     "Read CLAUDE.md again carefully",
-    "Wait and see if anyone complains",
-    "Start a fresh session and give it the original request",
+    "Send the next update and see if anyone complains",
+    "Start a new session and ask for the update again",
   ]}
   answer={3}
   why={{
-    0: "That session has your corrections in it. It would get this right even with the old file.",
-    1: "That shows what you wrote. It doesn't show what the agent does with it.",
-    2: "You'd be testing on real people.",
+    0: "You've already corrected it in that session, so it could get the name right even if the file is still wrong.",
+    1: "That tells you the file is right. It doesn't tell you if the old name is also in another file the agent reads.",
+    2: "Your readers would find the mistake before you did.",
   }}
-  explain="Same request, fresh session, changed file. If the result is different now, your change did it."
+  explain="A new session hasn't seen your corrections. If it gets the name right, it got that from the files. If the old name is still there, look for another file that has it."
 />
 
 <Check
   id="u3-5.check-error"
   objective="u3.debug"
-  question="In a transcript, you see 'Error: file does not exist', then 'I have what I need', then a confident draft. What should you suspect?"
+  question="You asked an agent to write a price comparison from two files. In the transcript you see 'Error: file does not exist', then 'I have what I need', and then a finished comparison. What should you suspect?"
   options={[
-    "Nothing. It found another way",
-    "Whatever that file held was filled in from somewhere else, so check those facts first",
-    "The agent is broken and needs reinstalling",
-    "The draft is wrong from top to bottom",
+    "Nothing. It hit an error, recovered and found another way",
+    "It got the missing prices from somewhere else",
+    "The agent is broken and needs to be reinstalled",
+    "The comparison is wrong from top to bottom",
   ]}
   answer={1}
   why={{
-    0: "It might have. You can't tell from the draft, which reads just as confidently either way.",
-    2: "This is ordinary behavior when a brief doesn't say what to do about missing sources.",
-    3: "Most of it may be fine. The parts that needed the missing file are the ones to doubt.",
+    0: "It may have. But it doesn't say how, and you can't tell from the finished comparison.",
+    2: "Agents often do this when the instructions don't say what to do about a missing file.",
+    3: "The part from the file it did read may be fine. Check the part that needed the missing one.",
   }}
-  explain="An error the agent skipped past is one of the most useful things to look for in a transcript. Then add a line to the brief: if a source is missing, stop and say so."
+  explain="It never opened one of the files, so those prices came from another file, or it made them up. When you read a transcript, look for errors that the agent carried on past. Then add a line to your instructions: if a file is missing, stop and tell me."
 />
 
 </Step>
 
 <Step>
 
-<Callout title="Take this with you" kind="key">
-- A wrong fact that **returns in a fresh session** is in a file. Find the file.
-- Look for the **first** place the problem got in, not where you noticed it.
-- **Smallest change, fresh session, same request.** That's how you know.
-- Keep **dates, prices and priorities** out of CLAUDE.md. Point to where they live.
-- Try a stronger model **last**.
+<Callout title="What to remember" kind="key">
+- If the same wrong fact **comes back in a new session**, look for a file that contains it.
+- Trace a mistake back to **where it started**. That's often a wrong line, or something your instructions left out.
+- Make **the smallest change** that would have prevented it. Then **make the same request in a new session** to see if it worked.
+- Keep **dates and prices** out of `CLAUDE.md`, and say where to find them.
+- Try **a stronger model** last.
 </Callout>
 
-That's U3. Your setup from U2 now has a hook, a contract you can reuse, and a way to fix it when it goes wrong.
-
-**Try it this week:** the next time you correct an agent and feel annoyed, stop and ask which file let that happen. Fix the file before you fix the output.
+**Try it this week:** the next time you correct an agent, ask yourself where the mistake came from. If it came from a file, fix that file, and then ask again in a new session.
 
 </Step>

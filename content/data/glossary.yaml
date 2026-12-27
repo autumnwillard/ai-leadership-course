@@ -16,7 +16,7 @@ terms:
       For a manager, the important shift is that you delegate a task with a goal rather than asking for a single answer, so the quality of your brief and your review now decides the outcome.
       A common misconception is that "agent" means autonomous or reliable; most useful agents run with a human approving or checking the work.
     related: [agent-loop, harness, tool-use, autonomy-spectrum]
-    lessons: [u1-agent-craft/01-the-agent-loop-felt, j3-should-this-be-ai-judging-proposals/02-the-autonomy-spectrum]
+    lessons: [u0-start-here/00-what-ai-is, u1-agent-craft/01-the-agent-loop-felt, j3-should-this-be-ai-judging-proposals/02-the-autonomy-spectrum]
 
   - id: agent-loop
     term: Agent loop
@@ -76,7 +76,7 @@ terms:
       Skills are how a repeated correction or a team process becomes something everyone's agent follows the same way.
       A skill is guidance, not enforcement: if something must always happen, use a hook or a permission rule instead.
     related: [claude-md, hooks, slash-command, shared-team-asset]
-    lessons: [u2-your-work-with-agents/05-package-it, l1-leading-adoption/04-ship-the-shared-asset]
+    lessons: [u2-your-work-with-agents/05-package-it, u2-your-work-with-agents/06-make-a-skill-good, l1-leading-adoption/04-ship-the-shared-asset]
 
   - id: hooks
     term: Hooks
@@ -414,7 +414,7 @@ terms:
       The risk is highest where errors are hard to spot, such as quotes in research synthesis or numbers in analysis, so review there should demand sources.
       Better models hallucinate less but not never, and a plausible invention is more dangerous than an obvious one.
     related: [rag, sycophancy, eval, llm]
-    lessons: [u2-your-work-with-agents/01-research-and-synthesis, u1-agent-craft/06-review-output-fast]
+    lessons: [u0-start-here/00-what-ai-is, u2-your-work-with-agents/01-research-and-synthesis, u1-agent-craft/06-review-output-fast]
 
   - id: sycophancy
     term: Sycophancy
@@ -929,7 +929,7 @@ terms:
     short: The made-up company in this course. It makes a scheduling app for clinics, salons, law firms and tutors.
     long: >-
       Larkspur, its people and its customers are fictional, and so are the numbers in its stories.
-      Its long-running problem is that some bookings never reach clients' Outlook calendars, which gives the lessons real decisions to work on.
+      Its long-running problem is that some bookings never reach the Outlook calendars of its customers' staff, which gives the lessons real decisions to work on.
       You can meet it in a five-minute lesson, but every other lesson makes sense without it.
     related: []
     lessons: [u0-start-here/03-meet-larkspur]

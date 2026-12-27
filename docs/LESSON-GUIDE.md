@@ -1,14 +1,31 @@
 # How lessons should feel
 
-Read this before writing or rebuilding a lesson. The models are U1.3, U3.1 and L1.2.
+Read this before writing or rebuilding a lesson. For the writing, the models are U0.1, U1.1 and P1.1. For the toys, they're U1.3, U3.1 and L1.2.
 
 ## The shape
 
-1. **Play first.** Open with a few lines of situation, then something to touch. The explanation comes after, and refers back to what just happened.
+1. **Say what we're doing, then do it.** Open with what the reader will do or learn and why it's useful, in a sentence or two. Then get to something they can touch. The explanation comes after, and refers back to what just happened.
 2. **Keep the gaps short.** Aim for 100–300 words between things to do.
 3. **Give it a goal.** "Can you ship 30 by 5 pm?" beats "Move the sliders." The learner should only be able to win by using the idea.
 4. **Vary it.** One lesson can be a single big toy, another a mystery, another a story with choices. Don't give every lesson a predict, a table, three checks and a takeaway box.
 5. **Keep only the checks that earn their place.** Two is plenty after a good toy. Cut any check the toy already covers.
+6. **Show it.** Every lesson has at least one figure that carries an idea. See [VISUALS.md](VISUALS.md).
+
+## Goals
+
+Decide what the reader will be able to do before you write anything. Each lesson has one to three goals in `module.yaml`. They're shown at the top of the lesson and again at the end, where each one links back to the step that practices it.
+
+- **A goal is something you could watch someone do.** "Find a quote the agent made up by searching for it in the original file", not "Understand hallucination". Finish the sentence "After this lesson you can…".
+- **Use words a reader knows before the lesson.** They read this first, so no terms the lesson hasn't taught yet.
+- **They do each one in the lesson.** `practice` names the step where that happens, in a toy, a lab or a question about a new case. Reading about it doesn't count. If there's no such step, add one or drop the goal.
+- **The checks test the goals,** on a different example from the one in the text.
+- **If a section doesn't help with any goal, cut it.**
+
+```yaml
+goals:
+  - text: "Choose whether to interrupt an agent, rewind it or start over, from what it has just done."
+    practice: "When \"all checks pass\" isn't good news"   # that step's first ## heading, word for word
+```
 
 ## Toys
 
@@ -32,24 +49,42 @@ Read this before writing or rebuilding a lesson. The models are U1.3, U3.1 and L
 | Context window | How much they can hold in their head at once |
 | `CLAUDE.md`, skill, hook | A note they read every morning, a how-to they look up, a locked door |
 | Giving it more freedom | Teaching someone to drive |
-| Uneven ability | A jagged wall you can't see |
+| Uneven ability | No analogy. Ask "did it have what it needed to answer?" |
 | Made-up answers | A blurry copy (once, in J1) |
 
 Skip "AI is an intern" and "AI is autocomplete". The first undersells it, and the second doesn't help anyone predict what an agent will do.
 
-## Clarity
+## The voice
 
-Assume the reader opened this lesson on its own, a week after the last one.
+Write like a patient teacher sitting next to the reader, working through it with them. They're smart, and this is new to them. Read every paragraph out loud. If you wouldn't say it to someone at your desk, rewrite it.
 
-- **Say what a thing is before you use it.** That goes for people, files, documents, numbers and product names.
-- **No pointing at things the reader can't see.** "The digest", "that rule" and "the check from before" need a few words of context.
-- **Say what's going on before asking for a decision.** Who are you, what are you looking at, and why does it matter?
-- **Prefer the plain sentence to the clever one.** If a line needs a second read, rewrite it.
-- **Explain jargon in passing** the first time: "a pull request (a proposed change to the code)".
+The usual problem in our drafts is **squeezing**: a sentence gets shortened until the step that made it make sense is gone. A longer, plainer paragraph is better than a short one that needs a second read.
+
+- **Set up an example completely.** Before you ask the reader to care or decide, they need to know: who am I, what is my job here, what happened (with a specific example), what goes wrong if nobody fixes it, and what exactly am I being asked? "The team has been busy" fails, because it doesn't say with what, or why that matters. Then use the example again later, so the lesson answers the question it opened with.
+- **Do it, then name it.** Describe the thing first and give the term after. "Work piles up waiting for somebody to check it. That's called a review bottleneck."
+- **Join the ideas up.** Use "so", "because", "but" and "that's why". Two short sentences side by side leave the reader to guess how they connect.
+- **Give an example for every general point,** right next to it.
+- **Say who does what.** "Somebody has to read every draft", not "review attention is scarce".
+- **Use numbers with their meaning.** Say what was counted in everyday words, then what it does and doesn't tell you.
+- **Tell them when something is fine.** If a step looks scary or an odd result is normal, say so.
+- **Say what a thing is before you use it.** That goes for people, files, numbers and product names. Assume the reader opened this lesson on its own.
+- **Titles and headings say what you'll get.** "Watch an agent work", not "The agent loop, felt".
+
+Cut these when you see them:
+
+| Habit | Example | Instead |
+|---|---|---|
+| The clever closing line | "The team has been busy. The pull request list proves it." | Say what the team made, what it was meant to change, and that it didn't |
+| An idea dressed as an object | "Those are where a definition earns its keep" | "That's when it helps to have agreed what 'good' means" |
+| Teasing before the point | "Here's the awkward part." | Say the point |
+| A slogan for an explanation | "Context is the whole game" | "It only knows what it has seen" |
+| A picture that needs explaining | "What it can do is like a jagged wall you can't see" | Show four real requests and which ones to check |
+
+Based on what the course owner likes in Bring Your Own Laptop (say what you're making, make it together, name it on the way) and on Julia Evans, [Patterns in confusing explanations](https://jvns.ca/blog/confusing-explanations/).
 
 ## Larkspur
 
-Larkspur is the made-up scheduling company, introduced in U0.3. Keep it thin.
+Larkspur is the made-up scheduling company, introduced in U0.4. Keep it thin.
 
 - The **problem** builds over time (the Outlook sync bug). The characters don't need backstories.
 - **Every detail affects a decision.** If it's only there for colour, cut it.

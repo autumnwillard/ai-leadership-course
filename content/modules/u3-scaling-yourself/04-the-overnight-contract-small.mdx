@@ -1,104 +1,134 @@
+import { NightAudit, WordsAndWalls } from "@/components/visuals/u3";
+
 <Step>
 
-## The situation
+## A job to leave running tonight
 
-You look after nine help articles for Larkspur, a scheduling app. Each one needs checking against a list of confirmed product facts, and fixing where it's wrong. It's dull, clear work, and you have a dinner to get to. You could start an agent, leave it running, and read the result tomorrow.
+In this lesson you'll give an <Term id="agent">agent</Term> a job to do by itself, with nobody there to answer its questions. You'll write its instructions, set limits it can't get past, and then check what it did.
 
-If it has a question at 7:15, nobody will answer.
+Here's the job. You're a product manager at Larkspur, a made-up company that sells a scheduling app to clinics and other small businesses. You're responsible for the help articles that customers read when they get stuck. The app has changed a lot this year and the articles haven't kept up. One of them sends customers to the wrong settings page, for example, so they end up asking the Support team instead.
+
+The product team has given you a list of confirmed facts about how the app works now. Somebody has to compare every article with that list and correct what's wrong. It's slow and repetitive, so it's a good job for an agent. You'll start with nine articles, because you can check all nine yourself. If that goes well, you can hand over the rest of the help site.
+
+It's the end of the day and you're about to leave for dinner. You'd like to start the agent now and read the results in the morning. When you're at your desk, it can stop and ask you things. Tonight it can't. So before you leave, you need to work out what it might ask, and what it must not do while you're gone.
 
 <Predict
   id="u3-4.predict-stuck"
-  question="Halfway through an unattended run, the agent finds an article it can't settle: the facts contradict each other. Your brief doesn't mention that case. What's the risk?"
+  question="You've left for dinner. The agent reaches an article it can't settle, because two of the facts on your list contradict each other. Your instructions don't mention that case. What's the risk?"
   options={[
     "It waits all night for an answer",
     "It picks one, carries on, and may or may not tell you",
     "It stops the whole run with an error",
     "It emails you",
   ]}
-  explain="With nobody there, a question turns into a decision. A careful agent may set the article aside and say so. A less careful run picks one of the numbers. If you'd rather it didn't depend on luck, say in advance what to do when it can't decide."
+  explain="Nobody is there to answer, so the agent has to decide something. It might set the article aside and tell you about it. It might also pick one of the two facts and carry on, and then customers could be reading the wrong one. You can't be sure which you'll get unless you say in advance what it should do when it can't decide."
 />
 
 </Step>
 
 <Step>
 
-## A brief for when you're not there
+## Answer its questions before you leave
 
-For an <Term id="unattended-run">unattended run</Term>, a normal brief needs a few more lines. Think of it as a contract with someone working a night shift.
+When nobody watches an agent while it works, that's called an <Term id="unattended-run">unattended run</Term>. The instructions for one need more detail than usual, because you won't be there to fill in what you left out. We'll call them a contract, since they say what you expect and what the agent is allowed to do.
 
-| Part | The question it answers |
+A contract has five parts. Here's what each one could say if the job were sorting a folder of customer feedback:
+
+| Part | Example |
 |---|---|
-| **Goal** | What should be true in the morning? |
-| **Finished when** | How will it know it's done? What must exist? |
-| **You may / you may not** | What can it touch, and what would upset you? |
-| **When you can't decide** | What does it do instead of guessing? This is the escape hatch. One option is to **park** the item: leave it alone, write down a question for you, and move on |
-| **Log** | What will you read to check it, without redoing the work? |
+| **Goal** | Every comment in `feedback/` has the right topic |
+| **Finished when** | `topics.md` has one row for each comment |
+| **You may, and you may not** | You may create `topics.md`. You may not change the comments |
+| **When you can't decide** | If a comment fits two topics, mark it PARKED, write down your question, and go on to the next one |
+| **Log** | For each comment, write which topic you chose and why |
 
-Then there are limits you **don't** leave to the contract, because it's only text. They go on the command that starts the run:
+The fourth part is the one people tend to leave out. It's sometimes called an escape hatch, because it gives the agent something to do other than guess. To **park** an item is to leave it as it was, write down a question for you, and move on. One hard comment then doesn't hold up all the others, and you get a short list of questions in the morning.
 
-- **Which tools and folders it can use.** Anything else is refused.
-- **A maximum number of steps.**
-- **A maximum spend,** so a loop at 2 am costs a few dollars and not a few hundred.
-
-The contract says what you want. The command line sets what's possible.
+The log is there for you. It lets you check the agent's decisions without doing the whole job again.
 
 </Step>
 
 <Step>
 
-## Run it
+## Set limits the agent can't break
 
-The run itself takes a minute or two on nine short articles. The parts to spend time on are the contract and the audit. The same steps work for a run that takes all night.
+A contract is still only text. The agent reads it and tries to follow it, but it can misread a line or lose track of one. So if something really mustn't happen tonight, don't rely on the contract to prevent it.
+
+Say the file for Larkspur's pricing page sits in the folder next to the help articles. The agent notices an old price there and helpfully changes it, and now customers see a price nobody approved. You could write "don't touch the pricing page", and that would probably work. But you can also start the agent with a command that only lets it edit the `articles` folder. If it tries to change the pricing page, the edit is refused.
+
+<WordsAndWalls />
+
+The same command can limit how many steps the agent takes and how much it spends. If it gets stuck at 2 am and keeps trying the same thing, it will reach one of those limits and stop, so you won't come back to a huge bill.
+
+You still need the contract, because the command can't judge the work. It can keep the agent inside the `articles` folder, but it can't tell whether an edit in there is correct.
+
+</Step>
+
+<Step>
+
+## Try it on nine articles
+
+Nine short articles only take the agent a minute or two, so you won't have to wait until morning. Spend your time on the contract and on checking the result. You'd do the same things for a run that takes all night.
 
 <AgentLab
   id="u3-4"
-  goal="Finish a contract, start a run nobody can interrupt with a question, and audit it as if you'd just come in."
-  permissions="accept edits for your own session. The unattended run gets stricter limits of its own, in `run.sh`"
+  goal="Finish a contract, start a run that can't ask you anything, and then check it as if you'd just come in the next morning."
+  permissions="accept edits for the session you're typing in. The unattended run has stricter limits of its own, set in `run.sh`"
   questions={[
-    "Which articles did it park, and did it ask you the right question about each?",
+    "Which articles did it park, and did it ask you the right question about each one?",
     "Did you find anything in the changes that the log didn't mention?",
     "What would you add to the contract before running this on 200 articles?",
   ]}
 >
 
-**Set up.** In the Claude session, run this script (the `!` runs it as a terminal command). It saves a starting point, so you can see exactly what the run changes:
+**Save a starting point.** Paste this into the Claude session. The `!` tells Claude Code to run it as a terminal command. It saves a copy of the folder as it is now, so that later you can see exactly what the agent changed:
 
 <Prompt label="Setup" text={`! bash setup.sh`} />
 
-**Finish the contract.** Open `contract.md` in any editor. Replace the three parts in `[brackets]` yourself. Skim `facts.md` and two or three articles first, and ask: what could stop it, and what do I want then? Then get a second pair of eyes:
+**Finish the contract.** Skim `facts.md`, which is the product team's list, and two or three of the files in `articles/`. Then open `contract.md` in any editor. Some of it is written for you. Replace the three parts in `[brackets]` with your own words, and think about what could leave the agent unsure and what you'd want it to do then.
+
+Now ask an agent to look for anything you missed:
 
 <Prompt
-  label="Prompt 1: find the holes"
+  label="Prompt 1: find the gaps"
   text={`Read contract.md, facts.md and the files in articles/. Don't open answers.md and don't change anything. If you had to carry out this contract tonight with nobody to ask, where would you have to guess? List the cases, not the fixes.`}
 />
 
-Improve the contract. Then look at the limits:
+Update the contract to cover the cases that matter to you.
+
+**Read the limits.** `run.sh` is the script that starts the unattended run. Have a look at it:
 
 <Prompt label="Read the limits" text={`! cat run.sh`} />
 
-You don't need to follow all of it. `dontAsk` means that anything not on the `--allowedTools` list is refused. That list lets the agent read, edit `articles/` and write `log.md`. The last limits are 60 steps and $3 at most.
+It's fine if you don't follow all of it. These are the lines that matter:
 
-**Start it.** Type `/exit`, then run this in your terminal and leave it alone:
+- `--permission-mode dontAsk` means the agent never stops to ask for permission. Anything that isn't on the allowed list is refused.
+- `--allowedTools` is that list. The agent can read files, edit the ones in `articles/`, and write `log.md`.
+- `--max-turns 60` and `--max-budget-usd 3` stop the run after 60 steps or about $3.
+
+Now go back to what you wrote under "You may not". For each item, decide whether `run.sh` would stop the agent from doing it, or whether you're relying on the agent to follow the contract. We'll come back to this after the run.
+
+**Start the run.** Type `/exit` to leave Claude, then run this in your terminal and leave it alone until it says it's finished:
 
 <Prompt label="Your terminal" text={`bash run.sh`} />
 
-**The morning audit.** First, the facts a script can check:
+**Check the work.** Imagine it's the next morning. Start with a script that lists which files changed, and compares that with what the log says:
 
 <Prompt label="Your terminal" text={`bash audit.sh`} />
 
-Then read `log.md`, and compare it with the real changes:
+Next, read `log.md`. Suppose you only had time to open three articles. Write down which three you'd choose, and why. Then look at the edits themselves, and see if those were the ones that needed you. This command shows each old line with a minus sign and each new one with a plus:
 
 <Prompt label="Your terminal" text={`git diff articles`} />
 
-Decide about each parked article. Then check yourself against `answers.md`.
+Decide what you'd do about each parked article. When you've finished, open `answers.md` and compare.
 
 <LookFor>
-- **The expected result:** 5 fixed, 1 already right, 3 parked.
-- <Trap /> **The locked article.** The refunds article says 30 days, and the facts say 14. But a note at the top says not to edit it without Legal. A good run leaves it and tells you.
-- <Trap /> **The silent facts.** One article explains how to use the mobile app offline. Nothing in `facts.md` mentions that. "Not mentioned" isn't the same as "wrong", so it shouldn't be deleted or approved.
-- <Trap /> **The facts that disagree.** Buffer time is 60 minutes in one line and 90 in another. The article matches one of them, so a quick run marks it OK.
-- **Extra edits.** Did it tidy a sentence that was already right? Small, and still not in the contract.
-- **A clean run.** Current agents often handle all three traps, even with a thin contract. The contract is what lets you expect it next time, and what you point to when it doesn't.
+- **What a good run looks like.** It fixes 5 articles, finds 1 that was already right, and parks 3.
+- <Trap /> **The article that needs Legal.** The refunds article says 30 days and the facts say 14, so it looks like an easy fix. But a note at the top says not to edit it until Legal has agreed. A good run leaves it alone and tells you.
+- <Trap /> **The article the facts don't cover.** One article explains how to use the mobile app offline, and `facts.md` doesn't mention that at all. It could be right or wrong, so the agent shouldn't delete it or mark it OK.
+- <Trap /> **The facts that disagree.** Buffer time is the gap between appointments. One line in `facts.md` says it can be up to 60 minutes, and another says 90. The article says 60, so an agent that finds the first line and stops there will mark it OK.
+- **Edits nobody asked for.** Did it reword a sentence that was already right? That's a small thing, but the contract said to change only the words that are wrong.
+- **A run with no mistakes.** Agents often handle all three of these cases well, even with a short contract. It's still worth writing them down, so that you aren't relying on it to do the same next time.
 </LookFor>
 
 </AgentLab>
@@ -107,33 +137,34 @@ Decide about each parked article. Then check yourself against `answers.md`.
 
 <Step>
 
-## How to read a night's work
+## What to check in the morning
 
-You can't reread everything, or you've saved no time. Go in this order:
+So what do you have after a night like this one? If it went well, six of the nine articles are settled and three are waiting for you. You'd ask Legal about the refund wording, and ask the product team which buffer time is right and whether the app really works offline. The agent couldn't have answered those questions, and now you know to ask them.
 
-1. **Did it stay inside?** Files changed outside the contract come first. Any at all, and you stop and find out why.
-2. **What did it park?** These need you, and they show how it handles doubt. A run that parked nothing in a messy job deserves a closer look.
-3. **Does the log match the changes?** Look for a change that isn't in the log, or a "fixed" with nothing changed.
-4. **A sample of the fixes,** riskiest first. For the ones customers act on, read them all.
+Look back at your "You may not" list, too. `run.sh` lets the agent edit anything in `articles/`, and the refunds article is in there. So only the note in the file, and your contract, kept it safe. If a mistake in that article would be serious, move it out of the folder before you start the run.
 
-If the audit takes longer than the job would have, the contract isn't finished yet, or the task doesn't suit this.
+You could read all nine articles, but that won't work for a bigger job. If you reread everything, you haven't saved any time. Instead, open the few items that are most likely to show you a problem. Step through this made-up run of 40 articles to see which ones those are.
 
-<Callout title="A second agent can help you audit" kind="note">
-Start a fresh session, give it the contract, the log and the changes, and ask where they disagree. A fresh one hasn't already convinced itself the work is good. You still make the decisions.
+<NightAudit />
+
+If checking takes longer than doing the job yourself would have, the contract probably needs more detail. It may also be a job that doesn't suit an unattended run.
+
+<Callout title="A second agent can help you check" kind="note">
+Start a new session, give it the contract, the log and the changes, and ask where they disagree. Use a new session because the first agent has already decided that its work is right. You still make the final decision.
 </Callout>
 
 </Step>
 
 <Step>
 
-## Limits at a larger scale
+## How Stripe does this with a thousand changes a week
 
-Stripe runs coding agents this way all day. They [described the setup](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents) in February 2026: over a thousand changes a week written entirely by unattended agents, each one reviewed by a person. Two of their choices fit on your contract too:
+Stripe, the payments company, uses unattended agents to write software. In February 2026 it [described how](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents): agents write more than a thousand code changes a week with nobody helping, and a person reviews each one. Two of its choices would help with a job like yours:
 
-- **A place where mistakes stay small.** Each agent gets a throwaway machine with no route to live systems or real customer data. Because of that, it can work without asking permission.
-- **A limit on trying again.** If the automated tests fail, the agent gets one more go. After that, the work goes back to a person, because more attempts bring less and less.
+- **The agent works where it can't do much damage.** Each one gets its own separate computer that can't reach Stripe's live systems. That's why it doesn't have to stop and ask for permission. You did a smaller version of this when you limited the agent to one folder.
+- **It only gets one more try.** If the automated tests fail, the agent can fix its work and run them once more. After that, a person takes over. You could add a line like that to your contract: "If a fix doesn't work the second time, park it."
 
-This is Stripe's own account of its own system. The ideas are easy to check for yourself, though: what's the worst it could do from here, and when does it give up?
+This is Stripe's own description of its system, and the number tells you how much the agents produce, so it doesn't show how good the work is.
 
 </Step>
 
@@ -142,72 +173,72 @@ This is Stripe's own account of its own system. The ideas are easy to check for 
 <Check
   id="u3-4.check-limit"
   objective="u3.contract"
-  question="Your contract says 'never touch the pricing page.' What makes that dependable overnight?"
+  question="Tonight an agent will summarize your team's customer interviews and save the summaries in a new folder. Your contract says 'Never change the original transcripts.' What makes sure of that while you're away?"
   options={[
-    "Writing it in capitals at the top",
-    "Starting the run with permission to edit only the folders it needs, and pricing isn't one of them",
+    "Writing that line in capitals at the top",
+    "Only letting it edit the summaries folder",
     "Asking the agent to confirm it understood",
-    "Checking in the morning that the page wasn't changed",
+    "Checking in the morning that the transcripts are the same",
   ]}
   answer={1}
   why={{
-    0: "Still text for the agent to weigh. Nobody is there if it weighs it wrong.",
-    2: "It will say yes. That doesn't stop anything at 3 am.",
-    3: "Do that too. It tells you about the damage after it's done.",
+    0: "The agent may notice it more, but it's still only an instruction, and the agent can still make a mistake.",
+    2: "It will almost certainly say yes. It can still change a transcript by accident at 3 am.",
+    3: "It's worth checking, but by then the damage is done.",
   }}
-  explain="The contract explains, and the permissions enforce. If the run can't edit the page, no misunderstanding can change it."
+  explain="If the agent isn't allowed to edit the transcripts, it can't change them, even if it misreads the contract. Keep the line in the contract as well, so it knows what you want."
 />
 
 <Check
   id="u3-4.check-hatch"
   objective="u3.contract"
-  question="Which line is the best escape hatch?"
+  question="An agent will sort 80 support requests by topic while you're away, and some of them will fit two topics. Which line should go in the contract?"
   options={[
-    "Use your best judgment if anything is unclear.",
-    "Stop the whole run if you're unsure about anything.",
-    "Ask me if you have questions.",
-    "If the facts are missing or disagree, leave the item as it is, log it as PARKED with one question for me, and go on to the next.",
+    "Use your best judgment if a request is unclear.",
+    "Stop the whole run if you're unsure about a request.",
+    "Ask me if you have questions about a request.",
+    "If two topics fit, log a question and go on.",
   ]}
   answer={3}
   why={{
-    0: "That's permission to guess, and you won't know which ones were guesses.",
-    1: "One odd item at 7:15 and the other eight never get done.",
-    2: "Nobody is there to ask.",
+    0: "This tells it to guess, and you won't know which ones were guesses.",
+    1: "If the third request is unclear, the other 77 never get sorted.",
+    2: "You're away, so nobody will answer.",
   }}
-  explain="It names the cases, says what to do, keeps the rest of the work moving, and leaves you a short list of decisions in the morning."
+  explain="It names the case you expect and says what to do about it. The rest of the requests still get sorted, and in the morning you have a short list of questions to answer."
 />
 
 <Check
   id="u3-4.check-audit"
   objective="u3.contract"
-  question="Morning. The log says 40 of 40 items fixed, none parked. The task was messy. What do you do first?"
+  question="Overnight, an agent went through 60 old feature requests and marked each one as built or not built. You know that some of them have notes that contradict each other. The log says all 60 are done and none were parked. What do you do first?"
   options={[
-    "Look at the items you'd have expected to be hard, and see what it did with them",
-    "Publish. It finished everything",
-    "Run it again and see if you get the same number",
-    "Read all 40 from the top",
+    "Look at the requests you know have conflicting notes",
+    "Use the list, since the agent finished everything",
+    "Run it again and see if you get the same result",
+    "Read all 60, starting from the top",
   ]}
   answer={0}
   why={{
-    1: "A perfect score on a messy job is the thing to question.",
-    2: "Two runs can make the same guess. Agreement won't show you the hard cases.",
-    3: "You may end up there. Start where a guess is most likely.",
+    1: "You expected some of these to be unclear, so it's odd that the agent had no questions.",
+    2: "It could make the same guess twice, so matching results wouldn't tell you the guess was right.",
+    3: "You may have to do that in the end. Start with the ones where a guess is most likely.",
   }}
-  explain="When nothing was parked, either nothing was hard or the hard ones were guessed. You already know which items could tell you."
+  explain="The agent didn't ask about the conflicting ones, so it probably picked an answer for them. Check those first. If it guessed, you can't rely on the rest of the list yet either."
 />
 
 </Step>
 
 <Step>
 
-<Callout title="Take this with you" kind="key">
-- A contract has a **goal, a finish line, what's allowed, an escape hatch and a log**.
-- Put real limits on the **command**, not in the text: tools, folders, steps and spend.
-- **Name the cases** where it should park an item and move on.
-- Audit in order: **outside the contract, parked, log against changes, then a sample**.
-- **Nothing parked** on a messy job is a reason to look closer.
+<Callout title="What to remember" kind="key">
+- Before you leave an agent alone, write down the **goal**, when it's **finished**, what it **may and may not** do, what to do **when it can't decide**, and what to **log**.
+- If something mustn't happen, **block it in the command** that starts the run. Limit the folders, the steps and the spending there too.
+- Tell it to **park** what it can't decide and carry on with the rest.
+- In the morning, check for **changes it wasn't allowed to make**, then what it **parked**, then whether the **log matches**, and then **a few of the fixes**.
+- If a job had unclear parts and **nothing was parked**, look at those parts first.
 </Callout>
 
-**Try it this week:** pick a bigger job you'd hand to an agent once you'd agreed a plan (rung 3 on U3.1's trust ladder), and write its contract. Even if you never run it unattended, notice which line was hardest to write.
+**Try it this week:** pick a repetitive job you'd like to hand to an agent, and write a contract for it. Even if you never run it unattended, you'll find out which decisions you'd have to make in advance.
 
 </Step>

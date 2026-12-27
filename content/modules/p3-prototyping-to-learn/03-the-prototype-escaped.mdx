@@ -1,30 +1,36 @@
+import { EscapeRoute } from "@/components/visuals/p34";
+
 <Step>
 
-## The situation
+## A customer thinks your prototype is real
 
-You're a product manager at <Term id="larkspur">Larkspur</Term>, a scheduling app. You built a rough web page where clients could move their own appointments. It was a throwaway, made to test one question, with sample data and no real calendar behind it.
+A prototype you made to test an idea can end up in front of a customer, who may think they're looking at a product they can soon buy. In this lesson you'll deal with that when it happens, and then write some simple rules for your own team so it's less likely to happen again.
 
-It's Tuesday. Yesterday Jordan, from Sales, showed that page to a customer, Meridian Realty. You're about to find out what was said.
+You're a product manager at Larkspur, a made-up company that sells a scheduling app. You had an <Term id="agent">agent</Term> build a rough web page where clients could change the time of their own appointments. You made it to find out one thing: would people understand that a late change needs the office's approval? The data on it is made up. Nobody has to sign in, and it isn't connected to a calendar, so nothing you do on it is saved.
+
+On Monday, Jordan, who works in Sales, showed the page to a customer called Meridian Realty. Meridian's real estate agents book appointments to show people houses, and they'd love to be able to move those appointments online. Nobody told them that the page doesn't really work.
+
+It's now Tuesday, and you're about to hear what Jordan told them. It was your page, so it's up to you to put this right. If you don't, Meridian will make plans around something that doesn't exist.
 
 <Predict
   id="p3-3.predict-why-escape"
-  question="What makes a prototype most likely to be treated as a product?"
+  question="What makes it most likely that somebody will take a prototype for a real product?"
   options={[
     "It was built with an agent",
-    "It looks finished and nothing on it, or said with it, shows what it is",
+    "It looks finished, and nobody says that it isn't",
     "Sales people don't understand software",
-    "It has sample data that looks realistic",
+    "It has made-up data that looks realistic",
   ]}
-  explain="People judge what they see and what they're told. A clean screen with no label, demoed without a sentence about what's behind it, reads as nearly done. Realistic sample data adds to that, but the missing label and the missing sentence are the parts you control."
+  explain="People go by what they see and what they're told. Meridian saw a tidy page with no label on it, and nobody mentioned that it was only a test. Realistic data adds to the effect, but you often need that for a good test. You can always add a label and tell people what they're looking at."
 />
 
 </Step>
 
 <Step>
 
-## Play it through
+## Decide what to do about it
 
-Five calls at most. There's no timer. Read each situation before you choose.
+You'll make up to five decisions. Each one leads to a different situation, so read what has happened before you choose. There's no time limit, and you can play it again afterwards.
 
 <Scenario id="p3-prototype-escaped" />
 
@@ -32,19 +38,23 @@ Five calls at most. There's no timer. Read each situation before you choose.
 
 <Step>
 
-## The escape is normal
+## How to stop it happening again
 
-Nobody in that story was careless on purpose. Jordan saw something that answers a real customer need and showed it to the customer. That will happen again, and telling Sales to stop looking at your work won't prevent it.
+Jordan wasn't being careless. The page showed something a customer really wanted, and nothing on it said it was a test. Somebody in Sales will do the same again, and you'd want them to, because that's how you found out Meridian needs this. So asking Sales to stay away from your prototypes isn't a good answer.
 
-What prevents the damage is a few rules agreed in advance: how every prototype is labeled, who may show it, when it gets deleted, and what has to be true before it becomes a product. If you write them after the demo, they sound like a complaint about Jordan.
+It works better to agree on a few rules beforehand. Step through this to see what they do:
+
+<EscapeRoute />
+
+It's best to agree on these before anything goes wrong. If you bring them up the day after Jordan's demo, they'll sound like a complaint about Jordan.
 
 </Step>
 
 <Step>
 
-## A one-page policy
+## Write the rules for your team
 
-Fill this in for your own team. You can paste it into a chat or an agent to tighten the wording, but the choices are yours.
+Here's a one-page policy with blanks in it. Copy it and fill in each blank for your own team. An agent can help you tidy the wording, but it doesn't know who in your company should own a prototype or approve one, so decide those things yourself.
 
 <Prompt
   label="Prototype-to-production policy (template)"
@@ -71,64 +81,86 @@ If one escapes
 - If anyone is relying on it, take it down first.`}
 />
 
-Two lines do most of the work. The expiry date gets rid of prototypes that would otherwise sit online, forgotten. The "Rewrite or keep" line makes someone decide whether the prototype's code is good enough for the real product, so it doesn't get used just because it's there.
+Two of the lines are easy to skip, so here's why they're there:
 
-Keep it to a page. A longer one won't be read by the person about to demo something in ten minutes.
+- **Expiry.** Without a date, nobody remembers to delete a prototype. It stays online, and somebody can come across it months later and think it's real.
+- **Rewrite or keep.** The code was written to answer one question quickly. It might be good enough for the real product, or it might be better to start again. This line makes sure somebody looks at it and decides.
+
+Try to keep it to one page. Somebody like Jordan needs to be able to read it just before a call with a customer.
 
 </Step>
 
 <Step>
 
 <Check
+  id="p3-3.check-date"
+  objective="p3.graduate"
+  question="A clinic saw a prototype of a new reports page, and Sales told them it would be ready in March. No engineer has worked out how long it will take. You and your colleague from Sales are calling the clinic tomorrow. What do you tell them?"
+  options={[
+    "March was our mistake. We'll have an estimate for you by Friday the 20th",
+    "March still looks likely. We'll confirm it when the engineers have had a look",
+    "Reports are something we're planning, but we can't say anything about timing",
+    "You'll have a smaller version of the reports page in March",
+  ]}
+  answer={0}
+  why={{
+    1: "The clinic will keep planning for March, and you have no reason to think it's likely.",
+    2: "That's true, but the clinic still doesn't know whether to plan for March or when they'll hear more.",
+    3: "Nobody has worked out how long the smaller version takes either. You'd be making the same promise again.",
+  }}
+  explain="Tell them clearly that the date was wrong, and do it together with Sales. Then give them a date you can keep. You don't know when the page will be ready, but you can say when you'll have an estimate."
+/>
+
+<Check
   id="p3-3.check-promotion"
   objective="p3.graduate"
-  question="Lena, a staff engineer, reads your prototype's code and says the code is cleaner than expected. What's still needed before customers use it?"
+  question="A designer on your team used an agent to build a page where clinics can download a month of appointments. Lena, a staff engineer, reads the code and says it's cleaner than expected. What's still needed before customers use it?"
   options={[
-    "Nothing, if Lena is satisfied with the code",
-    "A rewrite, because prototype code can never be kept",
-    "A named owner, security review, tests and a support plan, plus a recorded decision to keep it",
-    "A second agent to review it",
+    "Nothing, if Lena is happy with the code",
+    "A complete rewrite, because prototype code can never be kept",
+    "An owner, a security review, tests and a support plan",
+    "A second agent to review the code",
   ]}
   answer={2}
   why={{
-    0: "Readable code says nothing about sign-in, data handling, or who gets the call when it breaks.",
-    1: "Keeping it can be a fine decision. The problem is keeping it without deciding.",
-    3: "Another review may find bugs. It can't own the feature or answer a customer.",
+    0: "Clean code doesn't tell you who can download those appointments, or who fixes the page when it breaks.",
+    1: "Lena and the team may decide to keep it, and that's fine as long as somebody makes the decision.",
+    3: "Another review might find some bugs. A clinic would still have nobody to call when the page stops working.",
   }}
-  explain="Clean code is only part of it. With no owner and no tests, it's still a prototype."
+  explain="Lena has only told you about the code. Somebody also has to look after the page, check who can see the data, test that it keeps working, and know what to tell a clinic that needs help."
 />
 
 <Check
   id="p3-3.check-escape"
   objective="p3.graduate"
-  question="You learn that a customer has started using a prototype for real bookings. What comes first?"
+  question="You find out that a clinic has been using a prototype sign-up form for a week, and patients are typing in their real details. What do you do first?"
   options={[
-    "Add the missing features quickly so it works",
-    "Take it down or block new use, tell the customer what it is, and find out what data went into it",
-    "Write the prototype policy so it can't happen again",
+    "Add the missing features quickly, so the form works properly for them",
+    "Take the form down, and tell the clinic what it is",
+    "Write a prototype policy, so this can't happen again",
     "Ask Sales to explain why they shared it",
   ]}
   answer={1}
   why={{
-    0: "That builds on unreviewed code while real people rely on it, and adds to the data at risk.",
-    2: "Worth doing this week. The customer is relying on it today.",
-    3: "Useful to understand later. It does nothing for the person with the wrong appointment.",
+    0: "While you work on it, more patients would type their details into something nobody has checked.",
+    2: "That's worth doing this week, but patients are using the form right now.",
+    3: "You'll want to know that later. It doesn't help the patients who are using the form today.",
   }}
-  explain="Stop the harm, tell the truth, find out what you hold. Cause and policy come after."
+  explain="Stop people using it first, and be honest with the clinic about what it is. Then find out what was typed in and where it went. After that you can work out how it happened and change the rules."
 />
 
 </Step>
 
 <Step>
 
-<Callout title="Take this with you" kind="key">
-- A prototype someone relies on is production with none of the protections.
-- Correct a wrong promise early, and with the person who made it.
-- Until someone has estimated the work, don't promise a delivery date. Promise a date when you'll have an answer.
-- Keeping prototype code is fine when someone decides it, owns it and tests it.
-- Label it, keep real data out, and give it an expiry date.
+<Callout title="What to remember" kind="key">
+- **Label every prototype**, keep real data out of it, and set a date to delete it.
+- If a customer has been told something wrong, **correct it early**, together with the person who told them.
+- If you don't have a delivery date, give them **a date when you'll know more**.
+- If somebody is relying on a prototype, **take it down first**.
+- Before customers use it, it needs **an owner, a security review, tests and a support plan**.
 </Callout>
 
-**Try it this week:** find one prototype or mock-up your team made this quarter. Check where it lives, who can open it and whether anyone could mistake it for the product.
+**Try it this week:** find one prototype your team made in the last few months. Check where it is, who can open it, and whether somebody could think it's the real product.
 
 </Step>

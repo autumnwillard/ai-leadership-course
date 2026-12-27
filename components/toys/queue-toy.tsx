@@ -13,11 +13,11 @@ const clock = (t: number) => {
 
 function message(s: ReturnType<typeof queueAt>, agents: number) {
   const n = s.shipped.length;
-  if (queueSolved(s)) return "You did it. You didn't have to rush. You let the small, easy-to-undo drafts skip your review, and kept your time for the rest.";
-  if (s.missed) return `${n} shipped, and ${s.missed} went out with a mistake you skimmed past.`;
+  if (queueSolved(s)) return "You did it. The small, easy-to-undo drafts skipped your review, so you had time to read the rest properly.";
+  if (s.missed) return `${n} shipped, and ${s.missed} of them had a mistake you missed because you were reading too fast.`;
   if (s.waiting > 2)
     return agents >= 3
-      ? `${n} shipped, ${s.waiting} waiting. More agents keep adding to the same pile. What else could you change?`
+      ? `${n} shipped, ${s.waiting} waiting. You can't read any more than this in a day, so extra drafts just wait. What else could you change?`
       : `${n} shipped, ${s.waiting} waiting. Try one more agent and watch which number moves.`;
   return `${n} shipped, ${s.waiting} waiting. You're keeping up. Now try to reach 30.`;
 }
@@ -35,7 +35,7 @@ export function QueueToy() {
       title="Where does the work pile up?"
       goal={
         <>
-          AI agents write drafts, and you check each one before it ships. It&apos;s 9 am. You&apos;re the only reviewer, and each agent finishes a draft every 30 minutes.{" "}
+          AI agents write drafts, and you check each one before it goes to customers (ships). It&apos;s 9 am. You&apos;re the only reviewer, and each agent finishes a draft every 30 minutes.{" "}
           <b>Can you ship 30 drafts by 5 pm, with 2 or fewer waiting and no mistakes getting past you?</b>
         </>
       }

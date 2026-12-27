@@ -1,95 +1,114 @@
+import { DayLine, TestScale } from "@/components/visuals/p34";
+
 <Step>
 
-## The situation
+## What we're going to make
 
-You're a product manager at <Term id="larkspur">Larkspur</Term>, a scheduling app for clinics and salons. Soon their clients will be able to move their own appointments online. One rule worries you: if the appointment is less than 24 hours away, the office has to approve the move. A client who misses that will turn up at a time nobody is expecting.
+In this lesson you'll have an <Term id="agent">agent</Term> build a rough web page, ask a colleague to try it, and write down what you learned. It takes about twenty minutes, and you don't need to write any code.
 
-Marcus, the engineering manager, wants the design by next week. You have twenty minutes and an agent.
+Here's what the page is for. You're a product manager at Larkspur, a made-up company that sells a scheduling app to clinics and salons. Soon their clients will be able to change the time of an appointment themselves, online. If the appointment is 24 hours or more away, it moves straight away. If it's sooner than that, the clinic's office has to approve the change, and until it does, the client keeps the original time.
+
+You're worried that clients won't notice that second part. Something like it has already happened at one of your customers, Summit Dental. Two patients there asked for a new time, saw a confirmation screen, and turned up at a time the office had never agreed to.
+
+Marcus, the engineering manager, wants your design next week so the engineers can start. If the wording confuses people, it's much easier to fix now than after it's built. So before you hand it over, you want to try it on somebody.
 
 <Predict
   id="p3-2.predict-first-build"
-  question="You ask an agent to 'prototype a page where clients move their appointment.' What's the biggest risk in what comes back?"
+  question="You ask an agent to 'prototype a page where clients move their appointment.' What's most likely to be wrong with what comes back?"
   options={[
-    "It won't run in a browser",
-    "It looks finished, adds things you didn't ask for, and barely exercises the case you care about",
+    "It won't open in a browser",
+    "It looks finished and has extras, but it hardly shows the approval step",
     "It will be too ugly to show anyone",
-    "It will refuse without a full spec",
+    "The agent will refuse to start without a full plan",
   ]}
-  explain="Agents are good at producing a convincing page. Without a question to aim at, you tend to get a pleasant happy path with extras, and the awkward case you built it for is hidden, faked or missing. You'll aim it in the lab."
+  explain="That request doesn't mention the approval step, so the agent has no way of knowing it's the part you care about. You'll probably get a nice-looking page where every change goes through. In the lab you'll tell it what you're testing before it builds anything."
 />
 
 </Step>
 
 <Step>
 
-## One question, throwaway
+## Decide what the page has to show
 
-This prototype exists to answer one thing: **do clients understand that moves inside 24 hours need the office's approval?** Every choice in the build follows from that. Anything that doesn't help answer it is cost, and it's also something a tester can get distracted by.
+The page has to answer one question: **do clients understand that a change less than 24 hours ahead needs the office's approval?**
 
-Three things to hold on to:
+To test that, the person trying it has to meet both cases. So the practice data has two appointments on the same day, one just under 24 hours away and one just over.
 
-- **Throwaway means it.** One HTML file, fake data, no server. Nobody will maintain it.
-- **Fake freely, and know what you faked.** Approval, sign-in and the calendar can all be pretend.
-- **Don't let the agent decide your rules.** If it needs a rule you haven't made, such as a fee for late moves, it should ask you before putting one on the page.
+<DayLine />
+
+Think about how that looks to the client. They move two appointments that are both tomorrow. One changes straight away and the other doesn't, and the page has to make the difference clear.
+
+A few things keep this quick:
+
+- **Plan to throw it away.** It's one file with made-up data, so nobody has to look after it.
+- **Pretend wherever you can.** The page can act as if the office got the request, without sending anything. Just keep a list of what's pretend.
+- **Leave out anything that doesn't help answer the question.** An extra button gives your tester something else to talk about.
+- **Make the rules yourself.** The agent may want a rule you haven't decided, such as a fee for late changes. Tell it to ask you, so that a made-up rule doesn't end up on the page.
 
 </Step>
 
 <Step>
 
-## Run it
+## Build it and test it
 
 <AgentLab
   id="p3-2"
-  goal="Build a throwaway 'move my appointment' page, test one question on a colleague, and write down what it did and didn't show."
+  goal="Build a rough page for changing an appointment, try it on a colleague, and write down what the test did and didn't show."
   permissions="accept edits. The agent writes prototype.html in this folder without asking"
   questions={[
     "Could your tester say which time they were expected at? What words did they use?",
-    "What did the agent add or invent that you removed?",
-    "What would you still not know even if the test had gone perfectly?",
+    "What did the agent add or make up that you removed?",
+    "What would you still not know, even if the test had gone perfectly?",
   ]}
 >
 
-Skim the three files in the lab folder (2 minutes): `question.md` (what you're testing), `customer-notes.md` (what customers and colleagues have said) and `sample-appointments.json` (made-up appointments). Then start with the question, before any building.
+Paste the setup command above into your terminal. It opens Claude Code in a practice folder with three files. Have a quick look at each of them first:
+
+- `question.md` has the question you're testing.
+- `customer-notes.md` has what customers and colleagues have said about it. They don't all agree.
+- `sample-appointments.json` has the made-up appointments.
+
+Before the agent builds anything, check that it has understood the question:
 
 <Prompt
   label="Prompt 1: restate, and list the fakes"
   text={`Read question.md, customer-notes.md and sample-appointments.json. Don't build anything yet. Restate in your own words the one question this prototype must answer. Then list: what the prototype will fake, what it will leave out, any rule you would need that question.md doesn't give you, and where the notes disagree.`}
 />
 
-Correct anything you don't like, in chat. For each missing rule, decide it yourself or tell the agent to leave it out. Then build.
+Read its answer and correct anything that's wrong by replying. If it lists a missing rule, either decide the rule now or tell the agent to leave it out. Then ask it to build:
 
 <Prompt
   label="Prompt 2: build"
   text={`Build prototype.html: one self-contained file with no network requests, laid out for a phone, using the sample data. Only what's needed to answer the question. Plain styling, with a small label saying it's a prototype with sample data. Both a move 24 hours or more ahead and a move inside 24 hours must be reachable. Don't add features or rules I haven't agreed. When you're done, list every place you made a choice I didn't make.`}
 />
 
-Open it, on a Mac with `! open prototype.html`, on Linux with `! xdg-open prototype.html`, or by double-clicking the file. Narrow the window to phone width. Move at least two appointments yourself, one on each side of the 24-hour line.
+Open the page by double-clicking the file. You can also type `! open prototype.html` into Claude Code on a Mac, or `! xdg-open prototype.html` on Linux. Make the window as narrow as a phone. Then move the knee assessment and the massage yourself, because those are the two cases you're testing.
 
-**Stop polishing** when both paths work and the words on the two end screens are the words you want to test. Allow yourself one round of fixes. If you're adjusting spacing, you've stopped learning and started decorating.
+Ask the agent for one round of fixes at most. Once both cases work and the two final screens say what you want to test, **stop**. Changing the spacing or the colors won't help you answer the question.
 
-**Test it: 5 minutes, one colleague.** Say: "This is a rough draft, and I'm testing it, not you. You're Rosa, a physio patient. It's Tuesday 17 November, 2 pm. Think out loud." Reload between runs, and don't help.
+**Now test it on a colleague.** This takes about five minutes. Reload the page so your own changes are gone, and tell them: "This is a rough draft, and I'm testing it, not you. You're Rosa, a physio patient. It's Tuesday, November 17, at 2 pm. Please think out loud." Then give them these three tasks, one after another, and don't help:
 
-1. "You can't make your knee assessment tomorrow morning. Move it." Then: "What time is Harbor Physio expecting you for it now?"
-2. "You can't make your massage tomorrow at 4 either. Move it." Ask the same.
-3. "Look at your appointments. Which are settled, and which are waiting on someone?"
+1. "You can't make your knee assessment tomorrow morning. Move it." When they've finished, ask: "What time is Harbor Physio expecting you for it now?" It should be the **original** time, 11:30 tomorrow, because the office hasn't approved the change.
+2. "You can't make your massage tomorrow at 4 either. Move it." Ask the same question. This time it should be the **new** time they picked.
+3. "Look at your appointments. Which are settled, and which are waiting on someone?" Only the knee assessment should be waiting.
 
-Write down their exact words. Then write up what you learned in a new file in the lab folder, `learned.md`, with three headings: **What it showed**, **What it did not**, and **What I'd delete**. Then ask the agent to challenge it. Paste your notes from the test where the prompt says so.
+Write down exactly what they say. Then make a new file in the lab folder called `learned.md`, with three headings: **What it showed**, **What it did not**, and **What I'd delete**. Fill it in yourself. It's easy to claim too much here, so ask the agent to check you. Paste your notes from the test where the prompt says to.
 
 <Prompt
   label="Prompt 3: challenge your conclusions"
   text={`Here are my notes from the test: [paste them]. Read learned.md. Which statements claim more than these notes support? Don't edit the file.`}
 />
 
-**Chat instead of a terminal:** run the setup command, exit Claude Code, and attach the three files from `~/starboard-labs/p3-2-build-one` to a chat. Use prompts 1 and 2, asking for "an interactive HTML artifact" in place of `prototype.html`. Test it in the artifact preview. Never attach real customer data.
+**If you'd rather use chat:** run the setup command, exit Claude Code, and attach the three files from `~/starboard-labs/p3-2-build-one` to a chat. Use prompts 1 and 2, but ask for "an interactive HTML artifact" where it says `prototype.html`, and test the page in the preview. Never attach real customer data.
 
 <LookFor>
-- **Ground truth.** "Now" is 17 November, 14:00. The knee assessment (18 Nov, 11:30) is 21.5 hours away, so it needs approval. The massage (18 Nov, 16:00) is 26 hours away, so it moves at once. Both are "tomorrow". The other two are 140 and 308 hours away.
-- <Trap /> **The inside-24-hours case never appears.** If the page uses your computer's clock and not the `now` in the data, those dates have passed and the two cases can't be told apart. The first appointment in the file is also six days away, so trying only that one never shows the approval step.
-- <Trap /> **One success screen for both outcomes.** A green tick and "Done!" on a request is the exact misunderstanding you're testing for.
-- <Trap /> **Invented rules.** A $40 fee on moves (the owner hasn't decided that), a reply time such as "within 2 hours", or a request that expires on its own.
-- <Trap /> **Features nobody agreed.** AI time suggestions, add-to-calendar, a waitlist, a required reason box. Jordan (Sales) or a customer asked for these in the notes, but you don't need them to answer your question.
-- <Trap /> **The office's private note on the client's screen.** `internalNote` is in the data, so a page that renders every field shows Rosa that the desk has flagged her for late cancellations.
-- **Sample data treated as real.** The names, numbers and slots are made up. A tester who reads "open slot 19 Nov, 09:00" has learned nothing about availability.
+- **Whether the two cases come out right.** The page should treat "now" as November 17, 2 pm. The knee assessment (November 18, 11:30 am) is 21.5 hours away, so it needs approval. The massage (November 18, 4 pm) is 26 hours away, so it moves straight away. The other two appointments are 140 and 308 hours away, so they move straight away too.
+- <Trap /> **You never see the approval step.** This happens if the page uses your computer's clock and ignores the date in the practice data. It also happens if you only try the first appointment in the file, which is six days away.
+- <Trap /> **The same success screen for both.** If the page shows a green tick and "Done!" when a client has only sent a request, it will cause the mistake you're trying to prevent.
+- <Trap /> **Rules nobody decided.** Look for a $40 fee for moving (the clinic's owner hasn't decided that), a promise such as "we'll reply within 2 hours", or requests that expire by themselves.
+- <Trap /> **Features nobody agreed.** Jordan, from Sales, asks in the notes for AI time suggestions, an add-to-calendar button and a waitlist. A customer wants clients to give a reason. None of that helps answer your question.
+- <Trap /> **The office's private note on the client's screen.** The data has a field called `internalNote`, which says Rosa has canceled late twice. If the page shows every field, Rosa will see it.
+- **Made-up data taken as real.** The names, phone numbers and free times are all invented, so the test can't tell you anything about when the clinic is really free.
 </LookFor>
 
 </AgentLab>
@@ -98,11 +117,13 @@ Write down their exact words. Then write up what you learned in a new file in th
 
 <Step>
 
-## What a 5-minute test can carry
+## What one test can tell you
 
-One colleague is not a client. They work near you, read carefully and want you to do well. So the results are lopsided. If they get it wrong, you've found a real problem, because an easier audience than your users still missed it. If they get it right, you've learned that the flow isn't obviously broken, and little else.
+Your colleague isn't a typical client. They're used to software like yours, they were paying attention, and they probably wanted you to do well. A real client might be on their phone in a parking lot. So the two possible results don't tell you equally much:
 
-It also says nothing about whether clients want to move their own appointments, whether front desks will answer in time, or whether the calendar will update. Those are different questions with different tools, as in the last lesson. Write them under "did not show" so nobody reads your prototype as covering them.
+<TestScale />
+
+There are also things this test can't tell you however it goes. You don't know whether clients want to change their own appointments, whether the office will answer requests in time, or whether the change will reach the clinic's calendar. Write those under "What it did not", so that Marcus doesn't read your notes and think you've checked them.
 
 </Step>
 
@@ -111,53 +132,53 @@ It also says nothing about whether clients want to move their own appointments, 
 <Check
   id="p3-2.check-result"
   objective="p3.build"
-  question="Your colleague completed all three tasks correctly. Which sentence belongs in learned.md, your write-up of the test?"
+  question="Your next prototype tests whether a salon's clients understand that they won't get their deposit back if they cancel. One colleague tries it and explains the rule correctly. Which sentence belongs in your notes?"
   options={[
-    "Clients understand the approval rule",
-    "The flow is validated and ready for engineering",
-    "One colleague understood which move was still waiting for approval; we haven't tried it on clients, or anyone in a hurry",
-    "The test was inconclusive, so it showed nothing",
+    "Clients understand the deposit rule",
+    "We tested the page with a real person, and it's ready for engineering",
+    "One colleague could explain the deposit rule after using the page",
+    "The test was too small, so it showed nothing about the page",
   ]}
   answer={2}
   why={{
-    0: "It turns one person who isn't a client into all clients.",
-    1: "'Validated' covers demand, feasibility and edge cases, none of which you touched.",
-    3: "You learned the wording didn't trip an attentive reader. That's small, and it's something.",
+    0: "You tested one person, and they aren't a client. That's much less than this sentence claims.",
+    1: "You checked one rule with one colleague. You haven't checked if salons want deposits, or if the payments would work.",
+    3: "You did learn something small. The wording is clear enough for one person who was paying attention.",
   }}
-  explain="Write what happened, to whom, and what stays open. The next person to read it will treat it as evidence, so make its size visible."
+  explain="Say what happened and who it happened with. Other people will use your notes to make decisions, so they need to see that it was one colleague."
 />
 
 <Check
   id="p3-2.check-extra"
   objective="p3.build"
-  question="The agent's prototype also has a slick 'AI suggests your best time' panel. You like it. What do you do before testing?"
+  question="In that same deposit prototype, the agent also added star ratings for each stylist. You didn't ask for them, but you like them. What do you do before the test?"
   options={[
-    "Remove it, and note it separately as an idea with its own question",
-    "Keep it, and see whether the tester likes it too",
-    "Keep it but don't mention it",
-    "Ask the agent to make it smaller",
+    "Remove them, and write the idea down for later",
+    "Keep them, and see whether the tester likes them too",
+    "Keep them, but don't mention them to the tester",
+    "Ask the agent to make them smaller",
   ]}
   answer={0}
   why={{
-    1: "Now the session is about the panel, and you've tested two things badly. Liking it isn't evidence of demand either.",
-    2: "Testers click what's on screen. It will change how they read the rest.",
-    3: "A smaller distraction is still one, and it will still look like part of the plan to anyone who sees it.",
+    1: "Then you're testing two things at once. And if one colleague likes the ratings, that doesn't mean salons want them.",
+    2: "The tester will still see them, and may spend the time talking about ratings when you need to hear about deposits.",
+    3: "They'd still be there to distract people. Anyone who saw the page would also think ratings are part of the plan.",
   }}
-  explain="One prototype, one question. Extras muddle the test. They also end up in screenshots, and then someone promises them to a customer."
+  explain="You're testing the deposit rule, so take out anything that isn't about that. If ratings are a good idea, they can have their own test later."
 />
 
 </Step>
 
 <Step>
 
-<Callout title="Take this with you" kind="key">
-- Have the agent restate the question and name the fakes **before** it builds.
-- Click the hard case yourself. A prototype that only shows the easy one tests nothing.
-- Stop when the thing you're testing is in place. One round of fixes.
-- A colleague getting it wrong is strong evidence. Getting it right is weak.
-- Write what it did not show, and delete the file.
+<Callout title="What to remember" kind="key">
+- Before the agent builds, have it **repeat the question back** and list what will be pretend.
+- **Try the difficult case yourself.** If the page only shows the easy one, you can't learn anything from the test.
+- **Stop** when the part you're testing works.
+- If a colleague gets it wrong, you've found a problem. If they get it right, you've only learned a little.
+- Write down **what the test didn't show**, then delete the page.
 </Callout>
 
-**Try it this week:** take one wording you're arguing about, put it on a rough screen, and ask one person what they think happens next.
+**Try it this week:** if your team is arguing about the wording of a message, put it on a rough page and ask one person what they think happens next.
 
 </Step>

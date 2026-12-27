@@ -1,0 +1,126 @@
+import { NextWordToy } from "@/components/toys/next-word-toy";
+import { ChatOrAgent, CourseRoute, SameContract, WordsNest } from "@/components/visuals/u0";
+
+<Step>
+
+## Let's start with a sentence
+
+In the next ten minutes we'll look at what happens when you ask ChatGPT or Claude a question, what people mean when they say "AI agent", and what you'll get out of this course. You don't need to know anything about AI to follow along.
+
+The easiest way to understand how it works is to do the AI's job yourself. Below is the start of a sentence, with a few words that could come next. The bars show how likely each one is. Pick one, then keep going until the sentence is finished.
+
+<NextWordToy />
+
+</Step>
+
+<Step>
+
+## How AI writes an answer
+
+What you just did is how ChatGPT, Claude and Gemini write. The AI looks at everything written so far, works out what's likely to come next, and adds one small piece, usually a word or part of a word. Then it looks at the whole thing again and adds another. It keeps doing that until the answer is finished.
+
+Once you know that, two things about AI make a lot more sense.
+
+**You can ask the same question twice and get two different answers.** The AI doesn't always choose the most likely word. There's some chance involved, so the second answer can start differently and end up somewhere else.
+
+**It can be wrong and still sound sure of itself.** "Sydney" got a high score in the exercise because people write about Sydney and Australia together all the time. It still isn't the capital. The scores say which words usually go together, and that isn't the same as checking whether something is true. When an AI makes something up like this, it's called a <Term id="hallucination">hallucination</Term>.
+
+</Step>
+
+<Step>
+
+## What people mean by "AI"
+
+Most software follows instructions that a programmer wrote. If the password is wrong, show an error message. Somebody thought about that situation in advance and decided what should happen.
+
+The AI in this course is made differently. Nobody sat down and wrote instructions for a good email. Instead, the AI was shown a huge amount of writing, and it learned the patterns in it. This is called training. There were plenty of emails in there, so now it can write one.
+
+That's why you can ask for something nobody planned for and still get a useful answer. It's also why mistakes are harder to fix. In ordinary software you can find the instruction that's wrong and change it, but here there isn't one to find.
+
+You'll hear a few different names for all this, and people often mix them up. Each one in the picture is a type of the one above it.
+
+<WordsNest />
+
+</Step>
+
+<Step>
+
+## Chatbots and agents
+
+If you've asked ChatGPT a question and it wrote back, you've used a chatbot. It gives you an answer, and then it's up to you to do something with it.
+
+An <Term id="agent">agent</Term> uses the same kind of AI, but it can also do things for you. It can open the files on your computer, use other software, look at how that went, and decide what to do next. The line between the two is getting blurry, because many chatbots can now search the web or open a file you give them.
+
+Let's give both of them the same job and see what happens.
+
+<ChatOrAgent />
+
+Most of this course is about agents. They can take on much bigger jobs than a chatbot can, so it's worth learning how to explain what you want and how to check what you get back.
+
+</Step>
+
+<Step>
+
+## When to double-check it
+
+Say a colleague reads a contract and explains it to you clearly. You'd probably trust them to tell you what it says on page 12, too. AI is different: it can explain the contract well and then get page 12 wrong.
+
+Let's say you paste the first five pages of a long contract into a chat. Here are four things you might ask.
+
+<SameContract />
+
+All four answers will be well written, so you can't spot the bad ones by how they sound. Ask yourself this instead: **did the AI have everything it needed to answer?** For the first two it did, because the answer was in the pages you pasted. For the last two it was missing something, and it may fill the gap with a guess without telling you.
+
+<Check
+  id="u0-0.check-guess"
+  question="You paste your team's budget for this year into a chat and ask four things. Which answer is most likely to be a guess?"
+  options={[
+    "“Which three costs are the biggest?”",
+    "“What does 'contractor fees' mean in this table?”",
+    "“Which costs went up the most since last year?”",
+    "“Can you sum this up in a paragraph for my manager?”",
+  ]}
+  answer={2}
+  why={{
+    0: "All the costs are in the budget you pasted, so it has what it needs. You can check its answer with a quick look at the table.",
+    1: "That's a common phrase, and the AI has the table in front of it to see how it's used.",
+    3: "Everything it has to sum up is in the budget you gave it.",
+  }}
+  explain="You only gave it this year's budget. It would need last year's as well to know what went up. It might tell you that, or it might write something that sounds right."
+/>
+
+<Check
+  id="u0-0.check-quote"
+  question="An AI reads the written record of a customer interview and sends you a good summary. There's a great quote from the customer in it, and you want to put it in a presentation. What do you do first?"
+  options={[
+    "Use it: the AI had the whole interview, so the quote must be real",
+    "Search the interview for those words",
+    "Ask the AI if it's sure, and use the quote if it says yes",
+    "Write the summary again yourself, since AI can't do summaries",
+  ]}
+  answer={1}
+  why={{
+    0: "Having the interview helps, but the AI can still change the words, or write something the customer never said.",
+    2: "It may well say yes either way. It's answering your question, and it might not go back to look at the interview.",
+    3: "AI is usually good at summaries. The exact quote is the part to check.",
+  }}
+  explain="Searching takes a few seconds, and it's the only one of these that tells you whether the customer really said it."
+/>
+
+</Step>
+
+<Step>
+
+## What you'll get from this course
+
+This course is for people who manage products or engineering teams, and for anyone curious about that kind of work. You won't build an AI model, and you don't need to know how to code. By the end, you'll be able to use AI for real work, tell whether an AI idea is any good, and help your team do the same.
+
+<CourseRoute />
+
+You can go through the lessons in any order and skip any question you like. Nothing is locked.
+
+Some lessons ask you to try something in an AI tool of your own. That might be a chatbot, or it might be Claude Code, an agent that works on your computer. This site doesn't have an AI in it. It gives you things to try, and then helps you make sense of what happened.
+
+**Next up:** what has changed in AI over the last six months, and what that means if you're making plans. If you'd rather try an agent straight away, skip ahead to U1.
+
+</Step>

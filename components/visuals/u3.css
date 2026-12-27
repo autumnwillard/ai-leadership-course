@@ -1,0 +1,85 @@
+/* U3 figures (docs/VISUALS.md). HUD tokens only. */
+
+/* --- U3.1: the price of a mistake. One track scale (0-20 hours) shared by every row. */
+.hz-u3-price { position: relative; }
+.hz-u3-price ul { display: grid; gap: 1.125rem; }
+.hz-u3-mark { position: absolute; z-index: 1; top: 0; bottom: 0; border-left: 2px dashed var(--azure); filter: drop-shadow(0 0 4px var(--azure)); }
+.hz-u3-marked { margin-bottom: 1rem; padding-left: 0.75rem; font-size: 0.9375rem; line-height: 1.3; }
+.hz-u3-marked b { display: block; color: var(--azure); }
+.hz-u3-price li p { position: relative; z-index: 2; display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 0.25rem; }
+.hz-u3-price li p b { background: var(--void); padding-right: 0.375rem; color: var(--fg); }
+.hz-u3-price li p span { color: var(--t); font-weight: 700; text-align: right; }
+.hz-u3-bar { display: flex; height: 1.5rem; border: 1px solid var(--line); background: rgb(6 18 31 / 0.6); }
+.hz-u3-bar i { display: block; border: 1px solid var(--t); background: color-mix(in srgb, var(--t) 45%, transparent); }
+.hz-u3-bar i.is-clean, .hz-u3-key i.is-clean { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--t) 60%, transparent) 0 4px, transparent 4px 8px); box-shadow: 0 0 12px -2px var(--tg); }
+.hz-u3-key { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 1rem; font-size: 0.9375rem; color: var(--dim); }
+.hz-u3-key span { display: flex; align-items: center; gap: 0.5rem; }
+.hz-u3-key i { flex: none; width: 1.5rem; height: 0.875rem; border: 1px solid var(--t); background: color-mix(in srgb, var(--t) 45%, transparent); }
+
+/* --- U3.1: the ladder. Two rails run the full height; each li hangs one rung between them. */
+.hz-u3-ladder { position: relative; list-style: none; margin: 0; padding: 0.5rem 0; }
+.hz-u3-ladder::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 4rem; border-inline: 2px solid var(--azure); filter: drop-shadow(0 0 4px var(--azure)); }
+.hz-u3-ladder li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 13rem; align-items: start; gap: 0 1rem; padding: 0 0 1.375rem 5.25rem; }
+.hz-u3-ladder li:last-child { padding-bottom: 0.25rem; }
+.hz-u3-rung { position: absolute; left: 2px; top: 0.875rem; width: calc(4rem - 4px); border-top: 3px solid var(--t); filter: drop-shadow(0 0 5px var(--t)); }
+.hz-u3-num { position: absolute; left: 1.125rem; top: 0; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 1px solid var(--t); background: var(--void); color: var(--t); font-weight: 700; }
+.hz-u3-ladder b { display: block; font-size: 1.125rem; color: var(--t); }
+.hz-u3-gate { grid-column: 1; margin-top: 0.25rem; font-size: 0.9375rem; color: var(--dim); }
+.hz-u3-ladder li:not(:last-child) .hz-u3-gate::before { content: "\2191"; margin-right: 0.375rem; font-weight: 700; color: var(--teal); }
+.hz-u3-ladder svg.hz-u3-gap { width: 13rem; height: auto; grid-column: 2; grid-row: 1 / span 2; }
+@media (max-width: 40rem) {
+  .hz-u3-ladder::before { width: 2.75rem; }
+  .hz-u3-rung { width: calc(2.75rem - 4px); }
+  .hz-u3-num { left: 0.5rem; }
+  .hz-u3-ladder li { grid-template-columns: minmax(0, 1fr); padding-left: 3.625rem; }
+  .hz-u3-ladder svg.hz-u3-gap { grid-area: auto; width: 100%; max-width: 13rem; margin-top: 0.375rem; }
+}
+
+/* --- Scenes drawn on a narrow viewBox. */
+.hz-stage > svg.hz-u3-scene { max-width: 29rem; }
+.hz-u3-scene .hz-t { font-size: 16px; }
+
+/* --- U3.2: two timelines on one 24-column scale. */
+.hz-u3-time { display: grid; gap: 1.5rem; }
+.hz-u3-time h4 { margin-bottom: 0.375rem; font-family: var(--font-sans); font-weight: 700; font-size: 1rem; color: var(--fg); }
+.hz-u3-lane { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 0.25rem 0; padding: 0.375rem 0; border-top: 1px solid var(--line); }
+.hz-u3-lane small { grid-column: 1 / -1; font-size: 0.875rem; color: var(--dim); }
+.hz-u3-lane span { display: grid; place-items: center; min-width: 0; height: 2.25rem; margin-right: 2px; border: 1px solid var(--t); background: color-mix(in srgb, var(--t) 14%, var(--void)); font-size: 0.875rem; font-weight: 700; color: var(--t); white-space: nowrap; }
+.hz-u3-lane .is-end { place-items: center; border-style: dashed; border-color: var(--teal); background: none; color: var(--teal); }
+
+/* --- U3.3: which part. A problem on the left feeds one or more parts on the right. */
+.hz-u3-pick { display: grid; gap: 1.25rem; }
+.hz-u3-pick > li { display: grid; grid-template-columns: minmax(0, 2fr) 2.5rem minmax(0, 3fr); align-items: center; }
+.hz-u3-ends { position: relative; display: grid; gap: 0.625rem; }
+.hz-u3-ends > li { position: relative; }
+.hz-u3-ends > li::before { content: ""; position: absolute; right: 100%; top: calc(50% - 1px); width: 1.25rem; border-top: 2px solid var(--azure); }
+.hz-u3-ends > li:not(:only-child)::after { content: ""; position: absolute; right: calc(100% + 1.25rem - 2px); top: -0.3125rem; bottom: -0.3125rem; border-left: 2px solid var(--azure); }
+.hz-u3-ends > li:first-child::after { top: 50%; }
+.hz-u3-ends > li:last-child::after { bottom: 50%; }
+.hz-u3-stem { align-self: center; width: 1.25rem; border-top: 2px solid var(--azure); }
+.hz-u3-ends em { font-style: normal; color: var(--dim); }
+@media (max-width: 40rem) {
+  .hz-u3-pick > li { grid-template-columns: minmax(0, 1fr); }
+  .hz-u3-stem { display: none; }
+  .hz-u3-ends { margin-left: 1.75rem; padding-top: 0.625rem; }
+  .hz-u3-ends > li::before { width: 1rem; }
+  .hz-u3-ends > li::after, .hz-u3-ends > li:not(:only-child)::after { content: ""; position: absolute; right: calc(100% + 1rem - 2px); top: -0.625rem; bottom: 0; border-left: 2px solid var(--azure); }
+  .hz-u3-ends > li:first-child::after { top: -0.625rem; }
+  .hz-u3-ends > li:last-child::after { bottom: 50%; }
+}
+
+/* --- U3.3: four moments on the path of a session. */
+.hz-u3-path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.hz-u3-path li { position: relative; padding: 5.25rem 0.75rem 0 0; }
+.hz-u3-path li::before { content: ""; position: absolute; left: 0; right: 0; top: 2.125rem; border-top: 2px solid var(--azure); filter: drop-shadow(0 0 4px var(--azure)); }
+.hz-u3-path li:last-child::before { right: 30%; }
+.hz-u3-door { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 4.25rem; height: 4.25rem; border: 1px solid var(--t); background: var(--void); box-shadow: 0 0 14px -4px var(--tg), inset 0 0 18px -8px var(--tg); }
+.hz-u3-path b { display: block; color: var(--t); }
+.hz-u3-path span { display: block; margin-top: 0.125rem; font-size: 0.9375rem; }
+@media (max-width: 40rem) {
+  .hz-u3-path { grid-template-columns: minmax(0, 1fr); }
+  .hz-u3-path li { min-height: 4.25rem; padding: 0.25rem 0 1.5rem 5.25rem; }
+  .hz-u3-path li::before, .hz-u3-path li:last-child::before { left: 2.125rem; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 2px solid var(--azure); }
+  .hz-u3-path li:last-child::before { bottom: 50%; }
+  .hz-u3-path li:last-child { padding-bottom: 0; }
+}

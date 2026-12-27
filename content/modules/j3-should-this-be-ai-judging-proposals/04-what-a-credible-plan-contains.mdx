@@ -1,30 +1,81 @@
+import { ByType } from "@/components/visuals/u2b";
+
 <Step>
 
-## The situation
+## A good demo, and a request for a yes
 
-Sooner or later a team brings you an AI proposal with a great demo and a date. The demo is the easy part. Your job is to find out whether the plan behind it would survive real customers, and to have more answers ready than "yes" and "no".
+In this lesson you'll review a proposal to use AI, ask for what's missing from it, and decide how much of it to approve.
+
+You work at Larkspur, a made-up company that sells a scheduling app to businesses. You decide which projects its support-tools team goes ahead with. Customers send the support team about 3,900 requests a month, called tickets, and they usually wait around nine hours for a first reply.
+
+Dana manages the engineers who build tools for the support team. They've made an AI <Term id="agent">agent</Term> that reads a ticket, writes a reply and sends it. In a demo, it answered 9 out of 10 tickets correctly. Dana would like to turn it on for every customer in three weeks, and wants your yes by Friday.
+
+If it works, customers get help in minutes. If it doesn't, they get wrong answers with Larkspur's name on them, and nobody at the company has read them first. The demo shows that the agent can answer some tickets. It doesn't tell you how it will do on thousands of real ones, every month.
+
+So before you answer Dana, you need to know what to ask.
 
 </Step>
 
 <Step>
 
-## What a credible plan contains
+## Five things to ask for
 
-Five things, and you can ask for each in one sentence:
+These five questions work for most AI proposals. We'll use Dana's as the example.
 
-1. **A baseline.** What happens today, in numbers: volume, time, error rate, cost.
-2. **Results on real cases, broken down by type.** A few hundred past examples graded by the people who do the work, not ten the team picked for the demo. For a support inbox, the types might be how-to questions, refunds and bugs. A good average can hide the one type it gets badly wrong.
-3. **The cost of being wrong, and who catches it.** What a bad output does, and whether a person sees it before a customer does.
-4. **An owner, a measure and a stop rule.** One name, one number checked weekly, and the line that pauses it.
-5. **Cost per task at real volume.** AI companies charge by the token (a small chunk of text), which tells you little. Ask what one finished task costs, and what the bill would be at next quarter's volume.
-
-Your answer can be more than yes or no: **approve**, **approve with conditions**, **scope down** to where the evidence is strong, **send back** with specific asks, or **kill** it.
+1. **How do things work today?** You need numbers to compare with, such as how many tickets there are, how long they take and how often the reply is wrong. This is called a baseline.
+2. **How does it do on real cases, for each type of case?** Ask the team to run it on a few hundred past tickets, and have the people who normally answer them grade the replies. Ten tickets the team chose for a demo aren't enough. Ask for separate results for each type, such as how-to questions, refunds and bugs, because it can be good at one and bad at another.
+3. **What happens when it's wrong, and who notices?** A clumsy sentence doesn't matter much. A refund promised by mistake costs money. Ask whether a person would see the reply before the customer does.
+4. **Who's in charge of it, and when would we stop?** You want one person's name, one number they'll check every week, and the result that would make them pause it.
+5. **What does it cost for each finished ticket?** AI companies charge by the <Term id="tokens">token</Term>, a small chunk of text, and that price won't mean much to you. Ask what it costs to handle one ticket, and then what the bill would be for all of them.
 
 </Step>
 
 <Step>
 
-## Your call
+## You can say more than yes or no
+
+Once you have the answers, you can choose from five replies.
+
+If you're missing something you need to judge the idea, **send it back** and say what you want to see. You don't have to do that if the only thing missing is who's in charge or when to stop. You can agree on those together when you approve it.
+
+If the results are bad for every type of case, or it costs more than it saves, **turn it down**. Ask what else could help, because the team still has the problem it was trying to solve.
+
+If the results are good for some types and bad for others, **approve it for the good ones only**. That's often called scoping it down.
+
+Even when the results are good, some replies will be wrong. If a mistake could do real damage, **approve it on the condition** that a person checks each result first. If mistakes are cheap and easy to put right, you can simply **approve it**.
+
+<DecisionFlow
+  title="Which answer should you give?"
+  steps={[
+    {
+      ask: "Is something missing that you need to judge it?",
+      hint: "“It got 9 out of 10 in the demo.”",
+      yes: { title: "Send it back", text: "Say exactly what you want to see.", icon: "speech", tone: "azure" },
+    },
+    {
+      ask: "Is it bad at every type of case, or does it cost more than it saves?",
+      yes: { title: "Turn it down", text: "Ask what else would solve the problem.", icon: "cross", tone: "red" },
+    },
+    {
+      ask: "Is it good at only some types of case?",
+      yes: { title: "Scope it down", text: "Keep only those types, then ask the next question about them.", icon: "search", tone: "cyan" },
+    },
+    {
+      ask: "Could a costly mistake reach a customer before anyone sees it?",
+      yes: { title: "Approve with conditions", text: "Have a person check each result first.", icon: "eye", tone: "amber" },
+    },
+  ]}
+  otherwise={{ title: "Approve it", text: "Nobody has to check every result.", icon: "check", tone: "teal" }}
+  caption="Whenever you approve something, agree on who's in charge, what they'll measure and when they'd stop."
+/>
+
+</Step>
+
+<Step>
+
+## Review Dana's proposal
+
+Now it's your turn. Read what Dana sent you and compare it with the five questions. Each decision you make changes what happens next. You can play it again afterwards and try a different answer.
 
 <Scenario id="j3-support-autoreply" />
 
@@ -32,12 +83,69 @@ Your answer can be more than yes or no: **approve**, **approve with conditions**
 
 <Step>
 
-<Callout title="Take this with you" kind="key">
-- A demo shows that it *can* work. Results on real cases show *where* it works.
-- Read results **by type**. Approve the types that pass, not the average.
-- Put a person between the output and the customer until the numbers say otherwise.
-- Every approval gets an **owner**, a **measure** and a **stop rule**.
-- Ask questions before you say no, too. If you turn an idea down flat, people still have the problem, and some will turn to AI tools you haven't approved.
+## Why the average wasn't enough
+
+If you asked Dana for more evidence, you've seen these results. If you didn't, here's what the team would have found. They ran the agent on 200 past tickets, and two people from the support team graded every reply.
+
+<ByType />
+
+Overall, 72% of the replies were good enough to send. The team was aiming for 70%, so it looks like a yes. But nearly half of the tickets were how-to questions, and the agent was very good at those. They pulled the average up and hid the rest. About one in seven billing replies was wrong, and four of those promised refunds that customers weren't entitled to.
+
+So the answer to Dana is a yes for part of it. The agent can write drafts for how-to tickets, and somebody on the support team reads each one before it's sent. Dana is in charge, checks every week how many drafts get thrown away, and stops if it's too many. Billing can be next, once it does well on past billing tickets.
+
+</Step>
+
+<Step>
+
+<Check
+  id="j3-4.check-ask"
+  objective="j3.ask"
+  question="Jordan, who runs Sales, wants an AI agent to write the notes after customer calls and save them to each customer's record. Jordan will be in charge of it and has worked out the cost per call. The team tried it on five calls and liked the notes. What do you ask for first?"
+  options={[
+    "The same five calls again, using the most capable model available",
+    "Graded results on many past calls, for each type of call",
+    "A promise from the team that the notes will always be accurate",
+    "A live demo on a longer call, so that everyone can see it work",
+  ]}
+  answer={1}
+  why={{
+    0: "It might do better, but you'd still only have five calls, and you wouldn't know which kinds of call it gets wrong.",
+    2: "Nobody can promise that. Find out how often the notes are wrong, and who would notice.",
+    3: "One more call that goes well doesn't tell you much more than the first five did.",
+  }}
+  explain="Five calls that the team liked is a demo. You need to know how it does on ordinary past calls, graded by the salespeople who know what was said. You'd also want to ask what happens if a note is wrong, because the next person to call that customer will rely on it."
+/>
+
+<Check
+  id="j3-4.check-scope"
+  objective="j3.scope"
+  question="Jordan's team tests it on 100 past calls. For calls about renewing a contract, 54 of 60 notes were good enough to use. For technical calls, it was 20 of 40. That's 74% overall, and the target was 70%. A wrong note could lead to a promise Larkspur can't keep. What do you say?"
+  options={[
+    "Yes to both types of call, because the overall result beat the target",
+    "No to both, until technical calls do as well as renewal calls",
+    "Yes to renewal calls, if the salesperson checks each note",
+    "Yes to both, if Jordan looks at the overall result every month",
+  ]}
+  answer={2}
+  why={{
+    0: "Half of the technical notes weren't good enough. The renewal calls are hiding that in the overall number.",
+    1: "Nine out of ten renewal notes were good enough. You can start with those while the team works on the rest.",
+    3: "The overall result would keep hiding the technical calls, and nobody would catch a wrong note before it's used.",
+  }}
+  explain="The results support renewal calls, so start there. About one note in ten still isn't good enough, and a wrong one could be costly. That's why the salesperson who was on the call should check it before it's saved."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- A demo shows that something **can** work. Ask for results on **real past cases** to see how often it does.
+- Look at the results for **each type of case**. A good average can hide a type it's bad at.
+- You can **approve part of a proposal**, and ask for a person to check the results.
+- Before it starts, agree on **who's in charge, what they'll measure and when they'd stop**.
 </Callout>
+
+**Try it this week:** find an AI proposal your team has made, or a tool you've already said yes to, and go through the five questions. Ask whoever is in charge about the first one you can't answer.
 
 </Step>

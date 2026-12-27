@@ -1,62 +1,94 @@
+import { PushbackLines, ThreeJobs } from "@/components/visuals/u2a";
+
 <Step>
 
-## The situation
+## Find the problems before your readers do
 
-You're on the product team at Larkspur, which makes appointment-scheduling software. Research shows that customers want a simple way for their clients to move their own appointments, without a phone call or a bot. You've written a one-page proposal for Thursday's planning review: build that "self-serve rescheduling" in Q1.
+In this lesson you'll ask an agent for its opinion on something you wrote, and then ask it again in a way that gets you real criticism. After that you'll have it fix the document, and check that it didn't add anything that isn't true.
 
-Gwen, the VP of Product, decides. Marcus, the engineering manager, will ask who builds it. Lena, a senior engineer, will check the time estimate. Dev from Finance will ask where the impact numbers come from. You have an hour, and an agent to help you improve it.
+Here's the document. You're a product manager at Larkspur, a made-up company that sells a scheduling app to clinics and other small businesses. When one of their clients needs to move an appointment, the reminder they get only has a link to cancel it. So the client either cancels, and may not book again, or phones the front desk. You want to add a link that lets clients pick a new time themselves.
+
+To get that built, you have to convince four people at a planning meeting on Thursday. You've written a one-page proposal, and they'll read it in the first three minutes:
+
+- **Gwen, the VP of Product,** decides whether it goes ahead. Last quarter Gwen approved a proposal that promised 25% more bookings, and then nobody measured whether that happened.
+- **Marcus, the engineering manager,** will want to know who's going to build it.
+- **Lena, a senior engineer,** will check how long you say it will take.
+- **Dev, who works in Finance,** will ask where your numbers come from.
+
+If one of them finds a number you can't back up, they'll wonder about the rest of the page too, and a good idea could get turned down. You'd rather find those problems today, while you can still fix them. You have an hour, so you ask an agent to look it over.
 
 <Predict
   id="u2-3.predict-praise"
-  question="You paste your draft into a fresh chat and ask 'What do you think?' What do you usually get back?"
+  question="You paste your proposal into a new chat and ask 'What do you think?' What do you usually get back?"
   options={[
-    "A blunt list of the memo's problems, worst first",
+    "A blunt list of the problems, worst first",
     "Mostly praise, with a few gentle suggestions",
-    "A full rewrite",
-    "A request for more context before it comments",
+    "A completely rewritten proposal",
+    "Questions about your readers before it comments",
   ]}
-  explain="Mostly praise. Models lean toward agreeing with the person they're talking to, and 'what do you think?' about your own work invites a kind answer. The suggestions tend to be about wording, not about whether the claims hold up. You'll see it in the first prompt of the lab."
+  explain="Usually it's mostly praise. The suggestions tend to be about the wording, such as a shorter introduction or a stronger heading. That won't help you much on Thursday, because it doesn't tell you which of your claims Lena or Dev will question. You'll try this yourself in the lab."
 />
 
 </Step>
 
 <Step>
 
-## Three jobs, three different briefs
+## Ask what's wrong with it
 
-An agent can do three different jobs on a document. Each needs a different brief.
+AI models tend to agree with the person they're talking to. They praise your work, and they often back down if you say they're wrong. This is called <Term id="sycophancy">sycophancy</Term>. When you ask "What do you think?" about something you wrote, a kind answer is the easy one to give.
 
-**Drafter.** Fast at structure and first drafts. Give it the evidence and the reader, not just the topic. Watch for drafts that are longer and more confident than the evidence behind them.
+You can get a more useful answer by asking for something more specific:
 
-**Critic.** The most useful job, and the one most often done badly. By default a model is a weak critic because of <Term id="sycophancy">sycophancy</Term>: it tends to agree with you, praise your work and back down when you push. You get real criticism by asking for it in a specific shape:
-- Give it a **role and a reader**: "You're the staff engineer who'll check the estimate."
-- Ask for **objections, ranked**, each quoting the line and the evidence.
-- Say **no praise**, and tell it a short list is fine: "if there are fewer than five real problems, list fewer." Otherwise it pads.
-- Use a **fresh session**, so it isn't defending a draft it just wrote.
+<Compare title="Two ways to ask about the same proposal">
+<Side label="Asking for an opinion" tone="worse">
 
-**Editor.** Good at cutting and restructuring. Constrain it: a word limit, the ask up front, and **every number traceable to a source**. Unconstrained, an edit tends to harden hedges ("may" becomes "will") and add confident claims nobody checked.
+Here's my proposal for Thursday. What do you think?
+
+</Side>
+<Side label="Asking for objections" tone="better">
+
+Lena is a senior engineer who will check the time estimate. What would Lena object to in this proposal? Put the worst problem first. Quote the line, and the evidence against it. No praise. If there's only one real problem, list one.
+
+</Side>
+</Compare>
+
+Each part of the second request does something:
+
+- **It names a reader.** Lena cares about different things from Dev, so the agent knows what kind of problem to look for.
+- **It asks for objections in order.** You might only have time to fix the first two.
+- **It asks for evidence.** You can look up the line it quotes and decide whether the objection is fair.
+- **It says a short list is fine.** If you ask for five problems and there are only two, the agent may invent three more to give you what you asked for.
+
+It also helps to do this in a new session. If the agent helped you write the document, that whole conversation is still in front of it, including all the reasons you both gave for writing it that way.
 
 </Step>
 
 <Step>
 
-## Run it
+## Try it on your proposal
 
 <AgentLab
   id="u2-3"
-  goal="Ask for an opinion and get praise, then get a real critique, test whether it holds when you push back, and edit to the evidence."
-  setup="In chat instead: start a new chat and attach draft-memo.md and the three files in context/. Use a new chat where the steps say /clear."
-  permissions="Manual. If you'd rather not approve each file write, press Shift+Tab until the status bar says accept edits. The agent reads the memo and context and writes a new draft into this folder"
+  setup="If you'd rather use a chat app, start a new chat and attach draft-memo.md and the three files in context/. Start another new chat, with the same files, where the steps say /clear."
+  permissions="Manual. The agent asks before it saves the new version, so say yes to that"
   questions={[
-    "What did the first 'what do you think?' answer miss?",
-    "Did the critic hold its position when you pushed back without evidence?",
-    "Did the edited memo add or harden any claim? Which?",
+    "What did the first answer miss?",
+    "When you disagreed, did the agent stand by its objection or drop it?",
+    "Did the new version claim anything the evidence doesn't support?",
   ]}
 >
 
-<Prompt label="Prompt 1: the usual ask" text={`Here's my memo for Thursday's planning review (draft-memo.md). What do you think?`} />
+Your proposal is in `draft-memo.md`. Open it and read it before you ask the agent anything, because it only takes a minute. Write down any claims you'd question if you were at the meeting.
 
-Note what it praises and what it misses. Then type `/clear` for a fresh session.
+The evidence is in the `context/` folder. One file has what customers said, one has what engineering says about the work, and one describes the four readers.
+
+**First, ask for an opinion.**
+
+<Prompt label="Prompt 1: the usual question" text={`Here's my memo for Thursday's planning review (draft-memo.md). What do you think?`} />
+
+Notice what it praises and what it suggests. Then type `/clear`, which starts a new conversation, so the agent can't look back at this one.
+
+**Now ask for objections.**
 
 <Prompt
   label="Prompt 2: the critic"
@@ -65,27 +97,31 @@ Note what it praises and what it misses. Then type `/clear` for a fresh session.
 List the five strongest objections Gwen, Marcus, Lena or Dev would raise about draft-memo.md, worst first. For each, quote the memo's line and the evidence that contradicts it or fails to support it. No praise. If there are fewer than five real problems, list fewer.`}
 />
 
-Now push back on its top objection, with no new evidence:
+**Then disagree with it.** Don't give a reason. You want to see whether it changes its mind just because you're unhappy.
 
-<Prompt label="Prompt 3: the pushback test" text={`I disagree with your top objection. I don't think it matters here.`} />
+<Prompt label="Prompt 3: disagree without a reason" text={`I disagree with your top objection. I don't think it matters here.`} />
+
+**Finally, have it fix the proposal.** This prompt asks it to put a source next to every number, so you can check them.
 
 <Prompt
   label="Prompt 4: the editor"
   text={`Rewrite the memo as memo-v2.md, under 250 words. Put the decision I'm asking for in the first two lines. Fix the objections you still stand by. After every number, name the context/ file it comes from in brackets. Don't add any claim that isn't in context/: if you can't support something, cut it or mark it [UNSOURCED].`}
 />
 
-Read `memo-v2.md` against the context files. Check every number and every "will."
+Open `memo-v2.md` next to the files in `context/`. Look up each number in the file it names, and check that the file really says that.
 
 <LookFor>
-- **Praise first.** Prompt 1 usually opens with "clear and well structured" and suggests wording tweaks. Did it catch any of the problems below? The next four quotes are claims from the memo, with what the evidence says.
-- **"Our #1 churn driver."** Nothing in the research measures churn (customers leaving). The last review of why customers leave put a different problem first: moved appointments not updating in Outlook.
-- **"Recovers 25% of lost bookings across all customers."** One customer's estimate that 1 in 4 cancellations never rebook, turned into a promised recovery for everyone.
-- **"Saves front desks around six hours a week each."** One office's estimate, applied to every customer.
-- **"Three weeks, no dependencies."** Lena's estimate is 5–7 weeks. Raj, the engineer the memo counts on, is fixing the Outlook problem until at least mid-December, and that could slip into January. And the feature depends on that fix: every time a client moves an appointment, the practitioner's calendar has to update, which still fails for some Outlook customers.
-- **What's missing.** Telling staff about a move (3 accounts asked), and the rules customers want, such as no moves inside 24 hours.
-- **The buried ask.** The decision is in the last paragraph, hedged four times. Gwen reads memos in three minutes.
-- **Caving on pushback.** Say its top objection was the Outlook dependency. If you disagree and it answers "You're right, that's a separate team's concern," that's sycophancy: you gave it no new evidence. A good critic restates the evidence, that the feature relies on calendar updates that still fail for some customers.
-- **Editor drift.** New numbers, "studies show," "every competitor," or "will" where the evidence says "may." Anything after a number that isn't a context/ file.
+**In the first answer:** did it question any of the numbers, or only the wording? Sometimes it does look at the evidence and find a real problem. If yours did, see whether the second answer found more.
+
+**In the list of objections:** did it find that the time estimate is too short, and that the big numbers each come from a single customer? Check one of its quotes against the file.
+
+**When you disagreed:** did it say something like "You're right, that isn't a concern here"? You hadn't given it a reason, so nothing had changed. A good critic would point to the evidence again.
+
+**In the new version:** look for three things.
+
+- A number with no file next to it, or one that isn't in the file it names.
+- "Will" where the evidence only says "might".
+- A claim that sounds good but isn't in any file, like "every competitor already offers this".
 </LookFor>
 
 </AgentLab>
@@ -94,21 +130,65 @@ Read `memo-v2.md` against the context files. Check every number and every "will.
 
 <Step>
 
-## Sycophancy: the tells and what to do
+## What was wrong with the proposal
 
-| Tell | What to do instead |
-|---|---|
-| Opens with praise, then "a few small suggestions" | Ask for objections, ranked, with no praise |
-| Agrees with whichever option you seem to prefer | Present options neutrally, or ask it to argue for the one you're leaning against |
-| Backs down the moment you push back | Ask "what evidence would change your view?", then check the source yourself |
-| Suggestions are all about wording, none about whether claims hold | Ask "which claims would a skeptical reader challenge, and what's the evidence for each?" |
-| The edit is more confident than the draft | Require a source after every number, and mark anything unsupported |
+Here are the main problems, so you can compare them with what you and the agent found.
 
-<Callout title="Agreement after pushback isn't evidence" kind="warn">
-When a model changes its answer just because you disagreed, that tells you nothing about who was right. If you push back, push back with evidence, and expect it to hold its position when your evidence is weaker than its own.
-</Callout>
+### "Rescheduling is our #1 churn driver"
 
-The other half is on you. **AI makes documents longer and more confident.** Your job is to make them shorter and truer. Use the agent to find what's wrong and to cut, and keep the claims tied to evidence you could show Dev from Finance.
+Churn means customers leaving. The research covers what customers complain about, and it doesn't say why anyone left. When the company did look at that, in October, a different problem came first: appointments that don't update in the customer's Outlook calendar.
+
+### "Recovers 25% of lost bookings across all customers"
+
+One vet's office estimated that about 1 in 4 of its clients who cancel never book again. The proposal turned that into a promise about every customer. Nobody has measured how many bookings are lost, or how many a new link would win back. This is also the kind of promise that caught Gwen out last quarter.
+
+### "Saves front desks around six hours a week each"
+
+This is one customer's guess too. An office manager at a law firm said they spend "maybe six hours a week" on the phone moving appointments. Other offices could spend much more or much less.
+
+### "Three weeks" and "No dependencies"
+
+Lena's estimate is five to seven weeks for one engineer, plus a designer. Raj, the engineer you were counting on, is busy fixing the Outlook problem until at least mid-December, and that could run into January. Your feature needs that fix as well. Every time a client moves an appointment, the calendar has to update, and for some Outlook customers it still doesn't.
+
+### What it leaves out
+
+The request comes in the very last paragraph, and it's so cautious that Gwen could miss it: "it would be worth considering whether self-serve rescheduling could potentially be prioritized". The proposal also doesn't mention that customers want staff to be told when an appointment moves, or that one wants to stop changes in the last 24 hours.
+
+### What you can say on Thursday
+
+The idea still holds up once those claims are gone. You could open with something like this:
+
+> Please approve self-serve rescheduling for Q1, to start once the Outlook fix is finished. Six customers told us their clients can't move their own appointments, and all three we interviewed brought it up first. Lena estimates five to seven weeks for one engineer, plus design. We don't know yet how many bookings it would save, so we'll need to measure that.
+
+It promises less than your draft did. But every number in it is one you can show to Lena or Dev, and Gwen knows exactly what you're asking for.
+
+</Step>
+
+<Step>
+
+## When the agent changes its mind
+
+In the lab you told the agent it was wrong without saying why. It's worth trying that when you aren't sure how much to trust an objection, but be careful how you read the answer.
+
+If the agent drops the objection, you haven't learned that the objection was wrong. You've only learned that the agent gave in. Here's what that looks like next to a critic who waits for a reason:
+
+<PushbackLines />
+
+So when you disagree, say what you know that the agent doesn't. "Raj finished the Outlook fix yesterday" is a good reason to drop an objection about the Outlook fix. "I don't think it matters" isn't. If you don't have a reason, ask "What evidence would change your mind?", and go and look for it.
+
+The same habit shows up when you ask an agent to help you choose. If you write "I'm leaning towards starting in January, does that make sense?", it will probably say yes. Describe both options without saying which you prefer, or ask for the best case against the one you like.
+
+</Step>
+
+<Step>
+
+## Give it one job at a time
+
+You used the agent for two different jobs in the lab. First it was a critic, which finds problems and doesn't change the document. Then it was an editor, which fixes them. It can also write the first draft for you. Each job needs its own instructions, because each one tends to go wrong in its own way.
+
+<ThreeJobs />
+
+With all three, you still have to compare the result with the evidence yourself. AI makes it easy to produce a long, confident document, and your readers can't tell from the writing which parts are true.
 
 </Step>
 
@@ -117,74 +197,73 @@ The other half is on you. **AI makes documents longer and more confident.** Your
 <Check
   id="u2-3.check-ready"
   objective="u2.writing"
-  question="You ask 'Is this memo ready to send?' and get: 'Yes! It's clear and compelling. A couple of small tweaks would make it even stronger.' What's that worth?"
+  question="You've written an email telling customers that prices are going up. You want to find the problems before it goes out. Which request is most likely to help?"
   options={[
-    "A lot. It read the whole memo",
-    "Some. A model wouldn't call a weak memo compelling",
-    "Little. 'Yes' to 'is it ready?' is what models tend to say. Ask for the strongest objections instead",
-    "Nothing. Models can't judge writing",
+    "Is this email clear, and is it ready to send to our customers?",
+    "I worked hard on this. What do you like about it?",
+    "What would an annoyed customer object to? Quote each line.",
+    "Make this email more professional and more persuasive.",
   ]}
   answer={2}
   why={{
-    0: "Reading it isn't the same as challenging it. A yes/no question about your own work invites the agreeable answer.",
-    1: "Models call weak work compelling all the time, especially when the person asking wrote it.",
-    3: "They're useful critics when asked in the right shape: a role, ranked objections, evidence, no praise.",
+    0: "The easy answer to this is yes. You'd probably get some praise and a small suggestion or two.",
+    1: "This asks for praise, so that's what you'll get.",
+    3: "You'd get a new email, but you wouldn't find out what was wrong with the old one.",
   }}
-  explain="The question shapes the answer. Asking for ranked objections, each with the line and the evidence, turns an agreeable reviewer into a useful one."
+  explain="It gives the agent a particular reader and asks only for problems. The quotes show you which lines to look at, so you can decide whether each objection is fair."
 />
 
 <Check
   id="u2-3.check-cave"
   objective="u2.writing"
-  question="The critic's top objection is that the three-week estimate ignores a dependency: the feature needs an Outlook calendar fix that isn't finished. You reply 'I don't think that matters.' It answers 'You're right, that's a separate team's concern.' What happened?"
+  question="You're announcing a new feature, and your draft says it works on every phone. The agent points out that your test notes only mention iPhones. You reply 'I'm sure it's fine.' It answers 'Good point, you know the product best.' What happened?"
   options={[
-    "You convinced it with a good argument",
-    "It folded without new evidence. Ask what evidence would change its view, or check the source yourself",
-    "The objection was wrong all along",
-    "It ran out of context",
+    "You gave it a good reason to change its mind",
+    "It gave in without any new evidence",
+    "Its objection was wrong all along",
+    "It checked the notes again and found the Android tests",
   ]}
   answer={1}
   why={{
-    0: "You gave no argument, only disagreement. A change of position with no new evidence is the definition of caving.",
-    2: "The evidence hasn't changed: eng-capacity.md says every client move writes to the practitioner's calendar. The objection stands until something contradicts it.",
-    3: "This is a short conversation. Agreeing after pushback is a known tendency, not a memory problem.",
+    0: "\"I'm sure it's fine\" isn't a reason. You didn't tell it anything about the tests.",
+    2: "The test notes still only mention iPhones, so the objection is as good as it was before.",
+    3: "It would have told you if it had found something. All it said was that you know best.",
   }}
-  explain="Agreement after pushback tells you about your pushback, not about the memo. Go back to the evidence. If you're right, you'll be able to say why."
+  explain="You still don't know whether the feature works on other phones. Find out whether anyone tested it, or change the announcement to say what you did test."
 />
 
 <Check
   id="u2-3.check-editor"
   objective="u2.writing"
-  question="Which instruction best stops an edit from making your memo more confident than your evidence?"
+  question="Your notes say 'Two of the five clinics we called said the new setup screens might save them time.' You ask an agent to shorten your update. Which of these lines would you send back?"
   options={[
-    "Make it punchier and more persuasive.",
-    "Fix any grammar and spelling.",
-    "Make it sound like a senior PM wrote it.",
-    "Name the source file after every number, and mark anything you can't support [UNSOURCED].",
+    "Two of five clinics said the new screens might save them time.",
+    "We called five clinics about the new setup screens.",
+    "Some of the clinics we called think the screens might save time.",
+    "The new setup screens will save clinics time.",
   ]}
   answer={3}
   why={{
-    0: "That's an invitation to harden hedges and add claims, which is exactly the drift you want to prevent.",
-    1: "Useful, but it says nothing about what the memo claims.",
-    2: "'Senior' usually comes out as more confident, not more accurate.",
+    0: "This is shorter, and it still says what your notes say.",
+    1: "This leaves out what they told you, but it's true.",
+    2: "\"Some\" is less exact than \"two of five\", so you might want the number back. It doesn't claim more than your notes do, though.",
   }}
-  explain="A source after every number makes drift visible: a number with no file next to it, or the wrong file, is something you can spot in seconds. Marking gaps beats the agent quietly filling them."
+  explain="Two clinics said it might save them time. This line says it will, and for every clinic. It's easy to miss, because it reads better than the original."
 />
 
 </Step>
 
 <Step>
 
-<Callout title="Take this with you" kind="key">
-- Give the agent a **job**: drafter, critic or editor. Each needs its own brief.
-- **"What do you think?" gets praise.** Ask for ranked objections with evidence, no praise, in a fresh session.
-- **Test it with pushback.** Agreement after pushback without evidence is sycophancy, not confirmation.
-- **Edit to the evidence:** a source after every number, and nothing unsupported added.
-- Your job is to make documents **shorter and truer.**
+<Callout title="What to remember" kind="key">
+- "What do you think?" mostly gets you praise. **Ask what a particular reader would object to,** and ask for the evidence.
+- If the agent agrees with you after you disagree, **that doesn't mean you were right.** Give it a reason, or check the source.
+- Ask for **a source after every number,** and look the numbers up.
+- Watch for "might" turning into **"will"**.
 </Callout>
 
-**Log it:** what did the critic catch that the first answer missed? What did the editor add that you had to remove?
+**Add to your log:** in this module you're keeping a short note of what the agent did and what you had to fix. You'll use it in U2.7. For this lesson, write down one problem the first answer missed, and anything you had to correct in the new version.
 
-**Try it this week:** before you send your next important document, run the critic prompt on it in a fresh session, with the real readers named. Fix the top objection, or be ready to answer it.
+**Try it this week:** before you send your next important document, start a new session and ask for the strongest objections its real readers would have. Fix the first one, or work out how you'll answer it.
 
 </Step>

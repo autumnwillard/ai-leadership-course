@@ -1,0 +1,76 @@
+/* Figures for P1 and P2. */
+.hz-p12-art { display: block; width: 100%; height: auto; }
+.hz-p12-sheet { fill: var(--hull); stroke: var(--t); stroke-width: 1.5; }
+.hz-p12-fill { fill: var(--t); fill-opacity: 0.16; stroke: var(--t); stroke-width: 1.5; }
+.hz-p12-haze { fill: var(--t); fill-opacity: 0.09; stroke: none; }
+.hz-p12-num { fill: var(--t); font-family: var(--font-display); font-weight: 700; font-size: 20px; }
+
+/* P1.3: two questions, two tracks. */
+.hz-p12-tracks { display: grid; gap: 1.5rem; }
+.hz-p12-tracks h4 { margin-bottom: 0.5rem; font-weight: 700; color: var(--fg); }
+.hz-p12-track { display: grid; grid-template-columns: minmax(0, 1fr) 3.5rem minmax(0, 1fr); align-items: stretch; }
+.hz-p12-track small, .hz-p12-panel small { display: block; font-size: 0.875rem; color: var(--dim); }
+.hz-p12-link { position: relative; align-self: center; height: 12px; margin: 0 2px; }
+.hz-p12-link::before { content: ""; position: absolute; left: 0; right: 7px; top: 5px; border-top: 2px solid var(--t); }
+.hz-p12-link.is-same::before { border-top-style: dashed; }
+.hz-p12-link::after { content: ""; position: absolute; right: 0; top: 1px; border: 5px solid transparent; border-left: 8px solid var(--t); border-right: 0; }
+
+/* P2.1: the map of eight processes. */
+.hz-p12-map { display: grid; grid-template-columns: 1.75rem minmax(0, 0.7fr) minmax(0, 1.3fr); grid-template-rows: auto auto auto; gap: 0.625rem; }
+.hz-p12-map .is-y { grid-area: 1 / 1 / 3 / 2; writing-mode: vertical-rl; transform: rotate(180deg); display: flex; justify-content: space-between; border-right: 0; }
+.hz-p12-map .is-x { grid-area: 3 / 2 / 4 / 4; display: flex; justify-content: space-between; gap: 1rem; }
+.hz-p12-map .is-x, .hz-p12-map .is-y { font-size: 0.875rem; color: var(--dim); }
+.hz-p12-map .is-person { grid-area: 1 / 2 / 3 / 3; }
+.hz-p12-map .is-draft { grid-area: 1 / 3; }
+.hz-p12-map .is-does { grid-area: 2 / 3; }
+.hz-p12-map .hz-card { padding: 0.875rem; }
+.hz-p12-map ul { display: grid; gap: 0.375rem; margin-top: 0.625rem; }
+.hz-p12-map li { display: grid; grid-template-columns: 0.625rem minmax(0, 1fr); gap: 0.5rem; align-items: baseline; }
+.hz-p12-map li::before { content: ""; width: 0.5rem; height: 0.5rem; border: 1.5px solid var(--t); transform: rotate(45deg); }
+.hz-p12-map li.is-first::before { background: var(--t); box-shadow: 0 0 8px var(--t); }
+.hz-p12-map li.is-first { font-weight: 700; }
+
+/* P2.2: fifty echoes, two people. */
+.hz-p12-panel { min-width: 0; }
+.hz-p12-panel p { margin-top: 0.5rem; }
+.hz-p12-panel b { display: block; color: var(--t); }
+
+/* P2.3: 24 results, three of which matter. */
+.hz-p12-score { display: grid; gap: 1.25rem; }
+@media (min-width: 40rem) { .hz-p12-score { grid-template-columns: 15rem minmax(0, 1fr); align-items: center; } }
+.hz-p12-cells { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.375rem; max-width: 15rem; }
+.hz-p12-cells i { display: grid; place-items: center; aspect-ratio: 1; border: 1px solid color-mix(in srgb, var(--t) 55%, transparent); font-style: normal; font-weight: 700; color: var(--t); }
+.hz-p12-cells i[data-tone="red"] { border: 2px solid var(--t); box-shadow: 0 0 12px -1px var(--tg), inset 0 0 12px -4px var(--tg); }
+.hz-p12-misses { display: grid; gap: 0.75rem; }
+.hz-p12-misses li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0.625rem; }
+.hz-p12-misses i { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 1.5px solid var(--t); font-style: normal; font-weight: 700; color: var(--t); }
+
+/* P2.4: the sampling toy. */
+.smp { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.375rem; max-width: 22rem; margin-top: 1rem; }
+@media (min-width: 40rem) { .smp { grid-template-columns: repeat(13, minmax(0, 1fr)); max-width: none; } }
+.smp i, .smp-key i { position: relative; display: grid; place-items: center; height: 2.375rem; border: 1px solid var(--line); font-style: normal; font-weight: 700; color: var(--dim); }
+.smp i.is-read, .smp-key i.is-read { border: 2px solid var(--cyan); color: var(--cyan); background: var(--sel-fill); }
+.smp i.is-found, .smp-key i.is-found { border: 2px solid var(--teal); background: var(--teal); color: var(--on-cyan); }
+.smp i.is-lost, .smp-key i.is-lost { border: 2px dashed var(--red); color: var(--red); }
+.smp-key { display: flex; flex-wrap: wrap; gap: 0.5rem 1.125rem; margin-top: 0.75rem; font-size: 0.875rem; color: var(--dim); }
+.smp-key span { display: flex; align-items: center; gap: 0.5rem; }
+.smp-key i { width: 1.5rem; height: 1.5rem; font-size: 0.875rem; }
+.smp-log { display: grid; gap: 0.625rem; margin-top: 1rem; }
+.smp-log > div { display: grid; gap: 0.25rem 1rem; }
+@media (min-width: 40rem) { .smp-log > div { grid-template-columns: 1fr 1fr; align-items: center; } }
+.smp-log ol { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0.25rem; }
+.smp-log li { display: grid; place-items: center; height: 1.5rem; border: 1px solid var(--line); font-size: 0.875rem; font-weight: 700; }
+.smp-log li.is-found { background: var(--teal); color: var(--on-cyan); }
+.smp-log li.is-lost { border: 1px dashed var(--red); color: var(--red); }
+
+@media (max-width: 40rem) {
+  .hz-p12-track { grid-template-columns: minmax(0, 1fr); }
+  .hz-p12-link { justify-self: start; width: 12px; height: 1.875rem; margin: 2px 0 2px 1.25rem; }
+  .hz-p12-link::before { left: 5px; right: auto; top: 0; bottom: 7px; border-top: 0; border-left: 2px solid var(--t); }
+  .hz-p12-link.is-same::before { border-left-style: dashed; }
+  .hz-p12-link::after { right: auto; left: 1px; top: auto; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--t); border-bottom: 0; }
+  .hz-p12-map { grid-template-columns: 1.25rem minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 0.5rem; }
+  .hz-p12-map .hz-card { padding: 0.625rem; }
+  .hz-p12-map .is-person li { display: block; }
+  .hz-p12-map .is-person li::before { content: none; }
+}

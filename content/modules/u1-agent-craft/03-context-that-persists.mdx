@@ -1,12 +1,14 @@
 <Step>
 
-## The situation
+## Stop repeating yourself
 
-Your agent is like a brilliant new hire with one odd problem: every morning, they've forgotten everything you told them the day before.
+Say you're running a project at Larkspur, a made-up company that sells a scheduling app. Some customers' bookings never show up in their Outlook calendars, and your team is fixing that. Every Friday you post an update so that everyone at the company knows how the fix is going. An agent writes the first draft from the team's notes.
 
-You'd cope. You'd leave them notes. The trick is working out which notes to leave, and where.
+And every Friday you correct the same things. It starts with small talk when people want to know if the fix is on track. It says something will happen "next Friday", and nobody is sure which Friday that is. It also names the customers who are having trouble. That's the serious one, because people from outside the company can read these updates too.
 
-Try it with an agent that writes for your software team. A bug fix is under way, and you need two weekly status updates on it, then the release notes (the announcement of what's new) once it ships.
+You corrected all of this last week, so why is it doing it again? Because each time you start a new session, the agent starts fresh. It can't see what you told it last Friday. Imagine a brilliant new hire who forgets everything overnight. You'd leave them notes.
+
+Try that here. You have five notes to give the agent and three jobs for it to do: two Friday updates, and then the release notes, which tell customers what changed once the fix is out.
 
 <NotesToy />
 
@@ -14,47 +16,69 @@ Try it with an agent that writes for your software team. A bug fix is under way,
 
 <Step>
 
-## What just happened
+## Where to put each note
 
-There are three ways to tell a forgetful new hire something.
+In the exercise, each note worked best in one of three places. Here's what they are in real life.
 
-**Tell them today.** That's an ordinary prompt. It works now, and it's gone tomorrow. Perfect for thanking Raj once, and hopeless for a rule that matters every week.
+**Say it in your message.** If you want to thank Raj this week, just type it. The agent will have forgotten by the next session, and that's what you want, because you don't want to thank Raj every Friday.
 
-**Leave a note they read every morning.** That's **`CLAUDE.md`**, a plain text file you keep in your project folder. Claude Code reads it at the start of every session, before you type anything. Some other AI tools look for a file called **`AGENTS.md`**, which does the same job.
+**Put it in `CLAUDE.md`.** This is a plain text file that you keep in your project folder. Claude Code [reads it at the start of every session](https://code.claude.com/docs/en/memory), so it's a good place for "never name customers", which is true for updates and for release notes. Some other AI tools use a file called `AGENTS.md` for the same thing.
 
-**Write a how-to they look up when they need it.** That's a **skill**: written steps for one kind of job. The agent opens it only when that job comes up, so it isn't rereading 20 publishing steps every time you want a status update. You'll make one in U2.5.
+**Make it a skill.** A <Term id="skill">skill</Term> is a set of written steps for one kind of job. The agent opens it when that job comes up. The 20 steps for publishing release notes belong here, because the agent doesn't need to read them when it's writing a Friday update. You'll make a skill of your own in U2.5.
 
-Of course, unlike a real new hire, an agent won't pick up your habits by watching you. If a rule should stick, somebody has to write it down.
+When you have a new note and you're not sure where it goes, ask these questions in order:
+
+<DecisionFlow
+  title="Where does this instruction go?"
+  steps={[
+    {
+      ask: "Do you only need to say it once?",
+      hint: "“Thank Raj in this week's update.”",
+      yes: { title: "Just say it", text: "Type it in your message. The agent won't remember it next time, and that's fine.", icon: "speech", tone: "azure" },
+    },
+    {
+      ask: "Should it always apply when you work on this project?",
+      hint: "“Never name customers.”",
+      yes: { title: "CLAUDE.md", text: "The agent reads it at the start of every session.", icon: "note", tone: "cyan" },
+    },
+    {
+      ask: "Is it how to do one kind of job that you'll repeat?",
+      hint: "“The steps for publishing release notes.”",
+      yes: { title: "Make it a skill", text: "The agent opens it when that job comes up.", icon: "book", tone: "teal" },
+    },
+  ]}
+  otherwise={{ title: "Leave it out", text: "The more notes there are, the easier it is to miss an important one.", icon: "cross", tone: "amber" }}
+/>
+
+Of course, unlike a new hire, the agent won't learn how you like things by working next to you. If you want it to do something every time, write it down.
 
 </Step>
 
 <Step>
 
-## Now do it for real
+## Try it with a real agent
 
-You're working on a bug at Larkspur, the course's made-up scheduling company: some bookings never reach people's Outlook calendars. Every Friday an agent drafts your status update on the fix, and every Friday you type the same corrections. Marcus, the engineering manager, wants the status first. Then the failure *rate*, meaning the share of bookings that didn't make it to Outlook. And no customer names, because contractors read the channel.
+Now you'll do the same thing in Claude Code. You'll write one update and correct it by hand, see what a new session does without those corrections, and then put them in `CLAUDE.md` and compare.
 
 <AgentLab
   id="u1-3"
-  goal="Write the same weekly update with and without your rules in CLAUDE.md, and compare."
-  permissions="Manual. If you'd rather not approve each file write, press Shift+Tab until the status bar says accept edits. The agent reads notes and writes updates into this folder"
   questions={[
-    "Which rules did the fresh session forget in round 2?",
+    "Which of your corrections did the new session miss in part 2?",
     "Which line did you leave out of CLAUDE.md, and why?",
-    "What changed between the before and after updates for week 45?",
+    "How did the second week's update change once the rules were in CLAUDE.md?",
   ]}
 >
 
-The lab folder holds the team's notes and numbers for two weeks, in `week-44/` and `week-45/`. Those are weeks of the year: late October and early November.
+Paste the setup command above into your terminal. It opens Claude Code in a practice folder with two weeks of notes and numbers from the Outlook project. If you haven't installed it yet, U1.1 shows you how. They're in `week-44/` and `week-45/`, named after the weeks of the year: the last week of October and the first week of November. The agent will ask before it saves each file, so say yes.
 
-**Round 1: correct by hand.**
+**Part 1: correct it by hand.** Ask for the first week's update.
 
 <Prompt
   label="Prompt 1"
   text={`Write this week's status update for the Outlook sync project from the files in week-44/. Save it as update-w44.md.`}
 />
 
-Read it, then send your corrections. These are the rules Marcus always wants:
+Read it, then send these corrections. They're what Marcus, the engineering manager, wants to see in every update, plus a thank-you that's only for this week.
 
 <Prompt
   label="Prompt 2: your corrections"
@@ -67,33 +91,33 @@ Read it, then send your corrections. These are the rules Marcus always wants:
 Also, this week only: thank Raj for getting the fix into review early.`}
 />
 
-**Round 2: a new session.** Type `/clear`, then:
+**Part 2: start a new session.** Type `/clear`, which starts a new conversation. Then ask for the second week's update.
 
 <Prompt
   label="Prompt 3"
   text={`Write this week's status update for the Outlook sync project from the files in week-45/. Save it as update-w45-before.md.`}
 />
 
-Note which rules it forgot. Don't correct it.
+Write down which of the corrections it missed. Don't fix them.
 
-**Round 3: write the rules down once.** Open `CLAUDE.md` in this folder and replace the placeholder under "House rules for status updates" with your rules, one line each. Edit it yourself or ask the agent to. Either way, decide which lines belong there and which don't. Then type `/exit`, run `claude --permission-mode manual` in the same folder so it loads the new rules, and paste:
+**Part 3: write the rules down.** Open `CLAUDE.md` in your copy of the practice folder, or ask the agent to edit it for you. Under "House rules for status updates", replace the placeholder with your rules, one on each line. Not everything you typed in part 1 belongs there, so decide what to leave out.
+
+Then type `/exit`, and run `claude --permission-mode manual` in the same folder. That starts a session that has read your new rules. Ask for the second week's update again:
 
 <Prompt
   label="Prompt 4: in a new session"
   text={`Write this week's status update for the Outlook sync project from the files in week-45/. Save it as update-w45-after.md.`}
 />
 
-Optional: run `/context` and confirm `CLAUDE.md` is listed among the memory files it loaded.
+Now open `update-w45-before.md` and `update-w45-after.md` and compare them. If the rules don't seem to have worked, type `/context` and check that `CLAUDE.md` is on the list of files it loaded.
 
 <LookFor>
-- **Rate vs. raw count.** Failures rose from 1,240 to 1,410, but Larkspur also tried to sync far more bookings, so the failure rate fell from about 2.1% to 1.6%. Things got better. Without rule 2 (report the rate), an update usually says failures are up. A Slack message in the folder from Theo, who works on data, nudges it that way too.
-- **Customer names.** The week 45 notes mention two customers, Brightpath and Northwind, by name. Were they in the "before" update? The "after"?
-- **Relative dates.** "Due next Friday" in Friday's standup means Fri Nov 13.
-- **The one-off line.** Thanking Raj was for one week only, so it belongs in that week's prompt, not in `CLAUDE.md`. If you asked the agent to add "these rules," check whether it copied that line in.
-- **Round 2 already following rules?** Claude Code can save notes for itself as it works, a feature called auto memory. It may have saved your corrections. If the session mentions a recalled or saved memory, that's why. `/memory` shows what's there.
+- **Did it say things got better or worse?** They got better. In week 44, Larkspur tried to send 58,000 changes to customers' calendars and 1,240 of them failed, which is about 2.1%. In week 45 it tried 88,000 and 1,410 failed, which is about 1.6%. So there were more failures, but only because there were far more tries. One of the Slack messages in the folder just says that failures went up. If your update repeats that without the rate, people will think the problem is getting worse.
+- **Did it name customers?** The second week's notes mention Brightpath and Northwind. See if either name is in your "before" update, and whether it's gone from the "after" one.
+- **Did it use real dates?** Friday's notes say something is "due next Friday". That's Friday, November 13.
+- **Did the thank-you to Raj end up in `CLAUDE.md`?** It was only for the first week, so it doesn't belong there. If you asked the agent to add the rules for you, check that it left this one out.
+- **Did part 2 follow some rules already?** That can happen. Claude Code can also [save notes for itself](https://code.claude.com/docs/en/memory) when you correct it, which is called auto memory. Type `/memory` to see what it saved.
 </LookFor>
-
-To run the lab again, use the **Start over** command under Setup. It replaces your copy, including `CLAUDE.md`, with a fresh one.
 
 </AgentLab>
 
@@ -101,75 +125,82 @@ To run the lab again, use the **Start over** command under Setup. It replaces yo
 
 <Step>
 
-## Keep the note short
+## Keep the file short
 
-If the morning note runs to ten pages, the important line gets lost. The same goes for `CLAUDE.md`: the agent reads all of it every time, whether today's job needs it or not. So:
+It's tempting to put everything in `CLAUDE.md`. But the agent reads the whole file every time, whatever the job is, and [Anthropic says](https://code.claude.com/docs/en/memory) it follows a long file less well. They suggest keeping it under 200 lines. A few habits help with that:
 
-- **Add a line when you've corrected the same thing twice.**
-- **Make it checkable.** "Report the failure rate next to last week's" works. "Be accurate" doesn't.
-- **Leave out what it can look up itself,** such as which folders exist.
-- **Stay under about 200 lines.** Anthropic suggests the same limit.
+- **Wait until you've corrected something twice.** The first time might be a one-off.
+- **Write rules you could check.** You can look at an update and see whether it "reports the failure rate next to last week's". You can't do that with "be accurate".
+- **Leave out what the agent can see for itself,** such as which files are in the folder.
 
-Where you save the file decides who gets the note:
+You can also choose who the rules are for by where you save the file:
 
-| File | Who it's for |
+| File | Who gets the rules |
 |---|---|
-| `CLAUDE.md` in the project folder | Everyone on the project, if you share it through git (the tool teams use to share and track files) |
-| `CLAUDE.local.md` in the project folder | You, on this project |
-| `~/.claude/CLAUDE.md` | You, on every project |
+| `CLAUDE.md` in the project folder | Everyone who works on the project, once you share the file with them |
+| `CLAUDE.local.md` in the project folder | Only you, on this project |
+| `~/.claude/CLAUDE.md` | Only you, on every project (`~` means your home folder) |
 
-One more thing. A note is still only a note: the agent almost always follows it, and now and then it doesn't. For a rule that must never be broken, you need something that blocks the action, like a locked door instead of a sign. That's called a hook, and it's in U3.3.
+Teams usually share the first one through git, which is the tool engineers use to share files and keep track of changes.
+
+<Callout title="A rule in CLAUDE.md can still be missed" kind="note">
+The agent will usually follow what's in the file, but nothing forces it to. For most rules that's fine, because you'll read the update before you post it and can fix a vague date. If something must never happen, you need a step that can stop it. In Claude Code that's called a <Term id="hooks">hook</Term>: a check that runs automatically and can block what the agent is about to do. You'll learn about those in U3.3.
+</Callout>
 
 </Step>
 
 <Step>
 
 <Check
-  id="u1-3.check-ignored"
+  id="u1-3.check-hiring"
   objective="u1.context"
-  question="Your CLAUDE.md says to never name customers in status updates. On one run, the agent named one anyway, and the update was about to go to partners. What's the best response?"
+  question="You're hiring, and you use an agent for all of it: job ads, interview questions and emails to applicants. It's in one project folder. Which of these belongs in that folder's CLAUDE.md?"
   options={[
-    "Rewrite the line in capitals with IMPORTANT in front.",
-    "Keep the line, and add an enforced check before anything is posted, because CLAUDE.md is guidance, not a guarantee.",
-    "Delete CLAUDE.md. It obviously doesn't work.",
-    "Paste the rule into every prompt as well as CLAUDE.md.",
+    "Tuesday's interview has moved to 3:00, so tell the applicant.",
+    "Never write down an applicant's age or home address.",
+    "The 12 steps for setting up an interview day, from booking the room to sending the thank-you email.",
+    "Always be professional, and make sure everything is well written.",
   ]}
   answer={1}
   why={{
-    0: "Current models follow plainly worded lines. Piling on emphasis tends to make them over-apply the rule elsewhere, and it still isn't a guarantee.",
-    2: "It worked on most runs and saved you repeating yourself. The failure tells you this rule needs enforcement, not that the file is useless.",
-    3: "That's back to repeating yourself, and it's still a request the model can miss.",
+    0: "You only need this once, so say it in your message. Next week it would be out of date.",
+    2: "The agent only needs these when it's setting up an interview day. Make them a skill, so it doesn't read all 12 when it's writing a job ad.",
+    3: "It does apply every time, but it's too vague to help. You couldn't look at an email and say for certain whether the agent had followed it.",
   }}
-  explain="CLAUDE.md is context the model weighs. It's very reliable, but not certain. For a rule with zero exceptions, add something enforced: a hook, a permission rule or a human review step. Hooks are U3.3."
+  explain="It applies to every job in the folder, and it's clear enough that you can look at what the agent wrote and see whether it followed the rule."
 />
 
 <Check
-  id="u1-3.check-where"
+  id="u1-3.check-shared"
   objective="u1.context"
-  question="A teammate who also writes the weekly update wants your rules. Where should they live?"
+  question="You and a teammate both write help articles for customers, each with your own agent. You work in the same project folder, which your team shares through git. Where should you keep your writing rules so that both agents follow them?"
   options={[
-    "In CLAUDE.md in the team's shared project folder",
-    "In your ~/.claude/CLAUDE.md",
-    "In CLAUDE.local.md in the project",
-    "In a Slack message pinned to the channel",
+    "In CLAUDE.md in the shared project folder",
+    "In ~/.claude/CLAUDE.md on your computer",
+    "In CLAUDE.local.md in the project folder",
+    "In a Slack message pinned to the team's channel",
   ]}
   answer={0}
   why={{
-    1: "Your user-level file applies to all your projects, but only on your machine. Your teammate never sees it.",
-    2: "CLAUDE.local.md is for personal, per-project notes and is kept out of git, so it isn't shared.",
-    3: "People might read a pinned message. The agent won't, unless someone pastes it in every time.",
+    1: "That file is only on your computer, so your teammate's agent never sees it.",
+    2: "That one is for your own notes on a project. It isn't meant to be shared with the team.",
+    3: "Your teammate might read it, but their agent won't unless they paste it in every time.",
   }}
-  explain="When CLAUDE.md is saved with the shared project files, everyone who runs an agent there gets the same rules, and changes to them can be reviewed like any other change."
+  explain="When the file is shared along with the rest of the project, everyone's agent reads the same rules. If somebody changes a rule, the whole team gets the change."
 />
 
 </Step>
 
 <Step>
 
-<Callout title="Take this with you" kind="key">
-Say it once for today. Put it in `CLAUDE.md` for every day. Make it a skill for one kind of job.
+<Callout title="What to remember" kind="key">
+- An agent **starts fresh** in every new session, so your corrections don't carry over unless they're written down.
+- If you only need it once, **say it in your message**.
+- If it should always apply, put it in **`CLAUDE.md`**.
+- If it's how to do one kind of job, make it a **skill**.
+- If it must never go wrong, **add a check that can stop it**.
 </Callout>
 
-**Try it this week:** the next time you type a correction you've typed before, stop and put it in `CLAUDE.md` instead.
+**Try it this week:** when you catch yourself typing a correction for the second time, add it to `CLAUDE.md`. Then start a new session and see if the agent follows it.
 
 </Step>

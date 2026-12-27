@@ -49,6 +49,18 @@ for (const width of [1280, 390]) {
       await finish(page, `notes-${width}`);
     });
 
+    test("trigger: the right four lines open the skill only for follow-ups", async ({ page }) => {
+      await page.goto("/m/u2-your-work-with-agents/06-make-a-skill-good");
+      const t = toy(page, "When does the agent open the skill?");
+      await expect(t.getByText("Opened by mistake")).toHaveCount(2);
+      for (const name of [/Helps with meetings/, /Writes the follow-up/, /asks for the action items/, /a recap/, /Not for agendas/]) {
+        await t.getByRole("checkbox", { name }).focus();
+        await page.keyboard.press("Space");
+      }
+      await expect(t.getByRole("status")).toContainText("You did it.");
+      await finish(page, `trigger-${width}`);
+    });
+
     test("trust: each job has its own best setting", async ({ page }) => {
       await page.goto("/m/u3-scaling-yourself/01-the-trust-ladder");
       const t = toy(page, "Fifty runs");

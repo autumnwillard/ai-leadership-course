@@ -5,6 +5,7 @@ import {
   getCourse,
   getModule,
   getQuiz,
+  isLessonWritten,
   lessonKey,
   type ModuleMeta,
 } from "@/lib/content";
@@ -51,7 +52,7 @@ type Row = { status?: Status; current: boolean };
 
 /**
  * Each lesson's status, plus the current lesson: the one in progress opened last, else the
- * first unfinished one. Nothing is current once the module is done. Without progress (the
+ * first unfinished one that is written. Nothing is current once those are done. Without progress (the
  * streaming fallback) rows carry no status.
  */
 function moduleRows(m: ModuleMeta, progress?: Progress): Row[] {
@@ -59,7 +60,9 @@ function moduleRows(m: ModuleMeta, progress?: Progress): Row[] {
   const status = (slug: string): Status =>
     progress[lessonKey(m.id, slug)]?.status ?? "not-started";
   const started = m.lessons
-    .filter((l) => status(l.slug) === "started")
+    .filter(
+      (l) => status(l.slug) === "started" && isLessonWritten(m.id, l.slug),
+    )
     .sort(
       (a, b) =>
         +progress[lessonKey(m.id, b.slug)].startedAt -
@@ -67,7 +70,9 @@ function moduleRows(m: ModuleMeta, progress?: Progress): Row[] {
     );
   const current =
     started[0]?.slug ??
-    m.lessons.find((l) => status(l.slug) !== "completed")?.slug;
+    m.lessons.find(
+      (l) => status(l.slug) !== "completed" && isLessonWritten(m.id, l.slug),
+    )?.slug;
   return m.lessons.map((l) => ({
     status: status(l.slug),
     current: l.slug === current,
@@ -177,6 +182,7 @@ function LessonRows({ m, rows }: { m: ModuleMeta; rows: Row[] }) {
     <ol className="mod-rows">
       {m.lessons.map((l, i) => {
         const r = rows[i];
+        const written = isLessonWritten(m.id, l.slug);
         return (
           <li key={l.slug}>
             <Link
@@ -185,6 +191,7 @@ function LessonRows({ m, rows }: { m: ModuleMeta; rows: Row[] }) {
               data-state={
                 r.current ? "now" : r.status === "completed" ? "done" : "ahead"
               }
+              data-unwritten={written ? undefined : ""}
               aria-current={r.current ? "step" : undefined}
             >
               <span className="mod-row-st">
@@ -204,6 +211,9 @@ function LessonRows({ m, rows }: { m: ModuleMeta; rows: Row[] }) {
               <span className="mod-row-meta">
                 {r.current && r.status && (
                   <span className="chip chip-signal">{NOW_WORD[r.status]}</span>
+                )}
+                {!written && (
+                  <span className="chip mod-unwritten">Not written yet</span>
                 )}
                 {l.lab && <LabTag where={l.lab.where} />}
                 <span className="num mod-min">{l.minutes} min</span>

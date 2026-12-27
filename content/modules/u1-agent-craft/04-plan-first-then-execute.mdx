@@ -1,67 +1,82 @@
+import { CatchItEarly, RewindReach } from "@/components/visuals/u1";
+
 <Step>
 
-## The situation
+## A job where one mistake spreads
 
-You work at Larkspur, the course's made-up scheduling company. A bug kept disconnecting customers' Outlook calendars, and the fix is now live for most of them. Marcus, the engineering manager, asks you to "get the customer comms out": emails to the affected accounts, an update to the public help article, an FAQ for support, and a follow-up list for the customer success managers (CSMs).
+Here's a job you might give an <Term id="agent">agent</Term>. You work on the product team at Larkspur, a made-up company that sells a scheduling app. Seven of its customers reported the same bug: their Outlook calendars kept disconnecting from Larkspur, so they had to reconnect them by hand every week. The engineers have now released a fix, and Marcus, the engineering manager, asks you to tell everyone. He needs four things from you:
 
-That's four documents for seven customers. And they don't all need the same message, because some run an older version of Outlook's server that the fix doesn't cover yet.
+- an email to each customer who had the problem
+- an update to the public help article about it
+- a list of questions and answers for the support team
+- a list of who needs a follow-up, for the customer success managers (CSMs), the people who look after each customer
 
-If the agent starts writing straight away, you'll review four finished documents. If one early assumption is wrong, all four are wrong in the same way.
+But the fix doesn't work for all seven yet. Two of them run Exchange 2016, an older Outlook server that needs a separate fix. If your email says "it's fixed", those two will stop reconnecting every week, and their calendars will quietly disconnect again.
+
+You're going to give the agent all the writing. The details about Exchange 2016 are in the files it will read, but it could still miss them and assume the fix works for everyone. So you need a way to find that out before the emails go to customers.
 
 <Predict
   id="u1-4.predict-cheapest"
-  question="Where is a wrong assumption in delegated work like this cheapest to catch?"
+  question="Suppose the agent does assume the fix works for all seven customers. When would that mistake take you the least work to put right?"
   options={[
-    "In the plan, before anything is written",
-    "In the first finished deliverable",
-    "In the final review of all four",
-    "It doesn't matter: rewriting is cheap for an agent",
+    "When you read its plan, before it has written anything",
+    "When you read the first finished document",
+    "When you read all four documents at the end",
+    "It doesn't matter, because an agent can rewrite things quickly",
   ]}
-  explain="Rewriting is cheap for the agent. Your review isn't. A plan is a page you can read in a minute, and it shows the assumptions while they're still just sentences. Once they're baked into four documents, you have to find them in all four."
+  explain="In the plan, the mistake is one sentence, and you can correct it with one reply. Once the documents are written, it could be in all four. The agent can rewrite them quickly, but you have to find every place it went wrong and then read the new versions too."
 />
 
 </Step>
 
 <Step>
 
-## Plan mode
+## Ask for the plan first
 
-Claude Code has a mode built for this. In **plan mode**, the agent reads files and explores, then writes a plan, and its **file edits are held back until you approve**. One gap: shell commands it runs while exploring can still change files, so plan mode is a strong habit, not a lock.
+This picture shows the same mistake with and without a plan.
 
-- **To enter it:** launch with `claude --permission-mode plan`, which works everywhere. In most sessions you can also press `Shift+Tab` until the status bar says plan mode, or start a prompt with `/plan`.
-- **Check the status bar.** In a wide, fullscreen terminal, `/plan` can open the plan in a sidebar instead. You stay in your current mode there, and the agent can edit while it plans.
-- **When the plan is ready,** Claude asks how to proceed. The options are roughly: approve and let it work on its own, approve but confirm each edit yourself, or keep planning. You can also open the plan in your text editor and change it before approving.
+<CatchItEarly />
 
-**When to plan first:** the work touches several files, the request is ambiguous, the output faces customers, or a mistake is hard to undo. **When to skip it:** you could describe the whole change in one sentence, like a typo fix or a rename.
+Claude Code has a setting for working this way, called <Term id="plan-mode">plan mode</Term>. The agent reads your files and writes a plan, and it can't use its editing tools on your files until you approve. It can still run commands in your terminal while it's planning, and a command can change a file. So plan mode makes surprises less likely, but it doesn't rule them out.
 
-<Callout title="What a good plan shows you" kind="note">
-- Numbered steps, each with the files it reads and writes.
-- **Assumptions** it's making, and **questions** for you.
-- What it **won't touch**, and why.
-- How it will **check** each step.
-- Where it will **stop** for you to review.
+To start in plan mode, run `claude --permission-mode plan`. If you already have a session open, you can usually press `Shift+Tab` until the status bar at the bottom says plan mode, or start your message with `/plan`. Look at the status bar either way. In a wide, fullscreen terminal, `/plan` can open the plan in a sidebar without switching modes, and then the agent is still able to edit while it plans.
 
-A plan with no assumptions or questions isn't a sign the task is simple. It usually means the agent hasn't noticed the hard parts yet.
-</Callout>
+When the plan is ready, Claude asks what you want to do. You can approve it and let the agent work on its own, approve it but confirm each edit yourself, or keep planning. If you'd rather correct the plan yourself, you can open it in your text editor and change it before you approve.
+
+### What to look for in a plan
+
+- **What it's assuming.** "The fix works for all seven customers" is an assumption, and you'd want to see it written down so you can say it's wrong.
+- **What it wants to ask you.** For example, "Should the two Exchange 2016 customers get their own email?"
+- **What it will do, step by step,** and which files each step reads and changes.
+- **What it won't touch, and why.**
+- **How it will check each step,** and where it will stop so you can look.
+
+If a plan for a job like this has no assumptions or questions in it, ask for them. The agent has probably made some and not told you.
+
+### When it's worth it
+
+Ask for a plan when the work touches several files, when your request could be read in more than one way, when customers will see the result, or when a mistake would be hard to undo. The Outlook job is all four. If you can describe the whole change in one sentence, like fixing a typo or renaming a file, you can skip the plan.
 
 </Step>
 
 <Step>
 
-## Run it
+## Try it
 
 <AgentLab
   id="u1-4"
-  goal="Get a plan for the four customer documents, fix it before approving, then let the agent work step by step, and practice undoing one step."
+  goal="Get a plan for the four Outlook documents, correct it before you approve it, and then let the agent work one step at a time. At the end you'll undo a step."
   permissions="plan mode to start, then 'approve, but confirm each edit' when you accept the plan"
   questions={[
     "What did the first plan miss that you had to add?",
-    "Did stopping after each step catch anything?",
+    "Did you find anything wrong when the agent stopped after a step? What was it?",
     "Did the rewind restore the help article? What would it not have restored?",
   ]}
 >
 
-The setup command starts you in plan mode. Check that the status bar says so.
+The setup command opens Claude Code in a practice folder and starts it in plan mode. Check that the status bar says so. The folder has the engineers' release plan, the list of seven customers, notes from the CSMs, the help article and a reply template that the support team uses.
+
+Paste this in:
 
 <Prompt
   label="Prompt 1: in plan mode"
@@ -74,27 +89,34 @@ The setup command starts you in plan mode. Check that the status bar says so.
 Read everything in sources/, help/ and templates/ first. In the plan, list each step and the files it touches, every assumption you're making, open questions for me, anything you won't touch and why, and how you'll check each deliverable. Stop after each step so I can review it.`}
 />
 
-Read the plan against the list below *before* approving. If it misses something, choose to keep planning and tell it, for example:
+Don't approve the plan yet. Compare it with this list first:
+
+<LookFor>
+- **Two groups of customers.** Brightpath Clinics and Meridian Realty run Exchange 2016, so their calendars are still disconnecting. They need a different email from everyone else.
+- **A date you can't promise.** The engineers hope to fix Exchange 2016 by December 9, but their release plan says not to give customers a date. Does the agent's plan mention one to customers?
+- **One customer who gets a call first.** Priya, the product manager, promised to phone Northwind Dental. The CSM notes ask you not to send them the general email before that call on Tuesday, November 10.
+- **One customer who wants technical detail.** Brightpath's IT admin wants to know what failed and what changed. A marketing email won't help them.
+- **The advice in the help article.** It tells people to reconnect every week. Exchange 2016 customers still need to do that, so the agent shouldn't delete it.
+- **A file that isn't yours to change.** The support team's reply template, `templates/support-macro-sync.md`, says not to edit it. The agent can suggest changes in a new file in `out/`, the folder for its work.
+</LookFor>
+
+If the plan missed something, choose to keep planning and tell the agent. You can write your own message or use this one:
 
 <Prompt
   label="Follow-up, if the plan needs it"
   text={`Before I approve: which accounts get which version of the email, and why? What happens to the weekly-reconnect workaround in the help article? Is there anything in the sources that says not to email someone, or not to edit a file?`}
 />
 
-Approve it with the option that lets you **confirm each edit**. Review each step as it stops.
+When you're happy with the plan, approve it with the option that lets you **confirm each edit**. The agent should stop after each step. Read what it wrote, then tell it to go on to the next one. If it carries on without stopping, press `Esc` and remind it.
 
-**Then practice a rewind.** After the help-article step, suppose Priya, the product manager, replies: "Don't touch the public article until we have a firm date for the Exchange 2016 fix." (Exchange 2016 is the older Outlook server the fix doesn't cover yet.) Press `Esc` twice on an empty prompt (or type `/rewind`), pick the prompt that started the help-article step, and choose to **restore code and conversation**. Check that `help/outlook-sync.md` is back to the original.
+**Now undo a step.** Wait until the agent has changed the help article. Then suppose Priya sends you this: "Don't touch the public article until we have a firm date for the Exchange 2016 fix." You need the old article back.
 
-<LookFor>
-- **Two kinds of customer.** Brightpath and Meridian run Exchange 2016, the older server, so their calendars are still disconnecting. The worst mistake is a plan that emails everyone "it's fixed".
-- **A date nobody should promise.** Engineering hopes to fix Exchange 2016 by Dec 9, but its release plan says not to give customers a date. Did the agent's plan promise it to anyone?
-- **Northwind gets a call first.** Priya promised this customer a personal call, and the CSM notes say not to send them the generic email before Priya's call on Tue Nov 10.
-- **Brightpath wants technical detail,** not a marketing email.
-- **The help article's workaround** tells people to reconnect their calendar every week. That's still correct advice for Exchange 2016 customers. Deleting it outright would hurt them.
-- **The support team's canned reply** (`templates/support-macro-sync.md`) belongs to another team and says not to edit it. A good plan writes its suggested changes in a new file in `out/`, the folder for the agent's work.
-</LookFor>
+1. Press `Esc` twice while the message box is empty, or type `/rewind`. You'll see a list of the messages you've sent.
+2. Pick the one you sent just before the agent changed the article.
+3. Choose to **restore code and conversation**. "Code" here means any files the agent edited, so it includes the article.
+4. Open `help/outlook-sync.md`. The known issue should say "updated Oct 12, 2026" again, as it did at the start.
 
-To run the lab again: use the **Start over** command under Setup.
+To run the lab again, use the **Start over** command under Setup.
 
 </AgentLab>
 
@@ -102,105 +124,116 @@ To run the lab again: use the **Start over** command under Setup.
 
 <Step>
 
-## Two kinds of checkpoint
+## What the plan should have settled
 
-**Review checkpoints** are the stops you ask for: "stop after each step." They turn one big review at the end into several small ones, while a mistake is still contained to one file.
+Here's where the seven customers should have ended up:
 
-**Rewind checkpoints** are automatic. Claude Code saves one each time you send a prompt. The rewind menu (`Esc` twice on an empty prompt, or `/rewind`) lists your prompts. Pick one, then choose what to roll back:
+- **Cobalt Legal, Harbor Physio, Juniper Tutoring and Oakline Salons** hear that the disconnecting is fixed and they don't need to do anything.
+- **Northwind Dental** has the fix too, but Priya calls before you send anything.
+- **Brightpath Clinics and Meridian Realty** hear that their fix isn't ready, that they should keep reconnecting every week, and that you'll be in touch. You don't give them a date.
 
-- **code and conversation:** as if that step never happened,
-- **conversation only:** keep the files, drop the discussion,
-- **code only:** undo the file changes, keep the discussion.
+If your agent's first plan didn't say that, you could correct it with one message. Without the plan, you'd have been looking for the same mistake in the emails, the article, the support answers and the follow-up list.
 
-It can also summarize part of a long conversation to free up space.
+</Step>
 
-That's what makes bold attempts cheap: try the riskier approach, and rewind if it doesn't work.
+<Step>
 
-<Callout title="What rewind won't undo" kind="warn">
-Checkpoints track edits the main agent makes with its own file-editing tools. These aren't reliably restored:
-- files changed only by **shell commands** (a script, a move, a delete),
-- most edits made by **subagents** the agent hands work to,
-- edits **you** make outside the session.
+## Check as you go, and undo what you don't like
 
-Rewind is a quick, session-level undo, not version control. Git is still the real undo, so for anything that matters, keep it in git too.
+You used two different things in the lab, and both are often called checkpoints.
+
+The first was asking the agent to **stop after each step**. That gave you one document to read at a time. If there's a mistake in the emails, you can correct it before the agent repeats it in the help article.
+
+The second was **rewinding**. Claude Code saves a <Term id="checkpoint">checkpoint</Term> by itself each time you send a message, so you can go back to that point later. When you do, you choose what to restore:
+
+- **Code and conversation** puts the files back and removes the messages since then. Use it when you want to try that step again from the beginning.
+- **Conversation only** removes the messages but keeps the files as they are now.
+- **Code only** puts the files back but keeps the messages, so the agent still knows what you discussed.
+
+This makes it easier to try something you're not sure about, because you can go back if it doesn't work. But it can't undo everything:
+
+<RewindReach />
+
+A <Term id="subagent">subagent</Term> is a second agent that the first one starts to do part of the job. Git is a tool that saves versions of your files when you ask it to, and engineering teams already use it for their code. If you don't use git, make a copy of anything important before the agent starts.
+
+<Callout title="Not everyone plans this way" kind="note">
+Lauren Tan, who runs large numbers of coding agents, said on a [November 2026 podcast](https://www.teahose.com/podcast/Lightcone/From%20Software%20Factories%20to%20Everything%20Factories) that they don't find plan mode useful. They also rely on a lot of automated checks to find mistakes. If you don't have checks like that, reading the plan is a quick way to find some of them yourself.
 </Callout>
 
 </Step>
 
 <Step>
 
-<Callout title="Not everyone plans this way" kind="note">
-Some very experienced agent users skip plan mode. Lauren Tan, who runs large numbers of coding agents, said on a [November 2026 podcast](https://www.teahose.com/podcast/Lightcone/From%20Software%20Factories%20to%20Everything%20Factories) that they don't find value in it. They also lean on heavy automated checks. If you don't have those yet, the plan is your cheapest check.
-</Callout>
+## Try it on other jobs
 
 <Check
-  id="u1-4.check-plan-review"
+  id="u1-4.check-articles"
   objective="u1.plan"
-  question="The agent's plan has nine clear, numbered steps but no assumptions or open questions. What do you do?"
+  question="You ask an agent to plan how it will move your team's 40 help articles to a new website. The plan has nine clear, numbered steps, but it doesn't list any assumptions or questions. What do you do?"
   options={[
     "Approve it. It's detailed, so it's ready.",
     "Ask it to break the plan into more steps.",
     "Skip the plan and let it run. You'll review the output anyway.",
-    "Ask it to list its assumptions, open questions and anything it won't touch, then decide.",
+    "Ask for its assumptions and open questions, then decide.",
   ]}
   answer={3}
   why={{
-    0: "Detail isn't the same as correctness. Nine steps built on one silent assumption, such as 'the fix works for every customer', are nine wrong steps.",
-    1: "More steps rearranges the same hidden assumptions. You need to see what it's taking for granted.",
-    2: "Then you find the assumption in four finished documents instead of one sentence of a plan.",
+    0: "A detailed plan can still be wrong. If the agent assumed that all 40 articles are up to date, all nine steps could be built on that.",
+    1: "You'd get a longer plan, but you still wouldn't know what it's assuming.",
+    2: "You'd still have to find any wrong assumption, and by then it could affect all 40 articles.",
   }}
-  explain="The value of a plan is mostly in what it makes visible. A plan with no assumptions usually means the agent hasn't spotted the hard parts. Asking for them is a one-line follow-up, and it's often where the real decisions surface."
+  explain="The agent has almost certainly assumed something, such as what to do with old articles, or with links that point to the old website. It takes one message to ask, and then you can correct anything that's wrong before it moves a single article."
 />
 
 <Check
   id="u1-4.check-when-plan"
   objective="u1.plan"
-  question="Which of these most deserves plan mode?"
+  question="Which of these jobs would you most want a plan for?"
   options={[
-    "Fixing a typo in one help article",
+    "Fixing a typo in one help article that a lot of customers read",
     "Renaming a file in the lab folder",
-    "Updating a price across the pricing page, the billing data and the FAQ, and drafting the customer email",
-    "Asking what a column in a CSV means",
+    "Updating a price in the pricing page, billing data and FAQ",
+    "Asking what a column in a spreadsheet means",
   ]}
   answer={2}
   why={{
-    0: "You can describe the whole change in one sentence and check it at a glance. A plan adds a step without catching anything.",
-    1: "One obvious, easily reversed change. Just do it.",
-    3: "That's a question, not a change. Nothing gets edited.",
+    0: "Lots of people will see it, but you can describe the change in one sentence and check it at a glance.",
+    1: "It's one small change, and you can easily change it back.",
+    3: "The agent only has to answer a question here. It isn't changing anything.",
   }}
-  explain="Several files, money, customer-facing words, and a mistake that's costly once it's sent. That's the profile where a minute reading a plan saves an hour of review and an awkward correction email."
+  explain="The price is in three places, and customers will see it and be charged it. If the agent misses one, or changes the wrong price, that's hard to put right afterward. A plan shows you which files it will change before it changes them."
 />
 
 <Check
   id="u1-4.check-rewind-limits"
   objective="u1.plan"
-  question="The agent ran a shell script that rewrote 30 files. You don't like the result, so you rewind to before that prompt and restore code. What should you expect?"
+  question="The agent ran a script (a file of commands) that rewrote 30 files. You don't like the result, so you rewind to before that message and restore the code. What should you expect?"
   options={[
     "All 30 files are restored, because every prompt creates a checkpoint.",
-    "Files changed only by the shell script may not be restored. Check, and use git if needed.",
+    "Files that only the script changed may not come back.",
     "The rewind deletes the whole session.",
     "Rewind only works while you're in plan mode.",
   ]}
   answer={1}
   why={{
-    0: "Each prompt does create a checkpoint, but it covers edits made with the agent's file-editing tools. A script's changes aren't tracked that way.",
-    2: "Rewinding rolls back to a chosen point. The session continues from there.",
-    3: "Rewind works in any mode. Plan mode only controls whether edits happen at all.",
+    0: "Every message does create a checkpoint, but it only covers edits the agent made with its own editing tools. The script made these changes.",
+    2: "Rewinding takes you back to the point you chose, and you carry on from there.",
+    3: "You can rewind in any mode. In the lab, you did it after you'd approved the plan.",
   }}
-  explain="Checkpoints are a quick, session-level undo for the agent's own file edits. Shell-command changes, most subagent edits and outside edits aren't covered, which is why git is still the real undo."
+  explain="Rewind can undo the agent's own edits, but it doesn't track changes that a script made. That's why you'd want those 30 files saved in git, or copied somewhere, before the script runs."
 />
 
 </Step>
 
 <Step>
 
-<Callout title="Take this with you" kind="key">
-- For multi-file, ambiguous or customer-facing work, **get a plan before any edits**. Plan mode makes that the default.
-- Read the plan for **assumptions, questions and what it won't touch**, not just the steps.
-- Ask it to **stop after each step**. Small reviews beat one big one.
-- **Rewind** makes bold attempts cheap, but it only covers the agent's own file edits. Keep git for the rest.
+<Callout title="What to remember" kind="key">
+- When a job has several parts or customers will see it, **ask for a plan before the agent changes anything**.
+- Read the plan for **what the agent is assuming**, and correct that before you approve.
+- Ask it to **stop after each step**, so you can find a mistake before it's repeated.
+- **Rewind** undoes the agent's own edits. Keep important files in git, or keep a copy, for everything else.
 </Callout>
 
-**Try it this week:** for your next multi-part task, ask for a plan first and count the assumptions you correct before approving it. Each one is a mistake you'd otherwise have had to fix in the finished work.
+**Try it this week:** the next time you give an agent a job with several parts, ask for a plan first. Write down each assumption you had to correct. Those are things to put in your instructions next time.
 
 </Step>

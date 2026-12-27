@@ -29,12 +29,21 @@ const LabMeta = z.object({
   mode: LabMode.default("manual"),
 });
 
+const LessonGoal = z.object({
+  /** Finishes "After this lesson you can…", starting with a verb someone could watch you do. */
+  text: z.string(),
+  /** The title of the step where the learner does it (its first `##` heading). */
+  practice: z.string(),
+});
+
 const LessonMeta = z.object({
   slug: z.string(),
   title: z.string(),
   summary: z.string(),
   minutes: z.number().int().positive(),
   objectives: z.array(z.string()).default([]),
+  /** What the learner can do afterwards. Shown at the top of the lesson and again at the end. */
+  goals: z.array(LessonGoal).max(3).default([]),
   lab: LabMeta.optional(),
 });
 
@@ -283,5 +292,9 @@ export async function getTiers() {
   "use cache";
   return readYaml("data/models.yaml", TierData);
 }
+
+/** Whether a lesson has a body yet. The outline lists every planned lesson, written or not. */
+export const isLessonWritten = (moduleId: string, slug: string) =>
+  existsSync(path.join(CONTENT_DIR, "modules", moduleId, `${slug}.mdx`));
 
 export const lessonKey = (moduleId: string, slug: string) => `${moduleId}/${slug}`;

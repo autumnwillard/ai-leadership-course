@@ -1,4 +1,4 @@
-# Lab P2.3: Build the intake loop
+# Lab P2.3: Get an agent to sort customer feedback
 
 This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
 

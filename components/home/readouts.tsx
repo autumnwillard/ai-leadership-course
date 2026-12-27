@@ -257,7 +257,7 @@ export function readouts(m: HomeModel): Record<string, ReactNode> {
         </p>
         <DiagnosticLine d={m.diagnostic} />
         <Go href="#deck" solid={false}>
-          Show mastery and rhythm
+          Mastery and rhythm
         </Go>
       </>
     ),

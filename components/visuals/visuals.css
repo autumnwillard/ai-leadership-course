@@ -1,0 +1,89 @@
+/* Lesson figures: neon line art on a holographic stage (docs/VISUALS.md). HUD tokens only. */
+.hz { position: relative; margin: 2.25rem 0; border: 1px solid var(--edge); background: var(--hull); color: var(--ink); font-size: 1rem; line-height: 1.45; }
+.hz-title { padding: 0.875rem 1.125rem 0.75rem; font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; line-height: 1.3; color: var(--fg); text-shadow: 0 0 12px var(--glow-2); }
+.hz-stage {
+  position: relative; padding: 1.5rem 1.125rem; border-block: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 60%, rgb(90 162 255 / 0.13), transparent 75%),
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 24px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 50% 0 / 24px 100%,
+    var(--void);
+}
+.hz > .hz-stage:last-child { border-bottom: 0; }
+.hz figcaption { padding: 0.75rem 1.125rem 0.875rem; font-size: 0.9375rem; color: var(--dim); }
+.hz-stage > svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+
+/* Tones: --t is the colour and --tg its glow, shared by lines, icons, text and boxes. */
+.hz, .hz [data-tone] { --t: var(--cyan); --tg: rgb(95 230 255 / 0.45); }
+.hz [data-tone="teal"] { --t: var(--teal); --tg: rgb(55 220 192 / 0.45); }
+.hz [data-tone="azure"] { --t: var(--azure); --tg: rgb(90 162 255 / 0.45); }
+.hz [data-tone="amber"] { --t: var(--amber); --tg: rgb(255 182 72 / 0.4); }
+.hz [data-tone="red"] { --t: var(--red); --tg: rgb(255 133 149 / 0.4); }
+.hz [data-tone="violet"] { --t: var(--violet); --tg: rgb(183 156 255 / 0.4); }
+
+.hz-i { fill: none; stroke: var(--t); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+svg.hz-i { width: 2.75rem; height: 2.75rem; flex: none; filter: drop-shadow(0 0 5px var(--tg)); }
+.hz-i .f { fill: var(--t); stroke: none; }
+
+/* Parts for <svg> scenes: a glowing line, a box, a quiet line, a label, and a link with light travelling along it. */
+.hz-l { fill: none; stroke: var(--t); stroke-width: 1.75; }
+.hz-b { fill: rgb(6 18 31 / 0.85); stroke: var(--t); stroke-width: 1.5; }
+.hz-q { fill: none; stroke: var(--flt); stroke-width: 1.25; }
+.hz-g { filter: var(--bloom-s); }
+.hz-t { fill: var(--ink); font-family: var(--font-sans); font-size: 15px; }
+.hz-t.is-k { fill: var(--t); font-weight: 700; }
+.hz-t.is-q { fill: var(--dim); }
+.hz-run { fill: none; stroke: var(--t); stroke-width: 2; stroke-dasharray: 3 9; animation: hz-run 0.9s linear infinite; }
+@keyframes hz-run { to { stroke-dashoffset: -12; } }
+.hz-float { animation: hz-float 5s ease-in-out infinite; }
+@keyframes hz-float { 50% { transform: translateY(-5px); } }
+
+/* An HTML box in the same style, for anything with more than a word or two in it. */
+.hz-card { min-width: 0; padding: 0.75rem 0.875rem; border: 1px solid var(--t); background: rgb(6 18 31 / 0.85); box-shadow: inset 0 0 18px -8px var(--tg); }
+.hz-card b { color: var(--t); }
+.hz-row { display: grid; gap: 0.875rem; }
+@media (min-width: 40rem) { .hz-row { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
+
+/* --- DecisionFlow */
+.hz-flow { list-style: none; margin: 0; padding: 0; }
+.hz-flow li { display: grid; grid-template-columns: minmax(0, 1fr) 4rem minmax(0, 1fr); }
+.hz-ask { display: grid; align-content: center; padding: 0.75rem 1.75rem; background: var(--hover); clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%); }
+.hz-ask p { font-weight: 700; color: var(--fg); }
+.hz-ask small { display: block; margin-top: 0.125rem; font-size: 0.9375rem; color: var(--dim); }
+.hz-yes, .hz-no { position: relative; font-family: var(--font-display); font-weight: 700; font-size: 0.875rem; }
+.hz-yes { align-self: stretch; display: grid; place-items: center; padding-bottom: 1.75rem; color: var(--teal); }
+.hz-yes::before { content: ""; position: absolute; left: 0; right: 8px; top: calc(50% - 1px); border-top: 2px solid var(--teal); filter: drop-shadow(0 0 4px var(--teal)); }
+.hz-yes::after { content: ""; position: absolute; right: 2px; top: calc(50% - 5px); border: 5px solid transparent; border-left: 8px solid var(--teal); border-right: 0; }
+.hz-no { grid-column: 1; justify-self: center; display: grid; place-items: center start; height: 2.75rem; padding-left: 0.75rem; color: var(--dim); }
+.hz-no::before { content: ""; position: absolute; left: 0; top: 0; bottom: 8px; border-left: 2px solid var(--flt); }
+.hz-no::after { content: ""; position: absolute; left: -4px; bottom: 2px; border: 5px solid transparent; border-top: 8px solid var(--flt); border-bottom: 0; }
+.hz-flow .is-last { display: block; width: calc(50% - 2rem); }
+.hz-end { display: flex; align-items: center; gap: 0.75rem; min-width: 0; padding: 0.75rem 0.875rem; border: 1px solid var(--t); background: rgb(6 18 31 / 0.9); box-shadow: 0 0 14px -4px var(--tg), inset 0 0 18px -8px var(--tg); }
+.hz-end p { min-width: 0; }
+.hz-end b { display: block; color: var(--t); }
+.hz-end span { display: block; font-size: 0.9375rem; }
+@media (max-width: 40rem) {
+  .hz-stage { padding-inline: 0.75rem; }
+  /* The yes branch steps in to the right; the no line runs down the left, from the question past the answer. */
+  .hz-flow li { grid-template-columns: 1.75rem minmax(0, 1fr); grid-template-rows: auto 2.25rem auto 2.25rem; }
+  .hz-ask { grid-column: 1 / -1; }
+  .hz-yes { grid-area: 2 / 2; justify-self: start; display: block; margin-left: 1.25rem; padding: 0.375rem 0 0 0.75rem; }
+  .hz-yes::before { left: 0; right: auto; top: 0; bottom: 8px; border-top: 0; border-left: 2px solid var(--teal); }
+  .hz-yes::after { left: -4px; right: auto; top: auto; bottom: 2px; border: 5px solid transparent; border-top: 8px solid var(--teal); border-bottom: 0; }
+  .hz-flow li > .hz-end { grid-area: 3 / 2; }
+  .hz-no { grid-area: 2 / 1 / 5 / 2; justify-self: start; place-items: end start; height: auto; margin-left: 0.875rem; padding: 0 0 0.375rem 0.75rem; white-space: nowrap; }
+  .hz-flow .is-last { width: auto; }
+}
+
+/* --- HoloSteps: what each stage lights. */
+.hz-say { padding: 0.875rem 1.125rem 0; min-height: 6.5rem; }
+.hz-say b { color: var(--fg); }
+.hz-say b .num { color: var(--cyan); margin-right: 0.25rem; }
+.hz-say > div { margin-top: 0.25rem; }
+.hz-ctl { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.75rem 1.125rem 1rem; }
+.hz [data-on] { transition: opacity var(--dur-slow), visibility var(--dur-slow); }
+.hz [data-stage] [data-on] { opacity: 0.28; }
+.hz [data-stage] [data-on][data-hide] { opacity: 0; visibility: hidden; }
+.hz [data-stage="1"] [data-on~="1"], .hz [data-stage="2"] [data-on~="2"], .hz [data-stage="3"] [data-on~="3"], .hz [data-stage="4"] [data-on~="4"], .hz [data-stage="5"] [data-on~="5"], .hz [data-stage="6"] [data-on~="6"], .hz [data-stage="7"] [data-on~="7"], .hz [data-stage="8"] [data-on~="8"] { opacity: 1; }
+.hz [data-stage="1"] [data-on~="1"][data-hide], .hz [data-stage="2"] [data-on~="2"][data-hide], .hz [data-stage="3"] [data-on~="3"][data-hide], .hz [data-stage="4"] [data-on~="4"][data-hide], .hz [data-stage="5"] [data-on~="5"][data-hide], .hz [data-stage="6"] [data-on~="6"][data-hide], .hz [data-stage="7"] [data-on~="7"][data-hide], .hz [data-stage="8"] [data-on~="8"][data-hide] { opacity: 1; visibility: visible; }
+@media (forced-colors: active) { .hz-ask { clip-path: none; } }
