@@ -53,7 +53,7 @@ export function OutputsToy() {
       title="Read twelve answers"
       goal={
         <>
-          Twelve questions, and what the assistant said. Check each answer against the help center and pass or fail it. <b>Then sort the bad ones into piles, and pick the pile to fix first.</b>
+          Compare what the assistant said with the help center, and mark each answer pass or fail. <b>Then sort the bad ones into piles, and choose which pile to fix first.</b>
         </>
       }
       note="The customers and answers are invented."
@@ -74,12 +74,12 @@ export function OutputsToy() {
       </ol>
 
       <h4 ref={head} tabIndex={-1} className="out-head">
-        {phase === "grade" ? `Answer ${at + 1} of ${ANSWERS.length}` : phase === "sort" ? `Failure ${placed + 1} of ${FAILS.length}: which pile is it?` : "You can fix one pile today. Which?"}
+        {phase === "grade" ? `Answer ${at + 1} of ${ANSWERS.length}` : phase === "sort" ? `Failure ${placed + 1} of ${FAILS.length}: which pile is it?` : "The team can fix one pile today. Which one?"}
       </h4>
 
       {phase === "sort" && placed === 0 && (
         <p className="toy-hint">
-          You matched the help center on {right} of {ANSWERS.length}. These six are the real failures.
+          You marked {right} of {ANSWERS.length} correctly. These are the six that fail. For each one, choose what went wrong.
         </p>
       )}
 

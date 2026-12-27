@@ -2,8 +2,6 @@
 
 ## Stop repeating yourself
 
-In this lesson you'll learn where to write down the things you keep telling an agent, so that you only have to say them once.
-
 Say you're running a project at Larkspur, a made-up company that sells a scheduling app. Some customers' bookings never show up in their Outlook calendars, and your team is fixing that. Every Friday you post an update so that everyone at the company knows how the fix is going. An agent writes the first draft from the team's notes.
 
 And every Friday you correct the same things. It starts with small talk when people want to know if the fix is on track. It says something will happen "next Friday", and nobody is sure which Friday that is. It also names the customers who are having trouble. That's the serious one, because people from outside the company can read these updates too.
@@ -154,28 +152,28 @@ The agent will usually follow what's in the file, but nothing forces it to. For 
 <Step>
 
 <Check
-  id="u1-3.check-ignored"
+  id="u1-3.check-hiring"
   objective="u1.context"
-  question="Your updates now get posted automatically, and partner companies can read them. CLAUDE.md says never to name customers, but this week's draft named one, and you only just caught it. What should you do?"
+  question="You're hiring, and you use an agent for all of it: job ads, interview questions and emails to applicants. It's in one project folder. Which of these belongs in that folder's CLAUDE.md?"
   options={[
-    "Rewrite the line in capitals, with IMPORTANT in front of it, so it stands out",
-    "Keep the line, and add a check that can stop an update being posted",
-    "Delete CLAUDE.md, because it obviously doesn't work",
-    "Paste the rule into every message as well as keeping it in CLAUDE.md",
+    "Tuesday's interview has moved to 3:00, so tell the applicant.",
+    "Never write down an applicant's age or home address.",
+    "The 12 steps for setting up an interview day, from booking the room to sending the thank-you email.",
+    "Always be professional, and make sure everything is well written.",
   ]}
   answer={1}
   why={{
-    0: "The agent might notice it more, but it could still miss it, and then the name goes out.",
-    2: "One miss doesn't make the file useless. It still saves you from repeating your other rules. This rule needs something extra.",
-    3: "You'd be back to repeating yourself, and the agent could still miss it.",
+    0: "You only need this once, so say it in your message. Next week it would be out of date.",
+    2: "The agent only needs these when it's setting up an interview day. Make them a skill, so it doesn't read all 12 when it's writing a job ad.",
+    3: "It does apply every time, but it's too vague to help. You couldn't look at an email and say for certain whether the agent had followed it.",
   }}
-  explain="The agent can miss a rule wherever you write it. Once a customer's name has gone out to partners, you can't take it back, so something has to look at the update before it's posted. That could be a hook, or a person who reads and approves it."
+  explain="It applies to every job in the folder, and it's clear enough that you can look at what the agent wrote and see whether it followed the rule."
 />
 
 <Check
-  id="u1-3.check-where"
+  id="u1-3.check-shared"
   objective="u1.context"
-  question="A teammate is going to take turns with you writing the Friday update, using their own agent. Where should you keep the rules so that you both get them?"
+  question="You and a teammate both write help articles for customers, each with your own agent. You work in the same project folder, which your team shares through git. Where should you keep your writing rules so that both agents follow them?"
   options={[
     "In CLAUDE.md in the shared project folder",
     "In ~/.claude/CLAUDE.md on your computer",

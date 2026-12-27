@@ -2,108 +2,155 @@ id: u2-your-work-with-agents
 code: U2
 title: "Your work with agents"
 block: use
-hours: 2
-summary: "Real PM and EM work with an agent: research, analysis, writing, connecting your tools, and writing skills that work. Each lab has a planted mistake to catch, and the module ends with your own agent setup."
-artifact: "your personal agent setup: a folder with a `CLAUDE.md`, one skill, one MCP connection, and a started \"what AI did / what I fixed\" log"
+hours: 3
+summary: "Use an agent for the work you already do: summarizing feedback, looking into numbers, writing, and opening your team's files. Most labs have a mistake hidden in them for you to catch, and you finish with a folder set up for your own job."
+artifact: "a folder for your own work, with your rules, the steps for one job, one connection to your documents, and a log of what you've had to fix"
 objectives:
   - id: u2.research
-    text: "Synthesize qualitative feedback with an agent, and check every quote and count against the source before you use it."
+    text: "Have an agent summarize customer feedback, then check every quote and count against the original."
   - id: u2.analysis
-    text: "Get the agent to state its population, metric definition and exclusions before you trust a number, and know when to escalate to an analyst."
+    text: "Find out who an agent counted and how before you trust its number, and know when to ask an analyst."
   - id: u2.writing
-    text: "Use an agent as drafter, critic and editor, and counter its sycophancy."
+    text: "Use an agent to criticize and edit your writing, and notice when it's only agreeing with you."
   - id: u2.mcp
-    text: "Connect an MCP server with the least access the job needs, see exactly what it grants, and remove it cleanly."
+    text: "Connect an agent to your documents with only the access the job needs, see what it can do there, and take the access away again."
   - id: u2.skill
-    text: "Turn a task you've done twice into a skill, and test that it triggers and works on new input."
+    text: "Turn a job you've done twice into written steps an agent can follow, and test them on something new."
   - id: u2.skill-quality
-    text: "Judge and improve a skill: a description that triggers when it should, only the lines that earn their place, a built-in check, and proof that it beats no skill."
+    text: "Tell whether a skill makes an agent's work better, and fix it if it doesn't."
   - id: u2.setup
-    text: "Assemble a small agent setup for your own work, and score it on evidence."
+    text: "Set up a folder that gives an agent what it needs for your own work, and score it on evidence."
 
 lessons:
   - slug: 01-research-and-synthesis
-    title: "Research and synthesis"
-    summary: "Tickets, NPS comments and transcripts → catch the fabricated quote."
-    minutes: 15
+    title: "Check an agent's summary of customer feedback"
+    summary: "Have an agent summarize a pile of customer feedback, then find the quotes that nobody said and count how many customers have each problem."
+    minutes: 25
+    goals:
+      - text: "Find the quotes in an agent's summary that were changed or made up, by searching for each one in the original files."
+        practice: "Try it"
+      - text: "Work out how many customers have a problem when the same ones have reported it several times."
+        practice: "How many customers is that?"
+      - text: "Tell whether a customer asked for something, or just agreed when an interviewer suggested it."
+        practice: "What were they asked?"
     objectives: [u2.research]
     lab:
       id: u2-1
-      title: "Research and synthesis"
+      title: "Check an agent's summary of customer feedback"
       minutes: 15
       where: terminal
-      whereWhy: "The agent reads tickets, NPS comments and transcripts in the lab folder, and you run a script that checks its quotes against those files."
+      whereWhy: "The agent reads the feedback in the lab folder, and you run a script that looks for its quotes in those files."
       folder: u2-1-research-synthesis
   - slug: 02-data-analysis
-    title: "Data analysis"
-    summary: "A usage export → catch the wrong cohort definition."
-    minutes: 15
+    title: "Find out what's behind a number"
+    summary: "Ask an agent if a change helped customers stay, and find out how the same spreadsheet can say 10 points or 3."
+    minutes: 25
+    goals:
+      - text: "Get an agent to show you who it counted and who it left out before you use its number."
+        practice: "Try it"
+      - text: "Explain why two people can get different answers from the same spreadsheet."
+        practice: "Get three different answers yourself"
+      - text: "Decide whether a number is ready to share or needs an analyst to check it first."
+        practice: "When to ask an analyst"
     objectives: [u2.analysis]
     lab:
       id: u2-2
-      title: "Data analysis"
+      title: "Find out what's behind a number"
       minutes: 15
       where: terminal
-      whereWhy: "The agent computes from a 144-row CSV and has to show the code or commands it ran, so you can check the definition behind each number."
+      whereWhy: "The agent works from a spreadsheet of 144 customers in the lab folder, and shows you how it got each number."
       folder: u2-2-data-analysis
   - slug: 03-writing
-    title: "Writing"
-    summary: "The agent as drafter, critic and editor, and how to beat sycophancy."
-    minutes: 15
+    title: "Get honest criticism of your writing"
+    summary: "Ask an agent what's wrong with your proposal instead of what it thinks, then check that its fixes are true."
+    minutes: 25
     objectives: [u2.writing]
+    goals:
+      - text: "Ask an agent for criticism in a way that finds real problems with your writing."
+        practice: "Try it on your proposal"
+      - text: "Tell whether an agent changed its mind for a good reason or just gave in to you."
+        practice: "Try it on your proposal"
+      - text: "Find the claims in an edited document that go further than your evidence."
+        practice: "Try it on your proposal"
     lab:
       id: u2-3
-      title: "Writing"
+      title: "Get honest criticism of your writing"
       minutes: 15
       where: either
       whereWhy: "Either works. In chat, attach draft-memo.md and the three files in context/. The terminal makes it easier to compare drafts and start fresh sessions."
       folder: u2-3-writing
   - slug: 04-mcp-in-practice
-    title: "MCP in practice"
-    summary: "Connect a read-only server, then a write tool, and see exactly what you granted."
-    minutes: 15
+    title: "Connect an agent to your files, safely"
+    summary: "Give an agent access to a shared drive, check what it's about to send, and take the access away again."
+    minutes: 25
     objectives: [u2.mcp]
+    goals:
+      - text: "Connect an agent to a folder so that it can read the files but can't change them."
+        practice: "Connect the drive and write the brief"
+      - text: "Read what an agent is about to save or send, and stop it if something shouldn't be there."
+        practice: "Connect the drive and write the brief"
+      - text: "Check what a connection lets an agent do and who can use it, then remove it."
+        practice: "Connect the drive and write the brief"
     lab:
       id: u2-4
-      title: "MCP in practice"
+      title: "Connect an agent to your files, safely"
       minutes: 15
       where: terminal
-      whereWhy: "You add and remove MCP servers with claude mcp commands, and watch each tool call's permission prompt. Both happen in Claude Code."
+      whereWhy: "You add and remove the connections by typing commands, and the agent asks you each time it wants to use one."
       folder: u2-4-mcp-in-practice/desk
   - slug: 05-package-it
-    title: "Package it"
-    summary: "Turn a task you've done twice into a skill."
-    minutes: 15
+    title: "Turn a job you repeat into a skill"
+    summary: "Take the corrections you keep giving an agent, write them down as a skill, and test whether the next result is better."
+    minutes: 25
     objectives: [u2.skill]
+    goals:
+      - text: "Go through what you corrected the last two times, and separate what's always true from what was only for that week."
+        practice: "Turn your corrections into a skill"
+      - text: "Write instructions for a job you repeat, and test that an agent finds and follows them when you ask in plain words."
+        practice: "Turn your corrections into a skill"
     lab:
       id: u2-5
       mode: acceptEdits
-      title: "Package it"
+      title: "Turn a job you repeat into a skill"
       minutes: 15
       where: terminal
       whereWhy: "A skill is a folder of files that Claude Code loads from .claude/skills/. You write it, then test it in a fresh session in the same folder."
       folder: u2-5-package-it
   - slug: 06-make-a-skill-good
-    title: "Make a skill good"
-    summary: "What a good skill looks like, how to test it, and when it's worse than none."
+    title: "Find out if a skill is helping, and fix it"
+    summary: "Compare an agent's work with and without a skill, rewrite one that makes things worse, and check a skill from somebody else before you use it."
     minutes: 30
     objectives: [u2.skill-quality]
+    goals:
+      - text: "Describe a set of instructions so that an agent uses them for the right requests and ignores them for the rest."
+        practice: "Get the skill opened at the right time"
+      - text: "Run the same job with and without a set of instructions, decide whether they help, and rewrite them if they don't."
+        practice: "Test your colleague's skill and fix it"
+      - text: "Decide what to read before you let your agent use instructions that somebody else wrote."
+        practice: "Before you use somebody else's skill"
     lab:
       id: u2-6
       mode: acceptEdits
-      title: "Make a skill good"
+      title: "Find out if a skill is helping, and fix it"
       minutes: 20
       where: terminal
       whereWhy: "You test a skill in fresh Claude Code sessions, rewrite its files, and run a script that checks the results."
       folder: u2-6-better-skills
   - slug: 07-your-agent-setup
-    title: "Your agent setup"
-    summary: "Put your rules, a skill and a connection in one folder for your own work."
-    minutes: 15
+    title: "Set up a folder for your own work"
+    summary: "Give an agent your rules, the steps for one job and the documents it needs, so you don't have to explain them every time."
+    goals:
+      - text: "Set up a folder that gives an agent your rules, the steps for one job, and access to documents you choose."
+        practice: "Build your folder"
+      - text: "Score that folder, pointing to the evidence for each score."
+        practice: "Build your folder"
+      - text: "Look at what you've had to correct, and decide what to write down for next time and where."
+        practice: "Use the log to decide what to add"
+    minutes: 20
     objectives: [u2.setup]
     lab:
       id: u2-7
-      title: "Your agent setup"
+      title: "Set up a folder for your own work"
       minutes: 15
       where: terminal
       whereWhy: "You build a folder that Claude Code starts in, with files and a connection it loads by itself."

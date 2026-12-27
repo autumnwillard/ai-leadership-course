@@ -20,11 +20,11 @@ function message(use: number, tier: Tier, cap: number) {
   const now = month(use, tier, cap);
   const heavy = month(MAX_USE, tier, cap);
   const j = judge(tier, cap);
-  if (j.won && use === MAX_USE) return `You did it. Your heaviest account now pays its way, and you still answer ${heavy.answered} of each person's ${MAX_USE} questions. Neither dial could do that alone.`;
-  if (now.left < 0) return `At ${use} questions a person, this account costs you ${usd(-now.left)} more than it pays.${tier === "mixed" ? " Close. Now you only need a little help from the cap." : ""}`;
-  if (j.won) return `Good so far. Turn usage up to ${MAX_USE} and see if it holds.`;
-  if (!j.open) return `It pays its way, but a heavy user gets turned away for ${heavy.refused} of their ${MAX_USE} questions. That's too many. Can you make each question cheaper instead?`;
-  return `At ${use} questions a person, you keep ${usd(now.left)}. Your heaviest accounts ask ${MAX_USE}. What happens there?`;
+  if (j.won && use === MAX_USE) return `You did it. You now make ${usd(heavy.left)} a month on your heaviest accounts, and each person still gets ${heavy.answered} of their ${MAX_USE} questions answered. It took the cheaper model and a cap to get there.`;
+  if (now.left < 0) return `At ${use} questions a person, this account costs you ${usd(-now.left)} more than it pays.${tier === "mixed" ? " You're close. Now try a cap as well." : ""}`;
+  if (j.won) return `You make money here. Now turn the questions up to ${MAX_USE} and see if you still do.`;
+  if (!j.open) return `You make money, but somebody who asks ${MAX_USE} questions gets turned away for ${heavy.refused} of them. That's too many. Can you make each question cheaper instead?`;
+  return `At ${use} questions a person, you keep ${usd(now.left)} from this account. In your heaviest accounts, each person asks ${MAX_USE}. What happens then?`;
 }
 
 export function CostToy() {
@@ -44,10 +44,10 @@ export function CostToy() {
       title="Can the heaviest account pay its way?"
       goal={
         <>
-          This account has {SEATS} people and pays {usd(PAYS)} a month, however much they ask. First, turn up how much they use the assistant. <b>Then find a setup that still makes money at {MAX_USE} questions a person, and answers at least {MAX_USE * (1 - MAX_REFUSED)} of them.</b>
+          This account has {SEATS} people and pays {usd(PAYS)} a month, however much they ask. First, turn up the number of questions and see what it costs you. <b>Then change the model and the cap until you make money at {MAX_USE} questions a person, and still answer at least {MAX_USE * (1 - MAX_REFUSED)} of them.</b>
         </>
       }
-      note="All numbers are invented. Heavy users have longer conversations here, so each of their questions costs more too."
+      note="All numbers are invented. People who ask more also have longer conversations here, so each question costs more too."
     >
       <label className="cost-use">
         <span className="toy-lab">
@@ -96,7 +96,7 @@ export function CostToy() {
           <input type="range" min={MIN_CAP} max={NO_CAP} step={10} value={cap} aria-valuetext={capText} onChange={(e) => setCap(+e.target.value)} />
         </label>
       </div>
-      <p className="toy-hint">Simple how-tos are 70% of questions, and the cheaper model answers them at 40% of the cost. Assume it passed your quality test on them.</p>
+      <p className="toy-hint">Simple how-to questions are 70% of the total. The cheaper model answers them for 40% of the cost, and we&apos;ll assume you&apos;ve tested that its answers are good enough.</p>
       <p className={`toy-say${won ? " toy-win" : ""}`} role="status">{message(use, tier, cap)}</p>
     </Toy>
   );

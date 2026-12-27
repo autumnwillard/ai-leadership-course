@@ -3,19 +3,26 @@ code: P4
 title: "Specs agents can execute"
 block: product
 hours: 0.5
-summary: "Write one slice of a PRD with checks an agent can run, let it build, then fix the spec instead of the output."
+summary: "Write the rules for one small feature, with examples that test them. Then have an agent build it, and fix the rules where the result is wrong."
 objectives:
   - id: p4.spec
-    text: "Write a PRD slice whose acceptance checks an agent can run, and fix the spec when the result is wrong."
+    text: "Write rules and examples that an agent can build from and test, and fix the rules when the result is wrong."
 lessons:
   - slug: 01-write-a-prd-slice-with-acceptance-checks
-    title: "Write a PRD slice with acceptance checks"
-    summary: "Let an agent build it, then fix the spec, not the output."
-    minutes: 25
+    title: "Write rules an agent can build from"
+    summary: "Write the rules for one small feature, with examples that test them. Have an agent build it, and fix the rules where the result is wrong."
+    minutes: 35
     objectives: [p4.spec]
+    goals:
+      - text: "Choose examples that show whether an agent has misread one of your rules."
+        practice: "Use examples to make a rule clear"
+      - text: "Write the rules for one small feature clearly enough for an agent to build it and test it."
+        practice: "Write the rules and have an agent build them"
+      - text: "When the result is wrong, find the rule that's missing or unclear and fix it before you build again."
+        practice: "Write the rules and have an agent build them"
     lab:
       id: p4-1
-      title: "Write a PRD slice with acceptance checks"
+      title: "Write rules an agent can build from"
       minutes: 25
       where: terminal
       whereWhy: "The agent edits a small rules file and runs the acceptance checks in the lab folder."

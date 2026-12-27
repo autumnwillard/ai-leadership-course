@@ -11,6 +11,22 @@ Read this before writing or rebuilding a lesson. For the writing, the models are
 5. **Keep only the checks that earn their place.** Two is plenty after a good toy. Cut any check the toy already covers.
 6. **Show it.** Every lesson has at least one figure that carries an idea. See [VISUALS.md](VISUALS.md).
 
+## Goals
+
+Decide what the reader will be able to do before you write anything. Each lesson has one to three goals in `module.yaml`. They're shown at the top of the lesson and again at the end, where each one links back to the step that practices it.
+
+- **A goal is something you could watch someone do.** "Find a quote the agent made up by searching for it in the original file", not "Understand hallucination". Finish the sentence "After this lesson you can…".
+- **Use words a reader knows before the lesson.** They read this first, so no terms the lesson hasn't taught yet.
+- **They do each one in the lesson.** `practice` names the step where that happens, in a toy, a lab or a question about a new case. Reading about it doesn't count. If there's no such step, add one or drop the goal.
+- **The checks test the goals,** on a different example from the one in the text.
+- **If a section doesn't help with any goal, cut it.**
+
+```yaml
+goals:
+  - text: "Choose whether to interrupt an agent, rewind it or start over, from what it has just done."
+    practice: "When \"all checks pass\" isn't good news"   # that step's first ## heading, word for word
+```
+
 ## Toys
 
 - **Change something, see something.** The response is immediate and visible, and the reader can replay it as often as they like.

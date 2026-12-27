@@ -37,8 +37,8 @@ export function CohortToy() {
   return (
     <Toy
       title="One spreadsheet, eight answers"
-      goal={<>These are the 144 accounts from the lab, and the arithmetic is always right. You only choose the definitions. <b>Find all three headlines.</b></>}
-      note="Larkspur’s accounts are invented."
+      goal={<>These are the 144 customers from the lab, and the sums are always right. You choose who to count and how to compare them. <b>Find the settings that give each of these three results.</b></>}
+      note="Larkspur’s customers are made up."
     >
       <ul className="cohort-find">
         {HEADLINES.map((h) => {
@@ -47,14 +47,14 @@ export function CohortToy() {
         })}
       </ul>
       <div className="cohort-ctl">
-        <Segments label="Who’s in it?" value={choice.who} onChange={(who) => set({ who })} options={[{ value: "all", label: "Everyone" }, { value: "self", label: "Self-serve only" }]} />
-        <Segments label="Split by what?" value={choice.split} onChange={(split) => set({ split })} options={[{ value: "date", label: "Launch date" }, { value: "saw", label: "Saw the checklist" }]} />
+        <Segments label="Who do you count?" value={choice.who} onChange={(who) => set({ who })} options={[{ value: "all", label: "Everyone" }, { value: "self", label: "Self-serve only" }]} />
+        <Segments label="Compare them by?" value={choice.split} onChange={(split) => set({ split })} options={[{ value: "date", label: "Launch date" }, { value: "saw", label: "Saw the checklist" }]} />
         <Segments label="No week 4 yet?" value={choice.blanks} onChange={(blanks) => set({ blanks })} options={[{ value: "out", label: "Leave out" }, { value: "zero", label: "Count as gone" }]} />
       </div>
       <div className="cohort-stage">
         <div className="cohort-gs">
-          <Dots name={choice.split === "date" ? "Created before Sep 14" : "Never saw the checklist"} g={before} />
-          <Dots name={choice.split === "date" ? "Created since Sep 14" : "Saw the checklist"} g={after} />
+          <Dots name={choice.split === "date" ? "Signed up before Sep 14" : "Never saw the checklist"} g={before} />
+          <Dots name={choice.split === "date" ? "Signed up since Sep 14" : "Saw the checklist"} g={after} />
         </div>
         <p className="cohort-key" aria-hidden><i className="is-in" /> stayed <i /> left {choice.blanks === "zero" && <><i className="is-blank" /> no week 4 yet</>}</p>
         <div className="cohort-scale" aria-hidden>
@@ -66,10 +66,10 @@ export function CohortToy() {
         </div>
       </div>
       <p className="toy-say" role="status">
-        Headline: <b>retention {diff < 0 ? "down" : "up"} {Math.abs(Math.round(diff))} points.</b> {HEADLINES[2].found(choice) && "This is the team’s definition. Report it with the account counts."}
+        Your result: <b>retention {diff < 0 ? "down" : "up"} {Math.abs(Math.round(diff))} points.</b> {HEADLINES[2].found(choice) && "These are the team’s rules. When you share this, say how many customers are behind it."}
       </p>
       {found.length === HEADLINES.length && (
-        <p className="toy-win">You got a win, a flop and a shrug from the same rows. That’s why you ask for the definitions before you react to the number.</p>
+        <p className="toy-win">You found all three. The same customers can show a big win, a big loss or hardly any change, so ask who was counted before you act on a number.</p>
       )}
     </Toy>
   );

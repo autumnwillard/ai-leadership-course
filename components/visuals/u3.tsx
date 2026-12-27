@@ -13,7 +13,7 @@ const CHECK_ALL = SETTINGS.find((s) => s.id === "checked")!.hours;
 /** U3.1: what "Fifty runs" showed, drawn from the toy's own numbers. */
 export function PriceOfMistake() {
   return (
-    <HoloFigure title="Letting go saves time until a mistake gets expensive" caption="From the toy above: 50 runs and the same three mistakes each time. The hours are invented.">
+    <HoloFigure title="Reading only a sample saves time when mistakes are quick to fix" caption="From the exercise above: 50 runs of each job, with three mistakes in each. The hours are made up.">
       <div className="hz-u3-price">
         <i className="hz-u3-mark" style={{ left: pct(CHECK_ALL) }} aria-hidden="true" />
         <p className="hz-u3-marked" style={{ marginLeft: pct(CHECK_ALL) }}>
@@ -28,7 +28,7 @@ export function PriceOfMistake() {
                 <p>
                   <b>{t.name}</b>
                   <span>
-                    {c.total.toFixed(1)} h: {worth ? "sample it" : "check them all"}
+                    {c.total.toFixed(1)} h: {worth ? "read a sample" : "check each one"}
                   </span>
                 </p>
                 <div className="hz-u3-bar" aria-hidden="true">
@@ -50,17 +50,17 @@ export function PriceOfMistake() {
 }
 
 const RUNGS: { name: string; you: string; gate: string; agents: number[]; tone: Tone }[] = [
-  { name: "Unattended", you: "You're somewhere else.", gate: "it has limits it can't cross, and someone reads a sample.", agents: [186], tone: "cyan" },
-  { name: "Parallel", you: "You're running two or more.", gate: "the jobs don't depend on each other, and you have time to read them all.", agents: [140, 178], tone: "cyan" },
-  { name: "Longer", you: "You're handing over a bigger job.", gate: "you've agreed a plan, and when it should stop.", agents: [116], tone: "cyan" },
-  { name: "Checked", you: "You're reading each result.", gate: "you know what its mistakes look like.", agents: [86], tone: "cyan" },
-  { name: "Watched", you: "You're approving each step.", gate: "", agents: [56], tone: "teal" },
+  { name: "Unattended", you: "It runs while you do something else.", gate: "set limits it can't cross, and have someone read a sample.", agents: [186], tone: "cyan" },
+  { name: "Parallel", you: "Two or more agents work at once.", gate: "make sure the jobs don't depend on each other, and that you have time to read all the results.", agents: [140, 178], tone: "cyan" },
+  { name: "Longer", you: "You hand over a bigger job.", gate: "agree on a plan, and on when it should stop.", agents: [116], tone: "cyan" },
+  { name: "Checked", you: "It works alone, and you read each result.", gate: "watch enough runs to know what its mistakes look like.", agents: [86], tone: "cyan" },
+  { name: "Watched", you: "You approve each step.", gate: "", agents: [56], tone: "teal" },
 ];
 
 /** U3.1: the ladder itself, with the gap between you and the agent widening as you climb. */
 export function TrustLadder() {
   return (
-    <HoloFigure title="Each rung puts you further from the work" caption="A new model or an edited skill? Go down a rung, watch a few runs, and climb again.">
+    <HoloFigure title="The agent does more without you on each rung" caption="If the model or its instructions change, go down a rung, check a few runs, and then move back up.">
       <ol className="hz-u3-ladder" reversed>
         {RUNGS.map((r, i) => (
           <li key={r.name} data-tone={r.tone}>
@@ -69,7 +69,7 @@ export function TrustLadder() {
             <p>
               <b>{r.name}</b> {r.you}
             </p>
-            <p className="hz-u3-gate">{r.gate ? `To get here: ${r.gate}` : "Start here."}</p>
+            <p className="hz-u3-gate">{r.gate ? `Before you move here, ${r.gate}` : "Start here."}</p>
             <svg viewBox="0 0 208 44" aria-hidden="true" className="hz-u3-gap">
               <g data-tone="azure">
                 <HoloGlyph name="person" x={20} y={22} size={34} />
@@ -104,13 +104,13 @@ function Doc({ x, y, w, name, says, tone = "azure" }: { x: number; y: number; w:
 export function HiddenClash() {
   return (
     <HoloSteps
-      title="A clean merge can still publish a contradiction"
+      title="How two good articles ended up disagreeing"
       steps={[
-        { label: "One main copy", text: "The reminders article says 24 hours. The cancellations article is a stub." },
-        { label: "Each agent gets its own copy", text: "Nobody overwrites anybody. Nobody can see what the other is doing, either." },
-        { label: "Both do good work", text: "One changes reminders to 48 hours. The other looks up the reminder time in its own copy, which still says 24, and uses that." },
-        { label: "Git combines them", text: "Git did stop on changelog.md, where both added a line in the same spot. These two articles are different files, so it says nothing." },
-        { label: "The clash is in the meaning", text: "The help center now gives two answers to one question. Only someone reading both articles together will see it." },
+        { label: "One main copy", text: "The reminders article says 24 hours. The cancellations article is a stub, which means it's only been started." },
+        { label: "Each agent gets its own copy", text: "They can't save over each other's work. They also can't see what the other one is changing." },
+        { label: "Each agent does its job", text: "The first changes the reminder time to 48 hours. The second needs that time for the cancellations article, so it looks in its own copy, which still says 24." },
+        { label: "You merge both copies", text: "Git stopped at changelog.md, because both agents added a line in the same place. The two articles are separate files, so it combines them without a warning." },
+        { label: "The articles disagree", text: "One says the reminder goes out 48 hours ahead and the other says 24. You only find out if you read both." },
       ]}
     >
       <svg viewBox="0 0 340 330" className="hz-u3-scene" role="img" aria-label="A main copy of the project at the top, with two separate copies below it, one for each agent. The agents change different articles, both changes merge into the main copy, and the two articles then disagree: 48 hours and 24 hours.">
@@ -206,7 +206,7 @@ function Lane({ who, tone, row, end }: { who: string; tone: Tone; row: Block[]; 
 /** U3.2: agents' time overlaps, the reader's doesn't. */
 export function YourTimeDoesnt() {
   return (
-    <HoloFigure title="The agents' time overlaps. Yours doesn't" caption="Time runs left to right. “Join” is fitting the two pieces together, and “Free” is what you gain. The lengths are a sketch. Your own times from the lab are better.">
+    <HoloFigure title="Two agents can write at once, but you read one article at a time" caption="Time runs from left to right. “Join” is when you combine the two articles and check that they agree. “Free” is the time you save. The lengths are made up to show the pattern, so compare them with your own times from the lab.">
       <div className="hz-u3-time">
         <div>
           <h4>One after the other</h4>
@@ -234,20 +234,20 @@ const NEEDS: { ask: string; hint: string; parts: Part[] }[] = [
     ask: "It needs to know something",
     hint: "An instruction, a fact or a how-to",
     parts: [
-      { when: "Only for now", title: "Prompt", text: "Gone next session.", icon: "speech", tone: "azure" },
+      { when: "Only for now", title: "Prompt", text: "Forgotten by the next session.", icon: "speech", tone: "azure" },
       { when: "Nearly everything", title: "CLAUDE.md", text: "Read at the start of every session.", icon: "note", tone: "azure" },
       { when: "One kind of job", title: "Skill", text: "Opened when that job comes up.", icon: "book", tone: "azure" },
     ],
   },
-  { ask: "It knows, but it must happen every time", hint: "And a script can test it", parts: [{ title: "Hook", text: "Runs whatever the agent thinks.", icon: "lock", tone: "cyan" }] },
-  { ask: "It can't get to something", hint: "You keep copying it in from another tab", parts: [{ title: "MCP connection", text: "A way into the other system.", icon: "plug", tone: "cyan" }] },
-  { ask: "The reading would bury your session", hint: "You need the answer, not the 30 files", parts: [{ title: "Subagent", text: "Reads somewhere else and reports back.", icon: "agent", tone: "cyan" }] },
+  { ask: "It knows the rule, but it doesn't always follow it", hint: "And you need it to, every time", parts: [{ title: "Hook", text: "Runs by itself. The check has to be simple enough for a script.", icon: "lock", tone: "cyan" }] },
+  { ask: "It can't open something it needs", hint: "You keep copying it in from another system", parts: [{ title: "MCP connection", text: "Lets the agent use that system itself.", icon: "plug", tone: "cyan" }] },
+  { ask: "It has to read a lot to find one answer", hint: "And all that reading would fill up your session", parts: [{ title: "Subagent", text: "Does the reading separately and brings back the answer.", icon: "agent", tone: "cyan" }] },
 ];
 
 /** U3.3: the U1.3 flowchart, with the three parts it left out. */
 export function WhichPart() {
   return (
-    <HoloFigure title="Start from what's going wrong, not from the part" caption="None of these? Leave it out. Every extra part is one more thing to look after.">
+    <HoloFigure title="What's going wrong, and what to use" caption="If none of these is happening, you don't need to add anything. Everything you add is one more thing to look after.">
       <ul className="hz-u3-pick">
         {NEEDS.map((n) => (
           <li key={n.ask}>
@@ -278,16 +278,16 @@ export function WhichPart() {
 }
 
 const MOMENTS: { when: string; what: string; icon: HoloIconName; tone: Tone }[] = [
-  { when: "A session starts", what: "Load today's date and the current sprint.", icon: "clock", tone: "azure" },
-  { when: "Before an action", what: "Block edits to published/.", icon: "lock", tone: "cyan" },
-  { when: "After an edit", what: "Run the link check, and hand any errors to the agent.", icon: "search", tone: "azure" },
-  { when: "The agent says it's done", what: "Run the tests, and send it back if they fail.", icon: "flag", tone: "azure" },
+  { when: "A session starts", what: "Tell the agent today's date, so it gets “next Friday” right.", icon: "clock", tone: "azure" },
+  { when: "Before an edit", what: "Stop it if the file is in published/, as in the lab.", icon: "lock", tone: "cyan" },
+  { when: "After an edit", what: "Check the links, and tell the agent about any that are broken.", icon: "search", tone: "azure" },
+  { when: "The agent says it's done", what: "Run the tests, and send it back to work if any fail.", icon: "flag", tone: "azure" },
 ];
 
 /** U3.3: where on the path of a session a hook can sit. */
 export function HookMoments() {
   return (
-    <HoloFigure title="A hook can wait at any of these points in a session">
+    <HoloFigure title="Four moments when a hook can run">
       <ol className="hz-u3-path">
         {MOMENTS.map((m) => (
           <li key={m.when} data-tone={m.tone}>
@@ -308,10 +308,10 @@ export function HookMoments() {
 /** U3.4: the contract is a dashed line the agent can slip over; the command's limits are a wall. */
 export function WordsAndWalls() {
   return (
-    <HoloFigure title="The contract is a line on the floor. The command is a wall" caption="Anything that must not happen tonight goes in the wall: which tools and folders, how many steps, how much money.">
-      <svg viewBox="0 0 340 372" className="hz-u3-scene" role="img" aria-label="An agent and its articles sit inside a dashed line marked The contract: what you want. Around that is a solid wall marked The command: what's possible, made of limits on tools, folders, steps and spend. A slip crosses the dashed line but stops at the wall, so the pricing page outside is safe.">
+    <HoloFigure title="The contract asks, and the command blocks" caption="The agent makes a mistake and goes past what the contract asked for. The command still doesn't let it change the pricing page.">
+      <svg viewBox="0 0 340 372" className="hz-u3-scene" role="img" aria-label="An agent and its articles sit inside a dashed box marked The contract: what you want. Around that is a solid box marked The command: what's allowed, with limits on tools, folders, steps and spending. A mistake crosses the dashed line but stops at the solid one, so the pricing page outside isn't changed.">
         <g data-tone="cyan">
-          <text className="hz-t is-k" x="12" y="24">The command: what&apos;s possible</text>
+          <text className="hz-t is-k" x="12" y="24">The command: what&apos;s allowed</text>
           <rect className="hz-l hz-g" x="12" y="38" width="316" height="238" strokeWidth="4" />
           <rect className="hz-q" x="19" y="45" width="302" height="224" />
           {["Tools", "Folders", "Steps", "Spend"].map((t, i) => (
@@ -334,7 +334,7 @@ export function WordsAndWalls() {
         </g>
         <g data-tone="amber">
           <path className="hz-run amb" d="M82 200V266" />
-          <text className="hz-t is-k" x="96" y="246">a slip at 2 am</text>
+          <text className="hz-t is-k" x="96" y="246">a mistake</text>
         </g>
         <g data-tone="red">
           <path className="hz-l hz-g" strokeWidth="3" d="M72 266L92 286M92 266L72 286" />
@@ -342,7 +342,7 @@ export function WordsAndWalls() {
         <g data-tone="teal">
           <HoloGlyph name="note" x={82} y={330} size={50} />
           <text className="hz-t is-k" x="116" y="327">Pricing page</text>
-          <text className="hz-t" x="116" y="348">untouched</text>
+          <text className="hz-t" x="116" y="348">not changed</text>
         </g>
       </svg>
     </HoloFigure>
@@ -372,17 +372,17 @@ function Cells({ at, tone, mark, on }: { at: number[]; tone: Tone; mark: string;
 export function NightAudit() {
   return (
     <HoloSteps
-      title="Read the few that tell you most, in this order"
+      title="What to open first after a run of 40 articles"
       steps={[
-        { label: "Did it stay inside?", text: "Look first for files changed outside the contract. If there's even one, stop and find out why." },
-        { label: "What did it park?", text: "These need you, and they show how it handles doubt. A run that parked nothing in a messy job deserves a closer look." },
-        { label: "Does the log match the changes?", text: "Look for a change that isn't in the log, or a “fixed” with nothing changed." },
-        { label: "Sample the fixes, riskiest first", text: "For the ones customers act on, read them all. In this made-up run, that's 10 things opened after a night that covered 40." },
+        { label: "Did it change anything else?", text: "Look for files it wasn't supposed to touch. Here there's one. Find out how that happened before you trust the rest." },
+        { label: "What did it park?", text: "It left three articles for you, each with a question. If you expected some hard ones and it parked none, it may have guessed." },
+        { label: "Does the log match the changes?", text: "Look for a change the log doesn't mention, or an article the log calls fixed when nothing changed. Here, one doesn't match." },
+        { label: "Read some of the fixes", text: "Start with the ones where a mistake would hurt a customer most, like prices. Here you read five, so you've opened 10 files in all instead of 40." },
       ]}
     >
-      <svg viewBox="0 0 340 262" className="hz-u3-scene" role="img" aria-label="Forty squares, one for each item in the run, inside a boundary. Four passes light up a few at a time: one file outside the boundary, three parked items, one that doesn't match the log, and five sampled fixes.">
+      <svg viewBox="0 0 340 262" className="hz-u3-scene" role="img" aria-label="Forty squares, one for each article in the run, inside a box. Four steps light up a few at a time: one file outside the box, three parked articles, one that doesn't match the log, and five fixes to read.">
         <g data-tone="azure">
-          <text className="hz-t is-k" x="6" y="22">40 items, one night</text>
+          <text className="hz-t is-k" x="6" y="22">40 articles, one night</text>
           <rect className="hz-l" x="6" y="36" width="266" height="170" />
           {Array.from({ length: 40 }, (_, n) => {
             const { x, y } = cell(n);
@@ -404,7 +404,7 @@ export function NightAudit() {
           { x: 6, text: "! outside", tone: "red" as const, on: "1 2 3 4" },
           { x: 86, text: "? parked", tone: "amber" as const, on: "2 3 4" },
           { x: 164, text: "≠ log", tone: "red" as const, on: "3 4" },
-          { x: 222, text: "✓ sampled", tone: "cyan" as const, on: "4" },
+          { x: 222, text: "✓ read", tone: "cyan" as const, on: "4" },
         ].map((k) => (
           <g key={k.text} data-on={k.on} data-hide="" data-tone={k.tone}>
             <text className="hz-t is-k" x={k.x} y="238">{k.text}</text>
@@ -433,15 +433,15 @@ export function UpstreamFix() {
   const feed = (i: number) => `M170 96V124H${SX[i] + 50}V168`;
   return (
     <HoloSteps
-      title="Fix the file, or the mistake comes back"
+      title="How the old date came back, and how to stop it"
       steps={[
-        { label: "A file supplies the old date", text: "The agent reads your notes at the start of the session, and believes them." },
-        { label: "You correct it in chat", text: "This session is right now. The file still says what it said." },
-        { label: "A fresh session starts", text: "Your correction ended with the last conversation. The agent reads the file again, and the old date is back." },
-        { label: "You fix the file", text: "You take the old date out and say where the real one is kept. From now on, a fresh session looks it up there, even if it changes again." },
+        { label: "The old date is in CLAUDE.md", text: "The agent reads that file when the session starts, so it uses the date it finds there." },
+        { label: "You correct it in chat", text: "The agent changes the date in the notice. The file still has the old one." },
+        { label: "You start a new session", text: "This session hasn't seen your correction. The agent reads the file again, and the old date is back." },
+        { label: "You fix the file", text: "You delete the old date and say where the current one is kept. Now a new session can look it up there, even if the date changes again." },
       ]}
     >
-      <svg viewBox="0 0 340 330" className="hz-u3-scene" role="img" aria-label="One notes file at the top feeds three sessions below it. A correction typed into session 1 fixes only session 1. Session 2 reads the file and is wrong again. Once the file points to the source instead, session 3 is right.">
+      <svg viewBox="0 0 340 330" className="hz-u3-scene" role="img" aria-label="CLAUDE.md, at the top, is read by three sessions below it. A correction typed into session 1 fixes only session 1. Session 2 reads the file and is wrong again. Once the file points to the source instead, session 3 is right.">
         {SX.map((x, i) => (
           <g key={x}>
             <path className="hz-q" d={feed(i)} />
@@ -452,13 +452,13 @@ export function UpstreamFix() {
         <g data-on="1 2 3" data-hide="" data-tone="red">
           <rect className="hz-b hz-g" x="80" y="10" width="180" height="86" />
           <HoloGlyph name="note" x={112} y={53} size={48} />
-          <text className="hz-t" x="142" y="47">Your notes</text>
+          <text className="hz-t" x="142" y="47">CLAUDE.md</text>
           <text className="hz-t is-k" x="142" y="71">old date ✗</text>
         </g>
         <g data-on="4" data-hide="" data-tone="teal">
           <rect className="hz-b hz-g" x="80" y="10" width="180" height="86" />
           <HoloGlyph name="note" x={112} y={53} size={48} />
-          <text className="hz-t" x="142" y="47">Your notes</text>
+          <text className="hz-t" x="142" y="47">CLAUDE.md</text>
           <text className="hz-t is-k" x="142" y="71">see source ✓</text>
         </g>
         <g data-on="1" data-hide="" data-tone="red"><path className="hz-run amb" d={feed(0)} /></g>

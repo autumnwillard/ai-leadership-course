@@ -4,7 +4,7 @@ import { RiskNotSize, ThreeLayers } from "@/components/visuals/u1";
 
 ## What we're going to do
 
-When an <Term id="agent">agent</Term> finishes a job, it writes you a short summary saying what it did. In this lesson you'll check one of those summaries against the work itself, and learn how to do that in about ten minutes without reading every line.
+When an <Term id="agent">agent</Term> finishes a job, it writes you a short summary saying what it did. You're going to check one of those summaries against the work itself.
 
 Here's the job. You work at Larkspur, a made-up company that sells scheduling software, with Priya, a product manager. Larkspur charges for each person who uses the software, which is called a seat. On January 1, the price of the Team plan goes up from $12 to $14 a seat for new customers. Existing customers keep the old price for a while longer.
 
@@ -136,23 +136,25 @@ So what do you tell Priya? The files aren't ready, and now you can say exactly w
 
 <Step>
 
+## Try it on other work
+
 <Check
-  id="u1-6.check-where-first"
+  id="u1-6.check-clinic"
   objective="u1.review"
-  question="An agent has updated your company's prices, and you have ten minutes to check its work. It changed pricing.md (the public page, 28 lines), customer-email.md (a new email, 15 lines), plans.csv (what billing charges, 4 lines), faq.md (2 lines) and terms.md (legal terms, 2 lines). Where do you start?"
+  question="You manage a clinic, and an agent has updated its website so that patients can cancel online. You have ten minutes to check the work. It changed help-page.md (how to cancel, 40 lines), colors.css (how the page looks, 25 lines), reminder-email.md (goes to every patient tonight, 12 lines) and refunds.csv (how much patients get back, 3 lines). Where do you start?"
   options={[
-    "With plans.csv and terms.md, then the dates and promises in the email",
-    "With pricing.md, because the biggest change is the most likely to be wrong",
+    "With refunds.csv, then the times and promises in the email",
+    "With help-page.md, because the biggest change is the most likely to be wrong",
     "With the first file, then every file in order so you don't miss anything",
     "With the agent: ask it to summarize the changes, then read the summary",
   ]}
   answer={0}
   why={{
-    1: "A long change can be harmless. In the lab, most of the changes to this page were formatting, while one changed number in plans.csv altered what customers would pay.",
-    2: "That's fine when you have time. With ten minutes, you could spend most of them on harmless formatting and never reach the legal terms.",
-    3: "A summary can help you find your way around, but it can also leave things out. Read the lines about money and legal terms yourself.",
+    1: "A long change can be harmless, and you can correct a help page tomorrow. You can't take back an email, or easily ask patients to return money.",
+    2: "That's fine when you have time. With ten minutes, you could spend most of them on wording and colors and never reach the refunds.",
+    3: "A summary can help you find your way around, but it can also leave things out. Read the lines about money and promises yourself.",
   }}
-  explain="Start where a mistake would do the most harm. A wrong number in the billing file charges people the wrong amount, and a wrong line in the terms or the email changes what you've promised them. Those are only a few lines, so you have time to read all of them."
+  explain="Start where a mistake would do the most harm. A wrong number in the refunds file pays people the wrong amount, and the email can't be taken back once it's sent. Together they're only 15 lines, so you have time to read all of them."
 />
 
 <Check
@@ -175,22 +177,22 @@ So what do you tell Priya? The files aren't ready, and now you can say exactly w
 />
 
 <Check
-  id="u1-6.check-green"
+  id="u1-6.check-translation"
   objective="u1.review"
-  question="In the lab, suppose the agent corrects the old price in faq.md and changes nothing else. The script check-prices.sh, which only checks the Team price, now passes. Are the files ready to use?"
+  question="An agent has translated the 20 emails your company sends to customers into Spanish. You have a script that checks there's a Spanish version of every email, and it passes. Are the emails ready to send?"
   options={[
-    "Yes. The request says the work is done when the script passes.",
-    "No. The script doesn't check the discount, the terms or the email.",
-    "No. You can't rely on any check that an agent has run.",
+    "Yes. The script passed, and it looked at all 20 of the emails.",
+    "Not yet. The script doesn't check what the Spanish says.",
+    "Not yet. You can't rely on any check that an agent has run.",
     "Yes, as long as a second agent looks at the work and agrees.",
   ]}
   answer={1}
   why={{
-    0: "That's only half of what it says. The request also says that nothing outside it should change, and the Starter discount and the legal terms did.",
-    2: "The script was useful, because it found the old price in the FAQ. You just need to know what it doesn't look at.",
-    3: "A second agent might spot the problems, but its agreement is another claim. You've already seen three mistakes in the diff that nobody has fixed.",
+    0: "It looked at whether all 20 exist. An email with the wrong price or date in it would still pass.",
+    2: "The script was useful, because now you know that none are missing. You just need to know what it doesn't look at.",
+    3: "A second agent might spot some problems, but its agreement is another claim. You'd still have nothing to look at yourself.",
   }}
-  explain="A passing check tells you about the thing it checks, which here is the Team price. You found the other three problems by reading the diff, and they're still there."
+  explain="A passing check tells you about the thing it checks, which here is that none of the emails are missing. Ask somebody who reads Spanish to look at them, starting with the prices, dates and promises."
 />
 
 </Step>

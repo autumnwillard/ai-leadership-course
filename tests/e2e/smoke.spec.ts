@@ -104,8 +104,8 @@ test("a lesson can be completed end to end, and progress persists", async ({
   if (SHOTS) await lab.screenshot({ path: `${SHOTS}/lab-card.png` });
 
   // Steps 3–5, including two graded checks.
-  const check = page.locator("fieldset", { hasText: "Run 1 lists Marcus" });
-  await check.getByText("The notes are ambiguous").click();
+  const check = page.locator("fieldset", { hasText: "it only opened two of the six files" });
+  await check.getByText("Ask it to open the other four", { exact: false }).click();
   await check.getByText("Sure", { exact: true }).click();
   await check.getByRole("button", { name: "Check answer" }).click();
   await expect(check.getByRole("heading", { name: "Correct." })).toBeVisible();

@@ -30,7 +30,7 @@ const SHOTS = process.env.SHOT_DIR;
 
 // Other specs share the test DB, so leave no progress behind.
 async function resetDb() {
-  const db = createClient({ url: "file:data/test.db" });
+  const db = createClient({ url: "file:data/test.db", timeout: 5000 });
   await db
     .batch([
       "DELETE FROM settings WHERE key LIKE 'scenario:%'",
@@ -81,10 +81,14 @@ for (const key of LESSONS) {
     if (LABS.includes(key)) await expect(setup).toContainText("claude --permission-mode acceptEdits");
 
     const predict = page.locator("fieldset", { has: page.getByRole("button", { name: "Lock in prediction" }) });
-    await expect(predict).toHaveCount(1);
-    await predict.locator("label").first().click();
-    await predict.getByRole("button", { name: "Lock in prediction" }).click();
-    await expect(page.getByRole("heading", { name: "Here's what usually happens" })).toBeVisible();
+    const nPredicts = await predict.count();
+    expect(nPredicts).toBeGreaterThanOrEqual(1);
+    for (let i = 0; i < nPredicts; i++) {
+      const p = predict.first(); // locked predictions drop out of the locator
+      await p.locator("label").first().click();
+      await p.getByRole("button", { name: "Lock in prediction" }).click();
+    }
+    await expect(page.getByRole("heading", { name: "Here's what usually happens" })).toHaveCount(nPredicts);
 
     const graded = page.locator("fieldset", { has: page.getByRole("button", { name: "Check answer" }) });
     const nChecks = await graded.count();
@@ -110,12 +114,12 @@ for (const key of LESSONS) {
 test("the escaped-prototype scenario reaches its good ending on the expert path", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto(`/m/${SCENARIO}`);
-  const scenario = page.getByRole("region", { name: "The prototype escaped", exact: true });
+  const scenario = page.getByRole("region", { name: "Sales showed your prototype to a customer", exact: true });
   const path: [index: number, next: string][] = [
-    [1, "Can they play with it?"],
-    [1, "Why not just ship it?"],
+    [1, "Meridian wants to try the page"],
+    [1, "Raj offers to finish the page"],
     [0, "What do we tell Meridian?"],
-    [1, "A pilot with an owner"],
+    [1, "Meridian joins a trial"],
   ];
   for (const [index, next] of path) {
     await scenario.getByRole("radio").nth(index).check({ force: true });

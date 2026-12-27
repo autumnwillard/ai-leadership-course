@@ -1,4 +1,4 @@
-/* The "Which part would you use?" toy (U3.3). HUD tokens only. */
+/* The "Which one would you use?" toy (U3.3). HUD tokens only. */
 .pick-tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; }
 .pick-tabs button { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; padding: 0.375rem 0.5rem; border: 1px solid var(--edge); font-size: 0.9375rem; color: var(--ink); cursor: pointer; }
 .pick-tabs button:hover { background: var(--sel-fill); }

@@ -6,24 +6,41 @@ hours: 0.75
 summary: "Which parts of the job AI speeds up, who builds things now, and how to tell whose advice to trust."
 objectives:
   - id: p1.shift
-    text: "Tell which parts of product work AI makes cheaper and which become the bottleneck, and move your own time accordingly."
+    text: "Tell which parts of product work AI speeds up and what then holds the team back, and change how you spend your week."
   - id: p1.build
-    text: "Decide which changes a PM can ship with an agent, and what review each kind needs."
+    text: "Decide which changes a PM can ship with an agent, and how each kind should be checked."
   - id: p1.sources
-    text: "Weigh advice about AI and product work by its evidence, its date and what the author sells."
+    text: "Decide how far to trust advice about AI, from the evidence, its date and what the author sells."
 lessons:
   - slug: 01-what-got-cheap-what-got-scarce
     title: "What AI speeds up, and what it doesn't"
     summary: "Your team makes more than ever, but customers aren't noticing. Find out why, and plan a better week."
     minutes: 15
+    goals:
+      - text: "Sort the work in your week into what to keep, what to hand to an agent and what to drop."
+        practice: "Plan a better week"
+      - text: "Find what's holding a team up when it makes more but customers don't notice."
+        practice: "Why more output isn't enough"
     objectives: [p1.shift]
   - slug: 02-who-builds-now
-    title: "Who builds now?"
-    summary: "PMs who ship changes with agents → set the lanes before someone needs them."
+    title: "Which changes can a PM ship?"
+    summary: "Another PM's agent has changed your product's code. Decide what can go in, and who has to check it."
+    goals:
+      - text: "Decide whether a PM can ship a change or an engineer should build it, from what a mistake would cost."
+        practice: "Sort five more changes"
+      - text: "Split a change that mixes safe and risky parts, so the safe part doesn't have to wait."
+        practice: "Sort five more changes"
+      - text: "Ask an engineer for the two things a PM's change needs from them: time to review it, and someone to fix it later."
+        practice: "Agree who does the work"
     minutes: 15
     objectives: [p1.build]
   - slug: 03-whose-advice-to-trust
-    title: "Whose advice to trust"
-    summary: "Vet voices on AI and product by evidence, date and conflicts of interest."
+    title: "Decide whose AI advice to trust"
+    summary: "Compare what four well-known sources say about AI, and choose who your team should follow."
+    goals:
+      - text: "Choose which experts to follow, and explain why, using five questions about them and their advice."
+        practice: "Choose who the team should follow"
+      - text: "Correct a half-true claim about what an expert thinks, using what they said, when, and on what conditions."
+        practice: "Check what the author says now"
     minutes: 15
     objectives: [p1.sources]

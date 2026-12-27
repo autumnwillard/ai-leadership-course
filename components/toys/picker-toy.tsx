@@ -31,13 +31,13 @@ export function PickerToy() {
 
   return (
     <Toy
-      title="Which part would you use?"
+      title="Which one would you use?"
       goal={
         <>
-          Six things you want from your agent, and six parts you could use. Pick one and see what happens next. <b>Find the part that gets each one through with no trouble.</b> Try some bad ideas too.
+          Here are six things you want from an agent. For each one, choose what to use and see how the next five moments go. <b>Find the choice that never goes wrong and never wastes anything.</b> Try some bad ideas too, because the result tells you why they don’t work.
         </>
       }
-      note="Simplified, and the results are made up to show the pattern. Real agents vary from run to run."
+      note="The results are made up to show the pattern. A real agent won't do exactly the same thing every time."
     >
       <div className="pick-tabs" role="group" aria-label="Situations">
         {SITUATIONS.map((x, i) => {
@@ -53,7 +53,7 @@ export function PickerToy() {
       </div>
       <p className="pick-ask">{s.text}</p>
       <fieldset className="pick-parts">
-        <legend className="toy-seg-l">Which part?</legend>
+        <legend className="toy-seg-l">What would you use?</legend>
         {PARTS.map((p) => (
           <label key={p.id}>
             <input type="radio" name={name} checked={pick === p.id} onChange={() => setPicks({ ...picks, [s.id]: p.id })} />
@@ -79,7 +79,7 @@ export function PickerToy() {
         })}
       </ol>
       <p className="toy-say pick-say" role="status">
-        {r ? <>{r.fits && <b className="pick-fit">Good fit. </b>}{r.text}</> : "Pick a part to find out."}
+        {r ? <>{r.fits && <b className="pick-fit">Good fit. </b>}{r.text}</> : "Choose one to find out."}
       </p>
       <div className="toy-row">
         {next !== undefined && (
@@ -89,7 +89,7 @@ export function PickerToy() {
         )}
         <span className="text-dim">{done} of {SITUATIONS.length} solved</span>
       </div>
-      {all && <p className="toy-win">All six. No part is better than the others. Each one fixes a different problem.</p>}
+      {all && <p className="toy-win">All six. Each one turned out to be the best choice once, because each fixes a different problem.</p>}
     </Toy>
   );
 }

@@ -2,154 +2,210 @@ import { BetaBars, RouterSplit } from "@/components/visuals/p5";
 
 <Step>
 
-## The situation
+## Is it ready for every customer?
 
-You're a product manager at <Term id="larkspur">Larkspur</Term>, a scheduling app. Its AI help assistant answers customers' questions and suggests changes to their settings. A handful of customers have been trying it for three weeks. Gwen, the VP of Product, wants a launch decision on Friday.
+In this lesson you'll decide whether an AI feature should launch, plan what it does when it can't give a good answer, and agree in advance what would make you switch it off.
 
-The team has been reading the assistant's answers and marking each one pass or fail. Raj, an engineer, reports that 86% passed. Jordan, from Sales, says ship it. Sam, from Support, says one beta customer nearly cancelled a day of appointments on its advice.
+You're a product manager at <Term id="larkspur">Larkspur</Term>, a made-up company that sells a scheduling app to clinics and salons. Your team has built an AI help assistant. A customer types a question, like "How do I add a second reminder?", and the assistant answers it from the articles in Larkspur's help center. It can also suggest a change to their settings, which the customer then makes or ignores.
+
+For the last three weeks a handful of customers have been trying it out. (A trial like that is called a beta.) On Friday, Gwen, the VP of Product, wants you to say whether all of Larkspur's customers should get it.
+
+The team has read 130 of its answers and marked each one pass or fail, and 86% passed. Jordan, from Sales, says that's good enough. Sam, from Support, isn't so sure. One customer asked about cancelling a whole day of appointments, and the assistant said their clients wouldn't be told. In fact Larkspur tells them at once, and you can't take the message back. The customer noticed just in time.
+
+If you launch now, somebody else may not notice. If you hold it back, customers keep waiting for a person to answer simple questions that the assistant gets right. You need to decide which it's going to be, and be able to explain it to Gwen.
 
 <Predict
   id="p5-6.predict-number"
-  question="What do you most need before deciding?"
+  question="What do you most need to know before you decide?"
   options={[
-    "The same 86% measured over three more weeks",
-    "Pass rates by type of question, and what the worst failures did",
-    "A comparison with a competitor's assistant",
-    "Customer satisfaction scores for the beta",
+    "Whether it still passes 86% after three more weeks",
+    "How it did on each type of question, and what the worst answers did",
+    "How it compares with a competitor's assistant",
+    "How satisfied the customers in the beta were",
   ]}
-  explain="One overall rate blends safe questions with risky ones. You can't ship an average. You can ship, or hold back, a particular kind of question, so you need the results cut that way and the severe cases in front of you."
+  explain="The 86% mixes easy questions with risky ones. It may do very well on how-to questions and badly on cancellations. You can launch it for some types of question and not others, so you need a result for each type, and a close look at the answers that could have hurt somebody."
 />
 
 </Step>
 
 <Step>
 
-## Design for the wrong answer
+## Would you launch it?
 
-It will be wrong sometimes. Decide what happens then, before launch.
+Before the beta started, the team agreed what "good enough" would mean. Each type of question has to pass at least 90% of the time, with no severe failures. An answer is a severe failure if following it could do harm that can't be undone, like the one about cancelling.
+
+Here are the results, with the 130 answers sorted by type:
+
+<BetaBars />
+
+The third type needs explaining. For some questions, the right answer depends on which Larkspur plan the customer pays for, or which calendar they've connected.
+
+<Check
+  id="p5-6.check-launch"
+  objective="p5.launch"
+  question="Raj, an engineer, says the team can send some types of question to the assistant and the rest to a person. What would you tell Gwen on Friday?"
+  options={[
+    "Launch all of it. 86% is close to 90%, and most answers are fine",
+    "Launch it for the two types that passed, and hold back the rest",
+    "Hold all of it back until every type passes",
+  ]}
+  answer={1}
+  why={{
+    0: "The standard was 90% for each type. Two types are well below it, and three of their answers could have done real harm.",
+    2: "You'd have to do this if you couldn't keep risky questions away from the assistant. But Raj says you can, so there's no need to hold back the parts that work.",
+  }}
+  explain="Two types met the standard you set before you saw any results, so customers can have help with those now. The other two fell well short, and three of their answers could have done harm that can't be undone."
+/>
+
+These results are worth more than your own team's tests, because real customers ask things you wouldn't think of. Teresa Torres, a product discovery coach, built an AI that gives feedback on customer interviews. It did well on Torres's own interviews, which were in the format it expected, but it [needed interviews by real students to test it properly](https://www.producttalk.org/ai-evals/). (Torres sells courses and partners with a company that makes product discovery tools.)
+
+</Step>
+
+<Step>
+
+## Launch only the parts that passed
+
+So the assistant will answer how-to questions and suggest setting changes. If someone asks about anything else, they'll get a link to the help article and a way to reach a person, until the assistant does well enough on those questions too.
+
+For that to work, something has to look at each question first and decide which type it is. That part is called a router.
+
+<RouterSplit />
+
+Check three things before you count on it:
+
+- **Test the router too.** Give it real questions, and see how often it sorts a risky one as a how-to.
+- **Make sure the assistant never gets the risky ones.** It isn't enough to write "don't answer questions about cancelling" in its instructions, because it can still get that wrong. Send those questions somewhere else before the assistant sees them.
+- **Keep reading the setting suggestions.** They passed 18 of 20, which is exactly 90%. One more bad answer would have made it 85%, so it was close.
+
+Jordan may ask you to lower the standard to 85%, because then the 86% passes and you can launch everything. But that wouldn't change what the assistant tells people about cancelling. You chose the standard before you knew the results so that nobody would have to argue about it now.
+
+</Step>
+
+<Step>
+
+## Decide what it does when it can't answer
+
+Even on the two types that passed, some answers will be wrong, and customers will ask things the help center doesn't cover. Decide now what the assistant does then.
 
 <DecisionFlow
   title="What should the assistant do with this question?"
   steps={[
     {
-      ask: "Do they want a person, or is this their second try?",
+      ask: "Do they want a person, or are they asking for the second time?",
       hint: "“I already asked this.”",
-      yes: { title: "Hand off to a person", text: "Attach the conversation, so nobody repeats themselves.", icon: "person", tone: "cyan" },
+      yes: { title: "Hand over to a person", text: "Pass on the conversation, so they don't have to explain it all again.", icon: "person", tone: "cyan" },
     },
     {
-      ask: "Is the help center silent on it?",
+      ask: "Is the answer missing from the help center?",
       hint: "No article covers the question.",
-      yes: { title: "Say “I don't know”", text: "And offer a person.", icon: "speech", tone: "amber" },
+      yes: { title: "Say “I don't know”", text: "Then offer a person.", icon: "speech", tone: "amber" },
     },
   ]}
-  otherwise={{ title: "Answer, and show the source", text: "Link the help article, so the customer can check.", icon: "book", tone: "teal" }}
+  otherwise={{ title: "Answer, and show the source", text: "Link to the help article, so the customer can check.", icon: "book", tone: "teal" }}
 />
 
-Count an honest "I don't know" as a pass when you test answers, or you'll push the assistant toward guessing. And if it changes anything, let the customer undo it from the same place (P5.1).
+When you mark its answers, count an honest "I don't know" as a pass. If you count it as a fail, the team will push the assistant to answer everything, and it'll start guessing. If you later let the assistant change settings itself, let customers undo the change in the same place.
 
-Also check that Sam's team can take the handoffs. A handoff into an unwatched queue is a dead end with a friendly message.
+Ask Sam whether Support has time for the questions it will hand over. If nobody is reading them, the customer is told that a person will help, and then nobody does.
 
-EU law has duties to tell people they're dealing with AI and to mark AI-generated content. Ask Legal what applies to you. J5 covers this.
+There are also EU laws about telling people they're dealing with an AI, and about marking content that AI made. Ask your legal team what applies to you.
+
+<Check
+  id="p5-6.check-unknown"
+  objective="p5.launch"
+  question="A customer asks the assistant how to print a week's calendar. It's the first time they've asked, and no help article mentions printing. What should the assistant do?"
+  options={[
+    "Give the steps that most scheduling apps use",
+    "Say it doesn't know, and offer a person",
+    "Link to the nearest article, about calendar views",
+    "Say that Larkspur can't print calendars",
+  ]}
+  answer={1}
+  why={{
+    0: "Those steps may not exist in Larkspur. The customer would go looking for a button that isn't there.",
+    2: "The article doesn't answer the question, so the customer has to read it to find that out.",
+    3: "No article about printing doesn't mean you can't print. That would be a guess, said as a fact.",
+  }}
+  explain="The help center doesn't say, so the assistant can't know. If it says so and offers a person, the customer gets an answer. You also find out that an article is missing."
+/>
 
 </Step>
 
 <Step>
 
-## Beta results
+## Agree what would make you switch it off
 
-The reason for a beta is to see what real customers ask. Teresa Torres, a product discovery coach, found that an AI coach which did well on its builders' own transcripts [needed a released beta to get real ones](https://www.producttalk.org/ai-evals/). (Torres sells courses and partners with a discovery tool company.) Your team asks tidy questions. Customers don't.
+Suppose the assistant is live, and it gives an answer that makes a clinic send a message by mistake. Some people will want to switch it off, and others will say it was only one answer. It's a bad moment to have that argument, so settle it before launch. Write down what would have to happen, what you'll do, how quickly, and who does it. That's called a **rollback trigger**.
 
-Before the beta, the team agreed a bar: each question type passes at least 90% of reviewed answers, with no severe failure. Severe means following the answer could cause harm that can't be undone. All numbers are invented.
+Try writing one for the assistant now. Then compare it with these two:
 
-<BetaBars />
+- **If one of its answers leads a customer to cancel, send or share something they didn't mean to,** you switch off that type of question the same day.
+- **Sam reads 40 answers every week. If fewer than 90% pass,** you take the assistant back to a beta the same day.
 
-Ship, ship narrower, or hold? Decide before the next step.
+Yours can be different. Check that anyone on the team could tell whether it has happened, and that it names one person. Then try the switch before launch to make sure it works.
+
+Once it's live, these are worth watching in the first week:
+
+- **Real answers.** Read 20 to 50 of them yourself.
+- **People asking for a person,** or asking the same thing again in different words.
+- **Risky questions that got past the router.**
+- **What each customer costs you,** especially the ten most expensive.
+
+If customers can give an answer a thumbs down, use those to find bad answers. But don't take a quiet week to mean that all is well. Many people who get a wrong answer never tell you.
 
 </Step>
 
 <Step>
 
-## Ship narrower
-
-Ship how-to answers and suggested setting changes. Send the rest to the help article and a person, until they clear the bar.
-
-<RouterSplit />
-
-Three cautions make this real:
-
-- **Something has to recognize the type.** That part is the router. Test it like any other part.
-- **Block it in the product.** Send those questions elsewhere before the assistant can answer. Telling it in its instructions to avoid them isn't enough.
-- **The samples are small.** Suggested settings sit exactly on the bar with 20 reviewed. One more failure would have been 85%. Keep reading them.
-
-Holding everything is defensible if the router can't be trusted. Shipping everything isn't: two types missed a bar you set yourselves, and moving it now means it was never a bar.
+## Try it on another feature
 
 <Check
   id="p5-6.check-narrow"
   objective="p5.launch"
-  question="Jordan argues: 'It passed 86% overall. Lower the bar to 85% and ship it all.' What's the best reply?"
+  question="Another team at Larkspur has an AI that drafts messages to clients. They agreed that each type must pass 90%, with no severe failures. Reminders passed 58 of 60. Cancellation notices passed 11 of 15, and two gave the wrong date. That's 92% overall, and they want to launch. What do you say?"
   options={[
-    "85% is too low for any AI feature",
-    "Agreed, since the difference from 90% is small",
-    "We should hold everything back until all four types reach 95%",
-    "Two types still fail badly. Ship the two that passed",
+    "Launch both. 92% is above the 90% they agreed on",
+    "Launch both, and ask customers to report wrong dates",
+    "Hold both back until cancellation notices reach 90%",
+    "Launch reminders, and hold back cancellation notices",
   ]}
   answer={3}
   why={{
-    0: "No single number is right for every feature. What matters is what the failures do.",
-    1: "The overall figure is held up by easy questions. The risky types are far below it.",
-    2: "That delays the parts that work, and raises the bar after the fact just as Jordan is lowering it.",
+    0: "The 90% was for each type. Cancellation notices only passed 73% of the time, and all the reminders hide that.",
+    1: "By the time a customer reports it, the client has already read the wrong date.",
+    2: "Reminders passed, so there's no reason to make customers wait for them.",
   }}
-  explain="Argue from the results for each question type, and from the severe cases. Narrowing gets value out now without exposing customers to the parts that failed."
+  explain="Most of the messages they tested were reminders, so the overall figure mostly tells you about reminders. Look at each type, and at what the worst failures would do. A client with the wrong date could miss an appointment."
 />
-
-</Step>
-
-<Step>
-
-## Agree the rollback before launch
-
-A **rollback trigger** is a condition, written down in advance, that turns the feature off or back without a debate. Name who can pull it, and check that the switch works.
-
-For the assistant:
-
-- Any confirmed case where its answer led a customer to cancel, send or expose something they didn't mean to: that question type goes off the same day.
-- Someone reviews 40 answers every week. If fewer than 90% pass, the assistant goes back to beta.
-
-In week one, watch:
-
-- **The answers.** Read 20 to 50 real ones yourself.
-- **Handoffs and repeats:** how often people ask for a person, or ask again in new words.
-- **Out-of-scope questions** that reached the assistant anyway.
-- **Cost per account,** especially the top ten.
-
-Thumbs-down counts help you find cases. A quiet week proves little, since many people who get a wrong answer don't rate it.
 
 <Check
   id="p5-6.check-trigger"
   objective="p5.launch"
-  question="Which is a usable rollback trigger?"
+  question="That team launches the reminders. Which of these is a rollback trigger they could use?"
   options={[
-    "We'll pull it if the team comes to feel that answer quality is slipping below what customers should get",
-    "One answer causing an unintended client message turns that type off that day. You decide",
+    "We'll switch it off if the team comes to feel that the quality of the reminders is slipping",
+    "If one reminder goes out with a wrong date, Priya switches it off that day",
     "We'll review the numbers at the end of the quarter",
-    "We'll pull it if customers are unhappy",
+    "We'll switch it off if customers are unhappy",
   ]}
   answer={1}
   why={{
-    0: "'Comes to feel' starts an argument at the worst moment, with people who want it to stay on.",
-    2: "That's a review date. It gives no condition, and harm can pile up for three months.",
-    3: "Unhappy how, how many, measured where? Nobody can tell whether it has fired.",
+    0: "People will disagree about whether it's slipping, and some of them will want to keep it on.",
+    2: "That's a date for a meeting. Wrong reminders could go out for three months before then.",
+    3: "How unhappy, and how many customers? Nobody could say whether it had happened.",
   }}
-  explain="A trigger names the event, the action, the timing and the owner. Anyone can tell whether it has happened."
+  explain="It says what has to happen, what they'll do, how quickly, and who does it. Nobody has to argue about whether it's time."
 />
 
 </Step>
 
 <Step>
 
-## The one-pager
+## Put it all on one page
 
-This template pulls the whole module onto one page. Fill it in for a feature of yours, and attach the eval (your quality test): the cases, the criteria and the latest results. If an AI does your grading, "grader's missed failures" means bad answers it wrongly passed.
+You can use this template for an AI feature of your own. It brings together what you'd need to show someone like Gwen: what the feature is for, how you tested it, what it costs and when you'd switch it off.
+
+Two lines may need explaining. "Autonomy level" means how much the feature may do without asking. "Eval" means your test: the questions you tried, your rules for a good answer, and the results. If an AI marks the answers for you, "grader's missed failures" is the number of bad answers it passed by mistake.
 
 <Prompt
   label="AI feature one-pager"
@@ -172,13 +228,13 @@ Ask Legal: [AI disclosure and content marking]`}
 
 <Step>
 
-<Callout title="Take this with you" kind="key">
-- Decide **what happens when it's wrong** before you ship.
-- Read results **by question type,** with the severe cases listed. **Ship narrower** is often the best call.
-- Set the bar and the **rollback trigger** in advance, with an owner.
-- After launch, keep reading answers.
+<Callout title="What to remember" kind="key">
+- Look at the results for **each type of question,** and at the worst answers. One overall score can hide them.
+- You can **launch the parts that passed** and hold back the rest.
+- Decide **what it does when it can't answer:** say so, and offer a person.
+- Before launch, write down **what would make you switch it off,** and who does it.
 </Callout>
 
-**Try it this week:** write the rollback trigger for one AI feature that's already live. If you can't, take that to its owner.
+**Try it this week:** pick an AI feature your company already offers and ask its owner what would make them switch it off. If there's no clear answer, write one together.
 
 </Step>

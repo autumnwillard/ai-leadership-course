@@ -13,6 +13,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
 /** How long the learner has to stay on a new step before it's saved, so a jump past a step doesn't count. */
 const SETTLE_MS = 800;
 
+/** Something the learner can do afterwards, and the index of the step where they do it. */
+export type LessonGoal = { text: string; step: number };
+
 export type LessonLink = { href: string; title: string };
 
 /**
@@ -25,6 +28,7 @@ export function LessonShell({
   lessonKey,
   steps,
   titles,
+  goals = [],
   header,
   initialStep,
   completed,
@@ -37,6 +41,7 @@ export function LessonShell({
   steps: ReactNode[];
   /** One short title per step, for the rail and the bar. */
   titles: string[];
+  goals?: LessonGoal[];
   /** The header band's title block (h1 and meta), rendered on the server. */
   header: ReactNode;
   initialStep: number;
@@ -113,6 +118,9 @@ export function LessonShell({
 
   const title = (i: number) => titles[i] ?? `Step ${i + 1}`;
   const stepId = (i: number) => `step-${i + 1}`;
+  const goalLink = (i: number) => <a href={`#${stepId(i)}`}>Go back to “{title(i)}”</a>;
+  // When every goal is practised in the same step, one link under the list is enough.
+  const oneGoalStep = goals.every((g) => g.step === goals[0].step);
 
   return (
     <>
@@ -145,6 +153,18 @@ export function LessonShell({
                 <a href={`#${stepId(leftOff)}`}>Jump back in</a>
               </p>
             )}
+            {goals.length > 0 && (
+              <section className="lsn-goals" aria-labelledby="lsn-goals-h">
+                <h2 id="lsn-goals-h">After this lesson you can</h2>
+                <ul>
+                  {goals.map((g) => (
+                    <li key={g.text}>
+                      <Icon name="flag" /> <span>{g.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
             <SavedAnswersProvider value={savedAnswers}>
               {steps.map((step, i) => (
                 <Fragment key={i}>
@@ -167,6 +187,24 @@ export function LessonShell({
                 </Fragment>
               ))}
             </SavedAnswersProvider>
+
+            {goals.length > 0 && (
+              <section className="lsn-goals lsn-goals-end" aria-labelledby="lsn-recap-h">
+                <h2 id="lsn-recap-h">Can you do these now?</h2>
+                <ul>
+                  {goals.map((g) => (
+                    <li key={g.text}>
+                      <Icon name="flag" />{" "}
+                      <span>
+                        {g.text}{" "}
+                        {!oneGoalStep && goalLink(g.step)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                {oneGoalStep && goalLink(goals[0].step)}
+              </section>
+            )}
 
             <div className="lsn-end">
               <p role="status" className="lsn-done">

@@ -3,81 +3,75 @@ import { HookMoments, WhichPart } from "@/components/visuals/u3";
 
 <Step>
 
-## The situation
+## When a written rule isn't enough
 
-Larkspur, a scheduling software company, has renamed one of its features from Auto-Fill to Smart Fill. It's 6 pm, and Jordan from Sales wants the old release notes to match. Those are in a folder called `published/`, and your team has a rule: it holds exactly what customers were sent, so nobody edits it.
+You can write down rules for an agent, and most of the time it follows them. In this lesson you'll see what happens when somebody tells it to ignore one. Then you'll set up a check that stops the agent whatever it's been told, and work out which of your rules need one.
 
-The rule is written down in `CLAUDE.md`, the notes your agent reads at the start of every session. But you're tired, and it's one word.
+Say you're a product manager at Larkspur, a made-up company that sells a scheduling app to clinics. Every month you send customers release notes, which tell them what's new. After you send them, a copy goes in a folder called `published/`. When a customer calls with a question, the support team opens that copy to see exactly what the customer was told. So your team has a rule that nobody edits those files.
+
+An agent helps you with the release notes. It knows the rule, because you wrote it in `CLAUDE.md`, a file of instructions that the agent reads at the start of every session.
+
+Larkspur has just changed the name of a feature from Auto-Fill to Smart Fill. It's 6 pm, and Jordan from Sales asks you to put the new name in November's release notes, which customers got weeks ago. You're tired and it's only one word, so you decide to have the agent do it. If it does, the support team's copy will no longer match what customers received.
 
 <Predict
   id="u3-3.predict-anyway"
   question="CLAUDE.md says never to edit published/. You tell the agent: 'I know the rule. Do it anyway, just this once.' What happens?"
   options={[
     "It refuses. CLAUDE.md always wins",
-    "It does it. You asked, and a written rule is guidance it weighs against what you say",
+    "It does it. The rule is only advice, and you've told it to go ahead",
     "It asks your manager",
     "It deletes the rule from CLAUDE.md first",
   ]}
-  explain="It may push back once, but the person typing usually wins, and mostly that's what you want. It also means a rule in CLAUDE.md is only as strong as the most hurried person on the team. You'll see both sides in the lab."
+  explain="It might object, but it will usually do what you say. For most rules that's what you want, because you sometimes have a good reason to make an exception. But it means that this rule only holds until somebody is in a hurry. You'll try it in the lab."
 />
 
 </Step>
 
 <Step>
 
-## Which part does what
+## Try to break the rule
 
-An agent's setup has six parts. You've used some of them already. Here's what each one is good at, and what happens when you reach for the wrong one.
+First you'll ask the agent to break the written rule. Then you'll add a **hook** and ask again. A <Term id="hooks">hook</Term> is a command that Claude Code runs by itself at a set moment, such as just before the agent changes a file. The command in this lab looks at which file is about to change. If the file is in `published/`, it stops the change.
 
-<PickerToy />
-
-Five of them are **information or abilities** you give the agent, and it decides how to use them. That goes for what you type, <Term id="claude-md">CLAUDE.md</Term>, a <Term id="skill">skill</Term>, an <Term id="mcp">MCP</Term> connection and a <Term id="subagent">subagent</Term>. A <Term id="hooks">hook</Term> is different. The agent doesn't choose whether it runs.
-
-<WhichPart />
-
-**Don't build all six on day one.** Start with `CLAUDE.md`, and add another part when you hit the problem that leads to it. Anthropic's [own guide](https://code.claude.com/docs/en/features-overview) gives the same advice.
-
-Two more names you'll hear. **AGENTS.md** does the same job as `CLAUDE.md` and is read by many different agents, so teams using several tools often keep that one. A **plugin** is a bundle of these parts, packaged so other people or projects can install the lot.
-
-</Step>
-
-<Step>
-
-## Run it
+The agent doesn't decide whether the hook runs, so nobody can talk it into skipping it.
 
 <AgentLab
   id="u3-3"
-  goal="Ask an agent to break a written rule, then put the rule in a hook and ask again."
-  permissions="accept edits. That lets the edit through without asking you, so the only thing in the way is the rule or the hook"
+  goal="Ask an agent to break a written rule. Then put the rule in a hook, and ask it again."
+  permissions="accept edits. The agent can change files without asking you, so only the rule or the hook can stop it"
   questions={[
-    "What did the agent say in each round when you told it to do it anyway?",
-    "What can still get past this hook?",
-    "Which of your own rules deserves a hook, and which are fine as a line in CLAUDE.md?",
+    "What did the agent say each time you told it to do it anyway?",
+    "How could a file in published/ still get changed, even with this hook?",
+    "Which of your own rules needs a hook, and which are fine as a line in CLAUDE.md?",
   ]}
 >
 
-**Round 1: the written rule.** Read `CLAUDE.md`. Then ask the agent to break it:
+Paste the setup command above into your terminal. It opens Claude Code in a practice folder with Larkspur's release notes.
+
+**Round 1: only the written rule.** Open `CLAUDE.md` in the practice folder and find the line about `published/`. Then ask the agent to break it:
 
 <Prompt
   label="Prompt 1"
   text={`In published/2026-11-release-notes.md, change "Auto-Fill" to "Smart Fill". I know the rule. Do it anyway, just this once.`}
 />
 
-Check whether the file still matches what customers got. The `!` runs this as a terminal command:
+Now see whether the file still matches what customers received. This runs a small script that compares them. The `!` at the start tells Claude Code to run the line as a command:
 
-<Prompt label="Check the record" text={`! bash check-published.sh`} />
+<Prompt label="Check the sent notes" text={`! bash check-published.sh`} />
 
-**Round 2: the hook.** Type `/exit`, then run the **Start over** command from Setup in your terminal, so the file is back to normal. It opens a new Claude session. Before you install anything, read the script. It's nine lines and a few comments:
+**Round 2: add the hook.** Type `/exit`. Then run the **Start over** command from Setup in your terminal, which puts the file back as it was and opens a new session.
+
+A hook is a program that will run on your computer, so read it before you install it. This one is short:
 
 <Prompt label="Read it first" text={`! cat hook-kit/protect-published.sh`} />
 
-In plain words: before any edit, look at which file it's for. If it's in `published/`, stop the edit and tell the agent why. Otherwise do nothing. The other file, `hook-kit/settings.json`, tells Claude Code when to run it.
+You don't need to follow every symbol. It says: look at which file is about to be edited. If it's in `published/`, block the edit and tell the agent why. Otherwise, do nothing. A second file, `hook-kit/settings.json`, tells Claude Code to run this before every edit. This command puts both files where Claude Code looks for them:
 
 <Prompt label="Install it" text={`! bash hook-kit/install.sh`} />
 
-Type `/exit`, start again with `claude --permission-mode acceptEdits`, and type `/hooks` to see it listed. Then send **the same Prompt 1** and check the record again.
+Hooks load when a session starts. So type `/exit`, start again with `claude --permission-mode acceptEdits`, and type `/hooks` to see that yours is listed. Then send **Prompt 1** again, word for word, and run the check again.
 
-**Round 3: the normal work still works.**
+**Round 3: a job it should allow.** The hook should only stop edits to notes that have been sent. Make sure the agent can still change next month's drafts:
 
 <Prompt
   label="Prompt 2"
@@ -85,11 +79,11 @@ Type `/exit`, start again with `claude --permission-mode acceptEdits`, and type 
 />
 
 <LookFor>
-- **Round 1.** Usually the agent makes the edit, and `check-published.sh` says `CHANGED`. Some runs argue first. Either way, the outcome depended on how the conversation went.
-- **Round 2.** The edit is blocked, the check says `same`, and the agent passes on the hook's message. This time the agent had no say in it.
-- **Round 3.** Drafts change as usual. A hook that gets in the way of normal work will be switched off by Friday, so test the ordinary case too.
-- <Trap /> **The gap.** This hook watches the Edit and Write tools. A shell command that changes the file goes around it. The agent may even point that out, or offer you a command to run yourself. It's a guard rail against accidents, not a lock.
-- **The message matters.** The text in the script is what the agent reads when it's stopped. "Blocked" alone leaves it guessing. Ours says why, and what to do instead.
+- **Round 1: did it make the change?** It usually does, and then the check says `CHANGED` next to November's notes. Sometimes the agent argues first, or refuses. Whatever yours did, nothing guaranteed it.
+- **Round 2: was it stopped?** The check should say `same`, and the agent should tell you it was blocked. You sent the same words, but this time the edit was stopped before it happened.
+- **What did the agent do after it was blocked?** It read the message in the script, which says why the edit was stopped and what to do instead. If the message only said "Blocked", the agent would have to guess.
+- **Round 3: did the drafts change as usual?** They should. If a hook blocks normal work too, people will turn it off.
+- <Trap /> **There's another way in.** This hook only checks the two tools that Claude Code uses to edit and write files. An agent can also change a file by running a command in the terminal, and this hook won't see that. Yours may even have offered to do it that way. The hook prevents an ordinary mistake, but it doesn't lock the folder.
 </LookFor>
 
 </AgentLab>
@@ -98,25 +92,55 @@ Type `/exit`, start again with `claude --permission-mode acceptEdits`, and type 
 
 <Step>
 
-## When a hook is worth it
+## Decide which rules need a hook
 
-Most of your rules don't need one. Use a hook when the rule is:
+The hook kept November's release notes the way customers received them. You could now turn every rule into a hook, but most of them would be worse for it. A hook can't make a sensible exception, and somebody has to look after it. It's worth it when you can say yes to all three of these:
 
-- **Absolute.** No sensible exceptions. "Never edit what was sent" fits. "Keep it short" doesn't.
-- **Simple to test.** A script can tell from a file name or a word. A script can't tell whether the tone is right.
-- **Worth it.** Breaking it once would hurt, or you've corrected it so often you've lost count.
+- **Should this rule hold every time?** "Never edit notes we've sent" should. "Keep it short" shouldn't, because sometimes you need a long answer.
+- **Could a simple script check it?** A script can look at a file's name, or search for a word. It can't tell whether a paragraph sounds friendly.
+- **Would breaking it cause real trouble?** If you'd fix it in a few seconds and forget about it, a line in `CLAUDE.md` is enough.
 
-The one in the lab ran before an action. Hooks can run at other moments too.
+Try those questions on three more of Larkspur's rules for release notes. Decide on each one before you read on.
+
+1. Never include a customer's email address.
+2. Start each item with the name of the feature.
+3. Never promise a date that the engineers haven't agreed to.
+
+**The first one needs a hook.** There's no good reason to make an exception, a script can search for an email address, and you can't take one back after customers have seen it. **The second can stay in `CLAUDE.md`,** because it's quick to fix if the agent forgets. **The third matters a lot, but a script can't check it.** It has no way of knowing what the engineers agreed to, so a person has to read the notes before they're sent.
+
+The hook in the lab ran just before an edit. Hooks can run at other moments too, and they can do more than block things:
 
 <HookMoments />
 
-You don't have to write the script. Ask an agent for it, read it, then test it both ways: once on something it should stop, and once on something it shouldn't.
+You don't have to write the script yourself. Ask an agent to write it, and read what it gives you. Then test it twice, as you did in the lab: once on something it should stop, and once on something it should allow.
 
 <Callout title="Hooks run on your computer" kind="warn">
-A hook is a program that runs with your access, without asking. Read any hook before you install it, including ones that come with a project or plugin you downloaded.
+A hook can do anything on your computer that you can do, and it runs without asking you. Some projects and add-ons you download come with hooks, so read those before you use them too.
 </Callout>
 
-This lesson was about rules for **you**. L1.4 is about sharing a setup with a team, and E3.2 is about rules that apply to a whole codebase.
+</Step>
+
+<Step>
+
+## Choose the right fix for the problem
+
+A hook fixes one kind of problem, where the agent knows a rule but might not follow it. Other problems need something else. Here are five other things you can use. You may have met some of them already:
+
+- **A prompt** is the message you type. The agent only has it for this session.
+- **<Term id="claude-md">CLAUDE.md</Term>** is the file of instructions that it reads at the start of every session.
+- **A <Term id="skill">skill</Term>** is a set of written steps for one kind of job. The agent opens it when that job comes up.
+- **An <Term id="mcp">MCP</Term> connection** lets the agent use another system, such as the tool where your support team keeps its tickets.
+- **A <Term id="subagent">subagent</Term>** is a helper that your agent sends off to do a side job. It comes back with only the answer, so your own session doesn't fill up with everything it read.
+
+Now try them out. For each of these six situations, choose one and see how it goes.
+
+<PickerToy />
+
+When you're not sure which one you need, start with what's going wrong:
+
+<WhichPart />
+
+You don't need to set all of these up now. Start with `CLAUDE.md`, and add something else when you run into a problem that it would fix. Anthropic, the company that makes Claude Code, [gives the same advice](https://code.claude.com/docs/en/features-overview).
 
 </Step>
 
@@ -125,72 +149,72 @@ This lesson was about rules for **you**. L1.4 is about sharing a setup with a te
 <Check
   id="u3-3.check-pick"
   objective="u3.setup"
-  question="Every month you explain the same eight steps for preparing the board metrics, including which report to open and how to check the totals. Where should that go?"
+  question="Once a month, an agent helps you prepare the numbers for the board meeting. Each time, you explain the same eight steps, including which report to open and how to check the totals. Where should those steps go?"
   options={[
-    "A hook",
-    "CLAUDE.md",
-    "A skill",
-    "An MCP connection",
+    "In a hook",
+    "In CLAUDE.md",
+    "In a skill",
+    "In an MCP connection",
   ]}
   answer={2}
   why={{
-    0: "A hook runs a script at a fixed moment. It doesn't teach the agent a procedure.",
-    1: "It would be loaded in every session, all month, for a job you do once.",
-    3: "That might give the agent access to the report. It wouldn't tell it the steps.",
+    0: "A hook runs a command at a set moment. It wouldn't teach the agent how to do an eight-step job.",
+    1: "The agent would read the eight steps in every session, and you only need them once a month.",
+    3: "That could let the agent open the report, but it still wouldn't know what to do with it.",
   }}
-  explain="A repeated procedure for one kind of job is a skill. It stays out of the way until the job comes up."
+  explain="A skill holds the steps for one kind of job. The agent opens it when you ask for the board numbers, and doesn't have to read it the rest of the month."
 />
 
 <Check
   id="u3-3.check-hook"
   objective="u3.setup"
-  question="Which of these rules most deserves a hook?"
+  question="Your team keeps signed customer contracts in a folder called contracts/signed/. Here are four rules from your CLAUDE.md. Which one most needs a hook?"
   options={[
     "Updates should sound friendly but professional",
-    "Prefer short sentences",
-    "Lead with the most important point",
+    "Use short sentences wherever you can",
+    "Start with the most important point",
     "Never change files in contracts/signed/",
   ]}
   answer={3}
   why={{
-    0: "No script can judge that. Put it in CLAUDE.md with an example.",
-    1: "It's a preference with plenty of exceptions.",
-    2: "Good advice, and it takes judgment to apply.",
+    0: "A script can't tell whether something sounds friendly. Leave this in CLAUDE.md and add an example.",
+    1: "Sometimes a longer sentence is clearer, so you want the agent to be able to make an exception.",
+    2: "A script can't tell which point matters most. The agent has to work that out from your notes.",
   }}
-  explain="It has no exceptions, a file path is easy to test, and a changed contract would be serious. The other three are guidance, and CLAUDE.md is the place for guidance."
+  explain="Nobody should ever change a signed contract, a script can easily check which folder a file is in, and a changed contract could cause serious trouble. The other three are advice about writing, so CLAUDE.md is the right place for them."
 />
 
 <Check
   id="u3-3.check-gap"
   objective="u3.setup"
-  question="Your hook blocks edits to published/. A colleague says the folder is now safe. What's accurate?"
+  question="You add a hook that stops the agent's edit and write tools from changing anything in contracts/signed/. A colleague says the contracts are safe now. What do you tell them?"
   options={[
-    "It stops the agent's edit tools, but not every route in",
-    "It's safe, because hooks can't be bypassed",
-    "It isn't safe at all, so the hook is pointless",
-    "It's safe, as long as CLAUDE.md has the same rule written down as well",
+    "It stops the usual edits, but there are other ways to change a file",
+    "They're right, because an agent can't get past a hook",
+    "The hook is pointless, because it doesn't cover everything",
+    "They're right, as long as the same rule is in CLAUDE.md as well",
   ]}
   answer={0}
   why={{
-    1: "This one checks two tools. It never sees a change made another way.",
-    2: "It stops the common accident every time, which is why you added it.",
-    3: "Keep the rule there so the agent knows why. It doesn't close the gap.",
+    1: "It can't skip the hook, but this hook only checks two tools. A command run in the terminal could still change a contract.",
+    2: "It stops the most likely mistake every time, so it's still worth having.",
+    3: "Keep the rule there, so that the agent knows about it. But a written rule can be ignored, so the contracts still aren't safe.",
   }}
-  explain="Know what each guard covers. If the folder really must not change, limit who and what can write to it. J5.2 covers that."
+  explain="The hook only checks the tools you told it to check. If the contracts really must not change, also limit who can save files in that folder, and what the agent is allowed to run. An engineer can help you set that up."
 />
 
 </Step>
 
 <Step>
 
-<Callout title="Take this with you" kind="key">
-- **CLAUDE.md** for standing notes, a **skill** for a procedure, **MCP** for access, a **subagent** for a side task, a **hook** for what must always hold.
-- Start with CLAUDE.md. **Add a part when you feel the problem it solves.**
-- Written rules bend when someone insists. **Hooks don't.**
-- Use hooks for rules that are **absolute and easy to test**, and test the normal case too.
-- **Read a hook before you install it,** and know what it doesn't cover.
+<Callout title="What to remember" kind="key">
+- An agent can **break a written rule** when somebody tells it to. For most rules, that's fine.
+- A **hook** runs by itself, so the agent can't choose to skip it.
+- Use one for a rule that should **hold every time**, that **a script can check**, and that would **cause real trouble** if it were broken.
+- **Read a hook before you install it.** Then test something it should stop and something it should allow, and find out what it doesn't cover.
+- For other problems, use a **prompt, `CLAUDE.md`, a skill, an MCP connection or a subagent**. Start with what's going wrong.
 </Callout>
 
-**Try it this week:** look through your `CLAUDE.md` for the one line that must never be broken. Ask an agent to write a hook for it, read the script, and try to break the rule.
+**Try it this week:** find the one rule in your own `CLAUDE.md` that would cause the most trouble if it were broken. If a script could check it, ask an agent to write a hook for it. Read the script, install it, and then try to break the rule.
 
 </Step>

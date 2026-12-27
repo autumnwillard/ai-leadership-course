@@ -3,11 +3,15 @@ import { HarmMap } from "@/components/visuals/p5";
 
 <Step>
 
-## The situation
+## What should the team fix first?
 
-You're a product manager at <Term id="larkspur">Larkspur</Term>, a scheduling app. The team has a prototype AI assistant that answers customers' questions from the help center. So far it has answered a few hundred questions from your own team and Support. Raj, an engineer, suggests a dashboard to track quality: thumbs-down rate, answer length, a model that scores each reply. It's about a week of work.
+In this lesson you'll read twelve answers from an AI assistant, mark each one pass or fail, sort the bad ones by what went wrong, and choose what to fix first. You can do this for any AI feature, and you don't need any special tools.
 
-You have the log of questions and answers open. So far, nobody has read more than a handful of answers end to end.
+You're a product manager at <Term id="larkspur">Larkspur</Term>, a made-up company that sells a scheduling app to businesses that take appointments, like clinics and salons. Your team is building an AI help assistant for the app. A customer types a question, and the assistant answers it using the help center, which is Larkspur's collection of how-to articles.
+
+Customers don't have it yet. So far it's a prototype that has answered a few hundred questions from your own team and from Support. Some of those answers were wrong, and you want to fix the worst problems before a customer relies on one.
+
+You decide what the team works on next. Raj, one of the engineers, suggests spending a week on a dashboard that tracks quality. It would show how often people click thumbs-down, how long the answers are, and a score for each answer from another AI model. All the questions and answers are saved in a log, but nobody has read more than a handful of them from start to finish.
 
 <Predict
   id="p5-3.predict-first"
@@ -18,30 +22,34 @@ You have the log of questions and answers open. So far, nobody has read more tha
     "Ask an agent to read the whole log and report the main problems",
     "Switch to the most capable model first, so you aren't studying a weaker one's mistakes",
   ]}
-  explain="You don't yet know what to measure. A dashboard built now counts whatever was easy to count. Hamel Husain and Shreya Shankar, who write about testing AI products, advise doing this before building any tools: read outputs, write down what went wrong, then decide what to build."
+  explain="You don't know yet what goes wrong, so you don't know what the dashboard should count. Raj would end up measuring whatever is easy to measure, like answer length, and that may not be the problem. Read some answers first. It takes less than a morning, and then you can decide what's worth building."
 />
 
 </Step>
 
 <Step>
 
-## Read first
+## How to read the answers
 
-This is <Term id="error-analysis">error analysis</Term>, and it's plain work. Husain and Shankar suggest [30 minutes reading 20 to 50 outputs whenever you make a significant change, and annotating at least 30 yourself before looking at an agent's suggestions](https://hamel.dev/blog/posts/evals-faq/). (They teach a paid course, and Husain also works at OpenAI.)
+Take one answer at a time and decide whether it passes or fails. If it fails, write a short note about what's wrong, such as "told them to use a feature they don't have". Don't try to come up with categories yet. When you've finished, put similar notes together in piles and see which piles you get. This is called <Term id="error-analysis">error analysis</Term>.
 
-The order matters. If an agent hands you its categories first, you'll sort answers into them and miss what it missed.
+You don't have to read hundreds. Hamel Husain and Shreya Shankar, who write about testing AI products, suggest [spending 30 minutes on 20 to 50 answers whenever you make a big change, and marking at least 30 yourself before you look at an agent's suggestions](https://hamel.dev/blog/posts/evals-faq/). (They teach a paid course on this, and Husain also works at OpenAI.)
 
-For each answer: pass or fail, and if fail, one short note on what's wrong. Don't invent categories yet. Then group the notes.
+There's a good reason to go before the agent. If it gives you a list of problems first, you'll tend to look for the problems on its list. You could easily miss the one it didn't notice.
 
 </Step>
 
 <Step>
 
-## Twelve answers
+## Read and sort twelve answers
 
-Your turn. For each answer, treat the help center as the truth.
+Here are twelve from the log. The help center's version is under each one, and you can take that as correct.
 
-A few names you'll see: Starter and Team are Larkspur's subscription plans, and Team includes more. Exchange Online and Exchange 2016 are the new and old versions of the Microsoft system behind Outlook calendars. Larkspur recently fixed a bug where moved appointments didn't update in Outlook, but only for Exchange Online.
+You'll see a few names that need explaining:
+
+- **Starter and Team** are Larkspur's two subscription plans in this exercise. Team has more features.
+- **Exchange Online and Exchange 2016** are a newer and an older version of the Microsoft system behind Outlook calendars. Each customer uses one or the other.
+- **The sync fix:** Larkspur copies appointments into Outlook. When an appointment was moved, Outlook used to keep showing the old time. That's now fixed, but only for customers on Exchange Online.
 
 <OutputsToy />
 
@@ -49,81 +57,106 @@ A few names you'll see: Starter and Team are Larkspur's subscription plans, and 
 
 <Step>
 
-## The grouping
+## What the piles tell you
 
-Six pass and six fail. Two of the passes, a5 and a12, tell the customer "no", and they're right.
+Six answers pass and six fail. Two of the ones that pass, a5 and a12, tell the customer "no". They may not feel helpful, but they're correct, and a customer is better off with a correct "no" than with steps that don't work.
 
-The biggest group, a1, a3 and a4, gives answers for the wrong plan or calendar type. They share a likely cause: the assistant isn't told, or isn't using, the customer's plan and calendar type. a3 is worse than it looks. The sync fix doesn't cover this customer's Exchange 2016, but the assistant says it does. They'll wait for an update that won't come.
+**Wrong plan or calendar (a1, a3, a4).** These answers would be right for a different customer. That suggests they share a cause: the assistant may not be told which plan and calendar the customer has. If Raj finds that's true, one fix could deal with all three.
 
-The second group, a7 and a9, names settings that don't exist. It has a cheap guard: check setting names against the product's list with code.
+**Made-up setting (a7, a9).** The assistant named settings that don't exist. Larkspur has a list of its real settings, so a small program can compare each name with the list before the customer sees the answer.
 
-That leaves a10, alone in its group.
+**Clients get a surprise (a10).** The assistant said clients wouldn't be told about cancelled appointments, when in fact they're told at once. There's only one of these.
 
 </Step>
 
 <Step>
 
-## Frequency and severity
+## Why the smallest pile comes first
 
-By count, plan and calendar mistakes are first. By harm, a10 is. A customer who believes it may cancel a day of appointments and surprise every client on it.
+If you only counted, you'd start with the three plan and calendar mistakes. But think about what happens to the customer in each case. Somebody with the wrong steps loses some time and probably contacts Support. Somebody who believes a10 might cancel a whole Friday, expecting to call their clients first, and every client gets a notice that can't be taken back.
 
-Rank on both:
+So look at two things: how often a mistake happens, and how much harm it does.
 
 <HarmMap />
 
-Twelve answers can't tell you that a10-type errors happen 1 time in 12. It could be 1 in 500. One sighting of a severe failure tells you it can happen, and that's enough to act.
+You may wonder whether a10 is common enough to matter. Twelve answers can't tell you. It could happen 1 time in 12 or 1 time in 500. But you've seen that it can happen, and one is enough to upset a clinic's whole client list. That's a good enough reason to stop it now.
 
-Only now is tooling worth discussing. You know three things to watch, so build checks for those.
+You can now give the team a better plan than the dashboard. First, have the assistant stop answering questions about cancelling and link to the help article instead. Next, give it the customer's plan and calendar with every question. Then add the program that checks setting names. If you still want a dashboard after that, you know which three mistakes it should count.
+
+</Step>
+
+<Step>
+
+## Try it on some new answers
+
+<Check
+  id="p5-3.check-piles"
+  objective="p5.errors"
+  question="An online shop's AI assistant gave three wrong answers. (1) It told a customer in Canada the return rules for the US. (2) It gave a customer in France the US delivery price. (3) It sent a customer to a 'Returns Hub' page that doesn't exist. How would you sort them?"
+  options={[
+    "1 and 3 together, because both are about returns",
+    "1 and 2 together, because both ignore the customer's country",
+    "All three together, because all of them are inaccurate",
+    "Three separate piles, because each one is about something different",
+  ]}
+  answer={1}
+  why={{
+    0: "They're about the same topic, but they went wrong in different ways. Fixing the made-up page wouldn't fix the wrong country.",
+    2: "That's true, but it doesn't tell anyone what to fix.",
+    3: "Look at what went wrong in 1 and 2. The same change could fix both.",
+  }}
+  explain="Sort by what went wrong, because that points to what you'd fix. Telling the assistant which country the customer is in could solve 1 and 2. The made-up page needs something else, such as checking each page name against a list."
+/>
 
 <Check
   id="p5-3.check-first"
   objective="p5.errors"
-  question="Of 40 answers: 9 are too long, 5 give steps for the wrong plan, 1 tells a customer an export can be undone when it can't. What goes first?"
+  question="You read 40 more of the help assistant's answers. 9 are too long, 5 give steps for the wrong plan, and 1 tells a customer that deleting a client's record can be undone, when it can't. What goes first?"
   options={[
     "Length, since it's the most frequent failure",
-    "The export claim, then the wrong-plan steps",
-    "All three in one prompt rewrite",
+    "The answer about deleting, then the wrong-plan steps",
+    "All three in one rewrite of the instructions",
     "Nothing until you have 500 graded answers",
   ]}
   answer={1}
   why={{
-    0: "A long answer wastes a minute. The count puts it first only if you ignore what each failure costs.",
-    2: "Change three things at once and you can't tell which change helped or what it broke.",
-    3: "More data sharpens the frequencies. It isn't needed to act on a failure you have seen that can hurt someone.",
+    0: "It's the most common, but a long answer only costs the customer a minute.",
+    2: "If you change three things at once, you can't tell which change helped, or which one broke something else.",
+    3: "More answers would tell you how often each mistake happens. You already know that one of them can lose a customer's records.",
   }}
-  explain="Severity first for the one that can't be taken back, then frequency. Length can wait."
+  explain="Start with the mistake that can't be undone, even though you've only seen it once. The other two can be put right, so do the one that causes more trouble next. The long answers can wait."
 />
 
 <Check
   id="p5-3.check-agent"
   objective="p5.errors"
-  question="Theo, a fellow PM, offers to have an agent read all 400 answers and list the failure types before you look. What do you say?"
+  question="Theo, another product manager, offers to have an agent read all 400 answers and list the kinds of mistakes before you look. What do you say?"
   options={[
     "Yes, it will be faster and more complete than reading a sample",
     "No, agents shouldn't be used on product quality at all",
     "Yes, then spot-check two of its examples per category",
-    "After I've graded a sample myself, so I can tell what its list is missing",
+    "After I've marked a sample myself, so I can tell what its list is missing",
   ]}
   answer={3}
   why={{
-    0: "Faster, yes. Whether it's complete is exactly what you can't judge without having read any yourself.",
-    1: "An agent is useful for finding more cases of a failure you've defined. The problem is only the order.",
-    2: "Checking its examples shows the categories are real. It can't show you the category it never made.",
+    0: "It would be faster. But if you haven't read any answers yourself, you can't tell whether its list is complete.",
+    1: "Agents can help here. Once you've seen a mistake, an agent can look for more like it.",
+    2: "That tells you whether the mistakes it found are real. It doesn't tell you about the ones it missed.",
   }}
-  explain="Your own reading gives you something to compare the agent against. It also keeps its categories from becoming the only ones you can see."
+  explain="When you've read some yourself, you have something to compare the agent's list with. If you found a kind of mistake that isn't on it, you know the list has gaps."
 />
 
 </Step>
 
 <Step>
 
-<Callout title="Take this with you" kind="key">
-- **Read outputs before building anything** to measure them.
-- Note what's wrong in your own words, then group.
-- **Count tells you what's common. Severity tells you what can't wait.**
-- A correct "no" is a pass.
+<Callout title="What to remember" kind="key">
+- **Read some answers yourself** before you build anything to measure them.
+- Write down **what's wrong with each one**, then sort your notes into piles.
+- First fix whatever **does harm that can't be undone**, even if you've only seen it once. After that, look at what happens most.
+- **A correct "no" is a good answer.**
 </Callout>
 
-**Try it this week:** pull 20 real outputs from any AI feature or workflow you have, grade them pass/fail, and group the failures. Set a 30-minute timer.
+**Try it this week:** take 20 real answers or drafts from an AI tool you use at work. Give yourself 30 minutes to mark each one pass or fail and sort the failures into piles.
 
 </Step>

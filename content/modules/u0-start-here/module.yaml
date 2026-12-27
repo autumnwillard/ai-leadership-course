@@ -14,16 +14,34 @@ lessons:
     title: "What AI is, and what this course is for"
     summary: "The big picture in ten minutes: how today's AI works, what makes something an agent, and what you'll be able to do by the end."
     minutes: 10
+    goals:
+      - text: "Tell which of an AI's answers are probably guesses, by asking whether it had what it needed."
+        practice: "When to double-check it"
+      - text: "Check a quote an AI gives you by finding it in the original."
+        practice: "When to double-check it"
   - slug: 01-what-changed-in-the-last-6-months
     title: "Does your AI plan still hold?"
     summary: "Take a plan written in April 2026, see what has changed in AI since, and work out what to rewrite."
     minutes: 10
+    goals:
+      - text: "Go through a plan that uses AI and pick out the lines that need changing."
+        practice: "Try it on other plans"
+      - text: "Decide whether to switch to a new AI model by trying it on your own work."
+        practice: "Try it on other plans"
+      - text: "Look up when a new AI rule starts to cover something your company already sells."
+        practice: "Try it on other plans"
     objectives: [u0.landscape, u0.sowhat]
   - slug: 02-diagnostic
     title: "Find out where to start"
     summary: "Answer twelve short work situations and get a list of modules to begin with and ones you might skip."
     minutes: 10
+    goals:
+      - text: "Choose which modules to start with and which to skip, based on your answers to twelve work situations."
+        practice: "What your answers are used for"
   - slug: 03-meet-larkspur
     title: "Meet Larkspur, the company in the examples"
     summary: "Try the made-up company's scheduling app, see the bug that loses bookings, and meet the five people you'll be working with."
     minutes: 5
+    goals:
+      - text: "Explain what goes wrong for a business when a booking doesn't reach its Outlook calendar."
+        practice: "The company you'll be working for"

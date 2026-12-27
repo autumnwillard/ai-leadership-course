@@ -146,6 +146,16 @@ main:has(> .lsn) { max-width: var(--container-stage); padding-top: 1rem; }
 .lsn-resume { margin: 0 0 1.75rem; padding: 0.625rem 0.875rem; border: 1px solid var(--line); border-left: 2px solid var(--cyan); font-size: 0.9375rem; color: var(--dim); }
 .lsn-resume a { color: var(--cyan); text-decoration: underline; text-underline-offset: 0.2em; }
 
+/* --- What the learner can do afterwards: at the top, then again at the end with links back. */
+.lsn-goals { margin: 0 0 2rem; padding: 1rem 1.125rem; border: 1px solid var(--line); border-left: 2px solid var(--teal); }
+.lsn-goals-end { margin: 2.5rem 0 0; }
+.lsn-goals h2 { margin: 0 0 0.625rem; font-family: var(--font-display); font-size: 1.0625rem; font-weight: 600; color: var(--fg); }
+.lsn-goals ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.lsn-goals li { display: grid; grid-template-columns: 1rem minmax(0, 1fr); gap: 0.625rem; line-height: 1.5; color: var(--ink); }
+.lsn-goals li > svg { margin-top: 0.25rem; color: var(--teal); }
+.lsn-goals a { display: block; width: fit-content; font-size: 0.9375rem; color: var(--cyan); text-decoration: underline; text-underline-offset: 0.2em; }
+.lsn-goals > a { margin: 0.625rem 0 0 1.625rem; }
+
 /* --- After the last step: completion, then previous and next by name. */
 .lsn-end { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 .lsn-done { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-weight: 600; color: var(--teal); }

@@ -1,4 +1,4 @@
-# Lab U2.1: Research and synthesis
+# Lab U2.1: Check an agent's summary of customer feedback
 
 This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
 

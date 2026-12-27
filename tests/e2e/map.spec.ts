@@ -13,7 +13,7 @@ const DONE = "u1-agent-craft/01-the-agent-loop-felt";
 const NOW = "u1-agent-craft/02-goal-a-way-to-check-it";
 
 async function sql(statements: { sql: string; args?: (string | number)[] }[]) {
-  const db = createClient({ url: "file:data/test.db" });
+  const db = createClient({ url: "file:data/test.db", timeout: 5000 });
   try {
     for (const s of statements) await db.execute(s);
   } finally {

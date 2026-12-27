@@ -23,7 +23,7 @@ export function AnswerToy() {
       title="What would answer it?"
       goal={
         <>
-          Six situations from Larkspur. A “move” is a client changing the time of their own appointment, and some moves need the office&apos;s approval. <b>For each one, pick the cheapest thing that answers your question, and light all six.</b>
+          These six situations all come up at Larkspur while you work on letting clients move their own appointments. <b>For each one, pick the quickest way to find out what you need to know.</b> You can try as often as you like.
         </>
       }
     >
@@ -39,7 +39,7 @@ export function AnswerToy() {
       </div>
       <p className="ans-case">{c.text}</p>
       <fieldset className="ans-tools">
-        <legend className="toy-seg-l">What do you reach for?</legend>
+        <legend className="toy-seg-l">How would you find out?</legend>
         {TOOLS.map((t) => (
           <label key={t.id}>
             <input type="radio" name={`ans-${at}`} checked={pick === t.id} onChange={() => setPicks(picks.map((p, i) => (i === at ? t.id : p)))} />
@@ -55,7 +55,7 @@ export function AnswerToy() {
         </p>
         <i aria-hidden="true">{tool && (ok ? "✓" : "✕")}</i>
         <p>
-          <small>What you don&apos;t know</small>
+          <small>What you need to know</small>
           {tool ? c.asks : "?"}
         </p>
       </div>
@@ -63,11 +63,11 @@ export function AnswerToy() {
         <p role="status">
           {tool && (
             <>
-              <b>{ok ? "That answers it. " : "That answers a different question. "}</b>
-              {ok ? c.right : (c.wrong[tool.id] ?? "Have another look at what you don't know, then try again.")}
+              <b>{ok ? "That answers it. " : "That won't tell you. "}</b>
+              {ok ? c.right : (c.wrong[tool.id] ?? "Look again at what you need to know, then try another one.")}
             </>
           )}
-          {done === CASES.length && <b> All six lit.</b>}
+          {done === CASES.length && <b> That&apos;s all six.</b>}
         </p>
         {ok && at < CASES.length - 1 && (
           <button type="button" className="ans-next" onClick={() => setAt(at + 1)}>

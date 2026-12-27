@@ -39,6 +39,6 @@ export const ALL: Choice[] = (["all", "self"] as const).flatMap((who) =>
 /** The three headlines to find. Each is one setting out of the eight. */
 export const HEADLINES: { id: string; text: string; found: (c: Choice) => boolean }[] = [
   { id: "win", text: "“Up 10 points”", found: (c) => Math.round(answer(c).diff) >= 10 },
-  { id: "flop", text: "“Down more than 25”", found: (c) => answer(c).diff < -25 },
-  { id: "team", text: "The team’s own definition", found: (c) => c.who === "self" && c.split === "saw" && c.blanks === "out" },
+  { id: "flop", text: "“Down more than 25 points”", found: (c) => answer(c).diff < -25 },
+  { id: "team", text: "The team’s own rules", found: (c) => c.who === "self" && c.split === "saw" && c.blanks === "out" },
 ];

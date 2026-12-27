@@ -18,10 +18,10 @@ function Beam({ d }: { d: string }) {
 
 const JOBS = ["Plan", "Prepare", "Do it", "Check"];
 const RUNGS = [
-  { name: "Suggest", text: "It says what to do and where. The customer does it.", by: "appp" },
-  { name: "Draft for approval", text: "It prepares the change. The customer presses the button.", by: "aapp" },
-  { name: "Act with undo", text: "It makes the change and says so. The customer can reverse it.", by: "aaap" },
-  { name: "Act and report", text: "It does it and tells them after, or just answers. They check if they care to.", by: "aaa-" },
+  { name: "Suggest", text: "It explains how to change the reminder time. The customer does it.", by: "appp" },
+  { name: "Draft for approval", text: "It fills in the new time. Nothing changes until the customer presses the button.", by: "aapp" },
+  { name: "Act with undo", text: "It changes the time and says so. The customer looks, and can switch it back.", by: "aaap" },
+  { name: "Act and report", text: "It changes the time and tells the customer afterwards. Nobody has to check.", by: "aaa-" },
 ];
 
 /** Four levels of autonomy as a relay: each rung leaves the customer less to do. */
@@ -54,10 +54,10 @@ export function AutonomyRungs() {
   );
 }
 
-/** An instruction is a sign you can walk past; a missing tool is a wall. */
+/** An instruction drawn as a sign you can pass; a missing tool drawn as a wall. */
 export function SignOrWall() {
   return (
-    <HoloFigure title="An instruction is a sign. A missing tool is a wall.">
+    <HoloFigure title="Told not to send, or not able to send">
       <div className="hz-row hz-p5-walls">
         <div data-tone="amber">
           <svg viewBox="0 0 290 150" role="img" aria-label="The assistant's message goes straight under a sign saying don't send, and reaches the clients.">
@@ -71,9 +71,9 @@ export function SignOrWall() {
               <path className="hz-l" d="M214 89l9 7-9 7" />
               <HoloGlyph name="people" x={256} y={92} size={50} />
             </g>
-            <text className="hz-t is-q" x="145" y="120" textAnchor="middle">one bad turn</text>
+            <text className="hz-t is-q" x="145" y="120" textAnchor="middle">one mistake</text>
           </svg>
-          <p><b>It&apos;s been told not to.</b> The send tool is still there, so one bad turn can use it.</p>
+          <p><b>It&apos;s been told not to.</b> It still has a tool that sends messages, so one mistake is enough.</p>
         </div>
         <div data-tone="teal">
           <svg viewBox="0 0 290 150" role="img" aria-label="The assistant can only save a draft. A wall stands between the draft and the clients, and only the customer's click opens it.">
@@ -91,7 +91,7 @@ export function SignOrWall() {
             <g data-tone="azure" opacity="0.75"><HoloGlyph name="people" x={256} y={92} size={46} /></g>
             <text className="hz-t is-k" x="174" y="62">their click</text>
           </svg>
-          <p><b>It has no way to send.</b> It can save a draft. Only the customer&apos;s click gets it through.</p>
+          <p><b>It has no way to send.</b> It can only save a draft. The customer has to click to send it.</p>
         </div>
       </div>
     </HoloFigure>
@@ -134,26 +134,26 @@ function PassLine({ word, sam, marcus, tone, label, children }: { word: string; 
 /** Where two graders draw the pass line, with a vague word and with a checkable rule. */
 export function TwoPassLines() {
   return (
-    <HoloFigure title="A vague word puts the pass line in two places">
+    <HoloFigure title="With a vague rule, two people pass different answers">
       <PassLine word="“Is helpful”" sam={3} marcus={7} tone="amber" label="Ten answers from worse to better. Sam's pass line and Marcus's pass line are far apart, with four answers between them.">
-        They agree at the ends and split on the four in the middle.
+        Sam and Marcus mark the same ten answers. They agree on the worst and the best, but Marcus fails four that Sam passes.
       </PassLine>
       <PassLine word="“Answers the question asked, not a nearby one”" sam={5} marcus={5} tone="teal" label="The same ten answers. Sam and Marcus now draw the pass line in the same place.">
-        They draw the line in the same place, so there&apos;s nothing to argue about.
+        Now they know what to look for, so they pass and fail the same ones.
       </PassLine>
     </HoloFigure>
   );
 }
 
 const GATES: { name: string; sub: string; icon: "code" | "person"; tone: Tone; checks: string[] }[] = [
-  { name: "Code", sub: "free, and the same every time", icon: "code", tone: "teal", checks: ["The linked help article exists", "Every setting name is on the product's list", "Under 120 words", "No email addresses or phone numbers"] },
+  { name: "Code", sub: "almost free, and the same every time", icon: "code", tone: "teal", checks: ["The linked help article exists", "Every setting name is on the product's list", "Under 120 words", "No email addresses or phone numbers"] },
   { name: "Judgment", sub: "a person, or a model you've tested", icon: "person", tone: "cyan", checks: ["It answers the question asked", "The steps suit this customer's plan and calendar", "Saying “I don't know” was the right call"] },
 ];
 
 /** Answers go through the code checks first; only the survivors need judgment. */
 export function TwoGates() {
   return (
-    <HoloFigure title="Let code go first, so judgment gets fewer answers to read" caption="For code to find setting names, answers have to mark them somehow, for example as links.">
+    <HoloFigure title="Code goes first, so there are fewer answers to read" caption="A program can only check setting names if it can find them, so have the assistant write each one as a link.">
       <div className="hz-p5-gates">
         <Sheets n={6} label="Every answer" tone="azure" />
         {GATES.map((g, i) => (
@@ -190,23 +190,23 @@ const Ids = ({ ids }: { ids: string[] }) => <span className="hz-p5-ids">{ids.map
 /** The three piles placed by how often they happen and how much harm they do. */
 export function HarmMap() {
   return (
-    <HoloFigure title="Harm decides what can't wait. Count orders the rest.">
+    <HoloFigure title="Fix the most harmful mistake first, then the most common">
       <div className="hz-p5-map">
         <span className="hz-p5-y">More harm</span>
         <div className="is-stop" data-tone="red">
           <Ids ids={["a10"]} />
-          <p><b>Severe, even once: stop it now</b>The assistant could stop answering cancellation questions and link to the article.</p>
+          <p><b>Serious, even once: stop it now</b>Send questions about cancelling to the help article instead.</p>
         </div>
         <div className="is-cause" data-tone="amber">
           <Ids ids={["a1", "a3", "a4"]} />
-          <p><b>Frequent and moderate: fix the cause</b>Pass the plan and calendar type into every question.</p>
+          <p><b>Common, some harm: do this next</b>Tell the assistant the customer&apos;s plan and calendar.</p>
         </div>
         <div className="is-cheap" data-tone="azure">
           <Ids ids={["a7", "a9"]} />
-          <p><b>Frequent and mild: fix when cheap</b>Check setting names with code.</p>
+          <p><b>Common, little harm: do it if it&apos;s easy</b>Check setting names with code.</p>
         </div>
         <div className="is-note" data-tone="azure">
-          <p><b>Rare and mild</b>Note it and move on.</p>
+          <p><b>Rare, little harm</b>Write it down and move on.</p>
         </div>
         <span className="hz-p5-xl">More often</span>
       </div>
@@ -230,23 +230,23 @@ function Marks({ fails, passes }: { fails: string; passes: string }) {
   );
 }
 
-/** Three sets of labels for the same 20 answers: yours, a grader's, and one that passes everything. */
+/** Three sets of marks for the same 20 answers: Raj's, a grader's, and one that passes everything. */
 export function MissedFailures() {
   const passes = "vvvvvvvvvvvvvv";
   return (
-    <HoloFigure title="High agreement can hide most of the failures">
+    <HoloFigure title="The grader agreed 80% of the time and missed most of the bad answers">
       <div className="hz-p5-graders">
-        <p className="hz-p5-cols" aria-hidden="true"><span>6 you failed</span><span>14 you passed</span></p>
+        <p className="hz-p5-cols" aria-hidden="true"><span>6 Raj failed</span><span>14 Raj passed</span></p>
         <div>
-          <p><b>Your labels</b> 6 fail, 14 pass</p>
+          <p><b>Raj&apos;s marks</b> 6 fail, 14 pass</p>
           <Marks fails="xxxxxx" passes={passes} />
         </div>
         <div>
-          <p><b>AI grader</b> Agrees on 16 of 20: <b className="is-n">80%</b>. <em data-tone="red">Misses 4 of the 6 failures.</em></p>
+          <p><b>The AI grader</b> Agrees with Raj on 16 of 20: <b className="is-n">80%</b>. <em data-tone="red">Misses 4 of the 6 failures.</em></p>
           <Marks fails="xx!!!!" passes={passes} />
         </div>
         <div>
-          <p><b>One that passes everything</b> Agrees on 14 of 20: <b className="is-n">70%</b>. <em data-tone="red">Misses all 6.</em></p>
+          <p><b>A grader that passes everything</b> Agrees with Raj on 14 of 20: <b className="is-n">70%</b>. <em data-tone="red">Misses all 6.</em></p>
           <Marks fails="!!!!!!" passes={passes} />
         </div>
       </div>
@@ -265,13 +265,13 @@ export function TuneThenTest() {
   );
   return (
     <HoloSteps
-      title="Going round again fits these 20 better. New cases tell you if it's real."
+      title="Test a rewritten rule on answers you haven't looked at"
       steps={[
-        { label: "You label", text: "Mark all 20 answers pass or fail yourself, before the grader runs." },
-        { label: "It labels", text: "The grader marks the same 20. It can't see your labels." },
-        { label: "Compare", text: "Count the failures it missed, then the good answers it failed." },
-        { label: "Tighten one rule", text: "Rewrite the rule behind most of the misses and go round again. The score will rise, partly because you're writing rules for these exact cases." },
-        { label: "Try new cases", text: "Test it on answers you haven't tuned on. If the score holds up here too, the grader really improved." },
+        { label: "You mark", text: "You mark all 20 answers pass or fail, before the grader runs." },
+        { label: "It marks", text: "The grader marks the same 20, without seeing your marks." },
+        { label: "Compare", text: "Count the bad answers it passed, then the good answers it failed." },
+        { label: "Fix a rule", text: "Rewrite the rule behind most of the misses, and have the grader mark the 20 again. The score will probably go up. Part of that is because you wrote the rule with these answers in front of you." },
+        { label: "New answers", text: "Mark some answers you haven't looked at yet, and have the grader mark them too. If it does well on these as well, the new rule works." },
       ]}
     >
       <svg viewBox="0 0 372 236" className="hz-p5-tune" aria-hidden="true">
@@ -281,11 +281,11 @@ export function TuneThenTest() {
           <g data-on="4"><path className="hz-l hz-g" d="M232 120V176H217M224 170l-7 6 7 6" /><path className="hz-l hz-g" d="M152 176H136V121M129 128l7-8 7 8" /></g>
         </g>
         <g data-tone="teal" data-on="5"><path className="hz-l hz-g" d="M266 62H298M291 56l7 6-7 6" /></g>
-        {node(40, 62, "person", "You label", "azure", "1")}
-        {node(136, 62, "agent", "It labels", "violet", "2 4")}
+        {node(40, 62, "person", "You mark", "azure", "1")}
+        {node(136, 62, "agent", "It marks", "violet", "2 4")}
         {node(232, 62, "search", "Compare", "cyan", "3 4")}
-        {node(184, 176, "note", "Tighten", "amber", "4")}
-        {node(332, 62, "flag", "New cases", "teal", "5")}
+        {node(184, 176, "note", "Fix a rule", "amber", "4")}
+        {node(332, 62, "flag", "New ones", "teal", "5")}
       </svg>
     </HoloSteps>
   );
@@ -293,40 +293,40 @@ export function TuneThenTest() {
 
 /* ---------- P5.5 */
 
-/** Six turns of one conversation: each sends every earlier turn again. */
+/** Six questions in one conversation: each sends every earlier one again. */
 export function GrowingTurns() {
   return (
-    <HoloFigure title="Every follow-up pays for the whole conversation again" caption="Invented numbers. Each block is two cents.">
+    <HoloFigure title="Each follow-up costs more, because the whole conversation is sent again" caption="One conversation with six questions. Each block is two cents. Invented numbers.">
       <p className="hz-p5-key">
         <span data-tone="cyan"><i className="hz-p5-block" /> the new question and answer</span>
-        <span data-tone="amber"><i className="hz-p5-block is-old" /> earlier turns, sent again</span>
+        <span data-tone="amber"><i className="hz-p5-block is-old" /> earlier questions and answers, sent again</span>
       </p>
       <ol className="hz-p5-turns">
         {Array.from({ length: 6 }, (_, i) => (
-          <li key={i} aria-label={`Turn ${i + 1}: $0.${String(4 + i * 2).padStart(2, "0")}`}>
+          <li key={i} aria-label={`Question ${i + 1}: $0.${String(4 + i * 2).padStart(2, "0")}`}>
             <b>$0.{String(4 + i * 2).padStart(2, "0")}</b>
             {Array.from({ length: i }, (_, k) => <i key={k} data-tone="amber" className="hz-p5-block is-old" aria-hidden="true" />)}
             <i data-tone="cyan" className="hz-p5-block" aria-hidden="true" />
             <i data-tone="cyan" className="hz-p5-block" aria-hidden="true" />
-            <small aria-hidden="true">{i ? i + 1 : "Turn 1"}</small>
+            <small aria-hidden="true">{`Q${i + 1}`}</small>
           </li>
         ))}
       </ol>
-      <p className="hz-p5-total">Six turns: <b>$0.54</b></p>
+      <p className="hz-p5-total">All six questions: <b>$0.54</b></p>
     </HoloFigure>
   );
 }
 
 const ACCOUNTS: { name: string; n: number; use: string; bill: number; left: string; tone: Tone }[] = [
-  { name: "150 light accounts", n: 150, use: "5 seats, 20 questions each", bill: 750, left: "Each leaves you $35", tone: "azure" },
-  { name: "40 regular accounts", n: 40, use: "10 seats, 60 questions each", bill: 1440, left: "Each leaves you $44", tone: "cyan" },
-  { name: "10 heavy accounts", n: 10, use: "5 seats, 150 questions each", bill: 750, left: "Each loses you $35", tone: "red" },
+  { name: "150 light accounts", n: 150, use: "5 seats, 20 questions a person", bill: 750, left: "You keep $35 on each", tone: "azure" },
+  { name: "40 regular accounts", n: 40, use: "10 seats, 60 questions a person", bill: 1440, left: "You keep $44 on each", tone: "cyan" },
+  { name: "10 heavy accounts", n: 10, use: "5 seats, 150 questions a person", bill: 750, left: "You lose $35 on each", tone: "red" },
 ];
 
 /** 200 accounts as dots, and the AI bill they share. */
 export function HeavyFew() {
   return (
-    <HoloFigure title="10 accounts out of 200 run up a quarter of the bill" caption="One month, invented numbers. A seat brings in $12 and costs $4 to serve before AI, so it leaves $8.">
+    <HoloFigure title="10 of the 200 accounts cause a quarter of the AI bill" caption="An estimate for one month, with invented numbers. Each seat pays $12 and has $4 of other costs, which leaves $8 to pay for AI.">
       <ul className="hz-p5-accounts">
         {ACCOUNTS.map((a) => (
           <li key={a.name} data-tone={a.tone}>
@@ -351,17 +351,17 @@ export function HeavyFew() {
 /* ---------- P5.6 */
 
 const BETA = [
-  { type: "General how-to", passed: 57, of: 60, severe: 0, worst: "Skipped a step." },
+  { type: "How-to questions", passed: 57, of: 60, severe: 0, worst: "Left out a step." },
   { type: "Suggested setting changes", passed: 18, of: 20, severe: 0, worst: "Suggested the wrong setting. The customer declined." },
-  { type: "Depends on plan or calendar", passed: 30, of: 40, severe: 2, worst: "Said an Outlook sync bug was fixed for customers on Exchange 2016, an older Microsoft calendar server. It isn't." },
-  { type: "Cancel, message or data", passed: 7, of: 10, severe: 1, worst: "Said clients wouldn't be notified about cancelled appointments. They are, at once." },
+  { type: "Depends on plan or calendar", passed: 30, of: 40, severe: 2, worst: "Said an Outlook sync bug was fixed for customers on Exchange 2016, an older Microsoft calendar server. It isn't, so staff could miss an appointment." },
+  { type: "Cancelling, messaging clients or exporting data", passed: 7, of: 10, severe: 1, worst: "Said clients wouldn't be told about cancelled appointments. They are, at once." },
 ];
 
 /** The beta's pass rates by question type against the 90% bar. */
 export function BetaBars() {
   return (
-    <HoloFigure title="86% overall, and no question type looks like the average" caption="130 answers reviewed, 112 passed.">
-      <p className="hz-p5-axis" aria-hidden="true"><span >The bar: 90%</span></p>
+    <HoloFigure title="Two types of question passed, and two fell well short" caption="Overall, 112 of 130 answers passed. That's 86%. Invented numbers.">
+      <p className="hz-p5-axis" aria-hidden="true"><span >Needed: 90%</span></p>
       <ul className="hz-p5-beta">
         {BETA.map((b) => {
           const pct = Math.round((b.passed / b.of) * 100);
@@ -377,7 +377,7 @@ export function BetaBars() {
               </div>
               <p className="hz-p5-worst">
                 {b.severe > 0 && <strong><HoloIcon name="warning" />{b.severe} severe</strong>}
-                <span><small>Worst: </small>{b.worst}</span>
+                <span><small>Worst answer: </small>{b.worst}</span>
               </p>
             </li>
           );
@@ -390,21 +390,21 @@ export function BetaBars() {
 /** The router sends each kind of question to the assistant or to a person, before the assistant can answer. */
 export function RouterSplit() {
   return (
-    <HoloFigure title="Send the risky questions elsewhere, before the assistant can answer">
+    <HoloFigure title="The router keeps risky questions away from the assistant">
       <div className="hz-p5-router">
         <div className="hz-p5-in">
           <p data-tone="azure"><HoloIcon name="speech" />Question</p>
-          <div className="is-router" data-tone="cyan"><p><b>Router</b>What kind is it?</p><i /></div>
+          <div className="is-router" data-tone="cyan"><p><b>Router</b>Which type is it?</p><i /></div>
         </div>
         <ul>
           <li data-tone="teal">
             <div className="hz-card"><HoloIcon name="agent" /><p><b>The assistant answers</b>How-tos and suggested setting changes</p></div>
           </li>
           <li data-tone="amber" className="is-leak">
-            <div><p><b>If the router gets it wrong</b>A cancellation question mistaken for a how-to goes to the assistant, and the failure is back.</p></div>
+            <div><p><b>If the router gets it wrong</b>A question about cancelling gets sorted as a how-to, and the assistant answers it after all.</p></div>
           </li>
           <li data-tone="cyan">
-            <div className="hz-card"><HoloIcon name="person" /><p><b>The help article and a person</b>Plan, calendar, cancellation, messaging and data questions</p></div>
+            <div className="hz-card"><HoloIcon name="person" /><p><b>A help article and a person</b>Questions that depend on plan or calendar, and anything about cancelling, messaging clients or exporting data</p></div>
           </li>
         </ul>
       </div>

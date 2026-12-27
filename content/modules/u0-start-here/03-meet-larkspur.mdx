@@ -31,6 +31,24 @@ One in 50 may not sound like much. But a salon that takes 100 bookings a week wo
 
 You may be wondering why nobody just fixes it. The engineers are working on it, but while they do, other improvements have to wait. The fix also won't work for every customer straight away, because some of them use an older version of Outlook's server. So people at Larkspur have to decide what to do first, what to tell customers, and how to check that the fix is working. Those are the kinds of jobs you'll be given.
 
+<Check
+  id="u0-3.check-tutor"
+  question="A tutor uses Larkspur too, and plans her week from her Outlook calendar. A parent books a lesson for Thursday at 4:00, and that booking never reaches Outlook. What's most likely to happen?"
+  options={[
+    "The parent sees an error message and picks another time",
+    "The tutor promises Thursday at 4:00 to somebody else",
+    "The lesson disappears from Larkspur as well",
+    "Outlook warns the tutor that a booking is missing",
+  ]}
+  answer={1}
+  why={{
+    0: "The parent is told the lesson is booked, so they have no reason to pick another time.",
+    2: "The booking is still in Larkspur. It's only the copy in Outlook that's missing.",
+    3: "Outlook never got the booking, so it can't know that anything is missing.",
+  }}
+  explain="In her Outlook calendar, Thursday at 4:00 looks free. If she gives it to another family, two children turn up for the same lesson, and neither family has done anything wrong."
+/>
+
 </Step>
 
 <Step>

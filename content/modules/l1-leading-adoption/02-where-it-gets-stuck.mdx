@@ -3,11 +3,17 @@ import { Bridge } from "@/components/visuals/u2b";
 
 <Step>
 
-## The situation
+## Would more agents get work to customers sooner?
 
-Gwen, Larkspur's VP of Product, wanted everyone using AI, and now they are. She has a new question: "Everyone tells me they're faster. So why isn't anything reaching customers sooner?"
+When a team starts using AI, people often finish their own part faster, but customers don't get anything sooner. In this lesson you'll find out why that happens, and how to find the step that's holding up your own team.
 
-She'd like to run more AI agents (AI tools that do a task from start to finish). You're the manager who checks the team's work before it goes out. Try her idea first, and see what happens to your day.
+Let's start with an example. You're a manager at Larkspur, a made-up company that sells a scheduling app to clinics. Your team writes the help articles and emails that explain the app to customers. AI <Term id="agent">agents</Term> now write the first drafts, and it takes them half an hour instead of most of a day.
+
+You read every draft before it goes out. That matters, because if an article gives the wrong steps, a clinic could spend a morning unable to take bookings.
+
+Gwen, the VP of Product, has noticed that customers still wait as long as they used to for a new article. Everyone on your team says they're faster, so Gwen suggests running more agents. That costs money, and it's your job to say whether it would help.
+
+Here's one day on your team. Start with Gwen's idea and add an agent or two. Then see if you can find something that works better.
 
 <QueueToy />
 
@@ -15,67 +21,73 @@ She'd like to run more AI agents (AI tools that do a task from start to finish).
 
 <Step>
 
-## Wide road, narrow bridge
+## Why adding agents didn't help
 
-If you widen the road before a narrow bridge, everyone just gets to the bridge sooner.
+With two agents, you couldn't quite keep up. A third agent wrote more drafts, but you could still only read about three an hour. So customers got no more than before, and the pile on your desk grew. Reading faster got more out of the door, but you started to miss mistakes.
 
-In that toy, you were the bridge: every draft had to go through you. Rushing let mistakes out. What worked was deciding that some drafts didn't need your review at all.
+What worked was choosing some drafts that didn't need you. If a draft is small and easy to undo, like a new screenshot in an article, it can go straight out. Then you have time to read the ones that could do real harm.
+
+You can think of it as a wide road that leads to a narrow bridge. If you make the road wider, more cars arrive, but no more of them get across. Here, the agents are the road and your reading time is the bridge.
 
 <Bridge />
 
-It happens outside the toy, too. A [December 2026 working paper](https://fion.ac/jellyfish.pdf) looked at several hundred firms using coding agents. Each worker opened 35.7% more pull requests (proposed changes to the code). But the wait from asking for a review to the change going in rose 56.1%.
+In the toy, the drafts that skip your review never have mistakes. In real life some will, so only do this with work you can quickly put right.
 
-Review is only one bridge. Here are four more, from companies that found theirs. They're telling their own stories, so take the numbers as claims.
+The same thing seems to happen in real companies. A [December 2026 paper](https://fion.ac/jellyfish.pdf) looked at several hundred companies that started using AI agents for code. Each person proposed 35.7% more code changes. But after a change was sent for review, it took 56.1% longer for it to be approved and added. It's an early paper that other researchers haven't reviewed yet, and it doesn't tell you what's slow on your team.
 
-</Step>
-
-<Step>
-
-## "How do I get this to you?" Shopify
-
-People at Shopify could build small tools with AI, and then got stuck. "The hard part was getting those things in front of anyone else," two engineers [wrote](https://shopify.engineering/quick).
-
-So Shopify built **Quick**. Hand it a folder, and you get a web address only employees can open. No approval, no setup. By their count it holds over 50,000 sites, and more than half the company has made one.
-
-The catch: any employee can open any site, and overwrite it. Great for a lunch poll. Never for salaries.
-
-## "Which prompt are you using?" Figma
-
-Figma's product managers each had their own prompts and skills (saved instructions an agent follows for a particular job). They [built one shared set](https://www.figma.com/blog/inside-a-figma-pms-ai-toolkit/), called PM OS: 31 skills that every PM installs, plus a private space of their own.
-
-They started with far too many and cut them. Then every PM installed it at an offsite and "roasted" it. The article doesn't give measured results. You'll build a small version for your team in L1.4.
+Checking the work is one place where it can pile up. The next examples show four others. They come from the companies themselves, so nobody independent has checked the numbers.
 
 </Step>
 
 <Step>
 
-## "Can I let it run?" Stripe
+## Shopify and Figma: people couldn't easily share what they made
 
-An agent that asks before every step needs a babysitter. One that never asks could break something. Stripe [gives each agent its own throwaway computer](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents), with no way to reach live systems or the internet. It doesn't need to ask, because there's so little it could harm.
+At Shopify, people used AI to build small tools and web pages, but then they had no easy way to let a colleague use them. "The hard part was getting those things in front of anyone else," two of its engineers [wrote](https://shopify.engineering/quick).
 
-## "Why are the tests so slow?" Anthropic and Linear
+So Shopify built a tool called **Quick**. You give it a folder of files, and it gives you a web address that only employees can open. You don't need anyone's approval. Shopify says there are now more than 50,000 of these sites, and that over half the company has made one.
 
-Software teams run automated tests on each code change before it goes in. More changes mean more tests. Anthropic says its test jobs [grew 25 times in six months](https://claude.com/blog/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic), and the system running them couldn't keep up. The first quick fix lasted 70 days, the second 29, and the third less than one. Then one engineer spent three weeks redesigning it. (Anthropic sells coding agents, so it likes this story.)
+There's a downside. Any employee can open any of the sites, and can overwrite them too. That's fine for a poll about lunch, but nobody should put salaries there.
 
-[Linear](https://linear.app/now/ci-bottleneck-reworked.md), which makes project-tracking software, had nearly four times as many tests by September as in January. After a rework, each change waited slightly less than before.
-
-If your team doesn't write code, look for any step that was set up to handle a few requests a week and now gets dozens. It might be legal review, brand approval or the monthly release meeting.
+At Figma, the product managers each had their own prompts and saved instructions for AI. So that everyone could use the best of them, they [built one shared set](https://www.figma.com/blog/inside-a-figma-pms-ai-toolkit/), called PM OS. It has 31 <Term id="skill">skills</Term>, which are saved instructions for particular jobs. Every product manager installs it, and each of them also has a private space for their own. The article doesn't say how much time it saves.
 
 </Step>
 
 <Step>
 
-## Find your stuck step
+## Stripe and Anthropic: the setup wasn't made for this much work
 
-Take **one piece of work** your team finished recently with AI. Not an average, a real one. Write down five dates: when it was asked for, had a first draft, went to a reviewer, was approved, and reached the people it was for.
+If an agent asks permission before every step, somebody has to sit there and answer. If it never asks, it could break something. Stripe's answer is to [give each agent its own separate computer](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents) that can't reach the internet or the systems customers use. The agent can work without asking, because there's very little it could damage.
 
-Then find the longest gap. Here's one from Larkspur: a customer dashboard that Sam in Support built with an agent. Asked for Monday. Working by Monday afternoon. It reached the support team the following Tuesday, because nobody knew where it was allowed to live. Better prompts wouldn't have saved a single day.
+At Anthropic, the company that makes Claude, the problem was testing. Software teams run automatic tests on every code change before they add it, so more changes mean more tests. Anthropic says that work [grew 25 times in six months](https://claude.com/blog/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic), and its testing system couldn't keep up. The first quick fix lasted 70 days, the second lasted 29, and the third lasted less than one. After that, they redesigned the system. (Anthropic sells agents that write code, so it benefits from a story about how much they produce.)
+
+This can happen on any team. Look for a step that was set up when you had a few requests a week and now gets dozens. It might be the legal check, the brand approval or a release meeting that only happens once a month.
+
+</Step>
+
+<Step>
+
+## Find where your own work waits
+
+To find the slow step on your team, follow one real piece of work from start to finish. Here's one from Larkspur. Sam, the support lead, asked an agent to build a page that shows which customers are waiting for a reply.
+
+| What happened | When |
+|---|---|
+| Sam asked for it | Monday morning |
+| The first draft was ready | Monday afternoon |
+| Sam sent it to somebody to check | Tuesday morning |
+| It was approved | Tuesday afternoon |
+| The support team could use it | Tuesday, a week later |
+
+The page was built and checked in two days. Then it waited a week, because nobody knew where a page like that was allowed to go. A faster agent would have saved Sam an hour or two. An approved place to put it, like the one Shopify built, would have saved the week.
+
+Now do this for something your own team finished recently. Pick one piece of work, write down the same five dates, and look for the longest wait. Choose that wait below to see what might be causing it and what you could try first.
 
 <GapToy />
 
-Do this for three pieces of work before you change anything. If the longest gap is in the same place each time, that's what to bring to Gwen.
+One piece of work might just have been unlucky, so do two more before you change anything. If the longest wait is in the same place each time, that's the step to fix. A few months later, do it again, because once you've fixed one step, the work will usually pile up somewhere else.
 
-And once you fix it, the queue moves to the next bridge. Look again in a few months.
+So what do you tell Gwen? More agents would make the pile on your desk bigger, and customers would wait as long as they do now. You'd like to agree on which small changes can go out without you. If customers still wait after that, you can follow a few articles through and see what's slow now.
 
 </Step>
 
@@ -84,49 +96,52 @@ And once you fix it, the queue moves to the next bridge. Look again in a few mon
 <Check
   id="l1-2.check-where"
   objective="l1.unblock"
-  question="Marketing now drafts campaigns in an hour instead of two days. Launches still take three weeks. Legal review takes most of that. What's the best first step?"
+  question="Marketing used to take two days to draft a campaign. With AI, it takes an hour. The latest one was asked for on March 2 and went to Legal the same day. Legal approved it on March 20, and customers got it on March 21. What would you try first?"
   options={[
-    "Train marketing to write better prompts",
+    "Train the marketing team to write better prompts",
     "Buy a stronger AI tool, so marketing's drafts need fewer fixes",
     "Agree with Legal which campaigns can skip the full review",
     "Ask Legal to work faster until the backlog clears",
   ]}
   answer={2}
   why={{
-    0: "Drafting is already an hour. Making it 40 minutes changes nothing about three weeks.",
-    1: "Same problem. It speeds up the step that isn't slow, and sends Legal even more to read.",
-    3: "The number of requests went up, and the number of lawyers didn't. The process has to change.",
+    0: "Drafting only takes an hour. Even if you halved it, customers would still get the campaign on March 21.",
+    1: "Nothing here says the drafts are poor. If marketing writes even more of them, Legal has more to read.",
+    3: "Rushing makes it easier to miss something. More campaigns will keep coming, so the pile would soon be back.",
   }}
-  explain="Work is waiting at legal review, so that's the step to change. Ordinary campaigns can use wording Legal has already approved. Sorting campaigns by risk keeps Legal's time for the ones that need it."
+  explain="The campaign waited 18 days for Legal and about a day for everything else, so that's the step to change. If ordinary campaigns use wording Legal has already approved, they could go out without a full review. Then Legal has more time for the risky ones."
 />
 
 <Check
   id="l1-2.check-host"
   objective="l1.unblock"
-  question="You want a simple internal place to publish AI-made tools, like Shopify's. Any employee will be able to open any tool. Which rule matters most on day one?"
+  question="Your team has nowhere to share the small tools people build with AI. You set up a place like Shopify's, where any employee can open any tool. Which rule matters most on the first day?"
   options={[
-    "What data must never go there",
+    "Which data people must never put there",
     "Every tool needs a manager's approval first",
-    "Tools must follow the brand guidelines",
-    "Only engineers may publish",
+    "Every tool must follow the brand guidelines",
+    "Only engineers are allowed to publish there",
   ]}
   answer={0}
   why={{
-    1: "That rebuilds the queue you were trying to remove.",
-    2: "Nice to have. Nobody is harmed by an ugly lunch poll.",
-    3: "The people who were stuck are mostly not engineers.",
+    1: "Then every tool waits for a manager, and you're back to work piling up at one person.",
+    2: "That would be nice, but an ugly poll about lunch doesn't hurt anyone.",
+    3: "Then the people who aren't engineers still can't share what they made.",
   }}
-  explain="If everyone can see everything, the risk is what's in the tool. One clear line about customer and employee data, placed where people publish, covers most of it without an approval step."
+  explain="Everyone in the company can see what's there, so the biggest risk is private information about customers or employees. Tell people what they can't put there, right where they publish. That keeps it safer without making every tool wait for approval."
 />
 
 </Step>
 
 <Step>
 
-<Callout title="Take this with you" kind="key">
-Before you add more agents, find where the work is waiting. Fix that, and keep the fix small.
+<Callout title="What to remember" kind="key">
+- If work is already **waiting at one step**, speeding up the steps before it makes the pile bigger.
+- To find that step, write down **the dates for one real piece of work** and look for the longest wait.
+- One good fix is to let **small, easy-to-undo work** skip the slow step, so there's time for the rest.
+- When you've fixed one step, **look again**. The next slow one will show up.
 </Callout>
 
-**Try it this week:** write down the five dates for one piece of work your team finished this month. Show the longest gap to the person who owns that step, and ask what they'd change.
+**Try it this week:** write down the five dates for one thing your team finished this month. Show the longest wait to the person in charge of that step, and ask what they'd change.
 
 </Step>

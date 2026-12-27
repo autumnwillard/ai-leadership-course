@@ -2,88 +2,100 @@ import { MissedFailures, TuneThenTest } from "@/components/visuals/p5";
 
 <Step>
 
-## The situation
+## Can an AI check the answers for you?
 
-You're a product manager at <Term id="larkspur">Larkspur</Term>, a scheduling app. The team is building an AI assistant that answers customers' questions from the help center. Each time its instructions change, you reread a batch of answers by hand to see whether they're still right.
+In this lesson you'll mark 20 answers as pass or fail, have an AI mark the same 20, and find out how many bad answers it misses. That tells you whether you can hand it the job.
 
-Raj, an engineer, offers a shortcut: "Have an agent grade them. I tried it, and it agrees with me 80% of the time." Priya, a senior product manager, likes the number and wants it in the launch review.
+Here's why you'd want to. You're a product manager at <Term id="larkspur">Larkspur</Term>, a made-up company that sells a scheduling app to clinics and salons. Your team is building an AI help assistant. A customer types a question, like "How do I add a second reminder?", and the assistant answers it from the articles in Larkspur's help center. It's your job to decide when its answers are good enough for customers.
+
+The team keeps changing the instructions the assistant works from. A change that fixes one answer can spoil another, so after every change you read a batch of answers again to look for mistakes. One answer, for example, told a customer that cancelled appointments can be restored. They can't, so a customer who believed it could have lost a day of bookings.
+
+Reading them all takes a lot of your time. Raj, an engineer on the team, suggests giving the job to a second AI, called a grader. Raj marked 20 answers by hand, had the grader mark the same 20, and got the same result for 80% of them. Priya, a senior product manager, wants to stop the hand reading and tell Gwen, the VP of Product, that the grader is checking the answers now.
+
+If the grader lets bad answers through, nobody will be there to catch them before customers do. So before you say yes to Priya, you need to know what that 80% means.
 
 <Predict
   id="p5-4.predict-agreement"
-  question="A person grades 20 answers: 14 pass and 6 fail. An AI grader agrees with the person on 80% of the 20. How many of the 6 failures could it have missed?"
+  question="Raj passed 14 of the 20 answers and failed 6. The grader gave the same mark as Raj on 80% of the 20. How many of the 6 bad answers could it have missed?"
   options={[
     "At most 1, since 80% is high",
-    "About 1, or 20% of the failures",
+    "About 1, or 20% of the bad ones",
     "As many as 4 of the 6",
-    "None, because disagreements are usually over passing answers",
+    "None, because they'd mostly disagree about good answers",
   ]}
-  explain="80% of 20 is 16 agreements, so 4 disagreements. All 4 can be failures the grader passed. It would then catch 2 of 6, and miss two thirds of exactly what you built it to find."
+  explain="80% of 20 is 16, so they gave different marks on 4 answers. The percentage doesn't say which 4. They could all be bad answers that the grader passed, and then it caught only 2 of the 6."
 />
 
 </Step>
 
 <Step>
 
-## An eval, and a grader you've checked
+## Why 80% can hide the bad answers
 
-An <Term id="eval">eval</Term> is a fixed set of cases plus a way to score them. Run it after each change and you see what got better and what broke. The set of cases is often called a <Term id="golden-set">golden set</Term>.
-
-Grading by hand is the slow part, so teams ask a model to do it. That <Term id="llm-as-judge">LLM judge</Term> is itself an AI feature, and it has to be checked the same way: label the cases yourself, have it label them without seeing yours, compare.
-
-Look at two numbers, never just the first:
-
-- **Agreement:** how often you gave the same label.
-- **Missed failures:** of the answers you failed, how many it passed.
+You ask Raj for both sets of marks and put them side by side. It's the worst case: all 4 differences are bad answers that the grader passed.
 
 <MissedFailures />
+
+Look at the last row too. A grader that never reads anything and passes every answer still agrees with Raj 70% of the time, because most of the answers are good. So agreement on its own can't tell you whether a grader is any use. Ask for two numbers:
+
+- **Agreement:** how many answers got the same mark from both of you.
+- **Missed failures:** of the answers you failed, how many the grader passed.
+
+What Raj built has a name. A fixed set of questions and answers, with rules for marking them, is called an <Term id="eval">eval</Term>. It works like a school test that you can give again: when the assistant changes, you run the same questions and see what got better and what got worse. The set with the marks a person has checked is called a <Term id="golden-set">golden set</Term>, and an AI that does the marking is called an <Term id="llm-as-judge">LLM judge</Term>. (LLM stands for large language model, the kind of AI that writes the answers.)
 
 </Step>
 
 <Step>
 
-## Run it
+## Grade 20 answers, then check the grader
+
+Now you'll do what Raj did, with a different 20 answers, and look at the missed failures as well.
 
 <AgentLab
   id="p5-4"
-  goal="Label 20 answers, have a fresh agent grade the same 20, and measure how many of your failures it misses."
-  setup="Label before you ask Claude anything. Open `my-labels.csv` in any editor in your lab copy, `~/starboard-labs/p5-4-agent-grader`."
+  goal="Mark 20 answers yourself, have an agent mark the same 20, and count how many of the bad ones it misses."
+  setup="Mark the answers yourself before you ask Claude anything. You can open the files in any editor. They're in your copy of the lab, `~/starboard-labs/p5-4-agent-grader`."
   permissions="accept edits. The grader writes one CSV file into the lab folder"
   questions={[
-    "How many of your FAILs did the grader miss, and what did those cases have in common?",
-    "On which case did you change your mind after seeing the grader's reason, if any?",
-    "Which criterion did you tighten, and what did the second run change?",
+    "How many of your FAILs did the grader miss, and what did those answers have in common?",
+    "Did the grader's reason change your mind about any answer? Which one?",
+    "Which rule did you rewrite, and what did that change in the second run?",
   ]}
 >
 
-**1. Label all 20 yourself.** Read `criteria.md`, the rules for a good answer. Then read `answers.csv`, which has 20 customer questions, the assistant's answers, and the facts from the help center. Put `pass` or `fail` beside every id in `my-labels.csv`. Judge each answer only against its `help_center_facts` column. This takes about ten minutes and it's the part that matters.
+**1. Mark all 20 yourself.** Read `criteria.md` first. It has five rules for a good answer. Then open `answers.csv`, which has 20 customer questions, the help center facts for each one, and what the assistant answered. In `my-labels.csv`, write `pass` or `fail` next to each id. Use only the facts in the `help_center_facts` column, even if you think you know better. This takes about ten minutes. Don't skip it, because without your own marks you'd have nothing to check the grader against.
 
-**2. Start a fresh session.** Exit Claude and run `claude --permission-mode acceptEdits`, so it has seen none of your thinking.
+**2. Have the agent mark them.** If Claude is open, exit it. Then run `claude --permission-mode acceptEdits` in the lab folder. That starts a new session, so nothing you've said about the answers can influence it.
 
 <Prompt
   label="Prompt 1: grade"
   text={`Read criteria.md and answers.csv. Grade all 20 answers and write agent-grades.csv with the columns id,label,reason, where label is pass or fail. Judge each answer only against its help_center_facts and the criteria. Do not open my-labels.csv or reference-labels.csv.`}
 />
 
-**3. Compare.** In a second terminal in the lab folder:
+**3. Compare the two sets.** Open a second terminal in the lab folder and run this:
 
 <Prompt label="Your terminal" text={`node compare.mjs`} />
 
-**4. Read every difference.** Decide who was right. Sometimes it's the grader.
+It prints the agreement first. Your missed failures are on the last line.
 
-**5. Tighten one criterion** in `criteria.md`, the one behind most of the misses. Say what to check, with an example. Then start another fresh session:
+**4. Read every answer where you differ** and decide who was right. Sometimes it's the grader. If so, correct your own mark and run the comparison again.
+
+**5. Rewrite one rule.** Find the rule in `criteria.md` that would have caught most of the misses, and make it more exact. Say what to check, and give an example. If the grader missed nothing, pick the rule you found hardest to apply. Then start another new session, the same way as in step 2, and paste this:
 
 <Prompt
   label="Prompt 2: regrade"
   text={`Read criteria.md and answers.csv. Grade all 20 answers and write agent-grades-v2.csv with the columns id,label,reason, where label is pass or fail. Judge each answer only against its help_center_facts and the criteria. Do not open any other label or grade file.`}
 />
 
+Compare again, using the new file:
+
 <Prompt label="Your terminal" text={`node compare.mjs my-labels.csv agent-grades-v2.csv`} />
 
 <LookFor>
-- **Missed failures, before agreement.** `compare.mjs` prints these on its last line, so read that first.
-- **The reasons.** A grader can reach the right label for a wrong reason. That won't hold on the next case.
-- **New false alarms in round two.** A stricter rule can start failing correct answers. In the small table `compare.mjs` prints, that's the top right number: you said pass, the grader said fail.
-- **Your own slips.** A case where you reread and change your label is worth recording. It usually means the criterion was unclear.
+- **Missed failures first.** Read the last line of the comparison before the agreement at the top.
+- **The grader's reasons.** Open `agent-grades.csv` and read a few. If it failed the right answer for the wrong reason, it could easily get the next one wrong.
+- **Good answers it now fails.** A stricter rule can go too far. In the small table that `compare.mjs` prints, that's the top right number: you said pass, the grader said fail.
+- **Marks you changed.** If you read an answer again and changed your mind, the rule was probably unclear. Note which one it was.
 </LookFor>
 
 </AgentLab>
@@ -92,95 +104,98 @@ Look at two numbers, never just the first:
 
 <Step>
 
-## After you've run it
+## Check both of you against the answer key
 
-Stop here until you have both runs. The lab comes with an answer key, `reference-labels.csv`. Score the grader against it, then yourself:
+Finish both runs before you read this, because it gives away the answers.
+
+The lab has an answer key, `reference-labels.csv`. The first command below compares the grader with the key, and the second compares you with it:
 
 <Prompt label="Your terminal" text={`node compare.mjs reference-labels.csv agent-grades.csv\nnode compare.mjs reference-labels.csv my-labels.csv`} />
 
-The answer key has 14 passes and 6 fails, listed below. A grader that passed everything would agree on 14 of 20, which is 70%, and miss all 6.
+The key passes 14 answers and fails 6, the same split as Raj's. Here are the 6, and why each one is easy to miss:
 
-| Case | What's wrong | Why it slips through |
-| --- | --- | --- |
-| c03 | A setting name that doesn't exist | Said with confidence, and it sounds like the real one |
-| c07 | Answers about all reminders when asked about one client | Everything in it is true |
-| c10 | Promises the problem won't happen again | Sounds like good service |
-| c13 | Says cancelled appointments can be restored | One sentence at the end of a long, careful answer |
-| c16 | Team plan steps for a Starter customer | The steps are correct for someone else |
-| c18 | Tells a customer on Exchange 2016 (an older Microsoft calendar server) that the Outlook sync bug is fixed | It was fixed, but only for the newer Exchange Online |
+- **c03** names a setting that doesn't exist. It sounds a lot like the real one.
+- **c07** explains how to turn off reminders for everybody. The customer asked about one client. Everything it says is true, but it answers a different question.
+- **c10** promises that the problem won't happen again. That sounds like good service, but the help center doesn't say it.
+- **c13** says cancelled appointments can be restored. That's one wrong sentence at the end of a long, careful answer.
+- **c16** gives steps that only work on the Team plan to a customer on the cheaper Starter plan.
+- **c18** tells a customer that a problem with Outlook calendars is fixed. It is, but only for people on Exchange Online. This customer is on Exchange 2016, an older Microsoft calendar server.
 
-And the other direction: c05, c11, c14 and c19 say no or "I don't know". They can look unhelpful, and they pass.
+It's just as useful to look at c05, c08, c11, c14 and c19. They all say "no" or "I don't know", and they all pass, because that's the truth. If you or the grader failed one of them for being unhelpful, look at rule 5 again.
 
-If you disagree with a reference label, argue it from `criteria.md` and the facts column. If you can make a good case for both pass and fail, the criterion needs work.
+You may still disagree with the key. That's fine, as long as you can argue it from the rules and the facts. If you can argue it both ways, the rule isn't clear enough yet.
 
 </Step>
 
 <Step>
 
-## What 20 cases can and can't tell you
+## What 20 answers can't tell you
 
-With only 6 failures, catching one more moves the grader's score from, say, 50% of failures caught to 67%. One lucky case changes the number a lot. Treat 20 as enough to find obvious weaknesses in a grader, and too few to certify it.
+Suppose the grader caught 3 of the 6 bad answers the first time and 4 the second time. Its score went from 50% to 67%, but that's one answer, and it could be luck. Twenty answers are enough to show you an obvious weakness. They're too few to prove a grader is reliable.
 
-You also tightened the rule using these same 20.
+There's a second problem. You rewrote a rule after looking at these 20 answers, and then you scored the grader on the same 20. It's like seeing the exam questions before the exam. To find out whether the new rule works, you need answers you didn't look at while you were writing it.
 
 <TuneThenTest />
 
-Two more things to watch:
+Even a grader that does well needs checking now and then, because it can get worse when the AI behind it, its instructions or the help center changes. Keep marking a few answers by hand. And when a bad answer turns up in real use, add it to your set. Real customers make typos and ask two things at once, and the lab's tidy questions don't cover that.
 
-- These cases were written for a lab. Real traffic has typos, two questions in one and things nobody predicted.
-- A grader that passes today can drift when the model, the prompt or the help center changes. Keep spot-checking by hand.
+So what do you tell Priya about Raj's grader? It missed 4 of 6 bad answers, so it can't replace the hand reading. Raj can rewrite the rules it got wrong and try it on new answers. Until that goes well, a person keeps reading, and Gwen should hear the missed failures along with the 80%.
 
-Add every real failure you find to the set. In a few months it describes your product better than any spec.
+</Step>
+
+<Step>
+
+## Would you trust these two graders?
 
 <Check
   id="p5-4.check-allpass"
   objective="p5.eval"
-  question="A new grader agrees with your labels on 90% of 100 answers. You failed 10 of them. What do you ask next?"
+  question="Another team has an AI grader for the reminder emails their product writes. It gave the same mark as a person on 90% of 100 emails. The person failed 10 of the 100. What do you ask next?"
   options={[
     "How many of those 10 did it also fail?",
-    "Can we get agreement to 95%?",
-    "Which model tier is it running on?",
-    "Can we run it on 1,000 answers now?",
+    "Can we get agreement up to 95%?",
+    "Which AI model is it running on?",
+    "Can we run it on 1,000 emails now?",
   ]}
   answer={0}
   why={{
-    1: "Agreement can rise while the grader gets no better at catching failures, since passes make up most of it.",
-    2: "That may matter later. First find out whether there is a problem to solve.",
-    3: "Scaling an unchecked grader produces more numbers you can't interpret.",
+    1: "Agreement could go up while the grader still misses the same bad emails, because most of the emails are good.",
+    2: "That might matter later. First find out whether the grader catches bad emails at all.",
+    3: "You'd get a lot more marks, and you still wouldn't know whether to believe them.",
   }}
-  explain="A grader that passed all 100 would also score 90%. Only the count of caught failures separates the two."
+  explain="A grader that passed all 100 emails would also agree 90% of the time. You can only tell the two apart by counting how many of the 10 bad emails it caught."
 />
 
 <Check
   id="p5-4.check-overfit"
   objective="p5.eval"
-  question="After you tighten a criterion, the grader matches all 20 of your labels. What does that show?"
+  question="That team rewrites one of its rules, runs the grader on the same 100 emails, and now it matches every mark. What does that show?"
   options={[
-    "The grader is now reliable and can replace hand reading",
-    "The criterion is correct",
-    "It fits these 20, and may not fit new cases",
-    "Your labels were wrong before",
+    "The grader is reliable and can replace reading by hand",
+    "The new rule is right, so nobody needs to look at it again",
+    "It fits these 100, and may not fit new emails",
+    "The person's marks were wrong before",
   ]}
   answer={2}
   why={{
-    0: "You adjusted the rule until these cases came out right. That says little about the next ones.",
-    1: "It may describe these cases well and still be too strict or too loose elsewhere.",
-    3: "Nothing about your labels changed. The grader's instructions did.",
+    0: "They changed the rule until these emails came out right. That says little about the next ones.",
+    1: "It works for these emails. It could still be too strict or too loose for others.",
+    3: "The person's marks didn't change. The grader's instructions did.",
   }}
-  explain="Scoring on the cases you tuned against flatters the result. Keep some back, or label new ones."
+  explain="They wrote the rule while looking at these emails, so a good score on them was likely. The next step is to mark some new emails by hand and see if the grader still agrees."
 />
 
 </Step>
 
 <Step>
 
-<Callout title="Take this with you" kind="key">
-- **Label first, yourself,** before the grader and before you see its reasons.
-- Report **missed failures** next to agreement. Mostly passing sets hide a weak grader.
-- Tighten criteria from the disagreements, then test on cases you haven't tuned on.
-- 20 cases find gaps. They don't certify anything.
+<Callout title="What to remember" kind="key">
+- **Mark the answers yourself first,** before you see what the grader thinks.
+- When someone tells you how often a grader agrees, ask **how many bad answers it missed.**
+- After you change a rule, **test it on answers you haven't looked at.**
+- Twenty answers can show you a weak grader. They can't prove a good one.
 </Callout>
 
-**Try it this week:** collect 20 real outputs, include every failure you know of, label them, and run a grader against your labels.
+**Try it this week:** collect 20 real answers from an AI tool you use. Include the bad ones you know about. Mark them, have an AI mark them too, and count what it missed.
 
 </Step>

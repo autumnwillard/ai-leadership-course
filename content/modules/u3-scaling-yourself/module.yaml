@@ -2,75 +2,106 @@ id: u3-scaling-yourself
 code: U3
 title: "Scaling yourself"
 block: use
-hours: 1.25
-summary: "Give agents more room as they earn it: two at once, rules that can't be skipped, and work that runs while you're away."
-artifact: "your agent setup from U2, plus one hook and one contract you'd reuse"
+hours: 1.75
+summary: "Give agents more to do as they earn it: run two at once, stop them from breaking the rules that matter most, and leave one working while you're away."
+artifact: "the folder you set up in U2, plus one automatic check and one set of instructions for a job you'd leave running"
 objectives:
   - id: u3.ladder
-    text: "Decide how much independence a task has earned, from evidence, and say what would move it up or down."
+    text: "Decide how closely to check an agent on a job, from what it has done so far and what a mistake would cost."
   - id: u3.parallel
-    text: "Split work between two agents so they don't collide, and plan for the time it takes you to review both."
+    text: "Split work between two agents so they don't contradict each other, and leave yourself time to check both."
   - id: u3.setup
-    text: "Choose between a prompt, CLAUDE.md, a skill, a hook, MCP and a subagent, and use a hook for a rule that must always hold."
+    text: "Choose the right fix for a problem you keep having with an agent, and set up an automatic check for a rule that must always hold."
   - id: u3.contract
-    text: "Write a contract for an unattended run and audit the result."
+    text: "Write instructions and limits for an agent that works while you're away, and check what it did afterwards."
   - id: u3.debug
-    text: "Trace a bad session to its cause and fix the setup instead of the output."
+    text: "Trace an agent's mistake back to what caused it, and fix that so it doesn't come back."
 
 lessons:
   - slug: 01-the-trust-ladder
-    title: "The trust ladder"
-    summary: "Local → checked → longer → parallel → unattended. Trust first, then parallel."
-    minutes: 10
+    title: "Decide how closely to check an agent"
+    summary: "Run an agent on three jobs, see what its mistakes cost you, and work out which jobs it can do with less checking."
+    goals:
+      - text: "Choose how closely to check an agent's work, based on what a mistake would cost."
+        practice: "How closely should you check?"
+      - text: "Decide from an agent's past work whether you can check it less, and say when you'd check it more again."
+        practice: "What to tell Jordan"
+    minutes: 15
     objectives: [u3.ladder]
   - slug: 02-two-agents-at-once
-    title: "Two agents at once"
-    summary: "Separate checkouts, a clash git can't see, and the bottleneck moving to your review."
-    minutes: 15
+    title: "Run two agents at the same time"
+    summary: "Give two agents a job each, put their work together, and find out how much you can keep up with."
+    goals:
+      - text: "Pick two jobs that two agents can safely do at the same time, and spot a pair that has to go in order."
+        practice: "Choose jobs that can run at the same time"
+      - text: "Read two finished pieces of work side by side and find where they contradict each other."
+        practice: "Run both and check their work"
+      - text: "Decide how many agents to run, using how long you take to check their work."
+        practice: "Decide how many agents to run"
+    minutes: 25
     objectives: [u3.parallel]
     lab:
       id: u3-2
       mode: acceptEdits
-      title: "Two agents at once"
+      title: "Run two agents at the same time"
       minutes: 15
       where: terminal
-      whereWhy: "Each agent gets its own checkout of a small git repo, and you merge the results yourself."
+      whereWhy: "Each agent works in its own copy of a folder, and you put the results together yourself."
       folder: u3-2-two-agents
   - slug: 03-hooks
-    title: "Hooks, and picking the right tool"
-    summary: "What each part of your setup is for, then a rule that holds even when you ask to break it."
-    minutes: 15
+    title: "Stop an agent from breaking a rule"
+    summary: "Set up a check that blocks an agent even when you tell it to go ahead, and learn when to use something simpler."
+    goals:
+      - text: "Set up a check that stops an agent from changing certain files, and test that normal work still gets through."
+        practice: "Try to break the rule"
+      - text: "Decide which of your rules need an automatic check, and which only need to be written down."
+        practice: "Decide which rules need a hook"
+      - text: "Look at a problem you keep having with an agent and choose the right fix for it."
+        practice: "Choose the right fix for the problem"
+    minutes: 20
     objectives: [u3.setup]
     lab:
       id: u3-3
       mode: acceptEdits
-      title: "Hooks"
+      title: "Stop an agent from breaking a rule"
       minutes: 10
       where: terminal
       whereWhy: "Hooks are a Claude Code feature that runs on your machine, before the agent's action goes through."
       folder: u3-3-hooks
   - slug: 04-the-overnight-contract-small
-    title: "The overnight contract, small"
-    summary: "A bounded unattended run (goal, finish condition, permissions, escape hatch), then a morning audit."
-    minutes: 20
+    title: "Let an agent work while you're away"
+    summary: "Write instructions that cover what it would have asked you, set limits it can't break, and check the results in the morning."
+    goals:
+      - text: "Write instructions for a job an agent does alone, including what to do when it can't decide."
+        practice: "Try it on nine articles"
+      - text: "Tell which of your rules an agent could still break, and which ones it can't."
+        practice: "Try it on nine articles"
+      - text: "Check work an agent did alone by opening the items most likely to be wrong."
+        practice: "Try it on nine articles"
+    minutes: 30
     objectives: [u3.contract]
     lab:
       id: u3-4
       mode: acceptEdits
-      title: "The overnight contract, small"
+      title: "Let an agent work while you're away"
       minutes: 20
       where: terminal
       whereWhy: "The run happens with nobody at the keyboard, so its limits have to be set on the command line."
       folder: u3-4-overnight
   - slug: 05-debug-a-bad-session
-    title: "Debug a bad session"
-    summary: "Find the root cause in a transcript and fix the setup, not the output."
-    minutes: 15
+    title: "Find what caused an agent's mistake, and fix it"
+    summary: "Read back through a session that went badly, find the files behind each mistake, and change them so it doesn't happen again."
+    goals:
+      - text: "Trace an agent's mistake back to the wrong line, or the missing instruction, that caused it."
+        practice: "Find the causes and fix them"
+      - text: "Fix that cause, then test the fix by making the same request in a new session."
+        practice: "Find the causes and fix them"
+    minutes: 20
     objectives: [u3.debug]
     lab:
       id: u3-5
       mode: acceptEdits
-      title: "Debug a bad session"
+      title: "Find what caused an agent's mistake, and fix it"
       minutes: 12
       where: terminal
       whereWhy: "You change the setup files, then rerun the same brief in a fresh session to see if the cause is gone."

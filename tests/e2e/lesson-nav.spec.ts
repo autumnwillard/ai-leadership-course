@@ -12,7 +12,7 @@ const KEY = "u2-your-work-with-agents/03-writing";
 const LESSON = `/m/${KEY}`;
 
 async function sql(q: string, args: (string | number)[] = []) {
-  const db = createClient({ url: "file:data/test.db" });
+  const db = createClient({ url: "file:data/test.db", timeout: 5000 });
   try {
     return (await db.execute({ sql: q, args })).rows;
   } finally {
@@ -134,3 +134,30 @@ for (const width of [1280, 390]) {
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/lesson-end-${width}.png` });
   });
 }
+
+test("goals show at the top and again at the end, where each links back to its practice step", async ({ page }) => {
+  await open(page);
+  const top = page.getByRole("region", { name: "After this lesson you can" });
+  const end = page.getByRole("region", { name: "Can you do these now?" });
+  const goals = await top.getByRole("listitem").count();
+  expect(goals).toBeGreaterThan(0);
+  await expect(end.getByRole("listitem")).toHaveCount(goals);
+
+  const back = end.getByRole("link").first();
+  const target = (await back.getAttribute("href"))!;
+  await back.press("Enter");
+  await expect(page.locator(target)).toBeInViewport();
+  await expectNoAxeViolations(page);
+  if (SHOTS) {
+    for (const width of [1280, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      await top.scrollIntoViewIfNeeded();
+      await page.evaluate(() => scrollTo(0, 0));
+      await page.waitForTimeout(300); // The step tracker follows on the next frame.
+      await page.screenshot({ path: `${SHOTS}/goals-top-${width}.png` });
+      await end.evaluate((el) => el.scrollIntoView({ block: "center" }));
+      await page.waitForTimeout(300);
+      await page.screenshot({ path: `${SHOTS}/goals-end-${width}.png` });
+    }
+  }
+});

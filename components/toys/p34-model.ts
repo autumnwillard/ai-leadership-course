@@ -28,57 +28,57 @@ export function comments({ words, rest, label }: Rough): Said[] {
 /* --- "What would answer it?" (P3.1): six situations, six ways to find out. */
 export type Tool = "proto" | "door" | "spec" | "spike" | "change" | "hand";
 export const TOOLS: { id: Tool; label: string; gives: string }[] = [
-  { id: "proto", label: "Clickable prototype", gives: "Whether people can follow a screen" },
+  { id: "proto", label: "Clickable prototype", gives: "Whether people understand a page" },
   { id: "door", label: "Fake door", gives: "Whether people go for it when it's offered" },
   { id: "spec", label: "Written spec", gives: "What exactly to build, case by case" },
   { id: "spike", label: "Engineer's spike", gives: "Whether it works with the real system" },
-  { id: "change", label: "Just change it", gives: "A fix, and nothing new learned" },
-  { id: "hand", label: "Run it by hand", gives: "What people do on real working days" },
+  { id: "change", label: "Just change it", gives: "Nothing new, but the problem is fixed" },
+  { id: "hand", label: "Run it by hand", gives: "What people do on normal working days" },
 ];
 
 export type Case = { text: string; asks: string; answer: Tool; right: string; wrong: Partial<Record<Tool, string>> };
 export const CASES: Case[] = [
   {
-    text: "Front-desk staff will see moves “waiting for approval” on the day view. You aren't sure they'll notice them.",
+    text: "When a client asks for a late change, the clinic's front desk will see “waiting for approval” next to it in their list of the day's appointments. You aren't sure they'll notice it.",
     asks: "Will they notice it?",
     answer: "proto",
-    right: "Keep it rough, and show two or three front-desk people a realistic busy day. Make the waiting moves look the way you intend, and leave the rest plain.",
-    wrong: { spec: "A page can say “staff will notice”. It can't make it true.", hand: "This would work, but a rough screen and a busy-looking day will tell you sooner." },
+    right: "Show two or three front-desk people a page with a realistic busy day on it, and see if they spot the changes that are waiting. Make those look the way you plan to, and keep the rest plain.",
+    wrong: { spec: "You can write “staff will notice it”, but you won't know if that's true until somebody looks at a screen.", hand: "This would work, but it takes weeks. You can show somebody a rough page today." },
   },
   {
-    text: "Jordan, from Sales, says salons would pay for a waitlist that fills freed slots. No customer has asked you directly.",
+    text: "Jordan, from Sales, says salons would pay for a waitlist, so that when a client cancels, somebody else gets the free time. No salon has asked you for it.",
     asks: "Do they want it?",
     answer: "door",
-    right: "Put a “Join the waitlist” option in front of a few salons, count who takes it, and ask two of them what they expected. Jordan's report is a reason to test, and no more.",
-    wrong: { proto: "Everyone will say it looks great. That's politeness, and you still won't know if they'd use it.", spec: "Now you know exactly how to build something nobody may want." },
+    right: "Add an “Add a waitlist” button to the app for a few salons and count who clicks it. Tell them it isn't built yet, and ask two of them what they were hoping for. Jordan may well be right, and this is how you find out.",
+    wrong: { proto: "Salons will probably say it looks great, to be polite. You still won't know if they'd use it.", spec: "You'd know exactly how to build it, but still not whether any salon wants it." },
   },
   {
-    text: "Lena, a staff engineer, asks what should happen when a client moves one session of a weekly series that has a paid package.",
+    text: "Some clients pay up front for a set of ten weekly sessions. Lena, a staff engineer, asks what should happen to the other nine when a client moves one of them.",
     asks: "What exactly should happen?",
     answer: "spec",
-    right: "It's a rule with money attached, so nobody needs a screen to decide it. Write the cases down and get Sam (Support) and Dev (Finance) to read them.",
-    wrong: { proto: "The agent would have to pick a rule to draw the screen, and it would pick one without telling you.", spike: "Lena can build either rule. She's asking you which one it is." },
+    right: "Somebody has to decide this rule, and seeing it on a screen won't help. Write down each case, and ask Sam (Support) and Dev (Finance) to read it, because customers have already paid for those sessions.",
+    wrong: { proto: "The agent would need a rule before it could build the page. If you don't give it one, it may choose one without telling you.", spike: "Lena can build it either way. She needs you to say which way it should be." },
   },
   {
-    text: "Three customers use Exchange 2016, an older Microsoft calendar server. They want moved appointments to show up in their Outlook calendars.",
+    text: "Three customers use Exchange 2016, an older Microsoft calendar server. When a client moves an appointment, they want the new time to show up in Outlook.",
     asks: "Can it be done?",
     answer: "spike",
-    right: "Larkspur's recent sync fix only covers Exchange Online, Microsoft's newer cloud version. An engineer has to try the old one to find out.",
-    wrong: { proto: "The prototype shows the move landing in Outlook, because you told it to. It's a drawing of a calendar.", spec: "You can write “must sync with Exchange 2016”. That doesn't make it possible." },
+    right: "Larkspur can already do this with Exchange Online, Microsoft's newer version. Nobody knows if it works with the old one, so an engineer has to try it.",
+    wrong: { proto: "The prototype would show the new time in Outlook because you asked it to. It never talks to a real calendar.", spec: "You can write “must work with Exchange 2016”, but that won't tell you if it's possible." },
   },
   {
-    text: "The move confirmation email leaves out the office phone number. Support gets calls about it every week.",
+    text: "When a client moves an appointment, they get a confirmation email. It leaves out the clinic's phone number, and Support gets calls about that every week.",
     asks: "Nothing. You know the fix.",
     answer: "change",
-    right: "You know the problem and you know the fix. Add the number.",
-    wrong: { proto: "A prototype of a phone number. You'd learn that it looks like a phone number.", spec: "By the time it's written, you could have added the number." },
+    right: "You know what's wrong and how to fix it, so add the phone number.",
+    wrong: { proto: "There's nothing to test here. Clients need the number, and it isn't in the email.", spec: "It would take longer to write this up than to add the number." },
   },
   {
-    text: "You wonder whether front desks will answer approval requests the same day.",
+    text: "A late change only works if the clinic's office answers the request before the appointment. You don't know if they'll get to it when they're busy.",
     asks: "What will busy people do?",
     answer: "hand",
-    right: "No screen or page can tell you that. Try it with one office for two weeks: clients email a request, the front desk answers, and you time it.",
-    wrong: { proto: "They'll find the button. That doesn't tell you if they'll press it on a busy Tuesday.", spec: "You can write “within the day”. Whether it happens is up to a busy front desk." },
+    right: "Try it with one clinic for two weeks, before you build anything. Clients email their requests, the front desk answers them, and you write down how long each answer took.",
+    wrong: { proto: "You'd learn that the front desk can find the “approve” button. You wouldn't learn if they'll get to it on a busy Tuesday.", spec: "You can write “the office answers the same day”, but that won't make it happen." },
   },
 ];
 

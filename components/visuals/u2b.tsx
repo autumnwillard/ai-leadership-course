@@ -10,21 +10,21 @@ import "./u2b.css";
 /* ---------- U2.5: the parts of a SKILL.md */
 
 const PARTS: { code: string; tone: Tone; head: string; note: ReactNode }[] = [
-  { code: "---\nname: feedback-digest", tone: "azure", head: "Its name", note: "Lowercase letters, numbers and hyphens, matching the folder. It becomes the command, /feedback-digest." },
+  { code: "---\nname: feedback-digest", tone: "azure", head: "The name", note: "Use lowercase letters, numbers and hyphens, and give the folder the same name. You can type /feedback-digest to run the skill." },
   {
     code: "description: Writes the weekly customer feedback digest for #product-feedback from ticket and NPS files. Use when asked for the feedback digest or weekly digest.\n---",
     tone: "cyan",
-    head: "The trigger",
-    note: "What it does and when to use it, in the words you'll type when you ask. The agent decides from this.",
+    head: "The description",
+    note: "What the skill does and when to use it, in the words you'll type when you ask. The agent reads this to decide whether to open the skill.",
   },
-  { code: "# Weekly feedback digest\nInput: the feedback folder in $ARGUMENTS.", tone: "azure", head: "A blank to fill in", note: "Whatever you type after /feedback-digest goes here, so the skill isn't tied to one week." },
-  { code: "1. Read every file in the folder. Count distinct accounts, not tickets or comments.\n2. ...", tone: "azure", head: "The steps and rules", note: "Keep them short. Anthropic's guidance is under 500 lines, and a few dozen is typical." },
-  { code: "5. Run bash scripts/check-quotes.sh <draft> <folder>. Fix anything NOT FOUND.\n\nSee example.md for a good digest.", tone: "teal", head: "Its other files", note: "A script, an example, reference notes. The agent opens them only when a step says to." },
+  { code: "# Weekly feedback digest\nInput: the feedback folder in $ARGUMENTS.", tone: "azure", head: "The input", note: "Whatever you type after /feedback-digest replaces $ARGUMENTS, so you can give it a different folder each week." },
+  { code: "1. Read every file in the folder. Count distinct accounts, not tickets or comments.\n2. ...", tone: "azure", head: "The steps and rules", note: "This is where your corrections go. Anthropic suggests staying under 500 lines, and a few dozen is typical." },
+  { code: "5. Run bash scripts/check-quotes.sh <draft> <folder>. Fix anything NOT FOUND.\n\nSee example.md for a good digest.", tone: "teal", head: "Other files in the folder", note: "Here that's a script that checks the quotes, and an example of a good digest. The agent opens them when the instructions say to." },
 ];
 
 export function SkillFile() {
   return (
-    <HoloFigure title="The description is what gets a skill opened" caption="The file is .claude/skills/feedback-digest/SKILL.md.">
+    <HoloFigure title="What each part of the file is for" caption="This file is saved as .claude/skills/feedback-digest/SKILL.md. NPS files hold the survey comments.">
       <ol className="hz-u2b-file">
         {PARTS.map((p) => (
           <li key={p.head} data-tone={p.tone}>
@@ -66,20 +66,20 @@ function Page({ x, y, marks }: { x: number; y: number; marks: number }) {
 
 export function FixItOnce() {
   return (
-    <HoloFigure title="Fix the draft and you'll fix it again. Fix the skill instead." caption="Each amber squiggle is a correction you type. The first two Fridays are the ones from the lab, and the rest are an illustration.">
+    <HoloFigure title="Correct the skill, and next Friday's draft starts out better" caption="Each amber squiggle is a correction you type. The first two Fridays are the ones from the lab. The other two are made up to show the idea.">
       <svg
         className="hz-u2b-mid"
         viewBox="0 0 340 338"
         role="img"
-        aria-label="Two rows of four Fridays. Fixing the draft: four corrections every Friday, with no end. Fixing the skill: four corrections on each of the first two Fridays, which go into a skill. On the third Friday there's one new correction, and it goes into the skill too. The fourth Friday's draft needs none."
+        aria-label="Two rows of four Fridays. Correcting only the draft: four corrections every Friday. Correcting the skill: four corrections on each of the first two Fridays, which go into a skill. On the third Friday there's one new correction, and it goes into the skill too. The fourth Friday's draft needs none."
       >
-        <text className="hz-t is-k" data-tone="amber" x="22" y="18">Fix the draft</text>
+        <text className="hz-t is-k" data-tone="amber" x="22" y="18">Correct only the draft</text>
         {FRI.map((x) => <Page key={x} x={x} y={64} marks={4} />)}
         {FRI.slice(0, 3).map((x) => <path key={x} className="hz-q" d={`M${x + 28} 64h28m-5 -4l5 4 -5 4`} />)}
         {FRI.map((x, i) => <text key={x} className="hz-t is-q" x={x} y="116" textAnchor="middle">Fri {i + 1}</text>)}
         <path className="hz-q" strokeDasharray="2 6" d="M0 140H340" />
 
-        <text className="hz-t is-k" data-tone="teal" x="22" y="172">Fix the skill</text>
+        <text className="hz-t is-k" data-tone="teal" x="22" y="172">Correct the skill too</text>
         {FRI.map((x, i) => <Page key={x} x={x} y={218} marks={[4, 4, 1, 0][i]} />)}
         {FRI.map((x, i) => <text key={x} className="hz-t is-q" x={x} y="270" textAnchor="middle">Fri {i + 1}</text>)}
         <g data-tone="amber">
@@ -133,10 +133,10 @@ export function SkillLoads() {
     <HoloSteps
       title="The agent opens only what the job needs"
       steps={[
-        { label: "A session starts", text: "The agent has read the skill's name and description, and nothing else. That happens every session." },
-        { label: "You ask for something else", text: "The request doesn't match the description, so the skill stays shut. Having it around has cost you a line or two." },
-        { label: "You ask for a recap", text: "That matches. The agent opens the rest of SKILL.md. Typing /meeting-followup does the same thing." },
-        { label: "This one's going to a customer", text: "A step says: “If the note is going to a customer, read customer-tone.md first.” Only now does it open those 12 pages." },
+        { label: "A session starts", text: "The agent has seen the skill's name and description, and nothing else from the folder. This happens every session." },
+        { label: "You ask for something else", text: "Fixing a typo doesn't match the description, so the agent leaves the skill closed. It has only had to read a line or two." },
+        { label: "You ask for a recap", text: "This matches the description, so the agent opens the rest of SKILL.md. Typing /meeting-followup does the same thing." },
+        { label: "This one's going to a customer", text: "One of the steps says, “If the note is going to a customer, read customer-tone.md first.” So this time it opens those 12 pages as well." },
       ]}
     >
       <svg
@@ -180,8 +180,8 @@ export function SkillLoads() {
 
 const PATHS: { job: string; how: string; eg: string; tone: Tone; art: ReactNode }[] = [
   {
-    job: "Many good answers",
-    how: "Say what matters, and leave the rest to the agent.",
+    job: "There are many good answers",
+    how: "Say what matters to you, and let the agent decide the rest.",
     eg: "“Lead with whatever would change the reader's plans.”",
     tone: "teal",
     art: (
@@ -192,9 +192,9 @@ const PATHS: { job: string; how: string; eg: string; tone: Tone; art: ReactNode 
     ),
   },
   {
-    job: "One preferred shape",
-    how: "Give it a template.",
-    eg: "The three headings in the meeting skill.",
+    job: "You want the same layout each time",
+    how: "Give it a template to fill in.",
+    eg: "The three headings in the follow-up note.",
     tone: "cyan",
     art: (
       <>
@@ -204,9 +204,9 @@ const PATHS: { job: string; how: string; eg: string; tone: Tone; art: ReactNode 
     ),
   },
   {
-    job: "One right way, and mistakes hurt",
+    job: "There's one right way to do it",
     how: "Give it a script to run.",
-    eg: "check-followup.sh",
+    eg: "check-followup.sh, which counts the words and checks the headings.",
     tone: "amber",
     art: (
       <>
@@ -220,7 +220,7 @@ const PATHS: { job: string; how: string; eg: string; tone: Tone; art: ReactNode 
 
 export function PathWidths() {
   return (
-    <HoloFigure title="The more a mistake hurts, the narrower you make the path">
+    <HoloFigure title="Leave the agent less room when there are fewer right answers">
       <ol className="hz-u2b-path">
         {PATHS.map((p) => (
           <li key={p.job} data-tone={p.tone}>
@@ -251,19 +251,19 @@ function Sheet({ x, y, w = 60, lines, tone }: { x: number; y: number; w?: number
 }
 
 const RESULTS: { icon: HoloIconName; tone: Tone; see: string; then: string }[] = [
-  { icon: "check", tone: "teal", see: "The bottom row is better", then: "Keep it." },
-  { icon: "cross", tone: "red", see: "You can't see a difference", then: "Delete it. The agent does fine alone." },
-  { icon: "loop", tone: "amber", see: "It missed something", then: "Fix the skill, then run all three again. A fix for one can break another." },
+  { icon: "check", tone: "teal", see: "The notes are better with the skill", then: "Keep it." },
+  { icon: "cross", tone: "red", see: "You can't see a difference", then: "Delete it. The agent does just as well without it." },
+  { icon: "loop", tone: "amber", see: "The skill got something wrong", then: "Fix it, then run all three again. A change that helps one can make another worse." },
 ];
 
 export function WithAndWithout() {
   return (
-    <HoloFigure title="What the skill adds is the gap between the two rows">
+    <HoloFigure title="Compare each note with and without the skill">
       <svg
         className="hz-u2b-mid"
         viewBox="0 0 340 270"
         role="img"
-        aria-label="Three test meetings, an ordinary one, a messy one and one where nothing was decided, each run twice. The agent alone produces three long, uneven notes. The agent with the skill produces three short notes in the same layout. Compare each pair."
+        aria-label="Three test meetings, an ordinary one, a messy one and one where nothing was decided, each run twice. Without the skill, the agent produces three long, uneven notes. With it, the agent produces three short notes in the same layout. Compare each pair."
       >
         {["Ordinary", "Messy", "Nothing"].map((t, i) => {
           const x = 142 + i * 82;
@@ -285,7 +285,7 @@ export function WithAndWithout() {
           );
         })}
         <g data-tone="violet"><HoloGlyph name="agent" x={36} y={98} size={40} /></g>
-        <text className="hz-t" x="4" y="137">Agent alone</text>
+        <text className="hz-t" x="4" y="137">No skill</text>
         <text className="hz-t is-k" data-tone="cyan" x="4" y="177">Compare</text>
         <g data-tone="violet"><HoloGlyph name="agent" x={24} y={222} size={36} /></g>
         <g data-tone="teal"><HoloGlyph name="book" x={68} y={224} size={34} /></g>
@@ -320,7 +320,7 @@ function Node({ x, y, icon, tone, a, b }: { x: number; y: number; icon: HoloIcon
 
 export function FolderLoop() {
   return (
-    <HoloFigure title="Your fixes make the folder better, one repeat at a time" caption="Fixed something only once? Leave it in the log. And when a rule stops helping, delete it.">
+    <HoloFigure title="When you fix the same thing twice, add it to the folder" caption="If you've only fixed it once, leave it in the log. If a rule stops helping, delete it.">
       <svg
         className="hz-u2b-mid"
         viewBox="0 0 340 372"
@@ -352,17 +352,17 @@ export function FolderLoop() {
 /* ---------- J3.4: one mark per test ticket. Counts come from the scenario's percentages. */
 
 const TYPES = [
-  { name: "How-to and setup", n: 92, ok: 85, wrong: 1, say: "92% usable, 1% wrong", go: true },
-  { name: "Billing and refunds", n: 44, ok: 27, wrong: 6, say: "61% usable, 14% wrong" },
-  { name: "Sync bugs", n: 48, ok: 23, wrong: 11, say: "48% usable, 23% wrong" },
-  { name: "Other", n: 16, ok: 9, wrong: 2, say: "56% usable, 12% wrong" },
+  { name: "How-to and setup", n: 92, ok: 85, wrong: 1, say: "92% good enough, 1% wrong", go: true },
+  { name: "Billing and refunds", n: 44, ok: 27, wrong: 6, say: "61% good enough, 14% wrong" },
+  { name: "Sync bugs", n: 48, ok: 23, wrong: 11, say: "48% good enough, 23% wrong" },
+  { name: "Other", n: 16, ok: 9, wrong: 2, say: "56% good enough, 12% wrong" },
 ];
 
 export function ByType() {
   return (
-    <HoloFigure title="The average passed. Only one type of ticket did." caption="Each mark is one of the 200 past tickets Dana's team tested in the story. Their target was 70% usable.">
+    <HoloFigure title="72% overall, but only how-to replies did well" caption="Each mark is one of the 200 past tickets. The team's target was 70% good enough to send.">
       <p className="hz-u2b-key" aria-hidden="true">
-        <span><i className="is-ok" /> usable as it is</span>
+        <span><i className="is-ok" /> good enough to send</span>
         <span><i /> needs edits</span>
         <span><i className="is-no" /> wrong</span>
       </p>
@@ -426,12 +426,12 @@ export function Bridge() {
   const days = [
     { agents: 2, lane: false, head: "2 agents", tone: "azure" as Tone },
     { agents: 3, lane: false, head: "3 agents", tone: "amber" as Tone },
-    { agents: 3, lane: true, head: "3 agents, and a side lane", tone: "teal" as Tone },
+    { agents: 3, lane: true, head: "3 agents, small drafts skip you", tone: "teal" as Tone },
   ];
   return (
     <HoloFigure
-      title="A wider road doesn't help. A second way across does."
-      caption="From the toy, at 20 minutes a draft. Small, easy-to-undo drafts take the side lane, without your review."
+      title="A third agent makes the pile bigger. Letting small drafts skip you clears it."
+      caption="These are the results from the toy when you spend 20 minutes on each draft. In the last one, small, easy-to-undo drafts go around the bridge."
     >
       <ol className="hz-u2b-roads">
         {days.map((d) => {

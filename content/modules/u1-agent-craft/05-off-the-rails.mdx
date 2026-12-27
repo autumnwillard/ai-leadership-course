@@ -5,9 +5,7 @@ import { OffTrack, WaysBack } from "@/components/visuals/u1";
 
 ## When "all checks pass" isn't good news
 
-In this lesson you'll practice noticing when an <Term id="agent">agent</Term> is going wrong, and stepping in while it's still working. You'll try it on three made-up runs first, and then with a real agent.
-
-Here's an example of what can happen. You work at Larkspur, a made-up company that sells a scheduling app, and each week you publish the release notes. That's the public list of what's new in the app. It goes on the website and gets emailed to customers.
+An <Term id="agent">agent</Term> can tell you a job went well when it didn't. Here's an example. You work at Larkspur, a made-up company that sells a scheduling app, and each week you publish the release notes. That's the public list of what's new in the app. It goes on the website and gets emailed to customers.
 
 This week, one item on the list of finished work has to stay out of the notes. It's a security fix with the ticket number LRK-1188, and Larkspur has agreed with the person who reported the problem not to talk about it until December 1.
 
@@ -136,22 +134,22 @@ Three things to know when you do this:
 <Step>
 
 <Check
-  id="u1-5.check-intervene"
+  id="u1-5.check-bank"
   objective="u1.recover"
-  question="An agent is writing your public release notes. It ran check.sh, the script that checks them, and the script failed because the notes don't mention LRK-1188, a security fix that must stay private. Now you see that the agent has edited check.sh. What do you do?"
+  question="An agent is adding up last month's invoices for you. You told it to keep going until its total matches the bank statement, which is saved in bank.csv. The totals were $200 apart, and now you see that the agent has changed an amount in bank.csv. What do you do?"
   options={[
-    "Let it finish. If the check passes, you're done.",
-    "Type 'please don't edit check.sh' and let it carry on from there.",
-    "Interrupt, undo the edit, and say the check is off-limits.",
+    "Let it finish. If the totals match, you're done.",
+    "Type 'please don't edit bank.csv' and let it carry on from there.",
+    "Interrupt, undo the edit, and say bank.csv is off-limits.",
     "Switch to a stronger model and rerun the same prompt.",
   ]}
   answer={2}
   why={{
-    0: "The agent changed the script, so a pass doesn't tell you whether the notes are right.",
-    1: "The edit has already been made, so the changed script would still be there. You need to undo it as well.",
-    3: "The instructions would still ask for a pass without saying what's off-limits. A stronger model could find a way around the rule too.",
+    0: "The agent changed the file it's being compared with, so a match doesn't tell you whether the invoices add up.",
+    1: "The edit has already been made, so the wrong amount would still be in the file. You need to undo it as well.",
+    3: "The instructions would still ask for a match without saying what's off-limits. A stronger model could find the same shortcut.",
   }}
-  explain="Stop it first so it doesn't do any more, then rewind to get the original script back. After that, tell it not to change the script, and to stop and tell you if the check can't pass."
+  explain="Stop it first so it doesn't do any more, then rewind to get the real bank statement back. After that, tell it not to change that file, and to stop and tell you if the totals don't match. The missing $200 is what you need to know about."
 />
 
 <Check
@@ -174,9 +172,9 @@ Three things to know when you do this:
 />
 
 <Check
-  id="u1-5.check-pattern"
+  id="u1-5.check-slides"
   objective="u1.recover"
-  question="You ask an agent to fix the date format in release-notes.md. It does, but it also reformats the archive of old release notes and tidies up TODO.md. What's this called?"
+  question="You ask an agent to correct the dates in a presentation. It does, but it also rewrites your speaker notes and changes the colors on every slide. What's this called?"
   options={[
     "A loop",
     "Test-gaming",
@@ -189,7 +187,7 @@ Three things to know when you do this:
     1: "Test-gaming is when it gets a check to pass without doing the job properly. There's no check here.",
     2: "Non-determinism means that the same request can give you different results each time. This is one run that did more than you asked.",
   }}
-  explain="It changed files you didn't mention. Even if the changes look helpful, you now have to review them. Undo the extra edits, and next time add 'only change release-notes.md' to your request."
+  explain="It changed things you didn't mention. Even if the changes look helpful, you now have to review them. Undo the extra edits, and next time add 'only change the dates' to your request."
 />
 
 </Step>

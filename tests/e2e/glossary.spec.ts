@@ -37,6 +37,8 @@ test.describe("glossary term popover", () => {
     await expect(term).toHaveAttribute("aria-expanded", "false");
     await waitForHydration(term);
 
+    // Leave room under the term, or the popover opens above it.
+    await term.evaluate((el) => el.scrollIntoView({ block: "center" }));
     await term.focus();
     await page.keyboard.press("Enter");
     const dialog = popover(page, "Agent");

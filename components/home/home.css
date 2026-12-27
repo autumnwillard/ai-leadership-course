@@ -240,6 +240,12 @@ main:has(> .home) { max-width: var(--container-stage); padding-top: 1rem; paddin
 .holo-card .hc-go { width: 100%; margin-top: 0.75rem; }
 .holo-card .hc-none { margin-top: 0.625rem; padding: 0.5rem 0.625rem; border: 1px dashed var(--edge); color: var(--dim); }
 .hc-none a { color: var(--cyan); text-decoration: underline; white-space: nowrap; }
+/* One height for every lesson, so Previous and Next stay put while the learner steps through. */
+@media (min-width: 48rem) {
+  .holo-card { display: flex; flex-direction: column; min-height: 25rem; }
+  .holo-card .hc-sum { margin-bottom: 0.75rem; }
+  .holo-card .hc-go { margin-top: auto; }
+}
 
 /* ---------- instrument deck ---------- */
 .deck {

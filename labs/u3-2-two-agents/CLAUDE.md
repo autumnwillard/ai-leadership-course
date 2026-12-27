@@ -1,4 +1,4 @@
-# Lab U3.2: Two agents at once
+# Lab U3.2: Run two agents at the same time
 
 This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
 

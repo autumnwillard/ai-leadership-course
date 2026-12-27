@@ -1,4 +1,4 @@
-# Lab U3.3: Hooks
+# Lab U3.3: Stop an agent from breaking a rule
 
 This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
 

@@ -24,7 +24,7 @@ const SHOTS = process.env.SHOT_DIR;
 
 // Other specs share the test DB, so leave no progress behind.
 async function resetDb() {
-  const db = createClient({ url: "file:data/test.db" });
+  const db = createClient({ url: "file:data/test.db", timeout: 5000 });
   await db
     .batch([
       "DELETE FROM attempts WHERE objective_id GLOB 'u3.*' OR objective_id GLOB 'l1.*'",

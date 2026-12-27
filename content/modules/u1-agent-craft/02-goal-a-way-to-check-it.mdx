@@ -114,6 +114,8 @@ Read what it says back. If it has misunderstood something, tell it in a sentence
 
 <Prompt label="Prompt 3" text={`Go.`} />
 
+When it's done, pick two customers from the table in `impact.md` and look up their ticket numbers in `feedback/tickets.csv`. Is each ticket about Outlook, and is it still open?
+
 <LookFor>
 **The right answer is 7 customers, who pay $166,800 a year between them.** Two of them renew in the next 90 days: Northwind Dental on December 15 and Brightpath Clinics on January 15. Two more customers, Lakeview and Redwood, already left because of Outlook. They paid $9,600 a year. Did either version get there?
 
@@ -124,6 +126,10 @@ If a number is off, one of these is probably why:
 - **It counted a customer who left over Zoom.** Elm Street Dental wrote "sync" in their comments, but they meant that Zoom links weren't being added to their bookings.
 - **It reported a guess as a fact.** Jordan, in Sales, wrote "I think half our customers have this problem". Nothing else in the folder backs that up.
 </LookFor>
+
+**Now write a brief yourself.** Sam, in Support, asks you: "Who should I phone before their contract comes up?" Sam only has time for customers who still have a calendar problem, with Outlook or Google, and whose contract renews by the end of March 2027.
+
+Type `/clear`, then write the request in your own words. Use the five parts, and ask the agent to repeat it back before it starts. You should end up with four customers: Northwind Dental, Brightpath Clinics, Oakline Salons and Harbor Physio. If Pinecrest Vet is on your list, the agent included a problem that's already fixed, so see what you could add to your brief to prevent that.
 
 </AgentLab>
 
@@ -156,60 +162,60 @@ You can now go into Thursday's meeting with an answer. Seven customers are waiti
 If anyone asks where the numbers came from, you can show them the tickets.
 
 <Check
-  id="u1-2.check-best-addition"
+  id="u1-2.check-attendance"
   objective="u1.brief"
-  question="You can add one sentence to 'Summarize the sync feedback.' Which one would help the most?"
+  question="Your team ran five training sessions this year, and some people came to more than one. You have a sign-in sheet for each. You're about to ask an agent, 'How many people came to our training?' Which sentence would help the most if you added it?"
   options={[
     "Be thorough and accurate, and double-check everything before you finish.",
-    "Count customers, and list the ticket numbers behind each total.",
+    "Count each person once, and list the sessions they came to.",
     "Make it suitable for an executive audience.",
     "Use your best reasoning on this, and take your time.",
   ]}
   answer={1}
   why={{
-    0: "This sounds helpful, but it doesn't say what to count. The agent could carefully double-check that there are 14 tickets and still not tell you how many customers there are.",
+    0: "This sounds helpful, but it doesn't say what to count. The agent could carefully double-check the number of names on the sheets, and still count some people twice.",
     2: "That might change the length and the tone. The number could still be wrong.",
-    3: "Thinking for longer won't tell it whether you wanted tickets or customers. Only you know that.",
+    3: "Thinking for longer won't tell it whether you wanted names on a sheet or different people. Only you know that.",
   }}
-  explain="It tells the agent what to count, and it gives you a way to check the total. A full brief would also say to include only Outlook problems that are still open."
+  explain="It tells the agent what to count, and it gives you a way to check the total, because you can look up a few names on the sheets."
 />
 
 <Check
-  id="u1-2.check-restatement"
+  id="u1-2.check-invoices"
   objective="u1.brief"
-  question="Before it starts, the agent says: 'I'll summarize all calendar sync feedback, including Google, and count each ticket as an affected customer.' What do you do?"
+  question="You want to send one reminder to each customer who is late paying you, so you ask an agent for a list. Before it starts, it says: 'I'll list every unpaid invoice, including ones that aren't due yet, with a row for each invoice.' What do you do?"
   options={[
-    "Tell it to go. It read the brief and will sort out the details",
-    "Let it finish, then fix the numbers yourself",
+    "Tell it to go. It read your request and will sort out the details",
+    "Let it finish, then fix the list yourself",
     "Correct both points, then tell it to go",
-    "Switch to a stronger model and send the brief again",
+    "Switch to a stronger model and send the request again",
   ]}
   answer={2}
   why={{
-    0: "It just told you what it's going to do, and two parts of that are wrong. If you say go, you'll get the wrong number.",
-    1: "You'd have to go through every total in the finished document. It's much quicker to correct it now.",
+    0: "It just told you what it's going to do, and two parts of that are wrong. If you say go, you'll get the wrong list.",
+    1: "You'd have to go through every row of the finished list. It's much quicker to correct it now.",
     3: "You already know what it misunderstood, so you can just tell it. A different model might misunderstand the same thing.",
   }}
-  explain="You could write: 'Outlook only, and count each customer once, however many tickets they sent.' Then add the same thing to your brief, so it's clear next time."
+  explain="You could write: 'Only invoices that are past their due date, and one row for each customer, however many they owe.' Then add the same thing to your request, so it's clear next time."
 />
 
 <Check
-  id="u1-2.check-trust"
+  id="u1-2.check-receipts"
   objective="u1.brief"
-  question="You gave the agent the full brief, and it finishes with 'Verified: 7 accounts, $166,800 ARR.' What's a quick way to decide whether to trust that?"
+  question="You asked an agent to go through a folder of receipts and add up what your team spent on travel this year. It gives you a table with a receipt number on every row, and says 'Verified: $4,310 from 31 receipts.' What's a quick way to decide whether to trust that?"
   options={[
     "Trust it, because it says it checked",
-    "Redo the whole analysis yourself in a spreadsheet",
-    "Look up a few of its ticket numbers in the file",
-    "Run the same brief again and see if the numbers match",
+    "Add up all the receipts yourself in a spreadsheet",
+    "Open a few of the receipts it lists",
+    "Run the same request again and see if the totals match",
   ]}
   answer={2}
   why={{
-    0: "An agent can say it checked something and still be wrong. You asked it to show how it got each total, so look at that.",
+    0: "An agent can say it checked something and still be wrong. The table is there so that you can look for yourself.",
     1: "That would work, but it takes about as long as doing the job without the agent.",
-    3: "It could make the same mistake both times, so two matching answers don't tell you much.",
+    3: "It could make the same mistake both times, so two matching totals don't tell you much.",
   }}
-  explain="Pick a few customers from the table and find their tickets. Are they about Outlook, and are they still open? Then look at the list of what it left out. If all of that holds up, you have a good reason to trust the rest. If something is wrong, check everything before you use it."
+  explain="Pick a few rows and open those receipts. Are they for travel, are they from this year, and are the amounts right? If all of that holds up, you have a good reason to trust the rest. If something is wrong, check everything before you use it."
 />
 
 </Step>

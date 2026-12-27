@@ -49,11 +49,11 @@ for (const width of [1280, 390]) {
       await finish(page, `notes-${width}`);
     });
 
-    test("trigger: the right four lines wake it only for the digest", async ({ page }) => {
+    test("trigger: the right four lines open the skill only for follow-ups", async ({ page }) => {
       await page.goto("/m/u2-your-work-with-agents/06-make-a-skill-good");
-      const t = toy(page, "When does it wake up?");
-      await expect(t.getByText("Barged in")).toHaveCount(2);
-      for (const name of [/Helps with customers/, /Writes the weekly digest/, /asks what customers/, /Friday roundup/, /Not for a single/]) {
+      const t = toy(page, "When does the agent open the skill?");
+      await expect(t.getByText("Opened by mistake")).toHaveCount(2);
+      for (const name of [/Helps with meetings/, /Writes the follow-up/, /asks for the action items/, /a recap/, /Not for agendas/]) {
         await t.getByRole("checkbox", { name }).focus();
         await page.keyboard.press("Space");
       }

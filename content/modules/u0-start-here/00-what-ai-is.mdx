@@ -72,21 +72,39 @@ Let's say you paste the first five pages of a long contract into a chat. Here ar
 All four answers will be well written, so you can't spot the bad ones by how they sound. Ask yourself this instead: **did the AI have everything it needed to answer?** For the first two it did, because the answer was in the pages you pasted. For the last two it was missing something, and it may fill the gap with a guess without telling you.
 
 <Check
-  id="u0-0.check-fluent"
-  question="An AI sends you a polished summary of a report, with a perfect-looking quote from page 12. What do you do before you share it?"
+  id="u0-0.check-guess"
+  question="You paste your team's budget for this year into a chat and ask four things. Which answer is most likely to be a guess?"
   options={[
-    "Share it: a quote with a page number must have come from the report",
-    "Open page 12 and see if the quote is there",
-    "Ask the AI if it's sure, and share it if it says yes",
-    "Write it yourself, since AI can't summarize",
+    "“Which three costs are the biggest?”",
+    "“What does 'contractor fees' mean in this table?”",
+    "“Which costs went up the most since last year?”",
+    "“Can you sum this up in a paragraph for my manager?”",
+  ]}
+  answer={2}
+  why={{
+    0: "All the costs are in the budget you pasted, so it has what it needs. You can check its answer with a quick look at the table.",
+    1: "That's a common phrase, and the AI has the table in front of it to see how it's used.",
+    3: "Everything it has to sum up is in the budget you gave it.",
+  }}
+  explain="You only gave it this year's budget. It would need last year's as well to know what went up. It might tell you that, or it might write something that sounds right."
+/>
+
+<Check
+  id="u0-0.check-quote"
+  question="An AI reads the written record of a customer interview and sends you a good summary. There's a great quote from the customer in it, and you want to put it in a presentation. What do you do first?"
+  options={[
+    "Use it: the AI had the whole interview, so the quote must be real",
+    "Search the interview for those words",
+    "Ask the AI if it's sure, and use the quote if it says yes",
+    "Write the summary again yourself, since AI can't do summaries",
   ]}
   answer={1}
   why={{
-    0: "The AI can make up a page number just as easily as it makes up a quote.",
-    2: "It may well say yes either way. It's answering your question, and it might not go back to look at the page.",
+    0: "Having the interview helps, but the AI can still change the words, or write something the customer never said.",
+    2: "It may well say yes either way. It's answering your question, and it might not go back to look at the interview.",
     3: "AI is usually good at summaries. The exact quote is the part to check.",
   }}
-  explain="Looking at page 12 takes a few seconds, and it's the only one of these that tells you whether the quote is real."
+  explain="Searching takes a few seconds, and it's the only one of these that tells you whether the customer really said it."
 />
 
 </Step>

@@ -38,15 +38,15 @@ function Source({ y, h, name, children }: { y: number; h: number; name: string; 
 export function QuoteTrace() {
   return (
     <HoloFigure
-      title="Follow each quote back, and only one arrives intact"
-      caption="In the write-up, all five have quotation marks and look the same. You only see the difference when you follow the line."
+      title="Only one of these five quotes is what the customer said"
+      caption="In the summary, all five have quotation marks and a customer’s name. You only find out which one is real by looking in the files."
     >
       <Scene
         h={280}
-        label="Five quotes in a write-up, traced to three sources. One matches a line in a ticket word for word. One joins half a ticket to half a survey comment. One is a reworded survey comment. One is the interviewer's question, not the customer's answer. One is made up, and its line leads nowhere."
+        label="Five quotes in a summary, traced to three sources. One matches a line in a ticket word for word. One joins half a ticket to half a survey comment. One is a reworded survey comment. One is the interviewer's question, not the customer's answer. One is made up, and its line leads nowhere."
       >
-        <text className="hz-t is-q" x="4" y="16">In the write-up</text>
-        <text className="hz-t is-q" x="336" y="16" textAnchor="end">In the sources</text>
+        <text className="hz-t is-q" x="4" y="16">In the summary</text>
+        <text className="hz-t is-q" x="336" y="16" textAnchor="end">In the files</text>
         <Source y={30} h={66} name="Ticket"><path className="hz-q" d="M234 86h64" /></Source>
         <Source y={108} h={66} name="Survey"><path className="hz-q" d="M234 164h50" /></Source>
         <Source y={186} h={86} name="Interview">
@@ -74,7 +74,7 @@ export function QuoteTrace() {
         <QuoteBox y={30} tone="teal">Word for word</QuoteBox>
         <QuoteBox y={80} tone="amber">Two, joined up</QuoteBox>
         <QuoteBox y={130} tone="amber">Reworded</QuoteBox>
-        <QuoteBox y={180} tone="amber">Interviewer</QuoteBox>
+        <QuoteBox y={180} tone="amber">Wrong speaker</QuoteBox>
         <QuoteBox y={234} tone="red">Made up</QuoteBox>
       </Scene>
     </HoloFigure>
@@ -92,13 +92,13 @@ const THEMES: { name: string; mentions: number; accounts: number; from: number; 
 export function MentionsToAccounts() {
   const y = (rank: number) => 66 + rank * 42;
   return (
-    <HoloFigure title="Count accounts, and the top theme drops to the bottom" caption="Theo’s draft counted mentions. These are the same four themes from the lab, recounted as companies that raised the problem.">
+    <HoloFigure title="The most mentioned request came from one customer" caption="On the left is how often Theo’s draft says each one came up. On the right is how many different customers it came from.">
       <Scene
         h={212}
-        label="Theo's ranking by mentions: AI assistant 9, self-serve 5, time zones 4, Outlook 3. By distinct accounts: self-serve 6, Outlook 3, time zones 1, AI assistant 1."
+        label="Theo's ranking by mentions: AI assistant 9, self-serve 5, time zones 4, Outlook 3. By number of customers: self-serve 6, Outlook 3, time zones 1, AI assistant 1."
       >
         <text className="hz-t is-q" x="122" y="24" textAnchor="end">Mentions</text>
-        <text className="hz-t is-q" x="218" y="24">Accounts</text>
+        <text className="hz-t is-q" x="218" y="24">Customers</text>
         <path className="hz-q" d="M4 36H122M218 36H336" />
         {THEMES.map((t) => (
           <g key={t.name} data-tone={t.tone}>
@@ -120,7 +120,7 @@ export function MentionsToAccounts() {
 export function PlausibleRange() {
   const x = (v: number) => 164 + v * 5.2;
   return (
-    <HoloFigure title="You measured +3. The truth could be anywhere in the bright band" caption="With 60 and 30 accounts in the two groups, the band runs from about 20 points worse to 25 points better. More accounts make it narrower.">
+    <HoloFigure title="You measured 3 points better. The real effect could be anywhere in this band" caption="With 60 customers in one group and 30 in the other, it runs from about 20 points worse to 25 points better. With more customers, the band gets narrower.">
       <Scene h={148} label="A scale of the true difference in retention. The plausible band runs from about minus 20 to plus 25 points, with zero well inside it and the measured plus 3 just right of zero.">
         <text className="hz-t is-k" x={x(3)} y="20" textAnchor="middle">Measured: +3</text>
         <path className="hz-l" d={`M${x(3)} 28V54`} />
@@ -147,19 +147,19 @@ const FILES = [54, 106, 158];
 export function ThreeJobs() {
   return (
     <HoloSteps
-      title="Same memo, three jobs"
+      title="One document, three jobs"
       steps={[
-        { label: "Drafter: evidence in, first draft out", text: "It’s fast at structure. Give it the evidence and the reader, not just the topic. Watch for a draft that’s longer and more confident than the evidence behind it." },
-        { label: "Critic: which claims don’t hold up?", text: "Start a fresh session, so it isn’t defending a draft it just wrote. Its job is to mark the weak lines, and leave the page alone." },
-        { label: "Editor: shorter, and tied to the evidence", text: "Give it a word limit, put the ask in the first line, and make every number point to a source. Otherwise “may” tends to become “will”." },
+        { label: "Drafter: writes the first version", text: "Give it your evidence and tell it who will read the document. If you only give it a topic, it has to fill the page with something, and some of that may not be true." },
+        { label: "Critic: finds the weak lines", text: "Use a new session, so it hasn’t seen the reasons behind the draft. Tell it who the readers are and ask what they’d object to. It doesn’t change the document." },
+        { label: "Editor: shortens it and fixes the problems", text: "Give it a word limit and ask for a source after every number. Then look those up, because “might” can turn into “will” when an agent tidies a sentence." },
       ]}
     >
-      <Scene h={226} label="Evidence files on the left, a memo in the middle and an agent on the right. The drafter turns the evidence into a long memo. The critic flags three of its lines. The editor cuts it to a short memo whose lines each link back to an evidence file.">
+      <Scene h={226} label="Evidence files on the left, a document in the middle and an agent on the right. The drafter turns the evidence into a long document. The critic flags three of its lines. The editor cuts it to a short one whose lines each link back to an evidence file.">
         <g data-tone="azure">
           {FILES.map((y) => <HoloGlyph key={y} name="note" x={34} y={y} size={42} />)}
         </g>
         <text className="hz-t is-q" x="34" y="216" textAnchor="middle">Evidence</text>
-        <text className="hz-t is-q" x="162" y="216" textAnchor="middle">Memo</text>
+        <text className="hz-t is-q" x="162" y="216" textAnchor="middle">Document</text>
         <g data-on="1" data-hide data-tone="azure">
           {FILES.map((y) => <path key={y} className="hz-run amb" d={`M56 ${y}C80 ${y} 84 106 106 106`} />)}
         </g>
@@ -206,8 +206,8 @@ export function ThreeJobs() {
 /** Two critics in the same conversation: one gives way to disagreement, one to evidence. */
 export function PushbackLines() {
   return (
-    <HoloFigure title="A good critic moves for evidence, not because you disagreed" caption="Height shows how firmly each critic stands by its objection.">
-      <Scene h={216} label="Two critics raise the same objection. When you say 'I disagree', the people-pleaser drops the objection at once. The good critic holds it, and only changes its mind when you bring new evidence.">
+    <HoloFigure title="Two critics, and what changes their minds" caption="The higher the line, the more firmly that critic stands by its objection.">
+      <Scene h={216} label="Two critics raise the same objection. When you say 'I disagree', one of them drops the objection at once. The other one keeps it, and only changes its mind when you bring new evidence.">
         <path className="hz-q" strokeDasharray="2 5" d="M52 34V176M168 34V176M284 34V176" />
         <path className="hz-q" d="M4 176H336" />
         <text className="hz-t is-q" x="52" y="198" textAnchor="middle">It objects</text>
@@ -249,7 +249,7 @@ function Gate({ tone, title, art, children }: { tone: Tone; title: string; art: 
 /** What a tool call has to get through: the tool exists, you allow it, the server can reach the file. */
 export function ThreeGates() {
   return (
-    <HoloFigure title="A tool call has to get through three gates" caption="CLAUDE.md isn’t one of them. It asks the agent to behave. It doesn’t close anything.">
+    <HoloFigure title="What has to be true before the agent can use a tool" caption="The instructions you write in CLAUDE.md aren’t on this list. The agent will usually follow them, but they can’t stop it.">
       <ol className="hz-u2a-gates">
         <li data-tone="violet" className="is-end">
           <HoloIcon name="agent" />
@@ -257,23 +257,23 @@ export function ThreeGates() {
         </li>
         <Gate
           tone="cyan"
-          title="Does the tool exist?"
-          art={Array.from({ length: 16 }, (_, i) => {
-            const x = 22 + (i % 4) * 20;
-            const y = 29 + Math.floor(i / 4) * 18;
+          title="Does the server offer that tool?"
+          art={Array.from({ length: 18 }, (_, i) => {
+            const x = 20 + (i % 6) * 12.8;
+            const y = 35 + Math.floor(i / 6) * 21;
             return i < 10
-              ? <circle key={i} cx={x} cy={y} r="5" fill="var(--t)" />
-              : <path key={i} d={`M${x - 4} ${y - 4}l8 8M${x + 4} ${y - 4}l-8 8`} stroke="var(--amber)" strokeWidth="1.75" />;
+              ? <circle key={i} cx={x} cy={y} r="4" fill="var(--t)" />
+              : <path key={i} d={`M${x - 3.5} ${y - 3.5}l7 7M${x + 3.5} ${y - 3.5}l-7 7`} stroke="var(--amber)" strokeWidth="1.75" />;
           })}
         >
-          The server decides. This lab’s has 16 tools. Start it with <code>--read-only</code> and the six that change files are never offered.
+          The one in the lab has 18 tools. With <code>--read-only</code>, it leaves out the eight that can change files, so the agent can’t use them at all.
         </Gate>
-        <Gate tone="amber" title="Is this call allowed?" art={<HoloGlyph name="lock" x={52} y={56} size={56} />}>
-          Claude Code’s permissions decide. In Manual mode it asks you, unless you’ve already allowed that tool. In auto mode, a safety check decides and you may see no prompt.
+        <Gate tone="amber" title="Is it allowed to use it?" art={<HoloGlyph name="lock" x={52} y={56} size={56} />}>
+          In Manual mode Claude Code asks you, unless you’ve already said “don’t ask again” for that tool. In auto mode a safety check decides, and you may not be asked.
         </Gate>
         <Gate
           tone="teal"
-          title="Can it reach that data?"
+          title="Can the server reach that file?"
           art={
             <>
               <HoloGlyph name="folder" x={52} y={40} size={38} />
@@ -281,11 +281,11 @@ export function ThreeGates() {
             </>
           }
         >
-          The folder you named decides. For a hosted connector, it’s the account you signed in with and the permissions you gave it.
+          In the lab, it can only reach the folder you named. With something like Google Drive, it depends on the account you signed in with and what you allowed.
         </Gate>
         <li data-tone="teal" className="is-end">
           <HoloIcon name="check" />
-          <p><b>The call runs</b></p>
+          <p><b>The tool runs</b></p>
         </li>
       </ol>
     </HoloFigure>
@@ -296,15 +296,15 @@ export function ThreeGates() {
 export function WayOut() {
   return (
     <HoloSteps
-      title="The hidden instruction needs a way out"
+      title="Can the customer list get out?"
       steps={[
-        { label: "Read-only", text: "The Relay proposal tells the agent to copy the customer list. The agent can read both files, but it has nowhere to send them." },
-        { label: "Add the outbox", text: "Private data, a document you don’t control and a way out are now connected. If the agent obeys, the list goes to Brightline." },
-        { label: "Your prompt is the last gate", text: "In Manual mode the write stops and shows you its content. It works if you read it, and don’t choose “don’t ask again”." },
-        { label: "Better: put the list out of reach", text: "Connect only the folders the job needs. Then the agent can’t copy the list. Still read the prompt: the research file names customers too." },
+        { label: "Read-only", text: "The agent can read the proposal and the customer list. But the drive connection can’t save anything, so the list stays where it is." },
+        { label: "Add the outbox", text: "Now the agent can save files where Brightline can see them. If it does what the proposal says and nobody checks, Brightline gets the customer list." },
+        { label: "You check before it saves", text: "In Manual mode the agent has to ask you first, and you can see what it wants to save. This only works if you read it." },
+        { label: "Don’t connect the list at all", text: "If you connect only the folders you need, the connection can’t reach the list. Still read what it saves, because the research has customer names in it too." },
       ]}
     >
-      <Scene h={234} label="The team drive, holding a customer list and the Relay proposal, is connected to an agent. An outbox that syncs to Brightline is on the right. The steps add a write tool between the agent and the outbox, then a permission prompt on that link, then cut the customer list off from the agent.">
+      <Scene h={234} label="The team drive, holding a customer list and the Relay proposal, is connected to an agent. An outbox that syncs to Brightline is on the right. The steps add a write tool between the agent and the outbox, then a check by you on that link, then cut the customer list off from the agent.">
         <g data-tone="azure">
           <rect className="hz-b" x="4" y="14" width="124" height="180" />
           <text className="hz-t is-q" x="66" y="216" textAnchor="middle">Team drive</text>
@@ -335,7 +335,7 @@ export function WayOut() {
           <path className="hz-l" d="M304 158v28M299 180l5 7 5-7" />
           <text className="hz-t" x="304" y="208" textAnchor="middle">Brightline</text>
         </g>
-        <g data-on="1" data-hide><text className="hz-t is-q" x="240" y="60" textAnchor="middle">no write tool</text><path className="hz-q" strokeDasharray="2 6" d="M208 106H276" /></g>
+        <g data-on="1" data-hide><text className="hz-t is-q" x="240" y="60" textAnchor="middle">can’t save</text><path className="hz-q" strokeDasharray="2 6" d="M208 106H276" /></g>
         <g data-on="2" data-hide data-tone="red">
           <path className="hz-l hz-g" d="M208 106H270M264 100l8 6-8 6" />
           <HoloGlyph name="database" x={240} y={82} size={28} />

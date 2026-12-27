@@ -1,4 +1,4 @@
-# Lab P5.4: A 20-case eval with an agent grader
+# Lab P5.4: Check whether an AI can grade answers for you
 
 This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
 

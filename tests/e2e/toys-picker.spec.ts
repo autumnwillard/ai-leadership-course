@@ -1,18 +1,18 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-// The "Which part would you use?" toy (U3.3): play it with the keyboard on a phone and a desktop, then run axe.
+// The "Which one would you use?" toy (U3.3): play it with the keyboard on a phone and a desktop, then run axe.
 test.describe.configure({ timeout: 90_000 });
 
 for (const width of [1280, 390])
   test(`picker at ${width}px: poor choices explain themselves, and the six best fits win`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/m/u3-scaling-yourself/03-hooks");
-    const t = page.getByRole("region", { name: "Which part would you use?", exact: true });
+    const t = page.getByRole("region", { name: "Which one would you use?", exact: true });
     const radio = (name: RegExp) => t.getByRole("radio", { name });
 
     // Arrow keys move from a poor fit to the right one, and the result follows at once.
-    await expect(t.getByRole("status")).toHaveText("Pick a part to find out.");
+    await expect(t.getByRole("status")).toHaveText("Choose one to find out.");
     await expect(async () => {
       await radio(/^Prompt/).press("Space");
       await expect(t.getByRole("status")).toContainText("typing the same request again", { timeout: 500 });

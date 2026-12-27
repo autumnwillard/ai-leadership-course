@@ -1,4 +1,4 @@
-# Lab P4.1: A PRD slice an agent can execute
+# Lab P4.1: Write rules an agent can build from
 
 This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
 

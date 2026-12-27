@@ -4,7 +4,7 @@ import { AgentLoop, TwoPaths } from "@/components/visuals/u1";
 
 ## What we're going to do
 
-In this lesson you'll give an <Term id="agent">agent</Term> a small job and watch how it goes about it. Then you'll give it exactly the same job again and see what comes out differently. After that, we'll go through what you saw, one step at a time.
+You're going to give an <Term id="agent">agent</Term> a small job, twice. Then we'll go through what you saw, one step at a time.
 
 Here's the job. You run your team's Monday planning meeting, and it starts at 10:00. In three meetings last week, people agreed to do various things, like fix a bug or call a customer back. It's up to you to bring one list of who promised what and by when, because anything that isn't on the list tends to get forgotten. The promises are scattered through three sets of notes, and going through them by hand is slow.
 
@@ -43,7 +43,7 @@ Now paste this into Claude Code:
   text={`Read the meeting notes in notes/ and write action-items.md: one table with columns Action, Owner, Due, Source file. Only include what's actually in the notes.`}
 />
 
-It will ask you before it saves the file, so say yes. Apart from that, just watch. You'll see a line on the screen each time it **reads** a file, **runs** a command or **writes** something. Those are called <Term id="tool-use">tool calls</Term>, and they're how an agent gets anything done.
+It will ask you before it saves the file, so say yes. Apart from that, just watch. You'll see a line on the screen each time it **reads** a file, **runs** a command or **writes** something. Those are called <Term id="tool-use">tool calls</Term>, and they're how an agent gets anything done. See if it reads all three sets of notes before it writes the list.
 
 When it's finished, do the whole thing again. This time start a new session, so it can't look back at what it did before. Type `/exit` to leave, then run `claude --permission-mode manual` in the same folder and paste this:
 
@@ -106,41 +106,41 @@ Here's how to use that at work:
 <Step>
 
 <Check
-  id="u1-1.check-owner"
+  id="u1-1.check-deadline"
   objective="u1.loop"
-  question="The notes say 'someone needs to update the on-call runbook' (the team's guide for handling outages). Run 1 lists Marcus, the engineering manager, as the owner. Run 2 leaves the owner blank. What's the best way to look at this?"
+  question="A customer writes that they need a new report 'before the summer'. You ask an agent to list the customer's requests with a deadline for each, and you run it twice. The first list says June 1. The second leaves the deadline blank. What's the best way to look at this?"
   options={[
-    "Run 1 is better: it worked out a sensible owner for you",
+    "The first list is better: it worked out a sensible date for you",
     "The agent is broken; switch to a stronger model",
-    "The notes are ambiguous, and Run 1 invented a fact",
-    "Run 2 is wrong because every action needs an owner",
+    "The email is unclear, and the first list made up a date",
+    "The second list is wrong, because every request needs a deadline",
   ]}
   answer={2}
   why={{
-    0: "Marcus is a sensible guess, but Marcus never agreed to do it. That makes it a hard mistake to catch, because it looks right.",
-    1: "A stronger model still can't find a name that isn't in the notes. Tell the agent what to do when there's no owner.",
-    3: "Leaving it blank is accurate, because nobody took the job. The people in the meeting should decide who does it.",
+    0: "June 1 is a sensible guess, but the customer never said it. That makes it a hard mistake to catch, because it looks right.",
+    1: "A stronger model still can't find a date that isn't in the email. Tell the agent what to do when there's no date.",
+    3: "Leaving it blank is accurate, because the customer didn't give a date. You can ask them for one.",
   }}
-  explain="The notes don't say who will do it, so any name the agent puts there is made up. It had to do something with that gap, and it did something different each time. You can fix this by telling it what you want when a name is missing."
+  explain="The email doesn't give a date, so any date the agent puts there is made up. It had to do something with that gap, and it did something different each time. You can fix this by telling it what you want when a date is missing."
 />
 
 <Check
-  id="u1-1.check-context"
+  id="u1-1.check-opened"
   objective="u1.loop"
-  question="Halfway through a long session, the agent ignores a rule from your first message. Based on the loop, what's the most likely cause?"
+  question="You ask an agent whether any of the six supplier contracts in a folder end before March. It says 'No, none of them do.' You look back at the steps it took, and it only opened two of the six files. What do you do?"
   options={[
-    "The model understood the rule and decided not to follow it",
-    "The rule is buried, or was lost, under everything since",
-    "Agents can only follow one rule at a time",
-    "The harness deleted your message",
+    "Use the answer. It would have said if something was missing",
+    "Ask it to open the other four, then answer again",
+    "Ask it if it's sure about all six contracts",
+    "Ask a stronger model the same question instead",
   ]}
   answer={1}
   why={{
-    0: "It isn't being stubborn. Your rule is one line among everything else it has read since, and it can lose track of it.",
-    2: "Agents can follow many rules at once. The trouble is how much else has been added since you wrote this one.",
-    3: "Your message is usually still there. Very long sessions do get shortened into a summary, and a rule can get lost that way, but nothing singled out your message.",
+    0: "It might not. An agent can stop too early and still sound sure, so look at what it opened.",
+    2: "It can say yes without opening anything else, and then you know no more than you did before.",
+    3: "A stronger model doesn't know what's in a file it hasn't opened either. You already know which files were missed, so point to those.",
   }}
-  explain="Every file the agent opens and every result it gets back is added to what it's reading. After a while, your first message is a small part of a very big pile. If you always want a rule followed, put it in CLAUDE.md, which we cover in U1.3. For a long job, it also helps to start a new session with clear instructions."
+  explain="It only knows what it has seen, and it has seen two contracts. Whatever it says about the other four is a guess. When it goes again, watch for a line that shows it reading each file."
 />
 
 </Step>

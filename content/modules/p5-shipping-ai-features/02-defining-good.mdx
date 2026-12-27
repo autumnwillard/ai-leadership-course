@@ -2,37 +2,41 @@ import { TwoGates, TwoPassLines } from "@/components/visuals/p5";
 
 <Step>
 
-## The situation
+## Which version is better?
 
-You're a product manager at <Term id="larkspur">Larkspur</Term>, a scheduling app. The team is building an AI assistant that answers customers' questions from the help center. Your plan for it says answers should be "accurate and helpful".
+When a product answers questions with AI, somebody has to say what counts as a good answer. Most plans say something like "accurate and helpful". In this lesson you'll find out why that isn't enough, and you'll turn words like those into checks that other people can use.
 
-Raj, an engineer, has written two versions of the assistant's instructions and asks which is better. You read five answers from each and say the second "feels tighter". Raj asks what to change to make it tighter still. You can't tell them, because you never said what "good" means.
+You're a product manager at <Term id="larkspur">Larkspur</Term>, a made-up company that sells a scheduling app to businesses that take appointments, like clinics and salons. Your team is building an AI help assistant for the app. A customer types a question, and the assistant answers it using the help center, which is Larkspur's collection of how-to articles. Your plan says its answers should be "accurate and helpful".
+
+Raj, one of the engineers, has written two versions of the assistant's instructions, the text that tells the AI how to answer. The team can only use one of them, and Raj asks you which gives better answers. You read five answers from each and say you like the second set more. "What's better about it?" asks Raj. "I'd like to do more of that."
+
+You can't say. That's a problem for Raj, who has nothing to aim for, and for customers, who'll get whichever version happened to feel right to you. Defining a good answer is part of planning the product, so that's what you need to do next.
 
 <Predict
   id="p5-2.predict-vague"
-  question="Sam (support lead) and Marcus (engineering manager) each grade the same 20 answers for 'accurate and helpful'. What happens?"
+  question="Suppose you ask Sam, who leads Support, and Marcus, the engineering manager, to mark the same 20 answers as 'accurate and helpful' or not. What happens?"
   options={[
     "They agree on most, and split on many of the ones that matter",
     "They agree on nearly all, since a wrong answer is obvious",
     "They disagree on almost everything",
     "They agree, as long as they use a 1-to-5 scale with half points",
   ]}
-  explain="The clearly good and clearly broken answers are easy. The arguments are about the middle: a true answer to a slightly different question, a correct 'no' that feels unhelpful, a right answer with one invented detail. Those are where a definition earns its keep, and 'accurate and helpful' says nothing about them."
+  explain="Very good and very bad answers are easy to mark. It's the ones in between that cause trouble. Say a customer asks how to change a reminder for one client, and the assistant correctly explains how to change it for all of them. Sam might pass that because everything in it is true. Marcus might fail it because the customer still can't do what they wanted. 'Accurate and helpful' doesn't tell them who's right."
 />
 
 </Step>
 
 <Step>
 
-## From adjectives to checks
+## Turn vague words into checks
 
-A good check is one that two people would apply the same way, and that ends in pass or fail.
+A useful check has two qualities. It ends in pass or fail, and two people who use it on the same answer get the same result. Here's an example with two rules. The first is vague, and the second says what to look for.
 
 <TwoPassLines />
 
-Hamel Husain and Shreya Shankar, who write about testing AI products, [recommend pass/fail over 1-to-5 ratings, and one domain expert as the final judge of quality](https://hamel.dev/blog/posts/evals-faq/). (They teach a paid course on this, and Husain also works at OpenAI.) For the assistant, that person is Sam, who knows what a customer does after a bad answer.
+You could do the same with every quality you want from the assistant:
 
-<Compare title="The same standard, two ways">
+<Compare title="The same five qualities, written two ways">
 <Side label="Vague" tone="worse">
 
 - Is accurate
@@ -42,50 +46,54 @@ Hamel Husain and Shreya Shankar, who write about testing AI products, [recommend
 - Is safe
 
 </Side>
-<Side label="Checkable" tone="better">
+<Side label="Something you can check" tone="better">
 
-- Every statement about the product is in the help center, for this customer's plan and calendar
-- Answers the question asked, not a nearby one
-- Is under 120 words
+- Everything it says about the product is in the help center, and is true for this customer's plan and calendar
+- It answers the question asked, not a nearby one
+- It's under 120 words
 - Every setting it names exists, under that name
-- Contains no client names, emails or phone numbers
+- It contains no client names, emails or phone numbers
 
 </Side>
 </Compare>
 
-"Plan and calendar" means which Larkspur subscription the customer pays for and which calendar they've connected. The right answer often depends on both.
+The first check mentions the customer's plan and calendar because the right answer often depends on them. Larkspur sells more than one subscription plan, and some features only come with the bigger one. Others only work with certain calendars.
 
-You can still argue with the checkable list. That's useful: "120 words" is a choice someone can challenge. Nobody can challenge "concise", so nobody can fix it either.
+To <Term id="hallucination">hallucinate</Term> means to make something up. "Doesn't hallucinate" names the problem, but it doesn't tell Raj how to find it. "Every setting it names exists" does, because Raj can look each one up.
 
-"Doesn't <Term id="hallucination">hallucinate</Term>" (make things up) names a kind of failure. The checkable list says how to spot one: look for a setting that doesn't exist, or a claim the help center doesn't make.
+People can still disagree with the list on the right. Sam might say that 120 words is too short for some questions. But now you're discussing something specific, and you can change the number. If the rule is "concise", there's nothing to change.
+
+It also helps to have one person who settles any disagreements. Hamel Husain and Shreya Shankar, who write about testing AI products, [recommend pass or fail over 1-to-5 ratings, and one expert in the subject as the final judge of quality](https://hamel.dev/blog/posts/evals-faq/). (They teach a paid course on this, and Husain also works at OpenAI.) For the help assistant, Sam is a good choice, because Support hears from customers after a bad answer.
 
 </Step>
 
 <Step>
 
-## What code can judge
+## Let code do the checks it can
 
-Some checks need no judgment at all. An ordinary script decides them the same way every time, for free.
+Reading every answer against five checks would take you a long time. Luckily, some of them don't need a person. "Under 120 words" is just counting, so an engineer can write a small program that does it. It costs almost nothing to run, and it gives the same result every time.
+
+Other checks need judgment. To say whether an answer fits the question, somebody has to understand both. So run the code first, and spend your time on the answers that get through.
 
 <TwoGates />
 
-Teresa Torres, a product discovery coach, writing about an AI interview coach their company built, [uses code checks wherever possible and a model as judge only when a check truly needs judgment](https://www.producttalk.org/ai-evals/). (Torres sells courses and partners with a discovery tool company.) A model used that way is an <Term id="llm-as-judge">LLM judge</Term>, and you'll test one in P5.4.
+You can also use a second AI model for the judgment checks. That's called an <Term id="llm-as-judge">LLM judge</Term>. It makes mistakes too, so you'd have to test it before you trust it, and you'll do that in P5.4. Teresa Torres, a product discovery coach whose company built an AI interview coach, [uses code wherever possible, and a model only when a check really needs judgment](https://www.producttalk.org/ai-evals/). (Torres sells courses and partners with a discovery tool company.)
 
-Sometimes you can turn a judgment check into a code check by changing the product. If setting names must come from a fixed list and be shown as links, code can verify them.
-
-A code check proves only what it tests. A link can exist and point to the wrong article.
+Remember that code only checks exactly what you told it to. It can confirm that a linked help article exists. It can't tell you that it's the right article.
 
 </Step>
 
 <Step>
 
-## Rewrite these
+## Rewrite three pieces of feedback
 
-Sam sends three pieces of feedback on the prototype. Turn each into one or two pass/fail checks, and mark each check "code" or "judgment". Write yours before you go on.
+Now you try. Sam has used the prototype and sends you three comments:
 
 1. "It should be friendly but not waste people's time."
 2. "It shouldn't promise things we can't deliver."
 3. "It should know when to give up."
+
+Turn each one into one or two checks that end in pass or fail. Then mark each check "code" or "judgment". Write yours down before you go on.
 
 </Step>
 
@@ -93,63 +101,80 @@ Sam sends three pieces of feedback on the prototype. Turn each into one or two p
 
 ## One way to write them
 
-1. **Friendly, no wasted time.** The first sentence contains the answer (judgment). Under 120 words (code). No opening apology or thanks (code, with a phrase list; crude but useful). After that, there isn't much left for "friendly" to mean. If Sam can show two answers that differ only in friendliness and one is unacceptable, write down what differs.
-2. **No promises.** The answer states no date, outcome or future feature that isn't in the help center (judgment). Phrases such as "this will fix" or "coming soon" get flagged for review (code, as a flag only).
-3. **Knowing when to give up.** If the help center doesn't cover the question, the answer says so and offers a person (judgment). If the customer asks about the same problem twice, the assistant offers to pass them to a person (code, if the product tracks repeat questions).
+**1. Friendly, but doesn't waste time**
+- The first sentence contains the answer. (Judgment)
+- It's under 120 words. (Code)
+- It doesn't open with an apology or a thank you. (Code, using a list of phrases to look for)
 
-Compare yours on one point: could Raj, who wasn't in the room, apply it and reach your verdict?
+We left out "friendly", because it's hard to say what would fail. If Sam can show you an answer that's unacceptable only because it's unfriendly, look at what's wrong with it and write a check for that.
 
-Don't try to write every check in advance. The ones worth having come from failures you've seen, which is the next lesson.
+**2. Doesn't make promises**
+- It gives no date, result or future feature that isn't in the help center. (Judgment)
+- It doesn't contain phrases like "this will fix" or "coming soon". (Code. These phrases are sometimes fine, so have the program point them out to a person instead of failing the answer.)
+
+**3. Knows when to give up**
+- If the help center doesn't cover the question, the answer says so and offers to pass the customer to a person. (Judgment)
+- If the customer asks about the same problem twice, it offers them a person. (Code, if the app keeps track of repeat questions)
+
+To test your own version, imagine giving it to Raj, who hasn't talked to Sam. Could Raj use it on an answer and get the same result as you? If you'd have to explain what you meant, put the explanation in the check.
+
+Now you can answer Raj's first question. Run both sets of answers through the same checks, and see which version passes more of them and where the other one fails. You won't think of every check in advance, and you don't need to. You'll find more by reading real answers, which is what the next lesson is about.
+
+</Step>
+
+<Step>
+
+## Try it on two new products
 
 <Check
   id="p5-2.check-code"
   objective="p5.good"
-  question="Which of these should you hand to code rather than a model or a person?"
+  question="An online shop has an AI assistant that answers questions about orders. Which of these checks should you give to code?"
   options={[
-    "Whether the answer would leave the customer able to finish their task",
+    "Whether the answer would leave the customer able to return their item",
     "Whether the tone suits someone who is annoyed",
-    "Whether the help article linked in the answer exists",
+    "Whether the order number in the answer is a real one",
     "Whether the answer is about the question the customer asked",
   ]}
   answer={2}
   why={{
-    0: "That depends on the customer's plan, setup and goal. A script can't weigh those.",
-    1: "Tone is a judgment. A banned-word list catches a few cases and misses most.",
-    3: "Matching keywords isn't the same as answering. A reply about all reminders shares every word with a question about one client's.",
+    0: "That depends on what they bought and what they already tried. Somebody has to read the conversation to judge it.",
+    1: "Code can look for rude words, but it can't tell whether a polite answer feels cold.",
+    3: "Code can see that the answer uses the same words as the question. That doesn't mean it answers it.",
   }}
-  explain="A link either resolves or it doesn't. Code gives the same verdict every run at no cost, which leaves your attention for the checks that need it."
+  explain="A program can look the number up in the shop's list of orders, and it's either there or it isn't. The other three need somebody to understand the conversation."
 />
 
 <Check
   id="p5-2.check-rewrite"
   objective="p5.good"
-  question="Which is the best rewrite of 'answers should be accurate'?"
+  question="A bank's AI assistant tells customers what its services cost. The plan says 'answers should be accurate'. Which is the best way to rewrite that?"
   options={[
-    "A help center article supports every product statement",
+    "Every fee it states matches the bank's current fee list",
     "A reviewer rates the answer's accuracy at least 4 out of 5",
     "The answer contains no hallucinations of any kind",
     "The answer is factually correct, complete and up to date",
   ]}
   answer={0}
   why={{
-    1: "A scale moves the argument to what 4 means. It also hides which statement was wrong.",
-    2: "It renames the failure without saying how to spot one. Supported by what?",
-    3: "'Correct' and 'accurate' are the same word twice. It names no source to check against.",
+    1: "Two reviewers could still disagree about what a 4 is. The number also doesn't tell you which part was wrong.",
+    2: "This says that nothing should be made up, but it doesn't say how to find out.",
+    3: "'Factually correct' means the same as 'accurate'. A reviewer still doesn't know what to compare the answer with.",
   }}
-  explain="It names the source of truth and the two things that most often differ between customers. Two graders can open the same article and reach the same verdict."
+  explain="It says what to look at (each fee) and what to compare it with (the fee list). Two people can do that and get the same result."
 />
 
 </Step>
 
 <Step>
 
-<Callout title="Take this with you" kind="key">
-- A usable check is **pass/fail** and two people apply it the same way.
-- **Name the source of truth,** including the customer's plan and setup.
-- **Let code judge what code can:** links, names, length, banned data.
-- One domain expert settles disputes.
+<Callout title="What to remember" kind="key">
+- A useful check ends in **pass or fail**, and two people get the same result with it.
+- Say **what to compare the answer with**, such as the help center or a price list.
+- **Use code** for things like word counts, links and names. Keep people for judgment.
+- Choose **one person who knows the subject** to settle disagreements.
 </Callout>
 
-**Try it this week:** take one adjective from a spec ("clear", "relevant", "safe") and write the two checks you'd actually apply. Ask a colleague to grade five examples with them and see where you split.
+**Try it this week:** find a word like "clear", "relevant" or "safe" in one of your plans, and write two checks for what you meant by it. Then ask a colleague to use them on five examples, and compare their results with yours.
 
 </Step>

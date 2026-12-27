@@ -14,8 +14,8 @@ const MIXES = [
 ] as const;
 const HOW: Record<Mix, string> = {
   random: "Ten picked at random from all 25.",
-  risky: "All five risky items, plus all five the agent wasn't sure about.",
-  mixed: "All five risky items, two the agent wasn't sure about, and three ordinary ones at random.",
+  risky: "All five risky messages, plus all five the agent wasn't sure about.",
+  mixed: "All five risky messages, two the agent wasn't sure about, and three ordinary ones at random.",
 };
 const MARK = { risky: "!", unsure: "?", plain: "" };
 
@@ -26,14 +26,14 @@ function message(l: ReturnType<typeof log>, mix: Mix) {
   const plain = l.filter((w) => w.plain).length;
   if (l.length < WEEKS) {
     const w = l[l.length - 1];
-    if (w.risky && w.plain) return "You found both this week. Will it hold for ten?";
+    if (w.risky && w.plain) return "You found both this week. Will that work every week? Play all ten to see.";
     if (w.risky) return "You found the risky mistake. The ordinary one slipped by.";
     if (w.plain) return "You found the ordinary mistake. The risky one slipped by.";
-    return "Ten items read, and both mistakes slipped by.";
+    return "You read ten messages, and both mistakes slipped by.";
   }
-  if (sampleSolved(l)) return `You did it. You found the risky mistake every week, and the ordinary one in ${plain} of 10. Those few random picks are how you hear about problems you didn't expect.`;
-  if (mix === "risky") return "You found the risky mistake every week, but you'd never know the ordinary ones were going wrong. You only looked where you expected trouble.";
-  return `You found the risky mistake in ${risky} of 10 weeks. In the others, someone like Tidewater Yoga was missed. What could you read first?`;
+  if (sampleSolved(l)) return `You did it. You found the risky mistake every week, and the ordinary one in ${plain} of 10. The few you pick at random are how you find problems you didn't expect.`;
+  if (mix === "risky") return "You found the risky mistake every week, but never the ordinary one. You only looked where you expected trouble.";
+  return `You found the risky mistake in ${risky} of 10 weeks. In the other weeks, you missed a customer like Tidewater Yoga. What could you read first?`;
 }
 
 export function SampleToy() {
@@ -52,15 +52,15 @@ export function SampleToy() {
       title="Which ten do you read?"
       goal={
         <>
-          The agent sorts 25 items a week, and you have time to read 10. Two of the 25 went to the wrong queue: one risky, one that looks ordinary.{" "}
+          The agent sorts 25 messages a week, and you have time to read 10. Two of the 25 went to the wrong queue. One is risky, like a customer who&apos;s about to leave. The other looks ordinary.{" "}
           <b>Can you find the risky mistake every week for ten weeks, and still catch an ordinary one now and then?</b>
         </>
       }
-      note="An invented model. Real weeks won't have exactly two mistakes, and you won't see the ones you missed."
+      note="The numbers are invented. Real weeks won't have exactly two mistakes, and you won't see the ones you missed."
     >
       <Segments label="Read these ten" options={MIXES} value={mix} onChange={(v) => { setMix(v); jump(1); }} />
       <p className="toy-hint">{HOW[mix]}</p>
-      <div className="smp" data-testid="sample" role="img" aria-label={`Week ${n}: 25 items, 10 of them read.`}>
+      <div className="smp" data-testid="sample" role="img" aria-label={`Week ${n}: 25 messages, 10 of them read.`}>
         {items.map((x, i) => <i key={i} className={cls(x)}>{MARK[x.kind]}</i>)}
       </div>
       <div className="smp-key" aria-hidden>

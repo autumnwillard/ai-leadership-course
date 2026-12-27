@@ -12,7 +12,7 @@ const KEYS = ["u2-your-work-with-agents/01-research-and-synthesis", "u2-your-wor
 const NAV = { timeout: 60_000 };
 
 async function sql(statements: { sql: string; args?: (string | number)[] }[]) {
-  const db = createClient({ url: "file:data/test.db" });
+  const db = createClient({ url: "file:data/test.db", timeout: 5000 });
   try {
     for (const s of statements) await db.execute(s);
   } finally {

@@ -1,4 +1,4 @@
-# Lab U2.3: Writing
+# Lab U2.3: Get honest criticism of your writing
 
 This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
 

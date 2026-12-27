@@ -1,23 +1,23 @@
-/** "When does it wake up?" (U2.6). Pick the lines of a skill's description, then see which requests set it off. */
+/** "When does the agent open the skill?" (U2.6). Pick the lines of a skill's description, then see which requests open it. */
 export type LineId = "what" | "when" | "nick" | "not" | "vague" | "loud";
-export type AskId = "digest" | "saying" | "friday" | "reply" | "interview" | "plans";
+export type AskId = "followup" | "actions" | "recap" | "agenda" | "invite" | "move";
 
 export const LINES: { id: LineId; text: string; wakes: AskId[]; quiets?: AskId[] }[] = [
-  { id: "vague", text: "Helps with customers.", wakes: ["reply", "plans"] },
-  { id: "what", text: "Writes the weekly digest of customer feedback from tickets and survey comments.", wakes: ["digest"] },
-  { id: "when", text: "Use when someone asks what customers are saying.", wakes: ["saying", "interview"] },
-  { id: "nick", text: "Also called the Friday roundup.", wakes: ["friday"] },
-  { id: "not", text: "Not for a single ticket or a single interview.", wakes: [], quiets: ["reply", "interview"] },
-  { id: "loud", text: "ALWAYS use this for anything about customers!", wakes: ["digest", "saying", "friday", "reply", "interview", "plans"] },
+  { id: "vague", text: "Helps with meetings.", wakes: ["invite", "move"] },
+  { id: "what", text: "Writes the follow-up note after a meeting.", wakes: ["followup"] },
+  { id: "when", text: "Use when someone asks for the action items.", wakes: ["actions", "agenda"] },
+  { id: "nick", text: "Some people call the note a recap.", wakes: ["recap"] },
+  { id: "not", text: "Not for agendas or invitations.", wakes: [], quiets: ["agenda", "invite"] },
+  { id: "loud", text: "ALWAYS use this for anything about meetings!", wakes: ["followup", "actions", "recap", "agenda", "invite", "move"] },
 ];
 
 export const ASKS: { id: AskId; text: string; want: boolean }[] = [
-  { id: "digest", text: "Write this week’s feedback digest.", want: true },
-  { id: "saying", text: "What are customers saying this week?", want: true },
-  { id: "friday", text: "Can you do the Friday roundup?", want: true },
-  { id: "interview", text: "What was this customer saying in Tuesday’s interview?", want: false },
-  { id: "reply", text: "Draft a reply to this angry customer’s ticket.", want: false },
-  { id: "plans", text: "How many customers are on the Team plan?", want: false },
+  { id: "followup", text: "Write the follow-up for this morning’s meeting.", want: true },
+  { id: "actions", text: "What are the action items from these notes?", want: true },
+  { id: "recap", text: "Can you do the recap?", want: true },
+  { id: "agenda", text: "Draft Monday’s agenda, starting with last week’s action items.", want: false },
+  { id: "invite", text: "Write an invitation to the planning meeting.", want: false },
+  { id: "move", text: "Move my meeting with Marcus to Thursday.", want: false },
 ];
 
 /** The requests this description sets off. */

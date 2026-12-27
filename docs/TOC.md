@@ -6,15 +6,15 @@
 >
 > **Order:** Use → Judge → Lead, then the two role tracks, then capstones. Nothing is locked.
 >
-> **Lessons:** 10–15 min each, situation first. In the Use block, the hands-on mechanics *are* the skill. Each module ends with a short scenario quiz (mastery at 80%). Where there's an artifact, it is something you keep and use (a setup folder, a skill, a repo diff, an eval set, or a policy), not a memo written for the course.
+> **Lessons:** 10–15 min each, 20–35 with a lab, situation first. Each has one to three goals, shown at the top and again at the end. In the Use block, the hands-on mechanics *are* the skill. Each module ends with a short scenario quiz (mastery at 80%). Where there's an artifact, it is something you keep and use (a setup folder, a skill, a repo diff, an eval set, or a policy), not a memo written for the course.
 >
 > 🧪 marks an **agent lab**, where you do it in your own agent with instructions from the app. The tag shows where: **[T]** terminal (Claude Code, in a `labs/` folder), **[C]** chat, **[T/C]** either. Model tier and effort are given on the lab card only when they matter.
 >
-> **Total ≈ 22.5 h:** Use 5 · Judge 5 · Lead 1.75 · Engineering 3.0 · Product 4.5 · Capstones 2.5 (with slack for labs running long). **28 agent labs.**
+> **Total ≈ 25 h:** Use 7.25 · Judge 5 · Lead 1.75 · Engineering 3.0 · Product 5.25 · Capstones 2.5 (with slack for labs running long). **28 agent labs.**
 
 ---
 
-# Shared: Use (5 h)
+# Shared: Use (7.25 h)
 
 ### U0. Start here (0.6 h)
 1. **What AI is, and what this course is for.** The basics with no background assumed: how today's AI works, chat vs. agent, what it's good and bad at, and where the course takes you.
@@ -30,23 +30,23 @@
 5. 🧪 [T] **Step in when an agent goes wrong.** Spot loops, scope creep and test-gaming, then interrupt, rewind or restart.
 6. 🧪 [T] **Check an agent's work in ten minutes.** Demand evidence, read diffs rather than narration, spot-check by risk.
 
-### U2. Your work with agents (2 h)
-1. 🧪 [T] **Research and synthesis.** Tickets, NPS comments and transcripts → catch the fabricated quote.
-2. 🧪 [T] **Data analysis.** A usage export → catch the wrong cohort definition.
-3. 🧪 [T/C] **Writing.** The agent as drafter, critic and editor, and how to beat sycophancy.
-4. 🧪 [T] **MCP in practice.** Connect a read-only server, then a write tool, and see exactly what you granted.
-5. 🧪 [T] **Package it.** Turn a task you've done twice into a skill.
-6. 🧪 [T] **Make a skill good.** Descriptions that trigger, what to leave out, testing against no skill, and vetting other people's.
-7. 🧪 [T] **Your agent setup.** Your rules, a skill and a connection in one folder for your own work.
+### U2. Your work with agents (3 h)
+1. 🧪 [T] **Check an agent's summary of customer feedback.** Tickets, NPS comments and transcripts → catch the fabricated quote.
+2. 🧪 [T] **Find out what's behind a number.** A usage export → catch the wrong cohort definition.
+3. 🧪 [T/C] **Get honest criticism of your writing.** The agent as drafter, critic and editor, and how to beat sycophancy.
+4. 🧪 [T] **Connect an agent to your files, safely.** Connect a read-only server, then a write tool, and see exactly what you granted.
+5. 🧪 [T] **Turn a job you repeat into a skill.** Take the corrections you keep making, write them up, and test the result in a new session.
+6. 🧪 [T] **Find out if a skill is helping, and fix it.** Descriptions that trigger, what to leave out, testing against no skill, and vetting other people's.
+7. 🧪 [T] **Set up a folder for your own work.** Your rules, a skill and a connection in one folder, scored on evidence, and a log that shows what to add next.
 
 *Artifact: your personal agent setup: a folder with a `CLAUDE.md`, one skill, one MCP connection, and a started "what AI did / what I fixed" log.*
 
-### U3. Scaling yourself (1.25 h)
-1. **The trust ladder.** Fifty runs, three jobs, one price per mistake → local → checked → longer → parallel → unattended. Trust first, then parallel.
-2. 🧪 [T] **Two agents at once.** Separate checkouts, a clash git can't see, and the bottleneck moving to your review.
-3. 🧪 [T] **Hooks, and picking the right tool.** What prompts, `CLAUDE.md`, skills, hooks, MCP and subagents are each for, then a rule that holds even when you ask to break it.
-4. 🧪 [T] **The overnight contract, small.** A bounded unattended run (goal, finish condition, permissions, escape hatch), then a morning audit.
-5. 🧪 [T] **Debug a bad session.** Find the root cause in a transcript and fix the setup, not the output.
+### U3. Scaling yourself (1.75 h)
+1. **Decide how closely to check an agent.** The trust ladder: fifty runs, three jobs, one price per mistake → local → checked → longer → parallel → unattended. Trust first, then parallel.
+2. 🧪 [T] **Run two agents at the same time.** Separate checkouts, a clash git can't see, and the bottleneck moving to your review.
+3. 🧪 [T] **Stop an agent from breaking a rule.** A hook that holds even when you ask to break the rule, which rules need one, then what prompts, `CLAUDE.md`, skills, hooks, MCP and subagents are each for.
+4. 🧪 [T] **Let an agent work while you're away.** A bounded unattended run (goal, finish condition, permissions, escape hatch), then a morning audit.
+5. 🧪 [T] **Find what caused an agent's mistake, and fix it.** Find the root cause in a transcript and fix the setup, not the output.
 
 ---
 
@@ -70,7 +70,7 @@
 1. **AI / not AI / AI + human.** → swipe drill.
 2. **The autonomy spectrum.** Copilot → agent → autopilot, kept short.
 3. **When your team proposes X.** The levers as Ask cards (fine-tune, RAG, "an agent that takes actions," "the best model").
-4. **What a credible plan contains.** Review three proposals: approve, approve with conditions, or send back.
+4. **Decide whether to approve an AI proposal.** Review one proposal: ask for what's missing, then approve the part the results support.
 5. **Build, compose or buy.** → decide using a vendor quote, an internal estimate and data constraints.
 
 ### J4. Cost and impact (1.0 h)
@@ -95,7 +95,7 @@
 
 ### L1. Leading adoption (1.75 h)
 1. **Adoption is social, and the rollout shape.** Peer effects, why mandates fail, pilot → champions → visible wins → norms.
-2. **Where it gets stuck next.** Sharing, setup, environments, review, tests: what Shopify, Figma, Stripe, Linear and Anthropic hit, and what they changed → review simulator, then find your team's stuck step.
+2. **Find the step that's holding your team up.** Sharing, setup, environments, review, tests: what Shopify, Figma, Stripe and Anthropic hit, and what they changed → review simulator, then find your team's stuck step.
 3. **Show your session.** Upskilling by reviewing real agent sessions together, not with slide decks.
 4. 🧪 [T] **Ship the shared asset.** Turn one person's good setup into the team's: what to share, how people join, who prunes it. Includes Figma's PM OS.
 5. 🧪 [C] **Hard conversations.** Role-play the skeptic, the anxious junior and the over-enthusiast in chat (scripted in-app version also available).
@@ -133,38 +133,38 @@
 
 ---
 
-# Product track (4.5 h)
+# Product track (5.25 h)
 
 Two different uses of AI, kept apart on purpose: P2 is AI in the team's *own process*, and P5 is AI in the *product customers use*.
 
 ### P1. How AI is changing product management (0.75 h)
 1. **What AI speeds up, and what it doesn't.** Output is up and outcomes aren't keeping pace → rework one week of a PM's calendar.
-2. **Who builds now?** PMs who ship changes with agents → set the lanes before someone needs them.
-3. **Whose advice to trust.** Vet voices on AI and product by evidence, date and conflicts of interest.
+2. **Which changes can a PM ship?** Another PM's agent has changed your product's code → decide what can go in, and who has to check it.
+3. **Decide whose AI advice to trust.** Compare what four well-known sources say about AI → choose who your team should follow.
 
-### P2. AI in your product process (1.0 h)
-1. **Pick the process.** Eight internal processes, one slot → choose what to hand over, and to what degree.
-2. **Discovery without fake customers.** Where AI helps with interviews, and why synthetic users can't tell you what you don't know.
-3. 🧪 [T] **Build the intake loop.** Route a week of messy feedback with an agent, then score it against human labels.
-4. **Run it as a team.** Owner, audit and stop rule.
+### P2. AI in your product process (1.25 h)
+1. **Choose which job to hand to AI first.** Sort eight of a product team's regular jobs by how much AI should do, and pick a safe one to start with.
+2. **Interview real customers with AI's help.** Turn an AI's guesses into questions for real customers, and compare its reading of an interview with your own.
+3. 🧪 [T] **Get an agent to sort customer feedback.** Route a week of messy feedback with an agent, then score it against human labels.
+4. **Keep checking an agent's work.** Owner, audit and stop rule.
 
 *Artifact: a working intake loop (a skill, routing rules and a weekly audit).*
 
-### P3. Prototyping to learn (0.75 h)
-1. **Prototype or write?** Start from the question → decision drill.
-2. 🧪 [T/C] **Build one.** A 20-minute prototype that answers one question, plus the reflection. Not graded on code.
-3. **The prototype escaped.** Sales promised it to a customer → branching scenario, ending with a prototype-to-production policy.
+### P3. Prototyping to learn (1 h)
+1. **Decide if you need a prototype.** Start from the question → decision drill.
+2. 🧪 [T/C] **Build a prototype and test it on a colleague.** A 20-minute prototype that answers one question, plus the reflection. Not graded on code.
+3. **When a customer thinks your prototype is real.** Sales promised it to a customer → branching scenario, ending with a prototype-to-production policy.
 
 ### P4. Specs agents can execute (0.5 h)
-1. 🧪 [T] **Write a PRD slice with acceptance checks.** Let an agent build it, then fix the spec, not the output.
+1. 🧪 [T] **Write rules an agent can build from.** Let an agent build it, then fix the spec, not the output.
 
-### P5. Developing AI features (1.5 h)
-1. **How much autonomy?** Suggest → draft → act with undo → act and report, set by the cost of a mistake.
-2. **Defining "good."** Rewrite vague criteria into concrete pass/fail checks, and use code where code can judge.
-3. **Read the outputs.** Twelve assistant answers → error analysis with pattern counts.
-4. 🧪 [T] **A 20-case eval with an agent grader.** Check the grader against your own labels.
-5. **What each use costs.** Cost per task, the heavy user problem, and price, cap or absorb.
-6. **When it's wrong, and launch-or-not.** Sources, "I don't know," undo, escalation, then a beta-results decision and what to watch after.
+### P5. Developing AI features (1.75 h)
+1. **Decide what an AI feature may do without asking.** Suggest → draft → act with undo → act and report, set by the cost of a mistake.
+2. **Define what a good AI answer looks like.** Rewrite vague criteria into concrete pass/fail checks, and use code where code can judge.
+3. **Read AI answers and choose what to fix first.** Twelve assistant answers → error analysis with pattern counts.
+4. 🧪 [T] **Check whether an AI can grade answers for you.** Mark 20 answers yourself, then count how many bad ones an agent grader misses.
+5. **Find out what an AI feature costs you.** Cost per task, the heavy user problem, and price, cap or absorb.
+6. **Decide whether an AI feature is ready to launch.** Sources, "I don't know," undo, escalation, then a beta-results decision and what to watch after.
 
 *Artifact: an AI feature one-pager with the eval attached.*
 

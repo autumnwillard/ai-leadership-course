@@ -15,7 +15,7 @@ const U0 = ["u0-start-here/00-what-ai-is", "u0-start-here/01-what-changed-in-the
 const U1 = ["u1-agent-craft/01-the-agent-loop-felt", "u1-agent-craft/02-goal-a-way-to-check-it"];
 
 async function sql(statements: { sql: string; args?: (string | number)[] }[]) {
-  const db = createClient({ url: "file:data/test.db" });
+  const db = createClient({ url: "file:data/test.db", timeout: 5000 });
   try {
     for (const s of statements) await db.execute(s);
   } finally {
@@ -402,7 +402,8 @@ async function expectCardClear(page: Page, key: string) {
   expect(c.x + c.width).toBeLessThanOrEqual(b.x + b.width);
   expect(c.y).toBeGreaterThanOrEqual(b.y);
   expect(c.y + c.height).toBeLessThanOrEqual(b.y + b.height);
-  expect((await frontNodes(page)).map((n) => n.key)).toContain(key);
+  // The turn lands on the next drawn frame.
+  await expect.poll(async () => (await frontNodes(page)).map((n) => n.key)).toContain(key);
 }
 
 test("clicking a node opens its lesson card, and the link goes to the lesson", async ({ page }) => {

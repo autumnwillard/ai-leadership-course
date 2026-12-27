@@ -25,7 +25,7 @@ const cards = (parse(readFileSync("content/modules/u1-agent-craft/cards.yaml", "
 const DAY = 24 * 60 * 60 * 1000;
 
 async function sql(statements: { sql: string; args?: (string | number)[] }[]) {
-  const db = createClient({ url: "file:data/test.db" });
+  const db = createClient({ url: "file:data/test.db", timeout: 5000 });
   try {
     for (const s of statements) {
       try {
@@ -170,7 +170,7 @@ test("completing a lesson unlocks its cards; reviewing them by keyboard updates 
   await expect(page.getByRole("listitem").filter({ hasText: "u1.review" })).toContainText("Mastered", NAV);
 
   // Every grade went to the review log and the attempt log.
-  const db = createClient({ url: "file:data/test.db" });
+  const db = createClient({ url: "file:data/test.db", timeout: 5000 });
   const logs = await db.execute("SELECT count(*) AS n FROM review_log");
   const reviews = await db.execute("SELECT count(*) AS n FROM attempts WHERE source = 'review' AND objective_id = 'u1.review'");
   db.close();

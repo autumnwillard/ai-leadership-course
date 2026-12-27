@@ -1,14 +1,14 @@
 # Scenario: the escaped prototype (P3.3). Format: lib/scenarios.ts.
 # Fictional company and people; all details are part of the story.
 id: p3-prototype-escaped
-title: "The prototype escaped"
+title: "Sales showed your prototype to a customer"
 module: p3-prototyping-to-learn
 intro: >-
-  You built a throwaway "move my appointment" page to test one question: do people understand
-  that late moves need the office's approval? It has fake data, no sign-in and no connection
-  to any calendar. On Monday, Jordan from Sales showed it to Meridian Realty, a customer whose
-  real estate agents book property viewings. Each choice moves the meters below. "Exposure" is
-  how much harm the prototype could do, so lower is better.
+  You're the product manager who made the rough page for moving appointments. It has made-up data,
+  no sign-in and no connection to a calendar. On Monday, Jordan from Sales showed it to Meridian
+  Realty, whose real estate agents book appointments to show houses. Each decision you make
+  changes the three scores below. "Risk of harm" is how much damage the page could do if people
+  use it, so lower is better.
 objectives: [p3.graduate]
 
 meters:
@@ -17,11 +17,11 @@ meters:
     start: 60
     better: higher
   - id: exposure
-    label: Exposure
+    label: Risk of harm
     start: 25
     better: lower
   - id: team
-    label: Sales and engineering goodwill
+    label: Goodwill in Sales and engineering
     start: 60
     better: higher
 
@@ -29,259 +29,284 @@ start: promised
 
 nodes:
   promised:
-    title: "Sold"
+    title: "Jordan has given Meridian a date"
     from: "Jordan · Sales"
     situation: |
-      Jordan is delighted. You learn about the demo from this message.
+      On Tuesday morning, Jordan sends you a message about the demo.
+
+      Meridian now expects the finished feature in January. No engineer has looked at how long it
+      would take, and Marcus, the engineering manager, hasn't heard about it yet.
     artifacts:
       - kind: chat
         title: "Direct message"
         body: |
-          Huge news. Showed Meridian your move-appointment page on Monday and they loved it.
-          Their ops lead asked when, and I said January. They're putting it in their Q1 plan
-          for their real estate agents. Can you confirm with Marcus in engineering?
+          Great news! I showed Meridian your page for moving appointments on Monday and they
+          loved it. Their operations lead asked when they can have it, and I said January.
+          They're putting it in their plan for the first quarter. Can you confirm with Marcus?
     objective: p3.graduate
     choices:
       - id: confirm
-        text: "Ask Marcus, the engineering manager, to fit it in for January. Meridian has already planned around it."
+        text: "Ask Marcus to fit it in for January, because Meridian has already started planning around it."
         to: scramble
         grade: poor
         effects: { trust: -5, exposure: 20, team: -10 }
         rationale: >-
-          Now a sales remark is an engineering commitment, and nobody has estimated anything.
-          The page has no sign-in, no calendar connection and no rules beyond the one you tested.
+          The engineers now have to meet a date that nobody checked with them. The page has no
+          sign-in and no calendar behind it, and the only rule it has is the one you were testing,
+          so most of the work hasn't been started.
       - id: find-out
-        text: "Talk to Jordan today: what exactly did Meridian see and hear? Tell Priya, the senior product manager, and agree with Jordan on one correction to send together this week."
+        text: "Ask Jordan today what Meridian saw and heard. Tell Priya, the senior product manager, and agree with Jordan on a correction to send this week."
         to: link
         grade: good
         expert: true
         effects: { trust: -5, exposure: -5, team: 5 }
         rationale: >-
-          Get the facts, bring your manager in early, and correct it with Jordan rather than
-          around them. Meridian is planning on a wrong date, so every day of delay costs more.
+          You find out what was said before you correct it, and Meridian hears the same thing from
+          both of you. They'll be a little disappointed, but it's much easier to change their plan
+          this week than in January.
       - id: email-meridian
-        text: "Email Meridian yourself right away: the demo was a mock-up and there is no January date."
+        text: "Email Meridian yourself right away. Explain that the page was only a mock-up, and that there is no January date."
         to: link
         grade: ok
         effects: { trust: -10, exposure: -5, team: -20 }
         rationale: >-
-          The content is true and speed matters. Going over Jordan's head, without knowing what
-          was said, makes Larkspur look like it disagrees with itself and makes Sales hide the
-          next demo from you.
+          What you wrote is true, and it helps that you were quick. But you didn't ask Jordan first,
+          so Meridian hears two different things from Larkspur in two days. Jordan may not tell you
+          about the next demo.
       - id: wait
-        text: "Say nothing yet. Plans move, and January may sort itself out."
+        text: "Don't say anything yet. Plans often change, and the January date may sort itself out before anyone asks about it."
         to: scramble
         grade: poor
         effects: { trust: -10, exposure: 10 }
         rationale: >-
-          Meridian is writing this into a plan now. A correction in January lands after they've
-          told their agents, and reads as a broken promise.
+          Meridian is writing January into its plan now. If you tell them later, they'll already
+          have told their real estate agents, and it will feel like a broken promise.
 
   link:
-    title: "Can they play with it?"
+    title: "Meridian wants to try the page"
     from: "Jordan · Sales"
     situation: |
-      Jordan has agreed to a joint note to Meridian. Then: "Their ops lead wants to click around
-      with a couple of their real estate agents before Friday. Can you send me the link? It'll soften the date news."
+      You and Jordan agree to write to Meridian together and explain that January was a mistake.
+      Then Jordan sends you another message:
+
+      "Their operations lead wants to try the page with a couple of their real estate agents
+      before Friday. Can you send me a link? It'll make the news about the date easier to take."
     objective: p3.graduate
     choices:
       - id: host-it
-        text: "Put the prototype on a public address and send the link. It only has sample data."
+        text: "Put the page online where anyone with the link can open it, and send Jordan the link. It only has made-up data in it."
         to: in-the-wild
         grade: poor
         effects: { exposure: 30, trust: 5, team: 5 }
         rationale: >-
-          It's only sample data today. Meridian's agents will type real client names into a page that
-          looks like a product, and you can't control who the link reaches or how long it lives.
+          The data is made up today, but the page looks real, so Meridian's people may type in their
+          clients' names. You also can't control who the link gets passed on to, or how long people
+          keep using it.
       - id: record
-        text: "No link. Send a short recording marked 'concept', and offer a 30-minute session where you drive it and ask what their agents need."
+        text: "Don't send a link. Send a short recording marked 'concept', and offer Meridian a call where you show the page and ask what they need."
         to: harden
         grade: good
         expert: true
         effects: { trust: 5, exposure: -10 }
         rationale: >-
-          They get to see it, and you keep control of what it is and who uses it. The session
-          turns an awkward correction into discovery: you learn how Meridian would use it.
+          Meridian gets to see the idea, and nobody can use the page by mistake. On the call you'll
+          also find out how their real estate agents would use it, which you didn't know before.
       - id: refuse
-        text: "No. Customers don't get to see prototypes."
+        text: "Say no. Tell Jordan that customers shouldn't be shown prototypes at all, because it leads to exactly this kind of problem."
         to: cold
         grade: poor
         effects: { trust: -15, team: -15 }
         rationale: >-
-          Showing customers rough work is often how you learn. The risk here was an unlabeled
-          demo with a date attached, and an unattended link. A blanket ban fixes neither.
+          Showing a customer something rough is a good way to learn what they need. The trouble came
+          from showing it without a label and promising a date. You can fix both of those and still
+          show it to people.
 
   in-the-wild:
-    title: "Somebody is using it"
+    title: "Somebody at Meridian is using the page"
     from: "Sam · Support lead"
     situation: |
-      Two weeks later Sam forwards a ticket. A Meridian agent "moved" a property viewing on the
-      prototype, typed the client's name and phone number into it, and told the client the new
-      time. Nothing was saved anywhere. The client waited outside a locked house.
+      Two weeks later, Sam forwards you a complaint. One of Meridian's real estate agents used your
+      page to move an appointment to show a house. They typed in the client's name and phone number,
+      and told the client the new time.
+
+      The page didn't save the change, so the appointment never moved. The client stood waiting
+      outside a locked house.
     objective: p3.graduate
     choices:
       - id: pull
-        text: "Take the link down today, call Meridian with Jordan, say plainly that it saves nothing, and check what was typed into it and where it went."
+        text: "Take the page down today. Call Meridian with Jordan and explain that it saves nothing. Then check what was typed into it and where that went."
         to: harden
         grade: good
         expert: true
         effects: { trust: -5, exposure: -30 }
         rationale: >-
-          Stop the harm, tell the truth, then find out what data you hold. A prototype someone
-          relies on is a production system with none of the protections.
+          Once the page is down, it can't mislead anybody else. Meridian won't enjoy the call, but
+          they need to know that other changes weren't saved either. After that, you can find out
+          whether any client details were stored.
       - id: banner
-        text: "Add a banner that says 'Demo only, nothing is saved' and leave it up."
+        text: "Add a large banner to the top of every screen that says 'Demo only, nothing is saved', and leave the page up so Meridian can keep trying it."
         to: breach
         grade: poor
         effects: { exposure: 20, trust: -10 }
         rationale: >-
-          People who rely on a tool stop reading its banners. The page is still up, unowned and
-          unreviewed, collecting whatever anyone types.
+          People stop noticing a banner on a page they use every day. The page is still online, people
+          can still type in their clients' details, and nobody is looking after it.
       - id: save-it
-        text: "Ask Raj to make it save the data this week, so the next move actually works."
+        text: "Ask Raj, an engineer, to make the page save changes this week, so that the next appointment somebody moves really does get moved."
         to: breach
         grade: poor
         effects: { exposure: 30, team: -10 }
         rationale: >-
-          That makes it production by accident: real client data in code nobody reviewed, with
-          no sign-in, tests or owner.
+          Now the page stores real people's details, and it still has no sign-in and no tests. Nobody
+          has checked if those details are safe, or agreed to look after the page.
 
   harden:
-    title: "Why not just ship it?"
+    title: "Raj offers to finish the page"
     from: "Raj · Engineer"
     situation: |
-      Raj has looked at your file. "It's not bad. Give me two weeks to add sign-in and hook it to
-      the calendar, and Meridian has it in January."
+      Raj, one of the engineers, has looked at the code behind your page.
+
+      "It's not bad. Give me two weeks to add sign-in and connect it to the calendar, and Meridian
+      can have it in January after all."
     objective: p3.graduate
     choices:
       - id: decide
-        text: "Not by default. Ask Marcus and Lena, a staff engineer, to make a real decision: rewrite the code or keep it. Either way it needs an estimate, a named owner, a security review, tests and a support plan."
+        text: "Ask Marcus and Lena, a staff engineer, to decide whether to keep the code or rewrite it. Either way, it needs an estimate, an owner, a security review, tests and a support plan."
         to: date
         grade: good
         expert: true
         effects: { exposure: -10, team: 5 }
         rationale: >-
-          Keeping the code can be right. It has to be a decision someone makes knowing what it
-          is, with the things a product needs, and not what happens because it exists.
+          Raj may be right that the code is worth keeping. Marcus and Lena can look at it and decide,
+          and they'll also see how much work is left besides the sign-in and the calendar.
       - id: go
-        text: "Great, go. Two weeks is cheap and it solves the date."
+        text: "Tell Raj to go ahead. Two weeks isn't long, and it means Meridian gets the feature in January, as Jordan told them."
         to: ship-quietly
         grade: poor
         effects: { exposure: 25, team: 10, trust: 5 }
         rationale: >-
-          Two weeks buys the parts someone thought of. The prototype has one rule, no tests and no
-          answer for who fixes it when a move goes missing.
+          Raj's two weeks cover the sign-in and the calendar. They don't cover tests, a security review
+          or the other rules, and nobody has said who will fix it when an appointment goes missing.
       - id: never
-        text: "No. Prototype code is always thrown away."
+        text: "Say no. Prototype code should always be thrown away, so the engineers will start again from nothing."
         to: date
         grade: ok
         effects: { team: -15, exposure: -5 }
         rationale: >-
-          Usually a sensible default, and it avoids the worst outcome. As a fixed rule, it
-          skips the question of whether this code is worth keeping, and tells Raj not to bother
-          looking.
+          Starting again is often sensible, and it's safer than putting this page online as it is. But
+          Raj had a reason to think the code was worth keeping, and you said no before anybody checked.
 
   date:
     title: "What do we tell Meridian?"
-    from: "Priya · Group PM"
+    from: "Priya · Senior product manager"
     situation: |
-      "Engineering can estimate a first slice by 4 December. Meridian's call is tomorrow. They
-      want to hear about January. What are you committing to?"
+      Priya is getting ready for a call with Meridian.
+
+      "The engineers can give us an estimate for a first version by December 4. The call with
+      Meridian is tomorrow, and they'll ask about January. What do you want to tell them?"
     objective: p3.graduate
     choices:
       - id: january
-        text: "Commit to January with a smaller scope. Meridian needs a date."
+        text: "Promise them a smaller version in January, because they need a date for their plan."
         to: slipped
         grade: poor
         effects: { trust: 5, team: -15, exposure: 10 }
         rationale: >-
-          It replaces one unestimated date with another. If it slips, Meridian has been let
-          down twice.
+          Nobody has estimated the smaller version either. If it's late, you'll have let Meridian down
+          twice.
       - id: next-step
-        text: "No January promise. Commit to a date for an answer: an estimate and a proposed pilot by 4 December, and ask which two agents would join it."
+        text: "Say it won't be January. Promise an estimate and a plan for a small trial by December 4, and ask which two of their people could join it."
         to: good-end
         grade: good
         expert: true
         effects: { trust: 10, team: 5 }
         rationale: >-
-          A dated next step is something you can keep. It gives Meridian something to plan
-          around and gives you pilot users, without inventing a delivery date.
+          You know you can have an estimate by December 4, so you can keep this promise. Meridian finds
+          out when they'll hear more, and you get two people to try the real thing with.
       - id: vague
-        text: "Tell them it's on the roadmap and leave timing open."
+        text: "Say that it's on the roadmap, and that you can't say anything about the timing at this point."
         to: cold
         grade: ok
         effects: { trust: -10 }
         rationale: >-
-          Honest, and unusable. They have a Q1 plan to write, and "on the roadmap" tells them to
-          assume the worst.
+          This is honest, but it doesn't help Meridian. They're writing a plan for the first quarter,
+          and they still don't know whether to include this or when you'll tell them more.
 
   scramble:
-    title: "January"
+    title: "The January version goes wrong"
     situation: |
-      Engineering dropped other work and shipped something close to your page in mid-January.
-      It double-books viewings because it never checked the calendar properly. Meridian turned it
-      off in a week. The work it displaced is now late too.
+      The engineers put off other work and release something close to your page in the middle of
+      January. There wasn't time to connect it to the calendar properly, so it books two people to see
+      a house at the same time. Meridian stops using it within a week, and the work that was put off
+      is now late too.
     ending:
       rating: bad
       debrief: >-
-        A demo became a date and the date became the plan. Nobody stopped to ask what the
-        prototype had actually shown: whether people understood one rule on one screen.
+        Jordan mentioned January in a demo, and everyone ended up working toward it. All your prototype
+        had tested was whether people understood one rule. If somebody had corrected the date in the
+        first week, the engineers could have worked out how long the real feature would take.
 
   breach:
-    title: "The security review nobody scheduled"
+    title: "Clients' names turn up in a search engine"
     situation: |
-      A month later, the page turns up in a search engine, with client names visible in the link.
-      Meridian asks who else has seen them. Nobody owns the page, nobody knows who had the link,
-      and your answer to Meridian is "we're finding out."
+      A month later, somebody finds the page through a search engine, and clients' names are visible in
+      the links. Meridian asks you who else has seen them. Nobody has been looking after the page, and
+      nobody knows who had the link, so you can't tell them.
     ending:
       rating: bad
       debrief: >-
-        The prototype had real users and real data, with no owner, review or end date. Each patch
-        kept it alive. The fix at every point was to take it down and say what it was.
+        Real people were typing their clients' details into a page that nobody had checked or agreed to
+        look after. Changing the page only kept it online for longer. The right thing to do was to take
+        it down and tell Meridian what it was.
 
   ship-quietly:
-    title: "Shipped by momentum"
+    title: "It's released, but only Raj understands it"
     situation: |
-      It goes live in January. It mostly works. By March, Raj is the only person who understands
-      it, a bug with recurring appointments has no test to stop it coming back, and Support has no idea
-      what to tell callers.
+      The page goes live in January, and it mostly works. By March, Raj is still the only person who
+      understands the code. A bug with repeating appointments keeps coming back, because there's no test
+      that would catch it. When customers call about it, Support doesn't know what to tell them.
     ending:
       rating: mixed
       debrief: >-
-        You kept your word and inherited something nobody chose. It might have been worth keeping,
-        but that was never decided, so the costs arrive as surprises.
+        Meridian got the feature in January, as Jordan said. But nobody ever decided whether the
+        prototype's code was good enough to keep, or who would look after it, so the team is finding out
+        about the problems from customers.
 
   slipped:
-    title: "January, again"
+    title: "January was wrong again"
     situation: |
-      The estimate on 4 December says March for a safe first version. You have to tell Meridian
-      that the January you confirmed isn't happening.
+      On December 4 the engineers finish their estimate. A safe first version will take until March. You
+      have to call Meridian and tell them that the January date you confirmed was wrong too.
     ending:
       rating: mixed
       debrief: >-
-        The build was handled properly. The promise wasn't. Once again a date went out before the
-        people doing the work had looked at it.
+        You made sure the feature will be built properly. But you gave Meridian a date before the
+        engineers had worked one out, which is the same mistake Jordan made on Monday.
 
   cold:
-    title: "They stop asking"
+    title: "Meridian looks elsewhere"
     situation: |
-      Meridian drops it from their Q1 plan and starts trialing a booking tool that lets agents
-      move viewings. Jordan stops mentioning demos to you.
+      Meridian takes the feature out of its plan and starts trying another company's booking tool, one
+      that already lets people move appointments. Jordan stops telling you about demos.
     ending:
       rating: mixed
       debrief: >-
-        Nothing unsafe happened, and you lost the chance to learn with a customer who wanted
-        this. Caution works better with a next step attached.
+        Nobody was harmed, but Meridian wanted this feature and would have helped you get it right. You
+        could have been just as careful and still offered them something, such as a call to talk about
+        what they need, or a date when they'd hear more.
 
   good-end:
-    title: "A pilot with an owner"
+    title: "Meridian joins a trial"
     situation: |
-      On 4 December, Meridian gets an estimate and a pilot starting in February: two of
-      their agents draft moves, and the office confirms each one. Lena chose to rewrite, keeping your wording. It has
-      an owner, a security review, tests and a support plan. You delete the prototype.
+      On December 4, Meridian gets an estimate and a plan for a trial that starts in February. Two of
+      their real estate agents will ask for changes online, and Meridian's office will confirm each one.
+
+      Lena has decided to rewrite the code and keep your wording. The new version has an owner, a
+      security review, tests and a support plan. You delete the prototype.
     ending:
       rating: good
       demonstrates: [p3.graduate]
       debrief: >-
-        The date was replaced with something you could keep, keeping or rewriting became a
-        decision with an owner, and the demo's real value, a customer who wants this, survived.
+        You corrected January and gave Meridian a date you could keep. An engineer decided what to do
+        with the code, and somebody now looks after the feature. And because you kept talking to
+        Meridian, you have a customer to try it with.

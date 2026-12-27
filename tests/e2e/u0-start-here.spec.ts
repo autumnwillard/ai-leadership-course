@@ -193,7 +193,7 @@ test("U0.3 diagnostic: keyboard, recommendations, no mastery, badges on map and 
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/u0-diagnostic-results-dark.png`, fullPage: true });
 
   // Recorded as diagnostic attempts, never with an objective, so mastery ignores them.
-  const db = createClient({ url: "file:data/test.db" });
+  const db = createClient({ url: "file:data/test.db", timeout: 5000 });
   const rows = await db.execute("SELECT source, objective_id FROM attempts WHERE item_id LIKE 'u0.d.%'");
   db.close();
   expect(rows.rows.length).toBeGreaterThanOrEqual(N);

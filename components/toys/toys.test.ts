@@ -49,7 +49,7 @@ describe("trust toy", () => {
 });
 
 describe("skill trigger", () => {
-  test("has exactly one description that wakes for the digest and nothing else", () => {
+  test("has exactly one description that opens the skill for follow-ups and nothing else", () => {
     const wins: string[][] = [];
     for (let mask = 0; mask < 1 << LINES.length; mask++) {
       const on = LINES.filter((_, i) => mask & (1 << i)).map((l) => l.id);

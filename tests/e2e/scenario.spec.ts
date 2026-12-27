@@ -17,7 +17,7 @@ const SHOTS = process.env.SHOT_DIR;
 const NAV = { timeout: 60_000 };
 
 async function resetDb() {
-  const db = createClient({ url: "file:data/test.db" });
+  const db = createClient({ url: "file:data/test.db", timeout: 5000 });
   // The tables exist once the app has migrated; ignore a cold DB.
   await db
     .batch([
@@ -151,7 +151,7 @@ test("the J3 scenario plays to two endings by keyboard, resumes after reload, an
   if (SHOTS) await reloaded.screenshot({ path: `${SHOTS}/scenario-bad-expert.png` });
 
   // Each finished run recorded one attempt per objective, graded by the rule in lib/scenarios.ts.
-  const db = createClient({ url: "file:data/test.db" });
+  const db = createClient({ url: "file:data/test.db", timeout: 5000 });
   const rows = (
     await db.execute("SELECT objective_id, correct FROM attempts WHERE source = 'scenario' ORDER BY id")
   ).rows.map((r) => `${r.objective_id}:${r.correct}`);

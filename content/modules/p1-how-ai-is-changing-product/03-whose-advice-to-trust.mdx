@@ -2,90 +2,106 @@ import { SourceScale, TwoQuestions } from "@/components/visuals/p12";
 
 <Step>
 
-## The situation
+## Who should your team listen to?
 
-You're a product manager (PM), and your feed is full of advice. PMs must learn to code. PMs are finished. Synthetic users (AI pretending to be customers) replace interviews. Evals (repeatable tests of AI output) are the only skill that matters. Priya, a senior product manager at your company, has asked you to recommend two or three experts for the team to follow.
+There's a lot of advice about AI and product work, and much of it disagrees. In this lesson you'll look at what four well-known sources have written and decide which ones are worth following.
 
-You could pick the ones with the biggest audiences. You'd like to be able to defend the list.
+Say you're a product manager (PM) on a team of five. People keep sharing articles in the team chat. One says every PM must learn to code. Another says you can stop interviewing customers, because AI can pretend to be them. The team can't act on all of it, and some of it would do harm. If you stopped talking to customers and the article was wrong, you could spend months building something nobody needs.
+
+So Priya, the senior PM, asks you to recommend two or three experts for the team to follow. Priya will want to know why you chose them and what you'd trust each of them on. "They have a lot of followers" won't be enough, because plenty of people can be popular and wrong.
+
+You soon notice that almost everyone who writes about this is also selling something.
 
 <Predict
   id="p1-3.predict-conflict"
-  question="An author sells a course on the subject they're writing about. What should that do to your reading of a specific claim?"
+  question="You find a useful-looking article about testing AI features. Its author sells a course on the same subject. What do you do with the advice in it?"
   options={[
-    "Discard it. It's marketing",
-    "Nothing. Good ideas stand on their own",
-    "Give it less weight on its own, and check it where you can",
-    "Trust it more, since they've studied it enough to teach it",
+    "Ignore it, because it's marketing for the course",
+    "Take it as it is, because a good idea is good whoever says it",
+    "Consider it, but check it before you rely on it",
+    "Trust it more, because they know enough to teach it",
   ]}
-  explain="A conflict of interest is a reason to check, and it doesn't make the claim false. Most people who know a subject well earn money from it somehow. If you discard them all, you're left with people who have nothing to do with the work."
+  explain="The author earns money if you think this subject is important, so they may make it sound more important than it is. That's a reason to check, but it doesn't make the advice wrong. Many people who know a subject well also earn money from it. If you ignored them all, you'd miss some of the most useful advice."
 />
 
 </Step>
 
 <Step>
 
-## Five questions
+## Five questions to ask
 
-Ask these about a claim and the person making it.
+When you read a piece of advice, ask these about it and the person who wrote it:
 
-1. **Do they do the work?** Have they built, shipped or studied the thing, or are they commenting on it?
-2. **Can you check it?** Is there a method, data or a step you could try yourself?
-3. **What do they sell?** A course, coaching, a tool, the model itself.
-4. **How old is it?** AI advice goes stale fast. Find the date before you quote it.
-5. **Do they show failures?** Someone who tells you what went wrong has usually tried it.
+1. **Have they done it themselves?** Somebody who has built or studied the thing has seen problems that a commentator hasn't.
+2. **Can you check it?** Look for data, or for steps you could try. "Read 20 to 50 of the AI's answers yourself after a big change" is something you can try this week. "AI changes everything for PMs" isn't.
+3. **What do they sell?** It might be a course, coaching or an AI product. Be extra careful with any advice that would lead you to buy it.
+4. **How old is it?** AI products change quickly, so something that was true two years ago may not be now.
+5. **Do they say what went wrong?** If they tell you about a mistake and what they changed, you can learn from it, and it's a sign that they looked closely at their own results.
 
-No answer disqualifies a source by itself. Together they set how much weight you give it, and how hard you check before you act.
-
-A specific claim you can test this week is worth more than a confident general one. "Review 20 to 50 outputs by hand after a big change" can be tried. "AI changes everything for PMs" can't.
+You don't need a perfect score on all five. The answers tell you how far to trust the advice, and what to check before you act on it.
 
 </Step>
 
 <Step>
 
-## Apply it
+## Choose who the team should follow
 
-The third column answers the first two of the five questions. Before the next step, give each row a verdict: follow, read with care, or use for one thing only.
+Here are the four sources on your list for Priya. For each one, decide whether you'd **follow** them, **read them with care**, or **use them for one thing only**. Write down which of the five questions made up your mind.
 
-| Source | What you'd get | Do the work, and can you check it? | What they sell |
-|---|---|---|---|
-| Teresa Torres, [on AI evals](https://www.producttalk.org/ai-evals/), Sep 2026 | How they tested an AI interview coach they built, including where the first test misled them | Yes. They built it, and you can copy the approach | Courses, and a partnership with Vistaly, a discovery tool company |
-| Hamel Husain and Shreya Shankar, [evals FAQ](https://hamel.dev/blog/posts/evals-faq/), Sep 2026 | Concrete practice: read your outputs before building <Term id="eval">eval</Term> tooling | Specific enough to try on your own data | Both teach a paid course. Husain also works at OpenAI |
-| Marty Cagan, [on the product role](https://www.svpg.com/ai-and-the-future-of-the-product-role/), Nov 2026 | A view of where the role is heading | Mostly opinion. Hard to test this quarter | Coaching and training for product organizations |
-| Anthropic, [on agent productivity](https://www.anthropic.com/institute/scaling-agents), Dec 2026 | A vendor saying message and code volume "almost certainly overstates" productivity gains | Read the method before quoting any figure | The agents themselves |
+- **Teresa Torres** teaches product teams how to learn from customers. In [a September 2026 article](https://www.producttalk.org/ai-evals/), Torres explains how they built and tested an AI coach that gives people feedback on their customer interviews, including a first test that turned out to be too easy. Torres sells courses, and has a partnership with Vistaly, which makes a tool for customer research.
+- **Hamel Husain and Shreya Shankar** teach people to test AI features. These tests are called <Term id="eval">evals</Term>. [Their guide](https://hamel.dev/blog/posts/evals-faq/), from September 2026, gives specific steps: read at least 30 examples of what your AI did, note what's wrong with each one, and only then ask an agent to help you find more. They both teach a paid course, and Husain also works at OpenAI.
+- **Marty Cagan** writes about how product teams should work. In [a November 2026 article](https://www.svpg.com/ai-and-the-future-of-the-product-role/), Cagan says there's now less need for PMs whose teams are handed a list of features to build. It's based on what Cagan has seen in the industry, and it doesn't include a study. Cagan's company sells coaching and training to product teams.
+- **Anthropic** makes Claude and sells AI agents. In [a December 2026 article](https://www.anthropic.com/institute/scaling-agents), it says that counting messages and new code "almost certainly overstates how much more productive agents are".
 
 </Step>
 
 <Step>
 
-## One set of verdicts
+## Who I'd recommend
+
+**Follow Torres on learning from customers.** They built the thing they're writing about, and they say what went wrong. The AI coach did well when Torres tested it on their own interviews, but those were "in exactly the format and style that the Coach expected". So Torres gave it to students and tested it on their interviews instead. You can copy that: test your AI on examples that you didn't write yourself.
+
+Here's how that looks when you weigh it up.
 
 <SourceScale />
 
-**Torres: the first follow for product discovery.** They describe a specific failure. Their AI coach did well on their own interview transcripts, but those were "in exactly the format and style that the Coach expected". That made the test too easy, so they released a beta to get real interviews from students. That's someone doing the work and showing where it fooled them.
+**Follow Husain and Shankar on testing AI features.** You can try their steps on your own product this week without buying the course. If reading 30 examples shows you problems you didn't know about, you'll have checked the advice for yourself.
 
-**Husain and Shankar: follow for evals.** The advice is concrete: start by reading errors, write notes on at least 30 traces (records of what the AI did) yourself before looking at an agent's suggestions, and mark each one pass or fail. You can try all of it without paying them.
+**Read Cagan with care.** It's worth talking about as a team: are we choosing what to build, or only building what we're handed? But it's one person's opinion about where the job is going. You can't test it this month, so don't reorganize the team because of it.
 
-**Cagan: read for the question, not the answer.** Their claim that there's less need for "feature team" PMs (whose team builds a list of features it's handed) is worth thinking about. It's an argument, and nobody can measure your role from it.
+**Use Anthropic for one thing: how its own products work.** It knows that better than anyone. When a company tells you how much its product will help you, look for somebody else who has measured it. This article is unusual, because it says something that makes the company's own product look less impressive. That makes it a bit easier to believe. It still doesn't tell you how much agents would help your team.
 
-**Anthropic and other vendors: use for how their product behaves, and check claims about its value.** This particular statement cuts against the seller's interest, which is a reason to take it a bit more seriously. It still tells you nothing about your team.
-
-<Callout title="A biased source can still be right" kind="note">
-A vendor saying their tool cut review time might be right. You just can't settle it from their page. Look for someone with no stake who measured it, or run a small trial of your own.
-</Callout>
+So you'd give Priya two recommendations: Torres for customer research, and Husain and Shankar for testing AI. For each, you can say what they've done, how the team can check it, and what they sell. Your answer might be different from mine, as long as you can explain it in the same way.
 
 </Step>
 
 <Step>
 
-## Dates, and people changing their minds
+## Check what the author says now
 
-Torres wrote about AI and customer research [in June 2024](https://www.producttalk.org/generative-ai-discovery/), and again [in December 2025](https://www.producttalk.org/customer-interview-analysis-all-things-product-podcast-with-teresa-torres-petra-wille/) with Petra Wille, a product coach. It's easy to read that as one opinion that changed. It's two questions.
+A week later, somebody writes in the team chat: "Even Teresa Torres has come around. AI can do our customer research now." You recommended Torres, so Priya asks you whether that's true.
+
+You look for what Torres has actually said, and find two things.
+
+The first is [an article from June 2024](https://www.producttalk.org/generative-ai-discovery/). It says that when AI pretends to be your customers and you interview it, all you get is "a nice summary of pretend people".
+
+The second is the page for [a podcast episode from December 2025](https://www.producttalk.org/customer-interview-analysis-all-things-product-podcast-with-teresa-torres-petra-wille/), with Petra Wille, a product coach. It's about using AI to analyze interviews with real customers, which both of them "once strongly pushed back on". The page says that Torres's view has changed since then. AI can help, "but only if your interviews are strong and you provide the right context". It also says that AI "can't replace the experience of talking directly to your customers".
+
+<Predict
+  id="p1-3.predict-torres"
+  question="What do you tell Priya about the message in the chat?"
+  options={[
+    "It's true. The 2025 episode replaces the 2024 article",
+    "It's false. Torres said in 2024 that AI has no place in customer research",
+    "It's partly true. Torres now thinks AI can help with real interviews, if they're good ones",
+    "There's no way to know, because Torres has changed their mind",
+  ]}
+  explain="The message mixes up two questions. Torres did change their mind about using AI to analyze real interviews, with conditions. But they still say you have to talk to real customers. So AI can help with part of the work, and the team should keep doing interviews."
+/>
 
 <TwoQuestions />
 
-Someone quoting only the older caution about synthesis would be out of date, and someone quoting the newer piece as "Torres now endorses AI research" would be wrong.
-
-An author who updates in public is a good sign. So write down the date next to any claim you pass on, with its conditions. "If your interviewing is already solid" is part of the advice.
+When an author says openly that they've changed their mind, that's a good sign. They're still checking their own advice. But it means you have to check the date too. So when you pass on advice, say **when it was written** and **what conditions came with it**. Here you could write: "In December 2025, Torres said AI can help analyze interviews, but only if the interviews are strong."
 
 </Step>
 
@@ -94,71 +110,71 @@ An author who updates in public is a good sign. So write down the date next to a
 <Check
   id="p1-3.check-vendor"
   objective="p1.sources"
-  question="A vendor's case study says their triage agent, which sorts incoming support tickets, saved a support team 12 hours a week. Priya wants the claim in the planning deck. What's the right move?"
+  question="A company sells an AI agent that sorts support tickets. Its website says one customer's support team saved 12 hours a week. Priya wants to put that number in next quarter's plan. What do you suggest?"
   options={[
-    "Label it as the vendor's claim, and run a small trial",
-    "Leave it out, because numbers from vendors can't be trusted",
-    "Include it as evidence of the hours you'll save",
-    "Include it if the vendor's product is well known",
+    "Say that it's the seller's number, and try the agent on your own tickets",
+    "Leave it out, because you can't trust any number that comes from a seller",
+    "Use it as your estimate of the hours your own support team will save",
+    "Use it if the company that sells the agent is well known",
   ]}
   answer={0}
   why={{
-    1: "It may well be true for that team. Dropping it loses a useful lead about where to look.",
-    2: "One team picked by the seller isn't a forecast for yours.",
-    3: "Reputation doesn't turn a selected example into a measurement of your work.",
+    1: "It could be true for that customer, and it gives you something worth trying.",
+    2: "The seller chose which customer to write about, and probably chose one that did well. Your team's tickets may be different.",
+    3: "A well-known company still has a reason to show you its best result.",
   }}
-  explain="Keep the claim, keep its label, and get your own number before anyone plans headcount around it."
+  explain="The number tells you the agent might be worth trying. A small trial on your own tickets tells you what it would save your team, and that's the number the plan needs."
 />
 
 <Check
   id="p1-3.check-date"
   objective="p1.sources"
-  question="A colleague shares an article from mid 2024 saying AI can't help with any part of customer research. What do you do first?"
+  question="A colleague shares an article from the middle of 2024. In it, a researcher says that AI is no use for sorting survey answers. Your team was about to try that. What do you do first?"
   options={[
-    "Reject it. Anything that old about AI is wrong by now",
-    "Accept it. The limits of research don't change",
-    "Look for what the author has said since",
+    "Ignore it, because anything that old about AI is wrong by now",
+    "Cancel the trial, because the author is an expert",
+    "Look for what the researcher has said about it since",
     "Ask an agent whether the article is still true",
   ]}
   answer={2}
   why={{
-    0: "Some old cautions have held up. Age tells you to check, not what you'll find.",
-    1: "Some parts may hold and others may not. Treating the whole thing as settled misses that.",
-    3: "The agent's answer has no better standing than the article unless it points you to sources you read.",
+    0: "Some advice from 2024 still holds. The date tells you to check, but it doesn't tell you what you'll find.",
+    1: "The researcher may have been right at the time and think differently now.",
+    3: "An agent might help you find newer articles. You'd still need to open them and read what they say.",
   }}
-  explain="Split the claim into parts and find the newest statement on each. Authors often move on one part and hold on another."
+  explain="The researcher may have tried it again with newer AI. If they've changed their mind, look for the conditions too. If you can't find anything newer, a small trial will tell you more than the old article."
 />
 
 <Check
   id="p1-3.check-failure"
   objective="p1.sources"
-  question="Which of these should raise your confidence in a practitioner the most?"
+  question="Four people give advice on using AI to write product plans. Going only by what's here, whose advice would you trust most?"
   options={[
-    "They have a large audience of experienced product managers",
-    "They describe a test that misled them, and what they changed",
-    "They give precise percentages for every result they mention",
-    "They have nothing to sell",
+    "Someone with 200,000 followers, most of them product managers",
+    "Someone who shows a plan that went wrong, and what they changed",
+    "Someone who says AI makes plans exactly 43% better, but not how they know",
+    "Someone who has nothing to sell and has never tried it",
   ]}
   answer={1}
   why={{
-    0: "Audience shows reach. Confident wrong advice travels well.",
-    2: "A precise number with no method is harder to check and easier to believe.",
-    3: "It removes one pull on the advice, and someone with nothing to sell may also never have done the work.",
+    0: "That tells you a lot of people read them. It doesn't tell you whether the advice works.",
+    2: "An exact number sounds convincing. But if they don't say how they measured it, you can't check it.",
+    3: "They have no reason to push you toward a product, but they haven't seen what goes wrong either.",
   }}
-  explain="A reported failure with its cause is hard to invent well and useful to you. It shows they looked at results closely enough to be surprised."
+  explain="They've done it themselves, they looked closely enough to find a problem, and you can try the same change. That covers three of the five questions."
 />
 
 </Step>
 
 <Step>
 
-<Callout title="Take this with you" kind="key">
-- Ask: **do they do the work, can I check it, what do they sell, how old is it, do they show failures?**
-- A conflict of interest **lowers weight**. It doesn't make a claim false.
-- Quote claims with their **date and conditions**.
-- Prefer advice you can **try this week** over predictions about your whole role.
+<Callout title="What to remember" kind="key">
+- Ask five questions: **have they done it, can you check it, what do they sell, how old is it, and do they say what went wrong?**
+- If they sell something, **check their advice**. Don't assume it's wrong.
+- Before you repeat what someone said, **look for what they say now**.
+- Pass on advice with its **date and conditions**.
 </Callout>
 
-**Try it this week:** take the last AI claim you repeated to someone and run the five questions on it. If you'd say it differently now, tell them.
+**Try it this week:** think of the last piece of AI advice you repeated to somebody. Find where it came from and ask the five questions about it. If you'd put it differently now, tell them.
 
 </Step>

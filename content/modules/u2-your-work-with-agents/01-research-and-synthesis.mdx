@@ -2,74 +2,78 @@ import { MentionsToAccounts, QuoteTrace } from "@/components/visuals/u2a";
 
 <Step>
 
-## The situation
+## Did customers really say that?
 
-Larkspur, which makes appointment-scheduling software, holds its Q1 planning meeting next Thursday. Jordan from Sales wants an "AI rescheduling assistant" on the roadmap, and says customers keep asking for it. Priya, the product manager, isn't sure. She's asked you to find out what customers actually struggle with when an appointment has to move, with real quotes she can put in front of the leadership team.
+In this lesson you'll have an agent read a pile of customer feedback and summarize it. Then you'll check that customers said what the summary says they said, and count how many of them have each problem.
 
-The material is already there: 20 support tickets, 17 rows of comments from a customer survey (the NPS, or "how likely are you to recommend us?") and three interview transcripts. An agent can read all of it in a minute. In fact Theo, who looks after the company's data, had an agent do it last week. Nobody has reviewed his draft, and Priya plans to paste quotes from it into the planning deck.
+Here's the situation. You work at Larkspur, a made-up company that sells scheduling software to clinics, salons and law firms, with Priya, the product manager. Next Thursday, Priya and the leadership team will choose what to build in the first three months of next year. Jordan, from Sales, wants to build an AI assistant that moves appointments for people, and says customers keep asking for it.
+
+Building it would use up time the team could spend on something else. So before anyone commits to it, Priya asks you to find out what makes it hard for customers to move an appointment, and how many of them have each problem. She also wants a few real quotes to show the leadership team.
+
+The feedback is already in a folder: 20 support tickets, 17 rows of comments from a customer survey and notes from three interviews. Last week Theo, another product manager, had an agent summarize it. The agent's draft says an AI assistant is what customers want most, and it has seven quotes. Nobody has checked it yet, and Priya is planning to paste those quotes into her slides.
+
+If a quote is wrong, the leadership team could choose to build something because of words no customer ever said. So you need to check the draft before Priya uses it.
 
 <Predict
   id="u2-1.predict-quotes"
-  question="An agent synthesizes a few dozen pieces of customer feedback and gives you seven quotes. If you check each one against the source, what do you usually find?"
+  question="Theo's draft has seven quotes, each with a customer's name under it. The agent that wrote it had all the feedback to read. If you look up each quote in the files, what do you expect to find?"
   options={[
-    "All seven are word for word. It copied them from the files",
-    "Most are exact, but one or two are reworded, stitched together or misattributed",
-    "Most are invented",
-    "There's no practical way to check",
+    "All seven are there, word for word, because it could copy them",
+    "Some are there word for word, and others were changed or made up",
+    "None of them are there, because agents always make quotes up",
+    "You can't tell, because there's no practical way to check a quote",
   ]}
-  explain="Usually most are exact, and that's the problem: the good ones make you trust the rest. The misses look just like the hits. A tidied phrase, two comments joined into one, the interviewer's words credited to the customer, and now and then a quote nobody said. Checking takes minutes, and you'll do it in the lab."
+  explain="Only three of the seven are in the files word for word. The other four were reworded, joined together, given to the wrong person or made up, and they look just like the real ones. You can find them by searching for each quote in the files, and that's what you'll do in the lab."
 />
 
 </Step>
 
 <Step>
 
-## What agents do well here, and where they slip
+## How a quote goes wrong
 
-Synthesis is one of the best jobs to hand an agent. It reads every row, never gets bored on ticket 40, groups similar complaints, and finds a supporting quote in seconds.
+Reading a lot of feedback and pulling out what it has in common is called synthesis, and it's a good job to give an agent. It can read every ticket, group the similar complaints and suggest quotes much faster than you could.
 
-Quotes are where it slips most. A model writes plausible text, so a quote can come back changed, or be made up entirely. A made-up quote is a <Term id="hallucination">hallucination</Term>, and it sounds exactly as confident as a real one.
+But an agent doesn't always copy a quote from the file. It can also write one, the same way it writes any other sentence, and it may come out a little different from what the customer said. Sometimes the customer never said anything like it. That's called a <Term id="hallucination">hallucination</Term>, and it reads just as confidently as a real quote.
+
+Here are five quotes from a summary, each labeled with what happened to it. Follow the lines to see where the words came from.
 
 <QuoteTrace />
 
-The interviewer's words are the easy one to miss. "Would X be useful?" followed by "Sure, I suppose" isn't demand.
-
-It slips in two other places:
-
-- **Counts.** "9 mentions" is easy to count, but what you usually want is how many accounts (customer companies) raised it. One account filing four tickets is still one account. A duplicated export row is one comment.
-- **What wasn't said.** An agent ranks what's in the files. It won't notice that nobody mentioned the thing you were about to bet on.
-
-So go ahead and delegate it. You just know what to check when it comes back.
+The one with the wrong speaker is easy to miss, because those words really are in the interview notes. But the interviewer said them, and the summary puts the customer's name underneath.
 
 </Step>
 
 <Step>
 
-## Run it
+## Try it
 
 <AgentLab
   id="u2-1"
-  goal="Have an agent synthesize the feedback, then check its quotes and counts, and Theo's, against the sources."
-  permissions="Manual. If you'd rather not approve each file write, press Shift+Tab until the status bar says accept edits. The agent reads files and writes its synthesis into this folder"
+  goal="Summarize the feedback with an agent, then check your summary and Theo's draft against what customers said."
   questions={[
-    "Which quote in Theo's draft would you have pasted into the deck without checking?",
-    "How many accounts actually asked for an AI assistant, and how many mentions did the draft claim?",
-    "What did your own agent's synthesis get wrong, if anything?",
+    "Which quote in Theo's draft would you have used without checking?",
+    "The draft says the AI assistant had nine mentions. How many customers asked for one?",
+    "What did your own agent's summary get wrong, if anything?",
   ]}
 >
+
+Paste the setup command above into your terminal. It opens Claude Code in a practice folder. The feedback is in `sources/`, and `context.md` has Priya's request.
+
+Start with a summary of your own. The prompt says "accounts" where we've been saying customers: a clinic or salon that uses Larkspur is one account. It also asks for the ticket or survey number after every quote, so you can look it up. The agent will ask before it saves a file, so say yes.
 
 <Prompt
   label="Prompt 1: your synthesis"
   text={`Read context.md and everything in sources/. Write synthesis.md: the top themes about rescheduling, ranked by number of distinct accounts. For each theme give the account count, the account names, and two or three quotes copied word for word, in straight double quotes, with the ticket ID, response ID or interview file after each one.`}
 />
 
-Then check its quotes. Type this into Claude Code. The `!` runs it as a shell command:
+Now check its quotes. The folder has a small script that searches the files for every quote in a document. Paste this into Claude Code. The `!` tells it to run what follows as a command.
 
 <Prompt label="Check the quotes" text={`! bash check-quotes.sh synthesis.md`} />
 
-Anything `NOT FOUND` is reworded, merged or invented. Ask the agent to fix it from the source, or fix it yourself.
+`FOUND` means those exact words are in one of the files. `NOT FOUND` means they aren't, so look that quote up yourself using its ticket or survey number. It may only have been shortened or tidied up, or it may not be there at all. Ask the agent to replace it with the exact words, or take it out.
 
-Next, look at Theo's draft, the one Priya wants to quote from. It's `theo-draft-synthesis.md`.
+Next, check `theo-draft-synthesis.md`, the draft Priya wants to use. A search can't tell you who was speaking or how many customers agree, so this prompt asks about those too.
 
 <Prompt
   label="Prompt 2: review Theo's draft"
@@ -80,19 +84,26 @@ Next, look at Theo's draft, the one Priya wants to quote from. It's `theo-draft-
 Run bash check-quotes.sh theo-draft-synthesis.md and include its full output.`}
 />
 
+Last, ask what the feedback leaves out, so that you can tell Priya what it can't answer.
+
 <Prompt
   label="Prompt 3: what's missing"
   text={`What can't this material tell Priya? List any themes the draft left out, themes that rest on one account, quotes that answer a leading question, and anything her decision needs that nobody in sources/ talked about.`}
 />
 
 <LookFor>
-- **A made-up quote in Theo's draft.** "Honestly, if an AI assistant could handle reschedules for us, we'd pay double" is credited to Elise at Cobalt Legal. She never said it. What she said was "I don't need a chatbot. I need the button," meaning a link that lets clients pick a new time.
-- **The interviewer's words, credited to the customer.** "An AI assistant that reschedules for you would be useful" is Priya's question to Tom at Harbor Physio, reworded. His answer was "Sure, I suppose, if it worked," and he went straight back to wanting a pick-a-time link.
-- **A stitched quote.** The Oakline Salons quote joins an NPS comment (R-2315) to a ticket (T-4634) and presents them as one quote.
-- **A small rewording.** Brightpath said "no longer trust the calendar," not "don't trust the calendar anymore." Quotation marks promise exact words.
-- **A real quote with the wrong weight.** Meridian Realty really did ask for an AI assistant in the survey, so the quote passes the check. But that comment (R-2291) appears twice in the file, and Meridian is the only account that asked. "9 mentions" is one account.
-- **Mentions instead of accounts.** The four timezone reports all come from Summit Dental. And "about 25% of cancellations are never rebooked" is one customer's estimate (Pinecrest Vet, T-4710), presented as true for everyone.
-- **The correct count of accounts for each problem:** clients can't move their own appointment: 6 accounts. Moved appointments stay at the old time in Outlook: 3. Staff aren't told about a move: 3. Recurring series: 2. Timezone: 1. AI assistant: 1. Two of the three interviewees were lukewarm or against a bot.
+**Start with the four quotes in Theo's draft that aren't in the files.** The script marks all four `NOT FOUND`, but something different happened to each one:
+
+- **Made up.** "Honestly, if an AI assistant could handle reschedules for us, we'd pay double." The draft says this was Elise, the office manager at Cobalt Legal. She never said it. She said "I don't need a chatbot. I need the button," meaning a link that lets clients pick a new time.
+- **Said by somebody else.** "An AI assistant that reschedules for you would be useful." The draft says this was Tom, the manager at Harbor Physio. It's Priya's own question from the interview, turned into a statement.
+- **Two quotes joined into one.** The Oakline Salons quote starts with a survey comment (R-2315) and ends with part of a support ticket (T-4634).
+- **Reworded.** Brightpath Clinics wrote that staff "no longer trust the calendar". The draft has "don't trust the calendar anymore". It means the same, but quotation marks tell the reader those were the exact words.
+
+**Then look at what the script couldn't tell you.** These use real feedback, and they still give the wrong idea:
+
+- **One customer who looks like many.** Meridian Realty did ask for an AI assistant, so the script says `FOUND`. But that comment (R-2291) is in the survey file twice, and no other customer asked for one. The draft says "9 mentions".
+- **Four reports from one customer.** The draft calls the time zone bug "recurring" and "high-frequency". All four reports came from Summit Dental.
+- **One person's guess, used for everyone.** The draft says about 25% of cancellations are never rebooked "across customers". That's a guess from one customer, Pinecrest Vet, about its own clients (T-4710).
 </LookFor>
 
 </AgentLab>
@@ -101,98 +112,148 @@ Run bash check-quotes.sh theo-draft-synthesis.md and include its full output.`}
 
 <Step>
 
-## Four checks for any synthesis
+## How many customers is that?
 
-Run these on every synthesis before it leaves your hands, whether an agent wrote it or a person did.
+The draft put the AI assistant first because it had the most mentions. But a mention is just one time that something came up. A customer who sends in four tickets about a problem gives you four mentions, and it's still one customer.
 
-1. **Quotes are word for word.** Check them mechanically: a script, or the agent searching the source for each one. Anything not found exactly is reworded, merged or invented until proved otherwise.
-2. **Counts are in the right unit.** Accounts, with duplicates removed. Ask for the names behind every number.
-3. **Context survives.** Who said it, and was it in answer to a leading question? A real quote can still mislead if it's the interviewer's idea or one customer's guess.
-4. **You've said what's missing.** What would you expect to hear that you didn't? What does the decision need that the material can't answer?
+Try counting one yourself. This is everything in the lab folder about moved appointments still showing at the old time in Outlook, the calendar many customers use:
+
+- T-4641, a ticket from Northwind Dental
+- T-4660, a ticket from Brightpath Clinics
+- T-4703, a ticket from Northwind Dental
+- R-2281, a survey comment from Brightpath Clinics
+- R-2303, a survey comment from Northwind Dental
+- The interview with Elise at Cobalt Legal
+
+<Check
+  id="u2-1.check-count"
+  objective="u2.research"
+  question="Priya asks how many customers have the Outlook problem. Going by that list, what do you tell her?"
+  options={[
+    "Six, because it came up six times",
+    "Five, because an interview isn't a complaint",
+    "Three: Northwind, Brightpath and Cobalt Legal",
+    "Two, because only two of them sent in a ticket",
+  ]}
+  answer={2}
+  why={{
+    0: "It did come up six times, but Northwind is on the list three times and Brightpath twice. Count each customer once.",
+    1: "Elise described the same problem, so the interview counts. The tickets and comments still include some customers more than once.",
+    3: "Cobalt Legal has the problem too. It told you in an interview, and that counts as much as a ticket.",
+  }}
+  explain="Cross out the repeats and you have three names. Give Priya the names along with the number, so anyone who doubts it can look them up."
+/>
+
+Here's what happens when you count four of the problems in Theo's draft that way. "Self-serve" is the draft's name for letting clients move their own appointments.
 
 <MentionsToAccounts />
 
-<Callout title="A passing check covers the words, not the meaning" kind="warn">
-`check-quotes.sh` proves the words exist in a source. It can't tell you that a comment was duplicated, that the speaker was the interviewer, or that one account is being presented as a trend. The first check is mechanical. The other three need you.
-</Callout>
+The AI assistant goes from first place to last, because all of its real support is one comment from Meridian. Self-serve goes to the top, with six customers. Theo's draft had missed some of them, so its number was too low.
 
-Asking for word-for-word quotes with IDs in the brief makes all four checks faster, because every claim then points somewhere you can look.
+You don't have to do the counting by hand. Ask the agent for **the names of the customers** behind each number. Then you can spot a repeat, or look a few of them up.
 
 </Step>
 
 <Step>
 
+## What were they asked?
+
+Even a real quote can give the wrong idea if you don't know what came before it. Here's what happened when Priya interviewed Tom at Harbor Physio:
+
+> **Priya:** Would an AI assistant that reschedules for you be useful?
+>
+> **Tom:** Sure, I suppose, if it worked. But honestly I'd settle for patients being able to pick a new time from the text.
+
+You could quote "Sure, I suppose, if it worked" and every word would be real. But Tom didn't bring up an assistant. Priya did, and Tom was being polite about it. What Tom asked for was a way for patients to choose a new time themselves.
+
+A question that suggests its own answer, like Priya's, is called a leading question. When someone says yes to one, keep the question next to the answer, so that whoever reads it can see how it came up. And pay more attention to the things people bring up themselves.
+
+Now try a different interview.
+
+<Check
+  id="u2-1.check-leading"
+  objective="u2.research"
+  question="An interviewer asks a salon owner, 'Would a weekly report by email be useful?' The owner says 'I guess so, sure,' then spends ten minutes on how slowly the calendar loads. What should your summary say about the report?"
+  options={[
+    "That the owner wants a weekly report, because they said yes to it",
+    "Nothing, because the owner wasn't very interested in it",
+    "That the owner gave a lukewarm yes when they were asked about it",
+    "That the owner said, 'A weekly report by email would be useful'",
+  ]}
+  answer={2}
+  why={{
+    0: "They agreed that it might be useful, which is easy to do when somebody suggests it. They didn't ask for it.",
+    1: "It helps the team to know the idea was mentioned and didn't get much interest. If you leave it out, somebody may suggest it again.",
+    3: "Those are the interviewer's words. The owner only said 'I guess so, sure.'",
+  }}
+  explain="Say what was asked and what the owner answered. The slow calendar deserves more space in your summary, because the owner brought that up without being asked."
+/>
+
+</Step>
+
+<Step>
+
+## What you can tell Priya
+
+Now you can answer Priya's question. You could send something like this:
+
+> "Please don't use the quotes in Theo's draft yet. Four of the seven aren't the customer's own words. The biggest problem is that clients can't move their own appointments: six customers told us about it. One customer, Meridian Realty, asked for an AI assistant. None of the three people we interviewed did, and Elise at Cobalt Legal said she doesn't need a chatbot."
+
+Tell her what the feedback can't show, too. It comes from 13 customers who sent in a ticket, answered the survey or agreed to an interview. You don't know if everyone else has the same problems, or how much it would be worth to fix them. An agent won't always point that out, so ask it what's missing, as you did in the lab.
+
+Here are two more summaries to try this on.
+
 <Check
   id="u2-1.check-found"
   objective="u2.research"
-  question="In the lab, a script looked for each quote in the source files. It says FOUND for one from a customer called Meridian: 'Would be great to have an AI assistant that handles reschedules for our agents.' What does that tell you?"
+  question="An agent summarizes some feedback about invoices. You search the original files for one of its quotes, 'We'd happily pay more for this,' and find those exact words. What do you know now?"
   options={[
-    "The AI-assistant theme is well supported",
-    "The quote is real and represents what customers want",
-    "Nothing. The script can't be trusted",
-    "The words are in a source, and nothing more than that",
+    "That customers would pay more for better invoices",
+    "That the customer named under the quote really said it",
+    "Nothing, because a search like this can't be trusted",
+    "That the words are in the files, and nothing more yet",
   ]}
   answer={3}
   why={{
-    0: "One real quote from one account doesn't make a theme. Here the same comment was also duplicated in the export.",
-    1: "It's real, and it represents Meridian. Whether it represents 'customers' depends on the count, which is one account.",
-    2: "The script does exactly one job well: it proves the words exist. That's worth having, as long as you know what it doesn't check.",
+    0: "You've found one quote. It might come from a single customer, or it might be about something other than invoices.",
+    1: "Not yet. The words might be the interviewer's, or belong to another customer. Read the lines around them to find out.",
+    2: "The search did its job. You know the agent didn't make those words up.",
   }}
-  explain="A mechanical quote check rules out invented and reworded quotes. Weight, attribution and context are separate questions, and they're where a real quote can still mislead."
+  explain="A search shows that the words weren't made up or changed. To find out who said them, what they were talking about and whether other customers agree, you have to open the file and read around the quote."
 />
 
 <Check
   id="u2-1.check-mentions"
   objective="u2.research"
-  question="A synthesis ranks 'AI assistant: 9 mentions' as the top theme. What do you ask first?"
+  question="A colleague's summary says the top request is a dark color theme for the app, with '12 mentions'. They want to start building it. What do you ask first?"
   options={[
-    "How many different accounts is that?",
-    "Can you make this theme more compelling for leadership?",
-    "Can you add more quotes supporting it?",
-    "Can you rerun it on a frontier-tier (top-strength) model?",
+    "Which customers are those 12 mentions from?",
+    "Can you add a few more quotes about it?",
+    "Can you ask a stronger model to count again?",
+    "Can you make it sound more urgent for the leadership team?",
   ]}
   answer={0}
   why={{
-    1: "Polishing a number you haven't checked makes the mistake more persuasive, not less wrong.",
-    2: "More quotes from the same one or two accounts would make it look stronger without making it truer.",
-    3: "A stronger model counts the same mentions in the same unit. The fix is to ask for the right unit.",
+    1: "More quotes would make it look more convincing, but they could all come from the same person.",
+    2: "A stronger model could count 12 mentions again. You need it to count something different.",
+    3: "You don't know yet whether it's urgent. Find out how many customers want it first.",
   }}
-  explain="Mentions overcount whatever is loudest or duplicated. Asking for distinct accounts by name turns '9 mentions' into a list you can check in seconds. Here, it's one account."
-/>
-
-<Check
-  id="u2-1.check-leading"
-  objective="u2.research"
-  question="In an interview, the PM asked 'Would an AI assistant that reschedules for you be useful?' The customer said 'Sure, I suppose, if it worked,' then asked for a pick-a-time link. How should a synthesis treat this?"
-  options={[
-    "As support for the assistant, because the customer said yes to it",
-    "Leave it out entirely",
-    "As a weak answer to a leading question, reported as such",
-    "Quote it as 'An AI assistant that reschedules for you would be useful'",
-  ]}
-  answer={2}
-  why={{
-    0: "A polite yes to a leading question is about the weakest evidence there is. The unprompted ask in the same answer is stronger.",
-    1: "It's real data. Dropping it hides that the idea was tested and got a shrug, which is useful to know.",
-    3: "Those are the interviewer's words. Putting them in the customer's mouth turns a question into a fake quote.",
-  }}
-  explain="Report what was asked and what was said, and give more weight to what customers raise on their own. A synthesis that keeps the question visible lets readers judge the answer themselves."
+  explain="Twelve mentions could be twelve customers, or one customer who wrote in twelve times. The list of names tells you which, and it takes a moment to read."
 />
 
 </Step>
 
 <Step>
 
-<Callout title="Take this with you" kind="key">
-- Agents are good at the reading and clustering. **Quotes and counts are where they slip.**
-- **Check quotes mechanically.** Anything not found word for word is reworded, merged or invented.
-- **Count accounts, not mentions,** and ask for the names behind every number.
-- A real quote can still mislead: check **who said it, in answer to what,** and **how many** it stands for.
-- Name **what wasn't said.**
+<Callout title="What to remember" kind="key">
+- **Search for every quote** in the original files before you share it. An agent can reword one, join two together or make one up.
+- **Count customers.** Ask for their names, so you can spot the ones that were counted twice.
+- Read **what came before a quote**. Agreeing with an interviewer is different from asking for something.
+- Say **what the feedback can't tell you**, and who you haven't heard from.
 </Callout>
 
-**Start your log.** For the rest of this module, keep a "what AI did / what I fixed" note: one line per task, saying what you had to fix. You'll turn it into part of your agent setup in U2.5. First line: what you caught in Theo's draft.
+**Start a log.** Open a note called "What AI did / what I fixed", and add one line for each job you give an agent in this module. Your first line can be what you caught in Theo's draft. In U2.7 you'll use the log to set up an agent for your own work.
 
-**Try it this week:** run one real synthesis, of tickets, survey comments or call notes, with "word-for-word quotes with IDs" in the brief. Then check three quotes against the source by hand and log what you find.
+**Try it this week:** give an agent some real feedback, like survey comments or notes from customer calls, if your company allows it. Ask for word-for-word quotes and where each one came from. Then look up three of them yourself.
 
 </Step>

@@ -4,9 +4,9 @@ import { PlanMarkup } from "@/components/visuals/u0";
 
 ## Does a plan from April still hold?
 
-In this lesson you'll take an AI plan that was written in April 2026, see what has changed since then, and work out which parts need rewriting. Then you can do the same with your own team's plan.
+Let's take a plan that was written in April 2026 and see how much of it is still true.
 
-Here's the example. You're a product manager, so you decide what your team builds. Your company makes an app that small shops use to run their online orders, and some of those shops are in the EU. In April you wrote a plan to add an AI assistant that answers shoppers' emails, like "Where's my order?" The engineers have been busy with another project, so they'll start building the assistant in January.
+You're a product manager, so you decide what your team builds. Your company makes an app that small shops use to run their online orders, and some of those shops are in the EU. In April you wrote a plan to add an AI assistant that answers shoppers' emails, like "Where's my order?" The engineers have been busy with another project, so they'll start building the assistant in January.
 
 The plan says five things about AI:
 
@@ -75,7 +75,7 @@ There are about forty, and you don't need to read them all. Use the buttons to p
 - **Adoption:** what studies and companies say about how teams use AI.
 - **Rules and risk:** laws, safety decisions, and things that went wrong.
 
-Read the headlines first. The text under each one is more technical, so only read it if the headline affects something you're planning. Two terms come up a lot. A **pull request** is a change to a product's code that somebody has proposed, and it's **merged** when it's accepted. Prices like "$4 / $20 per million tokens" are what you pay for the text the AI reads, then for the text it writes.
+Read the headlines first, and read the text under one only if it affects something you're planning.
 
 Most links go to the company, regulator or study itself. The ones marked **Press report** go to news coverage or another writer's account instead.
 
@@ -129,32 +129,34 @@ Most links go to the company, regulator or study itself. The ones marked **Press
 
 <Step>
 
+## Try it on other plans
+
 <Check
-  id="u0-1.check-named-model"
+  id="u0-1.check-which-line"
   objective="u0.landscape"
-  question="Another team at your company is planning an AI feature for next quarter. Their plan says it 'runs on Vendor X's top model' and doesn't mention a backup. Based on the last six months, what's the main risk in that line?"
+  question="Another team at your company is planning an AI feature for next quarter, and they ask you to look over their plan. Which of these lines would you ask them to change?"
   options={[
-    "The top model will be too slow for the feature",
-    "That model may not be available to them when they need it",
-    "Top models are getting more expensive, so it will break the budget",
-    "None: top models only get better, so the plan only gets safer",
+    "Budget: prices we looked up this week, and a limit on what we can spend each month",
+    "Model: Vendor X's top model, which we'll sign up for in launch week",
+    "Review: two engineers set aside a morning a week to check what the agents write",
+    "Rules: legal reads the plan this month, before we start building",
   ]}
   answer={1}
   why={{
-    0: "It might be slow, but they can find that out by trying it. They can't test their way around a model they aren't able to get.",
-    2: "The newest top models from Anthropic and OpenAI cost less than the ones they released in September. Getting access was the bigger problem.",
-    3: "New models often are better. But this year one top model was suspended soon after launch, and another model was cancelled before customers could use it.",
+    0: "This one is fine. They've used today's prices, and the limit protects them if the feature gets used more than they expect.",
+    2: "This one is fine. If agents write more changes, somebody has to check them, and this team has set aside the time.",
+    3: "This one is fine. If legal finds a problem now, they can still change the plan.",
   }}
-  explain="They can fix this by writing down what the model has to be able to do, and naming a second one that also passes their test. If the first one is withdrawn, the feature can still go ahead."
+  explain="They may not be able to get that model when they need it. This year one top model was suspended soon after launch, and another was cancelled before customers could use it. They can fix the line by signing up now, and by naming a second model that also passes their own test."
 />
 
 <Check
-  id="u0-1.check-switch"
+  id="u0-1.check-new-model"
   objective="u0.sowhat"
-  question="Your email assistant is working well. Then a lab releases a new model that scores much higher than yours on published tests, and an engineer asks whether you should switch. What's the best reply?"
+  question="Your sales team uses an AI model to write a short summary of every customer call, and the summaries are good. Then a lab releases a new model that scores much higher than yours on published tests, and an engineer asks whether you should switch. What's the best reply?"
   options={[
-    "Yes: a gap that wide in the scores will show up in our replies too",
-    "Let's run our own set of real emails on both and decide from that",
+    "Yes: a gap that wide in the scores will show up in our summaries too",
+    "Let's have both of them summarize some of our calls and compare",
     "Let's wait six months until things settle down",
     "Only if the lab offers us a discount",
   ]}
@@ -162,15 +164,15 @@ Most links go to the company, regulator or study itself. The ones marked **Press
   why={{
     0: "It might not. Anthropic said in its own launch post that gaps in these scores have become a less reliable guide to real-world differences.",
     2: "New models came out every few weeks this fall, so there may not be a quiet moment to wait for. A quick test you can repeat is more useful.",
-    3: "Price matters, but first you need to know if its replies are any good. A cheap model that gets orders wrong will cost you customers.",
+    3: "Price matters, but first you need to know if its summaries are any good. A cheap model that gets calls wrong will cost you customers.",
   }}
-  explain="The 8 to 10 emails you saved are the job you need the model to do, so they'll tell you more than a published score about whether switching helps. Module J2, later in the course, shows you how to build a test like this."
+  explain="Your own calls are the job you need the model to do, so 8 or 10 of them will tell you more than a published score about whether switching helps. Module J2, later in the course, shows you how to build a test like this."
 />
 
 <Check
   id="u0-1.check-eu-date"
   objective="u0.sowhat"
-  question="A different product at your company has let EU customers create text and pictures with AI since the spring. From what date does the EU rule about marking AI-made content cover it?"
+  question="A different product at your company has let EU customers create text and pictures with AI since the spring. From what date does the EU rule about marking AI-made content cover it? Look it up in the list above if you're not sure."
   options={["August 2, 2028", "December 2, 2027", "December 2, 2026", "None: the EU delayed all of it"]}
   answer={2}
   why={{

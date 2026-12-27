@@ -2,54 +2,41 @@ import { SplitTheBundle } from "@/components/visuals/p12";
 
 <Step>
 
-## The situation
+## Should Theo's change go in?
 
-You're a product manager (PM) at Larkspur, which makes a scheduling app. Theo, a fellow PM who looks after the usage data, has opened a pull request: a proposed change to the app's code, which an engineer reads before it goes in. Theo isn't an engineer. An AI agent wrote the code. It changes the wording of the booking confirmation and also adds a "remind me 2 hours before" option to the same screen.
+With an AI agent, a product manager (PM) can now change the product's code without waiting for an engineer to do it. In this lesson you'll decide which changes are fine for a PM to make that way, and who needs to check them before customers see them.
 
-Lena, an engineer, comments: "Who asked for this, and who's going to maintain it?" Then she messages you: "I've got four of my own reviews waiting." Theo messages you too: "It's 30 lines of code. It would have sat on the to-do list until March."
+Here's the case we'll work on. You're a PM at Larkspur, a made-up company that sells a scheduling app to clinics. Your team looks after the booking screen, so you decide what changes there, together with Marcus, the engineering manager.
 
-Both of them want you to take their side.
+Theo, another PM, asked an agent to make two changes to your screen. One rewords the message people see after they book. The other adds a new option, "Remind me 2 hours before", which sends a text message to the person's phone. Theo isn't an engineer and didn't write any of the code. Now both changes are waiting in one pull request, which is a proposed code change that somebody has to review before it goes into the app.
+
+Lena, the engineer who would review it, isn't happy: "Who asked for this, and who's going to maintain it? I've got four reviews waiting already." Theo tells you: "It's 30 lines of code. It would have sat on the to-do list until March."
+
+You need to tell them both what happens to this pull request. Other PMs have started using agents too, so whatever you decide should also work for the next one.
 
 <Predict
   id="p1-2.predict-theo"
-  question="What's the most useful thing to settle first?"
+  question="What would you work out first?"
   options={[
     "Whether PMs should be opening pull requests at all",
-    "Which kind of change each part of this is, and what review that kind needs",
+    "What could go wrong with each of the two changes, and who should check it",
     "Whether the code is any good",
     "Whether Theo's agent was using the strongest model available",
   ]}
-  explain="A yes-or-no rule about PMs will be wrong half the time. The wording change and the new reminder option carry very different risks, and they happen to be in the same pull request. Sorting by risk gives Theo and Lena something to agree on before they argue about the code."
+  explain="Start with what could go wrong, because the answer is different for each change. If the new wording is confusing, you can put the old wording back. If the reminder has a bug, people get texts at the wrong time, and you can't take those back. One rule for everything PMs make would be too strict for the first or too loose for the second."
 />
 
 </Step>
 
 <Step>
 
-## Both of them are right
+## Theo and Lena both have a point
 
-<Compare title="Two fair positions">
-<Side label="Theo">
+Theo is right that small problems wait a long time when engineers have bigger ones to fix, and customers run into them every day in the meantime. A working version also shows an engineer exactly what Theo has in mind, which is hard to do in a written request.
 
-- Small fixes that nobody prioritizes add up, and customers see them.
-- A working change is a clearer request than a paragraph in a ticket.
-- Waiting until March for 30 lines is waste.
-- Building it taught him how the booking screen behaves.
+Lena is right that the work isn't over when the agent finishes. An engineer has to read the change. If it breaks at night, an engineer gets woken up to fix it. And being 30 lines long doesn't make it safe, because one line can be enough to text the wrong person.
 
-</Side>
-<Side label="Lena">
-
-- Every change needs a reader, and her queue is already long.
-- If it breaks at night, an engineer gets the alert.
-- "30 lines" says little about what those lines touch.
-- Unplanned features pile up into a product nobody designed.
-
-</Side>
-</Compare>
-
-Lena's first point has numbers behind it. In a [December 2026 working paper](https://fion.ac/jellyfish.pdf) covering several hundred firms, Chen and Stratton found that after AI agents arrived, pull requests opened per worker rose 35.7% and the time from review submission to merge (the change going into the product's code) rose 56.1%. Generated code is cheap to write and costs the same attention to read. When you let PMs ship, you're spending someone's review hours, and you should say whose.
-
-Theo has support too. Marty Cagan, a well-known product author, [argues](https://www.svpg.com/ai-and-the-future-of-the-product-role/) there is now less need for product managers on feature teams, and that discovery is defined much more by product sense and judgement. (That's an opinion from a firm that sells product coaching.) Neither source says PMs should or shouldn't merge code. That's your call to make with Marcus, the engineering manager.
+There's some evidence that reviews are taking longer. Chen and Stratton studied several hundred companies that adopted AI agents. In [their December 2026 paper](https://fion.ac/jellyfish.pdf), each person opened 35.7% more pull requests afterwards, and it took 56.1% longer for a change to get from review into the product. The paper is early and hasn't been reviewed by other researchers. It also isn't about PMs in particular, so it can't tell you whether Theo should be doing this. But it's a good reason to ask Lena how much reviewing she has time for.
 
 </Step>
 
@@ -57,21 +44,18 @@ Theo has support too. Marty Cagan, a well-known product author, [argues](https:/
 
 ## Sort changes by what a mistake would cost
 
-Before the next pull request, agree on a few <Term id="review-lanes">lanes</Term>: kinds of change, each with its own level of review. Pick the lane by asking what happens if the change is wrong. (A "flag" in the table is a switch that turns a feature off without releasing new code.)
+You don't want to have this argument again for every pull request. So agree with Marcus on a few kinds of change, and decide once how each kind gets checked. These are called <Term id="review-lanes">review lanes</Term>. To choose a lane, ask what happens if the change turns out to be wrong.
 
-| Lane | Examples | Review it needs | Who owns it afterwards |
-|---|---|---|---|
-| **1. Copy and config** | Wording, a help link, a default label | One engineer reads exactly what changed. Automated checks pass. Whoever owns the words confirms them | The team that owns the screen |
-| **2. Small reversible UI, behind a flag** | A layout tweak, a new filter, an empty-state hint | Engineer review plus someone trying it in the running app. A named flag and a way to turn it off | A named engineer accepts it at review. The PM owns the decision to keep or remove the flag |
-| **3. Data, money, permissions, integrations** | Billing rules, database changes, who can see what, calendar sync, outbound messages | Not a PM's change to ship. Write the problem and, if useful, a prototype. An engineer builds or rebuilds it | Engineering, from the start |
+- **Lane 1: words and simple settings.** This could be a help link or the wording of a button. If it's wrong, people are confused until you change it back. One engineer reads what changed, and a PM can ship it.
+- **Lane 2: small changes to a screen that you can switch off.** This could be a new filter or a different layout. If it's wrong, people get stuck until you switch it off. An engineer reviews the code, and somebody also tries it in the running app. It goes in behind a **flag**, which is a switch that turns a feature off without releasing new code. A PM can ship this too.
+- **Lane 3: anything you can't easily undo.** That means money, customer data, who's allowed to see what, connections to other systems, and messages sent to customers. If it's wrong, somebody has been charged, or has seen something private, and switching it off doesn't fix that. A PM describes the problem, and can attach a prototype to show the idea. An engineer builds the real thing.
 
-Three rules make the lanes work:
+Two rules help when a change doesn't fit neatly:
 
-- **The riskiest part sets the lane.** A wording change bundled with a reminder that sends messages is a lane 3 pull request.
-- **If you can't tell, it goes up a lane.** The person asking to move it down has to say why.
-- **A reviewer has to agree in advance.** Agree a weekly budget, for example two lane 1 or 2 changes from PMs, and a named engineer. Without it, PM changes jump or clog the queue.
+- **The riskiest part decides the lane.** If a pull request has a lane 1 change and a lane 3 change in it, all of it is lane 3.
+- **If you aren't sure, choose the stricter lane.** An engineer can always move it down.
 
-So Theo should split his. The reminder sends messages to people's phones, which makes it lane 3: he writes up the problem and attaches his working version.
+Now you can answer Theo. The new wording is lane 1. The reminder sends messages to customers, so it's lane 3. Together they're all lane 3, and the wording would have to wait for no good reason. So ask Theo to split the pull request in two. Lena can read the wording today, and Theo can write up why people want a reminder and attach the agent's version as an example.
 
 <SplitTheBundle />
 
@@ -79,13 +63,73 @@ So Theo should split his. The reminder sends messages to people's phones, which 
 
 <Step>
 
-## Why "it's small" isn't a lane
+## Sort five more changes
 
-Agents make changes that look tidy and reach further than they seem. A line count won't tell you that billing depends on the setting you just changed, or that the agent added a "helpful" script with a password saved inside it.
+Word gets around, and other PMs send you five more changes their agents have made. For each one, choose a lane and write down what would happen if it were wrong. If there's more than one change in it, decide whether to split it.
 
-One real case: [Together AI reported](https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026) that an AI coding agent put a credential (a key to its systems) in a public code repository. An outsider used it to download stored samples of customers' prompts before the change was undone. The fixes included credentials that expire quickly and open very little, and checking all pull requests for credentials.
+1. Fix a spelling mistake on the sign-up page.
+2. Add a filter that shows only today's appointments.
+3. Let receptionists see the notes that doctors write about patients.
+4. Move the "New booking" button to the top of the screen, and change the button's color.
+5. Correct a broken link on the billing page, and raise the late-cancellation fee from $20 to $25.
 
-Treat this as a risk of agent-written changes from anyone. Lanes decide who reads a change. Some protections shouldn't depend on any reader: automatic <Term id="secrets">secret</Term> scanning on every pull request, and credentials for agents that expire and can do very little (<Term id="least-privilege">least privilege</Term>). Ask Marcus whether you have both before you open a lane to anyone new.
+</Step>
+
+<Step>
+
+## How I'd sort them
+
+1. **Lane 1.** The worst case is another spelling mistake.
+2. **Lane 2.** If the filter hides an appointment by mistake, a patient could be missed, so somebody should try it with real-looking data. You can switch it off if it goes wrong.
+3. **Lane 3.** It might be a tiny change, but it decides who can see private information. Once somebody has read it, you can't undo that.
+4. **Lane 2, with no need to split.** Both parts change how the screen looks, and one flag can switch them both off.
+5. **Split it.** The link is lane 1. The fee is lane 3, because it changes what people get charged. The billing page isn't risky in itself. What matters is what each change does there.
+
+If you chose a stricter lane than I did, that's fine. If you chose a looser one, look again at what couldn't be undone.
+
+</Step>
+
+<Step>
+
+## Agree who does the work
+
+Sorting tells you what kind of review a change needs. It doesn't tell you whether anybody has time to do it, or who fixes the change if it breaks next month. That was Lena's question: who's going to maintain it?
+
+So before a PM's change goes in, settle two more things with the engineers:
+
+- **Who looks after it.** Name an engineer who has agreed to fix it if it breaks. The PM still decides whether the feature is worth keeping.
+- **How many they'll review.** Pick a number for the week, such as two changes from PMs. If a third turns up, it waits, or you agree which of the engineer's other jobs waits instead.
+
+Try it with the appointments filter from the last step. It's in lane 2, and the PM who made it, Priya, wants to ask Lena to review it.
+
+<Predict
+  id="p1-2.predict-ask"
+  question="Which message gives Lena what she needs to say yes or no?"
+  options={[
+    "“Could you check this filter today? It's tiny, and my agent has already tested it.”",
+    "“Here's a filter for today's appointments. If anything breaks, just message me and I'll fix it.”",
+    "“Here's a filter, with a flag to switch it off. Do you have time to review it, and would you look after it?”",
+    "“Marcus says PMs can open pull requests now, so I've added you as the reviewer.”",
+  ]}
+  explain="The third message says how to switch the filter off, and asks Lena for both of the things she'd be taking on: the review, and fixing it later. She can still say no. In the second, Priya promises to fix a problem in code that an agent wrote and that Priya may not understand. The first and last don't mention what happens after the review."
+/>
+
+</Step>
+
+<Step>
+
+## Some mistakes need an automatic check
+
+A reviewer can miss things, and there's one mistake you don't want to leave to a tired person at the end of the day. An agent can put a password or an access key into the code, where other people can find it.
+
+This happened at Together AI, a company that runs AI models for other businesses. [It reported](https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026) that an AI coding agent put an access key into code that anyone could see. An outsider used the key to download stored samples of what customers had typed, before the company took the change back out.
+
+Afterwards the company said it would check every pull request for keys, and use keys that expire quickly or only open a small part of its systems. You can ask Marcus whether Larkspur does the same:
+
+- **Does something scan every pull request for passwords and keys?** Engineers call these <Term id="secrets">secrets</Term>.
+- **Can our agents only reach what they need for the job?** This is called <Term id="least-privilege">least privilege</Term>. If a key does get out, it can't open very much.
+
+Get a yes to both before you invite more PMs to do this. The same goes for agents that engineers use, since they can make the same mistake.
 
 </Step>
 
@@ -94,71 +138,71 @@ Treat this as a risk of agent-written changes from anyone. Lanes decide who read
 <Check
   id="p1-2.check-lane"
   objective="p1.build"
-  question="A PM's agent changes the text of a cancellation email and also the number of hours' notice the system requires before it charges a fee. Which lane?"
+  question="A PM's agent rewrites the email people get when they cancel. In the same pull request, it changes how many hours' notice they must give to avoid a fee. Which lane is it?"
   options={[
-    "Lane 1. Both are one-line edits to text and config",
+    "Lane 1. Both are one-line edits to words and settings",
     "Lane 2, as long as it's behind a flag",
-    "Lane 1 for the pull request, with a note to Finance about the fee",
-    "Lane 3. The notice period changes who gets charged",
+    "Lane 1, with a note to Finance about the fee",
+    "Lane 3, unless you split the email from the fee",
   ]}
   answer={3}
   why={{
-    0: "The notice period lives in config, but changing it changes money. Where a value is stored doesn't decide its risk.",
-    1: "A flag helps you turn it off. It doesn't refund the people charged while it was on.",
-    2: "Telling Finance is good, and the change still needs an engineer to build and own it.",
+    0: "The number of hours is a setting, but changing it changes who has to pay. Look at what the setting does.",
+    1: "You could switch it off, but the people who were charged by mistake would still have been charged.",
+    2: "It's good to tell Finance. An engineer still needs to build and look after the fee change.",
   }}
-  explain="Lanes follow the cost of a miss. A fee rule touches money and customer promises, so the whole bundle goes to lane 3 unless it's split."
+  explain="The new notice period decides who gets charged, so it's lane 3, and the riskiest part decides the lane for the whole pull request. If you split it, the email can go through lane 1 on its own."
 />
 
 <Check
   id="p1-2.check-owner"
   objective="p1.build"
-  question="A lane 2 change Theo built breaks on a Saturday, three weeks after release. What should have been true before it merged?"
+  question="Theo's agent built a new layout for the calendar, and it went in as a lane 2 change. Three weeks later, on a Saturday, it breaks. What should have been agreed before it went in?"
   options={[
-    "Theo had agreed to be on call for anything he built",
-    "A named engineer had accepted it, behind an off switch",
-    "The agent that wrote it had left detailed comments in the code",
-    "Two PMs had approved it",
+    "That Theo would be on call for anything the agent built",
+    "That a named engineer would look after it, with a flag to switch it off",
+    "That the agent would leave detailed comments in the code to explain it",
+    "That two PMs would approve it",
   ]}
   answer={1}
   why={{
-    0: "Theo can own the product decision. If he can't debug it on a Saturday, a promise to fix it isn't ownership.",
-    2: "Comments help the next reader, and someone still has to be that reader.",
-    3: "PM approval says the behavior is wanted. It says nothing about who keeps it running.",
+    0: "Theo can decide whether the layout is worth keeping. But Theo can't fix the code, so being on call wouldn't help customers on a Saturday.",
+    2: "Comments help whoever fixes it. You still need somebody who has agreed to do that.",
+    3: "Two PMs can agree that customers want it. They can't get it working again.",
   }}
-  explain="Decide ownership at review time. Someone who can act has accepted the code, and there's a way to switch it off without a deploy in a hurry."
+  explain="With a flag, somebody can switch the new layout off on Saturday and customers can carry on. Then the engineer who agreed to look after it can fix it."
 />
 
 <Check
   id="p1-2.check-load"
   objective="p1.build"
-  question="PMs open ten small pull requests in a week, all in lane 1. Lena's own reviews slip. What's the fix?"
+  question="PMs open ten pull requests in one week. All of them are lane 1. Lena reviews them, and falls behind on the reviews her own team needs. What would you change?"
   options={[
-    "Let PMs merge lane 1 changes without a review",
-    "Ask Lena to review faster",
-    "Agree a weekly limit on PM changes with Marcus",
-    "Ban PM pull requests until Lena's reviews catch up",
+    "Let PMs put lane 1 changes in without a review",
+    "Ask Lena to spend less time on each review",
+    "Agree with Marcus how many PM changes she reviews each week",
+    "Stop PMs opening pull requests until Lena has caught up",
   ]}
   answer={2}
   why={{
-    0: "Some of those changes will be wrong, and then nobody has seen them. Low risk is a reason for quick review, and one reader is already quick.",
-    1: "Faster review of more changes means shallower review, including of the risky ones.",
-    3: "That throws away useful small fixes to solve a capacity problem a budget can handle.",
+    0: "Some of the ten will have mistakes in them, and nobody would have looked. A lane 1 review is already a quick one.",
+    1: "Then she'd read the risky changes less carefully too.",
+    3: "You'd lose the useful fixes as well, and the same thing would happen again when PMs start back up.",
   }}
-  explain="Review time is a shared, limited thing. Ten cheap changes can still be expensive. A budget makes the trade visible, so PM fixes compete openly with engineering work."
+  explain="Each change is small, but ten of them still take up a good part of Lena's week. With a limit, PMs have to choose the ones that matter most, and Lena knows what to expect."
 />
 
 </Step>
 
 <Step>
 
-<Callout title="Take this with you" kind="key">
-- Sort changes by **cost of a miss**: copy and config, reversible UI behind a flag, then data, money, permissions and integrations.
-- **The riskiest part sets the lane.** Split bundles.
-- Name the **owner afterwards** before the merge.
-- Generated code adds **review load to someone**. Agree the budget with them first.
+<Callout title="What to remember" kind="key">
+- Sort a change by **what a mistake would cost**. A PM can ship words, and small screen changes that can be switched off. Engineers build anything you can't undo.
+- **The riskiest part decides the lane**, so split a pull request that mixes safe and risky changes.
+- Before it goes in, name **the engineer who'll look after it**.
+- Agree **how many changes engineers will review** each week.
 </Callout>
 
-**Try it this week:** take the last three changes a non-engineer asked for on your team. Put each in a lane, check it with an engineer, and note where you disagreed.
+**Try it this week:** find the last three small changes that somebody outside engineering asked for on your team. Choose a lane for each, then ask an engineer to do the same without seeing your answers. Talk about any where you disagree.
 
 </Step>

@@ -9,12 +9,12 @@ const START: LineId[] = ["vague"];
 
 function message(on: ReadonlySet<LineId>) {
   const { missed, barged } = score(on);
-  if (on.size === 0) return "With no description, the agent has nothing to go on.";
-  if (!missed && !barged) return "You did it. It turns up for all three digest requests and stays out of everything else.";
-  if (on.has("loud")) return `Shouting works too well. It now barges in on ${barged} request${barged === 1 ? "" : "s"} that ${barged === 1 ? "has" : "have"} nothing to do with the digest.`;
-  if (missed && barged) return `It misses ${missed} and barges in on ${barged}. Say what it does, in words people really use.`;
-  if (missed) return `It misses ${missed} of the 3 digest requests. Which words in them aren't in your description?`;
-  return `It catches every digest request, and barges in on ${barged} other${barged === 1 ? "" : "s"}. What could you rule out?`;
+  if (on.size === 0) return "Without a description, the agent can't tell when to use the skill.";
+  if (!missed && !barged) return "You did it. The agent opens the skill for all three follow-up requests, and leaves it closed for the others.";
+  if (on.has("loud")) return `“ALWAYS” makes the agent open the skill for ${barged} request${barged === 1 ? " that isn't" : "s that aren't"} for a follow-up note.`;
+  if (missed && barged) return `The agent misses ${missed === 3 ? "all 3" : `${missed} of the 3`} follow-up requests, and opens the skill by mistake for ${barged} other${barged === 1 ? "" : "s"}. Say more exactly what the skill does.`;
+  if (missed) return `The agent misses ${missed === 3 ? "all 3" : `${missed} of the 3`} follow-up requests. Which words in ${missed === 1 ? "it" : "them"} aren't in your description?`;
+  return `The agent opens the skill for every follow-up request, but also for ${barged} other${barged === 1 ? "" : "s"}. What could you say the skill isn't for?`;
 }
 
 export function TriggerToy() {
@@ -28,16 +28,16 @@ export function TriggerToy() {
     });
   return (
     <Toy
-      title="When does it wake up?"
+      title="When does the agent open the skill?"
       goal={
         <>
-          This skill writes a weekly digest of customer feedback. The agent decides whether to open it from its description alone. <b>Choose the lines that make it turn up for the three digest requests, and for nothing else.</b>
+          This skill writes the follow-up note after a meeting. <b>Choose the lines for its description, so that the agent opens it for the three follow-up requests and leaves it closed for the other three.</b>
         </>
       }
       note="Simplified. A real agent goes by meaning as well as words, and its choice can vary from run to run."
     >
       <fieldset>
-        <legend className="toy-seg-l">The description</legend>
+        <legend className="toy-seg-l">Lines in the description</legend>
         {LINES.map((l) => (
           <label key={l.id} className="toy-tick">
             <input type="checkbox" checked={on.has(l.id)} onChange={() => flip(l.id)} />
@@ -49,7 +49,7 @@ export function TriggerToy() {
       <div className="toy-asks">
         {[true, false].map((want) => (
           <div key={String(want)} className="toy-col">
-            <h4>{want ? "Should wake it" : "Should leave it asleep"}</h4>
+            <h4>{want ? "Should open the skill" : "Should leave it closed"}</h4>
             <ul className="toy-cal">
               {ASKS.filter((a) => a.want === want).map((a) => {
                 const awake = up.has(a.id);
@@ -58,7 +58,7 @@ export function TriggerToy() {
                   <li key={a.id} className={ok ? "" : "is-bad"}>
                     {ok ? <CircleCheck aria-hidden /> : <CircleX aria-hidden />}
                     <span>
-                      “{a.text}” <b>{awake ? (ok ? "Used the skill" : "Barged in") : ok ? "Left alone" : "Missed"}</b>
+                      “{a.text}” <b>{awake ? (ok ? "Opened it" : "Opened by mistake") : ok ? "Left closed" : "Missed"}</b>
                     </span>
                   </li>
                 );

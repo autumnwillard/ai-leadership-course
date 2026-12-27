@@ -147,22 +147,22 @@ Rows B to E still add up to five hours. You have to explain what you want, and t
 />
 
 <Check
-  id="p1-1.check-evidence"
+  id="p1-1.check-hand-over"
   objective="p1.shift"
-  question="Gwen has seen the Chen and Stratton paper and asks if it proves that AI doesn't help the business. What do you say?"
+  question="Next month you'll be looking after a second product as well, so you need some hours back. Each of these takes you two hours a week. Which one would you hand over to an agent first?"
   options={[
-    "Yes. Review time went up 56.1%, so outcomes must suffer",
-    "No. It shows AI makes teams 35.7% more productive",
-    "It can't say either way, because it didn't measure them",
-    "It's worthless because it hasn't been peer reviewed",
+    "Phoning customers who have just cancelled, to ask them why",
+    "Listing every request that came up in last week's recorded calls",
+    "Choosing which two requests the engineers work on next",
+    "Trying out finished features and deciding if they're ready",
   ]}
-  answer={2}
+  answer={1}
   why={{
-    0: "Slower reviews are a real problem, but the paper didn't look at what that did to the business.",
-    1: "35.7% is how many more code changes people proposed. That doesn't mean they got 35.7% more done.",
-    3: "An early paper can still be useful. Just say that it's early when you mention it.",
+    0: "This is how you find out what's going wrong, and people tell you more when you can ask the next question yourself.",
+    2: "An agent can lay out the options, but choosing is your job. A bad choice costs the team weeks of work.",
+    3: "You know what your customers expect, so you'll notice problems that somebody else would miss.",
   }}
-  explain="The paper counted code changes, finished tasks and waiting time. It didn't look at sales or customers, so it can't answer Gwen's question. Your own numbers might."
+  explain="It's a first read through a lot of material, which AI does quickly, and you can check it by listening to a few of the calls. Leave yourself some time for that. The other three depend on you knowing the product and the customers."
 />
 
 </Step>

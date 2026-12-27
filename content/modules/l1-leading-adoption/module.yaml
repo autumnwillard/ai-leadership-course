@@ -21,10 +21,15 @@ lessons:
     summary: "Peer effects, why mandates fail, pilot → champions → visible wins → norms."
     minutes: 15
   - slug: 02-where-it-gets-stuck
-    title: "Where it gets stuck next"
-    summary: "Sharing, setup, environments, review, tests: what companies hit as they gave agents more work, and what they changed → find your team's stuck step."
+    title: "Find the step that's holding your team up"
+    summary: "See why faster drafts don't always reach customers sooner, look at what four companies changed, and find where your own team's work waits."
     minutes: 15
     objectives: [l1.unblock]
+    goals:
+      - text: "Choose a fix that gets work to customers sooner without letting serious mistakes through."
+        practice: "Would more agents get work to customers sooner?"
+      - text: "Find the step that's holding your team up, from the dates on one real piece of work."
+        practice: "Find where your own work waits"
   - slug: 03-show-your-session
     title: "Show your session"
     summary: "Upskilling by reviewing real agent sessions together, not with slide decks."

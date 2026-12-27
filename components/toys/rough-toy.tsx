@@ -14,10 +14,10 @@ const ABOUT: Record<Said["about"], string> = {
 };
 
 function message(r: Rough, n: number) {
-  if (n === 3) return "All three are talking about your question. The only finished thing on the screen is the part you're testing.";
-  if (r.words === "vague") return `${n} of 3. Nobody can react to a warning that isn't there yet.`;
-  if (r.rest === "finished") return `${n} of 3. It looks finished, so people are polite about it, or talk about the colors.`;
-  return `${n} of 3. They can't tell what they're looking at.`;
+  if (n === 3) return "All three are talking about the warning, so now you can find out if it's clear. It's the only part of the page that looks finished.";
+  if (r.words === "vague") return `${n} of 3. The page doesn't say that the office has to approve anything, so nobody can tell you if that's clear.`;
+  if (r.rest === "finished") return `${n} of 3. The page looks finished, so people comment on its looks or think they can start using it.`;
+  return `${n} of 3. Without a label, somebody thinks this plain page is the real one.`;
 }
 
 /** P3.1: make a prototype rough in the right places, and watch what testers talk about. */
@@ -30,7 +30,7 @@ export function RoughToy() {
       title="How rough should it be?"
       goal={
         <>
-          You&apos;re testing one thing: do clients understand that a late move needs the office&apos;s approval? The agent&apos;s first version is below. <b>Change it until all three testers talk about the warning.</b>
+          You want to know if clients understand that a change less than 24 hours ahead needs the office&apos;s approval. This is the agent&apos;s first version, with what three testers said about it. <b>Change it until all three talk about the warning.</b>
         </>
       }
       note="The testers and their comments are made up."

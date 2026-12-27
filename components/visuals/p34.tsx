@@ -14,8 +14,8 @@ export function OnePath() {
     { x: 282, icon: "check", name: "Moved", a: "One session or", b: "the whole series?" },
   ] as const;
   return (
-    <HoloFigure title="A prototype lights one path. Writing covers the turnings." caption="No screen shows how fast it must load or who may see whose appointments, either. Write those down too.">
-      <svg viewBox="0 0 340 268" style={cap(30)} role="img" aria-label="A lit path runs from Pick a visit to New time to Moved. This is what the prototype shows. A dashed turning leads off each stop to an unanswered question: is this the third move of this booking, did someone just take that time, and does one session move or the whole series? These have to be written down.">
+    <HoloFigure title="What the prototype shows, and what you still have to write" caption="Some things don’t show on any screen, such as how fast the page must load and who may see whose appointments. Write those down too.">
+      <svg viewBox="0 0 340 268" style={cap(30)} role="img" aria-label="The prototype shows three steps in a row: Pick a visit, New time, Moved. A dashed line leads from each step to a question it doesn't answer: is this the third move of this booking, did someone just take that time, and does one session move or the whole series? Written rules answer these.">
         <text className="hz-t is-k" x="170" y="18" textAnchor="middle">The prototype shows this</text>
         <path d="M86 64H142M198 64H254" stroke="var(--cyan)" strokeWidth="9" opacity="0.16" />
         <path className="hz-l" d="M86 64H142M198 64H254" />
@@ -44,8 +44,8 @@ export function OnePath() {
 /** P3.2: two appointments, both "tomorrow", either side of the 24-hour line. */
 export function DayLine() {
   return (
-    <HoloFigure title="Both are “tomorrow”. Only one moves on its own.">
-      <svg viewBox="0 0 340 330" style={cap(28)} role="img" aria-label="A timeline. Now is Tuesday 14:00. The knee assessment, Wednesday 11:30, is 21.5 hours away, so the office decides. The 24-hour line falls at Wednesday 14:00. The massage, Wednesday 16:00, is 26 hours away, so it moves at once.">
+    <HoloFigure title="Both are tomorrow, but only one needs approval">
+      <svg viewBox="0 0 340 330" style={cap(28)} role="img" aria-label="A timeline. Now is Tuesday 14:00. The knee assessment, Wednesday 11:30, is 21.5 hours away, so the office has to approve a change. The 24-hour line falls at Wednesday 14:00. The massage, Wednesday 16:00, is 26 hours away, so it moves straight away.">
         <rect x="88" y="84" width="252" height="132" fill="var(--amber)" opacity="0.07" />
         <rect x="88" y="216" width="252" height="100" fill="var(--teal)" opacity="0.09" />
         <path className="hz-q" d="M88 24V48M88 66V316" />
@@ -57,7 +57,7 @@ export function DayLine() {
           <text className="hz-t is-q" x="76" y="147" textAnchor="end">Wed 11:30</text>
           <circle cx="88" cy="142" r="8" className="hz-b hz-g" />
           <text className="hz-t is-k" x="106" y="137">Knee assessment</text>
-          <text className="hz-t" x="106" y="157">21.5 hours: ask the office</text>
+          <text className="hz-t" x="106" y="157">21.5 hours: needs approval</text>
         </g>
         <path d="M80 216H340" stroke="var(--cyan)" strokeWidth="9" opacity="0.18" />
         <path className="hz-l" d="M80 216H340" />
@@ -67,7 +67,7 @@ export function DayLine() {
           <text className="hz-t is-q" x="76" y="277" textAnchor="end">Wed 16:00</text>
           <circle cx="88" cy="272" r="8" fill="var(--teal)" className="hz-g" />
           <text className="hz-t is-k" x="106" y="267">Massage</text>
-          <text className="hz-t" x="106" y="287">26 hours: moves at once</text>
+          <text className="hz-t" x="106" y="287">26 hours: moves straight away</text>
         </g>
       </svg>
     </HoloFigure>
@@ -86,7 +86,7 @@ export function TestScale() {
     );
   };
   return (
-    <HoloFigure title="A colleague's mistake weighs more than their success">
+    <HoloFigure title="A colleague's mistake tells you more than their success">
       <svg viewBox="0 0 340 196" style={cap(28)} aria-hidden="true">
         <Projector cx={170} cy={172} rx={74} beam={50} />
         <path className="hz-l hz-g" data-tone="azure" d="M170 110l-20 58h40z" />
@@ -104,11 +104,11 @@ export function TestScale() {
       <div className="hz-p34-pair">
         <p data-tone="red">
           <b>They got it wrong</b>
-          You&apos;ve found a real problem. An easier audience than your users still missed it.
+          You&apos;ve found a real problem. If someone paying close attention missed it, clients in a hurry probably will too.
         </p>
         <p data-tone="teal">
           <b>They got it right</b>
-          The flow isn&apos;t obviously broken. That&apos;s about all you&apos;ve learned.
+          The page isn&apos;t obviously confusing. Clients could still get it wrong, so don&apos;t count on more than that.
         </p>
       </div>
     </HoloFigure>
@@ -118,13 +118,13 @@ export function TestScale() {
 /** P3.3: the way a prototype gets out, and the way it should. */
 export function EscapeRoute() {
   const steps: { label: string; text: ReactNode }[] = [
-    { label: "A throwaway page", text: "You made it to test one question. It has sample data and nothing behind it." },
-    { label: "It gets over the wall", text: "Someone shows it to a customer because it answers a real need. Nothing on it says what it is, so the customer takes it for a product." },
-    { label: "Rules close that route", text: "Every screen is labeled, the team knows who may show it and what they say, and it's deleted on a set date." },
-    { label: "And there's a proper gate", text: "To become a product it needs all four of these, before real users touch it." },
+    { label: "You make a rough page", text: "It’s only meant to test one question. The data is made up, and nothing you do on it is saved." },
+    { label: "A customer sees it", text: "Somebody shows it to a customer who needs something like it. Nothing on the page says it’s a test, so the customer thinks it’s a product." },
+    { label: "A few rules make that less likely", text: "Every screen says it’s a prototype. The team knows who may show it to customers and what to say first. And it gets deleted on a set date." },
+    { label: "If you want customers to use it", text: "Then it has to become a real product first, and for that it needs all four of these." },
   ];
   return (
-    <HoloSteps title="Close the shortcut, and build a gate" steps={steps}>
+    <HoloSteps title="How a prototype reaches customers" steps={steps}>
       <svg viewBox="0 0 340 230" style={cap(30)} role="img" aria-label="A prototype on the left and customers on the right, with a wall between them. One route goes over the top of the wall. The other goes through a gate in it.">
         <Projector cx={66} cy={186} rx={52} beam={60} />
         <Projector cx={278} cy={186} rx={52} beam={60} />
@@ -175,26 +175,26 @@ export function EscapeRoute() {
   );
 }
 
-/** P4.1: rows hold rules in place. A line with no row is left to the agent. */
+/** P4.1: each rule next to the example that tests it. A rule with no example is left to the agent. */
 export function PinnedLines() {
   const rows = [
-    { rule: "24 hours or more: the client moves it", row: "Asks Tuesday 09:00, for Wednesday 09:00", out: "allow" },
-    { rule: "Less than 24 hours: the office decides", row: "Asks Tuesday 17:00, for Wednesday 09:00", out: "needs approval" },
+    { rule: "With 24 hours or more, the client can move it", row: "Client asks Tuesday 09:00 to move a Wednesday 09:00 appointment", out: "allow" },
+    { rule: "With less than 24 hours, the office decides", row: "Client asks Tuesday 17:00 to move a Wednesday 09:00 appointment", out: "needs approval" },
   ];
   return (
-    <HoloFigure title="A rule with no row is left to the agent">
+    <HoloFigure title="If a rule has no example, no test can catch a wrong guess">
       <ul className="hz-p34-pins">
         {rows.map((r) => (
           <li key={r.rule} data-tone="teal">
             <div className="hz-card"><small>Your rule</small>{r.rule}</div>
             <span className="hz-p34-pin" aria-hidden="true"><i>✓</i></span>
-            <div className="hz-card"><small>The row that tests it</small><span>{r.row}: <b>{r.out}</b></span></div>
+            <div className="hz-card"><small>The example that tests it</small><span>{r.row}: <b>{r.out}</b></span></div>
           </li>
         ))}
         <li className="is-gap" data-tone="amber">
           <div className="hz-card"><small>Your rule</small>Handle recurring appointments sensibly</div>
           <span className="hz-p34-pin" aria-hidden="true"><i>?</i></span>
-          <div className="hz-card"><small>No row, so the agent guesses</small><span>One session moves, or <b>the whole series does</b>. Every check still passes.</span></div>
+          <div className="hz-card"><small>No example, so the agent chooses</small><span>It might move one session, or <b>the whole series</b>. Your tests pass either way.</span></div>
         </li>
       </ul>
     </HoloFigure>

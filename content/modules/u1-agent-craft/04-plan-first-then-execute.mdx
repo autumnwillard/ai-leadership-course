@@ -4,9 +4,7 @@ import { CatchItEarly, RewindReach } from "@/components/visuals/u1";
 
 ## A job where one mistake spreads
 
-In this lesson you'll ask an <Term id="agent">agent</Term> for a plan before it starts work, fix what's wrong with the plan, and then let it carry on one step at a time. You'll also practice undoing a step.
-
-Here's the job. You work on the product team at Larkspur, a made-up company that sells a scheduling app. Seven of its customers reported the same bug: their Outlook calendars kept disconnecting from Larkspur, so they had to reconnect them by hand every week. The engineers have now released a fix, and Marcus, the engineering manager, asks you to tell everyone. He needs four things from you:
+Here's a job you might give an <Term id="agent">agent</Term>. You work on the product team at Larkspur, a made-up company that sells a scheduling app. Seven of its customers reported the same bug: their Outlook calendars kept disconnecting from Larkspur, so they had to reconnect them by hand every week. The engineers have now released a fix, and Marcus, the engineering manager, asks you to tell everyone. He needs four things from you:
 
 - an email to each customer who had the problem
 - an update to the public help article about it
@@ -15,7 +13,7 @@ Here's the job. You work on the product team at Larkspur, a made-up company that
 
 But the fix doesn't work for all seven yet. Two of them run Exchange 2016, an older Outlook server that needs a separate fix. If your email says "it's fixed", those two will stop reconnecting every week, and their calendars will quietly disconnect again.
 
-You're going to give the writing to an agent. The details about Exchange 2016 are in the files it will read, but it could still miss them and assume the fix works for everyone. So you need a way to find that out before the emails go to customers.
+You're going to give the agent all the writing. The details about Exchange 2016 are in the files it will read, but it could still miss them and assume the fix works for everyone. So you need a way to find that out before the emails go to customers.
 
 <Predict
   id="u1-4.predict-cheapest"
@@ -166,10 +164,12 @@ Lauren Tan, who runs large numbers of coding agents, said on a [November 2026 po
 
 <Step>
 
+## Try it on other jobs
+
 <Check
-  id="u1-4.check-plan-review"
+  id="u1-4.check-articles"
   objective="u1.plan"
-  question="You ask an agent to plan a set of customer emails. The plan has nine clear, numbered steps, but it doesn't list any assumptions or questions. What do you do?"
+  question="You ask an agent to plan how it will move your team's 40 help articles to a new website. The plan has nine clear, numbered steps, but it doesn't list any assumptions or questions. What do you do?"
   options={[
     "Approve it. It's detailed, so it's ready.",
     "Ask it to break the plan into more steps.",
@@ -178,11 +178,11 @@ Lauren Tan, who runs large numbers of coding agents, said on a [November 2026 po
   ]}
   answer={3}
   why={{
-    0: "A detailed plan can still be wrong. If the agent assumed that the fix works for every customer, all nine steps could be built on that.",
+    0: "A detailed plan can still be wrong. If the agent assumed that all 40 articles are up to date, all nine steps could be built on that.",
     1: "You'd get a longer plan, but you still wouldn't know what it's assuming.",
-    2: "You'd still have to find any wrong assumption, and by then it could be in every email.",
+    2: "You'd still have to find any wrong assumption, and by then it could affect all 40 articles.",
   }}
-  explain="The agent has almost certainly assumed something, such as which customers get which email. It takes one message to ask, and then you can correct anything that's wrong before it starts writing."
+  explain="The agent has almost certainly assumed something, such as what to do with old articles, or with links that point to the old website. It takes one message to ask, and then you can correct anything that's wrong before it moves a single article."
 />
 
 <Check

@@ -10,7 +10,7 @@ import { parse } from "yaml";
 // on every U1 objective, so this file starts by clearing the answer log. Mastery is
 // computed from that log on every request, so nothing else needs resetting.
 test.beforeAll(async () => {
-  const db = createClient({ url: "file:data/test.db" });
+  const db = createClient({ url: "file:data/test.db", timeout: 5000 });
   await db.execute("DELETE FROM attempts");
   db.close();
 });
@@ -105,11 +105,11 @@ async function takeQuiz(page: Page) {
 test("a check answer is restored after reload, and can be retried", async ({ page }) => {
   await skipBoot(page);
   await page.goto(LESSON);
-  const check = page.locator("fieldset", { hasText: "ignores a rule from your first message" });
+  const check = page.locator("fieldset", { hasText: "it only opened two of the six files" });
   await expect(page.locator("#main")).toBeVisible(NAV);
   await expect(check).toBeVisible(NAV);
 
-  await check.getByText("The rule is buried, or was lost", { exact: false }).click();
+  await check.getByText("Ask it to open the other four", { exact: false }).click();
   await check.getByText("Unsure", { exact: true }).click();
   await saving(page, () => check.getByRole("button", { name: "Check answer" }).click());
   await expect(check.getByRole("heading", { name: "Correct." })).toBeFocused();
@@ -117,15 +117,15 @@ test("a check answer is restored after reload, and can be retried", async ({ pag
   await page.reload();
   await expect(check.getByRole("heading", { name: "Correct." })).toBeVisible();
   await expect(check.getByText("Saved answer · Unsure")).toBeVisible();
-  await expect(check.getByRole("radio", { name: /The rule is buried/ })).toBeChecked();
-  await expect(check.getByRole("radio", { name: /The rule is buried/ })).toBeDisabled();
+  await expect(check.getByRole("radio", { name: /open the other four/ })).toBeChecked();
+  await expect(check.getByRole("radio", { name: /open the other four/ })).toBeDisabled();
   if (SHOTS) await check.screenshot({ path: `${SHOTS}/check-restored-dark.png` });
 
   // Try again clears the answer and records a new attempt.
   await check.getByRole("button", { name: "Try again" }).click();
   await expect(check.getByRole("radio").first()).toBeFocused();
   await expect(check.getByRole("button", { name: "Check answer" })).toBeDisabled();
-  await check.getByText("The model understood the rule and decided not to follow it", { exact: true }).click();
+  await check.getByText("Ask it if it's sure about all six contracts", { exact: true }).click();
   await check.getByText("Sure", { exact: true }).click();
   await saving(page, () => check.getByRole("button", { name: "Check answer" }).click());
   await expect(check.getByRole("heading", { name: "Not quite." })).toBeFocused();

@@ -1,4 +1,4 @@
-# Lab U2.5: Package it
+# Lab U2.5: Turn a job you repeat into a skill
 
 This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
 

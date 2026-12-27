@@ -34,9 +34,9 @@ for (const width of [1280, 390])
             await press(t, "radio", blanks);
           }
       await expect(t.getByRole("status")).toContainText("up 3 points");
-      await expect(t.getByRole("status")).toContainText("the team’s definition");
+      await expect(t.getByRole("status")).toContainText("the team’s rules");
       await expect(t.getByText("(found)")).toHaveCount(3);
-      await expect(t.getByText(/a win, a flop and a shrug/)).toBeVisible();
+      await expect(t.getByText(/You found all three/)).toBeVisible();
       await check(page);
     });
 
@@ -45,7 +45,7 @@ for (const width of [1280, 390])
       const t = page.getByRole("group", { name: "Where did your piece of work wait longest?" });
       await expect(t.getByRole("radio", { name: "Waiting to reach people" })).toBeChecked();
       await firstPress(() => press(t, "radio", "Waiting for approval"), () => expect(t.getByText("Every item getting the same scrutiny")).toBeVisible({ timeout: 500 }));
-      await expect(t.getByText("Start with")).toHaveCount(1);
+      await expect(t.getByText("What to try first")).toHaveCount(1);
       await check(page);
     });
 
@@ -58,7 +58,7 @@ for (const width of [1280, 390])
           await expect(t.getByText(`Week ${n} of 10`)).toBeVisible();
         }
       };
-      await firstPress(() => press(t, "radio", "Risky only"), () => expect(t.getByText(/^All five risky items, plus/)).toBeVisible({ timeout: 500 }));
+      await firstPress(() => press(t, "radio", "Risky only"), () => expect(t.getByText(/^All five risky messages, plus/)).toBeVisible({ timeout: 500 }));
       await toWeekTen();
       await expect(t.getByRole("status")).toContainText("You only looked where you expected trouble");
       await press(t, "radio", "A mix");
@@ -83,7 +83,7 @@ for (const width of [1280, 390])
         await press(a, "radio", name);
         if (i < right.length - 1) await press(a, "button", "Next situation");
       }
-      await expect(a.getByRole("status")).toContainText("All six lit");
+      await expect(a.getByRole("status")).toContainText("That's all six");
       await check(page);
     });
 

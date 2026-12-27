@@ -10,10 +10,10 @@ const x = (hour: number) => `${((hour - FROM) / (APPOINTMENT - FROM)) * 100}%`;
 const SAYS = { allow: "allow", needs_approval: "needs approval" };
 
 function message(on: ReadonlySet<number>, left: number) {
-  if (on.size === 0) return "With no rows, all three builds are fine as far as the agent can tell. It picks one and carries on.";
-  if (left === 1) return on.size === 2 ? "Two rows, and only the build you meant can pass." : "Only the build you meant can pass. Could you do it with two rows?";
-  if (left === 3) return `All three still pass. ${on.size === 1 ? "That row is" : "Those rows are"} so easy that every reading agrees, so the agent could build any of them and report success.`;
-  return "One wrong build is out. Two can still pass. Where would they disagree?";
+  if (on.size === 0) return "With no rows ticked, there's nothing to test, so any of the three versions could be the one you get.";
+  if (left === 1) return on.size === 2 ? "You did it. With these two rows, only the build you meant can pass." : "Now only the build you meant can pass. Can you do it with just two rows?";
+  if (left === 3) return `All three versions still pass. They all give the same answer for ${on.size === 1 ? "that row" : "those rows"}, so you can't tell which one the agent built.`;
+  return "You've ruled out one version, but two can still pass. Look for a time where those two would give different answers.";
 }
 
 /** P4.1: one vague rule, three builds that fit it. Add example rows until only the intended one passes. */
@@ -31,7 +31,7 @@ export function PinToy() {
       title="Pin it down"
       goal={
         <>
-          The draft says: “If they give at least a day&apos;s notice, let them move it.” An agent could build that three ways. You mean 24 hours or more. <b>Using only two rows, make sure no other build can pass.</b>
+          Your rule says: “If they give at least a day&apos;s notice, let them move it.” You mean 24 hours or more, but an agent could build any of the three versions below. Tick a row to use it as a test. <b>Can you find two rows that only the right version passes?</b>
         </>
       }
     >

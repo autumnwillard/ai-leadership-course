@@ -5,8 +5,9 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getAllLessons, getLesson, getQuiz, isLessonWritten, lessonKey } from "@/lib/content";
 import { getLatestAttempts, getLessonProgress } from "@/lib/progress";
+import { stepTitlesFromSource } from "@/lib/step-titles";
 import { collectCheckIds, splitSteps } from "@/lib/split-steps";
-import { LessonLinks, LessonShell, type LessonLink } from "@/components/lesson/lesson-shell";
+import { LessonLinks, LessonShell, type LessonGoal, type LessonLink } from "@/components/lesson/lesson-shell";
 import { LabTag } from "@/components/course/lab-tag";
 import "@/components/lesson/lesson.css";
 
@@ -24,24 +25,6 @@ export async function generateMetadata({ params }: { params: Params }) {
 
 const mdxPath = (moduleId: string, slug: string) =>
   path.join(process.cwd(), "content", "modules", moduleId, `${slug}.mdx`);
-
-/** A short title per step for the rail, read from the MDX source: the step's first `##`
- *  heading, else a callout title or bold lead-in, else what the step holds. */
-function stepTitlesFromSource(source: string): string[] {
-  const chunks = source.split(/^<Step>\s*$/m);
-  if (chunks.length < 2) return [];
-  const steps = chunks.slice(1);
-  steps[0] = chunks[0] + steps[0];
-  const clean = (t: string) => t.replace(/[*_`]/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/:$/, "").trim();
-  return steps.map((body, i) => {
-    const h = body.match(/^##\s+(.+)$/m) ?? body.match(/<Callout[^>]*\btitle="([^"]+)"/) ?? body.match(/^\*\*([^*]+?)\*\*/m);
-    if (h) return clean(h[1]);
-    if (/<AgentLab\b/.test(body)) return "Agent lab";
-    if (/<Scenario\b/.test(body)) return "Scenario";
-    if (/<(Check|Predict)\b/.test(body)) return "Check";
-    return `Step ${i + 1}`;
-  });
-}
 
 export default function LessonPage({ params }: { params: Params }) {
   return (
@@ -80,6 +63,12 @@ async function LessonContent({ params }: { params: Params }) {
     titles = stepTitlesFromSource(readFileSync(file, "utf8"));
     if (titles.length !== steps.length) titles = [];
   }
+
+  const goals = lesson.goals.map((g) => {
+    const step = titles.indexOf(g.practice);
+    if (step < 0) throw new Error(`${m.id}/${slug}: goal "${g.text}" is practiced in "${g.practice}", which isn't a step title`);
+    return { text: g.text, step };
+  });
 
   // The header band's title block. The site header carries the breadcrumb trail.
   const titleBlock = (
@@ -120,6 +109,7 @@ async function LessonContent({ params }: { params: Params }) {
             lessonKeyValue={lessonKey(m.id, slug)}
             steps={steps}
             titles={titles}
+            goals={goals}
             header={titleBlock}
             prev={prev}
             next={next}
@@ -146,6 +136,7 @@ async function LessonWithProgress({
   lessonKeyValue,
   steps,
   titles,
+  goals,
   header,
   prev,
   next,
@@ -154,6 +145,7 @@ async function LessonWithProgress({
   lessonKeyValue: string;
   steps: ReactNode[];
   titles: string[];
+  goals: LessonGoal[];
   header: ReactNode;
   prev?: LessonLink;
   next?: LessonLink;
@@ -168,6 +160,7 @@ async function LessonWithProgress({
       lessonKey={lessonKeyValue}
       steps={steps}
       titles={titles}
+      goals={goals}
       header={header}
       initialStep={progress?.step ?? 0}
       completed={progress?.status === "completed"}
