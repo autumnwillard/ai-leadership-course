@@ -11,6 +11,7 @@ mkdirSync(DATA_DIR, { recursive: true });
 
 const client = createClient({
   url: process.env.DATABASE_URL ?? `file:${path.join(DATA_DIR, "course.db")}`,
+  timeout: 5000, // ms. Wait for another tab or program that is using the file, instead of losing the save.
 });
 
 export const db = drizzle(client, { schema });

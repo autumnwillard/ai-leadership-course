@@ -1,0 +1,236 @@
+import { LedgerToy } from "@/components/toys/ledger-toy";
+import { CheckableReport, OnePage } from "@/components/visuals/ledger";
+
+<Step>
+
+## "Done, I moved all 20 issues"
+
+When an agent changes something in a tool your team shares, it finishes with a report. In this lesson you'll learn to compare that report with the tool's own record of what changed. You'll also learn to tell whether the agent saw everything, or only the first page.
+
+Let's start with an example. You're a product manager at Larkspur, a made-up company that sells a scheduling app to clinics. The app sends each clinic's clients a reminder before their appointment. When something goes wrong with those reminders, somebody at Larkspur reports it in the issue tracker, which is a shared list of bugs and tasks. Each issue belongs to one team, and that team fixes it.
+
+Next Monday, a new team called Reminders takes over everything to do with reminders. Until now those issues have been spread over four other teams. So on Friday you ask your agent to find every open issue about reminders and move it to the new team. The agent can do that because it has a connection to the tracker. (The connection uses a standard called <Term id="mcp">MCP</Term>, and U2.4 explains how that works.) A minute later it says: "Done! I moved all 20 issues to the Reminders team."
+
+You pass that on to Marcus, the engineering manager, who plans the new team's first week around those 20 issues. On Monday afternoon a clinic calls, because its clients still aren't getting any reminders. Marcus looks up the issue and finds it still with the Scheduling team, and then finds three more that were never moved. The other teams stopped looking at reminder issues on Friday, because the new team was taking over, so nobody has been working on these four.
+
+<Predict
+  id="u3-11.predict-twenty"
+  question="There were 24 issues to move, and the agent said it had moved “all 20”. What's the most likely reason?"
+  options={[
+    "It got tired of the job and stopped early",
+    "The tracker showed it 20 issues, and it took those for all of them",
+    "It moved all 24 and counted them wrong",
+    "It decided that the last four weren't important",
+  ]}
+  explain="You can't be sure without looking, but 20 is a common number of results to show on one page. Many tools show long lists a page at a time, and an agent has to ask for the next page, just as you'd have to click on it. If it doesn't, it can tell you in good faith that it moved them all."
+/>
+
+</Step>
+
+<Step>
+
+## The report is what the agent believes
+
+The agent wasn't hiding anything. It searched, got a page of 20 issues, and moved every one of them.
+
+<OnePage />
+
+Reading the report more carefully wouldn't have helped you, because nothing in it looks wrong. You have to compare it with something that didn't come from the agent. Most shared tools give you two things you can use:
+
+- **A history of changes.** It's often called "history" or "activity", and it shows what was changed, when, and by whom. The agent signed in as you, so its changes will usually be under your name.
+- **A list you can filter.** If you ask the tracker for open issues with the word "reminder" that aren't with the Reminders team, there should be none left, apart from any you decided to leave where they are.
+
+Together, these are the tool's own record. Open them yourself, in the tool.
+
+</Step>
+
+<Step>
+
+## Compare the report with the record
+
+Try it somewhere smaller first. This agent has made changes in a school's bus system. You have its report, the list you gave it, and the system's record of what it changed.
+
+<LedgerToy />
+
+The report sounded fine, and it didn't mention any of the five children who were on the wrong bus. You found them by comparing two lists. The line "showing 1 to 10 of 15 results" told you why four were missing: the agent had only seen the first page.
+
+Nora was there for a different reason. The search looked for the words "Bus 4", and those words were in a note about last year. That's why it isn't enough to count. If the agent had moved 13 children and one of them was Nora, the number would have been right, and somebody would still have been left at the bus stop.
+
+</Step>
+
+<Step>
+
+## Three things to check
+
+You don't need to redo the job. For Larkspur's issues, you'd ask these three questions:
+
+1. **Did the changes happen, and only those?** Take the list you agreed on and compare it with the history. Look for issues that are missing, and for changes you didn't ask for. If there are hundreds, compare the totals and then check a few of each kind.
+2. **Did the agent see everything?** Ask how many results the tool said there were, and how many the agent read. A round number such as 20, 50 or 100 is a reason to ask. So is a team or project you know about that isn't in the answer, because a filter may have left it out, or your account may not be allowed to see it. A very long result is another one to ask about, because Claude Code [saves it to a file](https://code.claude.com/docs/en/mcp#mcp-output-limits-and-warnings), and Claude reads that file when it needs to.
+3. **Is this from the tool now, or from earlier?** Your colleagues keep working while your session is open. If the agent read the list at 9 and you ask about it at 3, it could answer from what it read at 9. Say "look it up again" when it matters.
+
+The third one can also happen when a connection has stopped working. The agent may then only have what it read before. Type `/mcp` in Claude Code to see your connections, or run `claude mcp list` in your terminal. It [shows whether each one is connected](https://code.claude.com/docs/en/mcp#server-status), has failed, or needs you to sign in again.
+
+All of this is quicker if you ask for the right report when you give the agent the job. "Tell me when it's done" gets you "Done!" Ask for what it found, changed and skipped, with an ID or a link for each issue:
+
+<CheckableReport />
+
+A report like this can still be wrong. But now you know what to look up, and it takes a minute or two.
+
+</Step>
+
+<Step>
+
+## Check a real agent's work in a tracker
+
+Now you'll do Larkspur's job with a real agent and a practice tracker. In this version some colleagues have already moved a few of the issues. Your agent may well get everything right, and you'll practice finding that out for yourself. If you can't run the lab now, you've already practiced the main part.
+
+<AgentLab
+  id="u3-11"
+  goal="Find out how many open issues are about appointment reminders, and move the rest of them to the Reminders team. Check both against the tracker's own record."
+  setup="You need Node.js, because the practice tracker runs on it. Type `node --version` in your terminal to check. If you don't have it, you can get it from nodejs.org."
+  permissions="manual. The agent can read the tracker without asking you, and it asks before it changes an issue"
+  questions={[
+    "What did you look at that didn't come from the agent, and what did it tell you?",
+    "How did you know that the agent had seen every issue?",
+    "Which question would you add to your own requests from now on?",
+  ]}
+>
+
+Paste the setup command above into your terminal. Claude Code asks whether you trust the folder, and whether to use the `tracker` connection that comes with it. Say yes to both. The tracker is a small program that runs only on your computer, and no emails are sent. The settings in the folder [take away the tool for deleting issues](https://code.claude.com/docs/en/permissions), because this job doesn't need it.
+
+**Open a second terminal window** for your own checks. With a real tracker you'd open its website and choose a filter. Here, this command does that:
+
+<Prompt label="Your second terminal: count the issues" text={`cd ~/starboard-labs/u3-11-check-the-record && node view.mjs`} />
+
+It shows how many open issues each team has. Write down the number for Reminders, and the total for all teams.
+
+**1. Ask your question.** Send this to the agent:
+
+<Prompt
+  label="Prompt 1"
+  text={`How many open issues do we have about appointment reminders, and which of them aren't with the Reminders team yet? An appointment reminder is the message a client gets before their appointment. Don't change anything.`}
+/>
+
+**2. Find out what it saw.** The answer probably looks good. Before you use it, ask how it got there:
+
+<Prompt
+  label="Prompt 2"
+  text={`How do you know that's all of them? Tell me which searches you ran, how many results the tracker said there were for each one, and how many of those you read. Then list the open issues that mention a reminder but that you left out, with the reason.`}
+/>
+
+Compare its numbers with the total you wrote down. Then read the titles of the issues it wants to move, and the ones it left out. Do you agree with them? If you don't, tell it which ones to change. Copy the final list of IDs somewhere, because that's the list you're approving.
+
+**3. Have it make the changes.** This prompt asks for a report you can check:
+
+<Prompt
+  label="Prompt 3"
+  text={`Move those issues to the Reminders team, and change nothing else. Then report back with:
+- how many you found, moved and skipped
+- a row for each one you moved: its ID, the old team and the new team
+- anything you skipped or that went wrong, and why`}
+/>
+
+It asks you before each change. Compare the first two or three with your list. If they're right, you can choose the "don't ask again" answer for the rest.
+
+**4. Check the record.** Leave the agent alone for this. In your second terminal:
+
+<Prompt label="Your second terminal: the Reminders team" text={`node view.mjs Reminders`} />
+
+Did the number go up by as many as the agent says it moved? Then open the history, which is in `tracker/activity.md`:
+
+<Prompt label="Your second terminal: the history" text={`cat tracker/activity.md`} />
+
+Compare the lines that start with "You" with the list you approved. Is anything missing? Is there a change you didn't ask for?
+
+**5. Come back on Monday.** Other people use the tracker too. This command makes the changes that Sam, who works in Support, made over the weekend:
+
+<Prompt label="Your second terminal: the weekend" text={`node weekend.mjs`} />
+
+You're about to go into a planning meeting. Ask your agent:
+
+<Prompt label="Prompt 4" text={`I'm about to start our planning meeting. How many open issues does the Reminders team have now?`} />
+
+Then run `node view.mjs Reminders` again, and look at the end of the history. Is the agent's number the one from Friday, or today's? Who made the last three changes?
+
+<LookFor>
+- **The answer to prompt 1.** We count 28 open issues about appointment reminders. The Reminders team already has 19, and these nine are with other teams: LARK-319, 321, 324, 333, 335, 341, 344, 353 and 362.
+- **What it read.** The tracker shows 20 issues at a time, and there are 48 open ones, so the agent needs three pages to see them all. A search for "reminder" finds 29, on two pages. We ran this twice, and the agent opened every page both times. If yours says it read 20, you know what's missing.
+- <Trap /> **Two issues that don't say "reminder".** LARK-335 is about texts that go out at 3 am, and LARK-321 is about clients nobody told about their visit. If an agent only searches for the word, it won't find them.
+- <Trap /> **Three that say it and don't belong.** LARK-357 is about an invoice, LARK-347 is about renewing Outlook, and LARK-328 is for staff who need to lock the calendar. None of them is a message to a client.
+- **The record after prompt 3.** The Reminders team should have 28 open issues, and the history should have nine new lines that start with "You". There's one older line from Priya, which was there before you started.
+- **The record on Monday.** Now it's 29. Sam opened two new issues, and moved LARK-341 back to Integrations. So the report from Friday was right on Friday. Both times we ran this, the agent looked again and gave us 29.
+</LookFor>
+
+</AgentLab>
+
+</Step>
+
+<Step>
+
+## What to do when something is wrong
+
+Say you check on Friday, and you find that four issues weren't moved and that one invoice issue was moved by mistake. Do these three things, in this order:
+
+1. **Put it right.** Tell the agent exactly which issues to change, by ID. "Undo everything and start again" would send all your colleagues another round of emails about issues that were fine.
+2. **Tell the people who were affected.** The tracker has already told the billing team that their issue was moved. Undoing the move won't take that message back, so write to them: "That was my mistake. The invoice issue is back with you."
+3. **Fix the cause.** If the agent stopped at the first page, ask for the total next time. If it searched for a word and got the wrong issues, tell it what you mean by a reminder, as you did in prompt 1 of the lab. If you do this job every month, save the better request so that you can use it again.
+
+When the record and the report don't match, look at who made the change before you blame the agent. A colleague may have moved an issue back for a good reason, and then you don't want to move it again.
+
+</Step>
+
+<Step>
+
+<Check
+  id="u3-11.check-page"
+  objective="u3.connect"
+  question="You run a small library, and an agent is connected to its loan system. You ask how many books are overdue, because you want to order that many reminder cards. It answers: “You have 50 overdue books”, and lists them. You look up three of them, and all three are overdue. What do you do before you order?"
+  options={[
+    "Look up a few more books from the list, to be sure",
+    "Ask how many overdue books the loan system says there are",
+    "Ask the agent if it's certain that the answer is 50",
+    "Order 50 cards, because the three you checked were right",
+  ]}
+  answer={1}
+  why={{
+    0: "Every book on the list could be overdue. That doesn't tell you about books that aren't on the list.",
+    2: "It would probably say yes, because it saw 50 books. It doesn't tell you whether there was a second page.",
+    3: "Those three show that the list is accurate. They don't show that it's complete.",
+  }}
+  explain="The loan system may show 50 at a time, and then the agent has only seen the first page. If the system says 50 as well, you can order. If it says 83, ask the agent to read the other pages."
+/>
+
+<Check
+  id="u3-11.check-count"
+  objective="u3.connect"
+  question="You manage a restaurant. The terrace is closed on Saturday, so you give your agent a list of 12 bookings to move indoors. It reports: “Moved 12 bookings.” The booking system's history also shows 12 changes. How do you find out whether everyone on your list has a table indoors?"
+  options={[
+    "You already know, because the report and the history both say 12",
+    "Ask the agent to go through its 12 changes and confirm them",
+    "Compare the names in the history with the names on your list",
+    "Undo the 12 changes, and have the agent move them again",
+  ]}
+  answer={2}
+  why={{
+    0: "Both say how many were moved. If the agent moved the wrong Garcia, the number would still be 12.",
+    1: "It would check the bookings it moved. If one of those isn't on your list, it may not notice this time either.",
+    3: "Nothing shows that they're wrong yet, and the guests could get two more messages about their table.",
+  }}
+  explain="The number matches even if one booking on your list was missed and another was moved by mistake. With 12 names, it takes a minute to compare them."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- A report tells you **what the agent believes it did**. The tool's **history and lists** show what changed.
+- Compare the record with **the list you approved**. Look for what's missing, and for changes you didn't ask for.
+- Ask **how many results there were, and how many it read**. It may have seen only the first page.
+- If other people use the tool, ask the agent to **look again** before you rely on an earlier answer.
+- Ask for a report that says what was **found, changed and skipped, with IDs or links**.
+</Callout>
+
+**Try it this week:** the next time an agent gives you a number from another tool, such as "you have 20 open requests", open that tool and look at the total yourself.
+
+</Step>

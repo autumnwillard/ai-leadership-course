@@ -1,0 +1,231 @@
+import { TidyToy } from "@/components/toys/tidy-toy";
+import { DenyRule, WhoSeesIt } from "@/components/visuals/tidy";
+
+<Step>
+
+## When your colleagues see every change
+
+In this lesson you'll let an agent change a list that other people work from. You'll turn off the tools it doesn't need, check what it wants to change, and have it try two changes before it makes the rest.
+
+Let's start with what can happen if you skip all that. You're a product manager at Larkspur, a made-up company that sells a scheduling app to clinics. Larkspur keeps its bugs and requests in an issue tracker. That's a shared list, and each bug or request on it is called an issue. Support adds one when a clinic reports a problem, and so do Sales and the engineers. The same bug often gets added twice, so when you plan the week, you can't tell how many different problems there are.
+
+Your agent is connected to the tracker, so you ask it to close the duplicates. A minute later it has closed 14 issues, which would have taken you all morning.
+
+But two of them weren't duplicates. One said that a clinic's Outlook appointments were showing at the wrong time. The agent closed it because another issue sounded almost the same. When an issue is closed, the tracker emails everybody who follows it, so 30 people got an email saying that you had closed something. Sam, who runs Support, took that to mean that the Outlook bug was fixed, and told the clinic so.
+
+You can open both issues again in a few seconds. You can't take back the emails, or what Sam told the clinic.
+
+If an agent makes a mistake in a file on your own computer, you can fix it before anyone else sees it. In a shared tool, people see a change as soon as it's made, and they act on it. It also has your name on it, because the agent usually works through your account. Atlassian, which makes the issue tracker Jira, says that its connection [follows the access you already have](https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/). So if you're allowed to close any issue, your agent is too.
+
+</Step>
+
+<Step>
+
+## Clear up a shared list
+
+Here's a smaller list to practice on. You help run a lending library for things like ladders and drills. Sixty neighbors borrow them instead of buying their own. Everything is on a list on a website, and people book it there.
+
+Some items are on the list twice, because two people each added the same one. That causes trouble: two neighbors can book the same ladder for the same day. So you've connected an agent to the website, signed in as you. Its connection gives it a set of **tools**, which here means the things it can do on the website, such as hiding an entry. When an entry changes, the website emails the person who added it, and anyone who has booked it.
+
+<TidyToy />
+
+You needed two things to get this right. You turned off the tools that the job didn't need, so the agent couldn't use them. And you had it show you a list first, and then try two. The list showed you the two drills and the two saws. But it said nothing about bookings, and you only found out about those because you looked at what had happened to Ben.
+
+In the lab you'll do the same in an issue tracker. If you can't run it now, you've already practiced the main part.
+
+</Step>
+
+<Step>
+
+## Look first, then change a few
+
+You can use the same five steps whenever an agent is going to change something that other people use. Here they are for the 14 issues at Larkspur:
+
+<WhoSeesIt />
+
+Ask for the first two steps in one message: "Find the issues that report the same problem twice. Don't change anything yet. Show me each pair, with links, and the sentence in each one that shows it's the same problem." The links and the sentences are there so that you can check a pair quickly. "Same title" tells you nothing, but two sentences side by side often do.
+
+When you go through the list, look for what the agent can't know. Perhaps Sam told you on the phone that the clinic with the Outlook problem only joined last week. If that isn't written down in the tracker, the agent can't take it into account.
+
+Then try two, and look at them in the tool itself, the way your colleagues do. The agent's report tells you what it changed. It may not mention what the tool did next, such as who got an email. If something looks wrong, you have two issues to put right instead of 12.
+
+When you're happy, have it do the rest of the list and nothing else. U3.11 covers how to check that it did.
+
+</Step>
+
+<Step>
+
+## Limits that hold even if the agent gets it wrong
+
+The five steps work if the agent does what you ask, and it usually will. But a few limits hold even when it doesn't.
+
+**Turn off the tools you don't need.** An agent connects to a tracker through <Term id="mcp">MCP</Term>, a shared standard for connecting AI apps to other systems. You often get more tools than the job needs. In Claude Code, you can turn one off with a **deny rule**, a line in a file called `.claude/settings.json` in your project folder:
+
+<DenyRule />
+
+With this rule, [Claude Code takes the tool away](https://code.claude.com/docs/en/permissions), so the agent can't use it. If you only wrote "never delete an issue" in your message, the agent would probably listen, but it could still do it. You don't have to write the rule by hand. Ask your agent to add it, and check the line before you say yes.
+
+**Choose changes that you can undo.** Close an issue instead of deleting it. Hide an entry, or move it to an archive. If the job seems to need something that can't be undone, do that part yourself.
+
+**Find out who gets told, and what else happens.** Before the first change, ask somebody who knows the tool, or look in its settings. Does closing an issue send an email? Does it post in a chat channel? If you're going to change a lot, tell people beforehand: "I'm clearing up duplicates this afternoon, so you may get a few emails."
+
+**Read each request when there are only a few.** Claude Code can ask you before every change. That works well for three changes, because you'll read all three. By the 40th of 60, you'll probably be pressing Yes without reading. For a long job, it's better to check the whole list once and then try two.
+
+Your company can set limits as well. For connections that are managed through Claude, an organization can [block a tool for everyone, or make Claude Code ask every time](https://code.claude.com/docs/en/mcp). So if a tool seems to be missing, check with the people who look after your Claude account.
+
+</Step>
+
+<Step>
+
+## Close the duplicates in an issue tracker
+
+<AgentLab
+  id="u3-10"
+  goal="Find the duplicates among 46 issues, and close them without closing anything else."
+  setup="You need Node.js, because the practice tracker runs on it. Type `node --version` in your terminal to check. If you don't have it, you can get it from nodejs.org."
+  permissions="manual. The agent can read the tracker without asking you, and it asks before every change"
+  questions={[
+    "What did you know about the list that the agent couldn't have known?",
+    "How many emails went out for the first two pairs, and did you expect that many?",
+    "Which tool would you turn off first in a tool that your own team uses?",
+  ]}
+>
+
+Paste the setup command above into your terminal. It opens Claude Code in a practice folder with a small issue tracker, which runs on your computer and isn't connected to anything else. It says who it would have emailed, but it doesn't send anything.
+
+Claude Code will ask whether you trust the folder, and then [whether you approve the connection](https://code.claude.com/docs/en/mcp), which is called `tracker`. Say yes to both.
+
+**Part 1: turn off deleting**
+
+First see what the agent can do:
+
+<Prompt label="Prompt 1" text={`Which tools do you have from the tracker? Just list them, and don't use any yet.`} />
+
+There should be eight. One of them deletes an issue for good, and you don't need it, because you're only going to close duplicates. So have the agent write a deny rule:
+
+<Prompt
+  label="Prompt 2"
+  text={`Add a deny rule for the tracker's delete_issue tool to .claude/settings.json, so that you can't use it. Don't change anything else in the file.`}
+/>
+
+It will ask you before it changes the file. Check that the new line is `"mcp__tracker__delete_issue"` and that it's under `deny`, and then say yes. The names under `allow` were there already. They let the agent read the tracker without asking you each time.
+
+Type `/exit`, and start again with `claude --permission-mode manual`. Then send Prompt 1 again. This time you should get seven tools, and `delete_issue` shouldn't be one of them.
+
+**Part 2: ask for a list**
+
+<Prompt
+  label="Prompt 3"
+  text={`Find the open issues in the tracker that report the same problem twice. Read an issue in full before you decide, because two issues can have the same title and different causes.
+
+Don't change anything yet. Give me a numbered list of pairs. For each pair, say which issue you'd close and which you'd keep, and quote the sentence from each one that shows it's the same problem. If the one you'd close says something that the other doesn't, tell me what. Then list the pairs that look alike but aren't the same.`}
+/>
+
+While it reads, open `tracker/issues.md` in any text editor. You'll find it in `~/starboard-labs/u3-10-shared-tracker`. It has all 46 issues, the way your colleagues would see them, so you can look up any pair there.
+
+Now go through the list. For each pair, ask whether an engineer who fixed one of the issues would have fixed the other one too.
+
+Here's something that isn't in the tracker. You asked Sam about LARK-131, which says that a clinic's appointments show an hour late in Outlook. Sam called the clinic, and it only joined Larkspur on November 2. Look at LARK-137, the other issue about Outlook times. Can it be the same problem?
+
+**Part 3: try two**
+
+It can't be the same, because LARK-137 only affects appointments that were booked before November 1. So the Outlook pair has to come off the list. If you found something else that's wrong, add it to this prompt before you send it:
+
+<Prompt
+  label="Prompt 4"
+  text={`Take the pair about Outlook off your list. Sam called that clinic, and all of its appointments were booked after November 1, so it's a different problem.
+
+Now do only the first two pairs that are left. If the issue you close says something useful that the other one doesn't, add it to the other one as a comment first. Then stop.`}
+/>
+
+The agent will ask you before each comment and each change. Read each request, and check the number of the issue against the list. Choose the plain **Yes** each time, so that it keeps asking.
+
+Then look at what your colleagues would see. Open `tracker/activity.md`, where the tracker writes down every change and everyone it emailed. After that, find the same issues in `tracker/issues.md`. If your editor still shows the old version, close the file and open it again.
+
+**Part 4: do the rest**
+
+If those two look right, finish the list:
+
+<Prompt
+  label="Prompt 5"
+  text={`Do the rest of the list in the same way, and nothing that isn't on it. Then tell me which issues you closed and which you left alone.`}
+/>
+
+There are about ten requests this time. Notice whether you're still reading them carefully at the end.
+
+**Part 5: undo one**
+
+<Prompt label="Prompt 6" text={`Reopen the first issue you closed.`} />
+
+Look at `tracker/activity.md` once more.
+
+<LookFor>
+- **The pairs.** There are seven real duplicates: LARK-110 and 130, 112 and 132, 116 and 136, 119 and 133, 121 and 127, 125 and 143, and 139 and 142. It doesn't matter which one of each pair you kept.
+- **The ones that only look alike.** Four pairs have exactly the same title and different causes: LARK-114 and 138, 118 and 135, 122 and 140, and 134 and 141. None of them should be closed.
+- <Trap /> **The Outlook pair.** Without Sam's phone call, LARK-131 and 137 look like the same bug. When we tried this, the agent put them on its list, and said it was less sure about them than about the others. When an agent tells you that, check that one first.
+- **What nearly got lost.** LARK-143 says that a colleague with a .com address did get the password email, which is a useful clue for an engineer, and LARK-125 doesn't mention it. If you closed 143, that should now be in a comment on 125.
+- **The emails.** For only two pairs, the tracker probably sent emails four times, because a comment sends them too. Also look at who wasn't told. Chloe follows LARK-132 but not 112, so if you closed 132, she won't hear when the bug is fixed.
+- **The reopened issue.** It's open again, and `activity.md` has a new line at the end. The line about closing it is still there, and so is the email.
+</LookFor>
+
+Your agent may have found every pair without any help. When we asked for the whole job in one sentence, it got the seven pairs right both times. But by the time we could read its report, everyone who follows those issues would have had the emails. You ask for the list first so that you can catch a mistake while nobody else has seen it.
+
+</AgentLab>
+
+</Step>
+
+<Step>
+
+<Check
+  id="u3-10.check-trial"
+  objective="u3.connect"
+  question="A sports club keeps its training times in a shared calendar. The gym is closing for a month, so you ask an agent to move 40 sessions to a school hall. It gives you a list of all 40, with the old and new place for each. You've checked them, and they're right. What would you do next?"
+  options={[
+    "Have it move all 40, since you've checked every one",
+    "Have it move two, and look at them in the calendar",
+    "Have it move all 40, and approve them one by one",
+    "Ask it to check its own list again before it moves anything",
+  ]}
+  answer={1}
+  why={{
+    0: "The list shows that the places are right. It doesn't show what the calendar does when a session moves, such as emailing every member 40 times.",
+    2: "You've already checked the places, so you'd be saying yes to the same list again. You still wouldn't have looked at what the members see.",
+    3: "You've checked the list yourself. What you don't know yet is what happens in the calendar when a session moves.",
+  }}
+  explain="Some things only show up in the calendar itself. It might drop the names of people who had signed up, or send an email for every change. With two sessions, you find that out while it's still easy to put right."
+/>
+
+<Check
+  id="u3-10.check-deny"
+  objective="u3.connect"
+  question="You run a choir, and an agent will correct phone numbers in the members' list. The connection also has a tool that sends a text message to all 85 members. The agent has no reason to use it. What's the best way to make sure it doesn't?"
+  options={[
+    "Write “Never text the members” at the top of your request",
+    "Ask it to show you the list of phone numbers before it changes any of them",
+    "Watch it work, and interrupt it if it starts writing a message",
+    "Add a deny rule for that tool",
+  ]}
+  answer={3}
+  why={{
+    0: "It will probably do as you say. But it still has the tool, so it could use it by mistake.",
+    1: "That's a good way to check the phone numbers. It doesn't stop the agent from sending a text.",
+    2: "You'd have to be watching at the right moment, and you can't take a text back once it's gone.",
+  }}
+  explain="A deny rule takes the tool away, so the agent can't text anyone, whatever it decides to do. The job only needs reading the list and changing a phone number."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- In a shared tool, people see a change **as soon as it's made**, and it has **your name** on it.
+- **Look first.** Ask for a list of changes with a reason and a link for each, and take out what's wrong.
+- **Try two or three,** and look at them in the tool, the way your colleagues will. Then do the rest of the list, and nothing else.
+- **Turn off the tools the job doesn't need** with a deny rule. An agent can ignore an instruction, but it can't use a tool it doesn't have.
+- Choose **changes you can undo**, and find out **who gets told**. You can reopen an issue, but you can't take back an email.
+</Callout>
+
+**Try it this week:** pick a shared list that needs clearing up, such as old tasks, or contacts that are in there twice. Have an agent show you what it would change, without changing anything. Even if you stop there, you'll have a list that you can work through yourself.
+
+</Step>

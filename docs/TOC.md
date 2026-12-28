@@ -6,17 +6,19 @@
 >
 > **2026-12-27:** three lessons on subagents, U3.6 to U3.8, also at the owner's request. Then three on `CLAUDE.md`, U2.8 to U2.10.
 >
+> **2026-12-28:** three lessons on connecting an agent to tools that other people use, U3.9 to U3.11.
+>
 > **Order:** Use → Judge → Lead, then the two role tracks, then capstones. Nothing is locked.
 >
 > **Lessons:** 10–15 min each, 20–35 with a lab, situation first. Each has one to three goals, shown at the top and again at the end. In the Use block, the hands-on mechanics *are* the skill. Each module ends with a short scenario quiz (mastery at 80%). Where there's an artifact, it is something you keep and use (a setup folder, a skill, a repo diff, an eval set, or a policy), not a memo written for the course.
 >
 > 🧪 marks an **agent lab**, where you do it in your own agent with instructions from the app. The tag shows where: **[T]** terminal (Claude Code, in a `labs/` folder), **[C]** chat, **[T/C]** either. Model tier and effort are given on the lab card only when they matter.
 >
-> **Total ≈ 27 h:** Use 9.75 · Judge 5 · Lead 1.75 · Engineering 3.0 · Product 5.25 · Capstones 2.5 (with slack for labs running long). **34 agent labs.**
+> **Total ≈ 28 h:** Use 10.75 · Judge 5 · Lead 1.75 · Engineering 3.0 · Product 5.25 · Capstones 2.5 (with slack for labs running long). **36 agent labs.**
 
 ---
 
-# Shared: Use (9.75 h)
+# Shared: Use (10.75 h)
 
 ### U0. Start here (0.6 h)
 1. **What AI is, and what this course is for.** The basics with no background assumed: how today's AI works, chat vs. agent, what it's good and bad at, and where the course takes you.
@@ -46,7 +48,7 @@
 
 *Artifact: your personal agent setup: a folder with a `CLAUDE.md`, one skill, one MCP connection, and a started "what AI did / what I fixed" log.*
 
-### U3. Scaling yourself (3 h)
+### U3. Scaling yourself (4 h)
 1. **Decide how closely to check an agent.** The trust ladder: fifty runs, three jobs, one price per mistake → local → checked → longer → parallel → unattended. Trust first, then parallel.
 2. 🧪 [T] **Run two agents at the same time.** Separate checkouts, a clash git can't see, and the bottleneck moving to your review.
 3. 🧪 [T] **Stop an agent from breaking a rule.** A hook that holds even when you ask to break the rule, which rules need one, then what prompts, `CLAUDE.md`, skills, hooks, MCP and subagents are each for.
@@ -55,6 +57,9 @@
 6. **Decide when to use a subagent.** What a subagent is, which jobs are worth sending to one, and what it costs.
 7. 🧪 [T] **Tell a subagent what it needs to know.** A subagent starts without your conversation: write its brief, then check its report against what it read.
 8. 🧪 [T] **Build a subagent that checks your work.** A reusable, read-only reviewer, tested on work with known mistakes and on work with none.
+9. **Decide what to connect an agent to.** Connect or paste, and four things to find out before you sign in: who made it, whose account, what it can change, how to take it away.
+10. 🧪 [T] **Let an agent change things in a shared tool.** Turn off the tools it doesn't need, approve a list, try two, then do the rest. Your name is on every change.
+11. 🧪 [T] **Check what an agent did in another system.** Compare its report with the tool's own record, and find out whether it saw everything or only the first page.
 
 ---
 
@@ -190,6 +195,6 @@ Two different uses of AI, kept apart on purpose: P2 is AI in the team's *own pro
 ## Reference (always available)
 - **Glossary:** ~90 terms, with hover popovers.
 - **Ask cards:** every "When your team proposes X" card in one place.
-- **Labs index:** all 34 agent labs, filterable by where, model tier and effort.
+- **Labs index:** all 36 agent labs, filterable by where, model tier and effort.
 - **Toolkit:** your artifacts and templates.
 - **Review queue:** spaced-repetition review.

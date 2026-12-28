@@ -1,0 +1,796 @@
+[
+  {
+    "id": "LARK-310",
+    "title": "Phone app crashes when the camera is off",
+    "description": "Fixed in the November release.",
+    "status": "closed",
+    "team": "Mobile",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-10-28",
+    "followers": [
+      "Sam",
+      "Marcus"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-311",
+    "title": "Add a second owner to an account",
+    "description": "Two partners run the business, and only one can see the bills.",
+    "status": "open",
+    "team": "Accounts",
+    "priority": "normal",
+    "reporter": "Jordan",
+    "created": "2026-10-30",
+    "followers": [
+      "Jordan"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-312",
+    "title": "Reminder ignores a clinic's quiet hours",
+    "description": "Quiet hours are set to 8 pm, and reminders still go out at 9.",
+    "status": "open",
+    "team": "Reminders",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-11-02",
+    "followers": [
+      "Sam"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-313",
+    "title": "Invoice PDF opens in the wrong language",
+    "description": "It now follows the language of the account.",
+    "status": "closed",
+    "team": "Billing",
+    "priority": "normal",
+    "reporter": "Jordan",
+    "created": "2026-11-03",
+    "followers": [
+      "Jordan"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-314",
+    "title": "Webhook sends the same booking twice",
+    "description": "One customer's own system gets every booking two times.",
+    "status": "open",
+    "team": "Integrations",
+    "priority": "normal",
+    "reporter": "Jordan",
+    "created": "2026-11-04",
+    "followers": [
+      "Jordan"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-315",
+    "title": "Reminder arrives after the appointment",
+    "description": "For very early appointments, the reminder is sent once the office opens.",
+    "status": "open",
+    "team": "Reminders",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-11-05",
+    "followers": [
+      "Sam",
+      "Priya",
+      "Marcus"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-316",
+    "title": "Total on the yearly report doesn't match the months",
+    "description": "The twelve months add up to more than the total at the bottom.",
+    "status": "open",
+    "team": "Reports",
+    "priority": "normal",
+    "reporter": "Priya",
+    "created": "2026-11-06",
+    "followers": [
+      "Priya"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-317",
+    "title": "Add a map link to the reminder",
+    "description": "Clients call to ask how to get there.",
+    "status": "open",
+    "team": "Reminders",
+    "priority": "normal",
+    "reporter": "Jordan",
+    "created": "2026-11-09",
+    "followers": [
+      "Jordan"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-318",
+    "title": "Reminder count in the monthly report is always zero",
+    "description": "The report looked in the wrong place.",
+    "status": "closed",
+    "team": "Reports",
+    "priority": "normal",
+    "reporter": "Priya",
+    "created": "2026-11-10",
+    "followers": [
+      "Priya"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-319",
+    "title": "Reminder shows the wrong staff member",
+    "description": "If an appointment moves to somebody else, the reminder still names the first person.",
+    "status": "open",
+    "team": "Mobile",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-11-11",
+    "followers": [
+      "Sam",
+      "Marcus"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-320",
+    "title": "Color of an appointment changes by itself",
+    "description": "After an edit, the appointment goes back to blue.",
+    "status": "open",
+    "team": "Scheduling",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-11-12",
+    "followers": [
+      "Sam"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-321",
+    "title": "Nobody told clients about their visit",
+    "description": "Three clients of Meridian Realty missed a viewing. They usually hear from us the day before, and this time they didn't.",
+    "status": "open",
+    "team": "Accounts",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-11-13",
+    "followers": [
+      "Sam",
+      "Priya",
+      "Lena"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-322",
+    "title": "Reminder can't be sent to a parent as well",
+    "description": "Tutors want the parent and the student to get it.",
+    "status": "open",
+    "team": "Reminders",
+    "priority": "normal",
+    "reporter": "Priya",
+    "created": "2026-11-16",
+    "followers": [
+      "Priya"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-323",
+    "title": "Import from a spreadsheet stops at 500 clients",
+    "description": "There's no message, so clinics think everyone was imported.",
+    "status": "open",
+    "team": "Integrations",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-11-18",
+    "followers": [
+      "Sam",
+      "Marcus"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-324",
+    "title": "Reminder is missing for repeating appointments",
+    "description": "The first appointment in a series gets one. The rest don't.",
+    "status": "open",
+    "team": "Scheduling",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-11-18",
+    "followers": [
+      "Sam",
+      "Marcus",
+      "Priya"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-325",
+    "title": "Calendar prints in landscape only",
+    "description": "Portrait works now too.",
+    "status": "closed",
+    "team": "Scheduling",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-11-19",
+    "followers": [
+      "Sam"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-326",
+    "title": "Second reminder two hours before the appointment",
+    "description": "Tidewater Yoga says one the day before isn't enough.",
+    "status": "open",
+    "team": "Reminders",
+    "priority": "normal",
+    "reporter": "Jordan",
+    "created": "2026-11-20",
+    "followers": [
+      "Jordan"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-327",
+    "title": "Tax is wrong on invoices for Quebec",
+    "description": "The invoice adds one tax and leaves out the other.",
+    "status": "open",
+    "team": "Billing",
+    "priority": "normal",
+    "reporter": "Jordan",
+    "created": "2026-11-20",
+    "followers": [
+      "Jordan"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-328",
+    "title": "Staff want a reminder to lock the calendar",
+    "description": "At the end of the month, managers forget to lock last month's calendar before payroll.",
+    "status": "open",
+    "team": "Reports",
+    "priority": "normal",
+    "reporter": "Jordan",
+    "created": "2026-11-23",
+    "followers": [
+      "Jordan"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-329",
+    "title": "Reminder text is split into two messages",
+    "description": "Long clinic names push the text over the limit, and the parts arrive out of order.",
+    "status": "open",
+    "team": "Reminders",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-11-23",
+    "followers": [
+      "Sam"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-330",
+    "title": "Reminder isn't sent on public holidays",
+    "description": "It is now sent every day of the year.",
+    "status": "closed",
+    "team": "Scheduling",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-11-24",
+    "followers": [
+      "Sam",
+      "Marcus"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-331",
+    "title": "Show in the calendar whether the reminder was delivered",
+    "description": "The front desk can't tell if a client got it, so they call to make sure.",
+    "status": "open",
+    "team": "Reminders",
+    "priority": "normal",
+    "reporter": "Priya",
+    "created": "2026-11-24",
+    "followers": [
+      "Priya",
+      "Jordan"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-332",
+    "title": "Phone app logs people out every day",
+    "description": "Staff have to sign in again each morning.",
+    "status": "open",
+    "team": "Mobile",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-11-25",
+    "followers": [
+      "Sam",
+      "Marcus"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-333",
+    "title": "Reminder for a group class goes to one person only",
+    "description": "When six people book a yoga class, only the first one gets a reminder.",
+    "status": "open",
+    "team": "Scheduling",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-11-25",
+    "followers": [
+      "Sam",
+      "Priya",
+      "Lena"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-334",
+    "title": "Search finds clients who were deleted",
+    "description": "Deleted clients still come up in search, and opening one gives an error.",
+    "status": "open",
+    "team": "Scheduling",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-11-27",
+    "followers": [
+      "Sam"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-335",
+    "title": "Texts go out at 3 am in Arizona",
+    "description": "Two clinics in Phoenix say their clients are woken up by the text about the next day's appointment.",
+    "status": "open",
+    "team": "Scheduling",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-11-27",
+    "followers": [
+      "Sam",
+      "Marcus",
+      "Lena"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-336",
+    "title": "Clinic logo is stretched in the reminder email",
+    "description": "Wide logos are squeezed into a square.",
+    "status": "open",
+    "team": "Reminders",
+    "priority": "normal",
+    "reporter": "Jordan",
+    "created": "2026-11-30",
+    "followers": [
+      "Jordan"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-337",
+    "title": "Reminder doesn't include what to bring",
+    "description": "Summit Dental wants to add \"bring your insurance card\" for first visits.",
+    "status": "open",
+    "team": "Reminders",
+    "priority": "normal",
+    "reporter": "Priya",
+    "created": "2026-11-30",
+    "followers": [
+      "Priya"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-338",
+    "title": "Sign-in page rejects long passwords",
+    "description": "Anything over 32 characters gives an error with no reason.",
+    "status": "open",
+    "team": "Accounts",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-12-01",
+    "followers": [
+      "Sam"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-339",
+    "title": "Turn off reminders for one client",
+    "description": "A client asked not to be contacted. The clinic can only turn reminders off for everyone.",
+    "status": "open",
+    "team": "Reminders",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-12-01",
+    "followers": [
+      "Sam",
+      "Priya"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-340",
+    "title": "Customer can't change the card on file",
+    "description": "The save button stays gray after the new card number is entered.",
+    "status": "open",
+    "team": "Billing",
+    "priority": "normal",
+    "reporter": "Jordan",
+    "created": "2026-12-02",
+    "followers": [
+      "Jordan"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-341",
+    "title": "Reminder time is an hour off after the clocks change",
+    "description": "Appointments booked before November 1 show the old time in the reminder.",
+    "status": "open",
+    "team": "Integrations",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-12-02",
+    "followers": [
+      "Sam",
+      "Marcus",
+      "Lena"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-342",
+    "title": "Preview the reminder before turning it on",
+    "description": "Clinics want to see what their clients will get.",
+    "status": "open",
+    "team": "Reminders",
+    "priority": "normal",
+    "reporter": "Jordan",
+    "created": "2026-12-03",
+    "followers": [
+      "Jordan"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-343",
+    "title": "Printed day list cuts off long names",
+    "description": "Names over 24 letters lose the end when the list is printed.",
+    "status": "open",
+    "team": "Reports",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-12-03",
+    "followers": [
+      "Sam"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-344",
+    "title": "Reminder still goes out after the appointment is canceled",
+    "description": "A client of Pinecrest Vet drove there for an appointment they had canceled the day before.",
+    "status": "open",
+    "team": "Scheduling",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-12-04",
+    "followers": [
+      "Sam",
+      "Marcus",
+      "Priya"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-345",
+    "title": "Email reminder lands in the spam folder",
+    "description": "Four clinics say their clients find it in spam. All four use the same mail company.",
+    "status": "open",
+    "team": "Reminders",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-12-04",
+    "followers": [
+      "Sam",
+      "Priya"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-346",
+    "title": "Password email takes ten minutes to arrive",
+    "description": "New staff wait at the sign-in page and then ask Support for help.",
+    "status": "open",
+    "team": "Accounts",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-12-07",
+    "followers": [
+      "Sam"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-347",
+    "title": "Show the office manager when Outlook needs renewing",
+    "description": "Put a reminder on their home screen two weeks before the Outlook connection runs out.",
+    "status": "open",
+    "team": "Integrations",
+    "priority": "normal",
+    "reporter": "Priya",
+    "created": "2026-12-07",
+    "followers": [
+      "Priya",
+      "Marcus"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-348",
+    "title": "Reminder uses the client's full legal name",
+    "description": "A client asked us to use the name they gave the front desk. The reminder ignores that field.",
+    "status": "open",
+    "team": "Reminders",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-12-08",
+    "followers": [
+      "Sam",
+      "Lena"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-349",
+    "title": "Report of missed appointments counts canceled ones",
+    "description": "The monthly report adds canceled appointments to the missed ones, so the number is too high.",
+    "status": "open",
+    "team": "Reports",
+    "priority": "normal",
+    "reporter": "Priya",
+    "created": "2026-12-08",
+    "followers": [
+      "Priya"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-350",
+    "title": "Clients can't reply to the reminder to cancel",
+    "description": "Replying C used to cancel the appointment. Now nothing happens and the slot stays taken.",
+    "status": "open",
+    "team": "Reminders",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-12-09",
+    "followers": [
+      "Sam",
+      "Priya",
+      "Marcus"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-351",
+    "title": "Add dark mode to the phone app",
+    "description": "Asked for by two salons that use the app in dim rooms.",
+    "status": "open",
+    "team": "Mobile",
+    "priority": "normal",
+    "reporter": "Jordan",
+    "created": "2026-12-09",
+    "followers": [
+      "Jordan"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-352",
+    "title": "Reminder has a typo in the subject line",
+    "description": "\"Your appointmnet tomorrow\".",
+    "status": "closed",
+    "team": "Reminders",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-12-10",
+    "followers": [
+      "Sam",
+      "Priya"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-353",
+    "title": "Reminder link opens a blank page on older iPhones",
+    "description": "The link to confirm an appointment shows a white screen on iOS 15.",
+    "status": "open",
+    "team": "Mobile",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-12-10",
+    "followers": [
+      "Sam",
+      "Marcus",
+      "Lena"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-354",
+    "title": "No reminder for appointments booked the same day",
+    "description": "If a client books in the morning for the afternoon, nothing goes out.",
+    "status": "open",
+    "team": "Reminders",
+    "priority": "normal",
+    "reporter": "Priya",
+    "created": "2026-12-10",
+    "followers": [
+      "Priya"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-355",
+    "title": "Two people can edit the same appointment",
+    "description": "The second person to save overwrites the first, and neither is told.",
+    "status": "open",
+    "team": "Scheduling",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-12-11",
+    "followers": [
+      "Sam",
+      "Marcus"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-356",
+    "title": "Spanish reminder has one sentence in English",
+    "description": "The last line, \"Reply C to cancel\", isn't translated.",
+    "status": "open",
+    "team": "Reminders",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-12-11",
+    "followers": [
+      "Sam",
+      "Priya"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-357",
+    "title": "Invoice reminder goes to a person who has left",
+    "description": "Oakline Salons changed owners. The reminder to pay Larkspur's invoice still goes to the old owner.",
+    "status": "open",
+    "team": "Billing",
+    "priority": "normal",
+    "reporter": "Jordan",
+    "created": "2026-12-14",
+    "followers": [
+      "Jordan"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-358",
+    "title": "Reminder doesn't say which location to go to",
+    "description": "Brightpath Clinics has four locations. The reminder only gives the name of the business.",
+    "status": "open",
+    "team": "Reminders",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-12-14",
+    "followers": [
+      "Sam",
+      "Priya",
+      "Lena"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-359",
+    "title": "Export of appointments leaves out the notes",
+    "description": "The downloaded spreadsheet has every column except the notes the front desk writes.",
+    "status": "open",
+    "team": "Scheduling",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-12-15",
+    "followers": [
+      "Sam"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-360",
+    "title": "Let clinics choose when the reminder goes out",
+    "description": "Some want it two days before, and some want it the same morning. Today it's always 24 hours.",
+    "status": "open",
+    "team": "Reminders",
+    "priority": "normal",
+    "reporter": "Priya",
+    "created": "2026-12-15",
+    "followers": [
+      "Priya",
+      "Jordan"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-361",
+    "title": "Calendar is slow to open on Monday mornings",
+    "description": "Opening the week view takes about eight seconds between 8 and 9 am.",
+    "status": "open",
+    "team": "Scheduling",
+    "priority": "normal",
+    "reporter": "Jordan",
+    "created": "2026-12-16",
+    "followers": [
+      "Jordan",
+      "Marcus"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-362",
+    "title": "Reminder shows the old address after a clinic moves",
+    "description": "Harbor Physio moved in November. The reminder still sends clients to the old building.",
+    "status": "open",
+    "team": "Scheduling",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-12-16",
+    "followers": [
+      "Sam",
+      "Marcus",
+      "Lena"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-363",
+    "title": "Reminder text sent twice to the same client",
+    "description": "Clients at Willow Lane Dental got the same reminder two minutes apart. The front desk had three people call to ask if they had two appointments.",
+    "status": "open",
+    "team": "Reminders",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-12-17",
+    "followers": [
+      "Sam",
+      "Priya"
+    ],
+    "comments": []
+  }
+]

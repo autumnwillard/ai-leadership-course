@@ -1,0 +1,18 @@
+/* Figure for U3.9: questions on the left, one tall sign-in page on the right. */
+.hz-hookup { display: grid; gap: 1rem; }
+.hz-hookup-ask { display: flex; align-items: center; gap: 0.625rem; font-weight: 700; color: var(--t); }
+.hz-hookup-ask span { display: grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; border: 1.5px solid var(--t); border-radius: 50%; font-family: var(--font-mono); font-size: 0.9375rem; box-shadow: 0 0 10px -2px var(--tg); }
+.hz-hookup-page { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: center; gap: 0.75rem; margin-top: 0.5rem; padding: 0.75rem 0.875rem; border: 1px solid var(--t); background: rgb(6 18 31 / 0.85); }
+.hz-hookup-page svg.hz-i { width: 2rem; height: 2rem; }
+.hz-hookup-page b { color: var(--fg); }
+.hz-hookup li:last-child .hz-hookup-page { border-style: dashed; }
+.hz-hookup-page p > span { display: inline-block; margin: 0.1875rem 0.375rem 0.1875rem 0; padding: 0.125rem 0.625rem; border: 1px solid var(--flt); color: var(--dim); }
+.hz-hookup-page p > span[data-on] { border-color: var(--teal); color: var(--teal); font-weight: 700; }
+.hz-hookup-page p > span[data-on]::before { content: "✓ "; }
+@media (min-width: 40rem) {
+  .hz-hookup { gap: 0; }
+  .hz-hookup li { display: grid; grid-template-columns: 15rem minmax(0, 1fr); align-items: stretch; }
+  .hz-hookup-ask { padding-right: 1rem; background: linear-gradient(var(--t), var(--t)) 100% 50% / 0.75rem 1px no-repeat; }
+  .hz-hookup-page { margin: 0; padding-block: 1rem; border-color: var(--edge); }
+  .hz-hookup li:not(:last-child) .hz-hookup-page { border-bottom: 0; }
+}

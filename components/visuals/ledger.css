@@ -1,0 +1,8 @@
+/* Figures for U3.11 (docs/VISUALS.md). */
+.hz-ledger-page { max-width: 25rem; }
+.hz-ledger-report { display: grid; gap: 1rem; }
+.hz-ledger-report li { display: grid; gap: 0.5rem; }
+.hz-ledger-report li > p:first-child { padding: 0.625rem 0.875rem; border: 1px solid var(--line); border-left: 3px solid var(--t); background: rgb(6 18 31 / 0.9); font-family: var(--font-code); font-size: 0.875rem; overflow-wrap: anywhere; }
+.hz-ledger-report li > p:last-child { display: flex; align-items: center; gap: 0.625rem; }
+.hz-ledger-report svg.hz-i { width: 1.75rem; height: 1.75rem; }
+@media (min-width: 40rem) { .hz-ledger-report li { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.25rem; align-items: center; } }

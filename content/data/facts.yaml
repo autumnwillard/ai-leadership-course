@@ -2106,3 +2106,93 @@
   confidence: primary
   notes: 'Requires v2.1.283 or later. See Audit your instruction files.'
   tags: [u2]
+
+- id: mcp-when-to-connect
+  claim: 'Anthropic suggests connecting a system through MCP when you keep copying data from a browser tab that Claude can''t see.'
+  source: https://code.claude.com/docs/en/features-overview
+  sourceTitle: 'Claude Code docs, "Extend Claude Code"'
+  date: "2026-12-28"
+  checked: "2026-12-28"
+  confidence: primary
+  notes: 'See Build your setup over time.'
+  tags: [u3]
+
+- id: mcp-directory-not-audited
+  claim: 'Anthropic reviews connectors against its listing criteria before adding them to its directory, but it doesn''t security-audit or manage any MCP server. It encourages using servers from providers you trust.'
+  source: https://code.claude.com/docs/en/security
+  sourceTitle: 'Claude Code docs, "Security"'
+  date: "2026-12-28"
+  checked: "2026-12-28"
+  confidence: primary
+  notes: 'See MCP security.'
+  tags: [u3]
+
+- id: mcp-linear-limits
+  claim: 'Linear, an issue tracker, gives an agent read and write access by default. When you sign in you can choose read-only access instead, and limit the connection to some of your teams.'
+  source: https://linear.app/docs/mcp
+  sourceTitle: 'Linear Docs, "MCP server"'
+  date: "2026-12-28"
+  checked: "2026-12-28"
+  confidence: primary
+  notes: 'Workspace data stays available when you limit teams. There is also a separate read-only address.'
+  tags: [u3]
+
+- id: mcp-atlassian-permissions
+  claim: 'Atlassian''s connection for Jira and Confluence respects your existing access and permissions, so an agent that uses your sign-in can reach what you can. Atlassian advises reviewing high-impact changes before you confirm them.'
+  source: https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/
+  sourceTitle: 'Atlassian Support, "Get started with the Atlassian MCP server"'
+  date: "2026-12-28"
+  checked: "2026-12-28"
+  confidence: primary
+  notes: '"...ensures all actions respect users'' existing access controls and permissions." "Use least privilege, review high-impact changes before confirming, and monitor audit logs for unusual activity."'
+  tags: [u3]
+
+- id: mcp-sign-out
+  claim: 'You sign in to a connection from /mcp in Claude Code, and you sign out there with Clear authentication. If the service lists connected apps in your account, Anthropic says to remove Claude Code there too.'
+  source: https://code.claude.com/docs/en/mcp
+  sourceTitle: 'Claude Code docs, "Connect Claude Code to tools via MCP"'
+  date: "2026-12-28"
+  checked: "2026-12-28"
+  confidence: primary
+  notes: 'See Authenticate with remote MCP servers and Sign out of an MCP server. /mcp can also turn a server off without removing it.'
+  tags: [u3]
+
+- id: mcp-deny-rule-hides-tool
+  claim: 'A deny rule such as mcp__tracker__delete_issue in Claude Code''s settings takes that tool away from Claude, and mcp__tracker__* covers every tool from that server.'
+  source: https://code.claude.com/docs/en/permissions
+  sourceTitle: 'Claude Code docs, "Configure permissions"'
+  date: "2026-12-28"
+  checked: "2026-12-28"
+  confidence: primary
+  notes: 'Tried in v2.1.356 with two denied tools: they were missing from the list Claude gave. The ask setting makes Claude Code ask every time.'
+  tags: [u3]
+
+- id: mcp-org-tool-controls
+  claim: 'An organization can set a tool from a claude.ai connector to ask, so that every call needs approval, or to blocked, so that Claude never sees it.'
+  source: https://code.claude.com/docs/en/mcp
+  sourceTitle: 'Claude Code docs, "Connect Claude Code to tools via MCP"'
+  date: "2026-12-28"
+  checked: "2026-12-28"
+  confidence: primary
+  notes: 'See Organization controls on connector tools. In the desktop app the ask setting works differently.'
+  tags: [u3]
+
+- id: mcp-output-limits
+  claim: 'When a result from a connected tool is very long (over 25,000 tokens or 50,000 characters by default), Claude Code saves it to a file and Claude reads the file when it needs it.'
+  source: https://code.claude.com/docs/en/mcp
+  sourceTitle: 'Claude Code docs, "Connect Claude Code to tools via MCP"'
+  date: "2026-12-28"
+  checked: "2026-12-28"
+  confidence: primary
+  notes: 'See MCP output limits and warnings. This is separate from a tool that returns one page of results at a time.'
+  tags: [u3]
+
+- id: mcp-server-status
+  claim: 'claude mcp list shows whether each connection is connected, needs you to sign in, failed or is waiting for approval.'
+  source: https://code.claude.com/docs/en/mcp
+  sourceTitle: 'Claude Code docs, "Connect Claude Code to tools via MCP"'
+  date: "2026-12-28"
+  checked: "2026-12-28"
+  confidence: primary
+  notes: 'See Server status.'
+  tags: [u3]

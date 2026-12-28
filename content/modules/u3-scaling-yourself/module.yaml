@@ -2,7 +2,7 @@ id: u3-scaling-yourself
 code: U3
 title: "Scaling yourself"
 block: use
-hours: 3
+hours: 4
 summary: "Give agents more to do as they earn it: run two at once, stop them from breaking the rules that matter most, and leave one working while you're away."
 artifact: "the folder you set up in U2, plus one automatic check and one set of instructions for a job you'd leave running"
 objectives:
@@ -16,6 +16,8 @@ objectives:
     text: "Write instructions and limits for an agent that works while you're away, and check what it did afterwards."
   - id: u3.subagents
     text: "Decide when an agent should hand a side job to a subagent, tell the subagent what it needs, and check what comes back."
+  - id: u3.connect
+    text: "Choose what to connect an agent to, limit what it can change in a system other people use, and check what it did there."
   - id: u3.debug
     text: "Trace an agent's mistake back to what caused it, and fix that so it doesn't come back."
 
@@ -234,3 +236,76 @@ lessons:
       where: terminal
       whereWhy: "The reviewer is a small file that Claude Code reads from your project folder."
       folder: u3-8-reviewer
+  - slug: 09-choose-a-connection
+    title: "Decide what to connect an agent to"
+    summary: "Your agent can work in the tools your team already uses, such as an issue tracker. Work out which connections are worth having, and what to check before you sign in."
+    goals:
+      - text: "Decide whether a job needs a connection, or whether you can paste or export what the agent needs."
+        practice: "Set up a month of work"
+      - text: "Check who made a connection, whose account it uses and what it can change before you sign in."
+        practice: "Set up a month of work"
+    sources:
+      - fact: mcp-when-to-connect
+        for: "When a connection is worth it"
+      - fact: mcp-directory-not-audited
+        for: "What it means that a connection is listed"
+      - fact: mcp-trust-and-injection
+        for: "Trusting whoever made the connection"
+      - fact: mcp-linear-limits
+        for: "Choosing read-only and picking teams when you sign in"
+      - fact: mcp-atlassian-permissions
+        for: "The agent having the same access as you"
+      - fact: mcp-sign-out
+        for: "Taking the access away again"
+    minutes: 15
+    objectives: [u3.connect]
+  - slug: 10-change-a-shared-tool
+    title: "Let an agent change things in a shared tool"
+    summary: "When an agent closes the wrong issue, your colleagues get the email and your name is on it. Limit what it can do, approve a list first, and start small."
+    goals:
+      - text: "Turn off the tools a job doesn't need, so that the agent can't use them."
+        practice: "Clear up a shared list"
+      - text: "Have an agent show you a list of changes before it makes any, and try a few before the rest."
+        practice: "Clear up a shared list"
+    sources:
+      - fact: mcp-deny-rule-hides-tool
+        for: "Turning off one tool"
+      - fact: mcp-atlassian-permissions
+        for: "The agent acting with your access"
+      - fact: mcp-org-tool-controls
+        for: "Limits your company can set"
+    minutes: 28
+    objectives: [u3.connect]
+    lab:
+      id: u3-10
+      mode: manual
+      title: "Let an agent change things in a shared tool"
+      minutes: 15
+      where: terminal
+      whereWhy: "Claude Code connects to a practice issue tracker that runs on your computer, so nothing real can change."
+      folder: u3-10-shared-tracker
+  - slug: 11-check-a-connected-agent
+    title: "Check what an agent did in another system"
+    summary: "An agent's report says what it thinks it did. Compare it with the tool's own record, and find out whether it saw everything before you use its answer."
+    goals:
+      - text: "Compare an agent's report with the tool's own record of what changed."
+        practice: "Compare the report with the record"
+      - text: "Tell whether an agent saw all of the results, or only the first page."
+        practice: "Compare the report with the record"
+    sources:
+      - fact: mcp-output-limits
+        for: "Long results being saved to a file"
+      - fact: mcp-server-status
+        for: "Seeing whether a connection is working"
+      - fact: mcp-deny-rule-hides-tool
+        for: "Turning off deleting in the lab"
+    minutes: 28
+    objectives: [u3.connect]
+    lab:
+      id: u3-11
+      mode: manual
+      title: "Check what an agent did in another system"
+      minutes: 15
+      where: terminal
+      whereWhy: "Claude Code reads and changes a practice issue tracker on your computer, and you can open its record of every change."
+      folder: u3-11-check-the-record
