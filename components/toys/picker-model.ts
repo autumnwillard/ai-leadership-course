@@ -7,7 +7,7 @@ export const PARTS: { id: PartId; name: string; blurb: string }[] = [
   { id: "skill", name: "Skill", blurb: "Steps it opens for one kind of job" },
   { id: "hook", name: "Hook", blurb: "A script that runs by itself at a set moment" },
   { id: "mcp", name: "MCP", blurb: "A connection to another system" },
-  { id: "subagent", name: "Subagent", blurb: "A helper that does a side job and reports back" },
+  { id: "subagent", name: "Subagent", blurb: "A second agent that does a side job and reports back" },
 ];
 
 /** How one moment went: fine, wrong, wasteful, or nothing to do with this. */
@@ -39,7 +39,7 @@ export const SITUATIONS: Situation[] = [
       skill: ["xoxxo", "It only opens a skill when a job seems to need it. A quick email didn't seem to, so the jargon came back."],
       hook: ["~x~x~", "A script can look for banned words, but it can't tell if a sentence is clear. It blocks “sync” in an article about calendar sync, and lets a confusing paragraph through."],
       mcp: ["xxxxx", "This connects the agent to another system. It doesn't tell the agent how you'd like it to write."],
-      subagent: ["xxxxx", "Now a helper writes the jargon instead, because nobody has told it what you like either."],
+      subagent: ["xxxxx", "Now a subagent writes the jargon instead, because nobody has told it what you like either."],
     },
   },
   {
@@ -54,7 +54,7 @@ export const SITUATIONS: Situation[] = [
       skill: ["~....", "It works, but you wrote a set of steps for something you'll only do once. One sentence would have been enough."],
       hook: ["~xxxx", "You built a script to block one piece of news. Tomorrow it blocks the update that's meant to announce it."],
       mcp: ["x....", "The agent can use another system now. But nobody told it the news is a secret, so the news goes in the update."],
-      subagent: ["~....", "The helper doesn't know the news is a secret either. You'd still have to tell it, so you may as well just say so in a prompt."],
+      subagent: ["~....", "The subagent doesn't know the news is a secret either. You'd still have to tell it, so you may as well just say so in a prompt."],
     },
   },
   {
@@ -69,7 +69,7 @@ export const SITUATIONS: Situation[] = [
       skill: ["oxoxo", "It has good steps for checking links, but it still decides when to use them. Two of the edits looked too small to bother."],
       hook: ["ooooo", "The script runs after each edit, whether or not the agent thinks it's needed."],
       mcp: ["xxxxx", "The agent can use another system now, but nothing tells it to check the links."],
-      subagent: ["oxxxx", "A helper could check the links, but somebody has to remember to send it after every edit."],
+      subagent: ["oxxxx", "A subagent could check the links, but somebody has to remember to send it after every edit."],
     },
   },
   {
@@ -84,7 +84,7 @@ export const SITUATIONS: Situation[] = [
       skill: ["o...o", "It opens the steps when you ask for a digest. The rest of the time, they aren't in the way."],
       hook: ["x...x", "A script does the same fixed thing every time. It can't decide which customer comments are worth including."],
       mcp: ["x...x", "It can open the customers' messages now, but it doesn't know the 12 steps for turning them into a digest."],
-      subagent: ["x...x", "A helper can do the work. Somebody still has to give it the 12 steps."],
+      subagent: ["x...x", "A subagent can do the work. Somebody still has to give it the 12 steps."],
     },
   },
   {
@@ -99,7 +99,7 @@ export const SITUATIONS: Situation[] = [
       skill: ["xxxxx", "You've written down what to do with a ticket, but the agent still can't open one."],
       hook: ["~x~xx", "A script could load tickets at a set moment. It can't guess which one you're about to ask for."],
       mcp: ["ooooo", "It opens the ticket you mention and sees the latest version. To start with, let it read tickets but not change them."],
-      subagent: ["xxxxx", "The helper can't get into the support tool either, so it needs you to paste the ticket."],
+      subagent: ["xxxxx", "The subagent can't get into the support tool either, so it needs you to paste the ticket."],
     },
   },
   {
@@ -114,7 +114,7 @@ export const SITUATIONS: Situation[] = [
       skill: ["~oxxx", "You wrote steps for a question you'll ask once, and the agent still reads all 30 files in your session."],
       hook: ["xx...", "A script can find the word “Outlook”. It can't tell a clinic that asked for it from one that complained about it."],
       mcp: ["~oxxx", "It could already open the files. The problem is how much there is to read, and that hasn't changed."],
-      subagent: ["ooooo", "The helper reads all 30 files and comes back with a list of clinics. Your session stays on the plan."],
+      subagent: ["ooooo", "The subagent reads all 30 files and comes back with a list of clinics. Your session stays on the plan."],
     },
   },
 ];

@@ -34,6 +34,9 @@ test.afterAll(resetDb);
 test.describe.configure({ timeout: 180_000 });
 
 async function expectNoAxeViolations(page: Page) {
+  // Next drops the title for a moment while it refreshes after a save.
+  await page.waitForTimeout(500);
+  await expect(page).toHaveTitle(/\S/);
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
     .analyze();

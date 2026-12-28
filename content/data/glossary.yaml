@@ -94,13 +94,13 @@ terms:
     term: Subagent
     aliases: [sub-agent, delegated agent]
     category: agents
-    short: A helper agent the main agent starts for a side task. It works in its own context window and returns only a summary.
+    short: A second agent that the main agent starts for a side task. It works in its own context window and returns only a summary.
     long: >-
       Subagents keep a long exploration or review from flooding the main session's context with file reads.
       They are useful for research and checking work, but each one costs tokens, and you only see its summary unless you look at its transcript.
-      A subagent is not a second opinion by default; it inherits whatever framing the main agent gives it.
+      It hasn't seen your conversation, only the message the main agent writes for it. That makes it a useful fresh reviewer, but it's usually the same model or a smaller one, so don't expect a smarter answer.
     related: [context-window, parallel-agents, cost-per-task]
-    lessons: [u3-scaling-yourself/05-debug-a-bad-session]
+    lessons: [u3-scaling-yourself/06-when-to-use-a-subagent, u3-scaling-yourself/07-brief-a-subagent, u3-scaling-yourself/08-build-a-reviewer]
 
   - id: plan-mode
     term: Plan mode

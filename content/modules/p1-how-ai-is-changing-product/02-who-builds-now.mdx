@@ -1,3 +1,4 @@
+import { ShipToy } from "@/components/toys/ship-toy";
 import { SplitTheBundle } from "@/components/visuals/p12";
 
 <Step>
@@ -65,27 +66,11 @@ Now you can answer Theo. The new wording is lane 1. The reminder sends messages 
 
 ## Sort five more changes
 
-Word gets around, and other PMs send you five more changes their agents have made. For each one, choose a lane and write down what would happen if it were wrong. If there's more than one change in it, decide whether to split it.
+Word gets around, and on Monday five other PMs each send you a pull request that their agent made. Lena has 8 hours this week for changes from PMs. A lane 3 change won't go out this week, because an engineer has to build it, but Lena still has to plan it.
 
-1. Fix a spelling mistake on the sign-up page.
-2. Add a filter that shows only today's appointments.
-3. Let receptionists see the notes that doctors write about patients.
-4. Move the "New booking" button to the top of the screen, and change the button's color.
-5. Correct a broken link on the billing page, and raise the late-cancellation fee from $20 to $25.
+<ShipToy />
 
-</Step>
-
-<Step>
-
-## How I'd sort them
-
-1. **Lane 1.** The worst case is another spelling mistake.
-2. **Lane 2.** If the filter hides an appointment by mistake, a patient could be missed, so somebody should try it with real-looking data. You can switch it off if it goes wrong.
-3. **Lane 3.** It might be a tiny change, but it decides who can see private information. Once somebody has read it, you can't undo that.
-4. **Lane 2, with no need to split.** Both parts change how the screen looks, and one flag can switch them both off.
-5. **Split it.** The link is lane 1. The fee is lane 3, because it changes what people get charged. The billing page isn't risky in itself. What matters is what each change does there.
-
-If you chose a stricter lane than I did, that's fine. If you chose a looser one, look again at what couldn't be undone.
+The last pull request is the one to remember. The billing page isn't risky in itself. What matters is what each change does there, so the link can go out while the fee waits. The button is different: both parts change how the screen looks, and one flag can switch them both off, so there's no need to cut it.
 
 </Step>
 

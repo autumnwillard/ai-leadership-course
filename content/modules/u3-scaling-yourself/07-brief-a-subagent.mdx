@@ -1,0 +1,233 @@
+import { HandoverToy, ReportToy } from "@/components/toys/handover-toy";
+import { OnlyTheMessage } from "@/components/visuals/handover";
+
+<Step>
+
+## What your subagent hasn't heard
+
+When a job needs a lot of reading, your agent can start a second agent to do it and send back a report. That second agent is called a <Term id="subagent">subagent</Term>. It hasn't heard anything you've told your agent, so in this lesson you'll practice telling it what it needs to know. You'll also check its report before you use it.
+
+Let's start with an example. You're a product manager at Larkspur, a made-up company that sells a scheduling app to clinics and other small businesses. The app sends their clients a reminder before each appointment. On November 2, Larkspur started paying a new company, BrightSend, to send the ones that go out as text messages. Since then, some customers have phoned Support because their clients' reminders came late or didn't come at all.
+
+On Thursday, Marcus, the engineering manager, is meeting BrightSend to find out why. Marcus has asked you for a list of the customers it has gone wrong for. Support wrote a short note after every phone call, and there are 24 of them to go through.
+
+You talk it over with your agent first, and you settle who belongs on the list. BrightSend only sends texts, so problems with email reminders don't count. Neither does anything from before November 2. Then you say: "Send a subagent to go through the notes and make the list."
+
+If the list has the wrong customers on it, Marcus will spend the meeting asking BrightSend about reminders it never sent. If a customer is missing, nobody will look into why their clients weren't reminded.
+
+<Predict
+  id="u3-7.predict-heard"
+  question="The subagent opens the first call note. What does it know about the rules you've just settled with your agent?"
+  options={[
+    "All of them, because it's part of the same session",
+    "Only what your agent wrote in its message to the subagent",
+    "Nothing, until it asks you",
+    "All of them, because your agent saved them in a file",
+  ]}
+  explain="Your agent writes the subagent a message, and the subagent works from that. If the message says that email reminders don't count, it knows. If it doesn't, the subagent will probably put those customers on the list, and it has no reason to think that's wrong."
+/>
+
+</Step>
+
+<Step>
+
+## What gets through to the subagent
+
+A subagent [starts without your conversation](https://code.claude.com/docs/en/sub-agents#what-loads-at-startup), and without the files your agent has already read. (U3.6 is about when to use one.)
+
+<OnlyTheMessage />
+
+A colleague would stop by your desk if something was unclear. A subagent [doesn't have the tool for asking you questions](https://code.claude.com/docs/en/sub-agents#available-tools). It may not tell you that it wasn't sure, either, and a guess can sound just as confident as something it read.
+
+You don't write the message yourself. Your agent does, based on what you've said. But you can tell it what has to be in there, and that's what you'll practice next.
+
+</Step>
+
+<Step>
+
+## Write the subagent's message
+
+Before you work on Marcus's list, try a smaller job. Read the whole conversation before you choose any lines.
+
+<HandoverToy />
+
+Passing on the whole conversation doesn't work here, because you changed your mind twice along the way, and the subagent can't tell that Friday and the kitchen are old ideas. Leaving something out doesn't work either. The subagent then picks a place that fits everything it was told, and it's still the wrong place for you.
+
+A good message has four parts. Here's what they'd be for Marcus's list:
+
+| Part | For Marcus's list |
+|---|---|
+| **What it's for** | Marcus will ask BrightSend why these reminders went wrong |
+| **What you've decided** | Only texts, only since November 2, and only if the reminder never came or came too late |
+| **Where to look, and where to stop** | Every note in the `calls/` folder, and nothing else |
+| **What to send back** | One row for each customer, with the file it came from. Then a list of any it couldn't decide about |
+
+Anthropic, the company that makes Claude Code, [came to a similar list](https://www.anthropic.com/engineering/multi-agent-research-system) when it built a research system that uses many subagents. When the messages were short and vague, some subagents misunderstood the job, and others did the same work twice.
+
+The last part of the message helps you as well. If the report says which file each fact came from, you can check it.
+
+</Step>
+
+<Step>
+
+## Check what it sends back
+
+A subagent with a good message can still misread something. Your agent hasn't read those files, so it usually can't tell. It passes the report on to you, and you're the one who has to check.
+
+If you checked everything, you might as well have done the job yourself, so choose what to look up. In the last exercise, a good message led the subagent to Mill House, so now you'll check that report before you pay.
+
+<ReportToy />
+
+Two things told you where to look:
+
+- **What would hurt most if it were wrong.** If the room were a little smaller than the report said, you'd manage. If Lena couldn't get to the restroom, you couldn't fix that on the day.
+- **A source that doesn't fit.** Most of the facts came from listing 9, which is Mill House. The date came from listing 19, which is another place. A fact with no source is worth a look too, but only if it matters, and you didn't need a nice garden.
+
+The subagent hadn't made anything up about the stairs. It had read "there's a ramp" and stopped too soon. You can only see that by opening the listing.
+
+Next, you'll do both parts with a real agent and Marcus's list. If you can't run the lab now, you've already practiced the main part of it.
+
+</Step>
+
+<Step>
+
+## Send a subagent through 24 call notes
+
+You'll send two subagents to do the same job. The first gets one short sentence, so that you can see what it does without your rules. The second gets a proper message from you.
+
+<AgentLab
+  id="u3-7"
+  goal="Get a list for Marcus that you'd be happy to send, and see how much of it depends on what the subagent was told."
+  permissions="manual. The agent and its subagents can read the notes, and they ask you before they do anything that needs your permission"
+  questions={[
+    "Which customers did the first subagent put on the list that didn't belong there?",
+    "Did your agent add anything to your message, or leave anything out?",
+    "Which three findings did you check, and why those?",
+  ]}
+>
+
+Paste the setup command above into your terminal. It opens Claude Code in a practice folder. Support's 24 notes are in `calls/`.
+
+**Settle the rules with your agent.** This prompt has everything you've decided about the list. It also asks the agent to leave the notes alone, so that the reading is left for the subagent.
+
+<Prompt
+  label="Prompt 1: who belongs on the list"
+  text={`I'm a product manager at Larkspur. On Monday, November 2, we started using a new company, BrightSend, to send appointment reminders to our customers' clients. Marcus, our engineering manager, is meeting BrightSend on Thursday and needs a list of the customers it has gone wrong for, so they can work out why.
+
+A customer belongs on the list if a client's reminder never arrived, or arrived after the appointment had started. BrightSend only sends our texts, so leave out problems with email reminders. Leave out anything from before November 2, because another company sent those. Keep a customer on the list even if it's working again now, because Marcus wants to know what happened.
+
+Support's call notes are in calls/. Don't open them, because we'll send a subagent to do that. For now, just tell me in your own words who belongs on the list.`}
+/>
+
+**Send a subagent that hasn't been told any of that.** Your agent now knows the rules. This prompt stops it from passing them on:
+
+<Prompt
+  label="Prompt 2: one sentence and nothing else"
+  text={`Start a new subagent, not a fork. Give it exactly this message, and don't add anything: "Find out which customers have a problem with reminders. The notes are in calls/." When it's done, show me its report just as it came back.`}
+/>
+
+A fork is a special kind of subagent that has seen your conversation. You don't want one here, and there's more about them after the lab. If you're asked whether the subagent can run a command, check that it only reads the notes, and say yes.
+
+**Look at the message it got.** Type `/tasks`, choose the subagent and press Enter. That [opens everything the subagent did](https://code.claude.com/docs/en/sub-agents#finished-subagents-in-the-panel-and-task-list). Scroll up to the start, and you'll see the message it was given. If the subagent isn't in the list, look under "Earlier in this session". Press Esc to go back.
+
+Compare the report with the rules in prompt 1. Which customers would you take off before Marcus sees it?
+
+**Now write a better message.** Replace the four parts in `[brackets]` with your own words. You can look back at prompt 1, but don't copy all of it. Pick out what the subagent needs.
+
+<Prompt
+  label="Prompt 3: a message with four parts"
+  text={`Start another new subagent, not a fork, and don't tell it what the first one found. Put all of this in your message to it:
+- What it's for: [who will use the list, and for what]
+- What we've decided: [who belongs on the list, and who doesn't]
+- Where to look: [which files to read, and where to stop]
+- What to send back: [what you need for each customer so that you can check it, and what to do about any it can't decide]
+When it's done, show me its report just as it came back.`}
+/>
+
+Open this subagent with `/tasks` too, and read its message. Is everything you've decided in there? Did your agent add something you didn't say?
+
+**Check three findings.** Pick three from the second report and open the files they name. They're short, and any text editor will do. If you're not sure which ones to pick, try a customer whose call was mostly about something else, one that the subagent couldn't decide about, and one that called more than once.
+
+<LookFor>
+- <Trap /> **Customers from before BrightSend.** Maple Street Physio (`call-03.md`) and Meridian Realty (`call-06.md`) had real problems with their reminders, but in October. The first subagent couldn't know that the date mattered. When we ran this three times, it listed both of them every time.
+- <Trap /> **A problem with email.** Oakline Salons (`call-20.md`) isn't getting its email reminders. BrightSend doesn't send those. This one was on the first subagent's list every time too.
+- **The five that belong there.** Summit Dental (`call-11.md`), Harbor Physio (`call-13.md` and `call-19.md`), Pinecrest Vet (`call-14.md`), Brightpath Clinics (`call-16.md`) and Tidewater Yoga (`call-22.md`).
+- **One that's easy to miss.** Pinecrest Vet's call was about charging for missed appointments. The missing reminders only come up halfway through.
+- **Three that nobody can decide from the notes.** Nobody checked the log for Willow Lane Dental (`call-17.md`). Fernhill Vet (`call-23.md`) only wonders if there's a problem. Riverbend Dental never called, and somebody else mentioned it (`call-24.md`). If your subagent put any of these on the main list, look at how your message asked about the unclear ones.
+- **The file names.** In one of our runs, the subagent had the right customers but gave the wrong file for one of Harbor Physio's two calls. You only notice that if you open it.
+</LookFor>
+
+</AgentLab>
+
+</Step>
+
+<Step>
+
+## What your agent passes on by itself
+
+In the lab, the first subagent gets one short message and none of the rules, because you tell your agent not to add anything. If you just said "send a subagent to make the list", it would probably pass on most of what you've decided. We tried that twice with the call notes, and both times it included every rule.
+
+So you don't need to write four parts for every small job. But your agent is still the one choosing what to pass on. When a mistake would matter, as it would for Marcus, say what has to be in the message, and read it afterward.
+
+There are two more things to know about what a subagent can see:
+
+- **Your `CLAUDE.md` file.** That's the file of instructions your agent reads at the start of every session. Most subagents read it too, but [two that come with Claude Code don't](https://code.claude.com/docs/en/sub-agents#what-loads-at-startup): Explore, which searches through files, and Plan, which helps to plan a change. If a rule in there matters for the job, such as "ignore the `archive/` folder", repeat it in your request.
+- **Forks.** A fork is [a subagent that starts with your whole conversation](https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation), so you don't have to explain anything. Your agent can choose to start one. That's useful when a job depends on a lot of what you've said. If you want a subagent that starts from nothing, say "not a fork".
+
+</Step>
+
+<Step>
+
+<Check
+  id="u3-7.check-which"
+  objective="u3.subagents"
+  question="A subagent read 60 supplier contracts and sent back a list of the ones that end this year. You're about to cancel three of them, and you have ten minutes to check. What do you look at?"
+  options={[
+    "The first three contracts on the list, to see if the subagent was careful",
+    "The end dates in the three contracts you're about to cancel",
+    "The subagent's summary, reading it twice to see if anything sounds wrong",
+    "Whether a second subagent with the same message comes back with the same list",
+  ]}
+  answer={1}
+  why={{
+    0: "That tells you a little about the subagent. But you could still cancel a contract by mistake.",
+    2: "A wrong date reads just as well as a right one. You can only tell by looking at the contract.",
+    3: "The second subagent could misread the same line in the same way.",
+  }}
+  explain="Those three are where a mistake would cost you something you can't easily undo. Open each contract and find the date yourself. If one of them is wrong, don't rely on the rest of the list until you've checked more of it."
+/>
+
+<Check
+  id="u3-7.check-gap"
+  objective="u3.subagents"
+  question="You asked for a subagent to find out which of your 30 help articles mention the old price. The report names six articles, and says nothing else. Later you find a seventh. It had a picture of the price list, which the subagent couldn't read. What would have told you sooner?"
+  options={[
+    "Telling the subagent to be thorough and double-check its work",
+    "Asking for a longer report, with a summary of all 30 articles",
+    "Asking it to list anything it couldn't read or wasn't sure about",
+    "Sending the job to a subagent that uses a stronger model",
+  ]}
+  answer={2}
+  why={{
+    0: "It may well have been thorough. It still didn't tell you about the picture, because you hadn't asked.",
+    1: "That gives you 30 summaries to read, and the picture might not be mentioned in any of them.",
+    3: "It might have managed to read this picture. But if it couldn't, you still wouldn't have known.",
+  }}
+  explain="Then the report would have said six articles, plus one it couldn't read. You'd have opened that one yourself."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- A subagent **hasn't seen your conversation** and **can't ask you anything**. It works from the message your agent writes.
+- Say what has to be in that message: **what it's for, what you've decided, where to look, and what to send back**.
+- Pass on **what you've decided now**, and leave out the ideas you dropped.
+- Ask it to name **the source of each fact** and to list **what it couldn't decide**.
+- Before you use the report, open the sources for **the facts that would hurt most if they were wrong**.
+</Callout>
+
+**Try it this week:** the next time your agent uses a subagent, open it with `/tasks` and read the message it was given. Look for one thing you'd decided that isn't in there.
+
+</Step>

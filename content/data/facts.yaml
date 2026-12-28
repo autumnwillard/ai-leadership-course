@@ -1846,3 +1846,153 @@
   confidence: primary
   notes: '"there''s no *guarantee* that it''ll follow your instructions"; "Claude Code applies this every time".'
   tags: [u1, u3]
+
+- id: subagent-starts-fresh
+  claim: 'A Claude Code subagent starts without your conversation or the files your session has read. Claude writes it a message that describes the task, and it works from that.'
+  source: https://code.claude.com/docs/en/sub-agents
+  sourceTitle: 'Claude Code docs, "Create custom subagents"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"It doesn''t see your conversation history, the skills you''ve already invoked, or the files Claude has already read." Exception: a fork inherits the conversation. Custom and general-purpose subagents do load CLAUDE.md; the built-in Explore and Plan ones do not. See What loads at startup.'
+  tags: [u3]
+
+- id: subagent-claude-md
+  claim: 'Most subagents read your CLAUDE.md, but the built-in Explore and Plan ones skip it, so a rule that one of them must follow has to be repeated in your request.'
+  source: https://code.claude.com/docs/en/sub-agents
+  sourceTitle: 'Claude Code docs, "Create custom subagents"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"If a rule must [reach the subagent], such as ''ignore the vendor/ directory,'' restate it in the prompt you give Claude when delegating."'
+  tags: [u3]
+
+- id: subagent-when-to-use
+  claim: 'Anthropic suggests a subagent when a job is self-contained, produces a lot of output you don''t need, or should have fewer tools, and the main conversation for quick changes or work with a lot of back-and-forth.'
+  source: https://code.claude.com/docs/en/sub-agents
+  sourceTitle: 'Claude Code docs, "Create custom subagents"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: 'See Choose between subagents and main conversation.'
+  tags: [u3]
+
+- id: subagent-background-default
+  claim: 'Subagents that Claude starts from your main conversation run in the background by default, so you can keep working. If one needs permission, the question appears in your session with the subagent''s name.'
+  source: https://code.claude.com/docs/en/sub-agents
+  sourceTitle: 'Claude Code docs, "Create custom subagents"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: 'See Run subagents in foreground or background.'
+  tags: [u3]
+
+- id: subagent-cannot-ask-you
+  claim: 'A Claude Code subagent does not have the tool that asks you questions.'
+  source: https://code.claude.com/docs/en/sub-agents
+  sourceTitle: 'Claude Code docs, "Create custom subagents"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '`AskUserQuestion` is on the short list of tools removed from every subagent. Permission prompts do still reach you. See Available tools.'
+  tags: [u3]
+
+- id: subagent-file-format
+  claim: 'A custom subagent is a Markdown file in .claude/agents/ (one project) or ~/.claude/agents/ (all your projects). Only a name and a description are required, and the description tells Claude when to use it.'
+  source: https://code.claude.com/docs/en/sub-agents
+  sourceTitle: 'Claude Code docs, "Create custom subagents"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: 'The text under the frontmatter is the subagent''s own instructions. Claude Code notices new or changed files within a few seconds; restart if it can''t find one.'
+  tags: [u3]
+
+- id: subagent-tools-limit
+  claim: 'The tools line in a subagent''s file limits what it can do. If you leave it out, the subagent gets every tool available to subagents.'
+  source: https://code.claude.com/docs/en/sub-agents
+  sourceTitle: 'Claude Code docs, "Create custom subagents"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: 'Best practices adds, of a reviewer with only Read, Grep and Glob: "that limit is enforced by Claude Code rather than requested in a prompt."'
+  tags: [u3]
+
+- id: subagent-invoke
+  claim: 'You can name a subagent in your message, in which case Claude decides whether to use it, or type @ and pick it from the list to make sure it runs.'
+  source: https://code.claude.com/docs/en/sub-agents
+  sourceTitle: 'Claude Code docs, "Create custom subagents"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: 'See Invoke subagents explicitly. The typed form is @agent-<name>.'
+  tags: [u3]
+
+- id: subagent-no-smarter
+  claim: 'Anthropic says handing a task to a subagent gives you parallel work or a fresh pair of eyes, but not a smarter answer, and that it costs extra tokens and can be slower.'
+  source: https://code.claude.com/docs/en/best-practices
+  sourceTitle: 'Claude Code docs, "Best practices for Claude Code"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"You get parallelism or a fresh pair of eyes out of it, but not a smarter answer." See Know what subagents cost.'
+  tags: [u3]
+
+- id: reviewer-always-finds-something
+  claim: 'Anthropic warns that a reviewer asked to find problems will always find something, so tell it which kinds of problem matter and what to skip.'
+  source: https://code.claude.com/docs/en/best-practices
+  sourceTitle: 'Claude Code docs, "Best practices for Claude Code"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"A reviewer that''s asked to find problems will always find *something*." See Review against your spec.'
+  tags: [u3]
+
+- id: subagent-task-description
+  claim: 'Anthropic''s research team found that each subagent needs an objective, an output format, guidance on tools and sources, and clear boundaries. With short, vague instructions, subagents misread the task or repeated each other''s work.'
+  source: https://www.anthropic.com/engineering/multi-agent-research-system
+  sourceTitle: 'Anthropic, "How we built our multi-agent research system"'
+  date: "2025-06-13"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: 'Published June 2025. About Anthropic''s own research system, not Claude Code.'
+  tags: [u3]
+
+- id: subagent-automatic
+  claim: 'Claude Code comes with built-in subagents that Claude starts by itself when it judges that one suits the task.'
+  source: https://code.claude.com/docs/en/sub-agents
+  sourceTitle: 'Claude Code docs, "Create custom subagents"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"Claude Code includes built-in subagents that Claude automatically uses when appropriate."'
+  tags: [u3]
+
+- id: subagent-context-not-the-reason
+  claim: 'Anthropic says running out of context is rarely the problem anymore, so that alone is a weak reason to use a subagent. Long output still stays in the main conversation for the rest of the session unless a subagent handles it.'
+  source: https://code.claude.com/docs/en/best-practices
+  sourceTitle: 'Claude Code docs, "Best practices for Claude Code"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: 'See Know what subagents cost ("it would otherwise ride along for the rest of the session") and the table of older advice near the end of the page.'
+  tags: [u3]
+
+- id: subagent-transcript
+  claim: 'In the terminal, you can type /tasks and press Enter on a subagent to open its transcript, including after it has finished.'
+  source: https://code.claude.com/docs/en/sub-agents
+  sourceTitle: 'Claude Code docs, "Create custom subagents"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: 'See Finished subagents in the panel and task list. Older ones are under "Earlier in this session" (v2.1.319 or later). Tried in v2.1.356: the transcript starts with the message, marked "From main", and Esc goes back.'
+  tags: [u3]
+
+- id: subagent-fork
+  claim: 'A fork is a subagent that inherits the whole conversation instead of starting fresh. Fork mode is on by default, so Claude can start one on its own.'
+  source: https://code.claude.com/docs/en/sub-agents
+  sourceTitle: 'Claude Code docs, "Create custom subagents"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"A fork is a subagent that inherits the entire conversation so far instead of starting fresh." See Fork the current conversation.'
+  tags: [u3]

@@ -65,11 +65,11 @@ test("a brand-new learner gets a Start command, the first lesson and empty instr
   await expect(readout(page).getByRole("heading", { name: "First mission" })).toBeVisible();
   await expect(readout(page).getByRole("link", { name: /Begin/ })).toHaveAttribute("href", `/m/${U0[0]}`);
   await expect(readout(page).getByRole("link", { name: "Take the diagnostic" })).toBeVisible();
-  await expect(item(page, "Missions")).toContainText("0/87");
+  await expect(item(page, "Missions")).toContainText("0/90");
   await expect(item(page, "Review")).toContainText("Unlocks as you finish lessons");
   await expect(page.locator("#deck")).toContainText("No sessions yet this week");
   // The brain: a text alternative naming the current lesson, and a canvas once the renderer loads.
-  await expect(page.getByRole("img", { name: /^Course network shaped like a brain: 87 lessons, 0 done\. Current lesson U0\.1 / })).toBeVisible();
+  await expect(page.getByRole("img", { name: /^Course network shaped like a brain: 90 lessons, 0 done\. Current lesson U0\.1 / })).toBeVisible();
   await expect(brain(page).locator("canvas")).toHaveCount(1, NAV);
   await expect(brain(page)).toHaveAttribute("data-ready", "");
   await expect(brain(page).locator("canvas")).toHaveAttribute("aria-hidden", "true");
@@ -295,8 +295,8 @@ test("finishing a module shows the module-complete state", async ({ page }) => {
   await expect(item(page, "Continue")).toContainText("U0 complete");
   await expect(readout(page).getByRole("heading", { name: "Module complete" })).toBeVisible();
   await expect(readout(page).getByRole("link", { name: /Next: U1\.1/ })).toBeVisible();
-  await expect(item(page, "Missions")).toContainText("4/87");
-  await expect(page.getByRole("img", { name: /^Course network shaped like a brain: 87 lessons, 4 done\. Current lesson U1\.1 / })).toBeVisible();
+  await expect(item(page, "Missions")).toContainText("4/90");
+  await expect(page.getByRole("img", { name: /^Course network shaped like a brain: 90 lessons, 4 done\. Current lesson U1\.1 / })).toBeVisible();
 });
 
 /** Mid-course: U0 and U1.1 done (U1.1's cards come due), U1.2 in progress. */
@@ -550,7 +550,7 @@ test("an unwritten lesson says so and offers nothing to open", async ({ page }) 
   // The course ends with the capstones, which aren't written; Previous wraps round from the first lesson.
   const prev = card(page).getByRole("button", { name: "Previous lesson" });
   for (let i = 0; i < 6; i++) await prev.click();
-  await expect(card(page).locator(".hc-pos")).toHaveText(/^Lesson 87\/ of 87$/);
+  await expect(card(page).locator(".hc-pos")).toHaveText(/^Lesson 90\/ of 90$/);
   await expect(card(page)).toContainText("Not written yet");
   await expect(card(page)).toContainText("nothing to open yet");
   await expect(card(page).locator(".btn")).toHaveCount(0);

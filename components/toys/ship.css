@@ -1,0 +1,67 @@
+/* "Get five changes to Friday" (P1.2): each pull request has a road through its lane to customers. HUD tokens only. */
+.toy-ship-key { --t: var(--cyan); --tg: transparent; display: grid; gap: 0.5rem; }
+.toy-ship-key li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0.625rem; }
+.toy-ship-key svg.hz-i { width: 1.75rem; height: 1.75rem; stroke-width: 2.25; }
+.toy-ship-key p > span { margin-left: 0.25rem; color: var(--dim); }
+.toy-ship-key small { display: block; font-size: 0.9375rem; line-height: 1.35; }
+
+.toy-ship-head { margin-top: 1.25rem; scroll-margin-top: 7rem; }
+.toy .toy-ship-head { font-family: var(--font-display); font-size: 1.125rem; }
+.toy-ship-end { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0.75rem; margin-top: 0.5rem; padding: 0.75rem; border: 1px solid var(--t); }
+.toy-ship-end svg.hz-i { width: 2.25rem; height: 2.25rem; }
+.toy-ship-end b { color: var(--t); }
+.toy-ship-end ul { margin: 0.25rem 0; padding-left: 1.125rem; list-style: disc; }
+.toy-ship-end, .toy-ship-unit { --t: var(--cyan); --tg: var(--glow-2); }
+.toy-ship-end[data-tone="teal"], .toy-ship-unit[data-tone="teal"] { --t: var(--teal); --tg: rgb(55 220 192 / 0.4); }
+.toy-ship-unit[data-tone="amber"] { --t: var(--amber); --tg: rgb(255 182 72 / 0.4); }
+.toy-ship-end[data-tone="red"], .toy-ship-unit[data-tone="red"] { --t: var(--red); --tg: rgb(255 133 149 / 0.4); }
+
+.toy-ship-prs { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+.toy-ship-prs > li { position: relative; display: grid; border: 1px solid var(--edge); background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 100%, var(--void); }
+.toy-ship-prs > li[data-cut] { gap: 0.375rem; border-color: transparent; background: none; }
+.toy-ship-prs > li[data-cut] .toy-ship-unit { border: 1px solid var(--edge); background: var(--void); }
+.toy-ship-unit { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.625rem 0.75rem; padding: 0.75rem; }
+.toy-ship-unit[data-tone] { box-shadow: inset 3px 0 0 var(--t); }
+.toy-ship-parts, .toy-ship-then { grid-column: 1 / -1; }
+.toy-ship-parts { display: grid; gap: 0.375rem; }
+.toy-ship-parts li { --t: var(--azure); --tg: transparent; display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.625rem; align-items: center; line-height: 1.35; }
+.toy-ship-parts svg.hz-i { width: 1.5rem; height: 1.5rem; stroke-width: 2.5; }
+.toy-ship-then { font-size: 0.9375rem; line-height: 1.45; }
+.toy-ship-then b { color: var(--t); }
+
+.toy-ship-pick { display: flex; align-items: center; }
+.toy-ship-pick > span { margin-right: 0.5rem; font-size: 0.875rem; color: var(--dim); }
+.toy-ship-pick label { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-left: -1px; border: 1px solid var(--edge); background: var(--hull); font-family: var(--font-mono); font-weight: 700; cursor: pointer; }
+.toy-ship-pick label:hover { background: var(--hover); }
+.toy-ship-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.toy-ship-pick label:has(input:checked) { background: var(--cyan); border-color: var(--cyan); color: var(--on-cyan); }
+.toy-ship-pick label:has(input:focus-visible) { z-index: 1; outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+.toy-ship-road { justify-self: end; width: 100%; max-width: 11rem; }
+.toy-ship-road circle { fill: var(--hull); stroke: var(--t); stroke-width: 1.5; }
+.toy-ship-road .hz-i { stroke-width: 2.75; }
+.toy-ship-go { fill: none; stroke: var(--t); stroke-width: 3; stroke-dasharray: 1; animation: toy-ship-go var(--dur-reveal) var(--ease-hud); }
+.toy-ship-back { fill: none; stroke: var(--t); stroke-width: 2; }
+@keyframes toy-ship-go { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+.toy-ship-cut { justify-self: start; min-height: 2.75rem; margin: 0 0.75rem 0.75rem; padding: 0.25rem 1rem; border: 1px dashed var(--cyan); background: var(--hull); font-size: 0.9375rem; color: var(--cyan); cursor: pointer; }
+.toy-ship-cut:hover { background: var(--hover); }
+[data-cut] > .toy-ship-cut { margin: 0; }
+
+.toy-ship-day { margin-top: 1rem; }
+.toy-ship-day strong { color: var(--amber); }
+.toy-ship-bar { position: relative; display: flex; height: 1.25rem; margin: 0.375rem 0 1.75rem; border: 1px solid var(--line); background: var(--void); }
+.toy-ship-bar i { border-right: 2px solid var(--void); background: var(--cyan); transition: width var(--dur-base) var(--ease-hud); }
+.toy-ship-day[data-over] .toy-ship-bar i { background: repeating-linear-gradient(135deg, var(--amber) 0 6px, rgb(255 182 72 / 0.6) 6px 9px); }
+.toy-ship-bar span { position: absolute; top: -0.375rem; bottom: -0.375rem; padding: 1.75rem 0 0 0.375rem; border-left: 2px solid var(--ink); font-size: 0.875rem; line-height: 1; white-space: nowrap; }
+
+@media (max-width: 39.99rem) {
+  /* The word goes above the buttons, so the road gets the width. */
+  .toy-ship-pick { flex-wrap: wrap; width: 8.5rem; }
+  .toy-ship-pick > span { flex-basis: 100%; }
+}
+@media (min-width: 40rem) {
+  .toy-ship-key { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .toy-ship-unit { grid-template-columns: minmax(0, 1fr) auto 10.5rem; }
+  .toy-ship-parts { grid-column: 1; }
+}

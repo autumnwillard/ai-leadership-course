@@ -1,3 +1,4 @@
+import { SwitchoffToy } from "@/components/toys/switchoff-toy";
 import { BetaBars, RouterSplit } from "@/components/visuals/p5";
 
 <Step>
@@ -137,12 +138,11 @@ There are also [EU laws about telling people they're dealing with an AI, and abo
 
 Suppose the assistant is live, and it gives an answer that makes a clinic send a message by mistake. Some people will want to switch it off, and others will say it was only one answer. It's a bad moment to have that argument, so settle it before launch. Write down what would have to happen, what you'll do, how quickly, and who does it. That's called a **rollback trigger**.
 
-Try writing one for the assistant now. Then compare it with these two:
+Jordan has written one for the assistant. See how it does, then make it better.
 
-- **If one of its answers leads a customer to cancel, send or share something they didn't mean to,** you switch off that type of question the same day.
-- **Sam reads 40 answers every week. If fewer than 90% pass,** you take the assistant back to a beta the same day.
+<SwitchoffToy />
 
-Yours can be different. Check that anyone on the team could tell whether it has happened, and that it names one person. Then try the switch before launch to make sure it works.
+For your own feature, check that anyone on the team could tell whether the thing in your rule has happened, and that the rule names one person. Then try the switch before launch to make sure it works.
 
 Once it's live, these are worth watching in the first week:
 

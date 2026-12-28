@@ -1,3 +1,4 @@
+import { LevelsToy } from "@/components/toys/levels-toy";
 import { AutonomyRungs, SignOrWall } from "@/components/visuals/p5";
 
 <Step>
@@ -50,37 +51,23 @@ It's easy to forget the third question, because an undo button makes a feature f
 
 ## Choose a level for six actions
 
-Here are six things customers might want from the assistant. In this table, clients are the people who book appointments with a customer, such as a clinic's patients. For each one, ask the three questions and choose a level: suggest, draft for approval, act with undo, or act and report. Write your choices down before you go on, so you can compare them with ours.
+Now choose a level for six things a customer might ask the assistant to do. For each one, ask the three questions. Customers here are businesses such as clinics, and their clients are the people who book appointments with them.
 
-| | Action | Your level |
-| --- | --- | --- |
-| A | Answer a how-to question | |
-| B | Change when appointment reminders go out | |
-| C | Turn on syncing, so appointments are copied to an outside calendar such as Outlook | |
-| D | Send a message to all of a clinic's clients | |
-| E | Cancel appointments | |
-| F | Export the client list, with names and contact details | |
+Suppose a few hundred customers use the assistant for a week, and it gets 1 request in 20 wrong. You can't stop it from making those mistakes. But the levels you choose decide who sees each one, and whether there's still time to do something about it.
+
+<LevelsToy />
 
 </Step>
 
 <Step>
 
-## One way to choose
+## What to tell Gwen
 
-| Action | Level | Why |
-| --- | --- | --- |
-| A. Answer a question | Act and report | It doesn't change anything. Show the help article it used, so the customer can check the answer. |
-| B. Change reminder timing | Act with undo | It's easy to switch back. Show when the next few reminders will go out, so the customer can spot a mistake in time. If the change would send a reminder right away, ask first. |
-| C. Turn on calendar sync | Draft for approval | It adds events to a calendar outside Larkspur. Turning it off again may leave copies behind. |
-| D. Message all clients | Draft for approval | A sent message can't be taken back, and it goes out in the customer's name. |
-| E. Cancel appointments | Suggest | Clients are told straight away. Send the customer to the screen that lists what will be cancelled, and let them do it. |
-| F. Export the client list | Suggest | This is private information leaving the app. Larkspur already has an export button that only the account's Owner can use. |
+So your answer to Gwen is yes for reminder timing, because the customer can see the result and undo it. If a change would send a reminder right away, the assistant should ask first. It's no for messages, cancelled appointments and exports. They affect clients who weren't part of the conversation, and you can't take the harm back. The assistant can draft a message for the customer to read and send. For the other two, it should only point the customer to the right screen.
 
-So your answer to Gwen is yes for reminder timing, because the customer can see the result and undo it. It's no for messages, cancelled appointments and exports.
+For reminders and the outside calendar, you could choose either a draft or an undo, as long as you can say which mistakes you'd accept. We'd ask for approval before copying anything to an outside calendar, because turning that off may leave copies behind.
 
-You may have chosen differently for B or C. That's fine if you can say which mistakes you'd accept. There's less room to differ on D, E and F, because they affect clients who weren't part of the conversation, and you can't take the harm back.
-
-You can also change a level later. Start one level lower than you'd like, and watch how often customers approve the assistant's drafts without changing them. If they nearly always do, you could let it act by itself. First make sure they're really reading the drafts, because people also click "approve" out of habit. Anthropic says that people using its coding agent [approved 93% of its requests](https://www.anthropic.com/research/claude-code-auto-mode), and that over time they stop paying close attention.
+You can also change a level later. If you'd like the assistant to act by itself, start one level lower, with drafts, and watch how often customers approve them without changing anything. If they nearly always do, you could let it act. First make sure they're really reading the drafts, because people also click "approve" out of habit. Anthropic says that people using its coding agent [approved 93% of its requests](https://www.anthropic.com/research/claude-code-auto-mode), and that over time they stop paying close attention.
 
 </Step>
 
@@ -100,7 +87,7 @@ What an assistant can actually do depends on its tools. A tool is something the 
 - **Draft for approval:** a tool that saves a draft. The button that sends it is in the app, where only the customer can press it.
 - **Act:** a tool that makes the change, but only if the person who's signed in is allowed to make it. If someone at a clinic's front desk isn't allowed to change a setting, the assistant can't change it for them either. Giving no more access than the job needs is called <Term id="least-privilege">least privilege</Term>.
 
-Now use that on another action from your list.
+Now use that on another of the six actions.
 
 <Check
   id="p5-1.check-tools"
