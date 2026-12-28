@@ -44,7 +44,7 @@ There's some evidence that reviews are taking longer. Chen and Stratton studied 
 
 ## Sort changes by what a mistake would cost
 
-You don't want to have this argument again for every pull request. So agree with Marcus on a few kinds of change, and decide once how each kind gets checked. These are called <Term id="review-lanes">review lanes</Term>. To choose a lane, ask what happens if the change turns out to be wrong.
+You don't want to have this argument again for every pull request. So agree with Marcus on a few kinds of change, and decide once how each kind gets checked. These are called <Term id="review-lanes">review lanes</Term>. To choose a lane, ask what happens if the change turns out to be wrong. Jeff Bezos, who founded Amazon, made a similar split in [a letter to its shareholders](https://www.sec.gov/Archives/edgar/data/1018724/000119312516530910/d168744dex991.htm). Some decisions are like a door you can walk back through, and can be made quickly. Others only go one way, and need more care.
 
 - **Lane 1: words and simple settings.** This could be a help link or the wording of a button. If it's wrong, people are confused until you change it back. One engineer reads what changed, and a PM can ship it.
 - **Lane 2: small changes to a screen that you can switch off.** This could be a new filter or a different layout. If it's wrong, people get stuck until you switch it off. An engineer reviews the code, and somebody also tries it in the running app. It goes in behind a **flag**, which is a switch that turns a feature off without releasing new code. A PM can ship this too.
@@ -124,7 +124,7 @@ A reviewer can miss things, and there's one mistake you don't want to leave to a
 
 This happened at Together AI, a company that runs AI models for other businesses. [It reported](https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026) that an AI coding agent put an access key into code that anyone could see. An outsider used the key to download stored samples of what customers had typed, before the company took the change back out.
 
-Afterwards the company said it would check every pull request for keys, and use keys that expire quickly or only open a small part of its systems. You can ask Marcus whether Larkspur does the same:
+Afterwards the company said it had started checking every pull request for keys, and using keys that expire quickly or only open a small part of its systems. You can ask Marcus whether Larkspur does the same:
 
 - **Does something scan every pull request for passwords and keys?** Engineers call these <Term id="secrets">secrets</Term>.
 - **Can our agents only reach what they need for the job?** This is called <Term id="least-privilege">least privilege</Term>. If a key does get out, it can't open very much.

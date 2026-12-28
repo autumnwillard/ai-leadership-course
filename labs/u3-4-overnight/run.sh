@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The unattended run. Nobody can approve anything while it works, so whatever
-# isn't allowed below is refused.
+# would need approval and isn't allowed below is refused.
 set -uo pipefail
 cd "$(dirname "$0")"
 [ -d .git ] || { echo "Run setup first: bash setup.sh"; exit 1; }

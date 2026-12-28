@@ -1,3 +1,4 @@
+import { KeepersToy } from "@/components/toys/keepers-toy";
 import { FixItOnce, SkillFile } from "@/components/visuals/u2b";
 
 <Step>
@@ -15,7 +16,7 @@ An agent wrote the first draft for the last two Fridays, and both times you had 
 - **It reported "AI assistant" as a problem.** That's a solution somebody asked for. Your team needs to know what trouble the customer was having.
 - **It was far too long.** You want under 200 words, with the same three headings each week.
 
-Today is Friday again. The agent starts fresh in each new session, so it can't see any of those corrections, and you're about to type them for a third time. Could you get a good digest from a one-line request?
+Today is Friday again. The agent starts fresh in each new session. Claude Code can [save some notes for itself](https://code.claude.com/docs/en/memory) when you correct it, but it decides what to keep, so you can't count on all four corrections being there. You're about to type them for a third time. Could you get a good digest from a one-line request?
 
 You can, if you write the corrections down as a <Term id="skill">skill</Term>. A skill is a folder of instructions for one kind of job, a bit like a how-to that a colleague looks up when that job lands on their desk.
 
@@ -61,6 +62,20 @@ These folders are for Claude Code, but skills follow an [open standard](https://
 Here's part of a `SKILL.md` for the digest. The lines between the two rows of dashes are called the frontmatter, and they hold the name and the description. The instructions go underneath.
 
 <SkillFile />
+
+</Step>
+
+<Step>
+
+## Decide which corrections to keep
+
+Not everything you corrected belongs in a skill, so practice on a smaller job first. You manage a café, and every week an agent writes the page that hangs by the counter. It tells your staff who's working, what's being delivered, what the special is and which jobs need doing. The agent gets those facts from your calendar and your orders. You've corrected the page two weeks in a row, and now you're writing the corrections down.
+
+This week is different from the last two. Ben is back from vacation, Omar is covering for Kim on Saturday, there's a new flour delivery, and the special is a pesto roll.
+
+<KeepersToy />
+
+You had told the agent twice that Ana was on the early shift, and it still didn't belong in the notes. So as well as counting how often you said something, ask why you said it, and whether that will still be true next week. You'll do the same in the lab with the digest, and write a real skill. If you can't run the lab now, you've already practiced the main part.
 
 </Step>
 
@@ -124,6 +139,7 @@ Then type `/clear` to start fresh, and run the skill by typing its name. This is
 - **It used the skill both times.** Then your description works, and you can ask for the digest in plain words.
 - **It only used the skill when you typed its name.** The instructions are fine, but the description didn't match your request. "Helps with feedback" is too vague, for example. Add the words you typed, such as "this week's feedback digest", and test it in a new session.
 - **It ran the script.** You should see it run `check-quotes.sh` before it shows you the digest. If it didn't, check that the skill says to do this every time.
+- **Notes it saved by itself.** Type `/memory` to see if Claude Code kept any of your corrections. If it did, those notes may have helped too.
 </LookFor>
 
 </AgentLab>
@@ -134,7 +150,7 @@ Then type `/clear` to start fresh, and run the skill by typing its name. This is
 
 ## Check this week's digest
 
-The agent may have followed every step and still got something wrong, so read the digest before you'd post it. This week's feedback has 15 tickets and comments. Here's what a good digest makes of them.
+The agent may have followed every step and still got something wrong, so read the digest before you'd post it. This week's feedback, in the lab folder, has 15 tickets and comments. Here's what a good digest makes of them.
 
 ### The problem at the top
 

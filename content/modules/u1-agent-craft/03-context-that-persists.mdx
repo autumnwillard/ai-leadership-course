@@ -6,7 +6,7 @@ Say you're running a project at Larkspur, a made-up company that sells a schedul
 
 And every Friday you correct the same things. It starts with small talk when people want to know if the fix is on track. It says something will happen "next Friday", and nobody is sure which Friday that is. It also names the customers who are having trouble. That's the serious one, because people from outside the company can read these updates too.
 
-You corrected all of this last week, so why is it doing it again? Because each time you start a new session, the agent starts fresh. It can't see what you told it last Friday. Imagine a brilliant new hire who forgets everything overnight. You'd leave them notes.
+You corrected all of this last week, so why is it doing it again? Because each time you start a new session, the agent starts fresh. It can't see what you told it last Friday. Anthropic compares its AI to [a brilliant new employee](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) who doesn't know how you work. Now imagine that person also forgets everything overnight. You'd leave them notes.
 
 Try that here. You have five notes to give the agent and three jobs for it to do: two Friday updates, and then the release notes, which tell customers what changed once the fix is out.
 
@@ -22,9 +22,9 @@ In the exercise, each note worked best in one of three places. Here's what they 
 
 **Say it in your message.** If you want to thank Raj this week, just type it. The agent will have forgotten by the next session, and that's what you want, because you don't want to thank Raj every Friday.
 
-**Put it in `CLAUDE.md`.** This is a plain text file that you keep in your project folder. Claude Code [reads it at the start of every session](https://code.claude.com/docs/en/memory), so it's a good place for "never name customers", which is true for updates and for release notes. Some other AI tools use a file called `AGENTS.md` for the same thing.
+**Put it in `CLAUDE.md`.** This is a plain text file that you keep in your project folder. Claude Code [reads it at the start of every session](https://code.claude.com/docs/en/memory), so it's a good place for "never name customers", which is true for updates and for release notes. Some other AI tools use a file called `AGENTS.md` for the same thing, and Claude Code usually [reads that one](https://code.claude.com/docs/en/memory#agents-md) if there's no `CLAUDE.md`.
 
-**Make it a skill.** A <Term id="skill">skill</Term> is a set of written steps for one kind of job. The agent opens it when that job comes up. The 20 steps for publishing release notes belong here, because the agent doesn't need to read them when it's writing a Friday update. You'll make a skill of your own in U2.5.
+**Make it a skill.** A <Term id="skill">skill</Term> is a set of written steps for one kind of job. The agent [opens it when that job comes up](https://code.claude.com/docs/en/best-practices#put-team-procedures-in-skills). The 20 steps for publishing release notes belong here, because the agent doesn't need to read them when it's writing a Friday update. You'll make a skill of your own in U2.5.
 
 When you have a new note and you're not sure where it goes, ask these questions in order:
 
@@ -109,7 +109,7 @@ Then type `/exit`, and run `claude --permission-mode manual` in the same folder.
   text={`Write this week's status update for the Outlook sync project from the files in week-45/. Save it as update-w45-after.md.`}
 />
 
-Now open `update-w45-before.md` and `update-w45-after.md` and compare them. If the rules don't seem to have worked, type `/context` and check that `CLAUDE.md` is on the list of files it loaded.
+Now open `update-w45-before.md` and `update-w45-after.md` and compare them. If the rules don't seem to have worked, type `/context all` and check that `CLAUDE.md` is on the list under [Memory files](https://code.claude.com/docs/en/memory).
 
 <LookFor>
 - **Did it say things got better or worse?** They got better. In week 44, Larkspur tried to send 58,000 changes to customers' calendars and 1,240 of them failed, which is about 2.1%. In week 45 it tried 88,000 and 1,410 failed, which is about 1.6%. So there were more failures, but only because there were far more tries. One of the Slack messages in the folder just says that failures went up. If your update repeats that without the rate, people will think the problem is getting worse.
@@ -129,7 +129,7 @@ Now open `update-w45-before.md` and `update-w45-after.md` and compare them. If t
 
 It's tempting to put everything in `CLAUDE.md`. But the agent reads the whole file every time, whatever the job is, and [Anthropic says](https://code.claude.com/docs/en/memory) it follows a long file less well. They suggest keeping it under 200 lines. A few habits help with that:
 
-- **Wait until you've corrected something twice.** The first time might be a one-off.
+- **Wait until you've [corrected something twice](https://code.claude.com/docs/en/memory#when-to-add-to-claude-md).** The first time might be a one-off.
 - **Write rules you could check.** You can look at an update and see whether it "reports the failure rate next to last week's". You can't do that with "be accurate".
 - **Leave out what the agent can see for itself,** such as which files are in the folder.
 
@@ -144,7 +144,7 @@ You can also choose who the rules are for by where you save the file:
 Teams usually share the first one through git, which is the tool engineers use to share files and keep track of changes.
 
 <Callout title="A rule in CLAUDE.md can still be missed" kind="note">
-The agent will usually follow what's in the file, but nothing forces it to. For most rules that's fine, because you'll read the update before you post it and can fix a vague date. If something must never happen, you need a step that can stop it. In Claude Code that's called a <Term id="hooks">hook</Term>: a check that runs automatically and can block what the agent is about to do. You'll learn about those in U3.3.
+The agent will usually follow what's in the file, but [nothing forces it to](https://code.claude.com/docs/en/best-practices#deterministic-and-non-deterministic-instructions). For most rules that's fine, because you'll read the update before you post it and can fix a vague date. If something must never happen, you need a step that can stop it. In Claude Code that's called a <Term id="hooks">hook</Term>: a check that runs automatically and can block what the agent is about to do. You'll learn about those in U3.3.
 </Callout>
 
 </Step>

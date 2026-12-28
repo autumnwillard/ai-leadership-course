@@ -21,6 +21,11 @@ lessons:
         practice: "Plan a better week"
       - text: "Find what's holding a team up when it makes more but customers don't notice."
         practice: "Why more output isn't enough"
+    sources:
+      - fact: agents-prs-vs-issues-2026
+        for: "More work started, a little more finished, longer waits"
+      - fact: anthropic-activity-overstates-productivity
+        for: "Why counting messages and code overstates the gain"
     objectives: [p1.shift]
   - slug: 02-who-builds-now
     title: "Which changes can a PM ship?"
@@ -32,6 +37,13 @@ lessons:
         practice: "Sort five more changes"
       - text: "Ask an engineer for the two things a PM's change needs from them: time to review it, and someone to fix it later."
         practice: "Agree who does the work"
+    sources:
+      - fact: agents-prs-vs-issues-2026
+        for: "Reviews taking longer after companies adopt agents"
+      - fact: bezos-one-way-doors
+        for: "Taking more care with what you can't undo"
+      - fact: together-agent-credential-leak
+        for: "An agent putting an access key into public code"
     minutes: 15
     objectives: [p1.build]
   - slug: 03-whose-advice-to-trust
@@ -42,5 +54,22 @@ lessons:
         practice: "Choose who the team should follow"
       - text: "Correct a half-true claim about what an expert thinks, using what they said, when, and on what conditions."
         practice: "Check what the author says now"
+    sources:
+      - fact: husain-shankar-error-analysis
+        for: "Husain and Shankar's steps for testing AI features"
+      - fact: torres-tested-own-transcripts
+        for: "Torres's AI coach, and the test that was too easy"
+      - fact: cagan-feature-team-pms
+        for: "Cagan on which product managers are needed less"
+      - fact: anthropic-activity-overstates-productivity
+        for: "Anthropic on overstating what agents get done"
+      - fact: torres-synthetic-users
+        for: "Torres in 2024, on interviewing pretend customers"
+      - fact: torres-ai-interview-analysis-2025
+        for: "Torres in 2025, on AI and real interviews"
+      - fact: torres-builds-vistaly-ai
+        for: "What Torres sells and builds"
+      - fact: husain-works-at-openai
+        for: "Where Husain works"
     minutes: 15
     objectives: [p1.sources]

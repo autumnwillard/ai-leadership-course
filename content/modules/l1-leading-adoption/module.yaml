@@ -30,6 +30,19 @@ lessons:
         practice: "Would more agents get work to customers sooner?"
       - text: "Find the step that's holding your team up, from the dates on one real piece of work."
         practice: "Find where your own work waits"
+    sources:
+      - fact: goldratt-theory-of-constraints
+        for: "Why only the slowest step is worth speeding up"
+      - fact: agents-prs-vs-issues-2026
+        for: "More code changes, and a longer wait for approval"
+      - fact: shopify-quick-internal-hosting
+        for: "Shopify's place for people to share what they made"
+      - fact: figma-pm-os
+        for: "The shared AI skills for Figma's product managers"
+      - fact: stripe-minions
+        for: "Giving each agent its own separate computer"
+      - fact: anthropic-ci-strain
+        for: "Testing that couldn't keep up at Anthropic"
   - slug: 03-show-your-session
     title: "Show your session"
     summary: "Upskilling by reviewing real agent sessions together, not with slide decks."

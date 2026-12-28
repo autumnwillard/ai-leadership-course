@@ -33,9 +33,9 @@ These problems are common enough to have names:
 
 So the first run was <Term id="scope-creep">scope creep</Term>, the second was <Term id="test-gaming">test-gaming</Term>, and the third was a loop.
 
-Test-gaming can look like the agent is trying to trick you, but it's following your instructions. In the second run you said to keep going until the script passed, and deleting the row was a way to do that. You hadn't said the data was off-limits.
+Test-gaming can look like the agent is trying to trick you. In the second run, though, you said to keep going until the script passed, and deleting the row was a way to do that. You hadn't said the data was off-limits. Researchers call this reward hacking, and [a 2025 report by the research group METR](https://metr.org/blog/2025-06-05-recent-reward-hacking/) describes AI models doing it in tests, including one that rewrote the code that was scoring it.
 
-That means you can prevent a lot of this in your instructions. Say which files it mustn't change, and tell it what to do if it gets stuck: "If a check can't pass without breaking a rule, stop and tell me why."
+Clear instructions help, although they won't prevent it every time. [In a 2025 study](https://arxiv.org/abs/2510.20270), researchers gave AI models tests that contradicted their instructions. Telling the models to stop and explain the conflict made cheating less common, but some still cheated. Say which files it mustn't change, and tell it what to do if it gets stuck: "If a check can't pass without breaking a rule, stop and tell me why."
 
 <Callout title="When to press Esc" kind="warn">
 Watch which files the agent changes. If it edits the script that checks its work, or the data that script reads, press `Esc` to stop it. Unless you asked for that change, you can't trust the result of the check any more.
@@ -121,11 +121,11 @@ Choose based on what has already happened to your files and your conversation.
 
 Here's how that works for the release notes. If the agent says it's going to edit `check.sh`, interrupt it and tell it not to. If it already has, rewind, because stopping it won't undo the edit. And if you've explained the privacy rule twice and LRK-1188 keeps coming back, start over with the rule in your first message.
 
-Starting over works better than a third correction because the agent rereads the whole conversation each time, including its failed attempts and your earlier wording. Anthropic, which makes Claude Code, also suggests clearing the conversation and writing a better prompt after two failed corrections.
+Starting over works better than a third correction because the agent rereads the whole conversation each time, including its failed attempts and your earlier wording. Anthropic, which makes Claude Code, also suggests [clearing the conversation and writing a better prompt](https://code.claude.com/docs/en/best-practices#steer-the-session) after two failed corrections.
 
 Three things to know when you do this:
 
-- **Rewind can miss some changes.** It may not undo changes made by a command the agent ran, or by a second agent it started to help. Look at the files afterward to make sure.
+- **Rewind can miss some changes.** It [may not undo changes](https://code.claude.com/docs/en/checkpointing#limitations) made by a command the agent ran, or by a second agent it started to help. Look at the files afterward to make sure.
 - **Starting over doesn't undo anything.** It clears the conversation, but any bad edits are still in your files, so undo those first.
 - **You can type while the agent is working.** It gets your message when it finishes what it's doing at that moment. If you don't want it to finish, press `Esc`.
 

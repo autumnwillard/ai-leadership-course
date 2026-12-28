@@ -14,7 +14,7 @@ This Friday you started the agent in a new, empty folder, and three things went 
 - It left out the section on what customers *didn't* mention, which your team uses to see whether an old problem has gone away.
 - It asked you to paste in the survey comments, because it couldn't open the folder where your team keeps them.
 
-You'd corrected the first two last Friday as well. But an agent starts fresh in every new session, so it had no way of knowing that, and you had to explain it all again. If you miss one of those mistakes on a busy Friday, your team could spend its time on a problem that only one customer has.
+You'd corrected the first two last Friday as well. But an agent starts fresh in every new session. Claude Code can [save some notes for itself](https://code.claude.com/docs/en/memory) when you correct it, but it keeps separate notes for each project. In a new folder it had no way of knowing what you'd said, and you had to explain it all again. If you miss one of those mistakes on a busy Friday, your team could spend its time on a problem that only one customer has.
 
 Each of these has a fix you can keep in a folder:
 
@@ -31,7 +31,7 @@ Each of these has a fix you can keep in a folder:
     "Ten popular skills that other people wrote",
     "An empty folder, because the agent will learn how you work",
   ]}
-  explain="Start with what you've already needed. The agent has to read a long CLAUDE.md every time, and it follows a long file less well. Other people's skills describe how they work, which may not suit you. And in an empty folder, the agent starts without anything you've told it before, so you're back to explaining. You can always add a rule later, when you find yourself making the same correction twice."
+  explain="Start with what you've already needed. The agent has to read a long CLAUDE.md every time, and it follows a long file less well. Other people's skills describe how they work, which may not suit you. And in an empty folder, the agent starts without anything you've told it before. It may save some notes as you correct it, but you don't choose what it keeps. You can always add a rule later, when you find yourself making the same correction twice."
 />
 
 </Step>
@@ -177,7 +177,7 @@ Now try it with a different log.
 
 <Callout title="What to remember" kind="key">
 - Keep your **rules, skills and connections in one folder**, so that the agent has them every time you start it there.
-- Start with a few things **you've already needed**.
+- Start with a few things **you've already needed**. [Anthropic's guide](https://code.claude.com/docs/en/features-overview) suggests adding to your setup in the same way.
 - Give a connection **only the access the job needs**.
 - **Write down what you fix.** When you've fixed the same thing twice, add it to `CLAUDE.md` if it applies to everything, or to a skill if it's about one kind of job.
 </Callout>

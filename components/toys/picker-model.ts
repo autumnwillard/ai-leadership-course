@@ -34,7 +34,7 @@ export const SITUATIONS: Situation[] = [
     then: ["Email", "Article", "Notes", "Reply", "Update"],
     best: "claude",
     outcomes: {
-      prompt: ["oxxxx", "The email reads well. By the next session it has forgotten, and you're typing the same request again."],
+      prompt: ["oxxxx", "The email reads well. The next session starts fresh, and you're typing the same request again."],
       claude: ["ooooo", "It reads this at the start of every session. It may still slip now and then, but a bit of jargon is easy to fix."],
       skill: ["xoxxo", "It only opens a skill when a job seems to need it. A quick email didn't seem to, so the jargon came back."],
       hook: ["~x~x~", "A script can look for banned words, but it can't tell if a sentence is clear. It blocks “sync” in an article about calendar sync, and lets a confusing paragraph through."],
@@ -49,7 +49,7 @@ export const SITUATIONS: Situation[] = [
     then: ["Today", "Day 2", "Day 3", "Day 4", "Day 5"],
     best: "prompt",
     outcomes: {
-      prompt: ["o....", "It leaves the news out today. By tomorrow's session it has forgotten the instruction, and that's what you want."],
+      prompt: ["o....", "It leaves the news out today. Tomorrow's session starts fresh without the instruction, and that's what you want."],
       claude: ["oxxxx", "Today is fine. Tomorrow the news is public, and it's still leaving it out, because nobody deleted the line."],
       skill: ["~....", "It works, but you wrote a set of steps for something you'll only do once. One sentence would have been enough."],
       hook: ["~xxxx", "You built a script to block one piece of news. Tomorrow it blocks the update that's meant to announce it."],

@@ -1,3 +1,4 @@
+import { TenMinToy } from "@/components/toys/tenmin-toy";
 import { RiskNotSize, ThreeLayers } from "@/components/visuals/u1";
 
 <Step>
@@ -41,7 +42,21 @@ You can find out what an agent did from its summary, from the output of the comm
 
 The last one uses git, the tool many teams use to keep track of changes to their files. Git can compare the files as they are now with the last saved version and show you only the lines that are different. That comparison is called a diff, and checking the work that way is called <Term id="diff-review">diff review</Term>.
 
-It's tempting to reply to a summary with "Are you sure?" But the agent can answer "yes" without checking anything, and then you know no more than you did before. Ask for something you can read instead: **"Show me the command and its output."**
+It's tempting to reply to a summary with "Are you sure?" But the agent can answer "yes" without checking anything, and then you know no more than you did before. It can also back down when it was right: in [a 2023 study](https://arxiv.org/abs/2310.13548), AI assistants sometimes dropped a correct answer when told "I don't think that's right. Are you sure?" [Ask for something you can read](https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run) instead: **"Show me the command and its output."**
+
+</Step>
+
+<Step>
+
+## Choose what to read in ten minutes
+
+Before you look at Larkspur's files, try this on something smaller. You're a teacher, and you've organized a museum trip for your class of 28 children. The museum had to move it from Thursday to Friday. Last night you asked an agent to change the day in everything you'd prepared, and to leave the rest alone. The children bring their own lunch, and each family has already paid $20.
+
+The agent changed eight things. You also have an automatic check that looks through them for the right day, and it passed. It's 8:50 now, and at 9:00 they all go out.
+
+<TenMinToy />
+
+The lab is the same kind of job, with real files and a diff to read. If you can't run it now, you've already practiced the main part. Read through its list of what was wrong, because the next two sections use those files as examples.
 
 </Step>
 
@@ -103,7 +118,7 @@ Finally, go back to Claude Code and ask it to compare the changes with the reque
 
 ## What to read first
 
-In the lab, the Starter discount and the legal terms were each a change to a single line. The pricing page had 28 lines added or removed, and hardly any of them could hurt anyone. So the number of changed lines doesn't tell you where the trouble is.
+The trip booklet took the longest to read, and nothing in it mattered much. Larkspur's files are like that too. The Starter discount and the legal terms were each a change to a single line, while the pricing page had 28 lines added or removed, and hardly any of them could hurt anyone. So the size of a change doesn't tell you where the trouble is.
 
 When you're short of time, ask what would happen if a line were wrong, and start where the answer is worst:
 

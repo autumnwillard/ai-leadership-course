@@ -1,0 +1,51 @@
+/* "Correct the plan" (U1.4): notes beside a plan, and the texts the plan turns into. HUD tokens only. */
+.plan-desk { display: grid; gap: 1rem; }
+.plan-notes, .plan-sheet { min-width: 0; padding: 0.875rem; border: 1px solid var(--line); background: var(--plate); }
+.plan-notes { border-left: 2px solid var(--teal); }
+.plan-notes > p { font-size: 0.875rem; color: var(--dim); }
+.plan-notes ul { display: grid; gap: 0.625rem; margin-top: 0.625rem; font-size: 0.9375rem; line-height: 1.45; }
+.plan-notes li { padding-top: 0.625rem; border-top: 1px solid var(--line-2); }
+.plan-sheet { border-color: var(--edge); background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 100%, var(--void); }
+.plan-sheet h4:focus, .plan-out-h:focus { outline: none; }
+.plan-sheet h4, .plan-out-h { scroll-margin-top: 7rem; }
+.plan-sheet ol { margin: 0.375rem 0 0.875rem; }
+.plan-sheet li { border-bottom: 1px solid var(--line); }
+.plan-sheet li > button { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto; gap: 0.625rem; align-items: center; width: 100%; min-height: 3rem; padding: 0.5rem 0.25rem; text-align: left; line-height: 1.4; cursor: pointer; }
+.plan-sheet li > button:hover { background: var(--sel-fill); }
+.plan-num { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 1px solid var(--edge); font-family: var(--font-mono); font-size: 0.9375rem; color: var(--cyan); }
+[data-changed] > button .plan-num { background: var(--cyan); border-color: var(--cyan); color: var(--on-cyan); font-weight: 700; }
+.plan-sheet del { display: block; font-size: 0.875rem; color: var(--dim); }
+[data-changed] .plan-now { font-weight: 700; color: var(--cyan); }
+.plan-cue { font-size: 0.875rem; color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
+.plan-sheet fieldset { display: grid; gap: 0.375rem; padding: 0 0 0.75rem; }
+.plan-sheet label { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: 0.625rem; align-items: center; min-height: 2.75rem; padding: 0.375rem 0.625rem; border: 1px solid var(--edge); background: var(--hull); font-size: 0.9375rem; line-height: 1.4; cursor: pointer; }
+.plan-sheet label:hover { background: var(--hover); }
+.plan-sheet label:has(input:checked) { border-color: var(--cyan); box-shadow: inset 0 0 0 1px var(--cyan); }
+.plan-sheet label input { width: 1.125rem; height: 1.125rem; accent-color: var(--cyan); }
+.plan-sheet small { font-size: 0.875rem; color: var(--dim); }
+
+.toy .plan-out-h { margin-top: 1.25rem; }
+.plan-say { margin-top: 0.25rem; }
+.plan-say[data-tone="teal"] b, .plan-why [data-tone="teal"] b { color: var(--teal); }
+.plan-say[data-tone="red"] b, .plan-why [data-tone="red"] b { color: var(--red); }
+.plan-why { display: grid; gap: 0.5rem; margin-top: 0.625rem; font-size: 0.9375rem; line-height: 1.45; }
+.plan-why li { --t: var(--teal); --tg: transparent; display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.625rem; }
+.plan-why li[data-tone="red"] { --t: var(--red); }
+.plan-why svg.hz-i { width: 1.5rem; height: 1.5rem; stroke-width: 3; }
+.plan-days { display: grid; gap: 0.75rem; margin-top: 0.875rem; }
+.plan-days > li { min-width: 0; padding: 0.75rem; border: 1px solid var(--line); background: var(--plate); }
+.plan-day, .plan-day > span { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 0.625rem; }
+.plan-day > span { font-size: 0.875rem; color: var(--dim); }
+.plan-tiles { display: flex; gap: 0.25rem; }
+.plan-tiles i { display: grid; place-items: center; width: 1.375rem; height: 1.375rem; border: 1px dashed var(--flt); font-style: normal; font-weight: 700; font-size: 0.875rem; line-height: 1; }
+.plan-tiles .is-ok { border: 0; background: var(--teal); color: var(--on-cyan); animation: plan-in var(--dur-slow) var(--ease-hud) both; }
+.plan-tiles .is-bad { border: 0; background: var(--red); color: var(--on-cyan); animation: plan-in var(--dur-slow) var(--ease-hud) both; }
+@keyframes plan-in { from { opacity: 0; transform: translateY(6px); } }
+.plan-text { position: relative; margin-top: 0.75rem; padding: 0.625rem 0.75rem; border: 1px solid var(--edge); border-radius: 0.75rem 0.75rem 0.75rem 0; background: var(--hull); font-size: 0.9375rem; line-height: 1.5; animation: plan-in var(--dur-slow) var(--ease-hud); }
+.plan-text.is-none { border-style: dashed; color: var(--dim); }
+.plan-text mark { background: none; color: var(--red); font-weight: 700; text-decoration: underline wavy 1px; text-underline-offset: 4px; }
+.plan-only { margin-top: 0.375rem; font-size: 0.875rem; color: var(--dim); }
+@media (min-width: 40rem) {
+  .plan-desk { grid-template-columns: 15rem minmax(0, 1fr); align-items: start; }
+  .plan-days { grid-template-columns: 1fr 1fr; }
+}

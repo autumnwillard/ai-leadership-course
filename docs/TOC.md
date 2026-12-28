@@ -10,11 +10,11 @@
 >
 > 🧪 marks an **agent lab**, where you do it in your own agent with instructions from the app. The tag shows where: **[T]** terminal (Claude Code, in a `labs/` folder), **[C]** chat, **[T/C]** either. Model tier and effort are given on the lab card only when they matter.
 >
-> **Total ≈ 25 h:** Use 7.25 · Judge 5 · Lead 1.75 · Engineering 3.0 · Product 5.25 · Capstones 2.5 (with slack for labs running long). **28 agent labs.**
+> **Total ≈ 25 h:** Use 7.75 · Judge 5 · Lead 1.75 · Engineering 3.0 · Product 5.25 · Capstones 2.5 (with slack for labs running long). **28 agent labs.**
 
 ---
 
-# Shared: Use (7.25 h)
+# Shared: Use (7.75 h)
 
 ### U0. Start here (0.6 h)
 1. **What AI is, and what this course is for.** The basics with no background assumed: how today's AI works, chat vs. agent, what it's good and bad at, and where the course takes you.
@@ -22,7 +22,7 @@
 3. **Find out where to start.** The diagnostic: 12 "what would you do?" scenarios. It recommends modules to skip.
 4. **Meet Larkspur, the company in the examples.** Try the made-up company's product, hit its bug and meet the people. Five minutes.
 
-### U1. Agent craft (2.0 h)
+### U1. Agent craft (2.25 h)
 1. 🧪 [T] **Watch an agent work.** A first real run, then the picture of what happened (context window, tools, non-determinism), drawn on your own session.
 2. 🧪 [T] **Tell an agent what you want, and how to check it.** The same task delegated with and without a brief, and the "restate the brief back to me" trick.
 3. 🧪 [T] **Stop repeating yourself to an agent.** Sort notes between a prompt, `CLAUDE.md` and a skill, then `CLAUDE.md` as "rules I'm tired of repeating," with outputs compared with and without it.
@@ -41,7 +41,7 @@
 
 *Artifact: your personal agent setup: a folder with a `CLAUDE.md`, one skill, one MCP connection, and a started "what AI did / what I fixed" log.*
 
-### U3. Scaling yourself (1.75 h)
+### U3. Scaling yourself (2 h)
 1. **Decide how closely to check an agent.** The trust ladder: fifty runs, three jobs, one price per mistake → local → checked → longer → parallel → unattended. Trust first, then parallel.
 2. 🧪 [T] **Run two agents at the same time.** Separate checkouts, a clash git can't see, and the bottleneck moving to your review.
 3. 🧪 [T] **Stop an agent from breaking a rule.** A hook that holds even when you ask to break the rule, which rules need one, then what prompts, `CLAUDE.md`, skills, hooks, MCP and subagents are each for.

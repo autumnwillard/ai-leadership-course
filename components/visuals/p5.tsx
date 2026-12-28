@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { HoloFigure, type Tone } from "./holo";
 import { HoloGlyph, HoloIcon } from "./icons";
-import { HoloSteps } from "./steps";
 import "./p5.css";
 
 /** A glowing straight line. (An SVG filter can't blur one: its box has no height.) */
@@ -251,43 +250,6 @@ export function MissedFailures() {
         </div>
       </div>
     </HoloFigure>
-  );
-}
-
-/** Tuning the grader is a lap you can repeat; the way out is cases it hasn't seen. */
-export function TuneThenTest() {
-  const node = (x: number, y: number, icon: Parameters<typeof HoloGlyph>[0]["name"], label: string, tone: Tone, on: string) => (
-    <g data-tone={tone} data-on={on}>
-      <circle className="hz-b hz-g" cx={x} cy={y} r="29" />
-      <HoloGlyph name={icon} x={x} y={y} size={36} />
-      <text className="hz-t is-k" x={x} y={y + 47} textAnchor="middle">{label}</text>
-    </g>
-  );
-  return (
-    <HoloSteps
-      title="Test a rewritten rule on answers you haven't looked at"
-      steps={[
-        { label: "You mark", text: "You mark all 20 answers pass or fail, before the grader runs." },
-        { label: "It marks", text: "The grader marks the same 20, without seeing your marks." },
-        { label: "Compare", text: "Count the bad answers it passed, then the good answers it failed." },
-        { label: "Fix a rule", text: "Rewrite the rule behind most of the misses, and have the grader mark the 20 again. The score will probably go up. Part of that is because you wrote the rule with these answers in front of you." },
-        { label: "New answers", text: "Mark some answers you haven't looked at yet, and have the grader mark them too. If it does well on these as well, the new rule works." },
-      ]}
-    >
-      <svg viewBox="0 0 372 236" className="hz-p5-tune" aria-hidden="true">
-        <g data-tone="azure" data-on="1 2"><path className="hz-l" d="M74 62H100M94 56l7 6-7 6" /></g>
-        <g data-tone="cyan">
-          <g data-on="2 3 4"><path className="hz-l" d="M168 62H198M191 56l7 6-7 6" /></g>
-          <g data-on="4"><path className="hz-l hz-g" d="M232 120V176H217M224 170l-7 6 7 6" /><path className="hz-l hz-g" d="M152 176H136V121M129 128l7-8 7 8" /></g>
-        </g>
-        <g data-tone="teal" data-on="5"><path className="hz-l hz-g" d="M266 62H298M291 56l7 6-7 6" /></g>
-        {node(40, 62, "person", "You mark", "azure", "1")}
-        {node(136, 62, "agent", "It marks", "violet", "2 4")}
-        {node(232, 62, "search", "Compare", "cyan", "3 4")}
-        {node(184, 176, "note", "Fix a rule", "amber", "4")}
-        {node(332, 62, "flag", "New ones", "teal", "5")}
-      </svg>
-    </HoloSteps>
   );
 }
 

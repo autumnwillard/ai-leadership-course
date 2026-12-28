@@ -1,3 +1,4 @@
+import { ClaimsToy } from "@/components/toys/claims-toy";
 import { PushbackLines, ThreeJobs } from "@/components/visuals/u2a";
 
 <Step>
@@ -35,7 +36,7 @@ If one of them finds a number you can't back up, they'll wonder about the rest o
 
 ## Ask what's wrong with it
 
-AI models tend to agree with the person they're talking to. They praise your work, and they often back down if you say they're wrong. This is called <Term id="sycophancy">sycophancy</Term>. When you ask "What do you think?" about something you wrote, a kind answer is the easy one to give.
+AI models tend to agree with the person they're talking to. They praise your work, and [they often back down if you say they're wrong](https://arxiv.org/abs/2310.13548), even when they were right. This is called <Term id="sycophancy">sycophancy</Term>. When you ask "What do you think?" about something you wrote, a kind answer is the easy one to give.
 
 You can get a more useful answer by asking for something more specific:
 
@@ -60,6 +61,20 @@ Each part of the second request does something:
 - **It says a short list is fine.** If you ask for five problems and there are only two, the agent may invent three more to give you what you asked for.
 
 It also helps to do this in a new session. If the agent helped you write the document, that whole conversation is still in front of it, including all the reasons you both gave for writing it that way.
+
+</Step>
+
+<Step>
+
+## Make each line match your evidence
+
+Once an agent has found the problems, you'll probably ask it to fix them. That's when a careful line can turn into a confident one. It can also happen when you argue with an objection and the agent drops it, so look at what you said to change its mind.
+
+Here's a different proposal to try that on. Open a line to see your notes and what you and the agent said about it.
+
+<ClaimsToy />
+
+If you can't run the lab now, you've still practiced checking an edited document and spotting when an agent gives in. The lab goes back to your Larkspur proposal. There you write the requests yourself, and you see whether a real agent gives in to you.
 
 </Step>
 
@@ -132,7 +147,7 @@ Open `memo-v2.md` next to the files in `context/`. Look up each number in the fi
 
 ## What was wrong with the proposal
 
-Here are the main problems, so you can compare them with what you and the agent found.
+Here are the main problems in the Larkspur proposal. If you did the lab, compare them with what you and the agent found.
 
 ### "Rescheduling is our #1 churn driver"
 
@@ -168,7 +183,7 @@ It promises less than your draft did. But every number in it is one you can show
 
 ## When the agent changes its mind
 
-In the lab you told the agent it was wrong without saying why. It's worth trying that when you aren't sure how much to trust an objection, but be careful how you read the answer.
+The lab has you tell the agent it's wrong without saying why. It's worth trying that when you aren't sure how much to trust an objection, but be careful how you read the answer.
 
 If the agent drops the objection, you haven't learned that the objection was wrong. You've only learned that the agent gave in. Here's what that looks like next to a critic who waits for a reason:
 
@@ -184,11 +199,11 @@ The same habit shows up when you ask an agent to help you choose. If you write "
 
 ## Give it one job at a time
 
-You used the agent for two different jobs in the lab. First it was a critic, which finds problems and doesn't change the document. Then it was an editor, which fixes them. It can also write the first draft for you. Each job needs its own instructions, because each one tends to go wrong in its own way.
+The lab uses an agent for two different jobs. First it's a critic, which finds problems and doesn't change the document. Then it's an editor, which fixes them. It can also write the first draft for you. Each job needs its own instructions, because each one tends to go wrong in its own way.
 
 <ThreeJobs />
 
-With all three, you still have to compare the result with the evidence yourself. AI makes it easy to produce a long, confident document, and your readers can't tell from the writing which parts are true.
+With all three, you still have to compare the result with the evidence yourself. AI makes it easy to produce a long, confident document, and your readers can't tell from the writing which parts are true. In [a study of 4,900 AI summaries of scientific texts](https://arxiv.org/abs/2504.00025), most of the models made broader claims than the original did, even when they were asked to be accurate.
 
 </Step>
 

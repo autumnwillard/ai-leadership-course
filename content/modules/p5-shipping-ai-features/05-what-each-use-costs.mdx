@@ -35,7 +35,7 @@ All the numbers in this lesson are invented. Use them to learn the method, and g
 
 Six cents is an average, so some questions cost less and some cost more. The biggest reason is how long the conversation is.
 
-Say a customer asks one question, and it costs four cents to answer. Then they ask a follow-up. The AI model doesn't remember the first question, so the assistant has to send it the whole conversation again, along with the new question. Larkspur pays for all of that text, so each follow-up costs more than the one before.
+Say a customer asks one question, and it costs four cents to answer. Then they ask a follow-up. The AI model doesn't remember the first question, so the assistant has to [send it the whole conversation again](https://platform.claude.com/docs/en/build-with-claude/working-with-messages), along with the new question. Larkspur pays for all of that text, so each follow-up costs more than the one before.
 
 <GrowingTurns />
 
@@ -43,7 +43,7 @@ Next, count the answers that had to be done twice. Say 1 answer in 10 fails an a
 
 Divide that by six and you get about ten cents a question. That's more than double the four cents you started with, and well above Raj's average. What you end up paying to get one question answered, with all of that included, is called the <Term id="cost-per-task">cost per task</Term>.
 
-So when an engineer gives you a cost, ask what's in it: follow-up questions, second attempts, and conversations the customer gave up on. Also ask whether it assumes <Term id="prompt-caching">prompt caching</Term>, which makes text that's sent again and again cheaper.
+So when an engineer gives you a cost, ask what's in it: follow-up questions, second attempts, and conversations the customer gave up on. Also ask whether it assumes <Term id="prompt-caching">prompt caching</Term>, which makes text that's sent again and again cheaper. On Claude, for example, reading saved text [costs about a tenth of the normal price or less](https://platform.claude.com/docs/en/build-with-claude/prompt-caching).
 
 <Check
   id="p5-5.check-turns"
@@ -104,7 +104,7 @@ You don't have to use a cap and a cheaper model. Here are the other choices, for
 
 - **Accept the loss.** All 10 together lose you $350 a month, and the other 190 bring in much more than that. This is reasonable while there are only a few heavy accounts, so check every month that it stays that way.
 - **Charge for extra questions.** Say 60 are included and each one after that costs $0.15. If a heavy account keeps asking, you'd make $32.50 on it instead of losing $35. But customers dislike surprise bills, and somebody has to build the billing.
-- **Charge for each problem solved.** Customers only pay when the assistant helped. The two of you have to agree on what counts as solved, and that's hard to pin down for help questions.
+- **Charge for each problem solved.** Customers only pay when the assistant helped. The two of you have to agree on what counts as solved, and that's hard to pin down for help questions. Intercom's assistant, for example, [counts a question as solved](https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-outcomes) if the customer leaves without asking for more help. Somebody who gave up would look the same.
 - **Don't launch it,** or don't give it to everyone. It costs nothing, and nobody gets the benefit.
 
 You'll find plenty of advice online about pricing AI features. Much of it comes from companies that sell billing tools, so start from your own numbers.

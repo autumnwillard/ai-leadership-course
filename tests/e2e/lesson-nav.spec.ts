@@ -161,3 +161,22 @@ test("goals show at the top and again at the end, where each links back to its p
     }
   }
 });
+
+test("sources are listed at the end, each with a link and what it backs up", async ({ page }) => {
+  await open(page);
+  const list = page.getByRole("region", { name: "Where this comes from" });
+  const items = list.getByRole("listitem");
+  expect(await items.count()).toBeGreaterThan(0);
+  await expect(items.first().getByRole("link")).toHaveAttribute("href", /^https:/);
+  await expect(items.first().getByRole("paragraph").first()).not.toBeEmpty();
+  await expectNoAxeViolations(page);
+  if (SHOTS)
+    for (const width of [1280, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      await list.screenshot({ path: `${SHOTS}/sources-${width}.png` });
+    }
+
+  // A lesson that uses no outside sources says so.
+  await page.goto("/m/p2-ai-in-your-product-process/01-pick-the-process");
+  await expect(list).toContainText("doesn't rely on outside sources");
+});

@@ -1,14 +1,15 @@
+import { TraceToy } from "@/components/toys/trace-toy";
 import { AgentLoop, TwoPaths } from "@/components/visuals/u1";
 
 <Step>
 
 ## What we're going to do
 
-You're going to give an <Term id="agent">agent</Term> a small job, twice. Then we'll go through what you saw, one step at a time.
+You're going to give an <Term id="agent">agent</Term> a small job, twice. Before that, you'll look back at a job an agent has already done, so you know what to watch for.
 
 Here's the job. You run your team's Monday planning meeting, and it starts at 10:00. In three meetings last week, people agreed to do various things, like fix a bug or call a customer back. It's up to you to bring one list of who promised what and by when, because anything that isn't on the list tends to get forgotten. The promises are scattered through three sets of notes, and going through them by hand is slow.
 
-You're going to hand that to Claude Code, an agent that can open files and do work on your computer. You use it in a terminal, which is the window where you type commands instead of clicking on things. If you've never opened one, that's fine. There's a guide in the next section.
+You're going to hand that to Claude Code, an agent that can open files and do work on your computer. You use it in a terminal, which is the window where you type commands instead of clicking on things. If you've never opened one, that's fine. There's a guide just before you need it.
 
 <Predict
   id="u1-1.predict-first-move"
@@ -21,6 +22,22 @@ You're going to hand that to Claude Code, an agent that can open files and do wo
   ]}
   explain="It almost always reads the files first. When you send your request, the AI hasn't seen what's in them. It only knows you mentioned some notes, so it has to open them before it can do anything useful. See if you can spot this happening when you run it."
 />
+
+</Step>
+
+<Step>
+
+## Find what the agent guessed
+
+Agents keep a list of the steps they take, and it shows which files they opened. That's useful when you need to know how much of an answer to believe.
+
+Say you're running a one-day meetup on Friday for 24 people. You've rented a hall, booked a bus and ordered lunch, and all the paperwork is in one folder. Tonight you're sending everybody the plan. You asked an agent to go through the folder first and confirm the bus, the food and the hall, because a mistake could leave somebody with a lunch they can't eat.
+
+It has answered, and it sounds sure about everything. Look at the steps it took and at what it saw in each file. Then find the statements that nothing it read backs up.
+
+<TraceToy />
+
+You can do the same with any agent. Ask what it would have had to read to know this, then look for that file in its steps. If you can't run the lab below, you've now practiced the main part of it. If you can, you'll watch those steps appear as the agent works.
 
 </Step>
 
@@ -69,9 +86,9 @@ Now open `action-items.md` and `action-items-2.md` and compare them.
 
 ## What the agent was doing
 
-When you watched it work, the agent was going through the same few steps again and again. It read what it had, decided on one thing to do, did it, and looked at the result. Then it started over. This is called the <Term id="agent-loop">agent loop</Term>, and every agent works this way.
+In the meetup job and in the lab, the agent was going through the same few steps again and again. It read what it had, decided on one thing to do, did it, and looked at the result. Then it started over. This is called the <Term id="agent-loop">agent loop</Term>. [Claude Code works this way](https://code.claude.com/docs/en/how-claude-code-works#the-agentic-loop), and so do other agents like it.
 
-Step through it below using the job you just ran. Watch the list of what's "in the context", because that's everything the AI can see at that moment.
+Step through it below using the job from the lab, making one list from three sets of meeting notes. Watch the list of what's "in the context", because that's everything the AI can see at that moment.
 
 <AgentLoop />
 
@@ -81,7 +98,7 @@ There are two new names in there:
 - <Term id="claude-md">`CLAUDE.md`</Term> is a file where you can leave instructions for the agent. It reads that file at the start of every session.
 
 <Callout title="It only knows what it has seen" kind="key">
-One of the notes was about a customer called Northwind Dental. Until the agent opened that file, it had no idea that customer existed. Everything it can see at one time is called its <Term id="context-window">context window</Term>. So when an agent does a poor job, first ask whether it had the information it needed. You can type `/context` in Claude Code to see what's in there right now.
+One of the notes in the lab was about a customer called Northwind Dental. Until the agent opened that file, it had no idea that customer existed. Everything it can see at one time is called its <Term id="context-window">context window</Term>. So when an agent does a poor job, first ask whether it had the information it needed. You can type `/context` in Claude Code to see what's in there right now.
 </Callout>
 
 </Step>
@@ -90,7 +107,7 @@ One of the notes was about a customer called Northwind Dental. Until the agent o
 
 ## Why the two lists were different
 
-You gave the agent the same files and the same instructions, and you probably still got two different lists. That's normal. An AI has several reasonable things it could do or write at each step, and there's some chance in which one it picks. The technical name for this is <Term id="non-determinism">non-determinism</Term>.
+In the lab, the agent gets the same files and the same instructions twice, and it usually still writes two different lists. That's normal. An AI has several reasonable things it could do or write at each step, and there's [some chance in which one it picks](https://platform.claude.com/docs/en/about-claude/glossary#temperature). The technical name for this is <Term id="non-determinism">non-determinism</Term>.
 
 You'll see it most where the notes are unclear. If the notes say "Raj owns the fix", both lists will probably say Raj. If they say "someone needs to", the agent has to decide what to do about that, and it can decide differently each time.
 

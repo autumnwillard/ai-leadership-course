@@ -29,6 +29,7 @@ export function LessonShell({
   steps,
   titles,
   goals = [],
+  sources,
   header,
   initialStep,
   completed,
@@ -42,6 +43,8 @@ export function LessonShell({
   /** One short title per step, for the rail and the bar. */
   titles: string[];
   goals?: LessonGoal[];
+  /** The "Where this comes from" list, rendered on the server. */
+  sources?: ReactNode;
   /** The header band's title block (h1 and meta), rendered on the server. */
   header: ReactNode;
   initialStep: number;
@@ -205,6 +208,8 @@ export function LessonShell({
                 {oneGoalStep && goalLink(goals[0].step)}
               </section>
             )}
+
+            {sources}
 
             <div className="lsn-end">
               <p role="status" className="lsn-done">

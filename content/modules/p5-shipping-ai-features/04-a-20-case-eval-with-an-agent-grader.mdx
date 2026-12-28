@@ -1,4 +1,5 @@
-import { MissedFailures, TuneThenTest } from "@/components/visuals/p5";
+import { GraderToy } from "@/components/toys/grader-toy";
+import { MissedFailures } from "@/components/visuals/p5";
 
 <Step>
 
@@ -36,12 +37,24 @@ You ask Raj for both sets of marks and put them side by side. It's the worst cas
 
 <MissedFailures />
 
-Look at the last row too. A grader that never reads anything and passes every answer still agrees with Raj 70% of the time, because most of the answers are good. So agreement on its own can't tell you whether a grader is any use. Ask for two numbers:
+Look at the last row too. A grader that never reads anything and passes every answer still agrees with Raj 70% of the time, because most of the answers are good. So agreement on its own can't tell you whether a grader is any use. Hamel Husain and Shreya Shankar, who teach a paid course on testing AI, [count how many of the real failures a grader catches](https://hamel.dev/blog/posts/evals-faq/). You can do the same by asking for two numbers:
 
 - **Agreement:** how many answers got the same mark from both of you.
 - **Missed failures:** of the answers you failed, how many the grader passed.
 
 What Raj built has a name. A fixed set of questions and answers, with rules for marking them, is called an <Term id="eval">eval</Term>. It works like a school test that you can give again: when the assistant changes, you run the same questions and see what got better and what got worse. The set with the marks a person has checked is called a <Term id="golden-set">golden set</Term>, and an AI that does the marking is called an <Term id="llm-as-judge">LLM judge</Term>. (LLM stands for large language model, the kind of AI that writes the answers.)
+
+</Step>
+
+<Step>
+
+## Mark eight answers, then check the grader
+
+Try it on a small set first, from a different job. You'll mark the answers, see which bad ones the grader missed, and then give it a better rule.
+
+<GraderToy />
+
+The lab is the same job with 20 longer answers and a real grader. If you can't run it now, you've already practiced the main part, so you can skip to "What 20 answers can't tell you".
 
 </Step>
 
@@ -131,13 +144,11 @@ You may still disagree with the key. That's fine, as long as you can argue it fr
 
 ## What 20 answers can't tell you
 
-Suppose the grader caught 3 of the 6 bad answers the first time and 4 the second time. Its score went from 50% to 67%, but that's one answer, and it could be luck. Twenty answers are enough to show you an obvious weakness. They're too few to prove a grader is reliable.
+Suppose the grader caught 3 of the 6 bad answers the first time and 4 the second time. Its score went from 50% to 67%, but that's one answer, and it could be luck. Twenty answers are enough to show you an obvious weakness. They're too few to prove a grader is reliable. Husain and Shankar suggest [marking 100 to 200 answers for each kind of mistake](https://hamel.dev/blog/posts/evals-faq/) you want a grader to catch.
 
-There's a second problem. You rewrote a rule after looking at these 20 answers, and then you scored the grader on the same 20. It's like seeing the exam questions before the exam. To find out whether the new rule works, you need answers you didn't look at while you were writing it.
+There's a second problem. In the lab, you rewrite a rule after looking at the 20 answers, and then score the grader on the same 20. It's like seeing the exam questions before the exam. In the museum example, a rule that only looks at the café and parking matches your marks on the first eight answers, and then misses every bad one in the next eight. So before you rely on a new rule, mark some answers you didn't look at while you were writing it, and see if the grader agrees with you on those too.
 
-<TuneThenTest />
-
-Even a grader that does well needs checking now and then, because it can get worse when the AI behind it, its instructions or the help center changes. Keep marking a few answers by hand. And when a bad answer turns up in real use, add it to your set. Real customers make typos and ask two things at once, and the lab's tidy questions don't cover that.
+Even a grader that does well [needs checking against a person's marks](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) now and then, because it can get worse when the AI behind it, its instructions or the help center changes. Keep marking a few answers by hand. And when a bad answer turns up in real use, add it to your set. Real customers make typos and ask two things at once, and the lab's tidy questions don't cover that.
 
 So what do you tell Priya about Raj's grader? It missed 4 of 6 bad answers, so it can't replace the hand reading. Raj can rewrite the rules it got wrong and try it on new answers. Until that goes well, a person keeps reading, and Gwen should hear the missed failures along with the 80%.
 

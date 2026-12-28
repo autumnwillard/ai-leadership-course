@@ -88,108 +88,6 @@ export function TrustLadder() {
   );
 }
 
-/* ---------------------------------------------------------------- U3.2 */
-
-/** One line of a checkout: an article and what it says. */
-function Doc({ x, y, w, name, says, tone = "azure" }: { x: number; y: number; w: number; name: string; says: string; tone?: Tone }) {
-  return (
-    <g data-tone={tone}>
-      {name && <text className="hz-t" x={x} y={y}>{name}</text>}
-      {says && <text className="hz-t is-k" x={x + w} y={y} textAnchor="end">{says}</text>}
-    </g>
-  );
-}
-
-/** U3.2: separate checkouts, and the clash git can't see. */
-export function HiddenClash() {
-  return (
-    <HoloSteps
-      title="How two good articles ended up disagreeing"
-      steps={[
-        { label: "One main copy", text: "The reminders article says 24 hours. The cancellations article is a stub, which means it's only been started." },
-        { label: "Each agent gets its own copy", text: "They can't save over each other's work. They also can't see what the other one is changing." },
-        { label: "Each agent does its job", text: "The first changes the reminder time to 48 hours. The second needs that time for the cancellations article, so it looks in its own copy, which still says 24." },
-        { label: "You merge both copies", text: "Git stopped at changelog.md, because both agents added a line in the same place. The two articles are separate files, so it combines them without a warning." },
-        { label: "The articles disagree", text: "One says the reminder goes out 48 hours ahead and the other says 24. You only find out if you read both." },
-      ]}
-    >
-      <svg viewBox="0 0 340 330" className="hz-u3-scene" role="img" aria-label="A main copy of the project at the top, with two separate copies below it, one for each agent. The agents change different articles, both changes merge into the main copy, and the two articles then disagree: 48 hours and 24 hours.">
-        <g data-tone="azure">
-          <rect className="hz-b" x="50" y="8" width="240" height="98" />
-          <text className="hz-t is-k" x="64" y="32">Main copy</text>
-          <Doc x={64} y={62} w={164} name="Cancellations" says="" />
-        </g>
-        <g data-on="1 2 3" data-hide="">
-          <Doc x={64} y={62} w={164} name="" says="stub" />
-          <Doc x={64} y={90} w={164} name="Reminders" says="24 h" />
-        </g>
-        {(["teal", "red"] as const).map((tone, i) => (
-          <g key={tone} data-on={i + 4} data-hide="">
-            <Doc x={64} y={62} w={164} name="" says="24 h" tone={tone} />
-            <Doc x={64} y={90} w={164} name="Reminders" says="48 h" tone={tone} />
-          </g>
-        ))}
-        <g data-on="4" data-hide="" data-tone="teal">
-          <HoloGlyph name="check" x={262} y={74} size={34} />
-        </g>
-        <g data-on="5" data-hide="" data-tone="red">
-          <path className="hz-l hz-g" d="M234 57H242V85H234" />
-          <HoloGlyph name="warning" x={265} y={70} size={34} />
-        </g>
-
-        <g data-on="2" data-hide="" data-tone="azure">
-          <path className="hz-run amb" d="M120 108V188" />
-          <path className="hz-run amb" d="M220 108V188" />
-        </g>
-        <g data-on="3 5" data-hide="">
-          <path className="hz-q" d="M120 108V188M220 108V188" />
-        </g>
-        <g data-on="4" data-hide="" data-tone="teal">
-          <path className="hz-run amb" d="M120 188V108" />
-          <path className="hz-run amb" d="M220 188V108" />
-          <text className="hz-t is-k" x="170" y="153" textAnchor="middle">merge</text>
-        </g>
-
-        <g data-tone="violet">
-          <HoloGlyph name="agent" x={62} y={160} size={44} />
-          <HoloGlyph name="agent" x={278} y={160} size={44} />
-        </g>
-        <g data-on="1" data-hide="">
-          <rect className="hz-q" x="4" y="190" width="162" height="98" strokeDasharray="4 6" />
-          <rect className="hz-q" x="174" y="190" width="162" height="98" strokeDasharray="4 6" />
-        </g>
-        <g data-on="2 3 4 5" data-hide="">
-          {[4, 174].map((x, i) => (
-            <g key={x} data-tone="azure">
-              <rect className="hz-b" x={x} y="190" width="162" height="98" />
-              <text className="hz-t is-k" x={x + 10} y="214">Copy {i + 1}</text>
-              <text className="hz-t" x={x + 10} y="244">Cancellations</text>
-              <text className="hz-t" x={x + 10} y="272">Reminders</text>
-            </g>
-          ))}
-        </g>
-        <g data-on="2" data-hide="" data-tone="azure">
-          <Doc x={14} y={244} w={144} name="" says="stub" />
-          <Doc x={14} y={272} w={144} name="" says="24 h" />
-          <Doc x={184} y={244} w={144} name="" says="stub" />
-        </g>
-        <g data-on="3 4 5" data-hide="">
-          <Doc x={14} y={244} w={144} name="" says="stub" />
-          <Doc x={14} y={272} w={144} name="" says="48 h" tone="teal" />
-          <Doc x={184} y={244} w={144} name="" says="24 h" tone="teal" />
-        </g>
-        <g data-on="2 3 4 5" data-hide="">
-          <Doc x={184} y={272} w={144} name="" says="24 h" />
-        </g>
-        <g data-on="3" data-hide="" data-tone="amber">
-          <path className="hz-l hz-g" d="M312 290V306H250" />
-          <text className="hz-t is-k" x="242" y="312" textAnchor="end">looked up the old time</text>
-        </g>
-      </svg>
-    </HoloSteps>
-  );
-}
-
 type Block = { at: number; len: number; text: string };
 function Lane({ who, tone, row, end }: { who: string; tone: Tone; row: Block[]; end?: Block }) {
   return (
@@ -234,7 +132,7 @@ const NEEDS: { ask: string; hint: string; parts: Part[] }[] = [
     ask: "It needs to know something",
     hint: "An instruction, a fact or a how-to",
     parts: [
-      { when: "Only for now", title: "Prompt", text: "Forgotten by the next session.", icon: "speech", tone: "azure" },
+      { when: "Only for now", title: "Prompt", text: "Don't count on it next session.", icon: "speech", tone: "azure" },
       { when: "Nearly everything", title: "CLAUDE.md", text: "Read at the start of every session.", icon: "note", tone: "azure" },
       { when: "One kind of job", title: "Skill", text: "Opened when that job comes up.", icon: "book", tone: "azure" },
     ],
@@ -410,68 +308,6 @@ export function NightAudit() {
             <text className="hz-t is-k" x={k.x} y="238">{k.text}</text>
           </g>
         ))}
-      </svg>
-    </HoloSteps>
-  );
-}
-
-/* ---------------------------------------------------------------- U3.5 */
-
-const SX = [4, 120, 236];
-function Session({ i, date, tone, on }: { i: number; date: string; tone: Tone; on: string }) {
-  return (
-    <g data-on={on} data-hide="" data-tone={tone}>
-      <rect className="hz-b hz-g" x={SX[i]} y="172" width="100" height="70" />
-      <text className="hz-t is-k" x={SX[i] + 50} y="203" textAnchor="middle">{date}</text>
-      <text className="hz-t" x={SX[i] + 50} y="226" textAnchor="middle">{tone === "teal" ? "right ✓" : "wrong ✗"}</text>
-    </g>
-  );
-}
-
-/** U3.5: a correction in chat fixes one session; the file goes on feeding the rest. */
-export function UpstreamFix() {
-  const feed = (i: number) => `M170 96V124H${SX[i] + 50}V168`;
-  return (
-    <HoloSteps
-      title="How the old date came back, and how to stop it"
-      steps={[
-        { label: "The old date is in CLAUDE.md", text: "The agent reads that file when the session starts, so it uses the date it finds there." },
-        { label: "You correct it in chat", text: "The agent changes the date in the notice. The file still has the old one." },
-        { label: "You start a new session", text: "This session hasn't seen your correction. The agent reads the file again, and the old date is back." },
-        { label: "You fix the file", text: "You delete the old date and say where the current one is kept. Now a new session can look it up there, even if the date changes again." },
-      ]}
-    >
-      <svg viewBox="0 0 340 330" className="hz-u3-scene" role="img" aria-label="CLAUDE.md, at the top, is read by three sessions below it. A correction typed into session 1 fixes only session 1. Session 2 reads the file and is wrong again. Once the file points to the source instead, session 3 is right.">
-        {SX.map((x, i) => (
-          <g key={x}>
-            <path className="hz-q" d={feed(i)} />
-            <rect className="hz-q" x={x} y="172" width="100" height="70" strokeDasharray="4 5" />
-            <text className="hz-t is-q" x={x + 50} y="264" textAnchor="middle">Session {i + 1}</text>
-          </g>
-        ))}
-        <g data-on="1 2 3" data-hide="" data-tone="red">
-          <rect className="hz-b hz-g" x="80" y="10" width="180" height="86" />
-          <HoloGlyph name="note" x={112} y={53} size={48} />
-          <text className="hz-t" x="142" y="47">CLAUDE.md</text>
-          <text className="hz-t is-k" x="142" y="71">old date ✗</text>
-        </g>
-        <g data-on="4" data-hide="" data-tone="teal">
-          <rect className="hz-b hz-g" x="80" y="10" width="180" height="86" />
-          <HoloGlyph name="note" x={112} y={53} size={48} />
-          <text className="hz-t" x="142" y="47">CLAUDE.md</text>
-          <text className="hz-t is-k" x="142" y="71">see source ✓</text>
-        </g>
-        <g data-on="1" data-hide="" data-tone="red"><path className="hz-run amb" d={feed(0)} /></g>
-        <g data-on="3" data-hide="" data-tone="red"><path className="hz-run amb" d={feed(1)} /></g>
-        <g data-on="4" data-hide="" data-tone="teal"><path className="hz-run amb" d={feed(2)} /></g>
-        <Session i={0} date="old date" tone="red" on="1" />
-        <Session i={0} date="new date" tone="teal" on="2 3 4" />
-        <Session i={1} date="old date" tone="red" on="3 4" />
-        <Session i={2} date="new date" tone="teal" on="4" />
-        <g data-on="2" data-hide="" data-tone="cyan">
-          <HoloGlyph name="speech" x={54} y={300} size={42} />
-          <text className="hz-t is-k" x="84" y="304">your correction, in chat</text>
-        </g>
       </svg>
     </HoloSteps>
   );

@@ -207,58 +207,6 @@ export function WhoChecks() {
   );
 }
 
-/* --- U1.2: the same 14 tickets, counted three ways (labs/u1-2-goal-and-check/feedback/tickets.csv). */
-const ACCOUNTS: { name: string; tickets: number; out?: string }[] = [
-  { name: "Northwind", tickets: 3 },
-  { name: "Brightpath", tickets: 2 },
-  { name: "Harbor", tickets: 2 },
-  { name: "Cobalt", tickets: 1 },
-  { name: "Juniper", tickets: 1 },
-  { name: "Meridian", tickets: 1 },
-  { name: "Oakline", tickets: 1 },
-  { name: "Summit", tickets: 1, out: "Google" },
-  { name: "Tidewater", tickets: 1, out: "Google" },
-  { name: "Pinecrest", tickets: 1, out: "Resolved" },
-];
-
-export function CountTickets() {
-  return (
-    <HoloSteps
-      title="Three ways to count the same 14 tickets"
-      steps={[
-        { label: "“How many sync tickets?”", text: "Fourteen. This counts every ticket in the file, including the ones about Google Calendar and the one that's already fixed." },
-        { label: "“How many are open Outlook problems?”", text: "Eleven. Two tickets are about Google Calendar and one was already fixed, so those three drop out." },
-        { label: "“How many customers have an open Outlook problem?”", text: "Seven. Northwind sent three tickets, and Brightpath and Harbor sent two each. This is the number Priya asked for." },
-      ]}
-    >
-      <svg viewBox="0 0 320 272" className="hz-u1-cap" role="img" aria-label="Fourteen tickets listed by customer. Eleven are open Outlook problems. Those eleven come from seven customers.">
-        {ACCOUNTS.map((a, i) => {
-          const y = 18 + i * 26;
-          return (
-            <g key={a.name} data-on={a.out ? "1" : undefined}>
-              <text className="hz-t" x={4} y={y + 5}>{a.name}</text>
-              {Array.from({ length: a.tickets }, (_, t) => (
-                <g key={t}>
-                  <rect className="hz-b" x={90 + t * 27} y={y - 8} width="21" height="16" rx="2" />
-                  <path className="hz-l" d={`M${95 + t * 27} ${y - 2}h11M${95 + t * 27} ${y + 3}h7`} strokeWidth="1.25" />
-                </g>
-              ))}
-              {a.out && <text className="hz-t is-q" x={122} y={y + 5}>{a.out}</text>}
-              {!a.out && <rect className="hz-l hz-g" data-tone="teal" data-on="3" data-hide="" x={84} y={y - 12} width={a.tickets * 27 + 6} height="24" rx="12" strokeWidth="2" />}
-            </g>
-          );
-        })}
-        {([["1", "14", "tickets"], ["2", "11", "tickets"], ["3", "7", "customers"]] as const).map(([s, n, what]) => (
-          <g key={s} data-on={s} data-hide="" data-tone={s === "3" ? "teal" : "cyan"} className="hz-u1-count">
-            <text x={252} y={104} textAnchor="middle">{n}</text>
-            <text className="hz-t" x={252} y={130} textAnchor="middle">{what}</text>
-          </g>
-        ))}
-      </svg>
-    </HoloSteps>
-  );
-}
-
 /* --- U1.4: where one wrong assumption gets caught. */
 const DOCS = [40, 107, 173, 240];
 
@@ -321,8 +269,8 @@ export function CatchItEarly() {
 /* --- U1.4: what rewind reaches. */
 export function RewindReach() {
   return (
-    <HoloFigure title="Rewind only takes back the agent's own edits" caption="The numbers are messages you sent. Rewinding to 2 takes you back to just before you sent it.">
-      <svg viewBox="0 0 320 236" className="hz-u1-cap" role="img" aria-label="A timeline with three prompts. Rewinding to prompt 2 undoes the file edits the agent made after it. Changes made by shell commands, by subagents or by you after prompt 2 stay.">
+    <HoloFigure title="What a rewind takes back, and what it can miss" caption="The numbers are messages you sent. Rewinding to 2 takes you back to just before you sent it.">
+      <svg viewBox="0 0 320 236" className="hz-u1-cap" role="img" aria-label="A timeline with three prompts. Rewinding to prompt 2 undoes the file edits the agent made after it. Changes to other files, made by a command, a subagent or you, can stay. Your own changes to a file the agent has edited can be undone too.">
         <g data-tone="cyan">
           <path className="hz-l hz-g" d="M290 122C284 20 152 14 131 96" strokeWidth="2.25" />
           <Tip x={129} y={108} turn={98} />
@@ -357,11 +305,11 @@ export function RewindReach() {
       <dl className="hz-u1-key">
         <div data-tone="cyan">
           <dt>Undone</dt>
-          <dd>Edits the agent made with its own file tools</dd>
+          <dd>Edits the agent made with its own file tools. If you or a command changed one of those same files later, that change can be undone too</dd>
         </div>
         <div data-tone="amber">
           <dt>Can stay</dt>
-          <dd>Changes made by a command the agent ran (like a script that moves or deletes files), most edits by a subagent, and anything you changed yourself</dd>
+          <dd>Changes to other files, made by you or by a command the agent ran (like a script that moves or deletes files), and most edits by a subagent</dd>
         </div>
       </dl>
     </HoloFigure>

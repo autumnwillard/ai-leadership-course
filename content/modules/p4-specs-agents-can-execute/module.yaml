@@ -20,6 +20,13 @@ lessons:
         practice: "Write the rules and have an agent build them"
       - text: "When the result is wrong, find the rule that's missing or unclear and fix it before you build again."
         practice: "Write the rules and have an agent build them"
+    sources:
+      - fact: fowler-specification-by-example
+        for: "Using examples to say what a feature should do"
+      - fact: cagan-prototype-as-spec
+        for: "Showing engineers a prototype, with a PRD to fill the gaps"
+      - fact: anthropic-tests-hardcoding
+        for: "Agents sometimes make tests pass without solving the problem"
     lab:
       id: p4-1
       title: "Write rules an agent can build from"

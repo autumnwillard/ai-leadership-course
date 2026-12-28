@@ -8,6 +8,7 @@ import { getLatestAttempts, getLessonProgress } from "@/lib/progress";
 import { stepTitlesFromSource } from "@/lib/step-titles";
 import { collectCheckIds, splitSteps } from "@/lib/split-steps";
 import { LessonLinks, LessonShell, type LessonGoal, type LessonLink } from "@/components/lesson/lesson-shell";
+import { Sources } from "@/components/lesson/sources";
 import { LabTag } from "@/components/course/lab-tag";
 import "@/components/lesson/lesson.css";
 
@@ -110,6 +111,7 @@ async function LessonContent({ params }: { params: Params }) {
             steps={steps}
             titles={titles}
             goals={goals}
+            sources={<Sources refs={lesson.sources} />}
             header={titleBlock}
             prev={prev}
             next={next}
@@ -137,6 +139,7 @@ async function LessonWithProgress({
   steps,
   titles,
   goals,
+  sources,
   header,
   prev,
   next,
@@ -146,6 +149,7 @@ async function LessonWithProgress({
   steps: ReactNode[];
   titles: string[];
   goals: LessonGoal[];
+  sources: ReactNode;
   header: ReactNode;
   prev?: LessonLink;
   next?: LessonLink;
@@ -161,6 +165,7 @@ async function LessonWithProgress({
       steps={steps}
       titles={titles}
       goals={goals}
+      sources={sources}
       header={header}
       initialStep={progress?.step ?? 0}
       completed={progress?.status === "completed"}

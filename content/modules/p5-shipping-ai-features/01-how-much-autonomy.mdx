@@ -80,7 +80,7 @@ So your answer to Gwen is yes for reminder timing, because the customer can see 
 
 You may have chosen differently for B or C. That's fine if you can say which mistakes you'd accept. There's less room to differ on D, E and F, because they affect clients who weren't part of the conversation, and you can't take the harm back.
 
-You can also change a level later. Start one level lower than you'd like, and watch how often customers approve the assistant's drafts without changing them. If they nearly always do, you could let it act by itself. First make sure they're really reading the drafts, because people also click "approve" out of habit.
+You can also change a level later. Start one level lower than you'd like, and watch how often customers approve the assistant's drafts without changing them. If they nearly always do, you could let it act by itself. First make sure they're really reading the drafts, because people also click "approve" out of habit. Anthropic says that people using its coding agent [approved 93% of its requests](https://www.anthropic.com/research/claude-code-auto-mode), and that over time they stop paying close attention.
 
 </Step>
 
@@ -94,7 +94,7 @@ You've decided that the assistant may draft a message to clients but never send 
 
 An AI reads its instructions along with everything else in the conversation, and it can get them wrong. A customer's confusing request might lead it to send the message anyway. Somebody could also hide an instruction in something the assistant reads, which is called <Term id="prompt-injection">prompt injection</Term>.
 
-What an assistant can actually do depends on its tools. A tool is something the engineers build so that the AI can take an action, like "change the reminder time". If there's no tool for an action, the assistant can't do it, whatever anyone writes. So your levels tell the engineers what to build:
+What an assistant can actually do depends on its tools. A tool is something the engineers build so that the AI can take an action, like "change the reminder time". If there's no tool for an action, the assistant can't do it, whatever anyone writes. OWASP, a group that publishes security advice, [recommends the same thing](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/): leave out any tool the AI doesn't need, and don't rely on the AI to decide what's allowed. So your levels tell the engineers what to build:
 
 - **Suggest:** no tool for that action. For cancelling appointments, the assistant can only link to the right screen.
 - **Draft for approval:** a tool that saves a draft. The button that sends it is in the app, where only the customer can press it.

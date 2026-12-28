@@ -19,6 +19,15 @@ lessons:
         practice: "When to double-check it"
       - text: "Check a quote an AI gives you by finding it in the original."
         practice: "When to double-check it"
+    sources:
+      - fact: llm-predicts-next-word
+        for: "Language models learn to predict the next word"
+      - fact: llm-output-varies
+        for: "The same question can get different answers"
+      - fact: hallucination-guessing
+        for: "Why AI guesses when it doesn't know"
+      - fact: hallucination-despite-source
+        for: "AI can get a document wrong even when it has it"
   - slug: 01-what-changed-in-the-last-6-months
     title: "Does your AI plan still hold?"
     summary: "Take a plan written in April 2026, see what has changed in AI since, and work out what to rewrite."
@@ -30,6 +39,15 @@ lessons:
         practice: "Try it on other plans"
       - text: "Look up when a new AI rule starts to cover something your company already sells."
         practice: "Try it on other plans"
+    sources:
+      - fact: fable-5-suspension
+        for: "A model that was taken away for nearly three weeks"
+      - fact: gpt-6-1-astra-cancelled
+        for: "A model that was cancelled after testing"
+      - fact: benchmark-margins-unreliable
+        for: "Why test scores tell you less than they used to"
+      - fact: eu-ai-content-marking-deadline
+        for: "When AI-made content has to be marked in the EU"
     objectives: [u0.landscape, u0.sowhat]
   - slug: 02-diagnostic
     title: "Find out where to start"

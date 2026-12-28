@@ -27,8 +27,26 @@ goals:
     practice: "When \"all checks pass\" isn't good news"   # that step's first ## heading, word for word
 ```
 
+## Sources
+
+Anything that comes from outside the course gets a link to the page we got it from: facts, numbers, dates, quotes, what a person or company did, how a product behaves, and methods that belong to somebody.
+
+- **Open the page and check it says that.** Use the original where you can: the vendor's docs, the paper, the person's own post. Then add it to `content/data/facts.yaml` with the date you checked it.
+- **Link the words that make the claim,** in the text where the claim is.
+- **List it in the lesson's `sources`** in `module.yaml`, with what it backs up. That becomes "Where this comes from" at the end of the lesson.
+- **Our own advice and made-up examples need no source.** Don't dress up our judgment with a loosely related study.
+
+```yaml
+sources:
+  - fact: willison-lethal-trifecta      # id in facts.yaml
+    for: "The three things that let private data get out"
+```
+
+`lib/lesson-sources.test.ts` fails if a lesson links to a page that isn't in its list.
+
 ## Toys
 
+- **Everyone gets to practice.** If a goal can only be reached in a lab, add a toy that practices the main part of it, with a different example. Plenty of readers skip labs.
 - **Change something, see something.** The response is immediate and visible, and the reader can replay it as often as they like.
 - **Simple shapes over illustration.** Squares, cards and piles.
 - **The logic lives in a small model file with tests** (`components/toys/*-model.ts`). Test that the puzzle can be won, and only the way you mean.

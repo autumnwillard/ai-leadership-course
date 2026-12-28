@@ -37,6 +37,7 @@ for (const slug of LESSONS) {
 
     const path = `/m/u1-agent-craft/${slug}`;
     const res = await page.goto(path);
+    await page.waitForLoadState("networkidle"); // hydrated, so the first click counts
     expect(res?.status()).toBe(200);
     await expect(page.getByText("Not written yet")).toHaveCount(0);
 

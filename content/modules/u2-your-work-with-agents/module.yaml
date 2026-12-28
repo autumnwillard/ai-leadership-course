@@ -25,14 +25,19 @@ lessons:
   - slug: 01-research-and-synthesis
     title: "Check an agent's summary of customer feedback"
     summary: "Have an agent summarize a pile of customer feedback, then find the quotes that nobody said and count how many customers have each problem."
-    minutes: 25
+    minutes: 28
     goals:
       - text: "Find the quotes in an agent's summary that were changed or made up, by searching for each one in the original files."
-        practice: "Try it"
+        practice: "Check five quotes yourself"
       - text: "Work out how many customers have a problem when the same ones have reported it several times."
         practice: "How many customers is that?"
       - text: "Tell whether a customer asked for something, or just agreed when an interviewer suggested it."
         practice: "What were they asked?"
+    sources:
+      - fact: torres-ai-made-up-quotes
+        for: "How often an AI summary of interviews got quotes wrong"
+      - fact: anthropic-reduce-hallucinations
+        for: "Asking for word-for-word quotes and checking each one"
     objectives: [u2.research]
     lab:
       id: u2-1
@@ -52,6 +57,9 @@ lessons:
         practice: "Get three different answers yourself"
       - text: "Decide whether a number is ready to share or needs an analyst to check it first."
         practice: "When to ask an analyst"
+    sources:
+      - fact: many-analysts-one-dataset
+        for: "Experts getting different answers from the same data"
     objectives: [u2.analysis]
     lab:
       id: u2-2
@@ -63,15 +71,20 @@ lessons:
   - slug: 03-writing
     title: "Get honest criticism of your writing"
     summary: "Ask an agent what's wrong with your proposal instead of what it thinks, then check that its fixes are true."
-    minutes: 25
+    minutes: 28
     objectives: [u2.writing]
     goals:
       - text: "Ask an agent for criticism in a way that finds real problems with your writing."
         practice: "Try it on your proposal"
       - text: "Tell whether an agent changed its mind for a good reason or just gave in to you."
-        practice: "Try it on your proposal"
+        practice: "Make each line match your evidence"
       - text: "Find the claims in an edited document that go further than your evidence."
-        practice: "Try it on your proposal"
+        practice: "Make each line match your evidence"
+    sources:
+      - fact: sycophancy-study
+        for: "AI models backing down when you say they're wrong"
+      - fact: ai-summaries-overgeneralize
+        for: "AI summaries claiming more than the original did"
     lab:
       id: u2-3
       title: "Get honest criticism of your writing"
@@ -82,15 +95,26 @@ lessons:
   - slug: 04-mcp-in-practice
     title: "Connect an agent to your files, safely"
     summary: "Give an agent access to a shared drive, check what it's about to send, and take the access away again."
-    minutes: 25
+    minutes: 28
     objectives: [u2.mcp]
     goals:
       - text: "Connect an agent to a folder so that it can read the files but can't change them."
-        practice: "Connect the drive and write the brief"
+        practice: "Choose what an agent can reach, and check what it sends"
       - text: "Read what an agent is about to save or send, and stop it if something shouldn't be there."
-        practice: "Connect the drive and write the brief"
+        practice: "Choose what an agent can reach, and check what it sends"
       - text: "Check what a connection lets an agent do and who can use it, then remove it."
-        practice: "Connect the drive and write the brief"
+        practice: "Choose what an agent can reach, and check what it sends"
+    sources:
+      - fact: mcp-filesystem-server
+        for: "The server used in the lab, and its tools"
+      - fact: willison-lethal-trifecta
+        for: "The three things that let private data get out"
+      - fact: claude-code-approval-fatigue
+        for: "How often people say yes to requests"
+      - fact: mcp-trust-and-injection
+        for: "Trusting a server, and running without anyone to ask"
+      - fact: mcp-add-and-scopes
+        for: "Who can use a connection"
     lab:
       id: u2-4
       title: "Connect an agent to your files, safely"
@@ -101,13 +125,22 @@ lessons:
   - slug: 05-package-it
     title: "Turn a job you repeat into a skill"
     summary: "Take the corrections you keep giving an agent, write them down as a skill, and test whether the next result is better."
-    minutes: 25
+    minutes: 28
     objectives: [u2.skill]
     goals:
       - text: "Go through what you corrected the last two times, and separate what's always true from what was only for that week."
-        practice: "Turn your corrections into a skill"
+        practice: "Decide which corrections to keep"
       - text: "Write instructions for a job you repeat, and test that an agent finds and follows them when you ask in plain words."
-        practice: "Turn your corrections into a skill"
+        practice: "Decide which corrections to keep"
+    sources:
+      - fact: claude-code-auto-memory
+        for: "The notes Claude Code saves for itself"
+      - fact: skills-basics
+        for: "How the agent decides to open a skill"
+      - fact: skills-open-standard
+        for: "Using the same skill in other tools"
+      - fact: claude-code-which-feature
+        for: "Choosing between a message, CLAUDE.md and a skill"
     lab:
       id: u2-5
       mode: acceptEdits
@@ -128,6 +161,17 @@ lessons:
         practice: "Test your colleague's skill and fix it"
       - text: "Decide what to read before you let your agent use instructions that somebody else wrote."
         practice: "Before you use somebody else's skill"
+    sources:
+      - fact: skill-frontmatter-controls
+        for: "What the description, allowed-tools and other settings do"
+      - fact: skill-authoring-best-practices
+        for: "The advice on writing a skill's instructions"
+      - fact: skill-baseline-comparison
+        for: "Testing with and without the skill in new sessions"
+      - fact: skill-creator-plugin
+        for: "The plugin that runs the comparisons for you"
+      - fact: skills-security-audit
+        for: "Reading every file before you install a skill"
     lab:
       id: u2-6
       mode: acceptEdits
@@ -146,6 +190,15 @@ lessons:
         practice: "Build your folder"
       - text: "Look at what you've had to correct, and decide what to write down for next time and where."
         practice: "Use the log to decide what to add"
+    sources:
+      - fact: claude-code-auto-memory
+        for: "The notes Claude Code saves for itself"
+      - fact: claude-md-under-200-lines
+        for: "Why a long CLAUDE.md is followed less well"
+      - fact: claude-md-is-context-not-enforcement
+        for: "Why a rule that must never be missed needs a hook"
+      - fact: claude-code-which-feature
+        for: "Adding a rule, skill or connection as you need it"
     minutes: 20
     objectives: [u2.setup]
     lab:

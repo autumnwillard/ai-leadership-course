@@ -32,6 +32,9 @@ lessons:
         practice: "Review Dana's proposal"
       - text: "Approve only the parts of a proposal that the test results support, and set conditions for them."
         practice: "Review Dana's proposal"
+    sources:
+      - fact: overall-score-hides-subsets
+        for: "How a good overall result can hide a weak one"
   - slug: 05-build-compose-or-buy
     title: "Build, compose or buy"
     summary: "→ decide using a vendor quote, an internal estimate and data constraints."
