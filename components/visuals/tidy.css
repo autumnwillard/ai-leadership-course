@@ -1,0 +1,19 @@
+/* Figures for U3.10 (docs/VISUALS.md). */
+.hz-tidy-steps { display: grid; gap: 0.875rem; }
+.hz-tidy-zone > p { margin-bottom: 0.5rem; font-size: 0.9375rem; color: var(--dim); }
+.hz-tidy-zone ol { display: grid; gap: 0.5rem; }
+.hz-tidy-zone li { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); align-items: center; gap: 0.25rem 0.875rem; padding: 0.625rem 0.875rem; border: 1px solid var(--t); background: rgb(6 18 31 / 0.9); box-shadow: inset 0 0 18px -8px var(--tg); }
+.hz-tidy-zone li b { display: block; color: var(--t); }
+.hz-tidy-zone li small { grid-column: 2; font-family: var(--font-mono); font-size: 0.875rem; color: var(--t); }
+.hz-tidy-edge { display: grid; grid-template-columns: minmax(0.75rem, 1fr) auto minmax(0.75rem, 1fr); align-items: center; gap: 0.75rem; font-weight: 700; text-align: center; color: var(--t); }
+.hz-tidy-edge::before, .hz-tidy-edge::after { content: ""; border-top: 2px dashed var(--t); }
+.hz-tidy-code { margin: 0; padding: 0.75rem 0.875rem; border: 1px solid var(--line); background: rgb(6 18 31 / 0.9); font-family: var(--font-code); font-size: 0.875rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
+.hz-tidy-parts { display: grid; gap: 0.625rem; margin-top: 0.875rem; }
+.hz-tidy-parts > div { min-width: 0; padding: 0.5rem 0.75rem; border-top: 2px solid var(--t); background: rgb(6 18 31 / 0.85); }
+.hz-tidy-parts code { padding: 0; border: 0; background: none; font-family: var(--font-code); font-size: 0.9375rem; color: var(--t); }
+.hz-tidy-parts dd { font-size: 0.9375rem; }
+@media (min-width: 40rem) {
+  .hz-tidy-zone li { grid-template-columns: 2.75rem minmax(0, 1fr) auto; }
+  .hz-tidy-zone li small { grid-column: auto; }
+  .hz-tidy-parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

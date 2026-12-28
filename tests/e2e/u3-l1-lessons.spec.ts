@@ -19,11 +19,13 @@ const LABS = [
   "u3-scaling-yourself/04-the-overnight-contract-small",
   "u3-scaling-yourself/05-debug-a-bad-session",
 ];
-const MANUAL_LABS = ["u3-scaling-yourself/07-brief-a-subagent", "u3-scaling-yourself/08-build-a-reviewer"];
+const MANUAL_LABS = ["u3-scaling-yourself/07-brief-a-subagent", "u3-scaling-yourself/08-build-a-reviewer", "u3-scaling-yourself/10-change-a-shared-tool", "u3-scaling-yourself/11-check-a-connected-agent"];
 const TOYS = [
   "u3-scaling-yourself/01-the-trust-ladder",
   "u3-scaling-yourself/06-when-to-use-a-subagent",
   "u3-scaling-yourself/08-build-a-reviewer",
+  "u3-scaling-yourself/09-choose-a-connection",
+  "u3-scaling-yourself/10-change-a-shared-tool",
   "l1-leading-adoption/02-where-it-gets-stuck",
 ];
 const SHOTS = process.env.SHOT_DIR;
@@ -66,8 +68,8 @@ async function expectSteps(page: Page) {
   expect(total).toBeGreaterThanOrEqual(4);
 }
 
-test("U3 has 8 lessons and L1 has 1 so far", () => {
-  expect(LESSONS).toHaveLength(9);
+test("U3 has 11 lessons and L1 has 1 so far", () => {
+  expect(LESSONS).toHaveLength(12);
 });
 
 for (const key of LESSONS) {

@@ -1,0 +1,175 @@
+import { HookupToy } from "@/components/toys/hookup-toy";
+import { SignInPage } from "@/components/visuals/hookup";
+
+<Step>
+
+## When you keep copying the same things
+
+An agent can fetch information from the tools your team already uses, so you don't have to copy it into a prompt. In this lesson you'll decide which jobs are worth setting that up for, and what to find out before you sign in.
+
+Let's start with an example. You're a product manager at Larkspur, a made-up company that sells a scheduling app to clinics. Every Monday you write a one-page update for Gwen, the VP of Product. She uses it to decide whether your team needs help that week. An agent writes the first draft, but you have to give it three things:
+
+- **The open bugs,** from the issue tracker. That's a shared list of bugs and tasks that the whole company works from. You copy about 30 of them, one at a time.
+- **The number of clinics that signed up last week,** from a page of charts.
+- **What your team decided on Friday,** from the meeting notes.
+
+It takes you most of an hour. Last Monday you copied the bugs at 9:00 and sent the update at 11:00. In between, somebody added an urgent one: clinics in Texas couldn't log in. Your update said that nothing urgent was open, so Gwen didn't send anyone to help until Tuesday.
+
+If the agent could look in the tracker itself, it would have seen that bug. Your AI app has a page of connections you could add. There are 40 of them, including one for the charts, one for the meeting notes and two different ones for your tracker. Which ones do you need?
+
+A connection gives an agent a list of things it can do in another system, such as "find issues" or "close an issue". Each of those is called a tool. Most connections use <Term id="mcp">MCP</Term>, a shared standard that lets one connection work with many AI apps. Some chat apps call them connectors.
+
+You may have connected an agent to a practice folder on your own computer in U2.4. This is different, because other people work in these systems too. If the agent changes something there, your colleagues see it.
+
+</Step>
+
+<Step>
+
+## Set up a month of work
+
+Before you decide about Larkspur, try it for a month at a smaller place. You run the office at the Alder, a small theater. Your agent helps you with four jobs, and what it needs is in three systems: the ticket system, which is called Boxfern, the calendar and the shared files.
+
+When you choose **Connect**, you'll see the choices you get as you sign in. They start with everything switched on, so read them before you start the month.
+
+<HookupToy />
+
+If you pasted everything, you spent most of a day copying, and the studio was still booked twice because your copy of the calendar was two hours old. If you connected everything and left the choices as they were, the agent canceled a real booking, moved a rehearsal and sent out things that were private.
+
+The ticket system and the calendar were worth connecting. The contract wasn't, even with the safest choices, because setting up the connection took longer than pasting one document.
+
+</Step>
+
+<Step>
+
+## Decide whether to connect or paste
+
+Anthropic, the company that makes Claude, suggests connecting a system when [you keep copying data from a browser tab](https://code.claude.com/docs/en/features-overview) that Claude can't see. The jobs at the theater show three good reasons to connect:
+
+- **You need the same kind of thing again and again.** You copied the ticket sales every Monday.
+- **It changes all the time.** The calendar was different by 10:00, so the agent needs to look at it when it answers.
+- **The answer is spread over many places.** The refund reasons were in 300 bookings. That job only came up once, but opening 300 bookings by hand takes hours.
+
+If none of those is true, paste the text or give the agent the file. That's enough for a contract, a page of notes, or a list that you can download once.
+
+It's also a reason not to add connections in case they're useful one day. Each one is another way into your company's information, and somebody has to remember that it's there. With two, you can check what they can do in a few minutes. With 15, you probably won't.
+
+</Step>
+
+<Step>
+
+## Find out four things before you sign in
+
+Once you know that a job needs a connection, there are four things to find out. Here's where you'd see them for Larkspur's tracker.
+
+<SignInPage />
+
+**1. Who made it?** Look first for one made by the company that runs the tool, because that company already has your data. Anybody can make a connection to somebody else's product and give it a similar name, like Boxfern Turbo. If you use one of those, whoever made it may be able to see what passes through it.
+
+It's easy to think that a connection must be safe because it's in an official list. Anthropic checks connections against its own rules before it lists them, but it [doesn't check the security of any of them](https://code.claude.com/docs/en/security#mcp-security). It says to use ones from [providers you trust](https://code.claude.com/docs/en/mcp).
+
+**2. Whose account does it use?** Usually it's yours. When you sign in, the agent gets into the system as you. Atlassian, which makes the issue tracker Jira, says that its connection [follows the access you already have](https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/). So if you can open the salary folder, assume that the agent can too. And if it changes something, your colleagues will see your name next to the change.
+
+If you're using a work account, ask your IT team whether there are rules about this. Some companies have a list of connections that you can use.
+
+**3. What can it see and change?** Choose the least that still does the job. The tracker Linear is a good example. An agent [can read and change things by default](https://linear.app/docs/mcp), but as you sign in you can choose read-only access, and pick which teams it covers. Not every connection offers that. If yours doesn't, you can still turn off single tools in Claude Code, which you'll do in U3.10.
+
+Even a read-only connection can bring in text that somebody else wrote, such as a customer's message in a bug report. U2.4 shows how instructions hidden in that kind of text can trick an agent.
+
+**4. How will you take it away again?** Find out before you need to. In Claude Code, there are three steps:
+
+1. Type `/mcp`, choose the connection, and [choose **Clear authentication**](https://code.claude.com/docs/en/mcp#sign-out-of-an-mcp-server). That signs you out.
+2. Remove the connection. In your terminal, that's `claude mcp remove` and then its name.
+3. Open the settings of the service you signed in to. If it has a list of connected apps, remove Claude Code there too.
+
+</Step>
+
+<Step>
+
+## Choose for the Monday update
+
+Now you can go back to Larkspur and the 40 connections. Here's what we'd do with the three things you copy for Gwen's update:
+
+- **The open bugs: connect.** You need them every week, they change during the day, and they're the slow part. Of the two connections for your tracker, use the one from the company that runs it. Choose read-only access and just your team, because the update doesn't need anything else.
+- **The number of new clinics: type it in.** It changes every week, but it's one number, and you can read it off the page in a few seconds.
+- **Friday's decisions: paste them.** They're on one page, and nobody changes it after the meeting.
+
+So you need one connection out of 40. The agent can look in the tracker just before it writes, and that's how it would have found the bug in Texas. You still read the draft before it goes to Gwen, because the agent can misread a bug even when it has the latest list.
+
+If you later want the agent to close bugs or change them, that's a new decision. U3.10 is about how to do that safely.
+
+</Step>
+
+<Step>
+
+<Check
+  id="u3-9.check-connect"
+  objective="u3.connect"
+  question="You lead a team of engineers, and an agent helps you with these four jobs. Which one is worth setting up a connection for?"
+  options={[
+    "Summarizing a 60-page security report that a consultant emailed you",
+    "Sorting 200 survey answers that you've already downloaded into themes",
+    "Checking each morning who's on call, on a schedule people swap all day",
+    "Turning your page of notes from yesterday's meeting into an email to the team",
+  ]}
+  answer={2}
+  why={{
+    0: "It's long, but it's one file and it won't change. Give the agent the file.",
+    1: "You have all the answers in one file already, so there's nothing left to fetch.",
+    3: "That's one page, and you need it once. Pasting it takes a few seconds.",
+  }}
+  explain="You need the schedule every day, and yesterday's copy could be wrong by now. With a connection, the agent sees who's on call at the moment you ask."
+/>
+
+<Check
+  id="u3-9.check-sign-in"
+  objective="u3.connect"
+  question="You want an agent to look at your department's shared calendar each morning and tell you about clashes. You find several connections for it. Which would you choose?"
+  options={[
+    "The most popular one, because thousands of people would have noticed a problem",
+    "The calendar company's own, set to read-only",
+    "The calendar company's own, with everything on so you won't have to sign in again later",
+    "One by a developer you don't know, because it's listed in your AI app's directory",
+  ]}
+  answer={1}
+  why={{
+    0: "A lot of people can use something without anyone checking where their data goes. Look at who made it first.",
+    2: "The right one to use, but to tell you about clashes it only has to read. With everything on, it could move a meeting and send out invitations from you.",
+    3: "Being listed doesn't mean that anybody has checked its security.",
+  }}
+  explain="The calendar company already has this data, so you aren't trusting anyone new. The job is to look and tell you, so read-only is enough. If you ever want the agent to move meetings, you can sign in again and decide about that then."
+/>
+
+<Check
+  id="u3-9.check-remove"
+  objective="u3.connect"
+  question="For a project with a supplier, you connected Claude Code to their issue tracker. The project is over. You've chosen Clear authentication in Claude Code and removed the connection. What else should you do?"
+  options={[
+    "Nothing, because the supplier's tracker always forgets an app when you sign out",
+    "Tell the agent not to use the supplier's tracker any more",
+    "Look for Claude Code in the tracker's list of connected apps, and remove it",
+    "Delete the conversations where the agent used the tracker",
+  ]}
+  answer={2}
+  why={{
+    0: "Claude Code asks the service to cancel the sign-in, but not every service supports that. It's worth a look.",
+    1: "The connection has already gone, so the agent can't use it. What may be left is the permission in the supplier's system.",
+    3: "That may tidy up your computer, but it doesn't change what the tracker allows.",
+  }}
+  explain="You gave permission in two places, so check both. Many services have a page in your account settings that lists the apps you've connected. If you can't find one, ask whoever runs the tracker."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- **Connect** a system when you keep copying from it, when it changes all the time, or when the answer is spread over many places. Otherwise, **paste**.
+- Before you sign in, find out **who made it, whose account it uses, what it can see and change, and how to take it away**.
+- The agent usually signs in **as you**. It can see what you can see, and your name is on its changes.
+- Being **listed or popular** doesn't mean that anyone has checked its security.
+- When you've finished with a connection, remove it in your AI app **and in the service**.
+</Callout>
+
+**Try it this week:** for a few days, write down each time you copy something into a prompt, and where it came from. If one place comes up again and again, look for a connection made by the company that runs it, and answer the four questions before you sign in.
+
+</Step>

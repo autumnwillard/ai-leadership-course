@@ -1,0 +1,6 @@
+{
+  "permissions": {
+    "allow": ["mcp__tracker__search_issues", "mcp__tracker__get_issue", "mcp__tracker__list_activity"],
+    "deny": ["mcp__tracker__delete_issue"]
+  }
+}

@@ -1,0 +1,724 @@
+[
+  {
+    "id": "LARK-101",
+    "title": "Clinic name is cut off on the printed schedule",
+    "description": "On the printed daily schedule, a clinic name longer than about 30 letters loses its last word.",
+    "status": "open",
+    "team": "Reports",
+    "priority": "low",
+    "reporter": "Ana",
+    "created": "2026-09-02",
+    "followers": [
+      "Ana",
+      "Dev"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-102",
+    "title": "Reminder texts come from an unknown number",
+    "description": "Clients didn't recognize the number that reminders come from, so some ignored them. Fixed by adding the clinic's name to the start of each text.",
+    "status": "closed",
+    "team": "Reminders",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-09-03",
+    "followers": [
+      "Sam",
+      "Nora"
+    ],
+    "comments": [
+      {
+        "by": "Nora",
+        "text": "Released on September 24."
+      }
+    ]
+  },
+  {
+    "id": "LARK-103",
+    "title": "Let clinics choose the first day of the week",
+    "description": "Several clinics want the calendar to start on Sunday. It always starts on Monday.",
+    "status": "open",
+    "team": "Calendar",
+    "priority": "low",
+    "reporter": "Jordan",
+    "created": "2026-09-07",
+    "followers": [
+      "Jordan"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-104",
+    "title": "Mobile app closes when you rotate the phone",
+    "description": "Turning the phone sideways on the day view closes the app. It happens every time on Android tablets.",
+    "status": "open",
+    "team": "Mobile app",
+    "priority": "normal",
+    "reporter": "Kofi",
+    "created": "2026-09-10",
+    "followers": [
+      "Kofi",
+      "Lena"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-105",
+    "title": "Show the staff member's photo on the booking page",
+    "description": "Two clinics asked for this. New clients like to see who they're booking with.",
+    "status": "open",
+    "team": "Booking page",
+    "priority": "low",
+    "reporter": "Jordan",
+    "created": "2026-09-15",
+    "followers": [
+      "Jordan",
+      "Ana"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-106",
+    "title": "Booking page in Spanish",
+    "description": "Clinics in Texas and Florida want their clients to be able to book in Spanish.",
+    "status": "open",
+    "team": "Booking page",
+    "priority": "normal",
+    "reporter": "Jordan",
+    "created": "2026-09-21",
+    "followers": [
+      "Jordan",
+      "Priya",
+      "Ines"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-107",
+    "title": "Change the color of canceled appointments",
+    "description": "Canceled appointments are light gray on white, and front desk staff miss them.",
+    "status": "open",
+    "team": "Calendar",
+    "priority": "low",
+    "reporter": "Ana",
+    "created": "2026-09-22",
+    "followers": [
+      "Ana"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-108",
+    "title": "Add a dark theme to the mobile app",
+    "description": "Asked for by staff who check the next day's schedule in the evening.",
+    "status": "open",
+    "team": "Mobile app",
+    "priority": "low",
+    "reporter": "Lena",
+    "created": "2026-09-28",
+    "followers": [
+      "Lena"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-109",
+    "title": "Slow to open the week view",
+    "description": "For clinics with more than 15 staff, the week view takes about ten seconds to open.",
+    "status": "open",
+    "team": "Calendar",
+    "priority": "normal",
+    "reporter": "Marcus",
+    "created": "2026-10-01",
+    "followers": [
+      "Marcus",
+      "Farid"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-110",
+    "title": "Invoice shows the clinic's old address",
+    "description": "A clinic changed its address in Settings in September. Its October invoice still had the old one.",
+    "status": "open",
+    "team": "Billing",
+    "priority": "normal",
+    "reporter": "Omar",
+    "created": "2026-10-02",
+    "followers": [
+      "Omar",
+      "Sam"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-111",
+    "title": "Let a clinic turn off online booking for one service",
+    "description": "A clinic wants clients to call for a first visit, but book everything else online.",
+    "status": "open",
+    "team": "Booking page",
+    "priority": "normal",
+    "reporter": "Jordan",
+    "created": "2026-10-05",
+    "followers": [
+      "Jordan",
+      "Hugo"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-112",
+    "title": "Booking page is blank on older iPhones",
+    "description": "On an iPhone with iOS 15, the booking page loads as a white screen. Newer iPhones are fine.",
+    "status": "open",
+    "team": "Booking page",
+    "priority": "high",
+    "reporter": "Ana",
+    "created": "2026-10-06",
+    "followers": [
+      "Ana",
+      "Sam",
+      "Hugo"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-113",
+    "title": "Import clients from a spreadsheet",
+    "description": "New clinics type in their clients by hand. They'd like to upload a spreadsheet.",
+    "status": "open",
+    "team": "Accounts",
+    "priority": "normal",
+    "reporter": "Jordan",
+    "created": "2026-10-07",
+    "followers": [
+      "Jordan",
+      "Priya"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-114",
+    "title": "Calendar sync stopped working",
+    "description": "A clinic's Google calendar stopped updating. Their Google sign-in had run out, and nothing in Larkspur told them to sign in again.",
+    "status": "open",
+    "team": "Calendar",
+    "priority": "high",
+    "reporter": "Sam",
+    "created": "2026-10-08",
+    "followers": [
+      "Sam",
+      "Marcus",
+      "Farid"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-115",
+    "title": "Card payment fails with no message",
+    "description": "When a card is refused, the payment page reloads without saying why. Fixed by showing the bank's reason.",
+    "status": "closed",
+    "team": "Billing",
+    "priority": "high",
+    "reporter": "Omar",
+    "created": "2026-10-09",
+    "followers": [
+      "Omar",
+      "Sam"
+    ],
+    "comments": [
+      {
+        "by": "Omar",
+        "text": "Released on November 12."
+      }
+    ]
+  },
+  {
+    "id": "LARK-116",
+    "title": "Export stops at 1,000 rows",
+    "description": "The appointments export only contains the first 1,000 rows. There's no message to say that some are missing.",
+    "status": "open",
+    "team": "Reports",
+    "priority": "high",
+    "reporter": "Dev",
+    "created": "2026-10-12",
+    "followers": [
+      "Dev",
+      "Priya",
+      "Omar"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-117",
+    "title": "Show how many clients are on the waiting list",
+    "description": "The number is only visible after you open the list. Clinics want it on the home page.",
+    "status": "open",
+    "team": "Calendar",
+    "priority": "low",
+    "reporter": "Ines",
+    "created": "2026-10-13",
+    "followers": [
+      "Ines"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-118",
+    "title": "Can't cancel an appointment",
+    "description": "When a client presses the cancel link in their confirmation email, they get a page that says \"Link expired\". It happens as soon as the email arrives.",
+    "status": "open",
+    "team": "Booking page",
+    "priority": "high",
+    "reporter": "Sam",
+    "created": "2026-10-14",
+    "followers": [
+      "Sam",
+      "Ana",
+      "Hugo"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-119",
+    "title": "Error when adding Dr. O'Brien",
+    "description": "A clinic tried to add a new doctor, Dr. O'Brien. Saving gives \"Something went wrong\". It works if they write OBrien.",
+    "status": "open",
+    "team": "Accounts",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-10-15",
+    "followers": [
+      "Sam",
+      "Grace"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-120",
+    "title": "Add a field for a client's pronouns",
+    "description": "Requested by a counseling center.",
+    "status": "open",
+    "team": "Accounts",
+    "priority": "low",
+    "reporter": "Ines",
+    "created": "2026-10-16",
+    "followers": [
+      "Ines",
+      "Ana"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-121",
+    "title": "Clients get the same reminder text twice",
+    "description": "Since the last release, clients of clinics with two offices get each reminder text twice, a minute apart.",
+    "status": "open",
+    "team": "Reminders",
+    "priority": "high",
+    "reporter": "Nora",
+    "created": "2026-10-19",
+    "followers": [
+      "Nora",
+      "Sam",
+      "Jordan",
+      "Elena"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-122",
+    "title": "Report totals don't match",
+    "description": "In the monthly report, appointments where the client didn't turn up are counted as completed. So the total is higher than what the clinic counted itself.",
+    "status": "open",
+    "team": "Reports",
+    "priority": "normal",
+    "reporter": "Dev",
+    "created": "2026-10-20",
+    "followers": [
+      "Dev",
+      "Omar"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-123",
+    "title": "Undo for a deleted appointment",
+    "description": "If you delete an appointment by mistake, you have to type it in again.",
+    "status": "open",
+    "team": "Calendar",
+    "priority": "normal",
+    "reporter": "Marcus",
+    "created": "2026-10-21",
+    "followers": [
+      "Marcus",
+      "Ana"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-124",
+    "title": "Outlook appointments lose their notes",
+    "description": "When an appointment is moved in Outlook, the notes that were written in Larkspur disappear.",
+    "status": "open",
+    "team": "Calendar",
+    "priority": "high",
+    "reporter": "Farid",
+    "created": "2026-10-22",
+    "followers": [
+      "Farid",
+      "Marcus",
+      "Sam"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-125",
+    "title": "Password reset email never arrives",
+    "description": "Staff at a clinic asked for a new password three times. No email came, and it wasn't in their spam folder. Their address ends in .health.",
+    "status": "open",
+    "team": "Accounts",
+    "priority": "high",
+    "reporter": "Grace",
+    "created": "2026-10-26",
+    "followers": [
+      "Grace",
+      "Sam"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-126",
+    "title": "Bigger text on the front desk screen",
+    "description": "Staff who stand at the desk find the names hard to read.",
+    "status": "open",
+    "team": "Calendar",
+    "priority": "low",
+    "reporter": "Ana",
+    "created": "2026-10-28",
+    "followers": [
+      "Ana",
+      "Kofi"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-127",
+    "title": "Duplicate SMS reminders",
+    "description": "A dental clinic says that patients are complaining, because every SMS reminder arrives two times. They have one office downtown and one by the airport.",
+    "status": "open",
+    "team": "Reminders",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-10-29",
+    "followers": [
+      "Sam",
+      "Ines",
+      "Chloe"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-128",
+    "title": "Login page loads the old logo",
+    "description": "The login page still had last year's logo. Replaced.",
+    "status": "closed",
+    "team": "Accounts",
+    "priority": "low",
+    "reporter": "Grace",
+    "created": "2026-10-30",
+    "followers": [
+      "Grace"
+    ],
+    "comments": [
+      {
+        "by": "Grace",
+        "text": "Released on November 5."
+      }
+    ]
+  },
+  {
+    "id": "LARK-129",
+    "title": "Reminders in Spanish",
+    "description": "A clinic in Miami wants the reminder texts to go out in Spanish. Their clients already book by phone in Spanish.",
+    "status": "open",
+    "team": "Reminders",
+    "priority": "normal",
+    "reporter": "Jordan",
+    "created": "2026-11-03",
+    "followers": [
+      "Jordan",
+      "Nora"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-130",
+    "title": "Changed our address but the invoice didn't",
+    "description": "A clinic moved last month and updated its address in Settings. The new invoice went out with the previous address on it, and their accountant sent it back.",
+    "status": "open",
+    "team": "Billing",
+    "priority": "high",
+    "reporter": "Chloe",
+    "created": "2026-11-04",
+    "followers": [
+      "Chloe",
+      "Omar",
+      "Jordan"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-131",
+    "title": "Outlook appointments show an hour late",
+    "description": "A clinic told us that their appointments show an hour late in Outlook.",
+    "status": "open",
+    "team": "Calendar",
+    "priority": "high",
+    "reporter": "Sam",
+    "created": "2026-11-05",
+    "followers": [
+      "Sam",
+      "Jordan",
+      "Marcus"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-132",
+    "title": "Online booking doesn't load in Safari",
+    "description": "A client can't book from their phone. They only see an empty white page. The clinic asked, and it's an iPhone 7, which can't be updated past iOS 15.",
+    "status": "open",
+    "team": "Booking page",
+    "priority": "normal",
+    "reporter": "Hugo",
+    "created": "2026-11-05",
+    "followers": [
+      "Hugo",
+      "Chloe"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-133",
+    "title": "Names with an apostrophe won't save",
+    "description": "You get \"Something went wrong\" if a staff member's name has an apostrophe in it, such as D'Angelo. Client names are fine.",
+    "status": "open",
+    "team": "Accounts",
+    "priority": "normal",
+    "reporter": "Grace",
+    "created": "2026-11-06",
+    "followers": [
+      "Grace",
+      "Chloe"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-134",
+    "title": "Reminders go out at the wrong time",
+    "description": "A clinic in Phoenix, Arizona, gets its reminders an hour early. Phoenix doesn't change its clocks, and we seem to assume that it does.",
+    "status": "open",
+    "team": "Reminders",
+    "priority": "normal",
+    "reporter": "Elena",
+    "created": "2026-11-09",
+    "followers": [
+      "Elena",
+      "Sam"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-135",
+    "title": "Can't cancel an appointment",
+    "description": "In the mobile app, front desk staff can't press Cancel appointment on small phones, because the keyboard covers the button.",
+    "status": "open",
+    "team": "Mobile app",
+    "priority": "normal",
+    "reporter": "Lena",
+    "created": "2026-11-10",
+    "followers": [
+      "Lena",
+      "Kofi"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-136",
+    "title": "Appointments missing from the CSV download",
+    "description": "A clinic with 2,300 appointments this year downloaded them all as a CSV file, and got exactly 1,000. The rest aren't there, and nothing says so.",
+    "status": "open",
+    "team": "Reports",
+    "priority": "normal",
+    "reporter": "Sam",
+    "created": "2026-11-11",
+    "followers": [
+      "Sam",
+      "Dev"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-137",
+    "title": "Wrong time in Outlook after the clock change",
+    "description": "Appointments are one hour later in Outlook than in Larkspur. It only affects the ones that were booked before November 1. Newer ones are right. Disconnecting Outlook and connecting it again fixes them, and Support has been telling clinics to do that. Seen at Harbor Dental, Pine Street Vets and Oakwell Physio.",
+    "status": "open",
+    "team": "Calendar",
+    "priority": "normal",
+    "reporter": "Farid",
+    "created": "2026-11-12",
+    "followers": [
+      "Farid",
+      "Sam",
+      "Elena",
+      "Grace"
+    ],
+    "comments": [
+      {
+        "by": "Farid",
+        "text": "I can make it happen: set the computer's date to October, book an appointment for December, and then connect Outlook."
+      }
+    ]
+  },
+  {
+    "id": "LARK-138",
+    "title": "Calendar sync stopped working",
+    "description": "A clinic with 26 staff connected Outlook. The first 20 calendars sync, and the other six never do.",
+    "status": "open",
+    "team": "Calendar",
+    "priority": "high",
+    "reporter": "Farid",
+    "created": "2026-11-13",
+    "followers": [
+      "Farid",
+      "Marcus",
+      "Jordan"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-139",
+    "title": "Clients can book on days we're closed",
+    "description": "A clinic added Thanksgiving to its holiday hours. Two clients still booked that day from the booking page.",
+    "status": "open",
+    "team": "Booking page",
+    "priority": "high",
+    "reporter": "Sam",
+    "created": "2026-11-16",
+    "followers": [
+      "Sam",
+      "Hugo",
+      "Jordan"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-140",
+    "title": "Report totals don't match",
+    "description": "A clinic with two offices picked both in the monthly report. The total only includes the first office.",
+    "status": "open",
+    "team": "Reports",
+    "priority": "normal",
+    "reporter": "Omar",
+    "created": "2026-11-17",
+    "followers": [
+      "Omar",
+      "Dev",
+      "Priya"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-141",
+    "title": "Reminders go out at the wrong time",
+    "description": "A clinic set its reminders to go out 48 hours before each appointment. They still go out 24 hours before, and changing the setting makes no difference.",
+    "status": "open",
+    "team": "Reminders",
+    "priority": "high",
+    "reporter": "Nora",
+    "created": "2026-11-18",
+    "followers": [
+      "Nora",
+      "Sam",
+      "Elena"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-142",
+    "title": "Booking page ignores holiday hours",
+    "description": "We set our holiday hours to closed for November 26, but the booking page still offers times that day. Reported by a clinic in Ohio.",
+    "status": "open",
+    "team": "Booking page",
+    "priority": "normal",
+    "reporter": "Hugo",
+    "created": "2026-11-19",
+    "followers": [
+      "Hugo",
+      "Elena"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-143",
+    "title": "No email when you ask for a new password",
+    "description": "The manager of a clinic can't get back in. She pressed Forgot password twice and nothing came. Her email address ends in .health, and a colleague with a .com address got the email straight away.",
+    "status": "open",
+    "team": "Accounts",
+    "priority": "normal",
+    "reporter": "Chloe",
+    "created": "2026-11-20",
+    "followers": [
+      "Chloe",
+      "Grace",
+      "Sam"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-144",
+    "title": "Warn before two people book the same room",
+    "description": "The calendar lets you put two appointments in one room at the same time.",
+    "status": "open",
+    "team": "Calendar",
+    "priority": "normal",
+    "reporter": "Ines",
+    "created": "2026-11-23",
+    "followers": [
+      "Ines",
+      "Marcus"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-145",
+    "title": "Print a week on one page",
+    "description": "The weekly schedule prints on three pages.",
+    "status": "open",
+    "team": "Reports",
+    "priority": "low",
+    "reporter": "Dev",
+    "created": "2026-11-24",
+    "followers": [
+      "Dev"
+    ],
+    "comments": []
+  },
+  {
+    "id": "LARK-146",
+    "title": "Phone number field accepts letters",
+    "description": "A clinic saved a client with \"ask mom\" as the phone number, and the reminder failed.",
+    "status": "open",
+    "team": "Accounts",
+    "priority": "low",
+    "reporter": "Nora",
+    "created": "2026-11-25",
+    "followers": [
+      "Nora",
+      "Grace"
+    ],
+    "comments": []
+  }
+]

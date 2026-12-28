@@ -1,0 +1,66 @@
+/* "Find who's on the wrong bus" (U3.11): a report, two lists to compare, a message to build, and Monday's buses. HUD tokens only. */
+.ledger { --t: var(--cyan); display: grid; gap: 0.75rem; padding: 0.875rem; border: 1px solid var(--line); background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 100%, var(--void); }
+.ledger [data-tone="cyan"] { --t: var(--cyan); }
+.ledger [data-tone="teal"] { --t: var(--teal); }
+.ledger [data-tone="amber"] { --t: var(--amber); }
+.ledger [data-tone="red"] { --t: var(--red); }
+.ledger [data-tone="azure"] { --t: var(--azure); }
+.ledger [data-tone="violet"] { --t: var(--violet); }
+.ledger .btn { justify-self: start; }
+.ledger .btn[aria-disabled="true"] { opacity: 0.6; }
+.ledger-step { margin-top: 0.5rem; color: var(--cyan); }
+.ledger-step:focus { outline: none; }
+.ledger-step:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+
+.ledger-report { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.75rem; padding: 0.75rem 0.875rem; border: 1px solid var(--violet); background: var(--hull); }
+.ledger-report svg.hz-i { width: 2.5rem; height: 2.5rem; }
+.ledger-report h4 { color: var(--violet); }
+.ledger-log { display: grid; margin-top: 0.5rem; padding-left: 0.75rem; border-left: 2px solid var(--line); font-family: var(--font-code); font-size: 0.875rem; color: var(--dim); }
+
+.ledger-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; align-items: start; }
+.ledger-lists section { min-width: 0; padding: 0.625rem; border: 1px solid var(--edge); border-top: 2px solid var(--azure); background: var(--hull); }
+.ledger-lists h5 { font-weight: 700; }
+.ledger-lists h5 small { display: block; font-weight: 400; font-size: 0.875rem; color: var(--dim); }
+.ledger-lists ul { display: grid; gap: 0.375rem; margin-top: 0.625rem; }
+.ledger-lists section > p { margin-top: 0.5rem; font-size: 0.875rem; color: var(--dim); }
+.ledger-lists button { width: 100%; min-height: 2.75rem; padding: 0.375rem 0.625rem; border: 1px solid var(--line); background: var(--plate); text-align: left; color: var(--ink); cursor: pointer; }
+.ledger-lists button:hover { background: var(--sel-fill); }
+.ledger-lists button[aria-pressed="true"] { border-color: var(--amber); box-shadow: inset 4px 0 0 var(--amber); background: var(--sel-fill); font-weight: 700; }
+.ledger-lists button[aria-pressed="true"]::before { content: "⚑ " / ""; color: var(--amber); }
+.ledger-lists button[aria-disabled="true"] { cursor: default; }
+
+.ledger-fix { display: grid; gap: 0.75rem; }
+.ledger-fix > ul { display: grid; gap: 0.25rem; padding-left: 0.875rem; border-left: 2px solid var(--amber); }
+.ledger-parts { display: grid; gap: 0.75rem; }
+.ledger-parts fieldset { min-width: 0; padding: 0.625rem 0.75rem; border: 1px solid var(--edge); background: var(--hull); }
+.ledger-parts legend { float: left; width: 100%; margin-bottom: 0.25rem; font-weight: 700; }
+.ledger-parts legend + label { clear: both; }
+.ledger-parts label { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0.3125rem 0.5rem; border-left: 2px solid var(--line); font-size: 0.9375rem; line-height: 1.35; cursor: pointer; }
+.ledger-parts label:hover { background: var(--sel-fill); }
+.ledger-parts label:has(input:checked) { border-left-color: var(--cyan); background: var(--sel-fill); }
+.ledger-parts input { width: 1.125rem; height: 1.125rem; accent-color: var(--cyan); }
+
+.ledger-say { min-height: 3rem; padding: 0.625rem 0.875rem; border: 1px solid var(--t); background: var(--hull); }
+.ledger-say b { color: var(--t); }
+
+.ledger-monday { display: grid; gap: 0.75rem; }
+.ledger-monday > ul { display: grid; gap: 1.5rem; padding-bottom: 0.75rem; }
+/* Each bus is a box with the children as its windows, on two wheels. */
+.ledger-monday > ul > li { position: relative; min-width: 0; padding: 0.625rem 0.75rem 1rem; border: 2px solid var(--t); border-radius: 14px 14px 4px 4px; background: var(--hull); }
+.ledger-monday > ul > li::before, .ledger-monday > ul > li::after { content: ""; position: absolute; bottom: -0.625rem; width: 1.125rem; height: 1.125rem; border: 2px solid var(--t); border-radius: 50%; background: var(--void); }
+.ledger-monday > ul > li::before { left: 1.25rem; }
+.ledger-monday > ul > li::after { right: 1.25rem; }
+.ledger-monday > ul > li[data-bus="4"] { border-style: dashed; }
+.ledger-monday > ul > li > p { font-size: 0.875rem; color: var(--dim); }
+.ledger-monday > ul > li > p b { font-size: 1rem; color: var(--t); }
+.ledger-monday li ul { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.5rem; }
+.ledger-monday li li { padding: 0.25rem 0.5rem; border: 1px solid var(--teal); border-radius: 3px; background: var(--plate); font-size: 0.9375rem; color: var(--teal); }
+.ledger-monday li li[data-bad] { border-color: var(--red); color: var(--red); font-weight: 700; }
+.ledger-monday li li.is-none { border-color: transparent; background: none; color: var(--dim); }
+
+@media (min-width: 40rem) {
+  .ledger { padding: 1.125rem; }
+  .ledger-lists ul { grid-template-columns: 1fr 1fr; }
+  .ledger-parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ledger-monday > ul { grid-template-columns: 1fr 2fr 1fr; }
+}

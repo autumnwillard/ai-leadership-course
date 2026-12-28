@@ -64,7 +64,7 @@ terms:
       For leaders, each MCP server you connect is a grant of access: a read-only server and one with write tools carry very different risk.
       The misconception is that MCP is a security layer; it is a connection standard, and permissions still have to be set deliberately.
     related: [tool-use, least-privilege, prompt-injection, lethal-trifecta]
-    lessons: [u2-your-work-with-agents/04-mcp-in-practice, j5-risk-and-governance/02-permissions-and-sandboxing-you-should-demand]
+    lessons: [u2-your-work-with-agents/04-mcp-in-practice, u3-scaling-yourself/09-choose-a-connection, u3-scaling-yourself/10-change-a-shared-tool, u3-scaling-yourself/11-check-a-connected-agent, j5-risk-and-governance/02-permissions-and-sandboxing-you-should-demand]
 
   - id: skill
     term: Skill

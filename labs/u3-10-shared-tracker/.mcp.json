@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "tracker": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["tracker/server.mjs"]
+    }
+  }
+}

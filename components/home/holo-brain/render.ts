@@ -71,6 +71,7 @@ const STILL_YAW = 0.8; // the 3/4 angle of the still frame
 const FADE = 300; // ms to fade from one highlight to the next
 const TURN = 620; // ms to turn a lesson to the front
 const LOCK = 260; // ms for the lock-on brackets to close
+const SLACK = 28; // px added between a turned node and its card
 const FRONT_X = -0.2; // where a lesson turned to the front sits: left of centre, leaving room for its card
 const SLOP = { mouse: 5, touch: 10 }; // px a press may wander and still be a click
 const ARC_Q = 8; // arc alpha levels, for batching
@@ -335,7 +336,11 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView, e
     const n = { x: tmp[0], y: tmp[1] };
     const stays = cardAt && cardAt.x + size.w <= area.x + area.w && cardAt.y + size.h <= area.y + area.h && !covers({ ...cardAt, ...size }, n);
     // Leave room for the longest card, so a longer summary next doesn't push the buttons up.
-    if (!stays) cardAt = placeCard(n, { w: size.w, h: Math.min(area.h, Math.max(size.h, 330)) }, area, cardAt?.side);
+    if (stays) return;
+    cardAt = placeCard(n, { w: size.w, h: Math.min(area.h, Math.max(size.h, 330)) }, area, cardAt?.side);
+    // Stand a little further off if there's room, so the next node can be nearer without moving the card.
+    if (cardAt.side === "right") cardAt.x = Math.max(cardAt.x, Math.min(cardAt.x + SLACK, area.x + area.w - size.w));
+    if (cardAt.side === "left") cardAt.x = Math.min(cardAt.x, Math.max(cardAt.x - SLACK, area.x));
   }
 
   /** The card's box this frame: it follows its node, except after a turn. Null until it is measured. */

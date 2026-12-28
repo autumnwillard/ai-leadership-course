@@ -1,0 +1,69 @@
+/* "Clear up a shared list" (U3.10): settings, the agent's pairs, and the sixty people who hear about it. HUD tokens only. */
+.tidy { --t: var(--cyan); display: grid; gap: 1.25rem; padding: 0.875rem; border: 1px solid var(--line); background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 100%, var(--void); }
+.tidy > * { min-width: 0; }
+.tidy small { font-size: 0.875rem; }
+.tidy legend { margin-bottom: 0.375rem; font-weight: 700; }
+.tidy label { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0.3125rem 0.625rem; border-left: 2px solid var(--line); font-size: 0.9375rem; line-height: 1.35; cursor: pointer; }
+.tidy label:hover { background: var(--sel-fill); }
+.tidy label:has(input:checked) { border-left-color: var(--cyan); background: var(--sel-fill); }
+.tidy label small { display: block; color: var(--dim); }
+.tidy input { width: 1.125rem; height: 1.125rem; accent-color: var(--cyan); }
+
+.tidy-set { display: grid; gap: 1rem 1.25rem; padding: 0.875rem; border: 1px solid var(--edge); background: var(--hull); }
+.tidy-set .btn { margin-top: 1rem; }
+
+.tidy-list > p { margin: 0.25rem 0 0.75rem; font-size: 0.9375rem; }
+.tidy-list ol { display: grid; gap: 0.75rem; }
+.tidy-list li { display: grid; align-content: space-between; gap: 0.5rem; min-width: 0; padding: 0.625rem; border: 1px solid var(--edge); background: var(--hull); }
+.tidy-list li[data-off] { border-style: dashed; }
+.tidy-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.tidy-pair p { display: grid; align-content: start; min-width: 0; padding: 0.5rem 0.625rem; border: 1px solid var(--teal); background: var(--plate); font-size: 0.9375rem; line-height: 1.35; }
+.tidy-pair p > small:first-child { font-weight: 700; color: var(--teal); }
+.tidy-pair p > small:last-child { margin-top: 0.25rem; color: var(--dim); }
+.tidy-pair p[data-plan] { border-color: var(--amber); }
+.tidy-pair p[data-plan] > small:first-child { color: var(--amber); }
+.tidy-pair p[data-out] { border: 1px dashed var(--flt); background: none; color: var(--dim); }
+.tidy-pair p[data-out] > small:first-child { color: var(--dim); }
+.tidy-pair p[data-out] b { text-decoration: line-through; }
+.tidy-alert { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 0.9375rem; color: var(--red); }
+.tidy-alert svg.hz-i { --t: var(--red); width: 1.5rem; height: 1.5rem; }
+.tidy-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.9375rem; }
+.tidy-foot button { flex: none; min-height: 2.75rem; padding: 0.375rem 0.75rem; border: 1px solid var(--edge); color: var(--ink); cursor: pointer; }
+.tidy-foot button:hover { background: var(--sel-fill); }
+
+.tidy-bar { display: grid; gap: 0.75rem; padding: 0.875rem; border: 1px solid var(--t); background: var(--hull); box-shadow: inset 0 0 22px -12px var(--t); }
+.tidy-bar[data-tone="teal"] { --t: var(--teal); }
+.tidy-bar[data-tone="amber"] { --t: var(--amber); }
+.tidy-bar[data-tone="red"] { --t: var(--red); }
+.tidy-bar [role="status"] { display: grid; gap: 0.5rem; }
+.tidy-bar [role="status"] b { color: var(--t); }
+.tidy-bar ul { display: grid; gap: 0.375rem; padding-left: 1.125rem; list-style: square; }
+.tidy-bar li::marker { color: var(--t); }
+.tidy-go { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.tidy-people h4 { display: flex; align-items: center; gap: 0.5rem; line-height: 1.3; }
+.tidy-people h4 svg.hz-i { width: 1.75rem; height: 1.75rem; }
+.tidy-dots { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 0.25rem; margin-top: 0.625rem; }
+.tidy-dots i { height: 0.875rem; border: 1px solid var(--edge); }
+.tidy [data-got="ok"] { --t: var(--teal); }
+.tidy [data-got="all"] { --t: var(--amber); }
+.tidy [data-got="bad"] { --t: var(--red); }
+.tidy-dots i[data-got], .tidy-key i { border: 1px solid var(--t); background: var(--t); animation: tidy-in var(--dur-slow) var(--ease-hud) backwards; }
+.tidy-dots i[data-got="all"], .tidy-key [data-got="all"] i { background: none; border-width: 2px; }
+.tidy-dots i[data-got="bad"], .tidy-key [data-got="bad"] i { background: linear-gradient(135deg, var(--t) 40%, var(--void) 40% 60%, var(--t) 60%); }
+@keyframes tidy-in { from { opacity: 0; transform: scale(0.3); } }
+.tidy-key { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: 0.5rem; font-size: 0.875rem; color: var(--dim); }
+.tidy-key span { display: flex; align-items: center; gap: 0.375rem; }
+.tidy-key i { width: 0.875rem; height: 0.875rem; }
+.tidy-people ul { display: grid; gap: 0.375rem; margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.4; }
+.tidy-people li { padding: 0.375rem 0.75rem; border-left: 3px solid var(--teal); background: var(--hull); }
+.tidy-people li[data-bad] { border-left-color: var(--red); }
+.tidy-people li b { margin-right: 0.5rem; }
+.tidy-people li b::after { content: ":"; }
+
+@media (min-width: 40rem) {
+  .tidy { padding: 1.125rem; }
+  .tidy-set { grid-template-columns: 1fr 1fr; }
+  .tidy-list ol { grid-template-columns: 1fr 1fr; }
+  .tidy-dots { grid-template-columns: repeat(30, minmax(0, 1fr)); }
+}
