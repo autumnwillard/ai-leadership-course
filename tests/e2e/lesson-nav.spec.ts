@@ -38,6 +38,9 @@ async function open(page: Page) {
 }
 
 async function expectNoAxeViolations(page: Page) {
+  // Next drops the title for a moment while it refreshes after a save.
+  await page.waitForTimeout(500);
+  await expect(page).toHaveTitle(/\S/);
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
   expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
 }
@@ -108,7 +111,7 @@ test("Mark complete works from the top, can be undone, and Next goes on", async 
 });
 
 test("Next skips lessons that aren't written, and a module's last lesson offers its quiz", async ({ page }) => {
-  await page.goto("/m/u3-scaling-yourself/05-debug-a-bad-session");
+  await page.goto("/m/u3-scaling-yourself/08-build-a-reviewer");
   await page.getByRole("link", { name: "Next lesson" }).click();
   await expect(page).toHaveURL(/\/m\/j3-/, NAV);
   await expect(page.getByRole("heading", { level: 1, name: /^J3\./ })).toBeVisible(NAV);

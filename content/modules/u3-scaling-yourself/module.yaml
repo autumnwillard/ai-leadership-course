@@ -2,7 +2,7 @@ id: u3-scaling-yourself
 code: U3
 title: "Scaling yourself"
 block: use
-hours: 2
+hours: 3
 summary: "Give agents more to do as they earn it: run two at once, stop them from breaking the rules that matter most, and leave one working while you're away."
 artifact: "the folder you set up in U2, plus one automatic check and one set of instructions for a job you'd leave running"
 objectives:
@@ -14,6 +14,8 @@ objectives:
     text: "Choose the right fix for a problem you keep having with an agent, and set up an automatic check for a rule that must always hold."
   - id: u3.contract
     text: "Write instructions and limits for an agent that works while you're away, and check what it did afterwards."
+  - id: u3.subagents
+    text: "Decide when an agent should hand a side job to a subagent, tell the subagent what it needs, and check what comes back."
   - id: u3.debug
     text: "Trace an agent's mistake back to what caused it, and fix that so it doesn't come back."
 
@@ -145,3 +147,90 @@ lessons:
       where: terminal
       whereWhy: "You change the setup files, then rerun the same brief in a fresh session to see if the cause is gone."
       folder: u3-5-debug-session
+  - slug: 06-when-to-use-a-subagent
+    title: "Decide when to use a subagent"
+    summary: "Your agent can start other agents to do side jobs. Plan a morning's work, see what a subagent saves you, and find out when it only makes things slower."
+    goals:
+      - text: "Choose which jobs an agent should do itself and which it should send to a subagent."
+        practice: "Plan a morning's work"
+    sources:
+      - fact: subagent-when-to-use
+        for: "Which jobs suit a subagent"
+      - fact: subagent-starts-fresh
+        for: "What a subagent can and can't see"
+      - fact: subagent-background-default
+        for: "Subagents working while you carry on"
+      - fact: subagent-no-smarter
+        for: "What a subagent costs, and why it isn't smarter"
+      - fact: subagent-automatic
+        for: "Claude starting a subagent by itself"
+      - fact: subagent-context-not-the-reason
+        for: "Why saving space is a weaker reason than it used to be"
+    minutes: 12
+    objectives: [u3.subagents]
+  - slug: 07-brief-a-subagent
+    title: "Tell a subagent what it needs to know"
+    summary: "A subagent hasn't seen your conversation. Write the message it works from, see what it does with the gaps, and check the parts of its report that matter."
+    goals:
+      - text: "Write a request that gives a subagent everything it needs from your conversation."
+        practice: "Write the subagent's message"
+      - text: "Check a subagent's report by opening what it says it read."
+        practice: "Check what it sends back"
+    sources:
+      - fact: subagent-starts-fresh
+        for: "What a subagent can and can't see"
+      - fact: subagent-cannot-ask-you
+        for: "Why a subagent can't ask you a question"
+      - fact: subagent-task-description
+        for: "What to put in a subagent's instructions"
+      - fact: subagent-transcript
+        for: "Opening a subagent's work to see its message"
+      - fact: subagent-background-default
+        for: "Permission questions that come from a subagent"
+      - fact: subagent-claude-md
+        for: "Which subagents read your CLAUDE.md"
+      - fact: subagent-fork
+        for: "The kind of subagent that has seen your conversation"
+    minutes: 28
+    objectives: [u3.subagents]
+    lab:
+      id: u3-7
+      mode: manual
+      title: "Tell a subagent what it needs to know"
+      minutes: 15
+      where: terminal
+      whereWhy: "Claude Code starts the subagent, and you can open its work to see what it was told and what it read."
+      folder: u3-7-brief-a-subagent
+  - slug: 08-build-a-reviewer
+    title: "Build a subagent that checks your work"
+    summary: "Make a reviewer you can use again: one that starts without your assumptions, can't change your files, and tells you only what matters."
+    goals:
+      - text: "Write a reusable reviewer that runs when you want it to and can't change your files."
+        practice: "Put a reviewer together"
+      - text: "Test a reviewer on work with known mistakes, and on work with none."
+        practice: "Put a reviewer together"
+    sources:
+      - fact: subagent-starts-fresh
+        for: "What a subagent can and can't see"
+      - fact: subagent-file-format
+        for: "What goes in the file, and where it's kept"
+      - fact: subagent-tools-limit
+        for: "Limiting what a subagent can do"
+      - fact: subagent-invoke
+        for: "Making sure a subagent is used"
+      - fact: subagent-no-smarter
+        for: "Why a fresh reviewer helps"
+      - fact: reviewer-always-finds-something
+        for: "Telling a reviewer what to skip"
+      - fact: claude-code-which-feature
+        for: "How a skill and a subagent differ"
+    minutes: 28
+    objectives: [u3.subagents]
+    lab:
+      id: u3-8
+      mode: manual
+      title: "Build a subagent that checks your work"
+      minutes: 15
+      where: terminal
+      whereWhy: "The reviewer is a small file that Claude Code reads from your project folder."
+      folder: u3-8-reviewer

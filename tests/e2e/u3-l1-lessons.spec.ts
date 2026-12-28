@@ -19,7 +19,13 @@ const LABS = [
   "u3-scaling-yourself/04-the-overnight-contract-small",
   "u3-scaling-yourself/05-debug-a-bad-session",
 ];
-const TOYS = ["u3-scaling-yourself/01-the-trust-ladder", "l1-leading-adoption/02-where-it-gets-stuck"];
+const MANUAL_LABS = ["u3-scaling-yourself/07-brief-a-subagent", "u3-scaling-yourself/08-build-a-reviewer"];
+const TOYS = [
+  "u3-scaling-yourself/01-the-trust-ladder",
+  "u3-scaling-yourself/06-when-to-use-a-subagent",
+  "u3-scaling-yourself/08-build-a-reviewer",
+  "l1-leading-adoption/02-where-it-gets-stuck",
+];
 const SHOTS = process.env.SHOT_DIR;
 
 // Other specs share the test DB, so leave no progress behind.
@@ -38,6 +44,9 @@ test.afterAll(resetDb);
 test.describe.configure({ timeout: 120_000 });
 
 async function expectNoAxeViolations(page: Page) {
+  // Next drops the title for a moment while it refreshes after a save.
+  await page.waitForTimeout(500);
+  await expect(page).toHaveTitle(/\S/);
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
     .analyze();
@@ -57,8 +66,8 @@ async function expectSteps(page: Page) {
   expect(total).toBeGreaterThanOrEqual(4);
 }
 
-test("U3 has 5 lessons and L1 has 1 so far", () => {
-  expect(LESSONS).toHaveLength(6);
+test("U3 has 8 lessons and L1 has 1 so far", () => {
+  expect(LESSONS).toHaveLength(9);
 });
 
 for (const key of LESSONS) {
@@ -70,8 +79,9 @@ for (const key of LESSONS) {
     await expectSteps(page);
 
     const setup = page.getByRole("region", { name: /Setup · shell/ });
-    await expect(setup).toHaveCount(LABS.includes(key) ? 1 : 0);
-    if (LABS.includes(key)) await expect(setup).toContainText("claude --permission-mode acceptEdits");
+    const mode = LABS.includes(key) ? "acceptEdits" : MANUAL_LABS.includes(key) ? "manual" : null;
+    await expect(setup).toHaveCount(mode ? 1 : 0);
+    if (mode) await expect(setup).toContainText(`claude --permission-mode ${mode}`);
 
     const predict = page.locator("fieldset", { has: page.getByRole("button", { name: "Lock in prediction" }) });
     const hasToy = TOYS.includes(key); // a toy opens the lesson instead of a prediction

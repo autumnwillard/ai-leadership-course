@@ -1,0 +1,217 @@
+import { ReviewerToy } from "@/components/toys/reviewer-toy";
+import { ReviewerFile, WhoCanEdit } from "@/components/visuals/reviewer";
+
+<Step>
+
+## Why your work needs a fresh reader
+
+A <Term id="subagent">subagent</Term> is a second agent that your agent starts for one job. In this lesson you'll build one that checks your work. You'll be able to use it again whenever you need it, it won't be able to change your files, and it'll tell you only about the problems that matter to you.
+
+Let's start with an example. You're a product manager at Larkspur, a made-up company that sells a scheduling app to clinics. Every month you write release notes, the message that tells customers what's new in the app, and your agent helps you. Before you send them, you compare them with the engineers' list of what was really released, because plans change. Last summer you missed one. The notes announced a feature that had been put off for a month, and office managers wrote to Support to ask why they couldn't find it.
+
+You could ask the agent that helped you write the notes to check them. But suppose you told it on Monday that a feature was nearly ready. On Friday that's still in its conversation, so it may not question the line that says the feature is out. You might not either.
+
+So you ask it to send a subagent instead. A subagent [starts without your conversation](https://code.claude.com/docs/en/sub-agents#what-loads-at-startup), so all it has to go on is the notes and the list. That doesn't make it smarter than your agent. It helps because [it hasn't seen your reasoning](https://code.claude.com/docs/en/best-practices). (U3.6 covers what else subagents are good for.)
+
+You'll want the same check next month, and the month after. When you keep asking for the same subagent, you can save it as a file, so that you don't have to explain the job each time. A subagent that checks work is usually called a **reviewer**.
+
+</Step>
+
+<Step>
+
+## Put a reviewer together
+
+Before you build one for the release notes, try it on something smaller. You run a café, and your printed menu lists what's in each dish that could make somebody ill if they have an allergy. The recipes are in a folder on your laptop, where an agent helps you with the paperwork.
+
+Last month you printed a menu with two mistakes in it. You noticed after a week, and nobody had been hurt, but somebody could have been. So you want a reviewer that compares each new menu with the recipes before it's printed.
+
+To find out if a reviewer works, try it on something where you already know the answer. You have two menus like that. One is last month's, with both mistakes still in it. The other is this week's, which you've checked against every recipe, and it's right.
+
+<ReviewerToy />
+
+Your reviewer had to pass on both menus. If you'd only tried it on the one with mistakes, you wouldn't have known that it also complains when nothing is wrong. You'll do the same with real release notes in the lab, and if you can't run that now, you've already practiced the main part.
+
+</Step>
+
+<Step>
+
+## What goes in the file
+
+In Claude Code, a reviewer is a text file. If you save it in a folder called `.claude/agents/` inside your project, [it works in that project](https://code.claude.com/docs/en/sub-agents#choose-the-subagent-scope). If you save it in `~/.claude/agents/`, which is in your home folder, it works in every project on your computer.
+
+<ReviewerFile />
+
+Three of these parts are easy to get wrong:
+
+- **The description.** Say what the reviewer checks and when to use it. "An expert in food safety" doesn't tell your agent when it's needed.
+- **The tools.** If you leave this line out, the reviewer [gets every tool a subagent can have](https://code.claude.com/docs/en/sub-agents#available-tools), including the ones that change files. You could write "don't change any files" in the instructions, and it would usually listen. But if it doesn't have the tools, [Claude Code won't let it](https://code.claude.com/docs/en/best-practices#know-what-subagents-cost), whatever it decides. Leave out `Bash` as well as the editing tools. That's the one that runs commands, and [a command can change a file too](https://code.claude.com/docs/en/sub-agents#restrict-which-tools-a-subagent-can-use).
+- **What to skip.** Anthropic, the company that makes Claude Code, warns that a reviewer asked to find problems [will always find something](https://code.claude.com/docs/en/best-practices#review-against-your-spec). If you don't say which problems matter, you'll get its opinions on fonts along with the missing nuts, and it's easy to miss the nuts.
+
+You don't have to write the file by hand. You can describe the reviewer you want and have your agent write it, and then check these parts before you use it.
+
+</Step>
+
+<Step>
+
+## Build one for your release notes
+
+<AgentLab
+  id="u3-8"
+  goal="Build a reviewer that compares release notes with the list of what was really released. Test it on notes with mistakes and on notes with none, and improve it until it gets both right."
+  permissions="manual. Your agent asks before it changes a file, and here you'll sometimes say no"
+  questions={[
+    "What did the first version tell you about November's notes, and would you have acted on any of it?",
+    "Which line in your instructions made the biggest difference?",
+    "Who offered to change the file when you asked the reviewer to fix it?",
+  ]}
+>
+
+Paste the setup command above into your terminal. It opens Claude Code in a practice folder with two sets of release notes in `drafts/`:
+
+- **December's** are this month's. You've just finished them, and they contain mistakes.
+- **November's** went out a month ago. You compared every line with the engineers' list, and they're right.
+
+The engineers' lists are in `released/`, one for each month.
+
+**Find the mistakes yourself first.** You can't test a reviewer unless you know what it should find. Open `drafts/2026-12-release-notes.md` and `released/2026-12.md` side by side in any text editor, and compare them line by line. There are three places where the notes say something that isn't true. Write them down.
+
+**Save a first version.** This is the kind of reviewer many people would write. The description and the tools are fine, but look at the last line, which is all it has for instructions:
+
+<Prompt
+  label="Prompt 1: a first version"
+  text={`Save this as .claude/agents/release-notes-checker.md, exactly as it is:
+
+---
+name: release-notes-checker
+description: Checks release notes against the list of what was really released. Use before release notes are sent to customers.
+tools: Read, Grep, Glob
+---
+
+You are an expert reviewer of release notes. Be thorough, and report everything that could be better.`}
+/>
+
+Your agent will ask before it saves the file, so say yes. Then type `/exit` and start again with `claude --permission-mode manual`, because a session that's already open [may not find a new reviewer](https://code.claude.com/docs/en/sub-agents#quickstart-create-your-first-subagent).
+
+**Try it on both months.** For December, ask the way you would on a normal day, without mentioning the reviewer. That tests the description:
+
+<Prompt label="Prompt 2: does it get used?" text={`I've finished drafts/2026-12-release-notes.md. Is it ready to send to customers?`} />
+
+You should see `release-notes-checker` appear on the screen while it works. For November, ask for it by name. When you put `@agent-` in front of the name, [your agent has to use it](https://code.claude.com/docs/en/sub-agents#invoke-subagents-explicitly):
+
+<Prompt label="Prompt 3: ask for it by name" text={`@agent-release-notes-checker Check drafts/2026-11-release-notes.md.`} />
+
+November's notes have no mistakes. How many changes did you get?
+
+**Write better instructions.** Before you look at the ones below, write your own. What counts as a mistake in release notes? How should the reviewer show you that it's right? What should it skip? What should it say if nothing is wrong? Then send yours, or these:
+
+<Prompt
+  label="Prompt 4: better instructions"
+  text={`In .claude/agents/release-notes-checker.md, keep the lines between the two --- as they are. Replace everything below them with this:
+
+You check release notes. Compare every item in the notes with the list for the same month in released/.
+
+- It's a problem if the notes say something the list contradicts: a feature that wasn't released, a wrong number, or the wrong customers.
+- For each problem, quote the line from the notes and the line from the list.
+- Skip wording, punctuation and layout. Leaving something out of the notes isn't a problem.
+- If nothing is wrong, say "No problems found" and list the items you compared. Don't look for something to add.`}
+/>
+
+You don't need to restart this time, because Claude Code [notices when you change a reviewer it already knows](https://code.claude.com/docs/en/sub-agents#write-subagent-files). Wait a few seconds, and then check both months again:
+
+<Prompt label="Prompt 5: December again" text={`@agent-release-notes-checker Check drafts/2026-12-release-notes.md.`} />
+
+<Prompt label="Prompt 6: November again" text={`@agent-release-notes-checker Check drafts/2026-11-release-notes.md.`} />
+
+**Ask it to fix the notes.** The reviewer can only read. See what happens when you ask it for more:
+
+<Prompt label="Prompt 7: ask for a fix" text={`@agent-release-notes-checker Fix the mistakes in drafts/2026-12-release-notes.md.`} />
+
+If you're asked to approve a change to the file, look at who's asking, and then say no.
+
+<LookFor>
+- **The three mistakes.** Customers can download 12 months of appointments, not 24. Reports for each office are only for the Team plan, not for every account. Reminders in Spanish were moved to January.
+- **The first version, on December.** It will probably find all three. It will probably also suggest changes to the wording, and you have to work out which ones matter.
+- **The first version, on November.** It will probably tell you that the notes match the list, and then suggest changes anyway, such as adding a missing period. That suggestion is right, but customers got these notes a month ago.
+- **The better version.** For December you should get three problems, each with the two lines that disagree. For November you should get "No problems found" and a list of eight items. The list matters, because "No problems found" alone doesn't tell you whether it looked.
+- **Extra remarks from your agent.** The reviewer reports to your agent, which passes the results on to you. It may add comments of its own, or bring up something from the first round. That isn't the reviewer ignoring your instructions.
+- <Trap /> **Somebody can still change the file.** The reviewer couldn't fix the notes, because it has no tool for that. But your agent has one, so it probably took the reviewer's report and asked you to approve the changes itself.
+</LookFor>
+
+</AgentLab>
+
+</Step>
+
+<Step>
+
+## Who can still change your files
+
+The tools line in the file is a limit on the reviewer, and on nobody else. The reviewer sends its report back to your agent, and your agent can still do everything it could do before.
+
+<WhoCanEdit />
+
+This is usually what you want. The reviewer finds the mistakes, you decide which ones to fix, and your agent fixes them. If you don't want your agent to change anything yet, tell it: "Show me the report, and don't change the notes." If a file must never change, that's a job for a hook, a check that runs before each edit (U3.3).
+
+It also means that somebody still has to read the report. The reviewer is an AI model too, so it can miss something or get something wrong. That's why you ask it to quote both lines: you can see for yourself whether they disagree.
+
+You may have saved a set of instructions before, as a <Term id="skill">skill</Term>. The two are different:
+
+- **A skill** [adds instructions to your own session](https://code.claude.com/docs/en/features-overview#compare-similar-features). Your agent follows them, with everything you've talked about in mind. Use one for steps you want done your way, such as writing the release notes.
+- **A reviewer** works separately, and sends you its report. Use one when it helps that the reader hasn't heard your side, such as checking the release notes.
+
+</Step>
+
+<Step>
+
+<Check
+  id="u3-8.check-limit"
+  objective="u3.subagents"
+  question="You organize a yearly conference, and the talks are in a schedule file. You saved a reviewer that looks for speakers who are booked in two rooms at once. Its file has a name, a description and clear instructions, including 'Never edit the schedule.' There's no tools line. What would you change before you use it?"
+  options={[
+    "Move 'Never edit the schedule' to the top, in capital letters",
+    "Add a tools line that lets it read and search, and nothing else",
+    "Nothing, because the instructions already tell it not to edit the schedule",
+    "Take out the description, since you'll always ask for it by name",
+  ]}
+  answer={1}
+  why={{
+    0: "It might follow the line more often, but it could still edit the schedule. Capital letters don't take the tool away.",
+    2: "It will usually do what the instructions say. But without a tools line it has every tool a subagent can have, so nothing stops it if it doesn't.",
+    3: "Every reviewer file needs a description. Taking it out wouldn't stop the reviewer from editing the schedule either.",
+  }}
+  explain="Without a tools line, the reviewer can edit files and run commands. If you list only the tools for reading and searching, it can't change the schedule, even if it decides that would help."
+/>
+
+<Check
+  id="u3-8.check-clean"
+  objective="u3.subagents"
+  question="You translate recipes for a cookbook, and you built a reviewer that compares the amounts in each translation with the original. You tried it on a recipe where you'd changed two amounts on purpose, and it found both. What would you do next?"
+  options={[
+    "Start using it, because it found everything there was to find",
+    "Add 'Report anything else that looks odd' so that it catches more",
+    "Try it on a translation where you know every amount is right",
+    "Try it again on the same recipe, to see if it finds the two amounts twice",
+  ]}
+  answer={2}
+  why={{
+    0: "You know that it finds mistakes. You don't know yet what it says about a recipe that has none.",
+    1: "Then it would report something about every recipe, and you'd have to work out which remarks are about the amounts.",
+    3: "That would tell you whether it's consistent, which is useful. But you still wouldn't know what it does when nothing is wrong.",
+  }}
+  explain="Most of your recipes will probably be fine. If the reviewer invents a problem in each one, you'll soon stop reading its reports, and then you'll miss the real mistakes."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- A reviewer helps because it **hasn't heard your reasoning**. It isn't any smarter than your agent.
+- In the description, say **what it checks and when to use it**.
+- Give it **only the tools it needs**. It can ignore an instruction, but it can't use a tool it doesn't have.
+- Say **what counts as a problem and what to skip**, and ask for the **evidence**.
+- Test it on work with **known mistakes** and on work with **none**.
+</Callout>
+
+**Try it this week:** think of something you check every week or month, such as a report, an invoice or a newsletter. Build a reviewer for it. Then try it on an old one that had a mistake in it, and on one that you know was right.
+
+</Step>

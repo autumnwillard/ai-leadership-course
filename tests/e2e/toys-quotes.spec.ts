@@ -42,11 +42,13 @@ for (const width of [1280, 390]) {
     await press("one more hour");
     await press(/^Word for word/);
     await press("Next quote");
+    await at(4);
 
     // Finding one half of a joined quote isn't enough.
     await press("come every week");
     await press(/^Word for word/);
     await press("Next quote");
+    await at(5);
     await press("tax");
     await press("happily pay");
     await expect(status).toContainText("No match");

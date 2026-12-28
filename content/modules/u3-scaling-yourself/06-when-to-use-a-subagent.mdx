@@ -1,0 +1,172 @@
+import { ErrandsToy } from "@/components/toys/errands-toy";
+import { WhoReports } from "@/components/visuals/errands";
+
+<Step>
+
+## What a subagent is
+
+An agent doesn't have to do every job itself. It can start another agent to do one for it. In this lesson you'll decide which jobs are worth sending away like that, and which your agent should do itself. You'll plan a morning's work, watch it play out, and see what was ready in time.
+
+Let's start with an example. You're a product manager at Larkspur, a made-up company that sells a scheduling app to clinics. You're planning a new feature with your agent, and you want to know how many clinics have complained about empty slots, the gaps left in a clinic's day when a client cancels. The answer is one number. But to get it, somebody has to read 400 support tickets.
+
+Your agent could read them while you wait. Or it could start a second agent, tell it to read the tickets and count the clinics, and carry on planning with you. When the second agent has finished, it sends back a short report with the number in it.
+
+That second agent is called a <Term id="subagent">subagent</Term>: an agent that your agent hands a job to. It works separately and reports back.
+
+Two things about subagents matter for the rest of this lesson:
+
+- **It starts fresh.** A subagent [can't see your conversation](https://code.claude.com/docs/en/sub-agents#what-loads-at-startup), or the files your agent has already read. Your agent writes it a message about the job, and it works from that.
+- **Its reading stays with it.** The 400 tickets don't end up in your conversation. Only the report does.
+
+Claude Code [starts subagents by itself](https://code.claude.com/docs/en/sub-agents#built-in-subagents) when it thinks one would suit the job, and you can also ask for one. So it's useful to know when it's a good idea.
+
+</Step>
+
+<Step>
+
+## Plan a morning's work
+
+It's now 10 am. You've been talking to your agent about that new feature, a waitlist. It will be a list of clients who want an earlier appointment, so that a clinic can fill the gap when somebody cancels. The two of you agreed to try it with ten clinics first.
+
+At noon you're showing the plan to Gwen, the VP of Product, who decides whether your team builds it. You and your agent have six jobs to finish before then.
+
+<ErrandsToy />
+
+If you kept everything, your agent was still reading at noon. If you sent everything, all the subagents had finished by noon, but three of the jobs had gone wrong. The tickets, the call notes and the other apps were worth sending, because each one was a lot of reading for a short answer, and none of them needed anything from your conversation.
+
+</Step>
+
+<Step>
+
+## Decide which jobs to send
+
+You can ask the same questions about your own jobs. The examples are from the morning you just planned.
+
+<DecisionFlow
+  title="Keep the job unless there's a good reason to send it"
+  steps={[
+    { ask: "Does it depend on what you've just talked about?", hint: "Like writing up the plan you agreed", yes: { title: "Do it here", text: "A subagent hasn't heard any of it.", icon: "speech", tone: "cyan" } },
+    { ask: "Will you want to keep changing it as you go?", hint: "Like the opening for your meeting", yes: { title: "Do it here", text: "A subagent goes away and comes back once.", icon: "loop", tone: "cyan" } },
+    { ask: "Is it quick?", hint: "Like fixing the link in Sam's invite", yes: { title: "Do it here", text: "Getting a subagent started takes longer.", icon: "clock", tone: "cyan" } },
+    { ask: "Is it a lot of reading for a short answer?", hint: "Like counting the clinics in 400 tickets", yes: { title: "Send a subagent", text: "You get the answer without all the reading.", icon: "send", tone: "violet" } },
+  ]}
+  otherwise={{ title: "Do it here", text: "Unless it's one of the two cases below.", icon: "agent", tone: "cyan" }}
+/>
+
+This is close to [what Anthropic suggests](https://code.claude.com/docs/en/sub-agents#choose-between-subagents-and-main-conversation), the company that makes Claude Code. There are two more good reasons to send a subagent:
+
+- **You have several separate jobs.** Subagents can work at the same time, so three long jobs take about as long as the longest one. That only works if none of them needs another one's result.
+- **You want somebody who hasn't seen how you got there.** Say your agent helped you write the plan for Gwen, and now you want it checked for mistakes. Your agent has already heard all your reasons, so it may not question them. A subagent hasn't. You'll build one for this in U3.8.
+
+Sometimes a job depends on your conversation, but it's also a lot of reading. Then you can still send a subagent, as long as the message it gets includes what you've already decided. U3.7 is about how to do that.
+
+</Step>
+
+<Step>
+
+## Know what a subagent costs
+
+Every subagent costs something, even when it's worth sending:
+
+- **It uses more of your allowance.** A subagent does its own work with the AI, and [that counts toward the same usage limit](https://code.claude.com/docs/en/best-practices#know-what-subagents-cost) as your conversation. Some of it goes on finding out things that your agent already knew.
+- **It can be slower.** That's the same reason. If your agent has a file open, it can change a line right away, but a subagent has to find the file first.
+- **It won't give you a smarter answer.** It's normally the same AI model as your agent, or a smaller one. If your agent gets something wrong because the job is too hard for it, a subagent will probably get it wrong too.
+
+You may also have read that you should use subagents so that your agent doesn't run out of room for everything it has read. That mattered more in the past. Anthropic now says that [running out is rarely the problem](https://code.claude.com/docs/en/best-practices). But whatever your agent reads does stay in your conversation until the session ends. If you won't need those 400 tickets again, that's still a reason to have a subagent read them.
+
+</Step>
+
+<Step>
+
+## Ask for a subagent
+
+You don't need a special command. Say in your message that you want one, and what it should send back:
+
+<Prompt
+  label="Example: one subagent"
+  text={`Use a subagent to read everything in tickets/ and count the clinics that complain about empty slots after a cancellation. I want the number and the list of ticket IDs, not the tickets themselves.`}
+/>
+
+If you have several separate jobs, ask for a subagent for each one:
+
+<Prompt
+  label="Example: three subagents at once"
+  text={`Use three subagents at the same time: one for the tickets in tickets/, one for the call notes in calls/, and one for the help pages listed in other-apps.md. Each should tell me who has asked for a waitlist or already has one, in ten lines or fewer, and say which file or page that came from.`}
+/>
+
+It's worth asking for a short report. The report goes into your conversation, so three long ones would fill it with the reading you were trying to keep out.
+
+While subagents work, [you can keep talking to your agent](https://code.claude.com/docs/en/sub-agents#run-subagents-in-foreground-or-background). If one of them needs your permission to do something, the question appears in your conversation with the subagent's name on it.
+
+If your agent sends a subagent and you'd rather it didn't, tell it: "Do this yourself, without a subagent."
+
+</Step>
+
+<Step>
+
+## Subagents, or two agents of your own?
+
+In U3.2 you run two agents at once, each in its own window. Subagents can also work at the same time, so what's the difference? It's who they report to.
+
+<WhoReports />
+
+Use subagents when the results are all for one piece of work, like the three long reads for your meeting with Gwen. Your agent collects the reports and uses them. Start a second agent yourself when the job is separate, and you want to follow it, correct it and check it on its own.
+
+Either way, you're still the one who checks the work. When your agent passes on "41 clinics", neither of you has read those tickets, so open a few before you repeat the number to Gwen.
+
+</Step>
+
+<Step>
+
+<Check
+  id="u3-6.check-send"
+  objective="u3.subagents"
+  question="You and your agent have spent half an hour on the agenda for a team offsite. Four things are left to do. Which one would you have it give to a subagent?"
+  options={[
+    "Moving lunch from 12:00 to 12:30 in the agenda you both have open",
+    "Reading the reviews of 25 venues to find the ones with step-free access",
+    "Writing the invitation, with the reasons for the offsite that you've just talked through",
+    "Coming up with a name for the day, by trying ideas until one makes you smile",
+  ]}
+  answer={1}
+  why={{
+    0: "Your agent can change that line right away. A subagent would have to find the agenda first.",
+    2: "The subagent hasn't heard those reasons. Your agent has, so it can start writing now.",
+    3: "You'll want to react to each idea and ask for another. A subagent would go away and come back with one list.",
+  }}
+  explain="The reviews are a lot of reading, and all you need back is a short list. You can also describe the job in one sentence, because it doesn't depend on anything else you've said about the offsite."
+/>
+
+<Check
+  id="u3-6.check-smarter"
+  objective="u3.subagents"
+  question="You asked your agent whether a supplier's contract lets you cancel early. It read the two pages and gave you an answer that you think is wrong. A colleague says: 'Have it send a subagent. You'll get a better answer.' What do you tell them?"
+  options={[
+    "Good idea, because a subagent is made for one job and knows more about it",
+    "Good idea, because the contract would no longer take up space in the conversation",
+    "A subagent is usually no smarter, so I'll read the clause and ask about that",
+    "Subagents can't read contracts, so I'd have to paste the text in",
+  ]}
+  answer={2}
+  why={{
+    0: "A subagent is normally the same AI model as your agent, or a smaller one. Being given one job doesn't teach it about contracts.",
+    1: "It's only two pages, and your agent has already read them. Space isn't the problem here.",
+    3: "A subagent can open files. The trouble is that it may well read them the same way.",
+  }}
+  explain="Sending the same question to a subagent costs extra usage, and there's no reason to expect a better answer. A subagent that hasn't seen the first answer could be a useful second look, but if the two disagree, you'd still have to read the clause to know which is right."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- A **subagent** is an agent that your agent starts for one job. It can't see your conversation, and only its report comes back.
+- Send one for **a lot of reading with a short answer**, for **separate jobs** that can run at the same time, or for **a fresh look**.
+- Keep a job if it's **quick**, if it **depends on what you've just discussed**, or if you'll **keep changing it**.
+- A subagent **uses more of your allowance**, can be **slower**, and **won't give you a smarter answer**.
+</Callout>
+
+**Try it this week:** the next time you ask an agent to read a lot of files for one answer, ask it to use a subagent and to list the files the answer came from. Then open two of them and see if you agree.
+
+</Step>

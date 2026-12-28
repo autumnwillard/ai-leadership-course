@@ -1,0 +1,5 @@
+/* Figure for U3.6. */
+.hz-errands { display: grid; gap: 1.5rem; }
+.hz-errands h4 { font-weight: 700; color: var(--fg); text-align: center; margin-bottom: 0.75rem; }
+.hz-errands svg { display: block; width: 100%; max-width: 21rem; height: auto; margin: 0 auto; }
+@media (min-width: 40rem) { .hz-errands { grid-template-columns: 1fr 1fr; } }

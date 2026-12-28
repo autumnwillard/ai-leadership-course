@@ -1,0 +1,11 @@
+/* Figures for U3.8 (docs/VISUALS.md). */
+.hz-rev-file { display: grid; gap: 0.625rem; }
+.hz-rev-file > div { display: grid; gap: 0.375rem 1.25rem; }
+.hz-rev-file dt { position: relative; display: grid; align-content: center; gap: 0.375rem; min-width: 0; padding: 0.625rem 0.75rem; border: 1px solid var(--line); border-left: 3px solid var(--t); background: rgb(6 18 31 / 0.9); }
+.hz-rev-file code { padding: 0; border: 0; background: none; font-family: var(--font-code); font-size: 0.875rem; line-height: 1.5; overflow-wrap: anywhere; color: var(--ink); }
+.hz-rev-file .is-first dt::before, .hz-rev-file .is-body dt::before { content: "---"; font-variant-ligatures: none; font-family: var(--font-code); font-size: 0.875rem; line-height: 1.5; color: var(--dim); }
+.hz-rev-file dd { align-self: center; }
+.hz-rev-file dd b { display: block; color: var(--t); }
+.hz-rev-file dd span { font-size: 0.9375rem; }
+@media (min-width: 40rem) { .hz-rev-file > div { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
+.hz-rev-scene { max-width: 24rem; }

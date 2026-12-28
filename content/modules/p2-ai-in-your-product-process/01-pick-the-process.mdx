@@ -1,3 +1,4 @@
+import { JobsToy } from "@/components/toys/jobs-toy";
 import { HandoverMap } from "@/components/visuals/p12";
 
 <Step>
@@ -55,17 +56,9 @@ In the first two choices, a person is still checking the work. You'll hear that 
 
 ## Sort the other seven
 
-Here are the rest of the team's ideas. For each one, go through the four questions and choose **AI drafts**, **AI does it and a person samples**, or **a person does it**. Then pick the one you'd set up first. Write your answers down before you go on, so you can compare them with ours.
+Now sort the rest of the team's ideas. For each one, go through the four questions and choose one of the three set-ups. When your month works out, you'll pick the job to start with.
 
-| Job | How often | What's involved |
-|---|---|---|
-| Sorting feedback | About 25 messages a week | Send each ticket, survey comment and chat to the right team |
-| Weekly status update | Every week | Tell Priya and Gwen what moved and what's stuck |
-| Release notes | Every two weeks | Tell customers what changed in the app |
-| Meeting recaps | Several a week | Send the people who were there a list of what was decided and who's doing what |
-| Competitor news | Every month | Tell the team what other scheduling apps have announced |
-| Choosing what to build | Every quarter | Decide which projects get the team's time |
-| Experiment reports | A few a month | Say whether a change to the app made the difference you hoped for |
+<JobsToy />
 
 </Step>
 
@@ -73,25 +66,11 @@ Here are the rest of the team's ideas. For each one, go through the four questio
 
 ## One way to sort them
 
-Here's our answer, with customers' emails included. Some of these are close calls, so yours can be different if you can say why.
+Here's our answer, with customers' emails included. Some of these are close calls, and several other sorts save enough time too. You could read every meeting recap before it goes out, for example, or keep writing the status update yourself.
 
 <HandoverMap />
 
-**A person does it: choosing what to build.** You can't check this one when you need to, because you only find out months later whether it was a good choice. AI can still collect the evidence for you.
-
-**AI drafts:**
-
-- **Release notes** go to customers. If they promise something the app doesn't do, customers will try it and be let down. Check the draft against what was really released.
-- **Experiment reports** can count the wrong thing and still look tidy. A person needs to check what was counted, and how, before the team acts on the answer.
-- **The weekly status update** has your name on it, and Priya and Gwen rely on it. You know what happened that week, so reading the draft is quick.
-
-**AI does it, and a person samples:**
-
-- **Meeting recaps** go to the people who were in the meeting. If the wrong person is down for a task, somebody will usually say so.
-- **Competitor news** can be checked by opening the links, and it costs little if something is missed.
-- **Sorting feedback** is easy to check, because each message either went to the right team or it didn't. If one goes to the wrong team, that team can usually pass it on.
-
-So which one do you tell Priya? We'd start with **sorting feedback**. It happens often and one mistake can usually be put right. You can also test it before you rely on it: give the agent messages that people have already sorted by hand, and count how often it agrees with them. You'll do that in P2.3.
+To Priya, we'd suggest starting with **sorting feedback**. It happens often, one mistake can usually be put right, and you can test it on messages that people have already sorted by hand. You'll do that in P2.3.
 
 It has one weakness, which is the fourth question. The team that gets a message by mistake might notice, or might ignore it. That's why somebody has to check a few messages every week and look for the ones that went wrong. P2.4 shows how to set that up.
 

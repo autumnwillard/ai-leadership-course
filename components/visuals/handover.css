@@ -1,0 +1,22 @@
+/* U3.7: two rooms, and the one message that passes between them. */
+.hz-handover { display: grid; gap: 0.5rem; }
+.hz-handover .hz-card > b { display: block; margin-top: 0.375rem; }
+.hz-handover ul { display: grid; gap: 0.25rem; margin-top: 0.375rem; }
+.hz-handover li { position: relative; padding-left: 0.875rem; }
+.hz-handover li::before { content: ""; position: absolute; left: 0; top: 0.5rem; width: 0.375rem; height: 0.375rem; background: var(--t); }
+.hz-handover .hz-card p { margin-top: 0.625rem; }
+.hz-handover-gap { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.hz-handover-gap p { position: relative; display: grid; justify-items: center; align-content: center; gap: 0.25rem; padding: 1.25rem 0.25rem; text-align: center; }
+.hz-handover-gap b { color: var(--t); }
+.hz-handover-gap .hz-i { width: 2.25rem; height: 2.25rem; }
+/* On a phone the arrows point down to the subagent and up to you. */
+.hz-handover-gap p::after { content: ""; position: absolute; left: calc(50% - 7px); bottom: 0; border: 7px solid transparent; border-top: 11px solid var(--t); border-bottom: 0; filter: drop-shadow(0 0 5px var(--tg)); }
+.hz-handover-gap .is-back::after { top: 0; bottom: auto; border-bottom: 11px solid var(--t); border-top: 0; }
+@media (min-width: 40rem) {
+  .hz-handover { grid-template-columns: minmax(0, 1fr) 8.5rem minmax(0, 1fr); gap: 0; }
+  .hz-handover-gap { grid-template-columns: 1fr; align-content: center; gap: 1.5rem; }
+  .hz-handover-gap p { padding: 0 0.75rem 1.25rem; }
+  .hz-handover-gap p::before { content: ""; position: absolute; inset: auto 0.75rem 0.4375rem; border-top: 2px solid var(--t); }
+  .hz-handover-gap p::after { left: auto; right: 0.5rem; bottom: 0; border: 8px solid transparent; border-left: 12px solid var(--t); border-right: 0; }
+  .hz-handover-gap .is-back::after { left: 0.5rem; right: auto; top: auto; bottom: 0; border: 8px solid transparent; border-right: 12px solid var(--t); border-left: 0; }
+}

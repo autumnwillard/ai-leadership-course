@@ -26,6 +26,9 @@ async function skipBoot(page: Page) {
 }
 
 async function expectNoAxeViolations(page: Page) {
+  // Next drops the title for a moment while it refreshes after a save.
+  await page.waitForTimeout(500);
+  await expect(page).toHaveTitle(/\S/);
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
     .analyze();
@@ -126,11 +129,11 @@ test("a lesson can be completed end to end, and progress persists", async ({
   const missions = page
     .getByRole("navigation", { name: "Main menu" })
     .getByRole("link", { name: /^Missions/ });
-  await expect(missions).toContainText("1/87");
+  await expect(missions).toContainText("1/90");
   await missions.focus();
   await expect(
     page.getByRole("region", { name: "Missions" }).getByRole("listitem").filter({ hasText: "Use" }),
-  ).toContainText("1/22");
+  ).toContainText("1/25");
   await page.goto("/labs");
   await expect(
     page.getByRole("link", { name: /Watch an agent work.*Done/ }),
