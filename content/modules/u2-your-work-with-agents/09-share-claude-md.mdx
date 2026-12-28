@@ -1,0 +1,148 @@
+import { ChangesToy, ShelfToy } from "@/components/toys/shelf-toy";
+import { WhoReads } from "@/components/visuals/shelf";
+
+<Step>
+
+## When only your agent knows the rules
+
+If you've taught your agent how your team likes things done, your teammates' agents don't know any of it yet. In this lesson you'll work out which of your rules the whole team needs, put them where everyone's agent will read them, and decide how the team changes them later.
+
+Let's start with an example. You're a product manager at Larkspur, a made-up company that sells a scheduling app to clinics. Every second Thursday the company emails its customers the release notes, a short list of what's new in the app. You and Sam, from Support, take turns writing them. You work in the same project folder, and you each have your own agent to write the first draft.
+
+When you write them, the draft is nearly ready to send. It says what a clinic can do now, and it never names the customer who reported a problem. Today it's Sam's turn. Sam's draft is full of ticket numbers, and it thanks Harbor Physio by name for reporting a bug, in an email that goes to every other clinic too. Sam caught it, but it took half an hour to put right, and Sam wants to know why your agent is so much better.
+
+It isn't. You both use Claude Code, which reads a file called <Term id="claude-md">`CLAUDE.md`</Term> [at the start of every session](https://code.claude.com/docs/en/memory). It's a plain text file of standing instructions. Over the last few months you've written "never name a customer in the release notes" in yours, along with everything else you kept correcting. But that file is on your own computer, so Sam's agent has never seen it.
+
+You could send Sam the whole file. But some of it is only about you. One line says "explain engineering terms to me", and Sam used to be an engineer. So before you share anything, you need to sort the team's rules from your own.
+
+</Step>
+
+<Step>
+
+## Set up three people's agents
+
+Try the sorting on a smaller case first. Claude Code looks for `CLAUDE.md` in several places, and where you save a rule decides whose agent reads it. You have five rules and four files to put them in.
+
+<ShelfToy />
+
+When you started, your own recipe email was fine, so you had no reason to think anything was missing. But Noor's had three mistakes in it, because Noor's agent hadn't read a single rule. If your teammates keep correcting things that your agent gets right, look for a rule that's only in your file.
+
+Putting everything in the shared file doesn't work either. "Talk to me in Spanish" is a good rule for you, but in a file that Noor's agent reads too, "me" means Noor.
+
+</Step>
+
+<Step>
+
+## Choose the right file for a rule
+
+These are the four files from the exercise, and who each one is for:
+
+<WhoReads />
+
+For most rules, one question is enough: **would I ask a new teammate to do this?**
+
+- **Yes, on this project.** Put it in the project's `CLAUDE.md`. Sam and anyone else who writes the release notes should leave out customers' names, so that rule goes here.
+- **No, it's just how I like to work.** Put it in [your own file](https://code.claude.com/docs/en/memory#choose-where-to-put-claude-md-files), `~/.claude/CLAUDE.md`. The `~` stands for your home folder. "Explain engineering terms to me" goes here, because you'd want it on every project.
+- **No, and it only matters on this project.** Put it in `CLAUDE.local.md` in the project folder. That's a good place for where you keep your own drafts, for example. It's also a private file, so make sure it's [left out when the folder is shared](https://code.claude.com/docs/en/memory#import-additional-files). An engineer can set that up for you in a minute.
+- **Yes, and so should every other team.** Ask IT. They can [put one file on everyone's computer](https://code.claude.com/docs/en/memory#deploy-organization-wide-claude-md), and it's read on every project.
+
+Your agent [reads all the files that apply to it together](https://code.claude.com/docs/en/memory#how-claude-md-files-load), and none of them replaces another. So if you don't like a rule in the project's file, writing the opposite in your own won't switch it off. Your agent would have two rules that disagree, and it could follow either one. U2.10 is about finding and fixing those.
+
+Once a rule is in the project's file, check that it reaches your teammate. Ask Sam to get the latest copy of the folder, start a new session and type `/context all`. The project's `CLAUDE.md` should be on the list under [Memory files](https://code.claude.com/docs/en/memory#set-up-a-project-claude-md).
+
+<Callout title="If your team uses several AI tools" kind="note">
+Many other AI tools read a file called `AGENTS.md` instead. Claude Code [reads it too](https://code.claude.com/docs/en/memory#agents-md), but only if the project has no `CLAUDE.md` and you have no `CLAUDE.local.md` there. If you add either one, Claude Code stops reading `AGENTS.md`, unless you put the line `@AGENTS.md` in your file to bring its contents in.
+</Callout>
+
+</Step>
+
+<Step>
+
+## Agree on changes
+
+When you change your own file, only your own work changes. When you change the project's file, everybody's agent starts working differently, and your teammates may not know why. So agree on how you'll change it.
+
+Teams usually share the file through git, the tool engineers use to share files and keep track of changes. In git, you can suggest a change as a pull request, which shows the others the old line and the new one before anything changes for them. If you haven't made one before, your agent or an engineer can help. For two people and a small file, a message that says "I'd like to add this line, is that OK?" does the same job.
+
+Now it's your turn to look after a shared file.
+
+<ChangesToy />
+
+Here's what helped in those four changes, and what you could agree with your own team:
+
+1. **One person looks after the file.** They don't have to write every rule, but somebody has to read each change and say yes or no.
+2. **Every change comes with the mistake that prompted it.** Noor's allergy rule came from a real email that went wrong. If nothing went wrong, as when Noor wanted to delete a line, you probably don't need the change. Keep the reason with the pull request or message, so that you know later what a line is for.
+3. **The people it affects see it first.** Kofi's 100-word limit sounded fine until Noor said how long a recipe is. You'd have found that out from a recipe with missing steps.
+
+At Larkspur, the first change you suggest is "never name a customer in the release notes", and the reason is Sam's draft. Sam says yes, and the next time it's Sam's turn, Sam's agent starts with that rule too.
+
+</Step>
+
+<Step>
+
+## Keep some things out of the shared file
+
+Everyone who can open the project can read its `CLAUDE.md`, and that may include contractors or people who join next year. So leave these out, even if they'd help your agent:
+
+- **Passwords and access codes.** Say who to ask for access instead. Git keeps older versions of a file, so deleting a password later doesn't make it private again. You'd have to change the password.
+- **Customers' names and details.** "Harbor Physio is threatening to cancel" is useful to know this week, but it doesn't belong in a file that stays around.
+- **Opinions about people.** Write it as though the person will read it, because they can.
+
+A shared file also doesn't guarantee anything. Sam's agent will now read the rule about names, but [nothing forces an agent to follow what's in `CLAUDE.md`](https://code.claude.com/docs/en/memory#claude-md-vs-auto-memory), so Sam still reads the draft before it goes to customers. If a rule must never be broken, it needs a <Term id="hooks">hook</Term>, a check that runs automatically and can stop the agent. U3.3 covers those.
+
+</Step>
+
+<Step>
+
+<Check
+  id="u2-9.check-where"
+  objective="u2.claude-md"
+  question="You manage a small team at a charity that writes requests for funding. You added a CLAUDE.md to the folder you all share. It says 'Write amounts in euros', and 'Start with a three-line summary, because I read on my phone', which is how you like everything you read. Now a colleague says their agent puts a summary on top of every request, and they have to delete it before they send one. What do you change?"
+  options={[
+    "Ask your colleague to write 'No summaries' in their own file, so that it wins over the shared one",
+    "Move the summary line to ~/.claude/CLAUDE.md on your computer, and leave the euro line",
+    "Take the shared file away, and have everyone keep their own copy of both lines",
+    "Move both lines to CLAUDE.local.md in the shared folder, so that they stay with the project",
+  ]}
+  answer={1}
+  why={{
+    0: "Their file doesn't replace the shared one. Their agent would read both lines, and it could follow either.",
+    2: "Your colleague's copy would still have the summary line in it. And the next time a rule changes, some people's copies won't.",
+    3: "That file is for your own notes, so the rest of the team would lose the euro rule. You'd also lose your summaries on every other project.",
+  }}
+  explain="Everyone who writes these requests needs to use euros, so that line belongs in the shared file. The summary is how you like to read, on every project, so it goes in the file that only your agent reads."
+/>
+
+<Check
+  id="u2-9.check-change"
+  objective="u2.claude-md"
+  question="Your team answers customers' emails for a furniture shop, and you look after the CLAUDE.md that everyone's agent reads. A teammate messages you: 'Can you add this? Always offer a refund first.' What do you do?"
+  options={[
+    "Add it now, since they talk to customers every day, and take it out again if anyone complains",
+    "Say no, because a shared file should be short and this one works well enough already",
+    "Ask what happened, then show the line to the others who answer emails before you add it",
+    "Tell them to put it in their own file, so that it can't cause trouble for anybody else",
+  ]}
+  answer={2}
+  why={{
+    0: "Everyone's agent would start offering refunds right away, even to someone who only wants a missing screw. The first complaint may be about the money.",
+    1: "It might be a good rule. You can't tell yet, because you don't know what went wrong.",
+    3: "If customers should be offered refunds, it shouldn't depend on who answers. And if they shouldn't, this doesn't solve that either.",
+  }}
+  explain="The reason tells you what the rule is for. Maybe one customer waited three weeks for a refund on a broken chair, and the rule you need is only about broken furniture. The others can tell you where it would cause problems before it does."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- Ask **"would I ask a new teammate to do this?"** If so, it belongs in the project's `CLAUDE.md`. If it's just how you like to work, keep it in your own file.
+- An agent reads **all the files that apply to it**. None of them replaces another.
+- Before the shared file changes, find out **what went wrong**, and show the change to **the people it affects**.
+- Keep **passwords, customers' details and opinions about people** out of it.
+</Callout>
+
+**Try it this week:** open your own `CLAUDE.md` and find one line that you'd ask a new teammate to follow. Suggest it for your team's file, along with the mistake that made you write it.
+
+</Step>

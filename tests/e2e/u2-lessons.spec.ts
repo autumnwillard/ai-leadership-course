@@ -11,6 +11,9 @@ const LESSONS = [
   "05-package-it",
   "06-make-a-skill-good",
   "07-your-agent-setup",
+  "08-shorten-claude-md",
+  "09-share-claude-md",
+  "10-conflicting-rules",
 ];
 
 const SHOTS = process.env.SHOT_DIR;
@@ -50,15 +53,19 @@ for (const slug of LESSONS) {
     const total = Number((await status.textContent())?.match(/of (\d+)/)?.[1]);
     expect(total).toBeGreaterThanOrEqual(3);
 
-    // Every lesson opens with a prediction or a toy, and has a lab and graded checks.
-    const hasToy = slug === "06-make-a-skill-good";
+    // Every lesson opens with a prediction or a toy, and has graded checks. All but one have a lab.
+    const hasToy = ["06-make-a-skill-good", "09-share-claude-md"].includes(slug);
     await expect(page.getByRole("button", { name: "Lock in prediction" })).toHaveCount(hasToy ? 0 : 1);
     const graded = page.locator("fieldset", { has: page.getByRole("button", { name: "Check answer" }) });
     const nChecks = await graded.count();
     expect(nChecks).toBeGreaterThanOrEqual(2);
-    await expect(page.getByRole("region", { name: /Setup · shell/ })).toBeVisible();
-    await expect(page.getByRole("region", { name: /Setup · shell/ })).toContainText("~/starboard-labs/");
-    await expect(page.getByRole("region", { name: /Start over · shell/ })).toContainText("rm -rf ~/starboard-labs/");
+    if (slug === "09-share-claude-md") {
+      await expect(page.getByRole("region", { name: /Setup · shell/ })).toHaveCount(0);
+    } else {
+      await expect(page.getByRole("region", { name: /Setup · shell/ })).toBeVisible();
+      await expect(page.getByRole("region", { name: /Setup · shell/ })).toContainText("~/starboard-labs/");
+      await expect(page.getByRole("region", { name: /Start over · shell/ })).toContainText("rm -rf ~/starboard-labs/");
+    }
 
     // Answer everything so axe also sees the feedback states.
     if (!hasToy) {

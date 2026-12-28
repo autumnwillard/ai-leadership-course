@@ -1,0 +1,59 @@
+/* "Get the same result every time" (U2.10): three files of rules feed one agent, and each job comes out five times. HUD tokens only. */
+.clash { --t: var(--cyan); padding: 0.875rem; border: 1px solid var(--line); background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 100%, var(--void); }
+.clash [data-tone="cyan"] { --t: var(--cyan); }
+.clash [data-tone="teal"] { --t: var(--teal); }
+.clash [data-tone="amber"] { --t: var(--amber); }
+.clash [data-tone="red"] { --t: var(--red); }
+.clash h4 { display: flex; align-items: center; gap: 0.5rem; line-height: 1.3; }
+.clash h4 svg.hz-i { width: 1.75rem; height: 1.75rem; }
+
+.clash-files { display: grid; gap: 0.75rem; }
+.clash-files section { --t: var(--azure); min-width: 0; padding: 0.625rem; border: 1px solid var(--edge); border-top: 2px solid var(--azure); background: var(--hull); }
+.clash-files h4 { gap: 0.375rem; font-family: var(--font-code); font-size: 0.875rem; }
+.clash-files h4 span span { display: inline-block; }
+.clash-files h4 small { display: block; font-family: var(--font-sans); font-weight: 400; font-size: 0.875rem; color: var(--dim); }
+.clash-files ul { display: grid; gap: 0.5rem; margin-top: 0.625rem; }
+.clash-rule { display: block; width: 100%; min-height: 2.75rem; padding: 0.5rem 0.625rem; border: 1px solid var(--line); background: var(--plate); text-align: left; font-size: 0.9375rem; line-height: 1.4; color: var(--ink); cursor: pointer; }
+.clash-rule:hover { background: var(--sel-fill); }
+.clash-rule small { display: block; margin-top: 0.125rem; font-size: 0.875rem; color: var(--dim); }
+.clash-rule[aria-pressed="true"] { border-color: var(--cyan); background: var(--sel-fill); box-shadow: inset 4px 0 0 var(--cyan); }
+.clash-rule[data-clash] { border: 1px dashed var(--amber); box-shadow: inset 4px 0 0 var(--amber); }
+.clash-rule[data-cut] > span { color: var(--dim); }
+
+.clash-mid { position: relative; display: grid; justify-items: center; gap: 0.75rem; margin-top: 1.25rem; padding: 0.875rem; border: 1px solid var(--t); background: var(--hull); box-shadow: inset 0 0 22px -12px var(--t); }
+.clash-mid::before, .clash-mid::after { content: ""; position: absolute; left: calc(50% - 1px); height: 1.25rem; border-left: 2px solid var(--t); }
+.clash-mid::before { bottom: 100%; }
+.clash-mid::after { top: 100%; }
+.clash-mid > p { display: grid; align-content: center; min-height: 4.5rem; max-width: 38rem; text-align: center; }
+.clash-mid > p b { color: var(--t); }
+.clash-mid fieldset { width: 100%; max-width: 38rem; }
+.clash-mid legend { margin-bottom: 0.25rem; font-weight: 700; }
+.clash-mid label { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0.3125rem 0.625rem; border-left: 2px solid var(--line); font-size: 0.9375rem; line-height: 1.35; cursor: pointer; }
+.clash-mid label:hover { background: var(--sel-fill); }
+.clash-mid label:has(input:checked) { border-left-color: var(--cyan); background: var(--sel-fill); }
+.clash-mid input { width: 1.125rem; height: 1.125rem; accent-color: var(--cyan); }
+
+.clash-jobs { display: grid; gap: 0.75rem; margin-top: 1.25rem; }
+.clash-jobs > li { --t: var(--azure); min-width: 0; padding: 0.75rem; border: 1px solid var(--edge); background: var(--plate); }
+.clash-jobs > li[data-tone] { border-color: var(--t); }
+.clash-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.375rem; margin-top: 0.625rem; }
+.clash-tiles i { display: grid; place-items: center; height: 2.25rem; border: 1px dashed var(--flt); font-family: var(--font-mono); font-style: normal; font-weight: 700; color: var(--dim); }
+.clash-tiles i[data-v] { border: 1px solid var(--azure); background: var(--hull); color: var(--azure); animation: clash-in var(--dur-slow) var(--ease-hud) backwards; }
+.clash-tiles i[data-v="B"] { border-color: var(--violet); background: var(--violet); color: var(--on-cyan); }
+.clash-tiles i:nth-child(2) { animation-delay: 60ms; }
+.clash-tiles i:nth-child(3) { animation-delay: 120ms; }
+.clash-tiles i:nth-child(4) { animation-delay: 180ms; }
+.clash-tiles i:nth-child(5) { animation-delay: 240ms; }
+[data-tone="teal"] .clash-tiles i { border-color: var(--teal); background: var(--teal); color: var(--on-cyan); }
+[data-tone="red"] .clash-tiles i { border-color: var(--red); color: var(--red); }
+@keyframes clash-in { from { opacity: 0; transform: translateY(-10px); } }
+.clash-out { display: grid; gap: 0.5rem; margin-top: 0.625rem; font-size: 0.9375rem; line-height: 1.45; }
+.clash-out > p:not(.clash-so) b { display: block; font-size: 0.875rem; color: var(--dim); }
+.clash-so { display: flex; align-items: center; gap: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--line); color: var(--t); }
+.clash-so svg.hz-i { width: 1.5rem; height: 1.5rem; flex: none; }
+
+@media (min-width: 40rem) {
+  .clash { padding: 1.125rem; }
+  .clash-files { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+  .clash-jobs { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+}

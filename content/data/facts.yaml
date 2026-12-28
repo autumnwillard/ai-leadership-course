@@ -1996,3 +1996,113 @@
   confidence: primary
   notes: '"A fork is a subagent that inherits the entire conversation so far instead of starting fresh." See Fork the current conversation.'
   tags: [u3]
+
+- id: claude-md-what-belongs
+  claim: 'Anthropic says every line in CLAUDE.md takes a little attention on every task, so it works best with only what Claude can''t work out for itself: how to check work, places where the project is misleading, decisions that aren''t written down there, and anything you''ve corrected twice.'
+  source: https://code.claude.com/docs/en/best-practices
+  sourceTitle: 'Claude Code docs, "Best practices"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: 'See Keep CLAUDE.md short.'
+  tags: [u2]
+
+- id: claude-md-concrete-rules
+  claim: 'Anthropic advises writing CLAUDE.md instructions that are concrete enough to verify, grouped under headings.'
+  source: https://code.claude.com/docs/en/memory
+  sourceTitle: 'Claude Code docs, "How Claude remembers your project"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: 'Example: "Use 2-space indentation" instead of "Format code properly". See Write effective instructions.'
+  tags: [u2]
+
+- id: claude-md-imports-load-too
+  claim: 'Splitting a CLAUDE.md into files that it imports with @ helps you organize it but doesn''t make it lighter, because imported files load along with it.'
+  source: https://code.claude.com/docs/en/memory
+  sourceTitle: 'Claude Code docs, "How Claude remembers your project"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: 'See My CLAUDE.md is too large.'
+  tags: [u2]
+
+- id: claude-md-path-rules
+  claim: 'A rules file in .claude/rules/ with a paths setting, or a CLAUDE.md in a subfolder, loads only when Claude works with matching files or files in that folder.'
+  source: https://code.claude.com/docs/en/memory
+  sourceTitle: 'Claude Code docs, "How Claude remembers your project"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: 'Rules files without paths load at the start, like CLAUDE.md. See Path-specific rules and How CLAUDE.md files load.'
+  tags: [u2]
+
+- id: claude-md-doctor-trims
+  claim: 'Claude Code''s /doctor command suggests cuts to a CLAUDE.md that is checked in to a project, removing what Claude can work out from the project itself.'
+  source: https://code.claude.com/docs/en/memory
+  sourceTitle: 'Claude Code docs, "How Claude remembers your project"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: 'Keeps pitfalls, rationale and conventions that differ from defaults. See My CLAUDE.md is too large.'
+  tags: [u2]
+
+- id: claude-md-important-wont-help
+  claim: 'Anthropic says that if Claude keeps ignoring a line in CLAUDE.md, adding IMPORTANT probably won''t fix it: either the file is so long that the line gets lost, or the rule belongs in a hook.'
+  source: https://code.claude.com/docs/en/best-practices
+  sourceTitle: 'Claude Code docs, "Best practices"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: 'See the note under Keep CLAUDE.md short.'
+  tags: [u2]
+
+- id: claude-md-files-combine
+  claim: 'When there is more than one CLAUDE.md, Claude Code reads them all together, from the broadest to the most specific. None of them replaces another.'
+  source: https://code.claude.com/docs/en/memory
+  sourceTitle: 'Claude Code docs, "How Claude remembers your project"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"All discovered files are concatenated into context rather than overriding each other." See How CLAUDE.md files load.'
+  tags: [u2]
+
+- id: claude-md-local
+  claim: 'CLAUDE.local.md holds your own instructions for one project. It loads alongside CLAUDE.md, and you keep it out of git by adding it to .gitignore.'
+  source: https://code.claude.com/docs/en/memory
+  sourceTitle: 'Claude Code docs, "How Claude remembers your project"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: 'It also stops Claude Code from reading an AGENTS.md by default. See Import additional files and When Claude Code reads AGENTS.md.'
+  tags: [u2]
+
+- id: claude-md-conflict-either
+  claim: 'If two instructions contradict each other, Claude may pick one arbitrarily, including when one is in a personal file and the other in a project file.'
+  source: https://code.claude.com/docs/en/memory
+  sourceTitle: 'Claude Code docs, "How Claude remembers your project"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: 'See Write effective instructions, and User-level rules: "Neither set overrides the other."'
+  tags: [u2]
+
+- id: claude-md-check-loaded
+  claim: 'In Claude Code, /context all lists the instruction files that were loaded, under Memory files, and /memory lets you open them. A file in a subfolder isn''t on the list until it loads.'
+  source: https://code.claude.com/docs/en/memory
+  sourceTitle: 'Claude Code docs, "How Claude remembers your project"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: 'See Claude isn''t following my CLAUDE.md.'
+  tags: [u2]
+
+- id: claude-md-prompt-audit
+  claim: 'Claude Code''s /doctor prompt-audit checks your instruction files for outdated rules, files that don''t exist and contradictions. It suggests edits and changes nothing until you ask.'
+  source: https://code.claude.com/docs/en/memory
+  sourceTitle: 'Claude Code docs, "How Claude remembers your project"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: 'Requires v2.1.283 or later. See Audit your instruction files.'
+  tags: [u2]

@@ -36,6 +36,7 @@ for (const width of [1280, 390])
     await radio(/^CLAUDE\.md/).press("Space");
     await expect(t.getByText("5 of 6 solved")).toBeVisible();
 
+    await expect(page).toHaveTitle(/\S/); // Next drops it for a moment while it refreshes.
     const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
     expect(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);

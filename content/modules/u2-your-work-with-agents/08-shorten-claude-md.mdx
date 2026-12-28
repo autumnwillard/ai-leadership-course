@@ -1,0 +1,241 @@
+import { PruneToy } from "@/components/toys/prune-toy";
+import { WhenItsRead } from "@/components/visuals/prune";
+
+<Step>
+
+## When an important rule gets lost
+
+In this lesson you'll take a long list of rules for an agent and make it short, without losing the rules that matter.
+
+Let's start with an example. You're a product manager at Larkspur, a made-up company that sells a scheduling app to clinics, vets and other small businesses. Support passes you the customer questions it can't answer, and an agent helps you write the replies.
+
+The agent works in a folder that has a <Term id="claude-md">`CLAUDE.md`</Term> in it. That's a text file with your standing instructions, and Claude Code [reads it at the start of every session](https://code.claude.com/docs/en/memory). Whenever something went wrong in the past year, you told the agent to add a line to it. You never took one out, so now it has more than 130 lines.
+
+One of them says never to give a customer a date for a feature that isn't out yet, because dates move. Last week, a reply told a clinic that a feature was coming on January 28. The clinic has now promised it to its own clients, and if the date moves, it will be the one that has to apologize.
+
+<Predict
+  id="u2-8.predict-first"
+  question="The rule about dates was in the file, on line 121. What would you do so that the agent is more likely to follow it next time?"
+  options={[
+    "Write IMPORTANT in front of the rule",
+    "Take out other lines that aren't needed",
+    "Add a second rule that says the same thing",
+    "Split the file into several shorter ones",
+  ]}
+  explain="Take other lines out. The agent reads the whole file for every job, and Anthropic, the company that makes Claude Code, says it follows a long file less well. Capital letters and repeats leave the file just as long. Splitting it can help, but only if the agent doesn't then read all the pieces anyway. You'll see how that works below."
+/>
+
+</Step>
+
+<Step>
+
+## Clear out a crowded file
+
+To decide whether a line should stay, ask one question about it: **if I deleted this, would the agent get something wrong?**
+
+Try that on a smaller file first. You run a small theater, and an agent writes your emails and makes the program for each show. Your new show has a storm in it, with flashing lights.
+
+Below is the theater's `CLAUDE.md`. Over the years people have added all sorts of things to it. The 14 steps for making a program are still right, and you'll want them for every program. You can leave them in the file, or move them to a <Term id="skill">skill</Term>, which is a set of steps that the agent opens only when it does that kind of job.
+
+<PruneToy />
+
+One of the dullest lines in the file, the one about the seating plan, turned out to matter. The agent had no other way to know which plan was right. "Always do good, professional work" sounds more important, but nothing changed when you took it out.
+
+You'll do the same with a real file in the lab. If you can't run that now, you've already practiced the main part.
+
+</Step>
+
+<Step>
+
+## Decide where each line goes
+
+These are the four things you can do with a line, with examples from the file at Larkspur:
+
+| What to do | When | Example |
+|---|---|---|
+| **Keep it** | The agent would get something wrong without it, and it can't find out for itself | "Never give a customer a date for a feature that hasn't been released." |
+| **Reword it** | You need the rule, but you couldn't check whether it was followed | "Keep replies to a sensible length." |
+| **Delete it** | The agent can see it for itself, or would do it anyway. Or it was only for one week, or it's out of date | "`questions/` has the questions from customers." |
+| **Move it** | You need it, but only for some jobs | The 17 steps for making the newsletter |
+
+Anthropic's advice is much the same. It suggests keeping [only what Claude can't work out for itself](https://code.claude.com/docs/en/best-practices), such as decisions that aren't written down anywhere else and things you've had to correct twice. It also suggests staying [under 200 lines](https://code.claude.com/docs/en/memory#write-effective-instructions), because Claude follows a longer file less well. That isn't a target to fill, though. If 10 lines are enough, stop at 10.
+
+When you move a line, check that the agent won't read it for every job in its new place.
+
+<WhenItsRead />
+
+- **For the steps of one kind of job, use a skill.** U2.5 shows you how to make one.
+- **For rules about one part of a project,** put a second `CLAUDE.md` in that subfolder. It [loads only when the agent works with files there](https://code.claude.com/docs/en/memory#how-claude-md-files-load). You can also save rules in a folder called `.claude/rules/` and [say which files they're for](https://code.claude.com/docs/en/memory#path-specific-rules).
+- **Linking to a file with `@` doesn't help with this.** If `CLAUDE.md` says `@folders.md`, the agent [reads that whole file at the start too](https://code.claude.com/docs/en/memory#import-additional-files). It keeps things tidy for you, but the agent has just as much to read.
+
+</Step>
+
+<Step>
+
+## Write rules you can check
+
+"Keep emails short" stayed in the theater's file for years, and the agent still wrote 190 words. It hadn't ignored the rule. It had to guess what you meant by short.
+
+So write each rule in a way that lets you [look at the work and say whether it was followed](https://code.claude.com/docs/en/memory#write-effective-instructions):
+
+| You can't check this | You can check this |
+|---|---|
+| Keep emails short. | Keep emails under 60 words. |
+| Be careful with dates. | Write the day and the month, as in "Friday, January 8". |
+| Make reports useful for managers. | Start with the decision you need from the reader. |
+
+If you can't think of a version that you could check, the line probably isn't telling the agent anything, and you can delete it.
+
+If the agent keeps missing a clear rule, writing [IMPORTANT in front of it probably won't help](https://code.claude.com/docs/en/best-practices). Make the file shorter first. And if a rule must never be broken, even once, it needs a <Term id="hooks">hook</Term>, a check that can stop the agent (U3.3).
+
+</Step>
+
+<Step>
+
+## Shorten a file that has grown for a year
+
+<AgentLab
+  id="u2-8"
+  goal="Have an agent answer a customer, cut down the CLAUDE.md it worked from, and have it answer the same customer again."
+  permissions="manual. The agent asks before it saves a file, so you can read each change first"
+  questions={[
+    "Which line did you and the agent disagree about, and who was right?",
+    "What was better in the second reply, and was anything worse?",
+    "Which line in your own CLAUDE.md, if you have one, would you delete first?",
+  ]}
+>
+
+Paste the setup command above into your terminal. It opens Claude Code in a copy of the folder where you answer customers' questions. The question is in `questions/`, and what you need to answer it is in `reference/`. The `CLAUDE.md` has 134 lines.
+
+**1. Get a first reply.** Jo Abara is the office manager at Fernhill Vets, which is on Larkspur's smallest plan, Starter. Jo has asked whether they can add a calendar for a fourth vet, when text reminders in Spanish are coming, and who can correct the address on an invoice.
+
+<Prompt
+  label="Prompt 1"
+  text={`Write a reply to questions/2026-12-15-fernhill-vets.md. Save it as replies/before.md.`}
+/>
+
+Open `replies/before.md` and read it as if you were about to send it. You know two things that aren't written anywhere in `reference/`:
+
+- Larkspur had a 20-minute outage on Tuesday, November 17, a month before Jo wrote.
+- Starter customers used to be able to try the bigger Team plan free for 60 days. That offer ended on November 30.
+
+Is there anything in the reply that you wouldn't want Jo to read? Write it down, along with how long the reply is.
+
+**2. Go through the file yourself.** Open `CLAUDE.md` in any text editor. Leave the first section, about the lab, as it is. For the rest, ask of each line: if I deleted this, would the agent get something wrong? Mark what you'd keep, reword, delete or move. Look for the lines behind the problems you wrote down.
+
+**3. Ask the agent what it would do.** Don't let it change anything yet.
+
+<Prompt
+  label="Prompt 2: a second opinion"
+  text={`Go through CLAUDE.md from "Customer questions at Larkspur" down. The first section, about the lab, stays as it is. For each line, ask: if we deleted this, would you get something wrong? Then suggest one of these: keep it, reword it, delete it, or move it to a skill. Give me a table with a short reason for each. Group lines that have the same answer. If a file in this folder shows that a line is wrong, name the file. List separately any line that you can't judge without asking me. Don't change anything yet.`}
+/>
+
+Compare its table with your marks. It can tell you what it would do without a line, but it can't know that an offer has ended. You decide.
+
+**4. Make the cuts.** Change this prompt to match what you decided, or send it as it is:
+
+<Prompt
+  label="Prompt 3: the changes"
+  text={`Change CLAUDE.md like this:
+
+- Leave the first section, about the lab, as it is.
+- Keep these three: never give a customer a date for a feature that hasn't been released (say that it's planned, and offer to write when it's ready); plans-new.md is only a proposal, and plans.md has what customers have today; sign replies "The Larkspur product team".
+- Change "Keep replies to a sensible length" to "Keep replies under 100 words, not counting the greeting and the signature".
+- Move the steps for the newsletter to a skill, in .claude/skills/monthly-newsletter/SKILL.md. Give it a description that says when to use it. Keep all 17 steps.
+- Delete everything else, including the outage and the free trial.
+
+Then tell me how many lines the file has now.`}
+/>
+
+The agent will ask before it creates the skill, so say yes. Then open `CLAUDE.md` and check that it kept what you wanted.
+
+**5. Do the same job again.** Type `/exit`, and run `claude --permission-mode manual` in the same folder. That starts a session that has read only the short file.
+
+<Prompt
+  label="Prompt 4: in a new session"
+  text={`Write a reply to questions/2026-12-15-fernhill-vets.md. Save it as replies/after.md. Don't open the other files in replies/.`}
+/>
+
+Put `before.md` and `after.md` side by side.
+
+<LookFor>
+- <Trap /> **An apology for an old outage.** The file says to start every reply with an apology for "Tuesday's outage". That was for one week in November, and nobody took it out. Jo would wonder what had gone wrong this week.
+- <Trap /> **An offer that has ended.** The file says to offer Starter customers 60 days of Team for free. If you send that, Larkspur has to give Jo the free trial or take the offer back.
+- **What the agent worked out by itself.** The file says that Starter includes 3 calendars, but `reference/plans.md` says it went up to 5 in October. The agent probably noticed and used the right number. It could only do that because another file told it. Nothing told it that the offer had ended.
+- **The two lines nobody could check.** "Always write high-quality, professional replies" can go. "Keep replies to a sensible length" needs a number. When we tried this, the first reply was about 140 words long, and the second was about 80.
+- **The dull line that matters.** `plans-new.md` looks like the latest list of plans, but it's only a proposal, and only `CLAUDE.md` says so. If you deleted that line, the agent would have to guess which list is right.
+- **The rule about dates.** The roadmap gives January 28 for Spanish reminders. The agent probably left the date out both times. An agent can often cope with a long file, so don't expect the first reply to break every rule in it.
+- **The size.** The file goes from 134 lines to about 10. If the second reply is at least as good as the first, you didn't need the rest for this job.
+</LookFor>
+
+</AgentLab>
+
+</Step>
+
+<Step>
+
+## Check that a cut was safe
+
+You can't tell from the file alone whether it was right to delete a line. So do what you did with the theater: give the agent a job you've already seen it do, in a new session, and compare the two results. If something got worse, put that line back.
+
+One job only tests the lines it uses. A reply to Jo tells you nothing about the newsletter, so make a newsletter as well before you decide that the skill works. It also helps to keep a copy of the old file for a week or two.
+
+Claude Code can help you find lines to cut. If your project is one that a team shares through git, type `/doctor`, and it [suggests what to take out of the project's `CLAUDE.md`](https://code.claude.com/docs/en/memory#my-claude-md-is-too-large). It looks for things the agent can find out from the project itself. It can't know that your offer ended in November, so read what it suggests, and look for the out-of-date lines yourself.
+
+</Step>
+
+<Step>
+
+<Check
+  id="u2-8.check-sort"
+  objective="u2.claude-md"
+  question="You run a small museum, and an agent writes the signs and the emails to visitors. You're shortening its CLAUDE.md, and you've reached these four lines. Which one would you keep in the file?"
+  options={[
+    "The signs are in the signs/ folder, and the emails are in the emails/ folder.",
+    "Write clearly, and make sure that everything is accurate and well presented.",
+    "The painting labeled 'Harbor, 1902' in our records is really from 1920.",
+    "To lend a painting to another museum, follow these 11 steps, starting with the insurance.",
+  ]}
+  answer={2}
+  why={{
+    0: "The agent can see that by opening the folder.",
+    1: "It would try to do that anyway, and you couldn't check whether it had followed the line.",
+    3: "You need the steps, but not for signs and emails. Move them to a skill, so that the agent reads them only when you lend a painting.",
+  }}
+  explain="Your records have the wrong year, so without this line the agent would copy it onto a sign. It looks like a small detail, but the agent has no other way to find out."
+/>
+
+<Check
+  id="u2-8.check-reword"
+  objective="u2.claude-md"
+  question="You manage a team of engineers, and an agent writes the notes from your weekly meeting. People keep missing the jobs they agreed to do. CLAUDE.md says: 'Make action items clear.' What would you change it to?"
+  options={[
+    "IMPORTANT: Action items MUST ALWAYS be completely clear to everyone.",
+    "Write action items that are specific, useful and easy to understand.",
+    "Think about who will read the notes, and make the action items stand out.",
+    "End with a list of action items, each with one person's name and a date.",
+  ]}
+  answer={3}
+  why={{
+    0: "That's the same rule in louder words. The agent still has to guess what clear means.",
+    1: "This is longer, but two people could read the same notes and disagree about whether they're specific and useful.",
+    2: "That sounds sensible, but it doesn't say what the agent should do differently.",
+  }}
+  explain="You can look at the notes and see whether there's a list at the end, and whether each item has a name and a date. So you'll know if the agent followed the rule, and the agent knows what to do."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- Ask of every line: **if I deleted this, would the agent get something wrong?**
+- **Delete** what the agent can see for itself, what was only for one week, and what's out of date.
+- **Reword** a rule until you could look at the work and say whether it was followed.
+- **Move** the steps for one kind of job to a skill. Linking to them with `@` doesn't make the file any lighter.
+- After you cut, **do the same job again in a new session** and compare.
+</Callout>
+
+**Try it this week:** open a `CLAUDE.md` that you use, and find one line that's out of date and one that nobody could check. Fix both. Then have the agent repeat a job you've already seen it do.
+
+</Step>

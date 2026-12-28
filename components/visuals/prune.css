@@ -1,0 +1,14 @@
+/* Figure for U2.8 (docs/VISUALS.md): places down the side, jobs across, lit where the agent reads. */
+.hz-prune { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0.25rem 0.5rem; }
+.hz-prune thead th { font-size: 0.875rem; font-weight: 400; color: var(--dim); text-align: center; }
+.hz-prune th:first-child { width: 40%; text-align: left; }
+.hz-prune tbody th { font-weight: 700; line-height: 1.3; }
+.hz-prune tbody svg.hz-i { display: none; }
+.hz-prune code { display: block; padding: 0; border: 0; background: none; font-size: 0.875rem; font-weight: 400; overflow-wrap: anywhere; color: var(--t); }
+.hz-prune td { height: 3.25rem; padding: 0; border: 1px dashed var(--line); text-align: center; font-size: 0.875rem; line-height: 1.2; color: var(--dim); }
+.hz-prune td[data-read] { border: 1px solid var(--t); background: rgb(6 18 31 / 0.9); box-shadow: inset 0 0 18px -6px var(--tg); font-weight: 700; color: var(--t); }
+@media (min-width: 40rem) {
+  .hz-prune { border-spacing: 0.5rem; }
+  .hz-prune tbody th > div { display: flex; align-items: center; gap: 0.75rem; }
+  .hz-prune tbody svg.hz-i { display: block; width: 2.25rem; height: 2.25rem; }
+}
