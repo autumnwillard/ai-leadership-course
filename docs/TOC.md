@@ -4,7 +4,7 @@
 >
 > **2026-12-24:** the product track grew from three modules to five at the course owner's request (SPEC §10). Later the same day: a new L1.2 on company bottlenecks, AI reviewers in E3, ownership and bias in J5, staying sharp in L1, one capstone swapped, and realistic lab times.
 >
-> **2026-12-27:** three lessons on subagents, U3.6 to U3.8, also at the owner's request.
+> **2026-12-27:** three lessons on subagents, U3.6 to U3.8, also at the owner's request. Then three on `CLAUDE.md`, U2.8 to U2.10.
 >
 > **Order:** Use → Judge → Lead, then the two role tracks, then capstones. Nothing is locked.
 >
@@ -12,11 +12,11 @@
 >
 > 🧪 marks an **agent lab**, where you do it in your own agent with instructions from the app. The tag shows where: **[T]** terminal (Claude Code, in a `labs/` folder), **[C]** chat, **[T/C]** either. Model tier and effort are given on the lab card only when they matter.
 >
-> **Total ≈ 26 h:** Use 8.75 · Judge 5 · Lead 1.75 · Engineering 3.0 · Product 5.25 · Capstones 2.5 (with slack for labs running long). **32 agent labs.**
+> **Total ≈ 27 h:** Use 9.75 · Judge 5 · Lead 1.75 · Engineering 3.0 · Product 5.25 · Capstones 2.5 (with slack for labs running long). **34 agent labs.**
 
 ---
 
-# Shared: Use (8.75 h)
+# Shared: Use (9.75 h)
 
 ### U0. Start here (0.6 h)
 1. **What AI is, and what this course is for.** The basics with no background assumed: how today's AI works, chat vs. agent, what it's good and bad at, and where the course takes you.
@@ -32,7 +32,7 @@
 5. 🧪 [T] **Step in when an agent goes wrong.** Spot loops, scope creep and test-gaming, then interrupt, rewind or restart.
 6. 🧪 [T] **Check an agent's work in ten minutes.** Demand evidence, read diffs rather than narration, spot-check by risk.
 
-### U2. Your work with agents (3 h)
+### U2. Your work with agents (4 h)
 1. 🧪 [T] **Check an agent's summary of customer feedback.** Tickets, NPS comments and transcripts → catch the fabricated quote.
 2. 🧪 [T] **Find out what's behind a number.** A usage export → catch the wrong cohort definition.
 3. 🧪 [T/C] **Get honest criticism of your writing.** The agent as drafter, critic and editor, and how to beat sycophancy.
@@ -40,6 +40,9 @@
 5. 🧪 [T] **Turn a job you repeat into a skill.** Take the corrections you keep making, write them up, and test the result in a new session.
 6. 🧪 [T] **Find out if a skill is helping, and fix it.** Descriptions that trigger, what to leave out, testing against no skill, and vetting other people's.
 7. 🧪 [T] **Set up a folder for your own work.** Your rules, a skill and a connection in one folder, scored on evidence, and a log that shows what to add next.
+8. 🧪 [T] **Keep your CLAUDE.md short.** One question for every line, what to delete, reword or move to a skill, and the same job run before and after.
+9. **Share a CLAUDE.md with your team.** Team rules and personal ones, which file reaches whom, and how a team agrees on changes.
+10. 🧪 [T] **Find rules that contradict each other.** All the files are read together and none wins: spot the clash, fix it, and run the job again.
 
 *Artifact: your personal agent setup: a folder with a `CLAUDE.md`, one skill, one MCP connection, and a started "what AI did / what I fixed" log.*
 
@@ -187,6 +190,6 @@ Two different uses of AI, kept apart on purpose: P2 is AI in the team's *own pro
 ## Reference (always available)
 - **Glossary:** ~90 terms, with hover popovers.
 - **Ask cards:** every "When your team proposes X" card in one place.
-- **Labs index:** all 32 agent labs, filterable by where, model tier and effort.
+- **Labs index:** all 34 agent labs, filterable by where, model tier and effort.
 - **Toolkit:** your artifacts and templates.
 - **Review queue:** spaced-repetition review.

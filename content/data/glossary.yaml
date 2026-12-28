@@ -269,7 +269,7 @@ terms:
       For a team, a committed CLAUDE.md is a shared asset that makes everyone's agent start from the same playbook.
       It is context, not enforcement: the model usually follows it, but anything that must always happen belongs in a hook or permission rule.
     related: [agents-md, context-window, hooks, skill]
-    lessons: [u1-agent-craft/03-context-that-persists, l1-leading-adoption/04-ship-the-shared-asset, u2-your-work-with-agents/05-package-it]
+    lessons: [u1-agent-craft/03-context-that-persists, l1-leading-adoption/04-ship-the-shared-asset, u2-your-work-with-agents/05-package-it, u2-your-work-with-agents/08-shorten-claude-md, u2-your-work-with-agents/09-share-claude-md, u2-your-work-with-agents/10-conflicting-rules]
 
   - id: agents-md
     term: AGENTS.md
@@ -281,7 +281,7 @@ terms:
       Committing it makes the repository itself the interface for how agents should work there.
       Having the file doesn't mean every tool reads all of it the same way, so check what each tool actually loads.
     related: [claude-md, shared-team-asset]
-    lessons: [e2-team-workflows-that-work/02-the-repo-is-the-interface, e3-review-quality-and-security/02-compile-a-review-comment]
+    lessons: [e2-team-workflows-that-work/02-the-repo-is-the-interface, e3-review-quality-and-security/02-compile-a-review-comment, u2-your-work-with-agents/09-share-claude-md]
 
   - id: compaction
     term: Compaction
@@ -909,7 +909,7 @@ terms:
       It needs an owner and review like code, since it shapes every teammate's agent.
       More rules aren't better; a short, maintained file beats a long one nobody updates.
     related: [claude-md, skill, hooks, agents-md]
-    lessons: [l1-leading-adoption/04-ship-the-shared-asset, e2-team-workflows-that-work/02-the-repo-is-the-interface]
+    lessons: [l1-leading-adoption/04-ship-the-shared-asset, e2-team-workflows-that-work/02-the-repo-is-the-interface, u2-your-work-with-agents/09-share-claude-md]
 
   - id: session-review
     term: Session review

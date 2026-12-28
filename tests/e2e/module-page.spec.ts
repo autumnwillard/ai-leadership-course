@@ -59,7 +59,7 @@ test("module page: progress, current lesson, keyboard and axe", async ({ page })
   const main = page.locator("#main");
   await expect(main.getByRole("heading", { level: 1 })).toContainText("U2", NAV);
   await expect(main.getByText(/block · module/)).toBeVisible();
-  await expect(main.getByText("1/7")).toBeVisible();
+  await expect(main.getByText("1/10")).toBeVisible();
 
   // Rows carry status as text, and the lesson in progress is the current one.
   const rows = main.getByRole("list").filter({ has: page.locator(".mod-row") }).getByRole("link");

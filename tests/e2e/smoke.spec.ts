@@ -129,11 +129,11 @@ test("a lesson can be completed end to end, and progress persists", async ({
   const missions = page
     .getByRole("navigation", { name: "Main menu" })
     .getByRole("link", { name: /^Missions/ });
-  await expect(missions).toContainText("1/90");
+  await expect(missions).toContainText("1/93");
   await missions.focus();
   await expect(
     page.getByRole("region", { name: "Missions" }).getByRole("listitem").filter({ hasText: "Use" }),
-  ).toContainText("1/25");
+  ).toContainText("1/28");
   await page.goto("/labs");
   await expect(
     page.getByRole("link", { name: /Watch an agent work.*Done/ }),

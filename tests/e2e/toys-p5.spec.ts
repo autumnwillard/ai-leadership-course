@@ -9,6 +9,7 @@ test.describe.configure({ timeout: 90_000 });
 const toy = (page: Page, name: string) => page.getByRole("region", { name, exact: true });
 
 async function finish(page: Page) {
+  await expect(page).toHaveTitle(/\S/); // Next drops it for a moment while it refreshes.
   const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
   expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
