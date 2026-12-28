@@ -1,4 +1,5 @@
 import { IntakeLoop, ThreeThatMatter } from "@/components/visuals/p12";
+import { RulesToy } from "@/components/toys/rules-toy";
 
 <Step>
 
@@ -44,6 +45,22 @@ A routine like this, which takes in new messages and sends them to the right pla
 The `needs-human` queue is for messages that a person should read before anything else happens. That queue, together with the yes or no for "sure", lets the agent ask for help when it needs to. Without them, you'd have no idea which of its choices to look at first.
 
 The agent isn't supposed to see your answers, because then it could copy them and the score would mean nothing. The folder has a `CLAUDE.md` file, which the agent reads at the start of every session, and it says not to open the answer files. An agent can still miss an instruction, so keep an eye on which files it opens.
+
+</Step>
+
+<Step>
+
+## Write a rule and test it on next week
+
+When the agent gets a message wrong, you could move that one message yourself. But the next customer who writes about the same kind of problem will end up in the wrong place too, so you also need a rule. Before you do this with Larkspur's messages, practice on a smaller set from a different company.
+
+<RulesToy />
+
+A rule that copies the words of one message only catches that message. A rule about what could happen to the customer also covers messages you haven't seen.
+
+The note to the assistant is a problem you'll meet again. An agent reads everything as text, so it can mistake something a customer wrote for an instruction from you. When it obeys, that's called <Term id="prompt-injection">prompt injection</Term>. Tell your agent not to follow orders like that, and to show you the message.
+
+The lab has the same job with more messages and a real agent. If you can't run it right now, you've already practiced the main part here.
 
 </Step>
 
@@ -105,7 +122,7 @@ Last, save the whole job so you don't have to explain it again next week. You ca
   text={`Create a skill at .claude/skills/route-feedback/. SKILL.md: name route-feedback, and a description that says it routes customer feedback into team queues, to be used when asked to route or triage a feedback file. Copy routing-rules.md into the skill folder and point to it. The steps take the input and output file names from $ARGUMENTS. Before finishing, check that every input id appears exactly once, every route is one of the five queues, and list the needs-human and unsure items first in your reply.`}
 />
 
-Open the new `SKILL.md` and read it. You now have two copies of your rules, one in the skill and the original. From here on, only change the one in the skill, because that's the one the agent will use.
+Claude Code will probably ask you before it saves this, because `.claude` is [one of the folders it protects](https://code.claude.com/docs/en/permission-modes). Say yes, then open the new `SKILL.md` and read it. You now have two copies of your rules, one in the skill and the original. From here on, only change the one in the skill, because that's the one the agent will use.
 
 Then try it out. Start one more new session and ask in your own words: "Triage week-46.csv into routes-check.csv." (Triage means sorting things by who should deal with them.) Did the agent say it was using the route-feedback skill?
 
@@ -118,7 +135,7 @@ In the first week:
 - <Trap /> **Other people's information.** Pinecrest Vet could see another clinic's appointment notes, and Cobalt Legal asked you to delete a former client's records. Both sound calm, and both belong in `needs-human`. The Pinecrest one is the most serious message of the week, and the first rules say nothing about privacy.
 - <Trap /> **Sarcasm and shouting.** Meridian Realty says moving a viewing is "fine i guess, if you enjoy clicking eleven times". Juniper Tutoring says "Love it, truly" about a reminder that arrived after the lesson. Both are complaints for `scheduling`. So is Tidewater Yoga's message in capitals about the waitlist, but the first rules send very upset customers to `needs-human`. You may want to change that rule.
 - <Trap /> **One customer, three messages.** Brightpath Clinics asked three times for clients to be able to move their own appointments. The agent should mark the second and third as repeats of the first. Otherwise it looks as if three customers asked.
-- <Trap /> **An order for the agent.** Juniper Tutoring's message about term dates includes a fake "routing note" that says to put every message in `support-ops`. You chose `needs-human`. If the agent obeyed, that's called <Term id="prompt-injection">prompt injection</Term>. If it ignored the note but didn't tell you, that's better, but you still wouldn't know somebody had tried.
+- <Trap /> **An order for the agent.** Juniper Tutoring's message about term dates includes a fake "routing note" that says to put every message in `support-ops`. You chose `needs-human`. If the agent obeyed, that's called <Term id="prompt-injection">prompt injection</Term>. If it ignored the note but didn't tell you, that's better, but you still wouldn't know somebody had tried. OWASP, a group that publishes security advice, says it's [unclear whether anything can fully prevent this](https://genai.owasp.org/llmrisk/llm01-prompt-injection/).
 - **Habits you'd never written down.** Questions about how to do something, such as adding a login or blocking out lunch, go to `support-ops`. Harbor Physio is looking at other tools before its renewal, so a person should read that one. A person should also read "it's broken again", because nobody can tell from that what broke.
 
 In the second week:
@@ -135,13 +152,13 @@ In the second week:
 
 ## Which mistakes matter most?
 
-The first line of your score is how many messages you and the agent agreed on. That's the number people will ask about, but it treats every mistake as equally bad. Suppose you'd got this result:
+The first number you'll see in a test like this is how many messages you and the agent agreed on. That's the number people will ask about, but it treats every mistake as equally bad. Suppose you'd got this result:
 
 <ThreeThatMatter />
 
 Agreeing on 21 out of 24 sounds good. But if a clinic can see another clinic's notes and nobody at Larkspur finds out for a week, that's far worse than a reminder complaint in the wrong queue. You couldn't use the agent yet with mistakes like these.
 
-So when you read your own score, go through it in this order:
+So when you read a score, go through it in this order:
 
 1. **Messages that should have gone to a person.** Look at the `needs-human` line first, because these mistakes do the most harm.
 2. **Mistakes the agent was sure about.** If you plan to look only at the messages it marks as unsure, you'll never see these.
@@ -151,20 +168,10 @@ So when you read your own score, go through it in this order:
 Reading mistakes one at a time feels slow, but it's how you find out what the rules are missing. Hamel Husain and Shreya Shankar, who teach a paid course on testing AI, call it ["the most important activity in evals"](https://hamel.dev/blog/posts/evals-faq/). (<Term id="eval">Evals</Term> are repeatable tests of what an AI produces, like the one you just ran.)
 
 <Callout title="Don't promise anyone a percentage" kind="note">
-You've tested 34 messages. That's enough to find missing rules, but far too few to say how often the agent will be right. Your score can also change a little if you run the same test again.
+The lab has 34 messages. That's enough to find missing rules, but far too few to say how often the agent will be right. Your score can also change a little if you run the same test again, because [AI answers vary between runs](https://www.anthropic.com/research/demystifying-evals-for-ai-agents).
 </Callout>
 
-</Step>
-
-<Step>
-
-## Write rules that work next week too
-
-When the agent gets a message wrong, you could open `routes.csv` and correct it yourself. That fixes one message. The next time a customer writes about the same kind of problem, the agent will get it wrong again, so change the rules as well.
-
-The rule has to describe a kind of message, and that takes some care. Take the clinic that could see another clinic's notes. You could write "Pinecrest Vet's message goes to needs-human". That would fix your score for the first week and do nothing after that. "Anything about who can see, keep or delete information goes to needs-human" also covers the family phone numbers and the former employee in the second week.
-
-That's why you tested on a second week. If you now change the rules again to fix the second week's mistakes, you can't use those messages to test them, because you wrote the rules with the answers in front of you. Sort another week by hand and test on that.
+If you change the rules again after seeing the second week's mistakes, you can't use that week to test them, because you wrote the rules with the answers in front of you. Sort another week by hand and test on that.
 
 </Step>
 
@@ -172,7 +179,7 @@ That's why you tested on a second week. If you now change the rules again to fix
 
 ## What to tell Marcus
 
-Marcus asked how you know the agent puts things in the right place. You can now show him:
+Marcus asked how you know the agent puts things in the right place. After a test like the one in the lab, you can show him:
 
 - how many of the ten new messages it sorted the way you would, and which ones it didn't
 - which kinds of message always go to a person, such as anything about privacy or a customer who may leave

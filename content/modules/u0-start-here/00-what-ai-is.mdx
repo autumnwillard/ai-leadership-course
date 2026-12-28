@@ -17,11 +17,11 @@ The easiest way to understand how it works is to do the AI's job yourself. Below
 
 ## How AI writes an answer
 
-What you just did is how ChatGPT, Claude and Gemini write. The AI looks at everything written so far, works out what's likely to come next, and adds one small piece, usually a word or part of a word. Then it looks at the whole thing again and adds another. It keeps doing that until the answer is finished.
+What you just did is how ChatGPT, Claude and Gemini write. The AI looks at everything written so far, [works out what's likely to come next](https://platform.claude.com/docs/en/about-claude/glossary#pretraining), and adds one small piece, usually a word or part of a word. Then it looks at the whole thing again and adds another. It keeps doing that until the answer is finished.
 
 Once you know that, two things about AI make a lot more sense.
 
-**You can ask the same question twice and get two different answers.** The AI doesn't always choose the most likely word. There's some chance involved, so the second answer can start differently and end up somewhere else.
+**You can ask the same question twice and get two different answers.** The AI doesn't always choose the most likely word. There's [some chance involved](https://platform.claude.com/docs/en/about-claude/glossary#temperature), so the second answer can start differently and end up somewhere else.
 
 **It can be wrong and still sound sure of itself.** "Sydney" got a high score in the exercise because people write about Sydney and Australia together all the time. It still isn't the capital. The scores say which words usually go together, and that isn't the same as checking whether something is true. When an AI makes something up like this, it's called a <Term id="hallucination">hallucination</Term>.
 
@@ -69,7 +69,7 @@ Let's say you paste the first five pages of a long contract into a chat. Here ar
 
 <SameContract />
 
-All four answers will be well written, so you can't spot the bad ones by how they sound. Ask yourself this instead: **did the AI have everything it needed to answer?** For the first two it did, because the answer was in the pages you pasted. For the last two it was missing something, and it may fill the gap with a guess without telling you.
+All four answers will be well written, so you can't spot the bad ones by how they sound. Ask yourself this instead: **did the AI have everything it needed to answer?** For the first two it did, because the answer was in the pages you pasted. For the last two it was missing something, and it may [fill the gap with a guess](https://arxiv.org/abs/2509.04664) without telling you.
 
 <Check
   id="u0-0.check-guess"

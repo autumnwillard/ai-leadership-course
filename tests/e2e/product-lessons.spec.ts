@@ -72,6 +72,7 @@ for (const key of LESSONS) {
   test(`${key}: steps, answer checks, axe`, async ({ page }) => {
     const errors = collectErrors(page);
     const res = await page.goto(`/m/${key}`);
+    await page.waitForLoadState("networkidle"); // hydrated, so the first click counts
     expect(res?.status()).toBe(200);
     await expect(page.getByText("Not written yet")).toHaveCount(0);
     await expectSteps(page);

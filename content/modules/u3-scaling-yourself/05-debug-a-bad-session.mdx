@@ -1,4 +1,4 @@
-import { UpstreamFix } from "@/components/visuals/u3";
+import { SourceToy } from "@/components/toys/source-toy";
 
 <Step>
 
@@ -23,22 +23,24 @@ You can send a follow-up today, and that takes care of this notice. But you'll b
     "Something the new session reads still says the old date",
     "Chance, because results vary between runs",
   ]}
-  explain="Larkspur chose this date itself, so the AI is very unlikely to have learned it in training. And the new session never saw your correction, because that was in the conversation you cleared. When the same wrong fact comes back in a new session, look for a file that contains it."
+  explain="Larkspur chose this date itself, so the AI is very unlikely to have learned it in training. And the new session probably never saw your correction, because that was in the conversation you cleared. When the same wrong fact comes back in a new session, look for a file that contains it."
 />
 
 </Step>
 
 <Step>
 
-## Why your correction didn't last
+## Follow a mistake back to its cause
 
-An agent only knows what it has seen in the current session. When you correct it in the chat, that fixes the work in front of you, but the next session starts without your correction.
+Each session starts fresh. When you correct the agent in the chat, that fixes the work in front of you, but you can't count on the next session knowing about it. Claude Code does [keep some notes from your corrections](https://code.claude.com/docs/en/memory#auto-memory), but it chooses what to save, so yours may not be there.
 
-What the next session does get is <Term id="claude-md">`CLAUDE.md`</Term>, a file of notes that the agent reads at the start of every session. If the old date is in there, every new session starts with the old date. Step through this to see how that goes.
+What the next session always gets is <Term id="claude-md">`CLAUDE.md`</Term>, a file of notes that the agent [reads at the start of every session](https://code.claude.com/docs/en/memory). Those notes can send it to other files, so a wrong date in a notice can start in a file you weren't even looking at. That's why you trace a mistake back before you change anything. Ask two questions: what had the agent read that led to this, and what did it need that it wasn't given?
 
-<UpstreamFix />
+Try it on a smaller case than the Exchange 2016 notice. There are two problems to solve. For each one, cross out lines or add one, then ask again and see what a new session writes.
 
-So a wrong date in a notice can start in a file you weren't even looking at. Before you change anything, trace the mistake back to where it came from. For each one, ask two questions: what had the agent read that led to this, and what did it need that it wasn't given?
+<SourceToy />
+
+The first problem came from a line that was wrong, and the second from something your files never asked for. The notice has both kinds of mistake, and you can look for them in the lab. If you can't run the lab right now, you've already practiced the main part here.
 
 </Step>
 
@@ -46,7 +48,7 @@ So a wrong date in a notice can start in a file you weren't even looking at. Bef
 
 ## Find the causes and fix them
 
-You're going to do that for the Exchange 2016 notice. The practice folder has a record of yesterday's session, called a transcript, along with the files the agent was working from.
+Now go back to the Exchange 2016 notice. The practice folder has a record of yesterday's session, called a transcript, along with the files the agent was working from.
 
 <AgentLab
   id="u3-5"
@@ -103,14 +105,14 @@ For each thing that went wrong, write one line that says what you saw and what c
 
 ## Make a small fix, then test it
 
-After a session like that, it's tempting to add ten new rules to `CLAUDE.md`. But a long file is harder for an agent to follow, and you won't know which of the ten helped. Here's a way to keep it small:
+After a session like that, it's tempting to add ten new rules to `CLAUDE.md`. But [a long file is harder for an agent to follow](https://code.claude.com/docs/en/memory), and you won't know which of the ten helped. Here's a way to keep it small:
 
 1. **Find where the mistake started.** You noticed the wrong date in the notice, but it started in `CLAUDE.md`.
-2. **Make the smallest change that would have prevented it.** For the date, that's deleting one line and saying where decisions are kept. For the missing file, it's giving the brief the right file name, and adding "If a source is missing, stop and tell me."
-3. **Make the same request in a new session.** The old session has already seen your corrections, so it could get the date right even if the file is still wrong.
+2. **Make the smallest change that would have prevented it.** For the date, that's deleting one line and saying where decisions are kept. The notice had another cause too: its instructions pointed to a file that didn't exist, and the agent carried on without it. There, you'd put in the right file name and add "If a source is missing, stop and tell me."
+3. **Make the same request in a new session.** The old session has already seen your corrections, so it could get the date right even if the file is still wrong. Claude Code's own notes could hide the problem in the same way, so type `/memory` to see what it has saved.
 4. **Write down what you did.** One line is enough: what went wrong, what caused it, and what you changed. If the problem comes back, you'll know what you've already tried.
 
-That also answers the question about your next message to these customers. If the second run gave you the right date, the right customers and what they should do, you can start from those files again.
+That also answers the question about your next message to these customers. If a new session gives you the right date, the right customers and what they should do, you can start from those files again.
 
 <Callout title="Keep dates and prices out of CLAUDE.md" kind="warn">
 Dates, prices and names change, and it's easy to forget that you wrote them in your notes. Write down where to find them instead. "Decisions are in `sources/`, and the newest one wins" will still be right after the date moves again.
@@ -127,7 +129,7 @@ You'll run into other kinds of mistakes, and the same approach works for them. T
 | What you see | A likely cause | What to change |
 |---|---|---|
 | It says it's done, but it isn't what you wanted | You didn't say what "done" means | Add "Done when…" to your instructions, with a way to check it |
-| It forgets an instruction late in a long session | Your message is buried under everything it has read since, or was lost when the session was summarized | Use shorter sessions, and put lasting rules in `CLAUDE.md` |
+| It forgets an instruction late in a long session | Your message is buried under everything it has read since, or was [lost when the session was summarized](https://code.claude.com/docs/en/memory#instructions-seem-lost-after-compact) | Use shorter sessions, and put lasting rules in `CLAUDE.md` |
 | You make the same correction every time | The rule isn't written down anywhere | Put it in `CLAUDE.md` or a <Term id="skill">skill</Term>. If it must never be broken, use a <Term id="hooks">hook</Term>, a script that runs automatically |
 
 If none of those fit, the job may be too hard for the model you're using, so try a stronger one. Do that last, though. A stronger model would have read the same `CLAUDE.md`, with the same wrong date in it.

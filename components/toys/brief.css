@@ -1,0 +1,44 @@
+/* "Order the right number of smoke alarms" (U1.2): one chip per thing the agent counted. HUD tokens only. */
+.brief-ask { display: grid; gap: 0.75rem; padding: 0.875rem 1rem 1rem; border: 1px solid var(--line); background: var(--plate); }
+.brief-ask .toy-seg-l { margin-bottom: 0.25rem; font-size: 0.9375rem; }
+.brief-ask .seg { display: grid; grid-auto-columns: minmax(0, 1fr); width: 100%; }
+.brief-ask .seg span { height: 100%; min-height: 2.75rem; padding: 0.375rem 0.75rem; line-height: 1.3; }
+.brief-ask .toy-seg:first-of-type .seg { grid-auto-flow: column; }
+
+.brief-total { display: flex; align-items: center; gap: 0.875rem; margin-top: 1rem; padding: 0.375rem 1rem; border: 1px solid var(--azure); background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 100%, var(--void); --t: var(--azure); --tg: rgb(90 162 255 / 0.45); }
+.brief-total p { font-size: 1.0625rem; }
+.brief-total b { display: inline-block; min-width: 1.4em; font-family: var(--font-mono); font-size: 2.25rem; line-height: 1.3; text-align: center; vertical-align: -0.15em; color: var(--cyan); text-shadow: 0 0 14px var(--glow); animation: brief-in var(--dur-slow) var(--ease-hud); }
+@keyframes brief-in { from { opacity: 0; transform: translateY(-8px); } }
+.brief-blank { margin-top: 0.75rem; padding: 1.5rem 1rem; border: 1px dashed var(--flt); text-align: center; color: var(--dim); }
+
+.brief-piles { display: grid; gap: 0.875rem; margin-top: 1rem; }
+.brief-pile ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.375rem; }
+.brief-pile button { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.25rem 0.75rem; border: 1px solid var(--edge); background: var(--void); font-size: 0.9375rem; color: var(--ink); cursor: pointer; }
+.brief-pile button:hover { background: var(--sel-fill); }
+.brief-pile button[aria-pressed="true"] { border-color: var(--cyan); box-shadow: inset 0 0 0 1px var(--cyan); }
+.brief-pile button[data-look] { border: 2px solid var(--amber); }
+.brief-pile small { font-size: 0.8125rem; color: var(--dim); }
+/* A smoke alarm seen from below. */
+.brief-pile i { width: 1.375rem; height: 1.375rem; border: 2px solid var(--c); border-radius: 50%; background: radial-gradient(circle, var(--c) 0 18%, transparent 20% 42%, var(--c) 44% 52%, transparent 54%); }
+.brief-pile { --c: var(--cyan); }
+.brief-pile.is-in i { box-shadow: 0 0 8px var(--glow); }
+.brief-pile.is-ask { --c: var(--amber); }
+.brief-pile.is-out { --c: var(--flt); }
+.brief-pile.is-out i, .brief-pile.is-ask i { border-style: dashed; }
+.brief-view { min-height: 5.5rem; padding: 0.75rem 1rem; border: 1px solid var(--edge); border-left: 3px solid var(--cyan); background: var(--plate); }
+.brief-view p + p { margin-top: 0.375rem; }
+
+.brief-end { --t: var(--amber); --tg: rgb(255 182 72 / 0.4); display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0.75rem; margin-top: 0.875rem; padding: 0.75rem; border: 1px solid var(--t); }
+.brief-end[data-tone="teal"] { --t: var(--teal); --tg: rgb(55 220 192 / 0.45); }
+.brief-end svg.hz-i { width: 2.25rem; height: 2.25rem; }
+.brief-end b { color: var(--t); }
+
+@media (min-width: 40rem) { .brief-ask .seg { grid-auto-flow: column; } }
+@media (max-width: 39.99rem) {
+  .brief-ask .seg label:not(:last-child) span { border-bottom: 1px solid var(--edge); }
+  .brief-ask .toy-seg:not(:first-of-type) .seg span { border-right: 0; }
+  .brief-ask .toy-seg:first-of-type .seg span { padding-inline: 0.5rem; border-bottom: 0; }
+}
+/* On a phone the request fills the screen, so the number stays in view while you change it. */
+@media (max-width: 39.99rem) { .brief-ask input { scroll-margin-bottom: 12rem; } .brief-total { position: sticky; bottom: 5rem; z-index: 2; padding: 0.25rem 0.75rem; } .brief-total p { font-size: 1rem; } .brief-total b { font-size: 1.75rem; min-width: 1.3em; } }
+.brief-ask ~ .toy-row .btn { min-height: 2.75rem; }

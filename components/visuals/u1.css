@@ -29,7 +29,6 @@
 @media (max-width: 40rem) { .hz-u1-loop > svg { max-width: 18rem; } .hz-u1-window ul { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 40rem) { .hz-u1-loop { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); } }
 
-.hz-u1-count text:first-child { fill: var(--t); font-family: var(--font-display); font-weight: 700; font-size: 64px; filter: drop-shadow(0 0 9px var(--tg)); }
 
 .hz-u1-key { display: grid; gap: 0.75rem 1.5rem; margin-top: 0.75rem; }
 .hz-u1-key dt { font-weight: 700; color: var(--t); }

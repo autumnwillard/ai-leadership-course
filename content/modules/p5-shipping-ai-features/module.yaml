@@ -27,6 +27,11 @@ lessons:
         practice: "Choose a level for six actions"
       - text: "Tell your engineers what to build so that an AI feature can't go past a limit you set."
         practice: "Make sure it can't go further"
+    sources:
+      - fact: anthropic-approval-fatigue
+        for: "People get used to clicking approve"
+      - fact: owasp-leave-out-tools
+        for: "Leaving out tools instead of relying on instructions"
     minutes: 15
     objectives: [p5.autonomy]
   - slug: 02-defining-good
@@ -37,6 +42,11 @@ lessons:
         practice: "Rewrite three pieces of feedback"
       - text: "Sort your checks into the ones a computer program can do and the ones that need a person's judgment."
         practice: "Rewrite three pieces of feedback"
+    sources:
+      - fact: husain-shankar-pass-fail-one-expert
+        for: "Pass or fail instead of ratings, with one person who decides"
+      - fact: torres-code-before-judge
+        for: "Using code wherever a check doesn't need judgment"
     minutes: 15
     objectives: [p5.good]
   - slug: 03-read-the-outputs
@@ -47,6 +57,9 @@ lessons:
         practice: "Read and sort twelve answers"
       - text: "Choose which kind of mistake to fix first, from how often it happens and how much harm it does."
         practice: "Read and sort twelve answers"
+    sources:
+      - fact: husain-shankar-error-analysis
+        for: "How many answers to read before asking an agent"
     minutes: 15
     objectives: [p5.errors]
   - slug: 04-a-20-case-eval-with-an-agent-grader
@@ -54,10 +67,17 @@ lessons:
     summary: "Mark 20 answers yourself, have an AI mark the same 20, and count how many of the bad ones it misses."
     goals:
       - text: "Measure how many bad answers an AI grader misses, by marking the same answers yourself."
-        practice: "Grade 20 answers, then check the grader"
+        practice: "Mark eight answers, then check the grader"
       - text: "Decide whether a grader's score is a good reason to trust it, and what to test next."
-        practice: "Would you trust these two graders?"
-    minutes: 25
+        practice: "Mark eight answers, then check the grader"
+    sources:
+      - fact: husain-shankar-check-the-grader
+        for: "Counting the failures a grader catches, and testing on unseen answers"
+      - fact: husain-shankar-100-labels
+        for: "How many marked answers you need to trust a grader"
+      - fact: anthropic-calibrate-graders
+        for: "Checking AI graders against people's marks"
+    minutes: 28
     objectives: [p5.eval]
     lab:
       id: p5-4
@@ -77,6 +97,15 @@ lessons:
         practice: "Make the heaviest account pay its way"
       - text: "Ask for the numbers that show which customers you lose money on, when all you have is an average."
         practice: "Try it on another feature"
+    sources:
+      - fact: model-apis-resend-conversation
+        for: "Why every follow-up sends the whole conversation again"
+      - fact: batch-and-cache-discounts
+        for: "How much prompt caching cuts the cost"
+      - fact: intercom-fin-outcome-price
+        for: "What a company charging for solved problems counts as solved"
+      - fact: claude-cache-read-price
+        for: "What saved text costs on Claude"
     minutes: 15
     objectives: [p5.cost]
   - slug: 06-when-its-wrong-and-launch-or-not
@@ -89,5 +118,14 @@ lessons:
         practice: "Decide what it does when it can't answer"
       - text: "Write down, before launch, what would make you switch it off and who does it."
         practice: "Agree what would make you switch it off"
+    sources:
+      - fact: torres-tested-own-transcripts
+        for: "Why real customers test a feature better than your team does"
+      - fact: openai-guessing-rewarded
+        for: "Why an honest \"I don't know\" should count as a pass"
+      - fact: eu-article-50-transparency
+        for: "The EU rules on AI disclosure and marking"
+      - fact: anthropic-user-feedback-sparse
+        for: "Why few complaints doesn't mean all is well"
     minutes: 15
     objectives: [p5.launch]

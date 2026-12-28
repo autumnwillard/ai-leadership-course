@@ -44,6 +44,8 @@ const LessonMeta = z.object({
   objectives: z.array(z.string()).default([]),
   /** What the learner can do afterwards. Shown at the top of the lesson and again at the end. */
   goals: z.array(LessonGoal).max(3).default([]),
+  /** Fact ids from facts.yaml, and what each one backs up. Listed at the end of the lesson. */
+  sources: z.array(z.object({ fact: z.string(), for: z.string() })).default([]),
   lab: LabMeta.optional(),
 });
 

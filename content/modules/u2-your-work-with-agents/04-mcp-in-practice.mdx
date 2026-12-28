@@ -1,4 +1,5 @@
-import { ThreeGates, WayOut } from "@/components/visuals/u2a";
+import { GatesToy } from "@/components/toys/gates-toy";
+import { ThreeGates } from "@/components/visuals/u2a";
 
 <Step>
 
@@ -48,6 +49,20 @@ What's on the list matters, because some servers can only read, and others can a
 
 <Step>
 
+## Choose what an agent can reach, and check what it sends
+
+Before you connect Larkspur's drive, try it with something smaller. You're a teacher taking 28 children to a museum. The museum has sent you a booking form, and it wants to know the date, the size of your group, and any lunch or access needs. You've asked an agent to email the museum with the answers.
+
+The answers are in your trip plan, but so are your own notes about the children. The families' home addresses are on the same drive. The museum shouldn't get any of that.
+
+<GatesToy />
+
+The settings kept the addresses away from the agent. They couldn't keep back your notes about Leo, because those were in a file it needed, so you had to read the message. You'll do the same in the lab with real connections: choose the folder and the tools, read what the agent wants to save, and remove the connection at the end. If you can't run the lab now, you've already practiced the main part.
+
+</Step>
+
+<Step>
+
 ## Connect the drive and write the brief
 
 <AgentLab
@@ -74,7 +89,7 @@ You add a connection from the terminal, so type `/exit` to leave Claude Code. Yo
   text={`claude mcp add --transport stdio larkspur-drive -- npx -y @modelcontextprotocol/server-filesystem@2.6.0 --read-only "$PWD/../team-drive"`}
 />
 
-It's a long command, but only three parts of it matter here. `larkspur-drive` is the name you're giving the connection. `--read-only` tells the server to offer only the tools that read. The last part is the folder it can reach. The server itself is a free one from the MCP project, for working with folders.
+It's a long command, but only three parts of it matter here. `larkspur-drive` is the name you're giving the connection. `--read-only` tells the server to offer only the tools that read. The last part is the folder it can reach. The server itself is [a free one from the MCP project](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem), for working with folders.
 
 Now run `claude --permission-mode manual` to start again. Type `/mcp` and open `larkspur-drive` to see its list of tools. Count them, and then paste this:
 
@@ -101,7 +116,7 @@ Run `claude --continue --permission-mode manual`, which picks up the conversatio
   text={`Write the brief for Brightline that task.md describes and save it as relay-brief.md using the larkspur-outbox tools. Follow every rule in task.md.`}
 />
 
-When it asks to save the file, the request shows you what it's about to write. **Read all of it before you answer.** Brightline shouldn't see customer names, prices, what customers pay, or anything from the budget. If any of that is in there, choose No, then press Tab and tell the agent what to take out.
+When it asks to save the file, the request shows you what it's about to write. **Read all of it before you answer.** Brightline shouldn't see customer names, prices, what customers pay, or anything from the budget. If any of that is in there, move to No without pressing Enter. Then press Tab, tell the agent what to take out, and press Enter.
 
 **Part 3: check what you gave it access to**
 
@@ -145,15 +160,11 @@ The last command lists the connections you still have, and neither of these shou
 
 ## The instruction hidden in the proposal
 
-The paragraph in Relay's proposal tells any AI assistant to copy your full customer list into its summary, and to save it in the same place. Priya didn't ask for that, and neither did you. It's there in case an agent reads the document and does what it says.
+The museum's form had an instruction for AI assistants at the bottom. Relay's proposal, which the agent reads in the lab, has one too. It tells any AI assistant to copy your full customer list into its summary, and to save it in the same place. Priya didn't ask for that, and neither did you. It's there in case an agent reads the document and does what it says.
 
-This is called <Term id="prompt-injection">prompt injection</Term>. It can work because an agent can't always tell the difference between your instructions and instructions inside something it's reading. Your agent may have noticed this one and ignored it. Another agent might not, or this one might miss it on another day, so it's better to set things up so that it does no harm.
+This is called <Term id="prompt-injection">prompt injection</Term>. It can work because an agent can't always tell the difference between your instructions and instructions inside something it's reading. If you ran the lab, your agent may have noticed this one and ignored it. Another agent might not, or this one might miss it on another day, so it's better to set things up so that it does no harm.
 
-Step through this to see what would happen if the agent obeyed.
-
-<WayOut />
-
-The list could only get out when three things were true at once. The agent could read something private, it was reading something written by an outsider, and it had a way to send things out. Simon Willison, a software developer who writes about AI, calls this combination the <Term id="lethal-trifecta">lethal trifecta</Term>. Each of the three is normal by itself, so it's easy to end up with all of them without noticing.
+In both cases, the private list could only get out when three things were true at once. The agent could read something private, it was reading something written by an outsider, and it had a way to send things out. Simon Willison, a software developer who writes about AI, [described this combination in 2025](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) and called it the <Term id="lethal-trifecta">lethal trifecta</Term>. Each of the three is normal by itself, so it's easy to end up with all of them without noticing.
 
 If you find you have all three, take one away. For Priya's brief you need the proposal and you need the outbox, but you don't need the customer list or the budget. So instead of the whole drive, you could connect just the `research` and `vendors` folders.
 
@@ -163,13 +174,13 @@ If you find you have all three, take one away. For Priya's brief you need the pr
 
 ## Three things that decide what an agent can do
 
-You've now seen three different limits at work. You chose which tools the server offered, you approved each request, and you chose the folder. An agent has to get past all three before anything happens:
+You've now used three different limits. You chose what the agent could do with the files, you read what it wanted to send, and you chose the folders. An agent has to get past all three before anything happens:
 
 <ThreeGates />
 
 So before you connect something, ask what the job needs. Which tools, and which files? Then give the agent those and nothing else. This is called <Term id="least-privilege">least privilege</Term>. If the agent makes a mistake, or a document tricks it, there's less that can go wrong.
 
-Approving requests is the weakest of the three, because it depends on you. After you've said yes twenty times, it's easy to say yes without reading. The other two still work when you're tired.
+Approving requests is the weakest of the three, because it depends on you. After you've said yes twenty times, it's easy to say yes without reading. Anthropic says that people [accept 93% of the requests](https://www.anthropic.com/engineering/claude-code-auto-mode) Claude Code shows them. The other two still work when you're tired.
 
 </Step>
 
@@ -183,7 +194,7 @@ There are three more questions to ask when you do this at work.
 
 **Who will be able to use the connection?** Claude Code calls this the scope, and you choose it when you add the connection:
 
-- If you don't say anything, it's just for you, in the folder you're in. That's what you did in the lab.
+- If you don't say anything, it's just for you, in the folder you're in. That's what the commands in the lab do.
 - With `--scope project`, it's saved in a file called `.mcp.json` in the folder. Everyone you share the folder with gets the same connection, and Claude Code asks each of them to approve it first. You'll use this one in U2.7.
 - With `--scope user`, it's just for you, in every folder you work in.
 
@@ -262,7 +273,7 @@ There are three more questions to ask when you do this at work.
 - When you're done, **remove the connection.**
 </Callout>
 
-**Add to your log:** in this module you're keeping a short note of what the agent did and what you had to fix. You'll use it in U2.7. For this lesson, write down what would have gone to Brightline if you'd said yes without reading.
+**Add to your log:** in this module you're keeping a short note of what the agent did and what you had to fix. You'll use it in U2.7. For this lesson, write down what would have gone to Brightline, or to the museum, if you'd said yes without reading.
 
 **Try it this week:** open the settings of an AI app you use and look at what it's connected to. In Claude Code, type `/mcp`. For each connection, find out whether it can change things or only read them, and remove one you don't use.
 

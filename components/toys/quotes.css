@@ -1,0 +1,68 @@
+/* "Check five quotes" (U2.1): a summary on top, three closed interviews below. Lines light up when a search finds them. HUD tokens only. */
+.quotes-paper { padding: 0.875rem 1rem 1rem; border: 1px solid var(--violet); background: var(--void); box-shadow: inset 0 0 22px -10px var(--violet); }
+.quotes-paper small, .quotes-files small, .quotes-marks small { font-size: 0.875rem; font-weight: 400; }
+.quotes-claim { font-weight: 700; font-size: 1.125rem; line-height: 1.4; }
+.quotes-claim small { display: block; color: var(--violet); }
+.quotes-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.375rem; margin-top: 0.75rem; }
+.quotes-tabs button { display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; min-height: 2.75rem; border: 1px solid var(--c, var(--flt)); color: var(--c, var(--dim)); cursor: pointer; }
+.quotes-tabs button:hover { background: var(--sel-fill); }
+.quotes-tabs [aria-current] { background: var(--sel-fill); box-shadow: 0 0 0 2px var(--void), 0 0 0 3px var(--cyan); }
+.quotes-paper [data-mark="exact"], .quotes-marks [data-mark="exact"] { --c: var(--teal); }
+.quotes-paper [data-mark="changed"], .quotes-marks [data-mark="changed"] { --c: var(--amber); }
+.quotes-paper [data-mark="missing"], .quotes-marks [data-mark="missing"] { --c: var(--red); }
+.toy .quotes-h { margin-top: 0.875rem; font-size: 0.9375rem; font-weight: 400; color: var(--dim); scroll-margin-top: 7rem; }
+.quotes-h:focus { outline: none; }
+.quotes-paper blockquote { margin-top: 0.125rem; font-size: 1.1875rem; line-height: 1.45; }
+.quotes-paper blockquote.is-bad { padding-left: 0.75rem; border-left: 3px solid var(--amber); }
+.quotes-paper cite { font-style: normal; font-size: 0.9375rem; color: var(--dim); white-space: nowrap; }
+.quotes-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.quotes-chips button { min-height: 2.75rem; padding: 0.375rem 0.875rem; border: 1px solid var(--edge); border-radius: 1.375rem; color: var(--cyan); cursor: pointer; }
+.quotes-chips button:hover { background: var(--sel-fill); }
+.quotes-chips [aria-pressed="true"] { border-color: var(--cyan); background: var(--cyan); color: var(--on-cyan); font-weight: 700; }
+
+.quotes-search { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.375rem 0.5rem; margin-top: 1rem; }
+.quotes-search label { grid-column: 1 / -1; font-weight: 700; }
+.quotes-search input { min-width: 0; min-height: 2.75rem; padding: 0 0.75rem; border: 1px solid var(--edge); background: var(--void); color: var(--ink); font-size: 1rem; }
+.quotes-search .btn { min-height: 2.75rem; }
+.quotes-say { min-height: 1.5rem; margin-top: 0.5rem; }
+.quotes-end { display: grid; gap: 0.5rem; margin-top: 0.875rem; padding: 0.75rem 1rem; border: 1px solid var(--teal); }
+.quotes-end.is-bad { border-color: var(--amber); }
+
+.quotes-files { display: grid; gap: 0.5rem; margin-top: 0.625rem; }
+.quotes-files > li { min-width: 0; padding: 0.625rem 0.75rem 0.75rem; border: 1px solid var(--line); background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 16px, var(--void); }
+.quotes-files > .is-hit { border-color: var(--azure); }
+.quotes-files h5 { display: flex; align-items: center; gap: 0.375rem; font-weight: 700; --t: var(--azure); --tg: transparent; }
+.quotes-files h5 svg.hz-i { width: 1.375rem; height: 1.375rem; stroke-width: 3; }
+.quotes-files h5 small { margin-left: auto; color: var(--dim); }
+.quotes-bars { display: grid; gap: 0.3125rem; margin-top: 0.5625rem; }
+.quotes-bars i { height: 0.25rem; background: var(--line); }
+.quotes-bars i:first-child { height: 0.125rem; }
+.quotes-bars.is-lit i { background: var(--cyan); }
+.quotes-pair { margin-top: 0.5rem; padding-left: 0.625rem; border-left: 2px solid var(--cyan); font-size: 0.9375rem; line-height: 1.45; animation: quotes-in var(--dur-slow) var(--ease-hud); }
+.quotes-pair .is-q { color: var(--dim); }
+.quotes-pair mark { padding: 0 0.125rem; background: var(--cyan); color: var(--on-cyan); font-weight: 700; box-shadow: 0 0 12px -2px var(--cyan); }
+@keyframes quotes-in { from { opacity: 0; transform: translateY(4px); } }
+
+.quotes-marks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.875rem; }
+.quotes-marks button { display: grid; align-content: center; min-height: 3rem; padding: 0.5rem 0.75rem; border: 1px solid var(--c); text-align: left; color: var(--c); cursor: pointer; }
+.quotes-marks button:hover { background: var(--sel-fill); }
+.quotes-marks small { line-height: 1.35; color: var(--ink); }
+.quotes-marks [aria-pressed="true"], .quotes-marks [aria-pressed="true"]:hover { background: var(--c); color: var(--on-cyan); }
+.quotes-marks [aria-pressed="true"] small { color: var(--on-cyan); }
+
+.quotes-final { display: grid; gap: 0.75rem; margin-top: 0.5rem; }
+.quotes-final li { padding-left: 0.75rem; border-left: 3px solid var(--c); }
+.quotes-final small { color: var(--c); }
+.quotes-final s { color: var(--dim); }
+
+@media (min-width: 40rem) {
+  .quotes-files { grid-template-columns: repeat(3, minmax(0, 1fr)); min-height: 13rem; }
+  .quotes-bars { gap: 0.4375rem; margin-top: 0.875rem; }
+}
+@media (max-width: 39.99rem) {
+  .quotes-chips button { padding-inline: 0.6875rem; font-size: 0.9375rem; }
+  /* Matches first, and interviews without one shrink to their name, so the marks stay close. */
+  .quotes-files .is-hit { order: -1; }
+  .quotes-files:has(.is-hit) > li:not(.is-hit) .quotes-bars { display: none; }
+  .quotes-marks { grid-template-columns: 1fr; }
+}

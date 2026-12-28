@@ -1,3 +1,4 @@
+import { PlanToy } from "@/components/toys/plan-toy";
 import { CatchItEarly, RewindReach } from "@/components/visuals/u1";
 
 <Step>
@@ -37,7 +38,7 @@ This picture shows the same mistake with and without a plan.
 
 <CatchItEarly />
 
-Claude Code has a setting for working this way, called <Term id="plan-mode">plan mode</Term>. The agent reads your files and writes a plan, and it can't use its editing tools on your files until you approve. It can still run commands in your terminal while it's planning, and a command can change a file. So plan mode makes surprises less likely, but it doesn't rule them out.
+Claude Code has a setting for working this way, called <Term id="plan-mode">plan mode</Term>. The agent reads your files and writes a plan, and [its editing tools are usually blocked](https://code.claude.com/docs/en/permission-modes#analyze-before-you-edit-with-plan-mode) until you approve. It can still run commands in your terminal while it's planning, and a command can change a file. So plan mode makes surprises less likely, but it doesn't rule them out.
 
 To start in plan mode, run `claude --permission-mode plan`. If you already have a session open, you can usually press `Shift+Tab` until the status bar at the bottom says plan mode, or start your message with `/plan`. Look at the status bar either way. In a wide, fullscreen terminal, `/plan` can open the plan in a sidebar without switching modes, and then the agent is still able to edit while it plans.
 
@@ -56,6 +57,20 @@ If a plan for a job like this has no assumptions or questions in it, ask for the
 ### When it's worth it
 
 Ask for a plan when the work touches several files, when your request could be read in more than one way, when customers will see the result, or when a mistake would be hard to undo. The Outlook job is all four. If you can describe the whole change in one sentence, like fixing a typo or renaming a file, you can skip the plan.
+
+</Step>
+
+<Step>
+
+## Correct a plan before it's used
+
+Here's a plan to practice on. You run a small swim school, where 12 children each have one lesson a week at 4 pm. Next week your pool closes for repairs, so some lessons have to move to another pool. You've asked an agent to text every family about it, and you gave it the list of children and their lesson days.
+
+The agent has sent you its plan. It hasn't seen your notes, so it filled some gaps with guesses. If a guess is wrong, the mistake goes into every text it affects, and children turn up at the wrong pool or the wrong time.
+
+<PlanToy />
+
+In the lab, you'll do the same with a real agent, where nobody has told you how many lines are wrong. If you can't run the lab now, you've already practiced the main part. Read through its list of things to look for, then carry on.
 
 </Step>
 
@@ -132,7 +147,7 @@ Here's where the seven customers should have ended up:
 - **Northwind Dental** has the fix too, but Priya calls before you send anything.
 - **Brightpath Clinics and Meridian Realty** hear that their fix isn't ready, that they should keep reconnecting every week, and that you'll be in touch. You don't give them a date.
 
-If your agent's first plan didn't say that, you could correct it with one message. Without the plan, you'd have been looking for the same mistake in the emails, the article, the support answers and the follow-up list.
+If the agent's first plan doesn't say that, you can correct it with one message.
 
 </Step>
 
@@ -140,11 +155,11 @@ If your agent's first plan didn't say that, you could correct it with one messag
 
 ## Check as you go, and undo what you don't like
 
-You used two different things in the lab, and both are often called checkpoints.
+The lab uses two different things that are both often called checkpoints.
 
-The first was asking the agent to **stop after each step**. That gave you one document to read at a time. If there's a mistake in the emails, you can correct it before the agent repeats it in the help article.
+The first is asking the agent to **stop after each step**. That gives you one document to read at a time. If there's a mistake in the emails, you can correct it before the agent repeats it in the help article.
 
-The second was **rewinding**. Claude Code saves a <Term id="checkpoint">checkpoint</Term> by itself each time you send a message, so you can go back to that point later. When you do, you choose what to restore:
+The second is **rewinding**. Claude Code saves a <Term id="checkpoint">checkpoint</Term> [by itself when you send a message](https://code.claude.com/docs/en/checkpointing), so you can go back to that point later. (A message you send while it's still working may not get its own.) When you do, you choose what to restore:
 
 - **Code and conversation** puts the files back and removes the messages since then. Use it when you want to try that step again from the beginning.
 - **Conversation only** removes the messages but keeps the files as they are now.
@@ -154,10 +169,10 @@ This makes it easier to try something you're not sure about, because you can go 
 
 <RewindReach />
 
-A <Term id="subagent">subagent</Term> is a second agent that the first one starts to do part of the job. Git is a tool that saves versions of your files when you ask it to, and engineering teams already use it for their code. If you don't use git, make a copy of anything important before the agent starts.
+A <Term id="subagent">subagent</Term> is a second agent that the first one starts to do part of the job. Git is a tool that saves versions of your files when you ask it to, and engineering teams already use it for their code. If you don't use git, make a copy of anything important before the agent starts. Do the same before you rewind if you've changed a file yourself, because [rewinding can wipe out your changes](https://code.claude.com/docs/en/checkpointing#external-changes-can-be-lost) to a file the agent has also edited.
 
 <Callout title="Not everyone plans this way" kind="note">
-Lauren Tan, who runs large numbers of coding agents, said on a [November 2026 podcast](https://www.teahose.com/podcast/Lightcone/From%20Software%20Factories%20to%20Everything%20Factories) that they don't find plan mode useful. They also rely on a lot of automated checks to find mistakes. If you don't have checks like that, reading the plan is a quick way to find some of them yourself.
+Lauren Tan, an engineer who runs many coding agents at once, said on the [Lightcone podcast in November 2026](https://www.teahose.com/podcast/Lightcone/From%20Software%20Factories%20to%20Everything%20Factories) that they don't find plan mode useful. They also rely on a lot of automated checks to find mistakes. If you don't have checks like that, reading the plan is a quick way to find some of them yourself.
 </Callout>
 
 </Step>
@@ -216,9 +231,9 @@ Lauren Tan, who runs large numbers of coding agents, said on a [November 2026 po
   ]}
   answer={1}
   why={{
-    0: "Every message does create a checkpoint, but it only covers edits the agent made with its own editing tools. The script made these changes.",
+    0: "Messages do create checkpoints, but a checkpoint only covers edits the agent made with its own editing tools. The script made these changes.",
     2: "Rewinding takes you back to the point you chose, and you carry on from there.",
-    3: "You can rewind in any mode. In the lab, you did it after you'd approved the plan.",
+    3: "You can rewind in any mode. In the lab, you do it after you've approved the plan.",
   }}
   explain="Rewind can undo the agent's own edits, but it doesn't track changes that a script made. That's why you'd want those 30 files saved in git, or copied somewhere, before the script runs."
 />
@@ -231,7 +246,7 @@ Lauren Tan, who runs large numbers of coding agents, said on a [November 2026 po
 - When a job has several parts or customers will see it, **ask for a plan before the agent changes anything**.
 - Read the plan for **what the agent is assuming**, and correct that before you approve.
 - Ask it to **stop after each step**, so you can find a mistake before it's repeated.
-- **Rewind** undoes the agent's own edits. Keep important files in git, or keep a copy, for everything else.
+- **Rewind** undoes the agent's own edits, but it can miss other changes or undo yours. Keep important files in git, or keep a copy.
 </Callout>
 
 **Try it this week:** the next time you give an agent a job with several parts, ask for a plan first. Write down each assumption you had to correct. Those are things to put in your instructions next time.

@@ -1,3 +1,4 @@
+import { TesterToy } from "@/components/toys/tester-toy";
 import { DayLine, TestScale } from "@/components/visuals/p34";
 
 <Step>
@@ -42,8 +43,19 @@ A few things keep this quick:
 
 - **Plan to throw it away.** It's one file with made-up data, so nobody has to look after it.
 - **Pretend wherever you can.** The page can act as if the office got the request, without sending anything. Just keep a list of what's pretend.
-- **Leave out anything that doesn't help answer the question.** An extra button gives your tester something else to talk about.
 - **Make the rules yourself.** The agent may want a rule you haven't decided, such as a fee for late changes. Tell it to ask you, so that a made-up rule doesn't end up on the page.
+
+</Step>
+
+<Step>
+
+## Cut a page down and test it on one person
+
+An agent will often add things you didn't ask for, and each one gives your tester something else to look at. What you say to them matters as well. Here's a page from a different business, so you can see what both of those do to a test before you run your own.
+
+<TesterToy />
+
+In the lab you'll do the same with the appointment page, and this time the agent and the colleague are real. If you can't run the lab now, you've already practiced the main part, so you can skip to "What one test can tell you".
 
 </Step>
 
@@ -86,7 +98,7 @@ Open the page by double-clicking the file. You can also type `! open prototype.h
 
 Ask the agent for one round of fixes at most. Once both cases work and the two final screens say what you want to test, **stop**. Changing the spacing or the colors won't help you answer the question.
 
-**Now test it on a colleague.** This takes about five minutes. Reload the page so your own changes are gone, and tell them: "This is a rough draft, and I'm testing it, not you. You're Rosa, a physio patient. It's Tuesday, November 17, at 2 pm. Please think out loud." Then give them these three tasks, one after another, and don't help:
+**Now test it on a colleague.** This takes about five minutes. Reload the page so your own changes are gone, and tell them: "This is a rough draft, and I'm testing it, not you. You're Rosa, a physio patient. It's Tuesday, November 17, at 2 pm. Please think out loud." Then give them these three tasks, one after another, and don't help. (This is called a [thinking-aloud test](https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/), and the hard part is staying quiet.)
 
 1. "You can't make your knee assessment tomorrow morning. Move it." When they've finished, ask: "What time is Harbor Physio expecting you for it now?" It should be the **original** time, 11:30 tomorrow, because the office hasn't approved the change.
 2. "You can't make your massage tomorrow at 4 either. Move it." Ask the same question. This time it should be the **new** time they picked.
@@ -119,11 +131,11 @@ Write down exactly what they say. Then make a new file in the lab folder called 
 
 ## What one test can tell you
 
-Your colleague isn't a typical client. They're used to software like yours, they were paying attention, and they probably wanted you to do well. A real client might be on their phone in a parking lot. So the two possible results don't tell you equally much:
+A colleague isn't a typical client, and neither is a neighbor. They're paying attention, and they probably want you to do well. A real client might be on their phone in a parking lot. So the two possible results don't tell you equally much:
 
 <TestScale />
 
-There are also things this test can't tell you however it goes. You don't know whether clients want to change their own appointments, whether the office will answer requests in time, or whether the change will reach the clinic's calendar. Write those under "What it did not", so that Marcus doesn't read your notes and think you've checked them.
+There are also things a test like this can't tell you however it goes. With the appointment page, you still don't know whether clients want to change their own appointments, whether the office will answer requests in time, or whether the change will reach the clinic's calendar. Write those under "What it did not", so that Marcus doesn't read your notes and think you've checked them.
 
 </Step>
 

@@ -21,6 +21,13 @@ lessons:
         practice: "Pick the quickest way to find out"
       - text: "Choose which part of a prototype to make realistic and leave the rest plain."
         practice: "Make only the important part realistic"
+    sources:
+      - fact: posthog-fake-door
+        for: "What a fake door is, and why to be honest"
+      - fact: xp-spike
+        for: "What a spike is, and why you throw it away"
+      - fact: nng-polish-looks-finished
+        for: "Why a polished prototype gets mistaken for a finished one"
     minutes: 15
     objectives: [p3.choose]
   - slug: 02-build-one
@@ -28,10 +35,13 @@ lessons:
     summary: "Have an agent build a rough page that tests one question, try it on somebody, and write down what you learned."
     goals:
       - text: "Get an agent to build a rough page that tests one question, and remove what you didn't ask for."
-        practice: "Build it and test it"
+        practice: "Cut a page down and test it on one person"
       - text: "Write down what a short test showed, and what it didn't."
-        practice: "Build it and test it"
-    minutes: 25
+        practice: "Cut a page down and test it on one person"
+    sources:
+      - fact: nng-thinking-aloud
+        for: "Asking people to think out loud while you stay quiet"
+    minutes: 28
     objectives: [p3.build]
     lab:
       id: p3-2

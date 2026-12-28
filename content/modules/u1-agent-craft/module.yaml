@@ -2,7 +2,7 @@ id: u1-agent-craft
 code: U1
 title: "Agent craft"
 block: use
-hours: 2.0
+hours: 2.25
 summary: "How to give an agent a job, step in when it goes wrong, and check what it gives you back. You try each part yourself in a lab."
 objectives:
   - id: u1.loop
@@ -22,12 +22,19 @@ lessons:
   - slug: 01-the-agent-loop-felt
     title: "Watch an agent work"
     summary: "Give an agent a small job, watch what it does, and find out why it does it differently the second time."
-    minutes: 20
+    minutes: 23
     goals:
       - text: "Look back at the steps an agent took, and tell whether it opened the files it needed."
-        practice: "Try it"
-      - text: "Find the places where an agent had to guess, by giving it the same job twice."
-        practice: "Try it"
+        practice: "Find what the agent guessed"
+      - text: "Find what an agent guessed, and send it back to the file that has the answer."
+        practice: "Find what the agent guessed"
+    sources:
+      - fact: agentic-loop-and-harness
+        for: "The agent loop, the harness and what's in the context window"
+      - fact: claude-md-loads-every-session
+        for: "Claude Code reads CLAUDE.md at the start of every session"
+      - fact: llm-output-varies
+        for: "The same instructions can give a different result"
     objectives: [u1.loop]
     lab:
       id: u1-1
@@ -39,14 +46,19 @@ lessons:
   - slug: 02-goal-a-way-to-check-it
     title: "Tell an agent what you want, and how to check it"
     summary: "Ask an agent the same question with one sentence and then with clear instructions, and see which one gets the number right."
-    minutes: 25
+    minutes: 28
     goals:
       - text: "Write a request that tells an agent what to count and how to check its answer."
-        practice: "Try it both ways"
+        practice: "Write a request that gets the right number"
       - text: "Catch a misunderstanding early, by having the agent repeat your request back before it starts."
         practice: "Try it both ways"
       - text: "Decide whether to trust a total by looking up a few of the items behind it."
-        practice: "Try it both ways"
+        practice: "Write a request that gets the right number"
+    sources:
+      - fact: give-claude-a-check
+        for: "An agent with a check can fix its own mistakes"
+      - fact: claude-interviews-you
+        for: "Asking the agent to interview you, then starting a new session"
     objectives: [u1.brief]
     lab:
       id: u1-2
@@ -64,6 +76,19 @@ lessons:
         practice: "Stop repeating yourself"
       - text: "Write down the rules you keep repeating, so that an agent follows them the next time without being told."
         practice: "Try it with a real agent"
+    sources:
+      - fact: claude-brilliant-new-employee
+        for: "Comparing the agent to a brilliant new hire"
+      - fact: claude-md-loads-every-session
+        for: "Where CLAUDE.md files go, and who gets them"
+      - fact: claude-code-which-feature
+        for: "When to use CLAUDE.md, a skill or a hook"
+      - fact: claude-md-under-200-lines
+        for: "Keeping the file under 200 lines"
+      - fact: claude-md-is-context-not-enforcement
+        for: "Rules in CLAUDE.md can be missed, and hooks can block"
+      - fact: instructions-vs-enforcement
+        for: "Rules can be missed, and repeated jobs belong in a skill"
     objectives: [u1.context]
     lab:
       id: u1-3
@@ -75,14 +100,23 @@ lessons:
   - slug: 04-plan-first-then-execute
     title: "Check the plan before the work starts"
     summary: "Get a plan from an agent, correct what it got wrong, then let it work one step at a time and practice undoing a step."
-    minutes: 20
+    minutes: 23
     goals:
       - text: "Read an agent's plan and correct what it's assuming before it starts work."
-        practice: "Try it"
+        practice: "Correct a plan before it's used"
       - text: "Decide which jobs are worth asking for a plan first."
         practice: "Try it on other jobs"
       - text: "Undo something an agent did, and tell which changes won't come back that way."
         practice: "Try it"
+    sources:
+      - fact: plan-mode
+        for: "What plan mode holds back, and what it doesn't"
+      - fact: checkpoints-rewind
+        for: "How to rewind, and what you can restore"
+      - fact: checkpoints-limits
+        for: "What rewinding can't undo"
+      - fact: lauren-tan-plan-mode
+        for: "An engineer who doesn't use plan mode"
     objectives: [u1.plan]
     lab:
       id: u1-4
@@ -101,6 +135,15 @@ lessons:
         practice: "When \"all checks pass\" isn't good news"
       - text: "Spot when an agent is doing work you didn't ask for, cheating a check or repeating the same mistake."
         practice: "When \"all checks pass\" isn't good news"
+    sources:
+      - fact: metr-reward-hacking-2025
+        for: "Models tampering with the check that scores them"
+      - fact: impossiblebench-clear-instructions
+        for: "Clearer instructions reduce cheating but don't always stop it"
+      - fact: two-corrections-then-clear
+        for: "Starting over after two failed corrections"
+      - fact: checkpoints-limits
+        for: "What rewinding can't undo"
     objectives: [u1.recover]
     lab:
       id: u1-5
@@ -113,14 +156,19 @@ lessons:
   - slug: 06-review-output-fast
     title: "Check an agent's work in ten minutes"
     summary: "Compare what an agent says it did with what it changed, and learn which lines to read first when you're short of time."
-    minutes: 20
+    minutes: 23
     goals:
       - text: "Check what an agent says it did against what it really changed."
-        practice: "Try it"
+        practice: "Choose what to read in ten minutes"
       - text: "Choose which changes to read first when you only have ten minutes."
-        practice: "Try it on other work"
+        practice: "Choose what to read in ten minutes"
       - text: "Work out what a passing check didn't look at."
         practice: "Try it on other work"
+    sources:
+      - fact: ask-for-evidence
+        for: "Asking for the command and its output"
+      - fact: sycophancy-are-you-sure
+        for: "Why \"Are you sure?\" is a poor check"
     objectives: [u1.review]
     lab:
       id: u1-6

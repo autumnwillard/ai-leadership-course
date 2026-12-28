@@ -121,7 +121,7 @@ cards:
     lesson: 04-plan-first-then-execute
     objective: u1.plan
     prompt: "An engineer on your team lets an agent change project files for hours without saving a version in git, the tool the team uses to track changes. They say it's fine because Claude Code has a rewind command that undoes things. What could they lose?"
-    answer: "Rewind only brings back edits the agent made with its own file-editing tools. If the agent ran a command that changed files, or somebody changed them outside the session, rewind may not bring the old versions back. The same goes for most changes made by subagents. Save a version in git before anything you'd hate to lose."
+    answer: "Rewind only brings back edits the agent made with its own file-editing tools. If the agent ran a command that changed files, or somebody changed them outside the session, rewind may not bring the old versions back. The same goes for most changes made by subagents. And if they've changed one of the same files themselves, rewinding can undo their changes too. Save a version in git before anything you'd hate to lose."
     rubric:
       - "Knows that rewind covers the agent's own file edits."
       - "Names something it may miss, such as files changed by a command."

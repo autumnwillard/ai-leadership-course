@@ -1,4 +1,5 @@
-import { HiddenClash, YourTimeDoesnt } from "@/components/visuals/u3";
+import { LanesToy } from "@/components/toys/lanes-toy";
+import { YourTimeDoesnt } from "@/components/visuals/u3";
 
 <Step>
 
@@ -31,11 +32,31 @@ You could give the first job to an agent, wait, read the result, and then start 
 
 <Step>
 
+## Share out six jobs between two agents
+
+Before you start on the help articles, try this with something smaller. You're organizing a school fair, and six bits of paperwork are left. Two agents will do them, both working in the same folder on your laptop.
+
+It's 4 pm, and the print shop closes at 5. You want both agents finished by 4:50, so that you have ten minutes to read their work. After that, any mistake is on 300 posters.
+
+<LanesToy />
+
+Before you start two jobs together, ask three questions:
+
+- **Will they change the same file?** The raffle prizes and the parking directions both went on the web page.
+- **Does one job use something that the other is changing?** The map needed the new booth list.
+- **Do they both have to say the same thing somewhere?** The poster and the letter both gave the time the fair ends. Nothing warns you about this one, so you have to spot it yourself.
+
+If any answer is yes, do them one after the other, or give both to one agent as a single job. For the third one, you can also tell both agents the answer before they start.
+
+Next you'll do the same with real agents and the two help articles. If you can't run that lab, you've now practiced the main part of it.
+
+</Step>
+
+<Step>
+
 ## Give each agent its own copy of the folder
 
-Both articles are in the same folder. If two agents work in that folder at once, one can save over the other's changes, or read a file that the other has only half finished. The same thing happens when two people edit one document without telling each other.
-
-So you give each agent its own copy of the whole folder. When they're finished, you bring their changes back into the original, which we'll call the main copy.
+Both help articles are in the same folder too, so one agent could save over the other's changes, as you saw with the web page. To prevent that, you give each agent its own copy of the whole folder. When they're finished, you bring their changes back into the original, which we'll call the main copy.
 
 Engineers do this all the time, using a program called **git**. It keeps track of every change to the files in a folder. You'll see four of its words in this lesson:
 
@@ -48,7 +69,7 @@ You don't have to make the copies yourself. This command tells Claude Code to ma
 
 <Prompt label="Example" text={`claude --worktree reminders`} />
 
-The copy goes in `.claude/worktrees/reminders`, on a branch called `worktree-reminders`. Whatever the agent changes there, your main copy stays as it is until you merge.
+[The copy goes in `.claude/worktrees/reminders`](https://code.claude.com/docs/en/worktrees), on a branch called `worktree-reminders`. Whatever the agent changes there, your main copy stays as it is until you merge.
 
 This only works in a folder that git is already keeping track of, called a repository or "repo", with at least one commit in it. The lab has a script that sets that up for you.
 
@@ -123,7 +144,7 @@ Open `changelog.md` in any text editor. You'll see both new lines, with three ma
 **Read the two articles together.** Open `help/reminders.md` and `help/cancellations.md`. Imagine you're an office manager reading them next Wednesday, the day after the reminder time changes. How long before an appointment does the reminder go out? Write down the time when you've finished.
 
 <LookFor>
-- <Trap /> **Two answers to the same question.** The reminders article now says 48 hours. The cancellations article most likely says 24, because the second agent looked it up in its own copy, where the old time was still there. Git didn't warn you, because it only stops when two people change the same part of the same file.
+- <Trap /> **Two answers to the same question.** The reminders article now says 48 hours. The cancellations article most likely says 24, because the second agent looked it up in its own copy, where the old time was still there. Git didn't warn you, because it [only stops when two people change the same part of the same file](https://git-scm.com/docs/gitmergeconflicts).
 - **An article that avoids the number.** The second agent may have written "see the reminders article" instead. That's safer, but the agent still had no way of knowing that the time was about to change.
 - **What each agent said it checked.** If the second one told you "`reminders.md` says 24 hours", that was your chance to notice the problem before you merged.
 - **Where the time went.** Compare how long the agents took with how long you spent reading, merging and reading again.
@@ -135,21 +156,13 @@ Open `changelog.md` in any text editor. You'll see both new lines, with three ma
 
 <Step>
 
-## Choose jobs that can run at the same time
+## Decide which job goes first
 
-These looked like two separate jobs, because they were about different articles. But the cancellations article had to say when the reminder goes out, and the other agent was changing that at the time. Step through it here to see where it went wrong.
-
-<HiddenClash />
+The two jobs in the lab looked separate, because they were about different articles. But the cancellations article had to say when the reminder goes out, and the other agent was changing that from 24 hours to 48. The second agent had its own copy of the folder, so it could only see the old time. Then git combined the two articles without a warning, because they're separate files.
 
 You could have avoided this in two ways. You could finish the reminders article and merge it before starting the other one. Or you could tell both agents about the change to 48 hours when you give them their jobs.
 
-Before you start two jobs together, ask three questions:
-
-- **Will they change the same file?** They did here, in `changelog.md`. Git usually stops and tells you, so this one is easy to put right.
-- **Does one job use something that the other is changing?** That might be a number, a name or a decision. Nothing will warn you about this one, so you have to spot it yourself.
-- **Would I have to read both results to know that either is right?** If so, do them one after the other, or give them to one agent as a single job.
-
-Try it on next week's jobs.
+Now decide what to run first next week.
 
 <Check
   id="u3-2.check-order"
@@ -186,7 +199,7 @@ Running both at once saves some time, but the reading takes as long as before, a
 
 This happens to whole companies too. In [an early paper from December 2026](https://fion.ac/jellyfish.pdf) that hasn't been reviewed by other researchers yet, Chen and Stratton looked at several hundred companies before and after they started using AI agents. Each person proposed 35.7% more code changes, and the wait from asking for a review to having the change added got 56.1% longer.
 
-Now use the times you wrote down in the lab. Suppose you'd started a third agent on a third article at the same moment. Were you still reading when the first two had finished? Then the third article would only have waited in line behind them, and you'd have been tempted to rush all three.
+If you did the lab, look at the times you wrote down. Suppose you'd started a third agent on a third article at the same moment. Were you still reading when the first two had finished? Then the third article would only have waited in line behind them, and you'd have been tempted to rush all three.
 
 So start with two. Add a third when you've properly read everything the first two made and you're sitting there waiting. If you catch yourself skimming, run fewer.
 
@@ -231,7 +244,7 @@ You may have seen an agent start a helper of its own, to look something up for e
   why={{
     0: "Git doesn't understand what the text says. If the email has the old price and the price list has the new one, it won't notice.",
     2: "Each agent worked in its own copy, so it couldn't see what the others were writing.",
-    3: "You haven't read the three together yet. In the lab, that's how you found the two reminder times.",
+    3: "You haven't read the three together yet, and that's how you'd find a contradiction.",
   }}
   explain="Git compares lines of text. It can't tell you whether the email gives the same price as the price list. To find that out, read them side by side and look for the numbers, names and dates that appear in more than one."
 />

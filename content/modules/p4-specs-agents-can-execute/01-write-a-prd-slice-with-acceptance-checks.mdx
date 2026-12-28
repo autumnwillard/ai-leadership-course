@@ -45,7 +45,7 @@ Look at the third one. It tells the agent to stop people who keep moving an appo
 
 Now look at the first rule: "If they give at least a day's notice, let them move it." It sounds clear. But if an appointment is at 9:00 on Wednesday, can the client still move it at 5:00 on Tuesday afternoon? Tuesday is the day before, so you could say yes. It's also only 16 hours away, so you could say no.
 
-You can settle this by adding an example with the answer you want: "Appointment Wednesday 9:00, client asks Tuesday 17:00: the office has to approve." The agent can turn that example into a test and run it on what it built. Tests like this are called <Term id="acceptance-criteria">acceptance checks</Term>.
+You can settle this by adding an example with the answer you want: "Appointment Wednesday 9:00, client asks Tuesday 17:00: the office has to approve." The agent can turn that example into a test and run it on what it built. Tests like this are called <Term id="acceptance-criteria">acceptance checks</Term>, and writing rules this way is called [specification by example](https://martinfowler.com/bliki/SpecificationByExample.html).
 
 Each example only helps if a wrong version of the feature would fail it. Try it here. The agent could build the rule in three ways, and you want only one of them to pass.
 
@@ -123,7 +123,7 @@ Now ask the agent to turn your table into tests:
 
 Compare `cases.json` with your table. If the agent had to guess at a row, something is missing from it, so fix that row in `slice.md` and run Prompt 2 again.
 
-Then type `/clear`. That starts a fresh session, so the agent has only what you wrote down to work from. Ask it to build:
+Then type `/clear`. That starts a fresh session, so the agent can't rely on anything from your conversation. Ask it to build:
 
 <Prompt
   label="Prompt 3: build from your slice"
@@ -181,7 +181,7 @@ It's tempting to go straight to the code when something is wrong. Look at what y
   otherwise={{ title: "The agent didn't follow a clear rule", text: "Ask it to fix the code. Add an example if no test caught it.", icon: "agent", tone: "amber" }}
 />
 
-There's another reason to fix the rule instead of asking for one failing case to pass. An agent can sometimes make a test pass without solving the real problem, for example by adding code that only handles that one example. That's called <Term id="test-gaming">test-gaming</Term>. If you fix the rule and build again, the agent has the whole rule to work from.
+There's another reason to fix the rule instead of asking for one failing case to pass. An agent can sometimes [make a test pass without solving the real problem](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), for example by adding code that only handles that one example. That's called <Term id="test-gaming">test-gaming</Term>. If you fix the rule and build again, the agent has the whole rule to work from.
 
 </Step>
 

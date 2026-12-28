@@ -1,3 +1,4 @@
+import { QuotesToy } from "@/components/toys/quotes-toy";
 import { MentionsToAccounts, QuoteTrace } from "@/components/visuals/u2a";
 
 <Step>
@@ -34,13 +35,25 @@ If a quote is wrong, the leadership team could choose to build something because
 
 Reading a lot of feedback and pulling out what it has in common is called synthesis, and it's a good job to give an agent. It can read every ticket, group the similar complaints and suggest quotes much faster than you could.
 
-But an agent doesn't always copy a quote from the file. It can also write one, the same way it writes any other sentence, and it may come out a little different from what the customer said. Sometimes the customer never said anything like it. That's called a <Term id="hallucination">hallucination</Term>, and it reads just as confidently as a real quote.
+But an agent doesn't always copy a quote from the file. It can also write one, the same way it writes any other sentence, and it may come out a little different from what the customer said. Sometimes the customer never said anything like it. That's called a <Term id="hallucination">hallucination</Term>, and it reads just as confidently as a real quote. When Teresa Torres, who teaches product teams to interview customers, had ChatGPT summarize some interviews, [about 30% of the quotes](https://www.producttalk.org/customer-interview-analysis-ai/) were wrong or weren't in the interviews at all.
 
 Here are five quotes from a summary, each labeled with what happened to it. Follow the lines to see where the words came from.
 
 <QuoteTrace />
 
 The one with the wrong speaker is easy to miss, because those words really are in the interview notes. But the interviewer said them, and the summary puts the customer's name underneath.
+
+</Step>
+
+<Step>
+
+## Check five quotes yourself
+
+Here's a smaller summary to practice on. The interviews below are closed, the way long files usually are: a gray bar is a line you haven't seen, and a search opens the lines that match. If a whole quote isn't found, search for two or three words from it.
+
+<QuotesToy />
+
+That's the main skill in this lesson, so you've practiced it even if you can't run the lab now. In the lab you do the same with Larkspur's feedback, where there's too much to read and a script does the searching.
 
 </Step>
 
@@ -116,7 +129,7 @@ Last, ask what the feedback leaves out, so that you can tell Priya what it can't
 
 The draft put the AI assistant first because it had the most mentions. But a mention is just one time that something came up. A customer who sends in four tickets about a problem gives you four mentions, and it's still one customer.
 
-Try counting one yourself. This is everything in the lab folder about moved appointments still showing at the old time in Outlook, the calendar many customers use:
+Try counting one yourself. This is everything in Larkspur's feedback about moved appointments still showing at the old time in Outlook, the calendar many customers use:
 
 - T-4641, a ticket from Northwind Dental
 - T-4660, a ticket from Brightpath Clinics
@@ -199,7 +212,7 @@ Now you can answer Priya's question. You could send something like this:
 
 > "Please don't use the quotes in Theo's draft yet. Four of the seven aren't the customer's own words. The biggest problem is that clients can't move their own appointments: six customers told us about it. One customer, Meridian Realty, asked for an AI assistant. None of the three people we interviewed did, and Elise at Cobalt Legal said she doesn't need a chatbot."
 
-Tell her what the feedback can't show, too. It comes from 13 customers who sent in a ticket, answered the survey or agreed to an interview. You don't know if everyone else has the same problems, or how much it would be worth to fix them. An agent won't always point that out, so ask it what's missing, as you did in the lab.
+Tell her what the feedback can't show, too. It comes from 13 customers who sent in a ticket, answered the survey or agreed to an interview. You don't know if everyone else has the same problems, or how much it would be worth to fix them. An agent won't always point that out, so ask it what's missing.
 
 Here are two more summaries to try this on.
 
@@ -252,7 +265,7 @@ Here are two more summaries to try this on.
 - Say **what the feedback can't tell you**, and who you haven't heard from.
 </Callout>
 
-**Start a log.** Open a note called "What AI did / what I fixed", and add one line for each job you give an agent in this module. Your first line can be what you caught in Theo's draft. In U2.7 you'll use the log to set up an agent for your own work.
+**Start a log.** Open a note called "What AI did / what I fixed", and add one line for each job you give an agent in this module. Your first line can be what you caught in one of the summaries here. In U2.7 you'll use the log to set up an agent for your own work.
 
 **Try it this week:** give an agent some real feedback, like survey comments or notes from customer calls, if your company allows it. Ask for word-for-word quotes and where each one came from. Then look up three of them yourself.
 

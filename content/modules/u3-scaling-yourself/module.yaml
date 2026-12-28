@@ -2,7 +2,7 @@ id: u3-scaling-yourself
 code: U3
 title: "Scaling yourself"
 block: use
-hours: 1.75
+hours: 2
 summary: "Give agents more to do as they earn it: run two at once, stop them from breaking the rules that matter most, and leave one working while you're away."
 artifact: "the folder you set up in U2, plus one automatic check and one set of instructions for a job you'd leave running"
 objectives:
@@ -26,6 +26,9 @@ lessons:
         practice: "How closely should you check?"
       - text: "Decide from an agent's past work whether you can check it less, and say when you'd check it more again."
         practice: "What to tell Jordan"
+    sources:
+      - fact: claude-code-autonomy-by-experience
+        for: "People giving agents more room as they gain experience"
     minutes: 15
     objectives: [u3.ladder]
   - slug: 02-two-agents-at-once
@@ -33,12 +36,19 @@ lessons:
     summary: "Give two agents a job each, put their work together, and find out how much you can keep up with."
     goals:
       - text: "Pick two jobs that two agents can safely do at the same time, and spot a pair that has to go in order."
-        practice: "Choose jobs that can run at the same time"
+        practice: "Share out six jobs between two agents"
       - text: "Read two finished pieces of work side by side and find where they contradict each other."
-        practice: "Run both and check their work"
+        practice: "Share out six jobs between two agents"
       - text: "Decide how many agents to run, using how long you take to check their work."
         practice: "Decide how many agents to run"
-    minutes: 25
+    sources:
+      - fact: worktree-location-and-branch
+        for: "Starting an agent in its own copy of the folder"
+      - fact: git-merge-conflict-limits
+        for: "What Git warns you about, and what it can't see"
+      - fact: agents-prs-vs-issues-2026
+        for: "More code changes, and a longer wait for review"
+    minutes: 28
     objectives: [u3.parallel]
     lab:
       id: u3-2
@@ -58,6 +68,17 @@ lessons:
         practice: "Decide which rules need a hook"
       - text: "Look at a problem you keep having with an agent and choose the right fix for it."
         practice: "Choose the right fix for the problem"
+    sources:
+      - fact: hooks-basics
+        for: "What a hook is and when it can run"
+      - fact: claude-md-is-context-not-enforcement
+        for: "Why a rule in CLAUDE.md can be broken"
+      - fact: hooks-protect-files-gap
+        for: "Blocking edits to a folder, and the way round it"
+      - fact: hooks-run-with-your-permissions
+        for: "Why you should read a hook before you use it"
+      - fact: claude-code-which-feature
+        for: "Which fix to use for which problem"
     minutes: 20
     objectives: [u3.setup]
     lab:
@@ -73,12 +94,21 @@ lessons:
     summary: "Write instructions that cover what it would have asked you, set limits it can't break, and check the results in the morning."
     goals:
       - text: "Write instructions for a job an agent does alone, including what to do when it can't decide."
-        practice: "Try it on nine articles"
+        practice: "Leave an agent alone for one night"
       - text: "Tell which of your rules an agent could still break, and which ones it can't."
-        practice: "Try it on nine articles"
+        practice: "Leave an agent alone for one night"
       - text: "Check work an agent did alone by opening the items most likely to be wrong."
-        practice: "Try it on nine articles"
-    minutes: 30
+        practice: "Leave an agent alone for one night"
+    sources:
+      - fact: dontask-mode
+        for: "Refusing anything that would need your permission"
+      - fact: cli-run-limits
+        for: "Limiting the steps and the spending"
+      - fact: agents-overrate-own-work
+        for: "Why a new session should check the work"
+      - fact: stripe-minions
+        for: "How Stripe runs agents with nobody watching"
+    minutes: 33
     objectives: [u3.contract]
     lab:
       id: u3-4
@@ -93,10 +123,19 @@ lessons:
     summary: "Read back through a session that went badly, find the files behind each mistake, and change them so it doesn't happen again."
     goals:
       - text: "Trace an agent's mistake back to the wrong line, or the missing instruction, that caused it."
-        practice: "Find the causes and fix them"
+        practice: "Follow a mistake back to its cause"
       - text: "Fix that cause, then test the fix by making the same request in a new session."
-        practice: "Find the causes and fix them"
-    minutes: 20
+        practice: "Follow a mistake back to its cause"
+    sources:
+      - fact: claude-md-loads-every-session
+        for: "CLAUDE.md is read at the start of every session"
+      - fact: claude-code-auto-memory
+        for: "The notes Claude Code keeps from your corrections"
+      - fact: claude-md-under-200-lines
+        for: "Why a long CLAUDE.md is harder to follow"
+      - fact: instructions-lost-in-compaction
+        for: "Instructions that disappear when a session is summarized"
+    minutes: 23
     objectives: [u3.debug]
     lab:
       id: u3-5

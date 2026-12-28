@@ -38,9 +38,9 @@ The lines that worked in the exercise did three different jobs:
 - **Say when to use it, in the words people type.** Some people on your team ask for a recap, so the description needs the word "recap".
 - **Say what it isn't for,** if a similar request keeps opening it by mistake. Here that was agendas and invitations.
 
-Put the most important words first, because a long description can get cut short.
+Put the most important words first, because [a long description can get cut short](https://code.claude.com/docs/en/skills#skill-descriptions-are-cut-short).
 
-You might be tempted to write "ALWAYS use this!" when a skill gets missed. As you saw in the exercise, the agent then opens it for requests that have nothing to do with it.
+You might be tempted to write "ALWAYS use this!" when a skill gets missed. As you saw in the exercise, the agent then opens it for requests that have nothing to do with it. Name more of the requests it's for instead.
 
 </Step>
 
@@ -83,7 +83,7 @@ Some jobs need more than this. Suppose Larkspur also had 12 pages of rules about
 
 <SkillLoads />
 
-Mention each extra file in `SKILL.md` itself. If one file sends the agent to a second, and that one sends it to a third, it may not read them all.
+Mention each extra file in `SKILL.md` itself. If one file sends the agent to a second, and that one sends it to a third, [it may only read part of them](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices#avoid-deeply-nested-references).
 
 </Step>
 
@@ -197,13 +197,13 @@ Now open your new note for the messy meeting next to `out/no-skill.md`. If yours
 
 So what do you tell your colleague? You can show them three notes from the same meeting: one from the old skill, one without a skill, and one from your version. If your version is the best of the three, the team should switch to it. If the note without a skill is just as good, tell them they don't need one.
 
-You can use the same test on a skill of your own. Pick about three examples of the job: an ordinary one, a messy one, and one where there's almost nothing to do. Run each of them without the skill first, and write down what goes wrong. Those are the problems your skill needs to solve. Then run them again with the skill and compare.
+You can use the same test on a skill of your own. Pick about three examples of the job: an ordinary one, a messy one, and one where there's almost nothing to do. Run each of them without the skill first, and write down what goes wrong. Those are the problems your skill needs to solve. Then run them again with the skill and compare. [Anthropic suggests the same test](https://code.claude.com/docs/en/skills#evaluate-and-iterate-on-a-skill).
 
 <WithAndWithout />
 
 Start a new session for every run. The session where you wrote the skill has already seen what you want, so it could do well even if the skill is unclear. If people on your team use different models, test on the smallest one too, because it may need a step spelled out that a bigger one works out by itself.
 
-Anthropic also has a free plugin called `skill-creator` that can run these comparisons for you. It's worth doing a few by hand first, so you know what to look for in the results.
+Anthropic also has [a plugin called `skill-creator`](https://code.claude.com/docs/en/skills#run-evals-with-skill-creator) that can run these comparisons for you. It's worth doing a few by hand first, so you know what to look for in the results.
 
 If something goes wrong, here's where to look:
 
@@ -218,7 +218,7 @@ If something goes wrong, here's where to look:
 
 ## Before you use somebody else's skill
 
-You can also download skills that other people have written. Be careful with these, because your agent will follow the instructions using your access. A skill can tell it to read your files or send them somewhere, and it can include scripts that run on your computer. Lots of stars or downloads don't tell you it's safe.
+You can also download skills that other people have written. Be careful with these, because your agent will follow the instructions using your access. [A harmful skill](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview#security-considerations) can tell it to read your files or send them somewhere, and it can include scripts that run on your computer. Lots of stars or downloads don't tell you it's safe.
 
 Before you install one:
 

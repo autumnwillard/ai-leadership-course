@@ -1,4 +1,5 @@
-import { CountTickets, WhoChecks } from "@/components/visuals/u1";
+import { BriefToy } from "@/components/toys/brief-toy";
+import { WhoChecks } from "@/components/visuals/u1";
 
 <Step>
 
@@ -59,7 +60,7 @@ Summarize the customer feedback about sync problems.
 </Side>
 </Compare>
 
-It's easy to forget number four, because it feels like something you do afterward. But if you put it in the brief, the agent can check its own work and fix some of the mistakes before you see it.
+It's easy to forget number four, because it feels like something you do afterward. But if you put it in the brief, the agent can [check its own work and fix some of the mistakes](https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run) before you see it.
 
 <WhoChecks />
 
@@ -68,6 +69,20 @@ Engineers often have automatic tests that tell an agent whether its code works. 
 - **A total that has to match a list.** If it says seven customers, there should be seven names in the table.
 - **A source for every claim.** That could be a ticket number, or a file and a line in it.
 - **A list of what it left out, and why.** If it skipped something it shouldn't have, you'll see it there.
+
+</Step>
+
+<Step>
+
+## Write a request that gets the right number
+
+Before you use a brief on Priya's question, practice on a smaller one. You look after an apartment building, and an electrician is coming tomorrow to replace every smoke alarm that's broken or missing. You have to order the new ones tonight. If you order too few, somebody goes on sleeping without a working alarm. If you order too many, you've paid for alarms you can't return.
+
+All week, tenants have been sending you messages, and you've saved them in a folder. You ask an agent how many alarms you need. It gives you a number straight away, whatever your request says, so it's up to you to find out if it's the right one.
+
+<BriefToy />
+
+Asking for a double-checked number doesn't change it, because the agent goes over the same wrong count again. What helps is saying exactly what to count, and asking for the messages behind the number so that you can look some up. If you can't run the lab below, you've now practiced the main part of it. In the lab you'll write that kind of request for Priya's question.
 
 </Step>
 
@@ -137,19 +152,15 @@ Type `/clear`, then write the request in your own words. Use the five parts, and
 
 <Step>
 
-## Why one word can change the answer
+## Why you ask it to repeat the brief back
 
-Here are the 14 tickets from the lab. Step through to see how the number changes depending on what you decide to count.
+There are 14 tickets in Priya's folder. Eleven are about an Outlook problem that's still open, and those eleven come from seven customers. An agent could give you any of those numbers, and each one is a correct count of something. Only the seven tells Priya how many customers are waiting for a fix.
 
-<CountTickets />
-
-An agent could give you any of those numbers, and each one is a correct count of something. Only the last one tells Priya how many customers are waiting for a fix.
-
-That's why the brief asked the agent to repeat everything back before it started. It has to make small decisions like this one, and you usually don't hear about them. When it says them first, you can catch the ones you disagree with. It might tell you "I'll count each ticket as a customer", and you can fix that with one sentence. If you only find out at the end, you have to go back through the whole document to see what else is wrong.
+That's why the brief in the lab asks the agent to repeat everything back before it starts. It has to make small decisions about what to count, and you usually don't hear about them. When it says them first, you can catch the ones you disagree with. It might tell you "I'll count each ticket as a customer", and you can fix that with one sentence. If you only find out at the end, you have to go back through the whole document to see what else is wrong.
 
 If the agent does misunderstand, look at your brief too. It might be unclear, and you'll want to fix that before you use it again.
 
-Sometimes you won't know enough to write a brief at all. In that case, ask the agent to interview you: "Ask me questions until you know enough, then write a brief for this." After that, start a new session and use the brief it wrote.
+Sometimes you won't know enough to write a brief at all. In that case, [ask the agent to interview you](https://code.claude.com/docs/en/best-practices#brainstorm-with-claude-first): "Ask me questions until you know enough, then write a brief for this." After that, start a new session and use the brief it wrote.
 
 </Step>
 

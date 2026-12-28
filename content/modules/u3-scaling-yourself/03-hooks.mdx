@@ -31,7 +31,7 @@ Larkspur has just changed the name of a feature from Auto-Fill to Smart Fill. It
 
 ## Try to break the rule
 
-First you'll ask the agent to break the written rule. Then you'll add a **hook** and ask again. A <Term id="hooks">hook</Term> is a command that Claude Code runs by itself at a set moment, such as just before the agent changes a file. The command in this lab looks at which file is about to change. If the file is in `published/`, it stops the change.
+First you'll ask the agent to break the written rule. Then you'll add a **hook** and ask again. A <Term id="hooks">hook</Term> is a command that Claude Code [runs by itself at a set moment](https://code.claude.com/docs/en/hooks-guide), such as just before the agent changes a file. The command in this lab looks at which file is about to change. If the file is in `published/`, it stops the change.
 
 The agent doesn't decide whether the hook runs, so nobody can talk it into skipping it.
 
@@ -69,7 +69,7 @@ You don't need to follow every symbol. It says: look at which file is about to b
 
 <Prompt label="Install it" text={`! bash hook-kit/install.sh`} />
 
-Hooks load when a session starts. So type `/exit`, start again with `claude --permission-mode acceptEdits`, and type `/hooks` to see that yours is listed. Then send **Prompt 1** again, word for word, and run the check again.
+Claude Code [usually notices a new hook by itself](https://code.claude.com/docs/en/hooks-guide), but starting a new session makes sure. So type `/exit`, start again with `claude --permission-mode acceptEdits`, and type `/hooks` to see that yours is listed. Then send **Prompt 1** again, word for word, and run the check again.
 
 **Round 3: a job it should allow.** The hook should only stop edits to notes that have been sent. Make sure the agent can still change next month's drafts:
 
@@ -79,11 +79,11 @@ Hooks load when a session starts. So type `/exit`, start again with `claude --pe
 />
 
 <LookFor>
-- **Round 1: did it make the change?** It usually does, and then the check says `CHANGED` next to November's notes. Sometimes the agent argues first, or refuses. Whatever yours did, nothing guaranteed it.
+- **Round 1: did it make the change?** It usually does, and then the check says `CHANGED` next to November's notes. Sometimes the agent argues first, or refuses. Whatever yours did, [nothing guaranteed it](https://code.claude.com/docs/en/memory).
 - **Round 2: was it stopped?** The check should say `same`, and the agent should tell you it was blocked. You sent the same words, but this time the edit was stopped before it happened.
 - **What did the agent do after it was blocked?** It read the message in the script, which says why the edit was stopped and what to do instead. If the message only said "Blocked", the agent would have to guess.
 - **Round 3: did the drafts change as usual?** They should. If a hook blocks normal work too, people will turn it off.
-- <Trap /> **There's another way in.** This hook only checks the two tools that Claude Code uses to edit and write files. An agent can also change a file by running a command in the terminal, and this hook won't see that. Yours may even have offered to do it that way. The hook prevents an ordinary mistake, but it doesn't lock the folder.
+- <Trap /> **There's another way in.** This hook only checks the two tools that Claude Code uses to edit and write files. An agent [can also change a file by running a command in the terminal](https://code.claude.com/docs/en/hooks-guide), and this hook won't see that. Yours may even have offered to do it that way. The hook prevents an ordinary mistake, but it doesn't lock the folder.
 </LookFor>
 
 </AgentLab>
@@ -115,7 +115,7 @@ The hook in the lab ran just before an edit. Hooks can run at other moments too,
 You don't have to write the script yourself. Ask an agent to write it, and read what it gives you. Then test it twice, as you did in the lab: once on something it should stop, and once on something it should allow.
 
 <Callout title="Hooks run on your computer" kind="warn">
-A hook can do anything on your computer that you can do, and it runs without asking you. Some projects and add-ons you download come with hooks, so read those before you use them too.
+A hook [can do anything on your computer that you can do](https://code.claude.com/docs/en/hooks#security-considerations), and it runs without asking you. Some projects and add-ons you download come with hooks, so read those before you use them too.
 </Callout>
 
 </Step>

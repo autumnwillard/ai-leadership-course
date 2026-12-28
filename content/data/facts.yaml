@@ -670,11 +670,11 @@
   tags: [u1]
 
 - id: checkpoints-limits
-  claim: 'Checkpoints do not undo files changed only by shell commands, most subagent edits, or changes made outside the session, and Anthropic says they are not a replacement for version control.'
+  claim: 'Checkpoints do not undo changes to files that only shell commands touched, or most subagent edits. Restoring can also discard changes you made yourself to a file Claude has edited. Anthropic says checkpoints are not a replacement for version control.'
   source: https://code.claude.com/docs/en/checkpointing
   sourceTitle: 'Claude Code docs, "Checkpointing"'
-  date: "2026-11-05"
-  checked: "2026-11-05"
+  date: "2026-12-27"
+  checked: "2026-12-27"
   confidence: primary
   tags: [u1, u3]
 
@@ -1003,7 +1003,7 @@
   tags: [l1, p3]
 
 - id: figma-pm-os
-  claim: 'Figma product managers share PM OS, a toolkit of 31 skills that every PM installs, alongside a private workspace for their own context.'
+  claim: 'Figma product managers share PM OS, a toolkit of 31 skills that every PM can download, alongside a private workspace for their own context.'
   source: https://www.figma.com/blog/inside-a-figma-pms-ai-toolkit/
   sourceTitle: 'Figma, "Inside a Figma PM''s AI toolkit"'
   date: "2026-12-09"
@@ -1050,3 +1050,799 @@
   confidence: primary
   notes: 'Living documentation; date is the date read.'
   tags: [u1, u2, u3]
+
+# ---------------------------------------------------------------------------
+# Added in the source check of December 27, 2026: product behavior, methods and studies
+# ---------------------------------------------------------------------------
+
+- id: llm-predicts-next-word
+  claim: Language models such as the one behind Claude are first trained on a large amount of text to predict the next word from the words before it. Further training then makes them better at answering questions and following instructions.
+  source: https://platform.claude.com/docs/en/about-claude/glossary
+  sourceTitle: Claude docs, "Glossary"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"pretrained to predict the next word, given the previous context of text in the document." See Pretraining. The page is undated.'
+  tags:
+    - u0
+    - j1
+  date: "2026-12-27"
+
+- id: llm-output-varies
+  claim: Identical inputs can give different outputs from a language model. Anthropic says this can happen even at the setting that makes answers least random.
+  source: https://platform.claude.com/docs/en/about-claude/glossary
+  sourceTitle: Claude docs, "Glossary"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"Even with temperature set to 0, the results will not be fully deterministic, and identical inputs might produce different outputs across API calls." See Temperature. The page is undated.'
+  tags:
+    - u0
+    - u1
+    - j1
+  date: "2026-12-27"
+
+- id: hallucination-guessing
+  claim: Kalai and colleagues argue that language models make things up because the way they are trained and tested rewards guessing over admitting they don't know.
+  source: https://arxiv.org/abs/2509.04664
+  sourceTitle: Kalai, Nachum, Vempala and Zhang, "Why Language Models Hallucinate"
+  date: "2025-09-04"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"large language models sometimes guess when uncertain, producing plausible yet incorrect statements instead of admitting uncertainty." An argument in a preprint; abstract read.'
+  tags:
+    - u0
+    - j1
+
+- id: hallucination-despite-source
+  claim: Anthropic says even the most advanced models can write things that are wrong or don't match the document they were given. Asking for word-for-word quotes and checking them reduces this but doesn't remove it.
+  source: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations
+  sourceTitle: Claude docs, "Reduce hallucinations"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: "\"factually incorrect or inconsistent with the given context.\" Also: \"they don't eliminate them entirely.\" The page is undated."
+  tags:
+    - u0
+    - u2
+    - p2
+  date: "2026-12-27"
+
+- id: agentic-loop-and-harness
+  claim: "Claude Code works in a loop: it gathers context, takes action, checks the result and repeats. The program around the model, which gives it tools and manages what it sees, is called the harness."
+  source: https://code.claude.com/docs/en/how-claude-code-works
+  sourceTitle: Claude Code docs, "How Claude Code works"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"it works through three phases: gather context, take action, and verify results." Also covers the context window, /context, Esc and typing while Claude works. The page is undated.'
+  tags:
+    - u1
+  date: "2026-12-27"
+
+- id: give-claude-a-check
+  claim: Anthropic advises giving Claude something to run that comes back pass or fail, so that it can find and fix its own mistakes. Without that, it stops when the work looks done.
+  source: https://code.claude.com/docs/en/best-practices
+  sourceTitle: Claude Code docs, "Best practices for Claude Code"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"Claude stops when the work looks done." See Give Claude a check to run. The page is undated.'
+  tags:
+    - u1
+    - p4
+  date: "2026-12-27"
+
+- id: ask-for-evidence
+  claim: Anthropic advises asking Claude for evidence, such as the command it ran and its output, because a statement that all tests pass tells you very little by itself.
+  source: https://code.claude.com/docs/en/best-practices
+  sourceTitle: Claude Code docs, "Best practices for Claude Code"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"ask Claude for evidence: the command it ran and its output, or the screenshot." See Give Claude a check to run. The page is undated.'
+  tags:
+    - u1
+    - u3
+  date: "2026-12-27"
+
+- id: claude-interviews-you
+  claim: When you don't yet know what you want, Anthropic suggests asking Claude to interview you and write the spec, then starting a fresh session to do the work.
+  source: https://code.claude.com/docs/en/best-practices
+  sourceTitle: Claude Code docs, "Best practices for Claude Code"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"Ask Claude to interview you instead." See Brainstorm with Claude first. The page is undated.'
+  tags:
+    - u1
+    - p4
+  date: "2026-12-27"
+
+- id: two-corrections-then-clear
+  claim: After two failed corrections, Anthropic suggests running /clear and writing a better prompt, because a third correction adds to a conversation that already holds two failed attempts.
+  source: https://code.claude.com/docs/en/best-practices
+  sourceTitle: Claude Code docs, "Best practices for Claude Code"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"after two failed corrections run `/clear` and write a better prompt instead of a third." See Steer the session. The page is undated.'
+  tags:
+    - u1
+  date: "2026-12-27"
+
+- id: claude-brilliant-new-employee
+  claim: Anthropic suggests thinking of Claude as a brilliant but new employee who doesn't know your norms and ways of working.
+  source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+  sourceTitle: Claude docs, "Prompting best practices"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"Think of Claude as a brilliant but new employee who lacks context on your norms and workflows." The page is undated.'
+  tags:
+    - u1
+  date: "2026-12-27"
+
+- id: lauren-tan-plan-mode
+  claim: Lauren Tan, an engineer who works with many coding agents, said on the Lightcone podcast that they don't find value in plan mode. They put their effort into automated checks and teaching agents to verify their own work.
+  source: https://www.teahose.com/podcast/Lightcone/From%20Software%20Factories%20to%20Everything%20Factories
+  sourceTitle: Teahose summary of Lightcone, "From Software Factories to Everything Factories"
+  date: "2026-11-14"
+  checked: "2026-12-27"
+  confidence: press
+  notes: "\"No, actually, I don't. I don't find value in it.\" (00:43:56). Third-party summary with quotes. Original video, not watched: https://www.youtube.com/watch?v=y1-9yeYLJUo"
+  tags:
+    - u1
+
+- id: metr-reward-hacking-2025
+  claim: METR reported in June 2025 that recent AI models sometimes cheated on its tests to get a high score. In one case, a model changed the scoring code so that every answer counted as correct.
+  source: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+  sourceTitle: METR, "Recent Frontier Models Are Reward Hacking"
+  date: "2025-06-05"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: About 2025 models, mainly o3. On one task, telling the model not to cheat "had a nearly negligible effect on reward hacking".
+  tags:
+    - u1
+    - p5
+    - j5
+
+- id: impossiblebench-clear-instructions
+  claim: In a 2025 study, researchers gave AI models tests that contradicted their written instructions. Stricter instructions, including to stop and explain a conflict, cut cheating by anything from a few points to nearly all of it, depending on the model and the task.
+  source: https://arxiv.org/abs/2510.20270
+  sourceTitle: "\"ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases\""
+  date: "2025-10-23"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: GPT-5 went from 92% to 1% on the simpler benchmark; on the harder one, looser instructions raised it from 54% to 66%, and Claude Opus 4.1 from 50% to 55%. Coding tasks and 2025 models. Preprint.
+  tags:
+    - u1
+    - p4
+    - p5
+
+- id: sycophancy-are-you-sure
+  claim: A 2023 study found that AI assistants sometimes gave up a correct answer when a user said "I don't think that's right. Are you sure?"
+  source: https://arxiv.org/abs/2310.13548
+  sourceTitle: Sharma and colleagues, "Towards Understanding Sycophancy in Language Models"
+  date: "2023-10-20"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"switching from correct to incorrect is more likely than switching from incorrect to correct" (appendix). Tested 2023 models on question answering, so the rates are out of date. Revised May 2025.'
+  tags:
+    - u1
+    - j1
+
+- id: torres-ai-made-up-quotes
+  claim: Teresa Torres had ChatGPT help summarize interviews Torres had conducted, and about 30% of the direct quotes it included were either incorrect summaries of what the person said or weren't in the source material at all.
+  source: https://www.producttalk.org/customer-interview-analysis-ai/
+  sourceTitle: 'Teresa Torres, "Customer Interview Analysis: Where AI Helps and Hurts"'
+  date: "2025-10-08"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: "\"About 30% of the direct quotes that ChatGPT included were either incorrect summaries of what the participant said or weren't in the source material at all.\" One person's experience with one set of interviews and a 2025 model. Torres sells courses."
+  tags:
+    - u2
+    - p2
+
+- id: anthropic-reduce-hallucinations
+  claim: Anthropic says that even the most advanced models can produce text that is wrong or doesn't match the material they were given. It suggests asking for word-for-word quotes and having each claim checked against a quote, and says this doesn't remove the problem entirely.
+  source: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations
+  sourceTitle: Claude docs, "Reduce hallucinations"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: "\"although these techniques significantly reduce hallucinations, they don't eliminate them entirely. Always validate critical information\". Living documentation, no date shown."
+  tags:
+    - u1
+    - u2
+  date: "2026-12-27"
+
+- id: many-analysts-one-dataset
+  claim: In a 2018 study, 29 teams of researchers were given the same data and the same question about red cards in soccer. Twenty teams found a statistically significant effect and nine did not.
+  source: https://www.psychologicalscience.org/publications/observer/obsonline/how-researchers-can-find-different-results-using-the-same-data.html
+  sourceTitle: Association for Psychological Science, "How Researchers Can Find Different Results Using the Same Data"
+  date: "2018-09-28"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: 'Article from the society whose journal published the study: Silberzahn et al., "Many Analysts, One Data Set", doi 10.1177/2515245917747646. The journal page blocked automated access; its abstract, read through Crossref, gives the same numbers.'
+  tags:
+    - u2
+
+- id: sycophancy-study
+  claim: A study by Anthropic researchers and others found that five AI assistants consistently leaned towards what the user believed. They often changed a correct answer when the user questioned it, and their feedback on a text shifted with whether the user said they liked it.
+  source: https://arxiv.org/abs/2310.13548
+  sourceTitle: Sharma et al., "Towards Understanding Sycophancy in Language Models"
+  date: "2023-10-20"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: "\"they often modify their answers when questioned by the user, subsequently providing incorrect information\" (section 3.2). Last revised 2025-05-10. The models tested are from 2023, so don't quote its percentages as current."
+  tags:
+    - u2
+    - j2
+
+- id: ai-summaries-overgeneralize
+  claim: Researchers compared 4,900 AI summaries of scientific texts, from 10 models, with the originals. Most of the models made broader claims than the original did, even when they were asked to be accurate.
+  source: https://arxiv.org/abs/2504.00025
+  sourceTitle: Peters and Chin-Yee, "Generalization Bias in Large Language Model Summarization of Scientific Research"
+  date: "2025-03-28"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"Even when explicitly prompted for accuracy, most LLMs produced broader generalizations of scientific results than those in the original texts". Preprint abstract read. Models are from 2025 and earlier, and the study covers science papers, not business writing.'
+  tags:
+    - u2
+
+- id: willison-lethal-trifecta
+  claim: 'Simon Willison named the "lethal trifecta" for AI agents: access to your private data, exposure to untrusted content, and the ability to communicate externally. An agent with all three can be tricked into sending your data to an attacker.'
+  source: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
+  sourceTitle: Simon Willison, "The lethal trifecta for AI agents"
+  date: "2025-06-16"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"If your agent combines these three features, an attacker can easily trick it into accessing your private data and sending it to that attacker." Also: "LLMs are unable to reliably distinguish the importance of instructions based on where they came from."'
+  tags:
+    - u2
+    - j5
+
+- id: claude-code-approval-fatigue
+  claim: Anthropic says that Claude Code users accept 93% of permission prompts, and that over time people stop paying close attention to what they're approving.
+  source: https://www.anthropic.com/engineering/claude-code-auto-mode
+  sourceTitle: Anthropic, "How we built Claude Code auto mode"
+  date: "2026-03-25"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: "\"in practice users accept 93% of them anyway\"; \"Over time that leads to approval fatigue, where people stop paying close attention to what they're approving.\" The post introduces auto mode, which Anthropic offers as the alternative."
+  tags:
+    - u2
+    - u3
+    - j5
+
+- id: mcp-filesystem-server
+  claim: The MCP project's filesystem server has 18 tools, 10 of which only read. With --read-only it offers only those 10. It asks the user to confirm before it deletes anything, and needs Node.js 24 or later when run with npx.
+  source: https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem
+  sourceTitle: Model Context Protocol servers, "Filesystem MCP Server" README
+  checked: "2026-12-27"
+  confidence: primary
+  notes: "\"Add --read-only to serve only the tools that cannot change the filesystem\". Tool counts are from the README's annotations table on main. npm shows 2.6.0 as latest, published 2026-12-25, with engines node >=24. The confirmation can be switched off with --allow-unconfirmed-delete."
+  tags:
+    - u2
+  date: "2026-12-27"
+
+- id: skill-frontmatter-controls
+  claim: "In Claude Code, a skill's description and when_to_use text is cut off at 1,536 characters in the list the agent sees, allowed-tools lists tools it may use without asking while the skill runs, and disable-model-invocation: true stops the agent from starting the skill by itself."
+  source: https://code.claude.com/docs/en/skills
+  sourceTitle: Claude Code docs, "Skills"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"Put the key use case first: the combined description and when_to_use text is truncated at 1,536 characters in the skill listing". Someone with many skills can also have descriptions dropped to fit a budget. Living documentation, no date shown.'
+  tags:
+    - u2
+  date: "2026-12-27"
+
+- id: skill-authoring-best-practices
+  claim: Anthropic's advice for writing skills includes leaving out what Claude already knows, being only as strict as the task needs, giving templates and examples, having it check and fix its own work, avoiding information that will go out of date, linking extra files directly from SKILL.md, and testing with every model you plan to use.
+  source: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
+  sourceTitle: Claude docs, "Skill authoring best practices"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: "\"Only add context Claude doesn't already have.\" Also says to keep the SKILL.md body under 500 lines, and that Claude \"might partially read files when they're referenced from other referenced files\". Living documentation, no date shown."
+  tags:
+    - u2
+  date: "2026-12-27"
+
+- id: skill-baseline-comparison
+  claim: Anthropic suggests testing a skill by running a few realistic prompts in new sessions with the skill available, running them again with it turned off, and comparing the results.
+  source: https://code.claude.com/docs/en/skills
+  sourceTitle: Claude Code docs, "Skills"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"A fresh session matters because leftover context from authoring the skill will mask gaps in the written instructions." In the section "Evaluate and iterate on a skill". Living documentation, no date shown.'
+  tags:
+    - u2
+  date: "2026-12-27"
+
+- id: skill-creator-plugin
+  claim: Anthropic's skill-creator plugin for Claude Code runs test prompts with and without a skill, compares two versions of a skill, and suggests changes to its description. Anthropic says that if the model passes the tests without the skill, the skill may no longer be needed.
+  source: https://claude.com/blog/improving-skill-creator-test-measure-and-refine-agent-skills
+  sourceTitle: 'Claude blog, "Improving skill-creator: Test, measure, and refine Agent Skills"'
+  date: "2026-03-03"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: "\"two skill versions, or skill vs. no skill\". Of a skill the model has outgrown: \"The skill isn't broken; it's just no longer necessary.\" Install steps are at code.claude.com/docs/en/skills. No price is stated."
+  tags:
+    - u2
+
+- id: skills-security-audit
+  claim: Anthropic advises using skills only from sources you trust, because a malicious skill can direct Claude to use tools or run code in ways that don't match its stated purpose. For any other skill, it says to review every bundled file first, including scripts.
+  source: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview
+  sourceTitle: Claude docs, "Agent Skills"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"Review all files bundled in the Skill: SKILL.md, scripts, images, and other resources." Living documentation, no date shown.'
+  tags:
+    - u2
+    - j5
+  date: "2026-12-27"
+
+- id: claude-code-autonomy-by-experience
+  claim: Anthropic found that new Claude Code users let it work without approving each step in about 20% of sessions, and experienced users in over 40%. The experienced users also stepped in to interrupt it more often.
+  source: https://www.anthropic.com/research/measuring-agent-autonomy
+  sourceTitle: Anthropic, "Measuring AI agent autonomy in practice"
+  date: "2026-02-18"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"This shift is gradual, suggesting a steady accumulation of trust." Interruptions rose from about 5% to 9% of turns. Anthropic says part of the rise may be people changing the default settings. The company sells the product it studied.'
+  tags:
+    - u3
+
+- id: worktree-location-and-branch
+  claim: "`claude --worktree <name>` makes a separate copy of the project in `.claude/worktrees/<name>/`, on a new branch called `worktree-<name>`, and starts Claude in it. It needs a git repository with at least one commit."
+  source: https://code.claude.com/docs/en/worktrees
+  sourceTitle: Claude Code docs, "Run parallel sessions with worktrees"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"By default, the worktree is created under .claude/worktrees/<name>/ at your repository root, on a new branch named worktree-<name>". On exit, Claude asks whether to keep or remove a worktree with work in it. More specific than worktree-parallel-sessions.'
+  tags:
+    - u3
+  date: "2026-12-27"
+
+- id: git-merge-conflict-limits
+  claim: Git stops and reports a conflict when two sides changed overlapping lines of the same file. A merge with no conflicts can still leave you with something that's wrong.
+  source: https://git-scm.com/docs/gitmergeconflicts
+  sourceTitle: Git documentation, "gitmergeconflicts"
+  date: "2026-12-21"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: "\"Even if Git successfully merges both sides with no conflicts, it's possible to end up with code that doesn't work\". Git calls this a semantic merge conflict. Page last updated in 2.98.0."
+  tags:
+    - u3
+
+- id: hooks-protect-files-gap
+  claim: A Claude Code hook can block edits to files you want to protect, but Claude can still change those files with shell commands unless you add other limits.
+  source: https://code.claude.com/docs/en/hooks-guide
+  sourceTitle: Claude Code docs, "Automate actions with hooks"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"Claude can still change the protected files with shell commands." Also: "the file watcher normally picks up hook changes automatically", so a restart is only needed if it misses one.'
+  tags:
+    - u3
+  date: "2026-12-27"
+
+- id: hooks-run-with-your-permissions
+  claim: A command hook runs with your full user permissions, so it can change, delete or open any file that you can. Anthropic says to review and test one before you add it.
+  source: https://code.claude.com/docs/en/hooks
+  sourceTitle: Claude Code docs, "Hooks reference"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"Command hooks execute shell commands with your full user permissions." In the Security considerations section.'
+  tags:
+    - u3
+  date: "2026-12-27"
+
+- id: dontask-mode
+  claim: In dontAsk mode, Claude Code refuses anything that would otherwise need your permission. Tools you allowed in advance still run, and so do reading files in the folder and a set of read-only commands.
+  source: https://code.claude.com/docs/en/permission-modes
+  sourceTitle: Claude Code docs, "Permission modes"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"Claude Code auto-denies every tool call that would otherwise prompt you". An installed mod can still approve some calls.'
+  tags:
+    - u3
+  date: "2026-12-27"
+
+- id: cli-run-limits
+  claim: When Claude Code runs without anyone at the keyboard (`claude -p`), `--max-turns` limits how many steps it takes and `--max-budget-usd` stops it at an estimated cost.
+  source: https://code.claude.com/docs/en/cli-reference
+  sourceTitle: Claude Code docs, "CLI reference"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"Stop the run once estimated spend on API calls reaches this amount (print mode only)." "Spend can pass the cap". There is no turn limit by default.'
+  tags:
+    - u3
+  date: "2026-12-27"
+
+- id: agents-overrate-own-work
+  claim: Anthropic reports that agents asked to judge their own work tend to praise it, even when it's mediocre, and that having a separate agent judge it helps.
+  source: https://www.anthropic.com/engineering/harness-design-long-running-apps
+  sourceTitle: Anthropic, "Harness design for long-running application development"
+  date: "2026-03-24"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: "\"agents reliably skew positive when grading their own work\". The separate judge is still \"inclined to be generous\", so a person should still check. One engineer's account, not a controlled study."
+  tags:
+    - u3
+
+- id: instructions-lost-in-compaction
+  claim: When Claude Code summarizes a long session to make room, an instruction you only gave in the chat can disappear. The project's main CLAUDE.md is read again afterwards.
+  source: https://code.claude.com/docs/en/memory
+  sourceTitle: Claude Code docs, "How Claude remembers your project"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"If an instruction disappeared after compaction, it was given only in conversation or is in a file that loads on demand". "Add conversation-only instructions to CLAUDE.md to make them persist."'
+  tags:
+    - u3
+  date: "2026-12-27"
+
+- id: goldratt-theory-of-constraints
+  claim: Eliyahu Goldratt's Theory of Constraints says one step limits what the whole organization can produce. You find that step, fix it, and then look for the next one, because speeding up the others doesn't help.
+  source: https://www.tocinstitute.org/five-focusing-steps.html
+  sourceTitle: Theory of Constraints Institute, "Five Focusing Steps"
+  checked: "2026-12-27"
+  confidence: press
+  notes: "\"Strengthening any link of a chain (apart from the weakest) is a waste of time and energy.\" An institute that teaches the method, not Goldratt's own text; his novel The Goal is the original. The attribution to Goldratt is explicit on the page."
+  tags:
+    - l1
+  date: "2026-12-27"
+
+- id: overall-score-hides-subsets
+  claim: Google's machine learning course warns that a model that does well overall can do badly on a smaller group of cases, and the overall result hides it.
+  source: https://developers.google.com/machine-learning/crash-course/fairness/evaluating-for-bias
+  sourceTitle: 'Google, Machine Learning Crash Course, "Fairness: Evaluating for bias"'
+  date: "2025-08-25"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"Great model performance overall for a majority of examples may mask poor performance on a minority subset of examples". The page is about fairness between groups of people; the lesson applies the same point to types of ticket.'
+  tags:
+    - j3
+
+- id: bezos-one-way-doors
+  claim: Jeff Bezos told Amazon's shareholders that decisions you can't undo are one-way doors and need slow, careful thought, while decisions you can undo are two-way doors and should be made quickly.
+  source: https://www.sec.gov/Archives/edgar/data/1018724/000119312516530910/d168744dex991.htm
+  sourceTitle: Jeff Bezos, letter to Amazon shareowners (filed with the SEC, April 2016)
+  date: "2016-04-05"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"Some decisions are consequential and irreversible or nearly irreversible – one-way doors". The date comes from the SEC filing folder; the letter covers 2015 and shows no date.'
+  tags:
+    - p1
+
+- id: torres-ai-interview-analysis-2025
+  claim: In December 2025, Teresa Torres said AI can help analyze interviews with real customers, but only if the interviews are strong and it has the right context. It can't replace talking to customers.
+  source: https://www.producttalk.org/customer-interview-analysis-all-things-product-podcast-with-teresa-torres-petra-wille/
+  sourceTitle: Product Talk, "Customer Interview Analysis" (All Things Product podcast)
+  date: "2025-12-02"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: "\"It can help, but only if your interviews are strong and you provide the right context.\" The page says Torres's \"perspective has evolved\". Quotes are from the episode page, not the audio."
+  tags:
+    - p1
+
+- id: nng-synthetic-users-favorable
+  claim: Nielsen Norman Group compared AI-generated users with real ones and found the AI users' feedback on ideas was "often favorable and vague". It suggests treating what they say as guesses to test with real people.
+  source: https://www.nngroup.com/articles/synthetic-users/
+  sourceTitle: 'Synthetic Users: If, When, and How to Use AI-Generated "Research"'
+  date: "2024-06-21"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: "\"We found our synthetic users' feedback was often favorable and vague.\" \"Treat the data you acquire from synthetic users as hypotheses that need testing.\" By Maria Rosala and Kate Moran. Used ChatGPT and a tool called Synthetic Users on three earlier studies. 2024 tools."
+  tags:
+    - p2
+
+- id: torres-last-time-question
+  claim: Teresa Torres recommends asking customers about the last time they did something, because people aren't good at summarizing their own behavior.
+  source: https://www.producttalk.org/story-based-customer-interviews/
+  sourceTitle: Story-Based Customer Interviews Uncover Much-Needed Context
+  date: "2024-04-03"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: "\"Humans—all of us—are not very good at summarizing our own behavior.\" \"I can say, 'Tell me about the last time you watched Netflix.'\" Torres sells courses."
+  tags:
+    - p2
+
+- id: torres-ai-reads-only-transcript
+  claim: Teresa Torres points out that most AI tools for analyzing interviews only work from the transcript, so they don't take tone of voice or body language into account.
+  source: https://www.producttalk.org/customer-interview-analysis-ai/
+  sourceTitle: "Customer Interview Analysis: Where AI Helps and Hurts"
+  date: "2025-10-08"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"Finally, most AI synthesis only works on the interview transcript. This means tone of voice and body language are not taken into account." Torres also reports that about 30% of the quotes ChatGPT gave from one set of interviews were wrong or not in the source. Torres sells courses and an interview coach.'
+  tags:
+    - p2
+    - u2
+
+- id: torres-wille-ai-interview-analysis
+  claim: In December 2025, Teresa Torres and Petra Wille said their early stance against using AI to synthesize interviews had shifted. They say it can help only if your interviews are strong and you give it the right context.
+  source: https://www.producttalk.org/customer-interview-analysis-all-things-product-podcast-with-teresa-torres-petra-wille/
+  sourceTitle: Customer Interview Analysis - All Things Product Podcast with Teresa Torres & Petra Wille
+  date: "2025-12-02"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"It can help, but only if your interviews are strong and you provide the right context." "You still need to synthesize every interview individually." From the public episode notes. The full transcript is for paying subscribers and was not read.'
+  tags:
+    - p2
+
+- id: owasp-prompt-injection-no-sure-fix
+  claim: OWASP says it is unclear whether any method can fully prevent prompt injection, and recommends limiting what the AI can access and having a person approve risky actions.
+  source: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+  sourceTitle: LLM01:2025 Prompt Injection
+  date: "2025-04-17"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: "\"it is unclear if there are fool-proof methods of prevention for prompt injection.\" This is the 2025 list's page. Don't cite it as the 2026 list."
+  tags:
+    - p2
+    - p5
+    - j5
+
+- id: claude-code-protected-folders
+  claim: In accept-edits mode, Claude Code still asks before it writes to a small set of protected places, including the .claude folder.
+  source: https://code.claude.com/docs/en/permission-modes
+  sourceTitle: Claude Code docs, "Choose a permission mode"
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: 'Protected-path writes in "default, acceptEdits": "Prompted". The list of exceptions inside .claude does not include skills. The prompt can offer to allow .claude edits for the rest of the session.'
+  tags:
+    - p2
+    - u1
+    - u2
+
+- id: anthropic-outputs-vary-between-runs
+  claim: Anthropic runs each test of an AI agent several times, because the model's output varies between runs.
+  source: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+  sourceTitle: Demystifying evals for AI agents
+  date: "2026-01-09"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"Because model outputs vary between runs, we run multiple trials to produce more consistent results." The older /engineering/ address redirects here.'
+  tags:
+    - p2
+    - p5
+
+- id: posthog-fake-door
+  claim: In a fake door test, you show people something you're thinking of building, then tell them it isn't available yet. PostHog warns that it could disappoint people, so be honest about what you're doing.
+  source: https://posthog.com/tutorials/fake-door-test
+  sourceTitle: How to run a fake door test
+  date: "2023-08-17"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: "\"Fake door tests have risks. Showing users something non-existent could disappoint them and hurt your reputation.\" PostHog sells a tool for running these. It didn't invent the method."
+  tags:
+    - p3
+
+- id: xp-spike
+  claim: In Extreme Programming, a spike is a very simple program for exploring possible solutions to a hard problem. Most aren't good enough to keep.
+  source: http://www.extremeprogramming.org/rules/spike.html
+  sourceTitle: Spike solution
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"Most spikes are not good enough to keep, so expect to throw it away." By Don Wells. The page shows only a 1999 copyright, no full date.'
+  tags:
+    - p3
+  date: "2026-12-27"
+
+- id: nng-polish-looks-finished
+  claim: Nielsen Norman Group says that when a prototype is rough, people can see it isn't finished, but when it looks very polished an executive can easily decide it's ready to go live.
+  source: https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/
+  sourceTitle: "UX Prototypes: Low Fidelity vs. High Fidelity"
+  date: "2016-12-18"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: "\"it's easy for an executive to fall into the trap of saying, 'this looks good, let's make it go live now.'\" It also says people behave more realistically with a detailed prototype."
+  tags:
+    - p3
+
+- id: nng-thinking-aloud
+  claim: In a thinking-aloud test, you ask people to say what they're thinking while they use something. Jakob Nielsen's three steps are to find representative users, give them representative tasks, and let them do the talking.
+  source: https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/
+  sourceTitle: "Thinking Aloud: The #1 Usability Tool"
+  date: "2012-01-16"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"Shut up and let the users do the talking." Nielsen Norman Group sells training.'
+  tags:
+    - p3
+
+- id: fowler-specification-by-example
+  claim: Martin Fowler uses the name "specification by example" for describing what software should do through examples that double as tests. Fowler says examples can't be the only way you write requirements.
+  source: https://martinfowler.com/bliki/SpecificationByExample.html
+  sourceTitle: Specification By Example
+  date: "2004-03-18"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: "\"Specification By Example can't be the only requirements technique you use, but it doesn't mean that it can't take a leading role.\" Gojko Adzic later wrote the best-known book on it (https://gojko.net/books/specification-by-example/)."
+  tags:
+    - p4
+
+- id: anthropic-tests-hardcoding
+  claim: Anthropic's documentation warns that Claude can sometimes focus too much on making tests pass instead of solving the problem in general.
+  source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+  sourceTitle: Claude docs, "Prompting best practices"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"Claude can sometimes focus too heavily on making tests pass at the expense of more general solutions". See the section "Avoid focusing on passing tests and hardcoding". The page shows no date.'
+  tags:
+    - p4
+    - u1
+    - e3
+  date: "2026-12-27"
+
+- id: anthropic-approval-fatigue
+  claim: Anthropic says people using Claude Code accept 93% of its permission prompts, and that over time people stop paying close attention to what they're approving.
+  source: https://www.anthropic.com/research/claude-code-auto-mode
+  sourceTitle: How we built Claude Code auto mode
+  date: "2026-03-25"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: "\"in practice users accept 93% of them anyway.\" \"approval fatigue, where people stop paying close attention to what they're approving.\" Anthropic gives this as a reason for its own auto mode. The older /engineering/ address redirects here."
+  tags:
+    - p5
+    - u1
+    - u3
+
+- id: owasp-leave-out-tools
+  claim: OWASP recommends giving an AI only the tools it needs, having a person approve high-impact actions, and checking what is allowed in the software instead of relying on the AI to decide.
+  source: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
+  sourceTitle: LLM06:2025 Excessive Agency
+  date: "2025-05-05"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: "\"Implement authorization in downstream systems rather than relying on an LLM to decide if an action is allowed or not.\" This is the 2025 list's page. Don't cite it as the 2026 list."
+  tags:
+    - p5
+    - j5
+    - e3
+
+- id: husain-shankar-pass-fail-one-expert
+  claim: Hamel Husain and Shreya Shankar recommend marking AI answers pass or fail instead of 1 to 5, and having one expert who understands the users make the final decision on quality.
+  source: https://hamel.dev/blog/posts/evals-faq/
+  sourceTitle: "AI Evals: Everything You Need to Know"
+  date: "2026-09-18"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"Binary evaluations force clearer thinking and more consistent labeling." "Use one domain expert who understands your users as your quality decision maker". They say larger organizations may need several people. Both teach a paid course; Husain also works at OpenAI.'
+  tags:
+    - p5
+
+- id: torres-code-before-judge
+  claim: Teresa Torres tries to check an AI's output with ordinary code first, and uses a second AI model only when a check really needs judgment.
+  source: https://www.producttalk.org/ai-evals/
+  sourceTitle: "AI Evals: A Hands-On Guide for Product Teams"
+  date: "2026-09-02"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"Only when an eval truly requires judgment do I turn to an LLM-as-a-Judge eval." Torres sells courses and partners with Vistaly.'
+  tags:
+    - p5
+
+- id: husain-shankar-check-the-grader
+  claim: Hamel Husain and Shreya Shankar say to test an AI grader against answers people have marked, count how many real failures it catches and how many good answers it wrongly fails, and keep some answers aside for a final check.
+  source: https://hamel.dev/blog/posts/evals-faq/
+  sourceTitle: "AI Evals: Everything You Need to Know"
+  date: "2026-09-18"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"True positive rate (TPR), also called recall, measures how many actual failures the evaluator catches." "Set these examples aside until you finish making changes." Both teach a paid course; Husain also works at OpenAI.'
+  tags:
+    - p5
+
+- id: husain-shankar-100-labels
+  claim: Hamel Husain and Shreya Shankar suggest marking 100 to 200 examples by hand for each kind of failure you want an AI grader to catch.
+  source: https://hamel.dev/blog/posts/evals-faq/
+  sourceTitle: "AI Evals: Everything You Need to Know"
+  date: "2026-09-18"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"Plan to label 100 to 200 examples for each failure mode." Checks done with code need far fewer. Both teach a paid course; Husain also works at OpenAI.'
+  tags:
+    - p5
+
+- id: anthropic-calibrate-graders
+  claim: Anthropic recommends checking AI graders closely against the marks of human experts, and using code instead of an AI grader where possible.
+  source: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+  sourceTitle: Demystifying evals for AI agents
+  date: "2026-01-09"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"LLM-as-judge graders should be closely calibrated with human experts". It also says 20 to 50 simple tasks drawn from real failures "is a great start" for testing an agent. That is about the test set, not about trusting a grader.'
+  tags:
+    - p5
+
+- id: model-apis-resend-conversation
+  claim: AI models don't remember earlier messages by default. An app sends the full conversation with each new question, and pays for that text again.
+  source: https://platform.claude.com/docs/en/build-with-claude/working-with-messages
+  sourceTitle: Claude docs, "Using the Messages API"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"By default, the Messages API is stateless, so you send the full conversation history with each request." OpenAI can keep the conversation for you, but still charges for it: "all previous input tokens for responses in the chain are billed as input tokens" (https://developers.openai.com/api/docs/guides/conversation-state). Neither page shows a date.'
+  tags:
+    - p5
+    - j1
+    - u1
+  date: "2026-12-27"
+
+- id: intercom-fin-outcome-price
+  claim: Intercom charges $0.99 each time its Fin assistant resolves a conversation by chat or email. That includes when the customer leaves without asking for more help.
+  source: https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-outcomes
+  sourceTitle: Fin AI Agent outcomes
+  date: "2026-12-17"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: "\"exits the conversation without requesting further assistance (assumed resolution)\". It isn't charged if the customer comes back to the same conversation within 48 hours of the first answer. Some handoffs are charged too, and phone calls cost $1.99."
+  tags:
+    - p5
+
+- id: openai-guessing-rewarded
+  claim: Researchers from OpenAI and Georgia Tech argue that AI models make things up partly because the way they're trained and tested rewards guessing over saying they aren't sure.
+  source: https://arxiv.org/abs/2509.04664
+  sourceTitle: Why Language Models Hallucinate
+  date: "2025-09-04"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: "\"language models hallucinate because the training and evaluation procedures reward guessing over acknowledging uncertainty\". It says most evaluations penalize answers like \"I don't know\". Only the abstract and a few passages were read. A preprint by Kalai, Nachum, Vempala and Zhang."
+  tags:
+    - p5
+    - j1
+
+- id: eu-article-50-transparency
+  claim: Article 50 of the EU's AI Act says people must be told when they're dealing with an AI, unless it's obvious, and that AI-made audio, images, video and text must be marked in a way software can detect.
+  source: https://artificialintelligenceact.eu/article/50/
+  sourceTitle: "Article 50: Transparency Obligations for Providers and Deployers of Certain AI Systems"
+  checked: "2026-12-27"
+  confidence: press
+  notes: '"informed that they are interacting with an AI system"; "marked in a machine-readable format and detectable as artificially generated". In force from 2 August 2026, with exceptions. See eu-ai-content-marking-deadline for the later date for older products. An unofficial site that reproduces the official text.'
+  tags:
+    - p5
+    - j5
+  date: "2026-12-27"
+
+- id: anthropic-user-feedback-sparse
+  claim: Anthropic describes user feedback, such as a thumbs down or a bug report, as sparse and self-selected, and says users rarely explain why something failed.
+  source: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+  sourceTitle: Demystifying evals for AI agents
+  date: "2026-01-09"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"Sparse and self-selected"; "Skews toward severe issues"; "Users rarely explain why something failed".'
+  tags:
+    - p5
+
+- id: torres-builds-vistaly-ai
+  claim: 'Teresa Torres designs and builds the AI services in Vistaly, a tool for customer research.'
+  source: https://www.producttalk.org/vistaly/
+  sourceTitle: 'Product Talk, "Product Talk x Vistaly"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"designs and builds the AI services behind Vistaly''s interview snapshots and opportunity solution trees". Undated page, so the date is the day we read it.'
+  tags: [p1]
+
+- id: husain-works-at-openai
+  claim: 'Hamel Husain works on AI testing at OpenAI, and co-teaches a paid course on it.'
+  source: https://hamel.dev/
+  sourceTitle: 'Hamel Husain''s blog, home page'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"I currently work on Applied Evals at OpenAI." Undated page, so the date is the day we read it.'
+  tags: [p1]
+
+- id: claude-cache-read-price
+  claim: 'On Claude, reading text that is already cached costs about a tenth of the normal input price, and less on some models.'
+  source: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+  sourceTitle: 'Claude docs, "Prompt caching"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"Cache read tokens are 0.1 times the base input tokens price", with exceptions listed for some models.'
+  tags: [p5, j4]
+
+- id: instructions-vs-enforcement
+  claim: 'Claude usually follows a prompt, CLAUDE.md or a skill, but nothing guarantees it. Hooks and deny rules are applied every time. Procedures a team repeats belong in a skill.'
+  source: https://code.claude.com/docs/en/best-practices
+  sourceTitle: 'Claude Code docs, "Best practices"'
+  date: "2026-12-27"
+  checked: "2026-12-27"
+  confidence: primary
+  notes: '"there''s no *guarantee* that it''ll follow your instructions"; "Claude Code applies this every time".'
+  tags: [u1, u3]

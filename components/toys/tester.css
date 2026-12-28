@@ -1,0 +1,78 @@
+/* "Try an order page on your neighbor" (P3.2): a drawn phone page, with what the tester says pinned beside each part. */
+.tester-h { margin: 0 0 0.625rem; }
+.tester-h:focus { outline: none; }
+.tester-root .btn { min-height: 2.75rem; }
+.tester-how { margin: 0.75rem 0; }
+.tester-set { display: grid; gap: 1.25rem; }
+.tester-ask { padding: 0.75rem 0.875rem; border-left: 2px solid var(--cyan); background: var(--plate); }
+
+.tester-phone { --t: var(--cyan); --tg: rgb(95 230 255 / 0.45); max-width: 22rem; margin-inline: auto; padding: 1.75rem 0.625rem 1rem; border: 1px solid var(--edge); border-radius: 1.5rem; background: linear-gradient(var(--flt), var(--flt)) 50% 0.75rem / 3.5rem 3px no-repeat, var(--void); }
+.tester-phone li { margin-top: 0.375rem; }
+.tester-part { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.5rem; width: 100%; min-height: 2.75rem; padding: 0.5rem 0.625rem; border: 1px solid var(--line); background: var(--plate); text-align: left; font-size: 0.9375rem; line-height: 1.4; color: var(--ink); }
+button.tester-part { cursor: pointer; }
+button.tester-part:hover { border-color: var(--cyan); background: var(--sel-fill); }
+.tester-act { font-size: 0.875rem; color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
+.tester-art { display: grid; gap: 0.25rem; justify-items: start; min-width: 0; }
+.tester-art.is-pickup { display: block; }
+.is-out .tester-part { border-style: dashed; border-color: var(--flt); background: none; color: var(--dim); }
+.is-out .tester-art { text-decoration: line-through; }
+.is-out .tester-art :is(svg, .tester-dots, .tester-box, .tester-days) { display: none; }
+
+.tester-cake { display: flex; align-items: center; gap: 0.75rem; }
+.tester-cake > span > b { display: block; }
+.tester-cake svg { width: 4rem; height: 3rem; fill: rgb(255 182 72 / 0.12); stroke: var(--amber); stroke-width: 1.75; filter: drop-shadow(0 0 4px rgb(255 182 72 / 0.4)); }
+.tester-box { width: 100%; padding: 0.125rem 0.5rem; border: 1px solid var(--flt); color: var(--dim); }
+.tester-dots { display: flex; gap: 0.5rem; }
+.tester-dots i { width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--amber); }
+.tester-dots i:nth-child(2) { background: var(--red); }
+.tester-dots i:nth-child(3) { background: var(--violet); }
+.tester-dots i:nth-child(4) { background: var(--azure); }
+.tester-dots i:nth-child(5) { background: var(--teal); }
+.tester-days { display: flex; gap: 0.375rem; }
+.tester-days span { padding: 0 0.625rem; border: 1px solid var(--flt); }
+.tester-days .is-on { border-color: var(--cyan); background: var(--sel-fill); font-weight: 700; color: var(--cyan); }
+.tester-order { padding: 0.25rem 1rem; border: 1px solid var(--teal); font-weight: 700; color: var(--teal); }
+.is-out .tester-order { border: 0; padding: 0; font-weight: 400; color: inherit; }
+
+.tester-says, .tester-pieces { display: grid; gap: 0.5rem; margin-bottom: 1rem; }
+.tester-pieces { margin-top: 1rem; }
+.tester-pieces fieldset { display: grid; gap: 0.5rem; align-content: start; min-width: 0; }
+:is(.tester-says, .tester-pieces) label { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0.5rem 0.75rem; border: 1px solid var(--edge); line-height: 1.4; cursor: pointer; }
+:is(.tester-says, .tester-pieces) label:hover { background: var(--sel-fill); }
+:is(.tester-says, .tester-pieces) label:has(input:checked) { border-color: var(--cyan); background: var(--sel-fill); box-shadow: inset 0 0 0 1px var(--cyan); }
+:is(.tester-says, .tester-pieces) input { width: 1.125rem; height: 1.125rem; accent-color: var(--cyan); }
+
+.tester-told { margin: 0.75rem 0; }
+.tester-phone.is-live li { scroll-margin: 10rem 0 7rem; }
+.tester-phone .is-seen .tester-part { border-color: var(--flt); }
+.tester-phone [data-now] .tester-part { border-color: var(--cyan); box-shadow: 0 0 14px -2px var(--tg), inset 0 0 14px -6px var(--tg); }
+.tester-quote { position: relative; display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.5rem; align-items: center; padding: 0.375rem 0.5rem 0.5rem; animation: tester-in var(--dur-slow) var(--ease-hud); }
+.tester-quote svg.hz-i { width: 1.5rem; height: 1.5rem; stroke-width: 2.5; }
+[data-now] .tester-quote { font-weight: 700; }
+@keyframes tester-in { from { opacity: 0; transform: translateY(-4px); } }
+
+.tester-end { scroll-margin-bottom: 7rem; }
+.tester-answer { margin-top: 1rem; }
+.tester-answer b { color: var(--cyan); }
+.tester-out { --t: var(--amber); --tg: rgb(255 182 72 / 0.4); display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0.75rem; margin-top: 0.75rem; padding: 0.75rem; border: 1px solid var(--t); box-shadow: inset 0 0 18px -8px var(--tg); }
+.tester-out[data-tone="teal"] { --t: var(--teal); --tg: rgb(55 220 192 / 0.45); }
+.tester-out svg.hz-i { width: 2.25rem; height: 2.25rem; }
+.tester-out b { color: var(--t); }
+
+.tester-note { padding: 0.875rem 1rem; border-left: 2px solid var(--cyan); background: var(--plate); font-size: 1.0625rem; line-height: 1.7; }
+.tester-note b { color: var(--cyan); }
+.tester-gap { display: inline-block; width: 6rem; border-bottom: 2px dashed var(--flt); }
+
+@media (max-width: 39.99rem) {
+  .tester-ctl { position: sticky; top: 5.75rem; z-index: 2; padding-block: 0.5rem; background: var(--hull); }
+  .tester-ctl .btn { width: 100%; }
+}
+@media (min-width: 40rem) {
+  .tester-set { grid-template-columns: 18rem minmax(0, 1fr); }
+  .tester-phone { margin: 0; width: 18rem; }
+  .tester-pieces { grid-template-columns: 0.7fr 1.15fr 1.15fr; gap: 1rem; }
+  /* What Nadia says sits outside the phone, level with the part she's looking at. */
+  .tester-phone.is-live li { position: relative; }
+  .tester-quote { position: absolute; left: calc(100% + 0.75rem); top: 50%; width: 20rem; padding: 0; translate: 0 -50%; }
+  .tester-quote::before { content: ""; position: absolute; right: 100%; top: 50%; width: 0.75rem; border-top: 2px solid var(--cyan); }
+}

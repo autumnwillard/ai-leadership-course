@@ -1,0 +1,61 @@
+/* "Plan the school fair" (U3.2): a day calendar with one column per agent. HUD tokens only. */
+.toy-lanes { display: grid; gap: 1.25rem; }
+.toy-lanes-jobs { display: grid; gap: 0.5rem; align-content: start; }
+.toy-lanes-jobs li { --t: var(--cyan); --tg: transparent; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0.375rem 0.625rem; padding: 0.625rem 0.75rem; border: 1px solid var(--line); background: var(--plate); }
+.toy-lanes-jobs li.is-in { --t: var(--dim); background: none; }
+.toy-lanes-jobs svg.hz-i { width: 1.75rem; height: 1.75rem; stroke-width: 2.25; }
+.toy-lanes-jobs .num { margin-left: 0.25rem; font-size: 0.875rem; color: var(--dim); }
+.toy-lanes-jobs small { display: block; font-size: 0.9375rem; line-height: 1.35; }
+.toy-lanes-jobs div { grid-column: 2; display: flex; gap: 0.5rem; }
+.toy-lanes-jobs button { flex: 1; min-height: 2.75rem; border: 1px solid var(--edge); font-size: 0.9375rem; color: var(--ink); cursor: pointer; }
+.toy-lanes-jobs button:hover { background: var(--sel-fill); }
+.toy-lanes-jobs button[aria-pressed="true"] { border-color: var(--cyan); background: var(--cyan); color: var(--on-cyan); font-weight: 700; }
+.toy-lanes button:disabled { cursor: default; }
+
+.toy-lanes-cal { --u: 3.25rem; --head: 2.75rem; position: relative; display: grid; grid-template-columns: 3rem repeat(2, minmax(0, 1fr)); gap: 0 0.5rem; margin-top: 0.625rem; padding: 0 0.5rem 0.5rem; border: 1px solid var(--line); background: var(--void); }
+.toy-lanes-axis { padding-top: var(--head); }
+.toy-lanes-axis span { display: block; height: var(--u); font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1; color: var(--dim); }
+.toy-lanes-lane h5 { --t: var(--violet); --tg: rgb(183 156 255 / 0.4); display: flex; align-items: center; justify-content: center; gap: 0.375rem; height: var(--head); font-size: 0.9375rem; font-weight: 700; }
+.toy-lanes-lane h5 svg.hz-i { width: 1.5rem; height: 1.5rem; stroke-width: 2.5; }
+.toy-lanes-lane ol { height: calc(var(--u) * var(--tens)); background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% var(--u), rgb(95 230 255 / 0.02); }
+.toy-lanes-lane li { height: calc(var(--u) * var(--len)); padding: 2px 0; }
+.toy-lanes-lane button { position: relative; display: flex; flex-wrap: wrap; align-content: center; align-items: center; justify-content: space-between; gap: 0 0.5rem; width: 100%; height: 100%; padding: 0.25rem 0.5rem; border: 1px solid var(--edge); background: var(--hover); font-size: 0.9375rem; line-height: 1.2; text-align: left; color: var(--ink); cursor: pointer; }
+.toy-lanes-lane button:hover:enabled { border-color: var(--cyan); }
+/* Fills from the top as the agent works. */
+.toy-lanes-lane button::before { content: ""; position: absolute; inset: 0; background: rgb(95 230 255 / 0.2); transform: scaleY(var(--did)); transform-origin: top; }
+.toy-lanes-lane button > :not(.sr-only) { position: relative; }
+.toy-lanes-lane em { font-style: normal; font-weight: 700; color: var(--teal); }
+.toy-lanes-lane [data-state="on"] button { border-color: var(--cyan); }
+.toy-lanes-lane [data-state="done"] button { flex-wrap: nowrap; border-color: var(--teal); }
+.toy-lanes-lane [data-state="done"] button::before { background: rgb(55 220 192 / 0.12); }
+.toy-lanes-lane [data-state="bad"] button { border: 2px dashed var(--red); }
+.toy-lanes-lane [data-state="bad"] button::before { background: rgb(255 133 149 / 0.12); }
+.toy-lanes-lane [data-state="bad"] em { color: var(--red); }
+
+.toy-lanes-due { position: absolute; left: 3.75rem; right: 0; top: calc(var(--head) + var(--u) * 5); height: 0; border-top: 2px dashed var(--amber); text-align: center; pointer-events: none; }
+.toy-lanes-due span { display: inline-block; margin-top: 0.25rem; padding: 0 0.5rem; background: var(--void); font-size: 0.875rem; font-weight: 700; color: var(--amber); }
+.toy-lanes-now { position: absolute; left: 0; right: 0; top: calc(var(--head) + var(--u) * var(--at)); border-top: 2px solid var(--cyan); box-shadow: 0 0 10px var(--glow); }
+
+.toy-lanes-read { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.toy-lanes-read > div { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.75rem; }
+.toy-lanes-paper { min-width: 0; padding: 0.5rem; border: 1px solid var(--edge); background: var(--plate); }
+.toy-lanes-paper h5 { padding: 0.125rem 0.375rem 0.375rem; font-family: var(--font-display); font-weight: 700; color: var(--cyan); }
+.toy-lanes-paper button { display: block; width: 100%; min-height: 2.75rem; margin-top: 0.25rem; padding: 0.375rem; border: 1px solid var(--line); font-size: 0.9375rem; line-height: 1.35; text-align: left; color: var(--ink); cursor: pointer; }
+.toy-lanes-paper button:hover { background: var(--sel-fill); }
+.toy-lanes-paper button[aria-pressed="true"] { border-color: var(--cyan); background: var(--sel-fill); box-shadow: inset 4px 0 0 var(--cyan); }
+.toy-lanes-paper button[data-clash] { border: 2px dashed var(--amber); box-shadow: inset 4px 0 0 var(--amber); font-weight: 700; }
+
+.toy-lanes-say { min-height: 1.5rem; margin-top: 1rem; }
+.toy-lanes-say[data-tone] p { max-width: 68ch; }
+.toy-lanes-say:not([data-tone=""]) { --t: var(--cyan); padding: 0.75rem 1rem; border: 1px solid var(--t); }
+.toy-lanes-say[data-tone="red"] { --t: var(--red); }
+.toy-lanes-say[data-tone="amber"] { --t: var(--amber); }
+.toy-lanes-say[data-tone="teal"] { --t: var(--teal); }
+.toy-lanes-say b { color: var(--t); }
+.toy-lanes-bad { display: grid; gap: 0.5rem; margin: 0.375rem 0 0.5rem; }
+
+@media (min-width: 40rem) {
+  .toy-lanes { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .toy-lanes-read > div { gap: 1rem; }
+  .toy-lanes-paper { padding: 0.75rem; }
+}

@@ -6,4 +6,4 @@ if [ -f .claude/settings.json ]; then echo "There is already a .claude/settings.
 mkdir -p .claude/hooks
 cp hook-kit/protect-published.sh .claude/hooks/
 cp hook-kit/settings.json .claude/settings.json
-echo "Hook installed. Start a new session so it loads."
+echo "Hook installed. Start a new session so you know it's loaded."
