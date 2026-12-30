@@ -1,0 +1,185 @@
+import { DialsToy } from "@/components/toys/dials-toy";
+import { DialsMultiply, LastStep } from "@/components/visuals/dials";
+
+<Step>
+
+## Four AI jobs, all on the most expensive setting
+
+In this lesson you'll choose which AI model to use for a job, and how hard it should work on it. You'll do that for four jobs with a small budget, and then practice explaining your choice to the person who pays for it.
+
+Here's the situation. You manage a team at Larkspur, a made-up company that sells a scheduling app to businesses. Your team looks after four jobs that the company has handed to an AI model:
+
+| Job | What the AI does | How often |
+|---|---|---|
+| **Label messages** | Marks each customer message as billing, bug or how-to, so it goes to the right team | 60,000 a month |
+| **Live help** | Answers customers' questions in the app while they wait | 20,000 a month |
+| **Check contracts** | Reads each contract before Larkspur signs it, and lists the risky parts for the lawyer | 40 a month |
+| **Sum up accounts** | Writes a page about each customer over the weekend, for the sales team to read before they call | 2,000 a month |
+
+Raj, the engineer who set them up, had to choose a model for each job. He hadn't tested any others, so he put all four on the strongest one and told it to work as hard as it could. That seemed like the safe choice.
+
+It costs $8,720 a month. Gwen, the VP of Product, has agreed to pay $950. If you can't get the bill down to that, she'll have to switch some of the jobs off. But if you make them cheaper and they start getting things wrong, that's a problem too. So you need to find out how much each job needs.
+
+<Predict
+  id="j1-1.predict-strongest"
+  question="All four jobs run on the strongest model, working as hard as it can. One of them is already going badly because of that. Which one?"
+  options={[
+    "Label messages",
+    "Live help",
+    "Check contracts",
+    "Sum up accounts",
+  ]}
+  explain="It's live help. The answers are nearly always right, but each one takes about a minute, and a customer is watching the screen. Many give up and phone instead. For the other three jobs, nobody is waiting, so a slow answer does no harm. They may still cost far more than they need to."
+/>
+
+</Step>
+
+<Step>
+
+## What the two dials do
+
+You can change two things about each job. Think of them as two dials.
+
+**The model** is which AI does the work. AI companies sell several at once, from small, fast, cheap ones to large ones that can handle harder problems and cost much more. These sizes are often called <Term id="model-tier">tiers</Term>. In this lesson we'll call them small, middle and strongest, because the names on sale keep changing.
+
+**The effort** is how much work that model puts in before it answers. Anthropic, the company that makes Claude, has this setting on its models. It says that [higher levels can do more, and lower levels are faster and cheaper](https://platform.claude.com/docs/en/build-with-claude/effort). You'll also hear it called <Term id="reasoning-effort">reasoning effort</Term>.
+
+It's a bit like giving work to people. The model is who you ask, and the effort is how long you give them. An expert with five minutes and a capable colleague with a whole afternoon might do equally well on the same report. But if the job needs knowledge your colleague doesn't have, a longer afternoon won't help.
+
+You pay for both. A stronger model charges more for the same amount of work, and higher effort means more work.
+
+<DialsMultiply />
+
+</Step>
+
+<Step>
+
+## Set the dials for the four jobs
+
+Now find a setting for each of Larkspur's jobs. You can see the time and the cost as soon as you turn a dial, because your engineers can estimate those. You can't see how good the results are until you test.
+
+For a test, the AI does the job on 100 past examples where your team already knows the right answer, and you count how many it gets right. Testing takes your engineers' time, so you only get seven.
+
+<DialsToy />
+
+</Step>
+
+<Step>
+
+## Why the four settings came out different
+
+Raj's choice was good enough for three of the jobs. It was also too slow for one, and it cost about nine times what Gwen will pay. Here's what each job needed instead:
+
+- **Label messages** is easy, so the small model at low effort was enough. This job runs 60,000 times a month, so the change saves $2,388 a month.
+- **Live help** has to be quick. That rules out most settings before you test anything. The small model was fast but got too many answers wrong, which left the middle model at low effort.
+- **Check contracts** is hard, and a mistake can cost Larkspur for years. Only the strongest model found enough of the risks. It runs just 40 times a month, so you can afford it.
+- **Sum up accounts** needed more than the middle model's quick attempt. Giving that model more effort worked as well as moving to the strongest one, and it cost $100 a month less.
+
+The last one is easy to miss, because when a result isn't good enough, most people ask for a better model. Anthropic's advice is that [changing the effort often works better than switching models](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model). That's one company talking about its own models, so test it on yours.
+
+But more effort stops helping at some point. Look at what happened to the summaries.
+
+<LastStep />
+
+Going from high to max cost another $400 a month for one more good summary in a hundred. Anthropic says something similar about its most capable public model: the highest level is slower and costs more than the one below it, [often for only a small gain](https://platform.claude.com/docs/en/build-with-claude/effort).
+
+</Step>
+
+<Step>
+
+## Where to start with a job of your own
+
+You won't have the time to test every setting, so it matters where you begin. Anthropic describes [two ways to do it](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model):
+
+- **Start cheap and move up** when the job is simple, runs very often or has to be quick. Labeling messages is like that. Stop as soon as the results are good enough.
+- **Start strong and move down** when the job is hard and mistakes are expensive, like the contracts. First find out if any setting can do it. Then try cheaper ones until the results get worse, and go back to the last one that was good enough.
+
+Either way, you need your own examples. Someone else's results come from someone else's work. A model that's good at summing up news articles may still leave out what your customers were promised. Before you test, decide with the people who use the results how many have to be right. A set of examples you can run again like this is called an <Term id="eval">eval</Term>.
+
+Be careful with small differences. If one setting gets 96 right out of 100 and another gets 98, that's two examples, and it could be luck. When a mistake would be expensive, test on more examples before you decide. And keep a person checking the work. Larkspur's lawyer should still read the contracts, because even the best setting missed something in two out of 100.
+
+</Step>
+
+<Step>
+
+## Say what you'd give up
+
+A cheaper setting usually gets a few more things wrong. The person who pays should hear that from you before you switch, along with what they'd save.
+
+Try it with a fifth job. When a client emails a clinic to ask for an appointment, the AI suggests a time, and a receptionist checks it before replying. It does this 5,000 times a month. If the time is wrong, the receptionist spends about two minutes finding a better one. You tested three settings on the same 100 past emails:
+
+| Setting | Right, out of 100 | Time for one | Cost a month |
+|---|---|---|---|
+| **Today:** strongest, high effort | 97 | 12 seconds | $900 |
+| **B:** middle, medium effort | 94 | 4 seconds | $180 |
+| **C:** small, high effort | 81 | 2 seconds | $36 |
+
+Which one would you choose? Write Gwen two or three sentences that say what Larkspur saves and what it gives up. Work out how many more suggestions would be wrong in a month, and how long they'd take to fix. Then compare yours with this one:
+
+> I'd move this job to setting B. It saves $720 a month, and receptionists get each suggestion eight seconds sooner. In our test, 3 more suggestions in 100 were wrong. That would be about 150 more a month, or five hours of receptionists' time, and they'd catch them before the client sees anything. I'd like to run 200 more emails first, because three is a small difference.
+
+Setting C looks cheaper still. But 16 more wrong in every 100 is 800 a month, and at two minutes each, that's nearly 27 hours of fixing to save another $144. So count what the mistakes cost you, as well as what the AI costs.
+
+In this example, every wrong time takes about as long to fix as any other. Often some mistakes are much worse than others, so read the wrong answers as well as counting them.
+
+If you need to work out what an AI feature costs for each customer, [P5.5](/m/p5-shipping-ai-features/05-what-each-use-costs) shows you how.
+
+</Step>
+
+<Step>
+
+## Try it on two more jobs
+
+<Check
+  id="j1-1.check-next-test"
+  objective="j1.dial"
+  question="Every night, an AI job plans the next day's route for each of Larkspur's 12 visiting trainers. It uses the middle model at low effort. In your test, 84 of 100 routes were good enough, and you need 90. The small model got 61, even at max effort. A colleague says it's time to move to the strongest model. What do you test next?"
+  options={[
+    "The strongest model at max effort, to be sure that it passes",
+    "The small model again, on a hundred different routes",
+    "The middle model again, with the effort turned up",
+    "Nothing yet, since 84 is close enough to 90 for a nightly job",
+  ]}
+  answer={2}
+  why={{
+    0: "It may well pass, but you'd be testing the most expensive setting there is, and you still wouldn't know if a cheaper one does the job.",
+    1: "It was 29 short with the effort all the way up. Different routes won't close a gap that big.",
+    3: "You decided that 90 was needed. At 84, trainers would get a bad route about one time in six.",
+  }}
+  explain="It's only six short, it's still at low effort, and nobody is waiting at night, so it can take longer. If more effort doesn't get it to 90, the strongest model is the next thing to try."
+/>
+
+<Check
+  id="j1-1.check-give-up"
+  objective="j1.dial"
+  question="An AI job reads the messages patients send to a clinic and marks each one urgent or routine. Staff read the urgent ones right away and the rest the next day. You need 95 of 100 right. Today's setting gets 97, and its three mistakes were routine messages marked urgent. A cheaper setting gets 96 and saves $600 a month. Two of its four mistakes were urgent messages marked routine. What do you do?"
+  options={[
+    "Switch, because 96 is above the 95 you agreed on",
+    "Stay, because the cheaper one left urgent messages until the next day",
+    "Switch, and ask staff to look out for urgent messages that were marked routine",
+    "Stay until a cheaper setting gets 97 right as well",
+  ]}
+  answer={1}
+  why={{
+    0: "The total passes, but it treats every mistake the same. A patient who needs help today would wait until tomorrow.",
+    2: "Staff would have to read every routine message the same day to find them, and that's the work this job is meant to save.",
+    3: "A setting could get 97 right and still miss urgent messages. The total won't tell you.",
+  }}
+  explain="Today's mistakes cost staff a few minutes. The cheaper setting's mistakes could harm somebody. Tell the person who pays exactly that: you'd save $600 a month, and some urgent messages would wait a day. You could also set a second target, just for urgent messages."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- You have two dials: **which model** does the job, and **how much effort** it puts in. Turning up either one costs more.
+- The strongest setting can be **too slow, or cost far more than the job needs**.
+- Ask **how hard the job is, whether anyone is waiting and how often it runs**. Then start cheap and move up, or start strong and move down.
+- Before you move to a stronger model, **try more effort on the one you have**.
+- **Test on your own examples** before you switch, and say what you'd save and what you'd give up.
+</Callout>
+
+**Try it this week:** ask your team which model and effort level each of your AI jobs uses, and why. Pick one where the answer is "it seemed safest". Test a cheaper setting on 100 past examples, and write down what you'd save and what you'd give up.
+
+</Step>

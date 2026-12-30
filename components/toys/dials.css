@@ -1,0 +1,89 @@
+/* "Set the dials for four AI jobs" (J1.1). HUD tokens only. */
+.dials-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+.dials-tabs button { --t: var(--dim); --tg: transparent; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); grid-template-rows: 1fr auto auto; gap: 0 0.5rem; align-items: center; padding: 0.5rem 0.625rem; border: 1px solid var(--edge); text-align: left; line-height: 1.3; color: var(--ink); cursor: pointer; }
+.dials-tabs button:hover:enabled { background: var(--sel-fill); }
+.dials-tabs button[aria-pressed="true"] { --t: var(--cyan); --tg: var(--glow-2); border-color: var(--cyan); background: var(--sel-fill); box-shadow: inset 0 0 0 1px var(--cyan); }
+.dials-tabs button:disabled { border-color: var(--line); cursor: default; }
+.dials-tabs svg.hz-i { width: 1.75rem; height: 1.75rem; grid-row: span 2; }
+.dials-tabs .dials-cost { grid-column: 2; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.dials-tabs small { grid-column: 1 / -1; margin-top: 0.25rem; font-size: 0.875rem; color: var(--dim); }
+.dials-tabs i { font-style: normal; font-weight: 700; }
+.dials-tabs [data-state="ok"] small { color: var(--teal); }
+.dials-tabs [data-state="bad"] small, .dials-tabs [data-state="slow"] small { color: var(--red); }
+@media (min-width: 40rem) { .dials-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.dials-bill { margin-top: 0.875rem; }
+.dials-bill p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+.dials-bill b { font-family: var(--font-mono); font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.dials-bill p span:last-child { align-self: center; font-weight: 700; color: var(--teal); }
+.dials-bill[data-over] p span:last-child { color: var(--red); }
+.dials-bill small { font-size: 0.875rem; color: var(--dim); }
+.dials-bar { position: relative; display: flex; height: 1.25rem; margin: 0.375rem 0 0.25rem; border: 1px solid var(--line); background: var(--void); }
+.dials-bar i { border-right: 2px solid var(--hull); background: var(--teal); transition: width var(--dur-slow) var(--ease-hud), background-color var(--dur-slow); }
+.dials-bill[data-over] .dials-bar i { background: var(--red); }
+.dials-bar em { position: absolute; top: -5px; bottom: -5px; width: 3px; background: var(--ink); box-shadow: 0 0 0 2px var(--hull); transition: left var(--dur-slow) var(--ease-hud); }
+
+.dials-job { margin-top: 1rem; padding-top: 0.875rem; border-top: 1px solid var(--line); }
+.dials-need { margin-top: 0.375rem; }
+.dials-pair { display: grid; gap: 0.75rem; margin-top: 0.875rem; }
+@media (min-width: 48rem) { .dials-pair { grid-template-columns: 1fr 1fr; } }
+.dials-dial { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.75rem; align-items: center; padding: 0.625rem 0.75rem; border: 1px solid var(--line); background: radial-gradient(circle at 2.75rem 50%, rgb(90 162 255 / 0.16), transparent 5rem), var(--void); }
+.dials-dial .toy-seg-l { margin-bottom: 0.25rem; }
+.dials-dial .seg { display: flex; flex-wrap: nowrap; width: 100%; }
+.dials-dial .seg label { flex: 1 1 auto; }
+.dials-dial .seg span { justify-content: center; min-height: 2.75rem; padding-inline: 0.375rem; }
+.dials-knob { width: 4.5rem; height: 4.5rem; cursor: pointer; }
+.dials-knob circle { fill: var(--hull); stroke: var(--cyan); stroke-width: 2; filter: drop-shadow(0 0 5px var(--glow-2)); }
+.dials-knob line { stroke: var(--flt); stroke-width: 3; }
+.dials-knob line.is-on { stroke: var(--cyan); }
+.dials-knob path { stroke: var(--cyan); stroke-width: 4; stroke-linecap: round; }
+.dials-needle { transform-origin: 40px 40px; transition: transform var(--dur-slow) var(--ease-hud-snap); }
+
+.dials-out { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.75rem; }
+.dials-out > div { padding: 0.5rem 0.75rem; border: 1px solid var(--line); background: var(--plate); }
+.dials-out dt, .dials-out .dials-why { font-size: 0.875rem; color: var(--dim); }
+.dials-out dd:not(.dials-why) { font-weight: 700; font-size: 1.125rem; }
+.dials-out [data-bad] { border-color: var(--red); }
+.dials-out [data-bad] dd { color: var(--red); }
+
+.dials-test { display: grid; gap: 1rem; margin-top: 1rem; }
+@media (min-width: 48rem) { .dials-test { grid-template-columns: minmax(0, 1fr) 18rem; gap: 1.5rem; } }
+.dials-sq { display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); gap: 3px; }
+.dials-sq i { aspect-ratio: 1; border: 1px solid var(--flt); }
+.dials-sq[data-has] i { border: 0; background: var(--teal); animation: dials-in var(--dur-base) both; }
+.dials-sq[data-has] i.is-bad { background: var(--red); transform: rotate(45deg) scale(0.8); }
+@keyframes dials-in { from { opacity: 0; } }
+.dials-say { min-height: 4.5rem; margin-top: 0.625rem; }
+.dials-map { width: 100%; align-self: start; border-collapse: collapse; font-size: 0.875rem; }
+.dials-map caption { padding-bottom: 0.375rem; text-align: left; color: var(--dim); }
+.dials-map th { padding: 0.25rem; font-weight: 400; color: var(--dim); }
+.dials-map th[scope="row"] { padding-left: 0; text-align: left; }
+.dials-map tbody td { height: 2rem; border: 1px solid var(--line); text-align: center; white-space: nowrap; font-family: var(--font-mono); color: var(--dim); }
+.dials-map [data-went="ok"] { color: var(--teal); }
+.dials-map [data-went="bad"] { color: var(--red); }
+.dials-map [data-now] { outline: 2px solid var(--cyan); outline-offset: -2px; }
+
+.dials-row .btn { min-height: 2.75rem; }
+.dials-row [aria-disabled="true"] { background: none; border-color: var(--line); color: var(--dim); box-shadow: none; cursor: default; }
+.dials-left { display: flex; align-items: center; gap: 0.5rem; }
+.dials-left > span { display: flex; gap: 3px; }
+.dials-left i { width: 0.5rem; height: 1rem; border: 1px solid var(--flt); }
+.dials-left i.is-on { border-color: var(--cyan); background: var(--cyan); }
+
+.dials-end { margin-top: 1rem; padding: 1rem; border: 1px solid var(--amber); }
+.dials-end[data-won] { border-color: var(--teal); }
+.dials-end h4 { font-size: 1.125rem; }
+.dials-end h4:focus { outline: none; }
+.dials-end ul { display: grid; gap: 0.75rem; margin: 0.875rem 0; }
+.dials-end li { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: 0.5rem; }
+.dials-end i { font-style: normal; font-weight: 700; color: var(--red); }
+.dials-end [data-ok] i { color: var(--teal); }
+.dials-end small { margin-left: 0.25rem; font-size: 0.875rem; color: var(--dim); }
+.dials-end li span { display: block; }
+.dials-tip { margin-bottom: 1rem; }
+.dials-row { gap: 0.75rem; }
+.dials-row .btn { padding-inline: 0.75rem; }
+@media (max-width: 40rem) {
+  .dials-dial { grid-template-columns: 3.25rem minmax(0, 1fr); padding-inline: 0.5rem; }
+  .dials-knob { width: 3.25rem; height: 3.25rem; }
+}

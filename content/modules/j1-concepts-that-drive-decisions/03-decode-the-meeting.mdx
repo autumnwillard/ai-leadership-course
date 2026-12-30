@@ -1,0 +1,157 @@
+import { MeetingToy } from "@/components/toys/meeting-toy";
+import { BestAndWorst, ThreeGaps } from "@/components/visuals/meeting";
+
+<Step>
+
+## A meeting where you have the last word
+
+In this lesson you'll sit in on a ten-minute meeting about an AI feature. You'll work out which claims somebody has checked, ask about the ones that matter, and then decide if the feature is ready.
+
+You work at Larkspur, a made-up company that sells a scheduling app to clinics, and you have the final say on what gets released. When a clinic is closed, patients leave phone messages, like "I can't make Thursday, could I come in next week?" In the morning, a receptionist plays every message and changes the calendar by hand.
+
+Your team has built an AI to do that. It listens to each message, works out what the patient wants, and changes the calendar itself. You've already agreed that it's worth building. Now the team would like to turn it on for all 600 clinics on Monday.
+
+If it works, receptionists get their mornings back. If it changes the wrong appointment, a patient could turn up to find that they're not in the calendar.
+
+You haven't seen the tests, so you'll have to decide from what people tell you. They aren't trying to mislead you, but they've worked hard on this and they believe in it. That can make a guess and a test result sound the same.
+
+</Step>
+
+<Step>
+
+## Spot the claim that somebody has checked
+
+Before the meeting, let's practice on something smaller. A friend of yours helps to run a nature reserve. They've started using an AI that counts the birds in photos of the lake, and the volunteers have a lot to say about it.
+
+<Predict
+  id="j1-3.predict-birds"
+  question="Four volunteers tell your friend how the AI is doing. Which of them has checked?"
+  options={[
+    "“It's 99% reliable.”",
+    "“It copes with any photo you give it, even in fog.”",
+    "“In October it matched our own count on 288 of 300 photos.”",
+    "“We've all tested it a lot, and everyone's happy with it.”",
+  ]}
+  explain="The third volunteer tells you what they did: they counted the birds in 300 photos themselves, and the AI got the same number for 288 of them. You could look at the same photos and see if you agree. The others might be right too, but you can't tell from what they said."
+/>
+
+When somebody has checked a claim, they can usually tell you three things: what they counted, what they tried it on, and when. Here are two of the volunteers' claims, side by side.
+
+<ThreeGaps />
+
+A gap doesn't mean that the claim is wrong, or that anybody is hiding something. People leave out details to save time. The volunteer who said 99% may have a full page of results at home. A gap only tells you that there's something left to ask.
+
+It also works the other way. A claim can be carefully checked and still not tell you what you need to know. If your friend wants to know how many ducks there are, a perfect count of all the birds won't help.
+
+</Step>
+
+<Step>
+
+## Use your three questions
+
+Now for the meeting at Larkspur. Four people are at the table with you, and between them they've said eight things about the AI. The meeting is nearly over, so you can't ask about all of them.
+
+Read everything first. Then decide which claims you need to know more about before you can say yes. You have three ways to ask about each one, and the way you ask affects what you get back.
+
+<MeetingToy />
+
+</Step>
+
+<Step>
+
+## Choose the claim that could change your decision
+
+Most of the claims in that meeting had gaps, and you couldn't fill them all. So how do you choose? Before you ask, imagine the best answer you could get, and then the worst. If you'd make the same decision either way, save your question.
+
+<BestAndWorst />
+
+Marcus was right that the AI had become faster. But the messages come in while the clinic is closed, so it has all night to work through them. Whatever the exact time was, it couldn't help you decide about Monday.
+
+Two things could. The first was whether anyone had tested it on the real job, which is changing the right appointment. You could find that out from "95% accurate" or from "it's worked every time I've tried it", because both are claims about testing. The second was what happens after a mistake, which was behind "the clinic will catch it".
+
+Those two are worth finding out about almost any AI feature, because every one of them gets some things wrong. You need to know how often, and who would notice.
+
+The answers are useful to the team as well. If you say "not yet" without a reason, they have to guess what you want. If you say "I'd like to know how often it changes the right appointment, and I'd like the clinic to see each change", they can start on it that afternoon.
+
+</Step>
+
+<Step>
+
+## Ask so that people can give you a real answer
+
+"Are you sure it's accurate?" sounds like a careful question. But nearly everyone will say yes, and you'll know as much as you did before. You've asked how the person feels, so that's what they tell you.
+
+Ask about what they did instead. Questions that start with "what", "which", "how many" or "how would" are harder to answer with a yes. Here are four claims you'll hear a lot, and a question to ask about each one.
+
+| Somebody says | You could ask | What you'll find out |
+|---|---|---|
+| "It's 95% accurate." | "What does it have to do to count as accurate?" | Whether they measured the job you care about |
+| "The new model fixes that." | "Did you try the same examples on both?" | Whether they've seen it fixed, or expect it to be |
+| "We'll just <Term id="fine-tuning">fine-tune</Term> it." This means training the model further on your own examples. | "What have you tried so far?" | Whether there's a simpler fix. OpenAI's guide says to [start with the instructions](https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy) you give it |
+| "People love it." | "How many of them used it again this week?" | Whether they kept using it after the first try |
+
+A good question can still embarrass somebody if you ask it in the wrong way, especially in front of their boss. Then they'll defend the claim, and you won't hear about the problem. These things help:
+
+- **Say why you're asking.** "I have to explain this to the clinics, so what does the 95% count?" Now you're working on the same problem.
+- **Ask about the work.** "Has anyone tested this properly?" sounds like an accusation. "Which messages did you try it with?" is easy to answer, even if the answer is "only a few".
+- **Make it fine not to know.** "If you don't have that here, could you send it to me tomorrow?" People guess when they feel they have to answer on the spot.
+- **Thank people for an awkward answer.** Suppose Marcus says that nobody has counted the right appointments. If that gets Marcus into trouble, people will be slower to tell you about the next problem.
+
+If you already know what you want to ask, send it before the meeting. The person has time to look it up, and nobody is watching while they do.
+
+</Step>
+
+<Step>
+
+<Check
+  id="j1-3.check-checked"
+  objective="j1.decode"
+  question="You work for a website where people rent out their vacation homes. An AI now writes the first draft of each home's description, and the owner can change it. You're writing to your boss about how that's going, and you want to include one claim that somebody has checked. Which of these do you use?"
+  options={[
+    "“Quality is up 40% since we improved the instructions.”",
+    "“In May, owners published 121 of 150 drafts without changing a word.”",
+    "“The drafts are now better than what most owners would write themselves.”",
+    "“Every owner we've talked to is really happy with the drafts.”",
+  ]}
+  answer={1}
+  why={{
+    0: "It has a number, but it doesn't say how anyone measured quality. Your boss would ask, and you couldn't answer.",
+    2: "That could be true, but it sounds like somebody's opinion. It doesn't say who compared them, or how many.",
+    3: "You don't know how many owners that is, or how they were chosen. It could be three people who like the team.",
+  }}
+  explain="You know what was counted, on what, and when, so your boss can judge it. Say only what it shows, though. Owners left most of the drafts alone, but some of them may not have read them carefully. If you need to know whether the drafts are right, somebody has to compare them with the homes."
+/>
+
+<Check
+  id="j1-3.check-allergens"
+  objective="j1.decode"
+  question="You work for a company that sells frozen dinners. An AI reads each new recipe and lists the allergens for the label, and a food scientist checks every list. A colleague wants to stop those checks, because “the AI catches pretty much everything”. You have time for one question. Which do you ask?"
+  options={[
+    "“How sure are you that it's safe to stop checking?”",
+    "“How much time would the food scientist save every week?”",
+    "“Is there a newer model that would catch even more of them?”",
+    "“How many lists has the scientist had to correct, and what was missing?”",
+  ]}
+  answer={3}
+  why={{
+    0: "Your colleague wouldn't suggest it if they weren't sure, so you already know what they'll say.",
+    1: "You'd get a real number, but it wouldn't tell you if it's safe. A missed allergen can make somebody very ill, however much time you save.",
+    2: "You don't know yet what the current one misses, so you couldn't tell if a newer one was good enough.",
+  }}
+  explain="The scientist has checked every list, so somebody can look this up. Try the best and worst answers. If they've never had to correct one in thousands of recipes, you'd talk about it. If they added peanuts last week, the checks stay. The answer could change your decision, so it's worth your one question."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- A checked claim tells you **what was counted, on what, and when**. If something's missing, ask.
+- Imagine the **best and worst answers**. If you'd decide the same either way, ask about something else.
+- For an AI feature, find out **how often it gets the real job wrong**, and **who would notice**.
+- Ask **what people did**, because "are you sure?" only gets you a yes.
+</Callout>
+
+**Try it this week:** in your next meeting about AI, write down three claims exactly as people say them, and mark what's missing from each one. Then choose the one that matters most for the decision, and ask about it. If the moment passes, send the question afterward.
+
+</Step>

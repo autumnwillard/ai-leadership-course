@@ -1,0 +1,65 @@
+# J1 review cards. Format: see lib/content.ts (CardsMeta) and the notes in U1's cards.yaml.
+# Two per lesson. Ids are stable: renaming one starts its schedule over.
+cards:
+  # 01 · Choose a model, and how hard it should think
+  - id: j1.c.homework-marks
+    lesson: 01-tiers-effort-and-the-costqualityspeed-dial
+    objective: j1.dial
+    prompt: "You work at a language school. Every night, an AI model marks students' written homework, and teachers check the marks in the morning. It uses a middle-sized model at low effort, which means it puts little work into each answer. In a test on 100 pieces of past homework, 82 marks were fair, and the teachers need 90. The head of the school says, \"Let's just buy the best model.\" What do you suggest, and why?"
+    answer: "Before we pay for a stronger model, let's turn up the effort on the one we have and run the same 100 pieces of homework again. It's on low effort now, and it runs at night, so it doesn't matter if it takes longer. If it reaches 90, we're probably paying less than we would for the strongest model. If it doesn't, we'll test the stronger one next."
+    rubric:
+      - "Suggests testing higher effort on the same model first."
+      - "Points out that nobody is waiting, so slower is fine."
+      - "Uses the same past homework and the target of 90 to decide, and moves to a stronger model if that fails."
+
+  - id: j1.c.furniture-savings
+    lesson: 01-tiers-effort-and-the-costqualityspeed-dial
+    objective: j1.dial
+    prompt: "You work for a furniture store. An AI model writes 2,000 product descriptions a month, and an editor corrects them before they're published, at about three minutes each. You tested a cheaper setting on 100 past products. It would save $1,100 a month, but 5 more descriptions in every 100 need correcting. Your manager pays the bill and asks if you should switch. What do you tell them?"
+    answer: "I'd switch, and here's what we'd give up. We'd save $1,100 a month. About 100 more descriptions a month would need correcting, which is roughly five hours of the editor's time. The editor sees them all first, so customers shouldn't notice. Before we switch, I'd check with the editor that they have those hours, and read the extra mistakes to make sure none are serious, like a wrong size."
+    rubric:
+      - "Gives both sides: $1,100 saved, and about 100 more corrections a month."
+      - "Turns the extra mistakes into something the manager can picture, about five hours of work."
+      - "Looks at what kind of mistakes they are, as well as how many."
+
+  # 02 · Work out why an AI gets it wrong, and fix it
+  - id: j1.c.train-tickets
+    lesson: 02-the-four-levers
+    objective: j1.levers
+    prompt: "You manage the staff at a railway station. They ask an AI about the rules for refunding tickets, and it sometimes gives an old one. The rules are in a handbook that's updated most months. Your director wants to train your own AI model on the handbook, so that it \"knows the rules by heart\". What do you say?"
+    answer: "\"I want to fix this too, but the rules would change and the model would still know the old ones, so we'd have to train it again most months. What was the AI given when it got a rule wrong? If it wasn't the current handbook, let's have it search that before it answers. If it still gets rules wrong with the right page in front of it, we'll work on its instructions. Training can come later, if it still isn't consistent.\""
+    rubric:
+      - "Explains that a trained model goes out of date when the rules change."
+      - "Asks what the AI was given when it answered, or what's been tried so far."
+      - "Suggests letting it search the current handbook first."
+
+  - id: j1.c.scratched-lenses
+    lesson: 02-the-four-levers
+    objective: j1.levers
+    prompt: "You run a chain of stores that sell glasses. An AI searches your policy pages and then answers customers. A colleague told you that this means it can't make mistakes anymore. Today it told a customer that their scratched lenses would be replaced for free. That's only true for premium lenses, and the customer has basic ones. How do you find out what went wrong, and what might you change?"
+    answer: "Look at the page the AI was given for that question. If it's an old page or the wrong one, fix the search so that it finds the right one. If the page does say \"premium lenses only\", the AI had the right text and misused it, so change the instructions. For example: \"If a rule depends on the type of lens, ask which type the customer has.\" Then ask it the same question again, along with a few similar ones."
+    rubric:
+      - "Opens the page the AI was given before choosing a fix."
+      - "Fixes the search if it found the wrong page, and the instructions if it had the right one."
+      - "Knows that an AI that looks things up can still be wrong."
+
+  # 03 · Ask the question that tests a vague claim
+  - id: j1.c.spot-on-bread
+    lesson: 03-decode-the-meeting
+    objective: j1.decode
+    prompt: "You work for a chain of bakeries. Your colleague Tess is showing the director an AI that predicts how many loaves each shop will sell, and says, \"It's been spot on every time I've looked.\" The director is about to let it decide how much every shop bakes. You'd like to know how well it's been tested, but you don't want to embarrass Tess in front of the director. What do you ask, and how do you put it?"
+    answer: "\"I'll have to explain this to the shops, Tess. Which shops and days have you looked at so far, and how close was it?\" That asks what Tess did, so it's easy to answer, even if it's only a few days. If Tess doesn't have the details, I'd say it's fine to send them tomorrow. I wouldn't ask \"Are you sure?\" or \"Has this been tested properly?\", because Tess would probably just defend it."
+    rubric:
+      - "Asks what Tess looked at, such as which shops, how many days or how close it was."
+      - "Makes it easy to answer, for example by giving a reason for asking or offering more time."
+      - "Avoids \"are you sure?\" and anything that sounds like an accusation."
+
+  - id: j1.c.power-tool-manuals
+    lesson: 03-decode-the-meeting
+    objective: j1.decode
+    prompt: "You work for a company that makes power tools. An AI translates the safety instructions, and a translator reads every translation before it's printed. A colleague wants to stop that last step. They say, \"It's 98% accurate, it's twice as fast as last year, and if something's wrong, customers will tell us.\" You can ask about one of those three claims. Which do you choose, what do you ask, and why?"
+    answer: "I'd choose the last one, and ask, \"How would a customer know that an instruction was wrong?\" Someone who only reads the translation can't compare it with the original, so we might not find out until somebody got hurt. Asking \"98% of what?\" would be a good choice too, because 98% of words isn't the same as 98% of safety steps. I'd leave the speed alone, because it wouldn't change what I decide about the translator."
+    rubric:
+      - "Chooses the claim about customers or the 98%, because the answer could change the decision."
+      - "Asks something specific, such as how a customer would notice or what the 98% counts."
+      - "Leaves the speed alone, because the decision would be the same either way."

@@ -2196,3 +2196,97 @@
   confidence: primary
   notes: 'See Server status.'
   tags: [u3]
+
+# ---------------------------------------------------------------------------
+# J1: models, effort and fixes
+# ---------------------------------------------------------------------------
+
+- id: anthropic-effort-setting
+  claim: 'Anthropic''s models have an effort setting. Higher levels use more text to work on an answer and can do more. Lower levels give up some of that to be faster and cheaper.'
+  source: https://platform.claude.com/docs/en/build-with-claude/effort
+  sourceTitle: 'Effort (Claude docs)'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"Higher effort levels spend more tokens for more capability. Lower levels give up some capability for faster, cheaper responses." Five levels: low, medium, high, xhigh, max. The default differs by model. Also: "Effort is a behavioral signal, not a strict token budget." The page is undated.'
+  tags: [j1]
+
+- id: anthropic-top-effort-small-gain
+  claim: 'Anthropic says that its most capable public model does most of what it can at the "high" effort level. The highest level runs slower and costs more than the one below it, often for only a small gain.'
+  source: https://platform.claude.com/docs/en/build-with-claude/effort
+  sourceTitle: 'Effort (Claude docs)'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'About Claude Fable 5.2: "Most of the gain in capability is already present at `high`, and above it, gains are uneven and depend on the task." At max: "It runs slower and costs more than at `xhigh`, often for only a small gain." The page is undated.'
+  tags: [j1]
+
+- id: anthropic-effort-before-switching
+  claim: 'Anthropic''s advice on choosing a model says that changing the effort level often works better than switching to another model.'
+  source: https://platform.claude.com/docs/en/about-claude/models/choosing-a-model
+  sourceTitle: 'Choosing the right model (Claude docs)'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"Tuning effort often works better than switching models. Start at your model''s recommended effort level, then adjust it based on your evals." The page is undated.'
+  tags: [j1]
+
+- id: anthropic-two-ways-to-start
+  claim: 'Anthropic describes two ways to choose a model. Start with a fast, cheap one and move up only if it falls short, or start with a very capable one and then try cheaper settings. Either way, it says that testing with your own examples is the most important step.'
+  source: https://platform.claude.com/docs/en/about-claude/models/choosing-a-model
+  sourceTitle: 'Choosing the right model (Claude docs)'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"Start efficiency-first" suits prototypes, tight latency and high-volume, straightforward tasks. "Start capability-first" suits complex reasoning and work where accuracy outweighs cost. "Having a good evaluation set is the most important step in the process." The page is undated.'
+  tags: [j1]
+
+- id: openai-levers-solve-different-things
+  claim: 'OpenAI''s guide to getting accurate answers says that better instructions, looking things up and extra training solve different problems, so you have to work out why an answer was wrong before you choose. It says to start with the instructions.'
+  source: https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy
+  sourceTitle: 'Optimizing LLM Accuracy (OpenAI docs)'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"these are all levers that solve different things, and to optimize in the right direction you need to pull the right lever." Missing, outdated or private knowledge calls for context; inconsistent format, tone or behavior calls for optimizing the model. "Prompt engineering is typically the best place to start." The page is undated and its examples use old models.'
+  tags: [j1, j3]
+
+- id: openai-rag-wrong-context
+  claim: 'OpenAI''s guide names two ways an AI that looks things up can still go wrong. It can be given the wrong text, or so much that the right part gets lost. Or it can be given the right text and misuse it.'
+  source: https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy
+  sourceTitle: 'Optimizing LLM Accuracy (OpenAI docs)'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'See the table under Retrieval-augmented generation: "You can supply the wrong context, so the model can''t possibly answer" and "The model can also get the right context and do the wrong thing with it." The page is undated.'
+  tags: [j1, j3]
+
+- id: openai-fine-tuning-shutdown
+  claim: 'On December 15, 2026, OpenAI closed the service that let customers train its models on their own examples. Models that were already trained keep working only until OpenAI retires the model they were built on.'
+  source: https://developers.openai.com/api/docs/deprecations
+  sourceTitle: 'Deprecations (OpenAI docs)'
+  date: "2026-12-15"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"The self-serve fine-tuning API and the Fine-tuning tab in the dashboard shut down on December 15, 2026". Announced May 7, 2026. OpenAI now suggests putting a few example answers in the prompt. This covers the self-serve service only; the page doesn''t say what large customers can arrange.'
+  tags: [j1, j3]
+
+- id: claude-api-no-fine-tuning
+  claim: 'Anthropic''s Claude API doesn''t currently offer training on your own examples, though Anthropic says that customers who are interested can ask their contact there.'
+  source: https://platform.claude.com/docs/en/about-claude/glossary
+  sourceTitle: 'Glossary (Claude docs)'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"The Claude API does not currently offer fine-tuning, but ask your Anthropic contact if you are interested in exploring this option." The page is undated.'
+  tags: [j1, j3]
+
+- id: rag-beats-fine-tuning-for-facts
+  claim: 'A 2023 study compared two ways of giving language models new facts: extra training, and looking the facts up when a question comes in. Looking them up did consistently better.'
+  source: https://arxiv.org/abs/2312.05934
+  sourceTitle: 'Ovadia et al., "Fine-Tuning or Retrieval? Comparing Knowledge Injection in LLMs"'
+  date: "2023-12-10"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"while unsupervised fine-tuning offers some improvement, RAG consistently outperforms it, both for existing knowledge encountered during training and entirely new knowledge." 2023 models; abstract read. Revised January 2024.'
+  tags: [j1, j3]

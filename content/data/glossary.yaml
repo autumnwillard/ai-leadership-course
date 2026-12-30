@@ -384,7 +384,7 @@ terms:
     term: Model tier
     aliases: [frontier tier, workhorse tier, fast tier]
     category: models
-    short: "The size class of a model in a vendor's lineup: fast and cheap, everyday workhorse, or frontier (strongest, slowest, costliest)."
+    short: "The size class of a model in a vendor's lineup: fast and cheap, everyday workhorse, or frontier (strongest, costliest and usually slower)."
     long: >-
       Tiers are the main cost, quality and speed dial: a fast tier can be many times cheaper per token than a frontier one.
       Good teams default to the cheapest tier that passes their eval set and escalate only where it matters.
@@ -396,7 +396,7 @@ terms:
     term: Reasoning effort
     aliases: [effort, thinking, extended thinking]
     category: models
-    short: A setting for how much a model reasons before and between steps. Higher effort is slower and uses more tokens, and helps on hard problems.
+    short: A setting for how much work a model puts into each answer. Higher effort helps on hard problems, but it's slower and costs more.
     long: >-
       In Claude Code it is set with /effort or --effort, with levels from low to max depending on the model.
       Effort is a second dial next to tier: some tasks need a stronger model, others just need the same model to think longer.

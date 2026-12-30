@@ -1,0 +1,214 @@
+# J1 module quiz. Format: see lib/content.ts (QuizMeta) and the notes in U1's quiz.yaml.
+title: "Concepts that drive decisions quiz"
+intro: "Twelve situations where you decide something about AI: which model and effort level to use, how to fix a wrong answer, and what to ask about a claim. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
+pass: 0.8
+questions:
+  - id: j1.q.photo-decades
+    objective: j1.dial
+    type: single
+    scenario: "You work at a history museum with 300,000 old photos. You want an AI model to mark which decade each one was taken in, so that visitors can search by date. It's fairly easy to judge from the clothes and cars. Nobody is waiting for the results, and a wrong decade can be corrected in seconds. You have 100 photos with known dates to test on."
+    prompt: "Which setting do you test first?"
+    options:
+      - text: "The strongest model at the highest effort, so you know the best possible result"
+        why: "You'd learn what's possible, but you'd still have to test the cheap settings. For an easy job you'd run 300,000 times, those are the likely winners."
+      - text: "The strongest model at low effort, as a fair compromise between the two"
+        why: "It still charges the strongest model's price for every photo, and nothing about this job suggests that it needs that model."
+      - text: "The smallest model at low effort, moving up only if it falls short"
+        correct: true
+        why: "The job is easy, runs a huge number of times and has cheap mistakes. If this passes, you're done after one test."
+      - text: "No test at all, because mistakes here are so easy to correct"
+        why: "Each one is quick to fix, but you don't know if there would be a thousand of them or a hundred thousand."
+    explain: "Three things point to starting cheap: the job is easy, it runs very often, and a mistake does little harm. You still decide how many of the 100 must be right before you look at the result."
+
+  - id: j1.q.phone-silence
+    objective: j1.dial
+    type: single
+    scenario: "You manage the booking line at a hotel group, where an AI answers the phone. It uses the strongest model at high effort. In tests on 100 past calls, 98 answers were right, and you need 92. But callers wait about 12 seconds in silence before each answer, and a third of them hang up. You've agreed that an answer has to start within 3 seconds."
+    prompt: "What do you do?"
+    options:
+      - text: "Test faster settings on the same calls, and use one that meets both targets"
+        correct: true
+        why: "You have six right answers in 100 to spare. A smaller model or lower effort may give up a few of those and still answer in time."
+      - text: "Keep the setting, because 98 right answers matter more than a short wait"
+        why: "A right answer doesn't help a caller who has already hung up, and a third of them do."
+      - text: "Raise the effort to the maximum, so that callers get everything in one answer"
+        why: "Higher effort usually takes longer, so even more callers would hang up before they hear anything."
+      - text: "Switch to the smallest model tonight, since it's bound to be the quickest"
+        why: "It may be quick enough and still get too many bookings wrong. You'd find that out from guests who arrive without a room."
+    explain: "When somebody is waiting, speed is part of being good enough. Rule out the settings that are too slow first, then test the ones that are left to see which are right often enough."
+
+  - id: j1.q.bridge-reports
+    objective: j1.dial
+    type: rank
+    scenario: "You lead a team at a company that inspects bridges. About 30 times a month, an AI model will read a long inspection report and list the problems an engineer should look at. The reports are hard to read, and a missed problem could be dangerous. Engineers will still read every report. You need to choose a model and an effort level, and you have 200 past reports with known problems to test on."
+    prompt: "Rank these ways to choose from best to worst."
+    items:
+      - text: "Start with the strongest model at high effort, then test cheaper settings until the results get worse"
+        why: "Best. You find out first whether any setting can do this. Then you stop paying for what you don't need, without giving up safety."
+      - text: "Start with the middle model, and test stronger settings until one finds enough of the problems"
+        why: "Good. You'd reach a setting that passes, though with a job this hard you'd probably spend several tests on settings that fail."
+      - text: "Use the strongest model at the highest effort, without testing it"
+        why: "It might be good enough, and 30 reports a month won't cost much. But you wouldn't know how many problems it misses."
+      - text: "Use the smallest model, and move up if an engineer reports a missed problem"
+        why: "Worst. You'd be testing on real bridges, and a missed problem might not be noticed until it's serious."
+    explain: "For a job that's hard, rare and dangerous to get wrong, start strong and move down. You test before anyone relies on the result, and an engineer still reads every report. Only your first and last places are scored."
+
+  - id: j1.q.one-more-right
+    objective: j1.dial
+    type: single
+    scenario: "You run the website of a secondhand bookstore. An AI model writes a one-line description for each book, and a person skims it before it goes online. You decided that 45 of 50 test descriptions have to be good enough. The setting you use now got 46. A colleague tried a stronger model that costs five times as much, and it got 47. The mistakes were all small, like a dull sentence."
+    prompt: "Your colleague wants to switch. What do you say?"
+    options:
+      - text: "Yes, because 47 beats 46 and the website is what customers see"
+        why: "It's one description in 50. You could get a gap that small by chance, and you'd pay five times as much for it."
+      - text: "No, because today's setting is good enough and one more could be luck"
+        correct: true
+        why: "It already passes the bar you set, the mistakes do little harm, and a person skims each line anyway."
+      - text: "Yes, and raise the bar to 47 so that nobody can go back to the cheaper one"
+        why: "That sets the bar to fit the result you just got. Nothing about what customers need has changed."
+      - text: "No, because a stronger model never does better at short pieces of writing"
+        why: "It might do better at some. You'd find out by testing it, so this isn't a reason to say no."
+    explain: "Decide what's good enough before you test, and then pay for that. If the stronger model had fixed a mistake that does real harm, you'd test both on many more books before you chose."
+
+  - id: j1.q.parcel-today
+    objective: j1.levers
+    type: single
+    scenario: "You work for a parcel company, and an AI answers customers' messages. A customer asked where their parcel was, and the AI said it would arrive on Tuesday. In fact, the parcel had been sent back to the warehouse. You look at what the AI was given: the customer's message, instructions to be polite, and a page that says most parcels arrive within two days."
+    prompt: "What would you change?"
+    options:
+      - text: "Tell it to be more careful when it promises customers a delivery date"
+        why: "It might stop promising Tuesday, but it still couldn't tell the customer where the parcel is."
+      - text: "Give it more pages about how your deliveries work"
+        why: "Those pages describe deliveries in general. None of them says where this parcel is today."
+      - text: "Train it on thousands of your team's past replies"
+        why: "Past replies are about other people's parcels. It would learn how your team sounds, and still have to guess."
+      - text: "Let it look up the parcel in your tracking system"
+        correct: true
+        why: "The tracking system knows that the parcel went back to the warehouse, so the AI can say so."
+    explain: "The AI knew how long a parcel normally takes and used that to guess. The missing part is about one parcel and can change during the day, so you'll find it in a system. Being able to open or use another system is called giving the AI a tool."
+
+  - id: j1.q.mechanic-notes
+    objective: j1.levers
+    type: single
+    scenario: "You manage a car repair shop. After each repair, an AI turns the mechanic's notes into a short message for the car's owner. The messages are correct, but they're full of technical words, and owners keep calling to ask what they mean. The AI's instructions say \"Summarize the mechanic's notes.\" Your colleague Femi has collected 3,000 old messages to train a model on."
+    prompt: "What would you try first?"
+    options:
+      - text: "Say in the instructions who will read it, and add an example"
+        correct: true
+        why: "The AI had the right notes, and nobody had told it that the reader isn't a mechanic. You can test this today."
+      - text: "Let it search a dictionary of car parts, so it knows what all the words mean"
+        why: "It used the words correctly, so not knowing them isn't the problem. It would still write for a mechanic."
+      - text: "Train a model on Femi's 3,000 messages, since they're ready to use"
+        why: "It might work, but you'd do a lot of work before trying a change that takes minutes."
+      - text: "Connect it to each car's service records, so that it has the full history"
+        why: "It would have more to write about, and nothing would tell it to use simpler words."
+    explain: "When the facts are right and the writing is wrong, look at what the AI was told to do. If the messages are still hard to read after clear instructions and a few good examples, Femi's idea is worth talking about."
+
+  - id: j1.q.old-machine
+    objective: j1.levers
+    type: single
+    scenario: "You run a factory that makes cookies. Workers can ask an AI how to clean a machine, and it searches your manuals before it answers. Yesterday it gave the steps for an oven you replaced last year, and somebody nearly damaged the new one. You open the page the AI was given, and it's from the old oven's manual."
+    prompt: "Which fix deals with the cause and keeps working?"
+    options:
+      - text: "Type the new oven's cleaning steps into the instructions"
+        why: "It fixes this question for now. The next time a machine or its steps change, somebody has to remember to retype them."
+      - text: "Move to a stronger model, which would notice that the manual is an old one"
+        why: "Nothing it was given says that you've replaced the oven, so a stronger model wouldn't know either."
+      - text: "Take old manuals out of the search, and check that it finds the new one"
+        correct: true
+        why: "The AI followed the page it was given. With the right manual, it can give the right steps, and it'll keep up when you replace that manual."
+      - text: "Tell it to follow the manual more closely when it answers"
+        why: "It did follow the manual. It was the wrong one."
+    explain: "Letting an AI look things up only helps if it finds the right page. You could tell what went wrong here because you opened the page it was given. If that had been the new oven's manual, you'd look at the instructions instead."
+
+  - id: j1.q.zoo-instructions
+    objective: j1.levers
+    type: multi
+    scenario: "You work at a zoo, and an AI answers visitors' questions on your website. It gets some short instructions that it reads before every answer, and it can also search the website's pages, which your colleagues keep up to date. Five people have each sent you a line to add to the instructions."
+    prompt: "Which lines belong in the instructions? Select all that apply."
+    options:
+      - text: "\"Reply in the language the visitor wrote in.\""
+        correct: true
+        why: "This is about how to answer, and it'll still be right next year."
+      - text: "\"A family ticket costs $58.\""
+        why: "When the price changes, this line will still be there, and the AI may go on using it. Let it look the price up."
+      - text: "\"If a page says something is closed, mention that before anything else.\""
+        correct: true
+        why: "It tells the AI what to do with a page it finds, and it works whatever is closed that day."
+      - text: "\"The penguins are fed at 11:00 and 3:00.\""
+        why: "Feeding times can change, and somebody would have to remember this line. The website is a better place for it."
+      - text: "\"If you can't find the answer, say so and give the visitor our contact page.\""
+        correct: true
+        why: "It tells the AI what to do when it would otherwise have to guess, and it doesn't include a fact that will go out of date."
+    explain: "Rules about how to answer go in the instructions. Facts that change belong on a page that somebody already looks after, where the AI can look them up. Then there's one place to update."
+
+  - id: j1.q.right-nine-in-ten
+    objective: j1.decode
+    type: single
+    scenario: "You manage the staff at a ski resort. An AI predicts how many visitors will come each day, and your colleague Ravi suggests using it to decide how many people work each shift. If the prediction is too low, the lines for the lifts will be very long. Ravi says, \"It's right nine times out of ten.\""
+    prompt: "What do you ask first?"
+    options:
+      - text: "\"Could we get it to 95% before the season starts?\""
+        why: "You'd be asking for more of something before you know what it is. If a prediction that's 500 visitors out still counts as right, 95% won't help you."
+      - text: "\"How close does it have to be to count as right?\""
+        correct: true
+        why: "The answer tells you if \"right\" is close enough to plan shifts with. Being 50 visitors out is very different from being 500 out."
+      - text: "\"Are you confident enough in it to plan the whole season that way?\""
+        why: "Ravi suggested it, so the answer will be yes. You'd learn how Ravi feels, and nothing about the predictions."
+      - text: "\"Can you explain to everyone how the AI makes its predictions?\""
+        why: "It could be interesting, but you'd still not know how far out the predictions are."
+    explain: "\"Nine times out of ten\" sounds like a result, but it doesn't say what was counted. Once you know that, ask which days it was tried on. Quiet Tuesdays are easier to predict than a holiday weekend, and the holiday weekend is when you need it."
+
+  - id: j1.q.upgrade-fixed-it
+    objective: j1.decode
+    type: single
+    scenario: "You run an animal hospital. An AI writes up each visit from a recording, and a vet corrects it. Last month it left the dose out of some prescriptions, and the vets kept a list of those visits. Today your colleague Mina says, \"We switched to the new model on Monday, so that's fixed.\" Some vets would like to stop checking the doses."
+    prompt: "Which question tests what Mina said?"
+    options:
+      - text: "\"Is the new model better than the others we could have picked?\""
+        why: "It could be the best one there is and still leave out doses. You'd hear about its reputation instead of your visits."
+      - text: "\"Has anyone complained about a missing dose since you switched on Monday?\""
+        why: "It's only been a few days, and the vets are still correcting the notes. No complaints could just mean that a vet fixed them."
+      - text: "\"So is it all right if the vets stop checking doses?\""
+        why: "Mina believes it's fixed, so you'd get a yes. That moves you on to the decision without finding out if it's true."
+      - text: "\"What happened when you tried it on the visits from that list?\""
+        correct: true
+        why: "Those are the visits that went wrong, so they show whether the new model does better. If nobody has tried it yet, you've found the next thing to do."
+    explain: "People often say that a new model fixes a problem because they expect it to. Mina may well be right, and trying the same visits again is a quick way to find out. Until somebody does, the vets should keep checking the doses."
+
+  - id: j1.q.one-claim-to-test
+    objective: j1.decode
+    type: single
+    scenario: "You're in charge of the baggage belts at an airport. Every week, a technician inspects each belt for wear. An AI can now listen to the belts and warn you when one is about to break. The team wants to stop the weekly inspections and rely on the AI. You have time to ask about one of the things they've told you."
+    prompt: "Which claim do you ask about?"
+    options:
+      - text: "\"It would have warned us about last year's breakdowns.\""
+        correct: true
+        why: "The whole decision depends on this. You could ask how many breakdowns they tried it on, and how many it missed. If it missed a few, you'd keep the inspections."
+      - text: "\"It's much easier to set up on a new belt than the last system we tried.\""
+        why: "Whether it takes an hour or a day to set up, that doesn't tell you if it's safe to stop inspecting."
+      - text: "\"The technicians really like the new screen that shows the warnings.\""
+        why: "It's good if they like it. But they could like the screen even if some warnings never appear on it."
+      - text: "\"It's costing us a lot less than we'd expected.\""
+        why: "You could get an exact figure, but a low cost isn't a reason to stop inspecting if the AI misses worn belts."
+    explain: "All four are vague, and all four may be true. To choose, imagine the best and the worst answer to each. Only one of them would change your mind about the inspections, so spend your question there."
+
+  - id: j1.q.enough-to-check
+    objective: j1.decode
+    type: multi
+    scenario: "You edit a gardening magazine. On its website, readers can send in a photo of a plant, and an AI tells them what it is. You're deciding whether to print an article that recommends it, so you ask your colleagues how well it works."
+    prompt: "Which answers tell you what was counted, and on what? Select all that apply."
+    options:
+      - text: "\"It named 41 of the 50 roses in our photo library correctly.\""
+        correct: true
+        why: "You know what was counted and which photos they used. You could go through the same 50 and see if you agree."
+      - text: "\"It's as good as an expert on most garden plants.\""
+        why: "It doesn't say which expert, which plants, or whether anyone compared them."
+      - text: "\"Accuracy has been above 90% since the last update.\""
+        why: "It has a number and a time, but you can't tell what was tested or what counted as accurate."
+      - text: "\"Last week it gave 600 answers, and readers told us that 12 of them were wrong.\""
+        correct: true
+        why: "It says how many answers there were, when, and how the mistakes were found."
+      - text: "\"It's been right about everything I've shown it.\""
+        why: "You don't know how many plants that was, or how hard they were. It could be three daisies."
+    explain: "Even a claim with clear numbers may not answer your question. The 50 photos were all roses, so they don't tell you about other plants. And 12 is only the mistakes that readers noticed and reported. A reader who doesn't know the plant can't tell that the name is wrong."

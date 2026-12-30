@@ -1,0 +1,27 @@
+/* Figures for J1.2 (docs/VISUALS.md). */
+.hz-fixes-four { display: grid; gap: 0.625rem; }
+.hz-fixes-four li { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); align-items: center; gap: 0.5rem 0.875rem; padding: 0.75rem 0.875rem; border: 1px solid var(--t); background: rgb(6 18 31 / 0.9); box-shadow: inset 0 0 18px -8px var(--tg); }
+.hz-fixes-four b { color: var(--t); }
+.hz-fixes-four p { font-size: 0.9375rem; line-height: 1.4; }
+.hz-fixes-four p span { color: var(--dim); }
+.hz-fixes-work { grid-column: 2; display: grid; grid-template-columns: repeat(4, 1.5rem); gap: 0.25rem; }
+.hz-fixes-work small { grid-column: 1 / -1; font-size: 0.875rem; line-height: 1.2; color: var(--dim); }
+.hz-fixes-work i { height: 0.625rem; border: 1px dashed var(--flt); }
+.hz-fixes-work i.is-lit { border: 0; background: var(--t); box-shadow: 0 0 8px var(--tg); }
+
+.hz-fixes-paths { display: grid; gap: 1.5rem; }
+.hz-fixes-name { font-weight: 700; color: var(--fg); }
+.hz-fixes-paths ol { display: grid; gap: 1.25rem; margin-block: 0.5rem; }
+.hz-fixes-paths li { position: relative; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); align-content: start; gap: 0.625rem; min-width: 0; padding: 0.625rem 0.75rem; border: 1px solid var(--t); background: rgb(6 18 31 / 0.9); box-shadow: inset 0 0 18px -8px var(--tg); }
+.hz-fixes-paths li svg.hz-i { width: 1.75rem; height: 1.75rem; }
+.hz-fixes-paths li b { display: block; color: var(--t); }
+.hz-fixes-paths li span { font-size: 0.9375rem; }
+/* An arrow from each stop to the next. */
+.hz-fixes-paths li + li::before { content: ""; position: absolute; left: 1.5rem; bottom: 100%; height: 1.25rem; border-left: 2px solid var(--t); }
+.hz-fixes-do { padding-left: 0.75rem; border-left: 3px solid var(--cyan); }
+@media (min-width: 40rem) {
+  .hz-fixes-four li { grid-template-columns: 2.75rem minmax(0, 1fr) auto; }
+  .hz-fixes-work { grid-column: auto; }
+  .hz-fixes-paths ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  .hz-fixes-paths li + li::before { left: auto; right: 100%; bottom: auto; top: 50%; width: 1.5rem; height: 0; border-left: 0; border-top: 2px solid var(--t); }
+}
