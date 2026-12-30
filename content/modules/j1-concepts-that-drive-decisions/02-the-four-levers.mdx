@@ -1,0 +1,163 @@
+import { FixesToy } from "@/components/toys/fixes-toy";
+import { FourFixes, WhereItWentWrong } from "@/components/visuals/fixes";
+
+<Step>
+
+## Why did it say $10?
+
+An AI can give a wrong answer for several reasons, and they don't all have the same fix. In this lesson you'll look at what an AI was given before it answered, work out what was missing, and choose a fix that will still work next month.
+
+You're a product manager at <Term id="larkspur">Larkspur</Term>, a made-up company that sells a scheduling app to clinics and salons. Larkspur has an AI assistant on its website and in the app. Customers type a question, and the assistant writes the answer. Nobody at Larkspur reads the answer before the customer does.
+
+Last week, the owner of a salon with six staff was thinking of signing up, and asked the assistant what it would cost. It said $10 a month per person. The real price is $12. The owner signed up expecting to pay $60 a month, got a bill for $72, and complained. Sam, who runs Support, has since found three more wrong answers, each about something different.
+
+Marcus, the engineering manager, wants to train your own AI model on the answers Support has written over the years, so that it learns how Larkspur works. The first round would take the engineers three weeks, and they'd have to put other work aside. Marcus is asking you to agree to that, so you need to know whether it would fix these answers.
+
+<Predict
+  id="j1-2.predict-first"
+  question="What would you do first about the wrong price?"
+  options={[
+    "Switch the assistant to a stronger AI model",
+    "Look at what the assistant was given before it answered",
+    "Say yes to training, because it clearly doesn't know Larkspur",
+    "Tell the assistant to check its facts before it answers",
+  ]}
+  explain="Look at what it was given. The assistant had some short instructions and a set of help pages, and the price wasn't in any of them. A stronger model wouldn't know Larkspur's price either, and telling the assistant to check doesn't help if there's nowhere to check. Training might have helped with this one, but you'd be spending three weeks on it before you knew what was wrong."
+/>
+
+</Step>
+
+<Step>
+
+## Four things you can change
+
+Think of the AI as a brilliant new hire who doesn't know how you work. If a new hire told a customer the wrong price, you'd ask whether anybody had shown them the price list. You have four ways to help, and they work for an AI too.
+
+<FourFixes />
+
+You'll hear engineers use other names for the last three. Searching your own documents for the right page before it answers is called <Term id="rag">RAG</Term>, short for retrieval-augmented generation. Using another system, such as opening a customer's account, is called <Term id="tool-use">tool use</Term>. Training a model further on your own examples is called <Term id="fine-tuning">fine-tuning</Term>.
+
+Of course, unlike a new hire, the assistant won't learn from last week's mistakes by itself. Somebody has to change one of these four things.
+
+</Step>
+
+<Step>
+
+## Fix four wrong answers
+
+These are the four answers Sam found. Open what the assistant was given each time, and look for what it was missing. You can test a fix today, but you'll only find out whether it lasts when something changes at Larkspur.
+
+<FixesToy />
+
+</Step>
+
+<Step>
+
+## Ask what it was missing
+
+The four answers were wrong for different reasons. You can find the reason with two questions.
+
+<DecisionFlow
+  title="What it was missing tells you what to change"
+  steps={[
+    {
+      ask: "Did it have everything it needed?",
+      hint: "It had the page that says “US only”, and didn't mention it.",
+      yes: { title: "Tell it what to do", text: "Add a rule or an example to its instructions.", icon: "speech" },
+    },
+    {
+      ask: "Is the missing part written on a page somewhere?",
+      hint: "The price is on the price list.",
+      yes: { title: "Let it look it up", text: "If it already searches, find out why it missed that page.", icon: "book" },
+    },
+  ]}
+  otherwise={{ title: "Give it a tool", text: "The answer is in another system, like this clinic's account.", icon: "plug", tone: "azure" }}
+  caption="Training isn't here because you'd only consider it after these."
+/>
+
+Then ask how often the missing part changes. In the puzzle, you could type "$12 a month" into the instructions in a day, and the answer was right. But when the price went up, nobody remembered that the old one was typed in there, and the assistant went on quoting $12. With the price list, somebody at Larkspur changes one page and the assistant reads the new number.
+
+So put things in the instructions that stay true, such as "If a feature isn't available where the customer is, say that first." That rule still worked after card payments opened in Canada. Prices, opening hours and steps in an app change, so it's better to let the assistant look them up.
+
+</Step>
+
+<Step>
+
+## When it looks something up and still gets it wrong
+
+You'll hear people say "we've added RAG, so it won't make things up anymore." But in three of your four cases, the assistant found a page about the right subject and the customer still got a wrong answer. For the reminders, no page could have had the answer. The other two show the problems that [OpenAI's guide to accurate answers](https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy) warns about. The AI can be given the wrong text, or it can be given the right text and do the wrong thing with it.
+
+<WhereItWentWrong />
+
+From the answer alone, you can't tell which one happened. So when somebody shows you a wrong answer, ask to see the page the AI was given. If you'd have made the same mistake from that page, fix the search. If you'd have answered correctly, fix the instructions.
+
+<Check
+  id="j1-2.check-surprise"
+  objective="j1.levers"
+  question="A flower shop uses AI to write the text message that says when a delivery will arrive. Yesterday it wrote: “Your flowers from Tom arrive at 3:00.” The flowers were a surprise, and Tom is upset. The AI had been given the order, which said “Surprise! Please don't say who they're from.” Its instructions say “Write a friendly delivery message with the details of the order.” What would you change?"
+  options={[
+    "Let it search the shop's handbook, so it knows how deliveries work",
+    "Connect it to the order system, so that it can open the order itself",
+    "Tell it to follow the sender's note, and give it an example",
+    "Train it on a thousand of the shop's old delivery messages",
+  ]}
+  answer={2}
+  why={{
+    0: "The order already said not to name the sender. A page about deliveries in general wouldn't add anything about this order.",
+    1: "It would open the same order and read the same note. It already had both.",
+    3: "That's a lot of work before you've tried one line. Old messages also don't show which orders were meant to be a surprise.",
+  }}
+  explain="The AI had everything it needed. The order asked it to keep the sender secret, but its instructions asked for the details of the order, and nobody had said which should win. Add the rule, then try it on a few old orders that have a note like this one."
+/>
+
+</Step>
+
+<Step>
+
+## When a colleague wants to train your own model
+
+Now you can answer Marcus. You've fixed all four answers without training, and in the puzzle, training was the slowest fix and it went out of date.
+
+Training does have its uses. The [same guide from OpenAI](https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy) suggests it for problems with how an AI behaves, such as a format or tone that keeps coming out differently. Say the assistant also sorted Support's messages under 40 labels. If it had clear instructions and good examples, and it still kept mixing up the same labels, training could be worth a try.
+
+It's a weaker way to teach facts. [A 2023 study](https://arxiv.org/abs/2312.05934) compared giving models facts through extra training with letting them look the facts up, and looking them up did consistently better. The models in it are old now, but there's also the problem you saw in the puzzle. When a fact changes, you'd have to train the model again.
+
+You'd also depend on the company that offers the training. On December 15, 2026, [OpenAI closed its self-serve service](https://developers.openai.com/api/docs/deprecations), where customers could train its models on their own examples. Models that customers have already trained will stop working when OpenAI retires the model they were built on. That page is only about the self-serve service, and it doesn't say what large customers can arrange. You may still be able to train a model somewhere else, so ask Marcus which service it would be and what happens to your model if it closes.
+
+You could say this to Marcus: "I looked at what the assistant had for each of the four answers. It was missing the price list and the clinic's account, it found one old help page, and it needed one new rule. Let's fix those first, and test them on real questions. If it's still inconsistent after that, show me the answers it gets wrong and we'll talk about training."
+
+Try it with somebody else's request.
+
+<Check
+  id="j1-2.check-train"
+  objective="j1.levers"
+  question="Your company uses AI to write replies to people who apply for a job. Ines, who runs hiring, says the replies often give the wrong salary range, and wants to train a model on 2,000 old replies. HR keeps the current ranges in a document, and updates it every few months. What do you say?"
+  options={[
+    "“Let's do it. 2,000 real replies should be enough to learn the ranges.”",
+    "“We can't, because nobody can train their own model anymore.”",
+    "“Let's train it on 200 replies first, and see if the ranges get better.”",
+    "“What happens if we give it HR's document when it writes a reply?”",
+  ]}
+  answer={3}
+  why={{
+    0: "Old replies have old salary ranges in them. Even if it learned the newest ones, they'd be out of date in a few months.",
+    1: "OpenAI closed its self-serve service, but that isn't the only way to train a model. It also doesn't help Ines with the wrong salaries.",
+    2: "It's cheaper than using all 2,000, but it tests the wrong fix. The ranges would still go out of date.",
+  }}
+  explain="Ines has a real problem, so offer something to try. The AI is getting a fact wrong, and the right one is in a document that HR already keeps up to date. If the replies still go wrong once it has the document, look at what it was given each time, and you'll know what to fix next."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- Before you fix a wrong answer, look at **what the AI was given**.
+- If it had what it needed, **tell it what to do** with it. If something was missing, let it **look that up** or **give it a tool**.
+- Don't type **facts that change** into the instructions, or train a model on them. They'll go out of date.
+- When somebody wants to **train a model**, ask what they've tried first and what still goes wrong.
+</Callout>
+
+**Try it this week:** find one wrong answer from an AI tool that your team uses or builds. Ask whoever looks after it to show you exactly what the AI was given, and work out what was missing before anybody changes anything.
+
+</Step>

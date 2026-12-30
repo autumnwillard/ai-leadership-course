@@ -66,9 +66,9 @@
 # Shared: Judge (5 h)
 
 ### J1. Concepts that drive decisions (0.75 h)
-1. **Tiers, effort and the cost/quality/speed dial.** → tradeoff dial widget.
-2. **The four levers.** Context → RAG → tools → fine-tuning → "which lever?" matcher.
-3. **Decode the meeting.** Flag the hand-wavy claims in a design-review transcript and pick the best follow-up question.
+1. **Choose a model, and how hard it should think.** Tiers, effort and the cost/quality/speed tradeoff → set both for a team's AI jobs and test them.
+2. **Work out why an AI gets it wrong, and fix it.** The four levers: context, RAG, tools, fine-tuning → look at what the AI was given, then pick the fix.
+3. **Ask the question that tests a vague claim.** Sit in on a design review, spot the hand-wavy claims and pick the best follow-up questions.
 
 ### J2. Tools, vendors and hype (1.25 h)
 1. **Reading claims.** Benchmarks, demos, and the real range of productivity evidence → claim triage.

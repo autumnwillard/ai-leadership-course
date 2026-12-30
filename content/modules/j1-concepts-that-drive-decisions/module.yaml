@@ -3,24 +3,65 @@ code: J1
 title: "Concepts that drive decisions"
 block: judge
 hours: 0.75
-summary: ""
+summary: "Three decisions you'll be asked about when your team uses AI: which model to pay for, how to fix bad answers, and which claims to question."
 objectives:
   - id: j1.dial
-    text: "Pick a model tier and effort level for a task, and say what you trade for it."
+    text: "Choose an AI model and an effort level for a job, and say what you give up for it."
   - id: j1.levers
-    text: "Tell whether a problem needs better context, retrieval, tools or fine-tuning."
+    text: "Work out why an AI gave a bad answer, and choose the simplest fix that deals with the cause."
   - id: j1.decode
-    text: "Spot a vague AI claim in a meeting and ask the question that tests it."
+    text: "Spot a claim about AI that nobody has checked, and ask the question that tests it."
 lessons:
   - slug: 01-tiers-effort-and-the-costqualityspeed-dial
-    title: "Tiers, effort and the cost/quality/speed dial"
-    summary: "→ tradeoff dial widget."
+    title: "Choose a model, and how hard it should think"
+    summary: "Set the model and the effort for a team's AI jobs, so that each one is good enough, fast enough and worth what it costs."
     minutes: 15
+    goals:
+      - text: "Choose a model and an effort level for a job, from how hard it is, how fast it has to be and how often it runs."
+        practice: "Set the dials for the four jobs"
+      - text: "Test a cheaper setting on real examples before you switch, and say what you'd give up."
+        practice: "Say what you'd give up"
+    sources:
+      - fact: anthropic-effort-setting
+        for: "What the effort setting changes"
+      - fact: anthropic-top-effort-small-gain
+        for: "How little the highest effort level can add"
+      - fact: anthropic-effort-before-switching
+        for: "Why it's worth changing the effort before the model"
+      - fact: anthropic-two-ways-to-start
+        for: "Starting cheap and moving up, or starting strong and moving down"
+    objectives: [j1.dial]
   - slug: 02-the-four-levers
-    title: "The four levers"
-    summary: "Context → RAG → tools → fine-tuning → \"which lever?\" matcher."
+    title: "Work out why an AI gets it wrong, and fix it"
+    summary: "Look at what an AI was given before it gave a bad answer, then choose between four ways to fix it."
     minutes: 15
+    goals:
+      - text: "Find out what was missing when an AI gave a bad answer, by looking at what it was given."
+        practice: "Fix four wrong answers"
+      - text: "Choose the simplest fix that deals with the cause: tell it, let it look things up, give it a tool, or train it."
+        practice: "Fix four wrong answers"
+      - text: "Answer somebody who wants to train your own model, by asking what has been tried first."
+        practice: "When a colleague wants to train your own model"
+    sources:
+      - fact: openai-levers-solve-different-things
+        for: "Different fixes for different problems, and what training is good for"
+      - fact: openai-rag-wrong-context
+        for: "Two ways looking things up can go wrong"
+      - fact: rag-beats-fine-tuning-for-facts
+        for: "Looking facts up did better than training on them"
+      - fact: openai-fine-tuning-shutdown
+        for: "OpenAI closing its self-serve training service"
+    objectives: [j1.levers]
   - slug: 03-decode-the-meeting
-    title: "Decode the meeting"
-    summary: "Flag the hand-wavy claims in a design-review transcript and pick the best follow-up question."
+    title: "Ask the question that tests a vague claim"
+    summary: "Sit in on a meeting about an AI feature, spot the claims nobody has checked, and use your three questions well."
     minutes: 15
+    goals:
+      - text: "Tell a claim that somebody has checked from one that only sounds certain."
+        practice: "Spot the claim that somebody has checked"
+      - text: "Ask a question whose answer could change the decision."
+        practice: "Use your three questions"
+    sources:
+      - fact: openai-levers-solve-different-things
+        for: "Trying better instructions before you train a model"
+    objectives: [j1.decode]

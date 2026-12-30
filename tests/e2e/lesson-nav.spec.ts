@@ -111,7 +111,7 @@ test("Mark complete works from the top, can be undone, and Next goes on", async 
 });
 
 test("Next skips lessons that aren't written, and a module's last lesson offers its quiz", async ({ page }) => {
-  await page.goto("/m/u3-scaling-yourself/11-check-a-connected-agent");
+  await page.goto("/m/j1-concepts-that-drive-decisions/03-decode-the-meeting");
   await page.getByRole("link", { name: "Next lesson" }).click();
   await expect(page).toHaveURL(/\/m\/j3-/, NAV);
   await expect(page.getByRole("heading", { level: 1, name: /^J3\./ })).toBeVisible(NAV);
