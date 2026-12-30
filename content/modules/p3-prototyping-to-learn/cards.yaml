@@ -1,0 +1,65 @@
+# P3 review cards. Format: see lib/content.ts (CardsMeta) and the notes in U1's cards.yaml.
+# Two per lesson. Ids are stable: renaming one starts its schedule over.
+cards:
+  # 01 · Decide if you need a prototype
+  - id: p3.c.family-pass
+    lesson: 01-prototype-or-write
+    objective: p3.choose
+    prompt: "You work for a company that rents out bikes through an app. The head of the company asks you for a clickable prototype of a family pass, one ticket for up to five people. You ask what they want to find out, and they say, \"I don't know if anyone would buy it.\" Would you build the prototype? If not, what would you do, and what would you tell the customers who take part?"
+    answer: "No. A prototype can show me if people understand the pass, but not if they'd buy it. If I show it to them, they may say they like it just to be polite. I'd add a \"Family pass\" button to the real app for some customers and count how many tap it. Anyone who does would see right away that we don't sell it yet and that they haven't paid for anything. Then I'd ask a few of them what they were hoping for."
+    rubric:
+      - "Says that the question is whether people want it, and a prototype won't answer that."
+      - "Watches what people do when they're offered it, such as tapping a button in the real app."
+      - "Tells people honestly, right away, that it doesn't exist yet."
+
+  - id: p3.c.estimated-bill
+    lesson: 01-prototype-or-write
+    objective: p3.choose
+    prompt: "You work for an electric company. When nobody can read a customer's meter, the bill shows an estimate, and you want to know if customers will understand that. An agent made a prototype of the new bill, with your logo and a colorful chart. Where the explanation should be, it wrote \"Info about your bill.\" You showed it to three people. One liked the chart, one didn't like the colors, and one asked if they had to pay it. What do you change before you show it to anyone else, and what do you say first?"
+    answer: "I'd put in the exact words we plan to use about the estimate, with a believable amount, because that's what I'm testing. I'd make everything else plain, take out the chart and put \"Draft\" at the top. Before I show it, I'd say: \"This is a rough draft of a bill, with made-up numbers. You don't have to pay anything.\" I wouldn't mention the estimate, because I want to see if they notice it."
+    rubric:
+      - "Puts the real wording about the estimate on the page."
+      - "Makes the rest plain, so people don't talk about the chart and the colors."
+      - "Labels it a draft and says so first, without giving away what's being tested."
+
+  # 02 · Build a prototype and test it on a colleague
+  - id: p3.c.tool-library
+    lesson: 02-build-one
+    objective: p3.build
+    prompt: "You run a tool library, where members borrow drills and ladders for free. If somebody brings a tool back late, they can't borrow another one for a week. You want to test whether members understand that rule, so you asked an agent for a rough page. It shows the rule clearly. It also has star ratings for each tool, and a line that says \"Late returns cost $5 a day.\" You've never charged a fee. A colleague is about to try the page. What do you do about the ratings and the fee, and what could you have asked the agent before it built anything?"
+    answer: "I'd take both out. The ratings give my colleague something else to look at and talk about. The fee is worse, because it's a rule that nobody here decided, and it would confuse people about the rule I'm testing. If I like the ratings, I can write the idea down for later. Before it built the page, I could have asked the agent to repeat my question in its own words, list what would be pretend, and tell me about any rule it needed that I hadn't given it."
+    rubric:
+      - "Removes the ratings, even if they're a good idea, because they aren't being tested."
+      - "Removes the fee, because the agent made up a rule that nobody agreed to."
+      - "Would ask the agent to repeat the question and list any missing rules before it builds."
+
+  - id: p3.c.bus-alerts
+    lesson: 02-build-one
+    objective: p3.build
+    prompt: "You work for a bus company. Riders will soon be able to get a text message when their bus is late, but only on weekdays. You made a rough page to see if people would understand the weekday part. Theo, who works in payroll, tried it for five minutes. You asked what would happen on a Saturday, and Theo said, \"I wouldn't get a message.\" Your manager wants to put this in a report: \"We tested the alerts with riders. They understand them and want them.\" What would you write instead, and what would you say you still don't know?"
+    answer: "\"One colleague tried a rough page and could tell us that there are no alerts on a Saturday.\" Theo isn't a typical rider. They were sitting down and paying attention, and they may have wanted the test to go well. We still don't know if a rider in a hurry would notice the weekday part, if riders want the alerts, or if the messages would arrive in time. I'd list those three in the report, so nobody thinks we've checked them. Once I've written it down, I'd delete the page."
+    rubric:
+      - "Says what happened and who it happened with: one colleague, one rule."
+      - "Explains why a colleague's success only tells you a little about riders."
+      - "Lists what wasn't tested, such as whether riders want alerts or whether they'd arrive in time."
+
+  # 03 · When a customer thinks your prototype is real
+  - id: p3.c.daycare-pickup
+    lesson: 03-the-prototype-escaped
+    objective: p3.graduate
+    prompt: "You work for a company that runs daycare centers. You made a prototype of a page where parents could say who's picking up their child that day. It isn't connected to anything, so the staff never see what parents type. This morning you find out that the manager of one center thought it was finished and sent the link to parents on Monday. It's now Wednesday, and 14 families have used it. What do you do first, and what do you do after that?"
+    answer: "Take the page down right now, because staff could send a child home with the wrong person, or turn away the right one. Then call the center's manager and tell them that the staff never got any of it. The center needs to reach the 14 families before pickup time today and ask who's coming. After that, I'd find out what was typed in and whether it was stored anywhere. Later this week, I'd look at how the link got out, and agree on rules such as a label on every screen and no public links."
+    rubric:
+      - "Takes the page down before anything else, and doesn't try to fix it or add a warning."
+      - "Tells the center plainly that nothing was passed on, so the families can be asked again today."
+      - "Then checks what was typed in and where it went, and leaves the new rules until after that."
+
+  - id: p3.c.moving-quotes
+    lesson: 03-the-prototype-escaped
+    objective: p3.graduate
+    prompt: "You work for a moving company. With an agent's help, you made a prototype page where customers upload photos of their home and get a price for the move. So far, only colleagues have tried it, with made-up homes. An engineer looks at the code and says, \"This is good. I'll add a sign-in, and customers can use it on Monday.\" What has to be decided or done before customers use it, and why isn't good code enough?"
+    answer: "First, somebody in engineering has to decide whether to keep this code or start again, and write down why. If we keep it, a named person has to look after it. It needs a security review, because we'd be storing photos of people's homes. It needs tests that run automatically, so we find out when a price goes wrong. And the people who answer the phone need to know what to say when it doesn't work, and how to turn it off. Good code doesn't settle any of that, so I wouldn't promise Monday."
+    rubric:
+      - "Has engineering decide whether to keep or rewrite the code, and names an owner."
+      - "Asks for a security review and tests, and says what could go wrong without them."
+      - "Includes a plan for helping customers when it breaks."

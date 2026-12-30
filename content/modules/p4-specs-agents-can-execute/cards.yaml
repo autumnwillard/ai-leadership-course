@@ -1,0 +1,33 @@
+# P4 review cards. Format: see lib/content.ts (CardsMeta) and the notes in U1's cards.yaml.
+# One per goal. Ids are stable: renaming one starts its schedule over.
+cards:
+  # 01 · Write rules an agent can build from
+  - id: p4.c.free-shipping
+    lesson: 01-write-a-prd-slice-with-acceptance-checks
+    objective: p4.spec
+    prompt: "You run an online pet store, and an agent is about to build your new shipping rule: \"Orders of $50 or more ship free.\" Customers can also use a coupon for 10% off. You and your business partner have agreed that what counts is the amount the customer pays after the coupon. Your partner suggests one example to test it: \"An $80 order with no coupon ships free.\" Why doesn't that example help much, and which two would you add?"
+    answer: "An $80 order ships free however the agent reads the rule, so it can't show me a mistake. I'd add a $54 order with the coupon. That comes to $48.60, so the customer pays for shipping. If the agent looked at the price before the coupon, it would ship free and the test would fail. I'd also add an order of exactly $50 with no coupon, which ships free. That one fails if the agent built \"more than $50\". And I'd write \"after any coupon\" in the rule itself."
+    rubric:
+      - "Explains that the $80 order passes even if the agent has misread the rule."
+      - "Gives an example that's $50 or more before the coupon and less than $50 after it, with the result."
+      - "Gives an example at exactly $50, with the result."
+
+  - id: p4.c.lunch-money
+    lesson: 01-write-a-prd-slice-with-acceptance-checks
+    objective: p4.spec
+    prompt: "You work for a school district. Parents put money in an account that pays for their child's school lunches, and some children run out without anyone noticing. You want an agent to build the part that decides when to send a parent a reminder. Your draft says: \"Tell parents when the balance is getting low, but don't annoy them.\" What's wrong with the draft? Write what you'd give the agent instead, and choose any numbers you need."
+    answer: "The draft doesn't say what \"low\" is or how often is annoying, so the agent would choose. I'd write: \"Children run out of lunch money because nobody notices. Decide each evening whether to send a reminder. Send one if the balance is under $10, but not if we sent one in the last 7 days. If the balance is $0, send one anyway. Don't build the message or the payment page. If something isn't covered, stop and ask me.\" Then I'd add six to eight examples with results, such as exactly $10 (no reminder), and $0 with a reminder sent yesterday (send one)."
+    rubric:
+      - "Replaces \"getting low\" and \"don't annoy them\" with numbers, and says which rule wins if both apply."
+      - "Says what not to build, and when to stop and ask."
+      - "Adds examples with results, including one at an exact limit or where two rules meet."
+
+  - id: p4.c.new-customer
+    lesson: 01-write-a-prd-slice-with-acceptance-checks
+    objective: p4.spec
+    prompt: "You work for a company that delivers boxes of ingredients for home cooking. An agent built your sign-up offer from your rules, which say \"New customers get their first box free.\" In a test, a customer who left two years ago signs up again and gets a free box. Finance says that person isn't new. An engineer offers to change the code, which would take five minutes. What do you say, and what do you do?"
+    answer: "\"Thanks, but let's fix the rule first.\" The agent didn't do anything strange. \"New\" could mean somebody who's never ordered, or somebody who isn't a customer right now. If we only change the code, the rule can still be read both ways, and the next person or agent who builds from it could get it wrong again. I'd agree on the meaning with Finance and write: \"Customers who have never ordered before get their first box free.\" I'd add this case as an example, with the result \"no free box\". Then I'd have the agent build it again and run all the examples."
+    rubric:
+      - "Sees that \"new\" can be read in two ways, so the mistake started in the rule."
+      - "Rewrites the rule before the code, and explains why changing only the code isn't enough."
+      - "Adds this customer as an example with the expected result, then builds and tests again."
