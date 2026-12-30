@@ -1,0 +1,233 @@
+# U3 review cards. Format: see lib/content.ts (CardsMeta) and the notes in U1's cards.yaml.
+# Two per lesson. Ids are stable: renaming one starts its schedule over.
+cards:
+  # 01 · Decide how closely to check an agent
+  - id: u3.c.complete-sheet
+    lesson: 01-the-trust-ladder
+    objective: u3.ladder
+    prompt: "You organize the volunteers at a school library. Every week, an agent turns the sign-up sheet into a schedule and puts it in the shared calendar. You've read all of its schedules for three months and fixed one, in the first week. When a shift is wrong, the volunteers tell you the same day, and you can move it in a minute. So far, the sign-up sheet has always been filled in completely. Your co-organizer says you can stop reading the schedules. What do you say, and what would you want to find out first?"
+    answer: "\"We can read a few of them instead of all of them, but let's not stop.\" It has a long record with one fix, and a mistake is noticed quickly and easy to undo. But I haven't seen what it does when something goes wrong. So first I'd give it a copy of the sheet with some answers missing, and see whether it tells me or makes something up. After that, I'd keep reading a sample, so I find out if anything changes."
+    rubric:
+      - "Agrees to check less, because mistakes are rare, quickly noticed and easy to undo."
+      - "Wants to see what the agent does with an incomplete sheet first."
+      - "Keeps reading a sample, so a change doesn't go unnoticed."
+
+  - id: u3.c.two-jobs-new-instructions
+    lesson: 01-the-trust-ladder
+    objective: u3.ladder
+    prompt: "An agent does two jobs for your product team. It sorts survey comments by topic, and you read a few of its results each week. It also writes replies to unhappy customers, and you approve each one before it's sent. Last night, a colleague rewrote the instructions it uses for both jobs. This morning they say, \"The sorting has gone well for months, so let's have it send the replies by itself too.\" What do you do about each job?"
+    answer: "For the sorting, I'd read more of the results for a while, because the good months came from the old instructions. If it's still doing well, I'd go back to reading a few. For the replies, I'd keep approving each one. Being good at sorting doesn't show that it's good at replies, and a bad reply to an unhappy customer can't be unsent."
+    rubric:
+      - "Checks the sorting more closely for a while, because the instructions changed."
+      - "Decides about each job separately, and doesn't count the sorting as proof for the replies."
+      - "Keeps approving the replies, because a mistake reaches a customer and can't be taken back."
+
+  # 02 · Run two agents at the same time
+  - id: u3.c.race-briefing
+    lesson: 02-two-agents-at-once
+    objective: u3.parallel
+    prompt: "You're helping to organize a charity run. One agent has just updated the web page for runners, including a new start time. At the same time, a second agent wrote the briefing for the volunteers along the route. Each worked in its own copy of the folder. You combined their work with git, the tool that keeps track of changes, and it reported no conflicts. You've read each piece by itself and both seem fine. The briefing goes to the printer in an hour. What do you do before then, and what could you have done before you started the agents?"
+    answer: "Read the two side by side and compare the times, places and names that are in both, starting with the start time. The second agent couldn't see the first one's change, so the briefing may have the old time. Git wouldn't warn me, because it only looks for changes to the same lines. Before starting, I could have told both agents the new time, or finished the web page first."
+    rubric:
+      - "Reads the two together and compares the details they share, such as the start time."
+      - "Explains that no conflicts only means they didn't change the same lines."
+      - "Says to give both agents the new time first, or to do the jobs in order."
+
+  - id: u3.c.guides-piling-up
+    lesson: 02-two-agents-at-once
+    objective: u3.parallel
+    prompt: "You're an engineering manager, and you have three agents rewriting your team's setup guides. New hires will follow the guides next week. An agent takes about 10 minutes to write one, and you need 25 minutes to read it and try the steps. Four finished guides are waiting for you, and you approved the last one after a quick glance. A teammate suggests adding two more agents, so that it's all done by Friday. What do you do?"
+    answer: "Say no to more agents, and run fewer. The agents already write faster than I can check, so two more would only make the pile bigger, and I'd be tempted to skim. I'd stop starting new guides, go back to the one I only glanced at, and work through the four that are waiting. Then I'd run only as many agents as I can keep up with. If Friday matters, I'd choose the guides new hires need first, or ask someone else to help check."
+    rubric:
+      - "Sees that checking is what's slow, so more agents won't help."
+      - "Goes back to the guide that was approved after a glance."
+      - "Runs only as many agents as they can properly check."
+
+  # 03 · Stop an agent from breaking a rule
+  - id: u3.c.test-the-hook
+    lesson: 03-hooks
+    objective: u3.setup
+    prompt: "Your company is working on a secret product, known inside the company as Project Heron. A colleague asked an agent to write a hook, which is a script that runs by itself. This one runs just before the agent's edit and write tools change a web page, and stops the change if the page mentions Heron. Your colleague tried it once, and it blocked the edit. They want to put it on everyone's computer today and tell the team that the name can't get out. What do you do or say first?"
+    answer: "First I'd read the script, because a hook can do anything on your computer that you can, without asking. Then I'd test an ordinary edit that it should allow, because if it blocks normal work, people will turn it off. And I'd tell the team what it doesn't cover. It only checks two tools, so an agent could still change a page by running a command in the terminal. It's worth having, but somebody should still look for the name before a page goes live."
+    rubric:
+      - "Reads the script before it goes on anyone's computer."
+      - "Tests something it should allow, as well as something it should stop."
+      - "Says that there are other ways to change a page, so the name could still get out."
+
+  - id: u3.c.three-complaints
+    lesson: 03-hooks
+    objective: u3.setup
+    prompt: "Your team shares an agent, and people have three complaints about it. It uses British spelling, and you want US spelling in everything it writes. Once a quarter, somebody has to explain the same nine steps for the customer survey report. And twice it has edited prices.csv, the file your online store takes its prices from, even though its written instructions say never to touch it. What fix would you use for each one, and why?"
+    answer: "Put \"use US spelling\" in CLAUDE.md, because the agent reads that file at the start of every session and this applies to everything. Make the nine steps a skill, which it opens only when it's doing that report. For prices.csv, use a hook, which is a script that stops the edit whatever the agent has been told. It already knows that rule and has broken it twice, the script only has to check a file name, and a wrong price would reach customers."
+    rubric:
+      - "Puts the spelling rule in CLAUDE.md, because it applies to everything."
+      - "Makes the nine steps a skill, because they're only needed for one job."
+      - "Uses a hook for prices.csv, because a written rule wasn't enough and a mistake there is serious."
+
+  # 04 · Let an agent work while you're away
+  - id: u3.c.recipe-cards
+    lesson: 04-the-overnight-contract-small
+    objective: u3.contract
+    prompt: "You have photos of 400 handwritten recipe cards from your grandmother. The cards themselves are gone, so the photos are all your family has. You want an agent to type every recipe into a new folder overnight, while you're asleep. Some of the handwriting is very hard to read. What do you write in its instructions, and what limits do you set so that you're not relying on the instructions alone?"
+    answer: "The goal is to type up every card. It's finished when each photo has either a recipe or a question for me. It may add files to the new folder, and it may not change the photos. If it can't read something, it should leave that recipe, write down its question and go on to the next one. It should also log which photo each recipe came from and anything it was unsure of. Then I'd start it with a command that only lets it edit the new folder, so it can't damage the photos, and that limits its steps and spending."
+    rubric:
+      - "Says what finished means, and what the agent may and may not change."
+      - "Tells it to write down a question and carry on when it can't read a card, so it doesn't guess."
+      - "Protects the photos with a limit in the command, as well as a line in the instructions."
+
+  - id: u3.c.course-catalog
+    lesson: 04-the-overnight-contract-small
+    objective: u3.contract
+    prompt: "You look after the course catalog at a community college. Last night, an agent worked alone and updated 200 course pages from a list of changes. It was allowed to edit only those pages. It left a log of what it did and a few questions for you. Students start signing up at 10 this morning, and you have half an hour, so you can't read all 200 pages. What do you look at, and in what order?"
+    answer: "First, whether it changed anything besides the course pages. If it did, I need to know how that happened before I trust the rest. Second, its questions, because those pages aren't finished. If I expected some hard ones and it asked nothing, it may have guessed. Third, any page where the log and the actual changes don't match. Then I'd read a few of the changes, starting where a mistake would hurt students most, such as fees and start dates."
+    rubric:
+      - "Looks first for changes to anything outside the course pages."
+      - "Then reads the agent's questions, and compares the log with the actual changes."
+      - "Picks which finished pages to read by how much harm a mistake would do."
+
+  # 05 · Find what caused an agent's mistake, and fix it
+  - id: u3.c.bag-rules
+    lesson: 05-debug-a-bad-session
+    objective: u3.debug
+    prompt: "You work for a concert hall, and you keep written instructions that an agent follows to write a visitor page for each show. The latest page says small backpacks are fine, but the hall doesn't allow any backpacks. Your instructions say \"Take the bag rules from venue-rules.md\". In the record of the session you see \"Error: file does not exist\", and after that the agent carried on and finished the page. The rules are actually in a file called house-rules.md. What caused the mistake, and what do you do so it doesn't happen with the next show?"
+    answer: "My instructions gave the wrong file name, and they didn't say what to do if a file was missing. So the agent never saw the real rules, and got the backpack rule from somewhere else or made it up. I'd correct this page now. Then I'd change the name to house-rules.md and add \"If a file is missing, stop and tell me.\" To test it, I'd ask for the same page again in a new session."
+    rubric:
+      - "Traces the mistake to the wrong file name, and sees that the agent never read the real rules."
+      - "Corrects the name, and tells the agent to stop when a file is missing."
+      - "Tests the change by making the same request in a new session."
+
+  - id: u3.c.fourteen-rules
+    lesson: 05-debug-a-bad-session
+    objective: u3.debug
+    prompt: "An agent writes up your team's meetings, and it keeps listing people as present when they weren't there. Its instructions for meeting notes say \"Copy the names from the calendar invitation\". A teammate corrected the agent in the chat, then added 14 new rules about accuracy to CLAUDE.md, the file it reads at the start of every session. They asked for the notes again in the same session, and the names were right. They say it's fixed. What do you tell them?"
+    answer: "We don't know that yet. That session had already seen the correction, so it could get the names right even if the files are still wrong. The cause is the line about the invitation, because that lists who was invited, whether or not they came. I'd change that one line to say where to find who was there, and take out the 14 rules, because a long file is harder for the agent to follow. Then I'd ask for the same notes in a new session."
+    rubric:
+      - "Says the test doesn't count, because that session had already seen the correction."
+      - "Finds the cause in the line that says to copy names from the invitation."
+      - "Changes that one line, drops the 14 rules, and tests again in a new session."
+
+  # 06 · Decide when to use a subagent
+  - id: u3.c.subagent-for-everything
+    lesson: 06-when-to-use-a-subagent
+    objective: u3.subagents
+    prompt: "A subagent is a second agent that your agent starts for one job. A teammate has told their agent to use one for everything, because they heard that it gives faster and better results. Now it takes longer to fix a typo, and the emails it drafts leave out things they'd just discussed with the agent. What do you tell them?"
+    answer: "Let the agent do quick jobs itself, because a subagent first has to find what your agent already has open. The same goes for anything that depends on what you've just talked about, because a subagent hasn't heard it. Send one when there's a lot to read for a short answer, when you have separate jobs that can run at the same time, or when you want a fresh look. It's usually no smarter than your agent, and it uses more of your allowance."
+    rubric:
+      - "Keeps quick jobs, and jobs that depend on the conversation, with the main agent."
+      - "Names a good reason to send one, such as a lot of reading for a short answer."
+      - "Says that a subagent costs extra and usually isn't any smarter."
+
+  - id: u3.c.three-reads-by-two
+    lesson: 06-when-to-use-a-subagent
+    objective: u3.subagents
+    prompt: "It's noon, and at 2:00 you're telling your director why people are leaving your department. Your agent still has to read 60 exit interviews, two years of staff surveys and a folder of notes from team meetings. Then it has to write one page that brings the three together. Reading them one after another would take too long. How would you have it use subagents, which are agents it can start for separate jobs?"
+    answer: "Ask for three subagents at the same time, one each for the interviews, the surveys and the notes. None of them needs another one's result, so together they take about as long as the slowest. Ask each for a short report that names the files behind its points. My own agent writes the page afterward, because that needs all three reports. Then I open a few of the files before I repeat anything to my director."
+    rubric:
+      - "Gives the three separate reading jobs to subagents at the same time."
+      - "Keeps the one-page summary for afterward, because it needs all three results."
+      - "Asks for short reports with sources, and checks a few."
+
+  # 07 · Tell a subagent what it needs to know
+  - id: u3.c.grant-message
+    lesson: 07-brief-a-subagent
+    objective: u3.subagents
+    prompt: "Your foundation gives small grants to community groups, and 90 groups have applied. You and your agent have talked about who can get one. First you said the group had to be in the city, and then you changed that to anywhere in the county. It also has to ask for $5,000 or less. Tomorrow your board will read only the applications that meet the rules. You want a subagent, a second agent that hasn't seen your conversation, to sort all 90. What should your agent's message to it say?"
+    answer: "What it's for: the board will only read the applications on this list, so a group that's left out by mistake loses its chance. What we've decided: anywhere in the county, and $5,000 or less. Leave out the city rule, because I dropped it. Where to look: all 90 applications, and nothing else. What to send back: each group with its location, its amount and the file they came from, and a separate list of any it couldn't decide about."
+    rubric:
+      - "Gives the purpose and the rules as they are now, without the dropped city rule."
+      - "Says which files to read, and where to stop."
+      - "Asks for the source of each fact, and a list of unclear cases."
+
+  - id: u3.c.van-report
+    lesson: 07-brief-a-subagent
+    objective: u3.subagents
+    prompt: "You own a bakery, and you're about to pay for a used van to deliver cakes that have to stay cold. A subagent, a second agent that your agent started for this job, read 30 ads and picked one. Its report says: 62,000 miles (ad 12), white (ad 12), has built-in cooling (ad 21), two sets of keys (no source). The van it recommends is the one in ad 12. You have five minutes before you call the seller. What do you check, and why?"
+    answer: "The cooling. Without it I can't use the van, and the report took that fact from ad 21, which is a different van. I'd open ad 12 and read what it says about cooling, and then ask the seller. If there's time, I'd look up the miles too. The keys have no source either, but I could manage with one set. My agent probably can't tell me if the report is wrong, because it hasn't read the ads."
+    rubric:
+      - "Checks the cooling first, because a mistake there would hurt most."
+      - "Notices that its source is an ad for a different van."
+      - "Opens the ad itself, and doesn't rely on the report or the agent."
+
+  # 08 · Build a subagent that checks your work
+  - id: u3.c.timesheet-reviewer
+    lesson: 08-build-a-reviewer
+    objective: u3.subagents
+    prompt: "Every two weeks, before people get paid, you compare your team's timesheets with the shift schedule. You want to save a reviewer for this in Claude Code. That's a file that describes a subagent, a second agent your agent can start to check something. The file has a description, a list of tools and instructions. What would you put in each part?"
+    answer: "Description: \"Compares timesheets with the shift schedule. Use before payroll is sent.\" That tells my agent when to use it. Tools: only the ones for reading and searching, so that it can't change anybody's hours. Without that line it gets the editing tools too. Instructions: it's a problem if the hours on a timesheet and the schedule don't match. Quote both lines, skip spelling and layout, and say so if nothing is wrong."
+    rubric:
+      - "Says in the description what it checks and when to use it."
+      - "Lists only tools for reading and searching."
+      - "Says what counts as a problem, what to skip and what evidence to show."
+
+  - id: u3.c.budget-fresh-reader
+    lesson: 08-build-a-reviewer
+    objective: u3.subagents
+    prompt: "Every quarter you and your agent write a budget request, and the numbers in it have to match Finance's spreadsheet. This time you worked on it together for two days. You asked the same agent to check it, and it said everything was fine. Then Finance found an old number that you'd given the agent on the first day. What would you do next quarter to catch that, and how would you find out beforehand whether it works?"
+    answer: "Have a subagent check it, which is a second agent that hasn't seen our conversation. My agent had the old number from me, so it didn't question it. A subagent would only have the request and the spreadsheet to compare. I need this every quarter, so I'd save it as a reviewer. To test it, I'd use this quarter's request with the old number still in it, and one that I know was right. It should find the mistake in the first and report nothing in the second."
+    rubric:
+      - "Uses a subagent that hasn't seen the conversation."
+      - "Explains that the first agent had no reason to question a number it was given."
+      - "Tests it on a request with a known mistake and on one with none."
+
+  # 09 · Decide what to connect an agent to
+  - id: u3.c.wedding-connections
+    lesson: 09-choose-a-connection
+    objective: u3.connect
+    prompt: "You plan weddings, and an agent helps you with the paperwork. You could connect it to other systems, so that it can look things up there itself. You use three things for the wedding you're working on: the guests' replies on a website, which change every day and decide how much food you order, the signed contract with the venue, and a price list that the florist emailed you. A colleague says, \"Connect everything, just in case.\" What do you connect, and why?"
+    answer: "Only the guest replies. I need them every day, and they keep changing, so a copy from this morning could already be wrong when I order the food. I'd give the agent the contract and the price list as files, because each is one document that won't change while I work. I wouldn't add connections just in case. Each one is another way into our clients' information, and somebody has to keep track of it."
+    rubric:
+      - "Connects the guest replies, because they're needed often and keep changing."
+      - "Gives the agent the contract and the price list as files."
+      - "Explains why an extra connection isn't free, even if nobody uses it."
+
+  - id: u3.c.lookalike-storage
+    lesson: 09-choose-a-connection
+    objective: u3.connect
+    prompt: "You work at an accounting firm that keeps its clients' tax files in an online storage service. A colleague wants an agent to be able to search them, and has found a connection for that. Its name is almost the same as the storage service's, but another company made it. \"It's in the official directory, and thousands of people use it,\" they say. They're about to sign in with their work account. What should they find out first?"
+    answer: "Who made it, because that company may be able to see our clients' files. Being listed or popular doesn't mean that anyone has checked its security. See if the storage service has its own connection, and ask IT whether we're allowed to use it. Then find out whose account it uses. It's probably yours, so the agent could open everything you can. Choose read-only and as few folders as possible, and find out how to remove it later."
+    rubric:
+      - "Looks for one made by the storage service, and doesn't rely on the listing or its popularity."
+      - "Asks whose account it uses, and checks with IT."
+      - "Limits what it can see and change, and finds out how to remove it."
+
+  # 10 · Let an agent change things in a shared tool
+  - id: u3.c.applicant-letters
+    lesson: 10-change-a-shared-tool
+    objective: u3.connect
+    prompt: "You're hiring for three jobs, and 200 people have applied. An agent is connected to your company's hiring system, and you want it to label each application with the job it's for. The same connection also has a tool that sends rejection letters and one that deletes applications. A colleague says you can just write \"Don't send letters or delete anything\" in your request. What would you do, and why?"
+    answer: "Turn both tools off with deny rules. In Claude Code, that's a line in the project's settings file that takes a tool away. The agent would probably follow a written instruction, but it could still use the tools by mistake. Nobody can take back a rejection letter, or bring back an application that's been deleted for good. The job only needs reading and labeling, and I can change a wrong label."
+    rubric:
+      - "Turns off both tools with a deny rule."
+      - "Explains that an agent can break a written instruction, but can't use a tool it doesn't have."
+      - "Leaves the agent with changes that can be undone, such as labels."
+
+  - id: u3.c.customers-new-owner
+    lesson: 10-change-a-shared-tool
+    objective: u3.connect
+    prompt: "A salesperson is leaving your team, and their 55 customers need new contacts. You want an agent to make the change in the customer system that all of Sales uses. You think the system emails people when a customer is assigned to them, but you aren't sure what it sends or who else gets it. The changes will be made under your name. How would you go about it, from your first request to the last change?"
+    answer: "First, ask for a list of all 55 with the new contact and the reason for each, and no changes yet. Go through it for things the agent can't know, like a customer I've already promised to somebody. Then have it change two, and look at them in the system to see who got an email and what it said. If that's fine, tell the team what's coming, and let it do the rest of the list and nothing else."
+    rubric:
+      - "Asks for a list with reasons before anything changes, and corrects it."
+      - "Tries two or three, and looks in the system itself at what happened."
+      - "Tells people what's coming, and limits the rest to the approved list."
+
+  # 11 · Check what an agent did in another system
+  - id: u3.c.hundred-members
+    lesson: 11-check-a-connected-agent
+    objective: u3.connect
+    prompt: "You manage a gym that was closed for two weeks, so you promised every member with a yearly plan two extra weeks. An agent that's connected to your membership system made the change. It reports: \"Done! I extended all 100 yearly members.\" You're about to email those members that their new end date is in their account. What do you check first, and where do you look?"
+    answer: "Whether it saw everyone. 100 is a round number, so it may have read only the first page of a longer list. I'd open the membership system myself and see how many yearly members it has. Then I'd look at the system's history of changes and compare it with the list of yearly members. That shows me if anyone was missed, and if anyone was extended who shouldn't have been. The agent's report can't tell me that, because it only says what the agent believes it did."
+    rubric:
+      - "Suspects that the agent saw only the first page of the list."
+      - "Looks up the total in the system itself."
+      - "Compares who was changed in the history with who should have been, and doesn't only count."
+
+  - id: u3.c.food-bank-shifts
+    lesson: 11-check-a-connected-agent
+    objective: u3.connect
+    prompt: "You run a food bank. An agent moved 30 volunteers from Tuesday to Thursday in your online schedule, and the schedule sent each of them a message. You compare its history with your list. Two volunteers weren't moved, and Dana, who wasn't on your list, was moved by mistake. The agent had searched for everyone with \"Tuesday\" in their notes. A colleague suggests undoing everything and starting again. What do you do?"
+    answer: "Don't undo everything, because all 30 would get more messages, and most of them are in the right place. Tell the agent exactly what to fix: move the two who were missed, and put Dana back on Tuesday. Then write to Dana, because undoing the change doesn't take back the message. Last, fix the cause. Next time I'd tell the agent to use the names on my list, or explain what counts as a Tuesday volunteer."
+    rubric:
+      - "Corrects only the three that are wrong, by name."
+      - "Tells Dana, because the message has already gone out."
+      - "Fixes the request, so that the search doesn't pick the wrong people again."
