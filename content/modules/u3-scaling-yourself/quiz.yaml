@@ -1,0 +1,212 @@
+# U3 module quiz. Format: see lib/content.ts (QuizMeta) and the notes in U1's quiz.yaml.
+title: "Scaling yourself quiz"
+intro: "Twelve situations about giving agents more to do, using subagents and connecting them to shared tools. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
+pass: 0.8
+questions:
+  - id: u3.q.ladder-rank
+    objective: u3.ladder
+    type: rank
+    scenario: "You manage the office of a catering company. The same agent does four jobs for you. It has done each one 40 times, you've read every result, and you've never had to fix anything. You'd like to stop reading every result, and only read a few each week."
+    prompt: "Rank the jobs from the one you'd do this with first to the one you'd do it with last."
+    items:
+      - text: "Tagging photos of dishes, which your team searches every day and can retag in seconds"
+        why: "First. Your colleagues would soon spot a wrong tag, and anyone can put it right."
+      - text: "Emailing a summary of each planning meeting to the eight people who were there"
+        why: "A mistake is a little harder to put right, because people have already read it. But they were at the meeting, so they'd probably notice, and you can send a correction."
+      - text: "Putting your holiday opening hours on the public website"
+        why: "You can correct the page quickly once you know. But you might only find out when a customer turns up and the doors are locked."
+      - text: "Paying your suppliers by bank transfer"
+        why: "Last. If money goes to the wrong account, you may not get it back, and the supplier who wasn't paid could be the first to notice."
+    explain: "The agent's record is the same on all four jobs, so that can't decide it. Ask whether you could undo a mistake, and who would notice it. For a job like the payments, you might keep approving each one for good. Only your first and last places are scored."
+
+  - id: u3.q.parallel-old-fact
+    objective: u3.parallel
+    type: single
+    scenario: "You're running a customer workshop next month. You want one agent to write the invitation and another to write the guide for the person leading it, and both have to say how long the workshop is. The agents will look that up in agenda.md, which says 90 minutes. This morning you cut the workshop to 60 minutes, and you haven't told anyone or changed the file."
+    prompt: "What's the best way to get both jobs done today?"
+    options:
+      - text: "Start both now in separate copies of the folder, and rely on git to report any conflict"
+        why: "Git only reports a conflict when both agents change the same lines. These are two different files, so it would combine them without a word about the time."
+      - text: "Tell both agents it's now 60 minutes, then start them"
+        correct: true
+        why: "The length is the one thing the two jobs share. Once both agents have the new one, neither has to wait for the other."
+      - text: "Start both now in the same folder, so that each can see what the other is writing"
+        why: "They'd both still read 90 minutes in the agenda. Working in one folder doesn't tell them about a change that's only in your head."
+      - text: "Start both now, and have a third agent look for differences between them at the end"
+        why: "Both would say 90 minutes, so the third agent wouldn't find a difference. The two would agree, and both would be wrong."
+    explain: "Before you start two jobs together, look for a fact that has to appear in both, and give both agents the right version. Then correct agenda.md too, so the next agent that opens it doesn't pick up the old time."
+
+  - id: u3.q.setup-which-rules
+    objective: u3.setup
+    type: multi
+    scenario: "You're a product manager at a company that sells garden sensors, and an agent keeps your product pages up to date. You have five rules for it in CLAUDE.md, the file of instructions it reads at the start of every session. You're thinking of turning some of them into hooks. A hook is a script that runs by itself at a set moment, such as just before an edit, and it can stop the agent."
+    prompt: "Which of these rules are worth a hook? Select all that apply."
+    options:
+      - text: "Never use the word \"waterproof\" on any page. Legal has banned it, with no exceptions."
+        correct: true
+        why: "It holds every time, a script can search for one word, and using it could get the company into legal trouble."
+      - text: "Start with the benefit that matters most to the customer."
+        why: "A script can't tell which benefit matters most. Leave it as advice, and look at the opening when you read the page."
+      - text: "Never change the files in certificates/, which are the safety certificates exactly as the test lab sent them."
+        correct: true
+        why: "Nobody has a good reason to change one, a script can check which folder a file is in, and a changed certificate could cause serious trouble."
+      - text: "Never say we're better than a competitor unless we can prove it."
+        why: "This matters a lot, but a script can't judge whether you have proof. A person has to read those claims before the page goes live."
+      - text: "Keep each page to about 300 words."
+        why: "Some products need more explaining, so you want the agent to be able to go over. A hook would block those pages too."
+    explain: "A rule is worth a hook when it should hold every time, a simple script can check it, and breaking it would cause real trouble. Keep the two rules in CLAUDE.md as well, so the agent knows about them before it gets blocked."
+
+  - id: u3.q.setup-old-copy
+    objective: u3.setup
+    type: single
+    scenario: "You coach a youth soccer team, and an agent helps you plan who plays each Saturday. Parents use a sign-up app to say whether their child can come, and they change their answers all week. You copy the answers out of the app and paste them in for the agent. Twice now, your copy was a day old, and the plan included a child who wasn't coming."
+    prompt: "Which fix deals with the cause?"
+    options:
+      - text: "A skill, which is a set of steps the agent opens for one kind of job, explaining how to plan a Saturday"
+        why: "The agent already plans well from the answers it's given. Better steps wouldn't tell it that a parent had changed their mind."
+      - text: "A line in CLAUDE.md, the file it reads every session, saying to always use the latest answers"
+        why: "The latest answers it can see are the ones you pasted. It has no way to know that they're a day old."
+      - text: "A hook, which is a script that runs by itself, to stop the agent if you haven't pasted any answers"
+        why: "You did paste them, both times. The script would see a list of answers and let the agent carry on."
+      - text: "A connection that lets the agent read the answers in the sign-up app itself"
+        correct: true
+        why: "The agent would see what parents have said at the moment it makes the plan, so there's no old copy to go wrong."
+    explain: "When something goes wrong more than once, ask what the agent was missing. Here it knew what to do, but it couldn't open the place where the answers are kept. To start with, let it read the app without being able to change anything there."
+
+  - id: u3.q.contract-morning
+    objective: u3.contract
+    type: single
+    scenario: "You run an online furniture store. Overnight, an agent rewrote old product descriptions while nobody was watching. Your instructions said it could only change files in descriptions/. In the morning, its log lists 117 descriptions as rewritten and 3 left for you with a question. The list of changed files has 118 names on it, and one is shipping-rates.csv, which sets what customers pay for delivery."
+    prompt: "What do you do first?"
+    options:
+      - text: "Open the change to the shipping rates, and find out how it happened"
+        correct: true
+        why: "Customers could be paying the wrong amount right now. And if the agent changed one file it shouldn't have, you need to know why before you trust the rest."
+      - text: "Answer its three questions, so that all 120 descriptions are finished"
+        why: "Those three are waiting safely, and nothing about them has changed. The shipping rates may already be costing you or your customers money."
+      - text: "Read the descriptions of your ten best sellers, because most customers see those"
+        why: "That's a good choice once you get to the descriptions. A clumsy description does less harm than a wrong delivery charge."
+      - text: "Put the rule about descriptions/ in capitals, and run the whole job again tonight"
+        why: "The changed rates would still be there all day. And capitals are still only words, so the same thing could happen tonight."
+    explain: "Look for changes outside the job first, then the questions, then anything where the log and the changes don't match, and then a few of the results. Before the next run, start the agent with a command that only lets it edit descriptions/, so a change to any other file is refused."
+
+  - id: u3.q.debug-old-address
+    objective: u3.debug
+    type: single
+    scenario: "An agent writes the welcome email for each new hire at your company. The last two people went to an office you moved out of in June. You find the old address in CLAUDE.md, the file of instructions the agent reads at the start of every session. The office manager keeps the current address in office-info.md, in the same folder. The company is moving again in the spring."
+    prompt: "What do you change?"
+    options:
+      - text: "Replace the old address in CLAUDE.md with the current one, and check it carefully for typos"
+        why: "The next email would be right. But in the spring the office manager will update their own file, and yours will send people to the wrong place again."
+      - text: "Add a line to CLAUDE.md that says to double-check every address before it goes in an email"
+        why: "The old address is still in the file, so the agent could check it there and decide it's right."
+      - text: "Delete the address from CLAUDE.md, and say it's in office-info.md"
+        correct: true
+        why: "The agent then gets the address from the file that somebody keeps up to date, so it will still be right after the move."
+      - text: "Leave CLAUDE.md as it is, and tell the agent the right address each time you ask for a welcome email"
+        why: "This only works until somebody forgets. A new session reads the old address again every time."
+    explain: "A fact that's written in two places has to be changed in two places, and people forget one. Once you've made the change, ask for a welcome email in a new session. If the old address still turns up, look for another file that has it."
+
+  - id: u3.q.which-to-send
+    objective: u3.subagents
+    type: multi
+    scenario: "You manage an apartment building, and you've spent the morning with your agent on next year's repair budget. You've talked through what to fix first and why. The owners meet this afternoon to vote on it. Your agent can do the jobs that are left itself, or start a subagent, a second agent that does one job and sends back a report without having seen your conversation."
+    prompt: "Which jobs would you have it give to a subagent? Select all that apply."
+    options:
+      - text: "Changing the painting from May to June in the budget you both have open"
+        why: "Your agent can change that line right away. A subagent would have to find the budget first."
+      - text: "Reading three years of repair requests to see which apartments have had leaks"
+        correct: true
+        why: "It's a lot of reading for a short list, and it doesn't depend on anything you've talked about."
+      - text: "Writing a letter to the owners with the reasons you've just talked through"
+        why: "The subagent hasn't heard those reasons. Your agent has, so it can start on the letter now."
+      - text: "Looking for mistakes in the finished budget by comparing it with the contractors' quotes"
+        correct: true
+        why: "Your agent helped you write the budget, so it may not question it. A subagent only sees the budget and the quotes."
+      - text: "Trying out ways to split the cost between the owners until you find one you like"
+        why: "You'll want to react to each idea and change it. A subagent would go away and come back once."
+    explain: "The two jobs don't need each other's results, so two subagents can do them at the same time while you and your agent write the letter. Ask for the file behind each finding, because you still need to check a few before the owners vote."
+
+  - id: u3.q.missing-rule
+    objective: u3.subagents
+    type: single
+    scenario: "You run an animal shelter, and on Saturday families are coming to meet some of the dogs. You and your agent agreed on two rules: no dogs under a year old, and a dog with a health problem can come if it's being treated. Then you said, \"Have a subagent read the 80 dog files and pick the ones for Saturday.\" A subagent is a second agent that your agent starts for one job. Its list includes two puppies."
+    prompt: "What do you do first?"
+    options:
+      - text: "Cross out the two puppies, and invite the other dogs on the list"
+        why: "If it didn't know your rules, it may also have left out dogs that are being treated. You can't see those by looking at the list."
+      - text: "Send it through the files again, and ask it to read more carefully"
+        why: "It can read every file carefully and still not know that puppies don't count."
+      - text: "Give the same job to a subagent that uses a stronger model"
+        why: "A stronger model hasn't heard your conversation either. It would have to guess the same rules."
+      - text: "Open the message it was given, and look for your two rules"
+        correct: true
+        why: "The subagent worked from that message. If a rule is missing, you've found the cause, and you can add it and send the job again."
+    explain: "Your agent writes the message, and it chooses what to pass on. When a mistake would matter, tell it which decisions have to be in there. If both rules turn out to be in the message, the subagent misread something, and you'd need to check more of the files it used."
+
+  - id: u3.q.noisy-reviewer
+    objective: u3.subagents
+    type: single
+    scenario: "You run a small travel agency. You've saved a reviewer, a subagent that checks each itinerary before it goes to the customer. Its instructions say: \"Compare the itinerary with the bookings, and report everything that could be better.\" It sends you about 15 remarks each time, mostly about wording. Last week you skimmed them and missed the one that mattered: a hotel was booked for the wrong night."
+    prompt: "What would you change?"
+    options:
+      - text: "Have it report only the three remarks that it finds most important"
+        why: "It would still have to guess what's important to you. And if four dates were wrong, you'd only hear about three."
+      - text: "Tell it to report only where the two disagree, and skip the wording"
+        correct: true
+        why: "Now it knows what counts as a problem. A wrong night at a hotel would be one of a few remarks, or the only one."
+      - text: "Take away its tools for editing, so that it can only read the itineraries"
+        why: "That's a good limit for a reviewer, but you'd still get 15 remarks about wording."
+      - text: "Have the agent that wrote the itinerary check it, since it knows the trip"
+        why: "It may believe the wrong night is right, because that's what it wrote. The reviewer helps because it starts without that."
+    explain: "Also ask it to quote the line from the itinerary and the line from the booking, so that you can see the difference yourself. Then try it on an itinerary you know is right. It should tell you that nothing is wrong."
+
+  - id: u3.q.handbook-access
+    objective: u3.connect
+    type: single
+    scenario: "You're a school principal. Teachers ask you about school rules every day, and the answers are spread over 120 documents that your staff keep updating. You want an agent to look them up, so you're connecting it to the school's shared drive with your own account. The connection was made by the company that runs the drive, and your school allows it. Your account can also open the teachers' performance reviews. As you sign in, you can choose which folders it covers, and whether it can only read or also make changes."
+    prompt: "What do you choose?"
+    options:
+      - text: "Only the folder with the school rules, and only reading"
+        correct: true
+        why: "That's all it needs to answer the questions, and the performance reviews stay out of its reach."
+      - text: "The whole drive, but only reading, so that it can't change or delete anything"
+        why: "It couldn't change the performance reviews, but it could read them, and something from one could end up in an answer."
+      - text: "The whole drive, with an instruction never to open the performance reviews"
+        why: "It would probably listen. But it could still open them, for example when a search brings one up."
+      - text: "Everything for now, and cut it back once you know what it uses"
+        why: "Until you get around to it, it can read and change everything that you can."
+    explain: "When an agent signs in with your account, assume that it can open whatever you can open. So decide what the job needs before you sign in. If it needs another folder one day, you can add that then."
+
+  - id: u3.q.discontinued-rank
+    objective: u3.connect
+    type: rank
+    scenario: "You manage the stock for four garden centers, and all of them work from the same stock system. About 70 products need to be marked \"no longer sold\", and an agent that's connected to the system can do that for you. As soon as a product is marked, the staff take it off the shelf and send it back to the supplier."
+    prompt: "Rank these ways to do it from best to worst."
+    items:
+      - text: "Have it list the products with a reason for each, correct the list, and let it mark two before the rest"
+        why: "Best. You catch wrong products before anyone sees them, and the first two show you what else the system does when a product is marked."
+      - text: "Have it list the products with a reason for each, correct the list, and let it mark them all"
+        why: "Good, because the products will be right. But if marking one does something you didn't expect, it happens 70 times."
+      - text: "Have it start marking them, and approve each change as it asks you"
+        why: "You might catch a mistake early on. By the 40th request, you'll probably be saying yes without reading."
+      - text: "Have it mark them all, and go through its report when it's finished"
+        why: "Worst. By the time you find a mistake, the staff may already have sent the product back."
+    explain: "You can unmark a product in a few seconds, but you can't easily get back a delivery that has left. That's why the checking has to come before the change. Only your first and last places are scored."
+
+  - id: u3.q.rooms-at-four
+    objective: u3.connect
+    type: single
+    scenario: "You run the front desk at a hotel, and your agent is connected to the booking system. At 8:00 it looked up tonight's rooms for you, and six were free. Your colleagues have been taking bookings all day. At 4:00 a tour guide calls and needs five rooms. In the same session, you ask your agent if there are enough. It says, \"Yes, six rooms are free tonight.\" You can see that it hasn't opened the booking system since 8:00."
+    prompt: "What do you do before you answer the guide?"
+    options:
+      - text: "Say yes, because the agent is connected to the booking system"
+        why: "It can look in the system, but this time it didn't. Some of those six rooms may have been booked since."
+      - text: "Ask the agent if it's sure that six rooms are free tonight"
+        why: "It could say yes because of what it read at 8:00. You didn't ask it to look anything up."
+      - text: "Have the agent look up tonight's rooms again"
+        correct: true
+        why: "Then the answer comes from the system as it is now, with the bookings your colleagues made today."
+      - text: "Go through this morning's list and count the free rooms yourself"
+        why: "That tells you whether six was right at 8:00. The guide needs to know about 4:00."
+    explain: "What an agent reads stays in the conversation, and it can answer from that hours later. If other people are changing the same information, say \"look it up again\". If the connection has stopped working, the agent may not be able to, so check that it really did look."

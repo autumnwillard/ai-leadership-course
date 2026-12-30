@@ -1,0 +1,217 @@
+# U2 module quiz. Format: see lib/content.ts (QuizMeta) and the notes in U1's quiz.yaml.
+title: "Your work with agents quiz"
+intro: "Twelve situations about using an agent for everyday work, from customer feedback to a shared CLAUDE.md. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
+pass: 0.8
+questions:
+  - id: u2.q.residents-survey
+    objective: u2.research
+    type: multi
+    scenario: "You manage an apartment building, and you sent every apartment a short survey about what to fix. An agent summarized the answers for the owner, who will use the summary to decide what to spend money on. You've looked up each line in the original answers, and here's what you found."
+    prompt: "Which lines can you send to the owner as they are? Select all that apply."
+    options:
+      - text: "\"Apartment 4B: 'The lobby is freezing.'\" You found those exact words in 4B's answers, about the lobby."
+        correct: true
+        why: "The words are real, they came from 4B, and they're about what the summary says they're about."
+      - text: "\"Residents are asking for a gym.\" The survey asked, 'Would you like a gym?' and two people wrote 'Sure, why not.'"
+        why: "They agreed to an idea that the survey suggested. The owner would think residents had brought it up themselves."
+      - text: "\"Three apartments want brighter stairs: 2A, 5C and 6D.\" You found a comment about dark stairs from each one."
+        correct: true
+        why: "It counts each apartment once and names all three, so the owner can check it too."
+      - text: "\"Apartment 7A: 'The elevator is slow and nobody fixes it.'\" In 7A's answers, 'nobody fixes it' is about a dripping tap."
+        why: "Two real comments have been joined into one. The owner would think 7A had complained about elevator repairs."
+      - text: "\"Noise is a problem across the building, with nine complaints.\" Seven of the nine came from apartment 1C."
+        why: "At most three apartments complained. Nine complaints 'across the building' sounds like many more."
+    explain: "Every line here started with something a resident really wrote, so a quick search would make all five look fine. You find the problems by reading what's around the words, and by checking who wrote each one."
+
+  - id: u2.q.bug-fix-time
+    objective: u2.analysis
+    type: single
+    scenario: "You're an engineering manager. On October 1 your team started a daily meeting to decide which bugs to fix first. You give an agent a spreadsheet with the date each bug was reported and the date it was fixed. The second date is blank if the bug is still open. The agent says: 'The average time to fix a bug fell from nine days to four after October 1.' You'd like to tell your director that the meeting is working."
+    prompt: "What do you do first?"
+    options:
+      - text: "Have it work out both averages again, to make sure the arithmetic is right"
+        why: "It would probably count the same bugs and get the same averages. You still wouldn't know which bugs are in them."
+      - text: "Tell your director, and attach the spreadsheet so they can check it"
+        why: "Your director would see 'nine days to four' and may repeat it. They have no reason to suspect that some bugs might be missing."
+      - text: "Ask how many bugs are in each average, and what it did with the open ones"
+        correct: true
+        why: "An open bug has no fix time, so the agent may have left it out. If the slow bugs from October are still open, the new average only includes the quick ones."
+      - text: "Ask for a chart of the averages by month, so the change is easier to see"
+        why: "The chart would be drawn from the same bugs. It would make the drop look more certain without telling you which ones were counted."
+    explain: "The agent had to decide what to do with the blanks, and it didn't tell you what it chose. Ask how many bugs each choice included and left out. Even if the drop is real, you'd still need to know what else changed in October before you say the meeting caused it."
+
+  - id: u2.q.grant-critic
+    objective: u2.writing
+    type: rank
+    scenario: "You're applying to the city for money to start a community garden. You and an agent have spent the afternoon writing the application together in one long session. A city officer will read it next week and decide who gets the money. You want to find its weak points while you can still fix them."
+    prompt: "Rank these ways to find them from best to worst."
+    items:
+      - text: "In a new session, say who will read it, and ask what they'd object to, with the line behind each objection"
+        why: "Best. The agent looks for the problems this reader would find, and it hasn't seen your reasons for writing it this way."
+      - text: "In the same session, say who will read it, and ask what they'd object to, with the line behind each objection"
+        why: "It's a good request. But the whole afternoon is still in front of the agent, including every reason you both gave for each line, so it may go easier on them."
+      - text: "In a new session, ask what it thinks of the application"
+        why: "The agent hasn't seen the afternoon's work, which helps. But a question this open mostly gets you praise and a few changes to the wording."
+      - text: "In the same session, ask it to confirm that the application is ready to send"
+        why: "Worst. You've told it the answer you're hoping for, and it helped to write the application. It will probably say yes."
+    explain: "Two things help here: a request for objections from a particular reader, and a session that hasn't seen how the document was written. When you get the list, look up each line it quotes and decide if the objection is fair. Only your first and last places are scored."
+
+  - id: u2.q.job-applications
+    objective: u2.mcp
+    type: single
+    scenario: "You're hiring an engineer. You want an agent to read each new application and save a short note about it in a folder called Notes. You've connected it to the company's hiring drive, which holds the applications, the Notes folder and a list of what everyone at the company is paid. The connection can read and change everything on the drive. You've also let the agent send email from your account."
+    prompt: "What do you change before you start?"
+    options:
+      - text: "Write a rule telling it to leave the pay list alone and never send email"
+        why: "It will usually follow the rule. But it could still open the list and send an email, by mistake or because an application told it to."
+      - text: "Let it reach only the applications and Notes folders, and turn off email"
+        correct: true
+        why: "It can still do the whole job. It can't open the pay list or email anyone, whatever it reads in an application."
+      - text: "Leave the access as it is, and approve every request before it goes ahead"
+        why: "That works while you read each one carefully. After dozens of applications, it's easy to say yes without looking."
+      - text: "Make the whole drive read-only, and leave everything else the way it is now"
+        why: "Then it couldn't save its notes, and it could still read the pay list and send email."
+    explain: "Applications are written by people outside the company, so one could contain instructions meant for an AI agent. With the first setup, the agent could read those, read everyone's pay and send it out. Work out which files and tools the job needs, and give it only those."
+
+  - id: u2.q.picnic-connection
+    objective: u2.mcp
+    type: single
+    scenario: "You're helping to organize your company's summer picnic. The sign-ups are in a shared folder, and there's no other copy. A colleague has already set up a connection that lets Claude Code work with that folder. They named it 'picnic-read-only', and they think it can't change anything. Before you use it, you want to be sure."
+    prompt: "How do you find out what it can do?"
+    options:
+      - text: "Ask the agent to list everything it's able to do with the picnic folder"
+        why: "It's a reasonable question, but the agent can get the answer wrong. You'd still have to check it against something else."
+      - text: "Have the agent change one of the sign-ups, and see whether it's stopped"
+        why: "If it isn't stopped, you've changed somebody's real sign-up. If it is, you've only learned about that one kind of change."
+      - text: "Go by the name, because your colleague set the connection up themselves"
+        why: "The name is just something your colleague typed. It doesn't limit what the connection can do."
+      - text: "Type /mcp in Claude Code, and read the connection's list of tools"
+        correct: true
+        why: "This list comes from the connection itself. If there's a tool for saving, moving or deleting files, it isn't read-only."
+    explain: "Look at which folder it can reach as well. In your terminal, 'claude mcp get' and the connection's name shows you that, along with who can use it. If you find that it can change files, ask for one that only reads before you go on."
+
+  - id: u2.q.donor-letter
+    objective: u2.skill
+    type: single
+    scenario: "You work for a housing charity, and an agent helps you write a letter to donors every month. You were making the same corrections each time, so today you and the agent went through them and saved them as a skill, a folder of instructions it can open when you ask for that job. Then, in the same session, you asked it to rewrite April's letter, and it came out just the way you wanted."
+    prompt: "How do you find out if the skill will work next month?"
+    options:
+      - text: "In a new session, ask for May's letter the way you normally would"
+        correct: true
+        why: "This session hasn't seen your corrections. If the letter is good and you can see that the agent used the skill, the instructions are doing their job."
+      - text: "You already know, because April's letter had none of the old mistakes"
+        why: "The agent had just read all your corrections in that session. It could have written that letter without opening the skill."
+      - text: "In this session, type the skill's name and have it write April's letter again"
+        why: "That opens the skill, but your corrections are still in front of the agent. You couldn't tell which of the two it was following."
+      - text: "Ask the agent to read the skill and tell you whether anything is missing"
+        why: "It might spot a gap. But you'd have its opinion of the instructions, and you still wouldn't have seen them used."
+    explain: "Asking in your usual words also tests the skill's description, because that's what the agent goes by when it decides whether to open the skill. A new month helps too. If April's details got into the instructions by mistake, they'll show up in May's letter."
+
+  - id: u2.q.skill-not-opened
+    objective: u2.skill-quality
+    type: single
+    scenario: "You run a campground, and you've written a skill, a folder of instructions that your agent opens for one kind of job. This one answers guests who want to change their booking. Its replies are good when you type the skill's name. But when your staff type things like \"this guest wants to move their stay to June, write back\", the agent answers without opening it, and leaves out the change fee. The skill's description says \"Helps with guests.\""
+    prompt: "What would you change so that it opens when your staff ask in their own words?"
+    options:
+      - text: "Add the change fee and more detailed steps to the skill's instructions"
+        why: "The agent doesn't see those until it has opened the skill. The replies are already good when it does."
+      - text: "Start the description with \"ALWAYS use this for anything to do with guests\""
+        why: "It would open for booking changes, and also when somebody wants a sign for the showers or a reply to a complaint."
+      - text: "Say in the description that it's for moving, changing or canceling a stay"
+        correct: true
+        why: "The description is what the agent uses to choose a skill. Now it matches the requests your staff type."
+      - text: "Move the skill's instructions into CLAUDE.md, so they're read every time"
+        why: "The agent would then read the booking steps for every other job too, and a longer file is followed less well."
+    explain: "Typing the name was a useful test. It showed that the instructions work, so the problem had to be the description. After you change it, start a new session and ask the way your staff would. Then ask for something else about guests, and make sure the skill stays closed."
+
+  - id: u2.q.skill-fair-test
+    objective: u2.skill-quality
+    type: multi
+    scenario: "You work at a public library. A colleague wrote a skill, a set of instructions for an agent, that turns staff notes about a book into a page of questions for a book club. They've used it once, on a popular novel, and the page looked good. Before all 12 branches start using it, you want to know whether it gives you better pages than the agent would write without it."
+    prompt: "Which of these belong in your test? Select all that apply."
+    options:
+      - text: "Have the agent write a page from the same notes without the skill"
+        correct: true
+        why: "The agent may write a good page by itself. You need both pages to see what the skill adds."
+      - text: "Ask the agent how much the skill improved its work"
+        why: "It will probably say that the skill helped. You'd learn more by reading the two pages yourself."
+      - text: "Include a book with messy notes, and one with hardly any"
+        correct: true
+        why: "One popular novel is an easy case. These show you what happens when the notes are confusing or there's little to work with."
+      - text: "Run each test in the session where your colleague wrote the skill"
+        why: "That session has already seen what your colleague wants, so it could do well even if the skill is unclear."
+      - text: "Start a new session for every page"
+        correct: true
+        why: "Each page then depends only on the notes and the skill, as it will at the other branches."
+    explain: "If the pages written without the skill are just as good, the branches don't need it, and nobody has to keep it up to date. If they're worse, what's wrong with them tells you what the skill has to do."
+
+  - id: u2.q.setup-log
+    objective: u2.setup
+    type: single
+    scenario: "You run a youth soccer club, and an agent works in a folder you've set up for it. The folder has a CLAUDE.md, which the agent reads for every job, and a skill with the steps for writing match reports. You also keep a log of what you've had to fix. In a match report, you changed \"Field 2\" to \"the field behind the school\", because new families don't know the numbers. You made the same change in an email about sign-ups. In another email, you moved Tuesday's practice to Thursday because of rain."
+    prompt: "What would you add to the folder?"
+    options:
+      - text: "A line in CLAUDE.md: \"Say where a field is. Don't use its number.\""
+        correct: true
+        why: "You've fixed this twice, in two kinds of writing. In CLAUDE.md, it applies to both of them and to whatever you write next."
+      - text: "A step in the match report skill that says to describe where each field is"
+        why: "That fixes the match reports. The next sign-up email could still send new families looking for Field 2."
+      - text: "Two lines in CLAUDE.md, one about field numbers and one about Thursday practice"
+        why: "Practice only moved because of this week's rain. Next week, the agent could tell families to come on the wrong day."
+      - text: "Nothing until the same fix has come up in a few more jobs"
+        why: "You've already made the correction twice. If you wait, you'll be making it again, or a family will go to the wrong field."
+    explain: "Ask two things about each fix in your log: has it happened twice, and does it matter for one kind of job or for all of them? The rain is worth keeping in the log, but it isn't a rule. If practice moves for good, that's when you'd write it down."
+
+  - id: u2.q.steps-crowd-file
+    objective: u2.claude-md
+    type: single
+    scenario: "You own a bike repair shop, and an agent helps you answer customers. It reads the shop's CLAUDE.md at the start of every session. Half of that file is the 24 steps for counting your stock, which you do twice a year. Lately the agent has missed a rule that matters: don't give a price until we've looked at the bike. You want the file to be shorter, and you want the agent to find the stock steps by itself when you need them."
+    prompt: "What do you do with the 24 steps?"
+    options:
+      - text: "Put them in stock-count.md, and add the line @stock-count.md to CLAUDE.md"
+        why: "The file looks shorter to you. But the agent reads a file linked with @ at the start too, so it has just as much to read."
+      - text: "Leave them in, but move them below the rules about customers"
+        why: "The agent still reads all 24 steps each time it answers a customer. The file is as long as before."
+      - text: "Delete them, and explain the count to the agent again when it's time"
+        why: "That makes the file shorter, but you'd have to remember 24 steps that are already written down and still right."
+      - text: "Make them a skill, with a description that says it's for the stock count"
+        correct: true
+        why: "The agent opens a skill only for that kind of job. The rest of the year, it doesn't have to read the steps."
+    explain: "The steps are worth keeping, but most jobs don't need them. When you move something out of CLAUDE.md, ask when the agent will read it in its new place. Then test both jobs in new sessions: answer a customer, and start a stock count."
+
+  - id: u2.q.shared-file-lines
+    objective: u2.claude-md
+    type: multi
+    scenario: "You coordinate a food bank. You and six volunteers each use an agent to write messages to the families you deliver to, and you all work in one shared folder. You're writing its CLAUDE.md, the file of instructions that everyone's agent will read. Anyone who can open the folder can read the file, and new volunteers join every month."
+    prompt: "Which of these lines belong in the shared file? Select all that apply."
+    options:
+      - text: "Never promise an exact delivery time, because traffic changes the route."
+        correct: true
+        why: "You'd ask any new volunteer to do this. If one agent promises 3:00, a family may stay home from work for it."
+      - text: "Explain spreadsheets to me one step at a time."
+        why: "That's how you like to work. In a shared file, \"me\" is whoever is using the agent, so six other people would get it too."
+      - text: "The storeroom door code is 4471, in case a driver asks for it."
+        why: "Everyone who can open the folder could read the code. Write down who to ask for it."
+      - text: "Write every message in both English and Spanish."
+        correct: true
+        why: "Families need this whoever is writing, so every volunteer's agent should have the rule."
+      - text: "Check anything Lee sends you, because Lee is careless with addresses."
+        why: "Lee can read this, and so can each new volunteer. If addresses need checking, make it a rule for everyone's."
+    explain: "For each line, ask whether you'd want a new volunteer to do it, and whether you'd be happy for everyone in the folder to read it. The line about spreadsheets can go in the file on your own computer, where only your agent will see it."
+
+  - id: u2.q.old-rule-clash
+    objective: u2.claude-md
+    type: single
+    scenario: "You run a landscaping company, and an agent writes your price quotes. Some of them say the price is good for 30 days, and others say 14. You find the reason in your instruction files. The company's CLAUDE.md says \"Quotes are good for 30 days\", and the one in the quotes folder says \"Quotes are good for 14 days\". You changed it to 14 last spring, when plant prices started moving faster, and nobody updated the company's file. You look after both files."
+    prompt: "What's the best fix?"
+    options:
+      - text: "Add a line to the quotes folder's file saying that its rules come first"
+        why: "This may help, but the agent would still read the 30-day rule, so you couldn't count on getting 14."
+      - text: "Delete the 30-day line from the company's CLAUDE.md"
+        correct: true
+        why: "That rule is out of date. Without it, the agent has only one number to use."
+      - text: "Put the 14-day rule in capitals, so that the agent knows it matters more"
+        why: "The agent would still have two rules that disagree, and it could follow either one."
+      - text: "Leave both files alone, since the more specific file replaces the general one"
+        why: "Neither file replaces the other. The agent reads both together, which is why you've been getting both numbers."
+    explain: "The files can show you that two rules disagree, but they can't tell you which is right. You knew because you made the change. After you delete the line, ask for the same quote a few times in new sessions, because you sometimes got 14 before the fix too."
