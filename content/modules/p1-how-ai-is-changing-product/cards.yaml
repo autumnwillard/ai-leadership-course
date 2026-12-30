@@ -1,0 +1,65 @@
+# P1 review cards. Format: see lib/content.ts (CardsMeta) and the notes in U1's cards.yaml.
+# Two per lesson. Ids are stable: renaming one starts its schedule over.
+cards:
+  # 01 · What AI speeds up, and what it doesn't
+  - id: p1.c.five-hours-back
+    lesson: 01-what-got-cheap-what-got-scarce
+    objective: p1.shift
+    prompt: "You're the product manager for a car-sharing app. An agent now writes the first drafts of your weekly report and your feature plans, which saves you five hours a week. A month later, you notice where those hours went. The report is twice as long, and you've written plans for three extra features that nobody has had time to look at. In that month you haven't spoken to a single customer, and drivers keep giving up halfway through a booking. What do you change about your week, and why?"
+    answer: "I'd stop writing extra plans, because the three I have are already waiting for somebody to choose between them. I'd cut the report back to its old length. Then I'd put the five hours in my calendar for things AI hasn't made faster: calls with drivers who gave up, trying to book a car myself, and choosing what to build with the engineers. I still don't know why people give up, and more documents won't tell me."
+    rubric:
+      - "Stops using the saved time to make more documents."
+      - "Gives the hours to customers, choosing what to build, or trying the product."
+      - "Connects that to finding out why drivers give up."
+
+  - id: p1.c.more-licenses
+    lesson: 01-what-got-cheap-what-got-scarce
+    objective: p1.shift
+    prompt: "You manage the engineers who build a hotel chain's website. Half of them started using AI agents in the spring. The team used to propose 20 code changes a month, and now it proposes 34. It used to finish 11 of the jobs on its list, and now it finishes 12. A change used to wait one day for somebody to review it, and now it waits three. Your director sees the 34 and wants to pay for agents for everyone else too. What do you say, and what would you look at first?"
+    answer: "I'd say that we're starting a lot more work but finishing about the same amount, and changes are waiting longer for a review. More agents would probably make that line longer. First I'd look at our recent changes: how long each one waited, which ones reached guests, and whether we'd choose them again. Then I'd try to fix the wait, for example by starting fewer things and setting aside time for reviews. If that works, we can talk about more agents."
+    rubric:
+      - "Points out that 34 counts work started, and that finished work hardly changed."
+      - "Sees that reviews are where work is piling up, so more agents could make it worse."
+      - "Looks at how long recent changes waited, what reached guests, and why they were chosen."
+
+  # 02 · Which changes can a PM ship?
+  - id: p1.c.museum-bundle
+    lesson: 02-who-builds-now
+    objective: p1.build
+    prompt: "You're the product manager for a museum's app. Kim, who runs the membership program, asked an AI agent to make two changes, and they've arrived together as one proposed code change. One makes the opening hours easier to read. The other sends every member's name and email address to an outside company that will mail the newsletter. Kim says, \"The agent tested it, and it's only 20 lines. Can it go in today?\" What do you tell Kim?"
+    answer: "Let's split it in two. The opening hours can go in today, once an engineer has read the new wording, because we can change it back if it's wrong. The newsletter part sends members' private details to another company, and we couldn't get them back after a mistake. An engineer needs to build that one, even though it's short. Write down what the newsletter needs, and attach the agent's version to show the idea. If we keep the two together, the opening hours have to wait as well."
+    rubric:
+      - "Splits the change, so the opening hours don't have to wait."
+      - "Has an engineer build the part that sends members' details, because a mistake can't be undone."
+      - "Judges each part by what a mistake would cost, and doesn't go by the 20 lines or the agent's test."
+
+  - id: p1.c.open-to-everyone
+    lesson: 02-who-builds-now
+    objective: p1.build
+    prompt: "You're an engineering manager at a company that makes software for dentists. From Monday, your boss wants all nine product managers to use AI agents to make small changes to the code themselves. You've already agreed which kinds of change they can make. One of your engineers, Yusuf, will review them, on top of reviewing the team's own work. What else do you want settled before Monday?"
+    answer: "First, how many of these changes Yusuf will review each week. Nine people could easily send more than he has time for, and the team's own reviews would fall behind. Second, for each change, which engineer has agreed to fix it if it breaks later, because a product manager may not understand the code. Third, an automatic check of every change for passwords and access keys, because an agent can put one in the code and a tired reviewer can miss it. I'd also give the agents access only to what they need."
+    rubric:
+      - "Sets a limit on how many changes get reviewed each week."
+      - "Has a named engineer agree to look after each change before it goes in."
+      - "Has every change scanned automatically for passwords and keys, or limits what the agents can reach."
+
+  # 03 · Decide whose AI advice to trust
+  - id: p1.c.bootcamp-post
+    lesson: 03-whose-advice-to-trust
+    objective: p1.sources
+    prompt: "You lead three product managers at a company that runs parking garages. Your director forwards you a post by Casey Lindqvist that says, \"Within a year, product managers who can't code will be out of work.\" It has thousands of likes. It doesn't say what the prediction is based on. At the bottom is a link to Lindqvist's coding course for product managers. Your director wants to spend this year's whole training budget on it. What do you say?"
+    answer: "I'd say that it's a prediction with nothing behind it that we can check, and that Lindqvist earns money if we believe it. That doesn't make it wrong, and the likes don't make it right. So I wouldn't spend the whole budget because of this post. I'd look for people who have done it: product managers who learned to code, what it changed in their work, and what didn't go well. We could also have one of our three try a small piece of it for a few weeks, and decide from what we see."
+    rubric:
+      - "Notices that the post gives no evidence, and that the likes aren't evidence."
+      - "Treats the course as a reason to check the claim, and doesn't dismiss it only because of that."
+      - "Suggests a small way to check before spending the whole budget."
+
+  - id: p1.c.half-the-time
+    lesson: 03-whose-advice-to-trust
+    objective: p1.sources
+    prompt: "Tomorrow you're giving a talk to 40 managers at your company, and some of them will plan next year's staffing around it. One slide says, \"Experts say AI cuts planning time in half.\" You look up where that came from. It's an interview from February 2025 with one person, Robin Achterberg, about their own team of three. They halved the time it took to write a first draft. In a post from last month, Achterberg says that checking the drafts used up most of the time they'd saved. What do you do with the slide?"
+    answer: "I'd change it, because it says much more than Achterberg did. It was one team of three, and only the first draft got faster. I'd write something like: \"In February 2025, Robin Achterberg said a team of three wrote first drafts in half the time. Last month, Achterberg added that checking the drafts used up most of that.\" I'd also tell the managers not to plan staffing around it, and to time a few plans on their own teams, including the checking."
+    rubric:
+      - "Says who it was, when, and that it was one small team's first drafts."
+      - "Includes what Achterberg says now about the time spent checking."
+      - "Tells the managers to measure their own teams before they plan staffing around it."

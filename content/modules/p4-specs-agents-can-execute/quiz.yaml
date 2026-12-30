@@ -1,0 +1,92 @@
+# P4 module quiz. Format: see lib/content.ts (QuizMeta) and the notes in U1's quiz.yaml.
+title: "Specs agents can execute quiz"
+intro: "Five situations about writing rules and examples that an agent can build from. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
+pass: 0.8
+questions:
+  - id: p4.q.thirty-day-returns
+    objective: p4.spec
+    type: single
+    scenario: "You work for an online shoe store. An agent is going to build the part of the website that decides whether a customer can still return a pair of shoes. Your rule says \"Customers have 30 days to return shoes.\" You mean 30 days from the day the shoes arrive, but the agent could count from the day they were ordered. You want to add an example that would show you if it did. In your example, the shoes were ordered on May 1 and arrived on May 6."
+    prompt: "Which example do you add?"
+    options:
+      - text: "The customer asks on May 7: accept the return"
+        why: "That's within 30 days whichever day you count from, so the example passes either way."
+      - text: "The customer asks on May 20: accept the return"
+        why: "It's 19 days after the order and 14 after the shoes arrived. Both ways of counting accept it."
+      - text: "The customer asks on June 3: accept the return"
+        correct: true
+        why: "It's 33 days after the order, but only 28 after the shoes arrived. If the agent counted from the order, it would refuse, and the example would fail."
+      - text: "The customer asks on June 20: refuse the return"
+        why: "It's more than 30 days whichever day you count from, so both versions refuse it."
+    explain: "To find a useful example, write down the two ways somebody could read your rule, and look for a case where they give different answers. Then fix the rule too, so it says \"30 days from the day the shoes arrive.\""
+
+  - id: p4.q.pool-prices
+    objective: p4.spec
+    type: multi
+    scenario: "You manage a public pool, and an agent is going to build the price calculator for your website. You've given it three rules. Children under 5 get in free. Groups of 10 or more people get 20% off. A child who gets in free still counts as one of the 10. Now you're choosing examples, each with the result you expect, so that the agent can turn them into tests."
+    prompt: "Which of these are most likely to catch a rule the agent has misread? Select all that apply."
+    options:
+      - text: "A child who is exactly 5 pays for a ticket"
+        correct: true
+        why: "If the agent built \"5 and under\" by mistake, this child would get in free and the test would fail."
+      - text: "One adult pays the full price"
+        why: "An adult alone isn't near either limit, so this would pass even if the agent had misread all three rules."
+      - text: "Nine adults and a 3-year-old get 20% off"
+        correct: true
+        why: "Two rules meet here. If the agent only counted people who pay, it would count nine and give no discount."
+      - text: "A group of 25 adults gets 20% off"
+        why: "Twenty-five is well over the limit. It would pass whether the agent built \"10 or more\" or \"more than 10\"."
+      - text: "A group of exactly 10 adults gets 20% off"
+        correct: true
+        why: "If the agent built \"more than 10\", this group would pay the full price and you'd see it."
+    explain: "One or two ordinary examples are fine to have, because they show that the basics work. But if they're all ordinary, every test can pass while families at the ticket desk are charged the wrong price."
+
+  - id: p4.q.returned-tickets
+    objective: p4.spec
+    type: single
+    scenario: "You work for a comedy club that often sells out. When somebody returns a ticket, you want it offered to the people on the waitlist. An agent will build the part that decides who gets the offer and for how long. If the rule leaves something out, the agent will probably choose for you, and a seat could stay empty while somebody is waiting for it."
+    prompt: "Which rule do you give the agent?"
+    options:
+      - text: "Offer each returned ticket fairly, and give people a reasonable amount of time to buy it before you move on to somebody else."
+        why: "This sounds clear until you build it. The agent would have to decide what \"fairly\" means, and how long is reasonable."
+      - text: "Offer it to the first person for 2 hours, then the next. In the last 3 hours before a show, sell it at the door."
+        correct: true
+        why: "It says who's first, how long they have, and what happens when there isn't much time left. You can write an example for each part."
+      - text: "Offer it by email, with a friendly message, a picture of the comedian and a big button that takes people straight to the payment page."
+        why: "That describes the email. The agent still wouldn't know who to send it to, or what to do if they don't answer."
+      - text: "Handle the waitlist the way other ticket websites do, and we'll change anything that doesn't suit us once it's running."
+        why: "Other websites do this in different ways, so the agent would have to pick one. You'd find out what it picked when a customer complained."
+    explain: "Before you hand over a rule, look for words like \"fairly\", \"reasonable\" and \"soon\", and replace them with something you could test. Add when the agent should stop and ask you, because you probably haven't thought of everything."
+
+  - id: p4.q.car-share-extension
+    objective: p4.spec
+    type: rank
+    scenario: "You run a car-sharing club. An agent built the part of your system that works out late fees, using rules you wrote. One of them says \"Members who bring a car back after their booking ends pay $15.\" Before you start using it, a colleague tries some extra examples. In one, a member's booking ended at 3:00. At 2:00 they extended it to 5:00, and they brought the car back at 4:30. The system charged them $15, and you don't think it should. Your rules don't mention extended bookings."
+    prompt: "Rank these ways to deal with it from best to worst."
+    items:
+      - text: "Say in the rules what happens when a booking is extended, add this example, and build again"
+        why: "Best. The rule was missing, and now anyone who builds from your rules will get it right. The example will catch it if they don't."
+      - text: "Ask the agent to change the code so that extended bookings count, and leave the rules alone"
+        why: "The system would be right for now. But your rules still wouldn't mention extensions, so the next build could make the same mistake."
+      - text: "Ask the agent to build it again from the same rules, and to be more careful this time"
+        why: "However careful it is, the agent can't find a rule that isn't there. It would have to guess again."
+      - text: "Delete the example, because the rules don't say anything about extended bookings"
+        why: "Worst. You'd have no failing test and no rule, and members who did the right thing would be charged $15."
+    explain: "When a result is wrong, ask first whether your rules covered the situation at all. While you're there, look for others you may have left out, such as a member who's late because the car broke down. Only your first and last places are scored."
+
+  - id: p4.q.costume-cap
+    objective: p4.spec
+    type: single
+    scenario: "You own a costume rental shop. An agent built your late-fee calculator from your rules, and all six of your examples pass. One rule says \"The late fee is $2 a day, and never more than $20 for one costume.\" You try one more case yourself: a costume that comes back 17 days late. The calculator says $34. When you look at your six examples, none of them is more than four days late."
+    prompt: "What do you do?"
+    options:
+      - text: "Ask the agent to make a costume that's 17 days late cost $20"
+        why: "It may add something that only handles 17 days. A costume that's 18 days late could still cost $36."
+      - text: "Rewrite the rule about late fees in more detail, and leave the examples as they are"
+        why: "The rule already says that the fee is never more than $20, and it can't be read another way. No test would tell you if the agent missed it again."
+      - text: "Use the calculator as it is, because all six of the examples you wrote have passed"
+        why: "They only show that it's right for costumes that are up to four days late. You've just seen it get another one wrong."
+      - text: "Have it fix the code to follow the rule, and add an example over 10 days late"
+        correct: true
+        why: "The rule was clear and the agent didn't follow it, so the code has to change. The new example will catch it if the limit goes missing again."
+    explain: "Check your rules first when something is wrong, because that's often where the mistake started. This time the rule was fine, but it had no example that reached $20. Try one that's exactly 10 days late and one that's 11, since that's where the limit starts to matter."

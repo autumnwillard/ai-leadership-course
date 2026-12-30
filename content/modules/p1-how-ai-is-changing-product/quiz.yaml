@@ -1,0 +1,108 @@
+# P1 module quiz. Format: see lib/content.ts (QuizMeta) and the notes in U1's quiz.yaml.
+title: "How AI is changing product management quiz"
+intro: "Six situations about where AI saves time, which changes a PM can ship and whose advice to trust. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
+pass: 0.8
+questions:
+  - id: p1.q.board-games
+    objective: p1.shift
+    type: single
+    scenario: "You're in charge of new products at a small company that makes board games. The designers used to write the rules for three new games a month. With AI, they write twelve. Before a game can go on sale, a designer has to spend an evening watching families play it, and there are only two of those evenings a month. A year later, you're still releasing the same number of games, and unplayed drafts are piling up."
+    prompt: "What would you change first?"
+    options:
+      - text: "Set the designers a goal of twenty drafts a month, so there are more good games to pick from"
+        why: "You already have more drafts than you can test. Eight more a month would join the pile."
+      - text: "Test only the best few drafts, and use the time saved on writing to run more evenings"
+        correct: true
+        why: "The evenings are what every game has to wait for. With more of them, and fewer drafts in line, good games can reach the stores."
+      - text: "Have an AI play the part of the families, so that each draft gets tested the day it's written"
+        why: "It might spot a rule that contradicts another one. It can't show you where a real family gets bored or confused."
+      - text: "Look for a better AI tool, because this one hasn't led to any more games"
+        why: "The tool did speed up the writing. A better one would speed up the same step, and the drafts would still wait for an evening."
+    explain: "When one step gets faster, look at the step that comes after it. Here somebody still has to choose a draft and watch people play it, and that takes as long as it ever did. So decide on purpose where the designers' saved hours go, or they'll turn into more drafts."
+
+  - id: p1.q.twice-as-productive
+    objective: p1.shift
+    type: single
+    scenario: "You lead the product managers at a travel insurance company. Since they started using AI, they've written twice as many feature plans as before. Your director is putting together the yearly report for the company's owners, who will use it to decide how much to spend on AI. The draft says, \"AI has made our product team twice as productive.\" You're asked to approve that sentence."
+    prompt: "What do you suggest?"
+    options:
+      - text: "Approve it, because you counted the plans yourselves and the number is right"
+        why: "The count is right, but the sentence claims more than that. The owners would think they were getting twice the results."
+      - text: "Cut the sentence, because a count of plans tells the owners nothing at all"
+        why: "It does tell them that writing got faster, which is worth knowing. They need to hear what was counted, and what came of it."
+      - text: "Ask the product managers how much faster they feel, and use the average instead"
+        why: "People can feel faster while their plans sit waiting for a decision. You'd swap a clear count for a guess."
+      - text: "Say that the team wrote twice as many plans, and add what has reached customers"
+        correct: true
+        why: "The owners can see what AI sped up, and whether customers got anything from it. They need both to decide what to spend."
+    explain: "A plan only helps a customer after somebody has chosen it, built it and checked it. If twice as many plans led to about the same number of finished features, more spending on AI writing tools probably won't help. The money might do more good at the step where plans are waiting."
+
+  - id: p1.q.swim-changes
+    objective: p1.build
+    type: multi
+    scenario: "You're a product manager for an app that parents use to book swimming lessons. Your colleagues, who aren't engineers, used an AI agent to make five changes to the app's code. Each change is separate. An engineer has time to review all five and has agreed to look after them. Some can go to customers after that review. For the others, the agent's version should only be an example, and an engineer should build the real thing."
+    prompt: "Which ones can go to customers after the review? Select all that apply."
+    options:
+      - text: "A discount for a second child that goes from 10% to 15%, by changing one number"
+        why: "The edit is tiny, but it changes what people pay. If it's wrong, you'd have to correct payments that have already gone through."
+      - text: "New wording for the message people see when a class is full"
+        correct: true
+        why: "If the wording is confusing, you can put the old message back, and nobody has lost anything."
+      - text: "A text message to everyone on the waiting list when a place opens, with a switch to turn it off"
+        why: "The switch stops the next message. It can't take back the ones that parents have already read and acted on."
+      - text: "A map of the pools in place of the list, with a switch that brings the list back"
+        correct: true
+        why: "If the map doesn't work, parents are stuck only until somebody flips the switch. The reviewer should also try it in the running app."
+      - text: "Parents' phone numbers on the page that instructors see"
+        why: "It changes who can see private information. If that's a mistake, hiding the numbers again doesn't help once people have seen them."
+    explain: "Ask what would be left to put right after you'd undone the change. With the wording and the map, there's almost nothing. With money, private information and messages to customers, the harm is still there. The size of the edit doesn't tell you which kind you have."
+
+  - id: p1.q.running-club
+    objective: p1.build
+    type: single
+    scenario: "You're a product manager for an app where running clubs keep their members' race times. Your team sorts changes into three kinds. Wording gets a quick read. Changes to a screen get a full review and a switch to turn them off. Anything that affects private data has to be built by an engineer. A colleague's AI agent has added a box to the profile page that says \"Show my times\". Neither of you can tell whether it changes who can see them. The engineers can look at it on Thursday."
+    prompt: "What do you do with it until then?"
+    options:
+      - text: "Treat it as private data, and let the engineers move it down if it isn't"
+        correct: true
+        why: "If you're wrong, the box is a few days late. If you guessed the other way, strangers could see members' times."
+      - text: "Treat it as a screen change, since you'd have a switch to turn it off if it goes wrong"
+        why: "The switch would hide the times again. It couldn't help the members whose times had already been seen."
+      - text: "Treat it as wording, because all your colleague can see is one box with three words next to it"
+        why: "That's how it looks on the page. What matters is what happens when somebody checks the box, and you don't know that yet."
+      - text: "Ask the agent which kind it is, and go by its answer because it wrote the code"
+        why: "Its answer could help an engineer know where to look. But it can be wrong about its own work, and neither of you could tell."
+    explain: "When you can't tell which kind a change is, compare the two mistakes you could make. Being too careful costs a few days. Being too relaxed could show people something private. If this keeps happening, ask the engineers for a few examples of each kind, so your colleagues can sort more changes themselves."
+
+  - id: p1.q.plant-shop-rank
+    objective: p1.sources
+    type: rank
+    scenario: "You work for an online plant shop. You want an AI to write short descriptions of your photos, for customers who can't see them. You've found four people who give advice on this, and you have time to follow one of them this month."
+    prompt: "Going only by what's here, rank them from the advice you'd trust most to the advice you'd trust least."
+    items:
+      - text: "Amara sells a course on it. A post from last month shows how Amara did it for a garden store, what the AI got wrong, and the steps that fixed it"
+        why: "Most. Amara has done the job recently, tells you what went wrong, and gives you steps to try on your own photos. You don't need the course to do that."
+      - text: "Felix did it for a shoe store last month and lists the steps, but only says that it \"went great\""
+        why: "Felix has done it, and you can try the steps. But you won't know which mistakes to look out for."
+      - text: "Ingrid tried it on ten photos three years ago, and gave up because the descriptions were poor"
+        why: "Ingrid did try it, and says what happened. But AI has changed a lot in three years, so you'd have to test it again."
+      - text: "Tomas sells a tool for it, and says it's \"ten times better than a person\" without saying how that was measured"
+        why: "Least. You can't check the claim, there's nothing to try, and believing it would lead you to buy the tool."
+    explain: "Amara and Tomas both have something to sell, so that can't decide it. The difference is that you can test what Amara says on a few of your own photos today. Whoever you follow, do that before you use the descriptions in the shop. Only your first and last places are scored."
+
+  - id: p1.q.pharmacy-translation
+    objective: p1.sources
+    type: single
+    scenario: "Your team makes an app for a chain of pharmacies, and you're about to offer it in Spanish. Somebody writes in the team chat: \"Even Noor Haddad says AI can do our translations now.\" Everyone on the team respects Haddad, a translator who used to be against it. You find the talk, from October 2026. Haddad now uses AI for buttons and menus, once a native speaker has checked a sample. Haddad still wants a person to translate anything about people's health."
+    prompt: "What do you write in the chat?"
+    options:
+      - text: "\"That's wrong. Haddad has always been against using AI for translation, and still is.\""
+        why: "Haddad did change their mind about part of it. Your team would miss a use that the talk supports."
+      - text: "\"That's right. I found the October talk, and Haddad says that they use AI for this now.\""
+        why: "Your team could take that to include the instructions for taking medicine, which Haddad says a person should translate."
+      - text: "\"In October, Haddad said yes for buttons and menus, after a check, but no for health information.\""
+        correct: true
+        why: "It gives the date, what Haddad now uses AI for, and the conditions. The team can see which parts of the app it covers."
+      - text: "\"Let's leave Haddad out of this. Someone who changes their mind isn't a safe guide on translation.\""
+        why: "Changing their mind in public shows that Haddad keeps checking their own advice. That's a reason to listen."
+    explain: "When people repeat advice, the conditions are often the first thing to go. Here the missing one matters a lot, because a mistake in how to take a medicine could hurt somebody. Add a link to the talk as well, so that others can check what was said."

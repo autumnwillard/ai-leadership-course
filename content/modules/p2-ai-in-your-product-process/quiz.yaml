@@ -1,0 +1,147 @@
+# P2 module quiz. Format: see lib/content.ts (QuizMeta) and the notes in U1's quiz.yaml.
+title: "AI in your product process quiz"
+intro: "Eight situations about using AI for your team's own work, from choosing the first job to checking an agent every week. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
+pass: 0.8
+questions:
+  - id: p2.q.recipe-app
+    objective: p2.pick
+    type: single
+    scenario: "You're a product manager at a company that makes a recipe app. Your team has time to hand one of its regular jobs to AI this month. You'd like to know within a few weeks how often the AI gets it right, and you don't want its early mistakes to do much harm."
+    prompt: "Which job do you start with?"
+    options:
+      - text: "Writing the monthly email that tells all 90,000 subscribers what's new in the app"
+        why: "You'd only see one email a month, so it would take a long time to learn how often it's wrong. And if you missed a mistake, 90,000 people would read it."
+      - text: "Writing a report every three months on why people cancel their subscriptions"
+        why: "To check it, somebody would have to go back through three months of cancellations. That's most of the work of writing it."
+      - text: "Spotting which of the 30 new bug reports a day are about a known bug"
+        correct: true
+        why: "It happens every day, and anyone on the team can compare two reports in a minute. If two were matched by mistake, you can separate them again."
+      - text: "Deciding which of the features people have asked for the team should build next"
+        why: "There's no right answer to compare its choice with, and it could be months before you know how it turned out. Somebody on the team has to answer for that decision."
+    explain: "You can also try this job before you rely on it. Give the AI some old bug reports that people have already matched, and count how often it agrees with them. Once it's running, have somebody check a few matches every week, because a new bug that's been matched to an old one by mistake is easy to miss."
+
+  - id: p2.q.bus-app
+    objective: p2.pick
+    type: multi
+    scenario: "You work on the app for a city's buses, and your team wants AI to help with five of its own jobs. For some of them, it's enough if a person checks a few results every week. For the others, a person should read every result before anyone uses it."
+    prompt: "Which jobs need a person to read every result first? Select all that apply."
+    options:
+      - text: "Writing replies to passengers who say they were fined unfairly"
+        correct: true
+        why: "A reply could promise to cancel a fine that still has to be paid. The passenger would be the first to read it, and might act on it."
+      - text: "Adding topic labels to old test recordings, so your team can search them"
+        why: "A wrong label costs a colleague a little time, and they can change it in seconds. Checking a few each week is enough."
+      - text: "Listing the bus stops that have moved, for a poster that goes to the printer"
+        correct: true
+        why: "Once 500 posters are up, a mistake is slow and expensive to put right. It takes much less time to read the list first."
+      - text: "Giving a clear file name to each screenshot in your team's shared folder"
+        why: "Your team would see an odd name and could change it right away. Reading every name first would take more time than it saves."
+      - text: "Writing alerts that tell passengers which stops a wheelchair can't use today"
+        correct: true
+        why: "If an alert names the wrong stop, somebody could be stranded there. You'd want to catch that before it goes out."
+    explain: "For each job, ask what one mistake would cost and whether you could put it right in time. AI can still save you work on the three you read first, because reading a draft is usually quicker than writing one."
+
+  - id: p2.q.dog-walkers
+    objective: p2.discovery
+    type: single
+    scenario: "Your company makes an app that dog walkers use to send invoices. You asked an AI to play a dog walker, and it said, \"I keep forgetting to send invoices, because the invoice screen has too many steps.\" Your team is thinking of spending two months on that screen. Tomorrow you're interviewing a real dog walker, and you want to find out if there's a problem without suggesting the answer."
+    prompt: "Which question do you ask?"
+    options:
+      - text: "\"Which steps on the invoice screen would you most like us to take out?\""
+        why: "This tells them there are too many steps. They'll probably name one to be helpful, even if the screen has never bothered them."
+      - text: "\"In a normal month, how many times do you forget to send an invoice?\""
+        why: "It assumes that they forget. It also asks them to sum up a normal month, and people aren't very good at that."
+      - text: "\"Would you send your invoices sooner if the screen had fewer steps?\""
+        why: "It's easy to say yes to that and be polite. You still wouldn't know what they do now, or if the steps are the reason."
+      - text: "\"Can you tell me how you got paid for the last walk you did?\""
+        correct: true
+        why: "They'll tell you about something that really happened. If the invoice screen was a problem, it will probably come up."
+    explain: "Try each question on a walker who gets paid in cash at the door. Only the one about the last walk lets them tell you that, and it could save your team two months. The AI's answer was still useful, because it reminded you to ask about getting paid."
+
+  - id: p2.q.market-farmers
+    objective: p2.discovery
+    type: multi
+    scenario: "Your company makes an app for farmers who sell at weekend markets. A lot of them stop using it after a month, and you've arranged to interview five of them to find out why. You'd like AI to save you some time before and after the interviews."
+    prompt: "Which of these are good ways to use it? Select all that apply."
+    options:
+      - text: "Have it play ten more farmers, and add their answers to the five real interviews"
+        why: "Those ten people don't exist. Two thirds of your 'farmers' would be one AI repeating what people commonly say about farming."
+      - text: "Before the interviews, have it play a farmer, so you can practice asking follow-up questions"
+        correct: true
+        why: "You're practicing how to ask. That's fine as long as nothing it says ends up in your results."
+      - text: "Have it suggest reasons a farmer might stop, to see if there's a subject you forgot to ask about"
+        correct: true
+        why: "Its reasons are guesses, and you're using them as guesses. The real farmers still decide what the answer is."
+      - text: "After each interview, read its list of themes first, so your own notes are quicker to write"
+        why: "You'd mostly remember the things on its list. Something it left out, like a farmer's long sigh, might never get into your notes."
+      - text: "Once your own notes are written, have it list the themes, and look up where the two lists differ"
+        correct: true
+        why: "You have two separate readings to compare. Each difference shows you a part of the interview to look at again."
+    explain: "For each idea, ask where the answers come from. In the good ones, everything you learn about farmers comes from a farmer, and the AI helps you prepare or shows you where to look again."
+
+  - id: p2.q.forty-of-forty
+    objective: p2.loop
+    type: single
+    scenario: "You look after a museum's app, and visitors send you comments about it. You want an agent to sort the comments, so you sorted 40 by hand and had it sort the same ones. It agreed with you on 31. You showed it the nine it got wrong, and together you improved its written rules. Then it sorted the same 40 again, and this time all 40 matched. A colleague wants to start using it on Monday."
+    prompt: "What do you do before then?"
+    options:
+      - text: "Have it sort the same 40 comments again in a new session, to see if it still gets them all"
+        why: "The rules were written to fix mistakes in those 40. A good score on them doesn't tell you what happens with a comment nobody has seen."
+      - text: "Sort some newer comments by hand, and test it on those in a new session"
+        correct: true
+        why: "Neither the agent nor the rules have seen these comments. If it does well here, the rules probably cover more than your first 40."
+      - text: "Ask the agent to read its rules, add anything that seems to be missing, and tell you when they're ready"
+        why: "It doesn't know the habits your team never wrote down. You find those when it sorts a new comment differently from you."
+      - text: "Nothing more, but plan to read any comments that it marks as unsure once it's running"
+        why: "You'd never see the ones it got wrong while it was sure. And you'd be finding out how good the rules are on real visitors."
+    explain: "If it makes mistakes on the newer comments, you'll want to change the rules again. That's fine, but then you'll need another set of comments for the next test, because you'll have seen the answers to these."
+
+  - id: p2.q.bike-share-mistakes
+    objective: p2.loop
+    type: rank
+    scenario: "You work for a company that rents out city bikes, and you're testing an agent that sorts messages from riders. It agreed with you on 46 out of 50, and you're looking at the other four. For each message, the agent also said whether it was sure. Once it's running, your team will read everything it marks as unsure on the same day. Messages in the General comments pile are only read once a month."
+    prompt: "Rank these mistakes from the one that worries you most to the one that worries you least."
+    items:
+      - text: "\"Lovely bike, but the brakes gave out on the hill.\" It went to General comments, marked sure"
+        why: "Most worrying. Somebody else could ride that bike and get hurt, and nobody would read the message for up to a month."
+      - text: "\"I can see another rider's trips in my account.\" It went to General comments, marked unsure"
+        why: "This is serious too, because it's private information. But your team would read it the same day and pass it on."
+      - text: "\"You charged me for two rides, and I took one.\" It went to the app team instead of billing, marked sure"
+        why: "The rider waits longer for their money, which is annoying. You can still pay it back when the app team passes the message on."
+      - text: "\"Could you get some purple bikes?\" It went to the app team instead of General comments, marked unsure"
+        why: "Least worrying. Somebody reads a message they didn't need to, and no rider is worse off."
+    explain: "46 out of 50 counts the brakes and the purple bikes as one mistake each, so the total can't tell you if the agent is safe to use. Look at what each mistake would do to somebody, and whether anyone would see it in time. Here, you'd need a rule about anything that could hurt a rider, and a new test, before you start. Only your first and last places are scored."
+
+  - id: p2.q.park-reports
+    objective: p2.own
+    type: single
+    scenario: "You look after an app that people use to report problems in the city's parks, from full trash cans to broken swings. Next week, an agent will start sending each report straight to one of six repair crews, and the shared list that your team sorts by hand today will be closed. You've written a plan. Ana checks the agent every Monday, and Luis does it when Ana is away. They'll read every report about something dangerous, a few the agent wasn't sure about and a few at random. If one dangerous report goes to the wrong crew, they switch the agent off, and they test it on old reports before it goes back on."
+    prompt: "What does the plan still need?"
+    options:
+      - text: "A way for people to see and sort the reports while it's off"
+        correct: true
+        why: "With the list closed, new reports would have nowhere to go. Ana might leave a bad agent running because there's no other way to do the job."
+      - text: "A second person who reads the same reports as Ana every Monday"
+        why: "Two people might catch a little more. But Ana and Luis already have this covered, and the plan would still fail on the day they switch the agent off."
+      - text: "A higher limit, so that one mistake isn't enough to switch it off"
+        why: "One dangerous report with the wrong crew could mean a child on a broken swing. That's a good reason to stop at one."
+      - text: "A chart that shows how many reports the agent sends out each day"
+        why: "The chart would look the same whether the reports went to the right crews or the wrong ones."
+    explain: "Keep the shared list open, even if nobody needs it on a normal day. Then have your team sort one day's reports by hand every so often. That way they'll still remember how, and you'll know it works before you need it."
+
+  - id: p2.q.zero-wrong
+    objective: p2.own
+    type: single
+    scenario: "Your company sells home alarms, and an agent decides which team gets each customer email. Every week your teammate Kai reads ten of its choices and writes down how many were wrong. It used to be one or two. Then the number was added to a report for your director, and for six weeks it's been zero. You ask Kai how they pick the ten, and Kai says, \"I take the shortest emails, so it's quick.\""
+    prompt: "What do you change?"
+    options:
+      - text: "Have Kai read 20 emails a week instead of ten, still starting with the shortest"
+        why: "Kai would read more of the easy emails. A long one about an alarm that didn't go off would still be left out."
+      - text: "Stop the weekly check, because six weeks without a mistake is long enough"
+        why: "The zeros tell you about short emails. Nobody knows how the agent has done with the others."
+      - text: "Agree on how the ten are chosen, starting with the riskiest, and write it down"
+        correct: true
+        why: "Kai will read the emails where a mistake would hurt most. The number will also mean the same thing every week, whoever does the check."
+      - text: "Set a target of no more than one wrong a week, so your director knows what to expect"
+        why: "A target gives people one more reason to pick easy emails. The number would look good and tell you even less."
+    explain: "Kai wasn't trying to hide anything. The plan just never said which emails to read. The number may go up after this change, so tell your director why before the next report. It's there to help you decide when to stop the agent, and it can't do that if it's always zero."

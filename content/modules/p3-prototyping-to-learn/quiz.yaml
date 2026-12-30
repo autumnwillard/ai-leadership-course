@@ -1,0 +1,108 @@
+# P3 module quiz. Format: see lib/content.ts (QuizMeta) and the notes in U1's quiz.yaml.
+title: "Prototyping to learn quiz"
+intro: "Six situations about when to build a prototype, how to test one, and what to do when a customer thinks it's real. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
+pass: 0.8
+questions:
+  - id: p3.q.ferry-questions
+    objective: p3.choose
+    type: multi
+    scenario: "You work for a ferry company that's about to sell tickets online for the first time. Your team has a list of things it doesn't know yet. An agent could build you a clickable prototype this afternoon. That's a few screens that work just well enough for people to try. You could show it to some passengers tomorrow."
+    prompt: "Which of these could the prototype help you find out? Select all that apply."
+    options:
+      - text: "Will passengers notice that a bike needs its own ticket?"
+        correct: true
+        why: "Ask a few people to buy a ticket for a trip with their bike, and watch whether they add one for the bike."
+      - text: "Can the old scanners at the dock read a ticket on a phone?"
+        why: "The prototype could show a ticket, but it wouldn't be connected to the scanners. An engineer has to try it with a real one."
+      - text: "Will people understand that an open return is good for any day?"
+        correct: true
+        why: "Let people buy one, then ask when they can travel back. Their answer shows whether your wording is clear."
+      - text: "Would commuters buy a monthly pass if you sold one?"
+        why: "People may say yes to be polite. You'd learn more by offering the pass where they buy tickets now, counting who asks for it, and telling them it isn't ready yet."
+      - text: "Will the dock crew keep up with last-minute changes on a busy Saturday?"
+        why: "A few people trying out screens won't show you a busy Saturday. Have the crew handle some changes by hand for a few weekends and see what happens."
+    explain: "The two questions a prototype can answer are both about whether people understand something on the screen. For the other three, you need the real scanners, a real offer and a real Saturday."
+
+  - id: p3.q.swim-levels
+    objective: p3.choose
+    type: single
+    scenario: "You run the swimming lessons at a city pool. Parents often sign their child up for the wrong level, so you've rewritten the descriptions of the levels. You want to know if parents can now pick the right one. An agent has made a prototype of the sign-up page for you to show to five parents. It has the pool's logo and colors, and it looks finished. Under each level it says \"Description goes here.\""
+    prompt: "What do you ask the agent to change before the parents see it?"
+    options:
+      - text: "Connect it to the sign-up system, so that parents see the real classes and free places"
+        why: "That's a lot of work for a page you'll throw away, and free places don't tell you whether the descriptions are clear."
+      - text: "Put in your new descriptions, make the rest plain, and label it a draft"
+        correct: true
+        why: "Parents choose a level by reading the descriptions, so those have to be the real ones. The plain page and the label stop people from thinking they can sign up."
+      - text: "Add photos of the pool and the teachers, so that it feels like the real website"
+        why: "Parents may talk about the photos, or think that sign-up has opened. They still couldn't choose a level from \"Description goes here.\""
+      - text: "Nothing yet, since you can explain the levels to each parent as they try it"
+        why: "Then you'd be testing your explanation. Parents who sign up at home will only have the page."
+    explain: "Work out what people need to see to answer your question, and make that part real. When you test it, give each parent a child to sign up, such as one who can float but can't swim yet, and see which level they choose."
+
+  - id: p3.q.fridge-pickup
+    objective: p3.build
+    type: single
+    scenario: "You work for a city that picks up large items people want to get rid of. Residents will soon be able to book a pickup online. Most items can go on any truck, but a fridge needs a special one that only comes on the first Monday of the month. You want to know if people will understand that, so an agent has built a rough page. You booked a pickup for a sofa and it went fine. In ten minutes, a colleague is coming to try the page."
+    prompt: "What do you do with the ten minutes?"
+    options:
+      - text: "Ask the agent whether the page handles fridges correctly"
+        why: "It may say yes when something is missing. Booking a fridge yourself takes a minute, and you'd see what your colleague will see."
+      - text: "Have the agent improve the spacing and add a picture for each item"
+        why: "The page would look nicer, but you still wouldn't know if it says anything about the first Monday."
+      - text: "Book a fridge yourself, and read what the page tells you"
+        correct: true
+        why: "The fridge is the case you're testing. If the page lets you book one for Thursday, your colleague can't show you whether the rule is clear."
+      - text: "Leave the page alone, and let your colleague find any problems"
+        why: "If the rule about fridges isn't on the page, you'll use up your colleague's time and learn nothing about how clear it is."
+    explain: "An agent often builds the ordinary case well and hardly shows the unusual one. Before it builds, tell it which case you're testing and that you have to be able to reach it. Then try that case yourself before you ask anyone else to."
+
+  - id: p3.q.field-trip-form
+    objective: p3.build
+    type: single
+    scenario: "You work in a school office. Parents will soon give permission for field trips online, and they'll pay for the trip separately, at the office. You're worried that parents will think the form takes care of both, and then their child won't have a place on the bus. You try a rough version of the form on one colleague. They read it slowly, fill it in and say, \"Great, so the trip's paid for.\""
+    prompt: "What do you do next?"
+    options:
+      - text: "Rewrite the part about paying, and try the form on somebody else"
+        correct: true
+        why: "Your colleague was paying attention and still got it wrong, so a parent in a hurry could too. Somebody new will read the new wording without knowing the answer."
+      - text: "Carry on with the form as it is, because one person is too few to go by"
+        why: "One person can't tell you how many parents would get it wrong. But you've seen that it can happen, and the wording is easy to change now."
+      - text: "Show your colleague the line about paying, and ask if it's clear now"
+        why: "They'd probably say yes, because you've just explained it. Parents won't have you there to point at the line."
+      - text: "Write down that parents don't understand online forms, and stay with paper"
+        why: "You tested one colleague and one piece of wording. That's far too little to say this about all parents, or to give up on the form."
+    explain: "A mistake in a small test usually tells you more than a success does. If your colleague had got it right, you'd only know that one careful person understood. Write down their exact words too, because they show you what the form made them think."
+
+  - id: p3.q.restaurant-date
+    objective: p3.graduate
+    type: rank
+    scenario: "You're a product manager at a company that makes scheduling software for restaurants. An agent built you a rough page where waiters could swap shifts, to test some wording. On Tuesday your colleague Ines, who looks after customers, showed it to a restaurant chain and told them it would be ready by June. The chain is now planning its summer around it. None of your engineers has worked out how long it would take to build, but they can have an estimate in two weeks."
+    prompt: "Rank these ways to handle it from best to worst."
+    items:
+      - text: "Ask Ines what was said, then tell the chain together that June was a mistake and when they'll get an estimate"
+        why: "Best. The chain can change its plans now, hears the same thing from both of you, and knows when it will hear more."
+      - text: "Email the chain yourself today that June was a mistake, and let Ines know afterward"
+        why: "It's true and it's quick. But you don't know exactly what the chain was told, and it may now hear two different stories. Ines may not tell you about the next demo."
+      - text: "Wait for the estimate, and then tell the chain whether June is possible"
+        why: "You'd have better information, but the chain would spend two more weeks planning around a date that nobody has checked."
+      - text: "Tell the chain that June is confirmed, and ask the engineers to find a way to meet it"
+        why: "Worst. You'd be repeating a promise that you have no reason to believe, and if it's broken, the chain is stuck in the middle of its summer."
+    explain: "You can't give the chain a date for the page yet, but you can promise the estimate in two weeks. Ask what they were hoping to use it for as well, because you've just found a customer who wants it. Only your first and last places are scored."
+
+  - id: p3.q.museum-demos
+    objective: p3.graduate
+    type: single
+    scenario: "Your company makes software for museums, and your team often builds quick prototypes to test ideas. Last month a salesperson showed one to a museum. The museum thought it was a finished product, and asked when it could start using it. The demo was useful all the same, because you found out what the museum needs. You're writing a rule so that the next customer isn't misled."
+    prompt: "Which rule do you choose?"
+    options:
+      - text: "Only the product team may see prototypes, and Sales shows finished products"
+        why: "Nobody would be misled, but you'd also stop hearing what customers need. Somebody in Sales may show one anyway and not tell you."
+      - text: "Prototypes have to look finished and work smoothly before a customer sees one"
+        why: "The more finished it looks, the easier it is to think it's a product. You'd also spend time on ideas you may throw away."
+      - text: "Send customers a link after the demo, so that they can see for themselves what's missing"
+        why: "Many of them wouldn't notice what's missing. They could also start using it, or pass the link on to people who never saw the demo."
+      - text: "Label every screen as a prototype, say so before the demo, and don't give dates"
+        correct: true
+        why: "Customers know what they're looking at from the start, and you still get to hear what they think."
+    explain: "Agree on who may show prototypes as well, and give each one a date when it will be deleted. Then an old one can't turn up months later and be taken for something real. Keep the rule short enough to read just before a call."

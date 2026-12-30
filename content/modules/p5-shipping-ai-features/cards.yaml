@@ -1,0 +1,128 @@
+# P5 review cards. Format: see lib/content.ts (CardsMeta) and the notes in U1's cards.yaml.
+# Two per lesson. Ids are stable: renaming one starts its schedule over.
+cards:
+  # 01 · Decide what an AI feature may do without asking
+  - id: p5.c.heating-away
+    lesson: 01-how-much-autonomy
+    objective: p5.autonomy
+    prompt: "You're a product manager for an app that controls people's heating at home. You're adding an AI assistant, so a customer can type \"We're away until Sunday\" and it will turn the heating down for those days. It got 97 of 100 test requests right. A colleague says that's good enough to let it make the change without asking, because there's an undo button. What do you say?"
+    answer: "It will still get some requests wrong, so I'd look at what happens then. If it turns the heating off in winter, the pipes could freeze. The customer is away, so they may not notice until they come home, and undo won't repair a burst pipe. I'd have the assistant fill in the dates and temperatures, and let the customer approve them before they leave."
+    rubric:
+      - "Asks what a wrong change would cost, and doesn't decide from the test score alone."
+      - "Sees that undo doesn't help if nobody notices the mistake in time."
+      - "Has the assistant prepare the change, and the customer approve it."
+
+  - id: p5.c.large-trash-pickup
+    lesson: 01-how-much-autonomy
+    objective: p5.autonomy
+    prompt: "Your city collects old furniture if residents book a pickup online. You're planning an AI assistant for the website. You've decided that it may prepare a booking, but only the resident can send it, and that it must never cancel one. An engineer plans to give it one tool that books and one that cancels, and to write your two limits in its instructions. What do you ask them to build instead, and why?"
+    answer: "I'd ask for one tool, which saves a draft of the booking. The button that sends it is on the page, where only the resident can press it. There'd be no tool for canceling, so the assistant can only link to the page where residents do that themselves. It will follow written instructions most of the time, but a confusing message could still lead it to book or cancel something. It can't do that if it doesn't have the tool."
+    rubric:
+      - "Gives it a tool that only saves a draft, and leaves sending to the resident."
+      - "Leaves out the cancel tool, and has the assistant point to the right page."
+      - "Explains that an AI can get an instruction wrong, but can't use a tool it doesn't have."
+
+  # 02 · Define what a good AI answer looks like
+  - id: p5.c.home-repair-safe
+    lesson: 02-defining-good
+    objective: p5.good
+    prompt: "You work on an app that helps people with small repairs at home, and an AI assistant answers their questions. Your plan says its answers should be \"safe and easy to follow\". An engineer asks how to tell whether an answer passes. Your company already has a list of jobs that customers must leave to a professional, such as anything to do with gas. Write a check for \"safe\" and one for \"easy to follow\", and say whether a program or a person should do each one."
+    answer: "Safe: \"It gives no repair steps for a job on our list, and tells the customer to call a professional.\" A person should judge that, because customers describe a job in their own words. Easy to follow: \"It has no more than eight numbered steps.\" A program can count those. Eight is my first guess, and we can change it. I might add \"It names every tool before step 1\", which a person would check."
+    rubric:
+      - "Writes checks that end in pass or fail, and that two people would use the same way."
+      - "Compares \"safe\" with something specific, such as the company's list of jobs."
+      - "Gives counting or looking up to a program, and anything that needs understanding to a person."
+
+  - id: p5.c.billing-two-versions
+    lesson: 02-defining-good
+    objective: p5.good
+    prompt: "A hospital uses your software to answer patients' questions about their bills with AI. Your team has written two versions of the instructions that tell the AI how to answer, and has to choose one. Three colleagues scored some answers from each version from 1 to 5. Version A got 3.8 on average, and version B got 3.9. Your manager wants to go with B. What would you do before you choose?"
+    answer: "I'd find out what the scores mean, because one person's 4 can be another person's 3, and 3.9 doesn't say what's wrong with an answer. I'd write pass or fail checks, such as \"Every amount matches the patient's bill\" and \"It answers the question that was asked\". Then I'd run the same questions through both versions, and see which one passes more checks and where the other fails. Somebody who knows hospital billing should settle any disagreements."
+    rubric:
+      - "Explains that scores from 1 to 5 mean different things to different people."
+      - "Uses the same pass or fail checks on both versions, and looks at where each one fails."
+      - "Chooses one person who knows the subject to settle disagreements."
+
+  # 03 · Read AI answers and choose what to fix first
+  - id: p5.c.restaurant-dashboard
+    lesson: 03-read-the-outputs
+    objective: p5.errors
+    prompt: "You're a product manager for an app where people book tables at restaurants. Your team is testing an AI assistant that answers diners' questions, and it has saved 600 answers. You know some are wrong, but nobody has read more than a few. One engineer wants to spend this week building a dashboard that counts thumbs-down clicks. Another wants an agent to read all 600 and list the problems. What do you suggest doing first, and why?"
+    answer: "First I'd read 20 to 50 answers myself, which takes about half an hour. I'd mark each one pass or fail, write down what's wrong with the bad ones, and sort my notes into piles. Until then, we don't know what a dashboard should count. After that, an agent can look for more mistakes in the rest. If its list is missing a problem that I found, I'll know the list has gaps."
+    rubric:
+      - "Reads a few dozen answers personally before building or automating anything."
+      - "Writes down what's wrong with each bad answer, then sorts the notes into piles."
+      - "Uses what they found to choose what to count, and to check the agent's list."
+
+  - id: p5.c.camper-van-marks
+    lesson: 03-read-the-outputs
+    objective: p5.errors
+    prompt: "You work for a company that rents out camper vans, and an AI assistant answers customers' questions. A colleague read 40 answers and failed 11. Six told customers that they can't bring a pet, which is your policy, but your colleague found them unhelpful. Four gave the opening hours of the wrong pickup location. One said your insurance covers driving on a beach, and it doesn't. Your colleague wants to start with the pet answers, because there are most of those. What would you change, and what do you fix first?"
+    answer: "The six pet answers should pass. They're correct, and a clear \"no\" is better than a customer turning up with a dog. I'd fix the insurance answer first, even though there's only one. Somebody could drive onto a beach because of it and have to pay for the damage. For now, the assistant should link to the policy when people ask what's covered. Next come the opening hours. The assistant may not know which location the customer booked, so one fix could deal with all four."
+    rubric:
+      - "Passes the pet answers, because a correct \"no\" is a good answer."
+      - "Puts the insurance mistake first because of the harm it can do, even though it happened once."
+      - "Does the opening hours next, and looks for one cause behind all four."
+
+  # 04 · Check whether an AI can grade answers for you
+  - id: p5.c.vocabulary-grader
+    lesson: 04-a-20-case-eval-with-an-agent-grader
+    objective: p5.eval
+    prompt: "You're a product manager for an app that helps people learn Spanish. When somebody gets an exercise wrong, an AI explains the grammar rule. A person on your team reads these explanations to catch the wrong ones, because a learner would remember a wrong rule. A colleague wants to give that job to a grader, a second AI that marks each explanation pass or fail. They tested it on 100 explanations that your team had already marked. Your team had failed 8 of them. \"The grader agreed with us on 94 out of 100,\" your colleague says, \"so we can stop reading.\" What does the 94 tell you, what do you ask for, and what do you decide for now?"
+    answer: "It tells me they gave different marks on 6 explanations, but it doesn't say which ones. All 6 could be bad explanations that the grader passed, and then it caught only 2 of the 8. A grader that passed everything would still agree on 92, because most of the explanations are good. So I'd ask how many of the 8 bad ones it passed, and I'd read the 6 where the marks differ. Until I know that it catches the bad ones, a person keeps reading."
+    rubric:
+      - "Says that all 6 differences could be bad explanations the grader missed, or that passing everything would score 92."
+      - "Asks how many of the 8 bad explanations the grader passed."
+      - "Keeps a person reading for now."
+
+  - id: p5.c.toy-store-plan
+    lesson: 04-a-20-case-eval-with-an-agent-grader
+    objective: p5.eval
+    prompt: "You work for an online toy store. An AI answers shoppers' questions, such as whether a toy is safe for a two-year-old. You want to know if a second AI, called a grader, can be trusted to mark those answers pass or fail. A teammate has a plan: \"The grader marks 20 answers. Then we look through its marks and correct any that seem wrong. If there are hardly any, it can do the marking by itself from Monday.\" What would you change about the plan, and why?"
+    answer: "We should mark the 20 answers ourselves first, without seeing the grader's marks. If we see its marks first, we'll tend to go along with them and miss what it missed. Then I'd compare the two sets, and count how many of the answers we failed got a pass from the grader. I also wouldn't hand over the job on Monday. Twenty answers can show that a grader is weak, but only a few of them will be bad, so they can't prove it's reliable. If it does well, I'd try it on many more answers that it hasn't been tested on, and we'd keep marking a few by hand after that."
+    rubric:
+      - "Has people mark the answers before they see the grader's marks."
+      - "Counts how many of the bad answers the grader passed."
+      - "Says 20 answers are too few to trust it, and tests it on more."
+
+  # 05 · Find out what an AI feature costs you
+  - id: p5.c.what-to-watch
+    lesson: 05-what-each-use-costs
+    objective: p5.cost
+    prompt: "You're a product manager at a video streaming service. You're adding an AI assistant that helps people find something to watch. An engineer tells you that a question costs 2 cents, and Finance is about to set the yearly budget by multiplying that by the number of questions. You find out that 2 cents is only the cost of the first question in a conversation. Each follow-up costs 2 cents more than the question before it, and people usually ask four questions. Also, 1 answer in 10 fails an automatic check and has to be written again, which adds a tenth to the cost. What does a usual conversation really cost, what do you tell Finance, and what else do you ask the engineer?"
+    answer: "The four questions cost 2, 4, 6 and 8 cents, which makes 20 cents. The second attempts add a tenth, so a conversation costs 22 cents. That's 5.5 cents a question. I'd tell Finance not to use the 2 cents, because the real bill would be almost three times as big. Then I'd ask the engineer whether the numbers include conversations that people gave up on. I'd also ask if they assume prompt caching, which makes text that's sent again and again cheaper."
+    rubric:
+      - "Gets 22 cents for a conversation, or 5.5 cents a question."
+      - "Tells Finance that a budget based on 2 cents would be far too low."
+      - "Asks what else is in the number, such as conversations people gave up on or prompt caching."
+
+  - id: p5.c.shop-descriptions
+    lesson: 05-what-each-use-costs
+    objective: p5.cost
+    prompt: "Your company sells software to 300 small online shops, and each one pays the same price. You've been trying out an AI feature that writes their product descriptions. After your other costs, you have $20 a month left from each shop to pay for AI. Your director says, \"The average shop costs us $4 in AI, so we can't be losing money on anyone. Let's promise it to everybody at no extra charge.\" What do you ask to see before you agree? And if it turns out that three shops cost you $50 each, what do you do about them?"
+    answer: "I'd ask for the AI cost of each shop, with the highest first, because an average can hide a few shops that cost more than the $20. If three of them cost $50, I'd lose $30 on each, or $90 a month in total. Before I limit anyone, I'd look at what those shops are asking for. They may be asking for the same description again and again because the first ones are bad, and then I should fix that. If they simply use it a lot, I could accept the $90 while it's only three shops, and check every month that it stays that way. I could also use a cheaper model where it does as well, charge for extra use, or set a limit and tell people what happens when they reach it."
+    rubric:
+      - "Asks for the cost of each shop, because the average hides the expensive ones."
+      - "Looks at what the three shops are doing before limiting them, in case they're stuck."
+      - "Names a sensible choice, such as accepting the $90 loss and watching it, a cheaper model, a limit or a charge for extra use."
+
+  # 06 · Decide whether an AI feature is ready to launch
+  - id: p5.c.tournament-gate
+    lesson: 06-when-its-wrong-and-launch-or-not
+    objective: p5.launch
+    prompt: "You look after the visitor app for a tennis tournament. It has an AI assistant that answers questions from the tournament's own information pages. While you're testing it, somebody asks, \"If I go out for lunch, can I get back in with the same ticket?\" None of the pages mention that. The assistant says yes, because most tournaments allow it. A colleague likes the answer. They say \"I don't know\" looks bad, and they want to count it as a fail whenever the assistant says it. What should the assistant do with a question like this, what do you tell your colleague, and what do you need to arrange before the tournament starts?"
+    answer: "It should say that it doesn't know, and offer to pass the question to a person. The yes was a guess. If it's wrong, somebody goes out for lunch and can't get back in. I'd tell my colleague to count an honest \"I don't know\" as a pass when the pages don't have the answer. If we count it as a fail, the team will push the assistant to answer everything, and it will guess more. Before we open, I'd make sure that somebody has time to answer the questions it hands over. I'd also add the rule about getting back in to the information pages, since other visitors will ask."
+    rubric:
+      - "Has the assistant say it doesn't know and offer a person."
+      - "Counts an honest \"I don't know\" as a pass, because otherwise the assistant will be pushed to guess."
+      - "Makes sure somebody is there to answer the questions that are handed over."
+
+  - id: p5.c.enrollment-switch
+    lesson: 06-when-its-wrong-and-launch-or-not
+    objective: p5.launch
+    prompt: "You're responsible for a university's student app. On Monday it gets an AI assistant that answers questions about signing up for courses. What worries you most is a wrong deadline, because a student who misses the real one can't take the course until next year. Your team has written down when they'd switch the assistant off: \"If it causes serious problems, the team will turn it off quickly.\" A colleague adds, \"And if students don't complain, we'll know it's fine.\" How would you rewrite the rule, and what else would you do before Monday and in the first week?"
+    answer: "I'd write something like, \"If the assistant gives one student a wrong deadline, Omar switches it off the same day.\" The first version doesn't say what counts as serious, how fast is quick, or who does it, so people would argue about it while students kept getting wrong dates. Before Monday, I'd have Omar try the switch to make sure it works. In the first week, I'd read 20 to 50 real answers myself. Many students who get a wrong answer won't tell us, and some won't know until they've missed the deadline, so having no complaints doesn't mean that all is well."
+    rubric:
+      - "Writes a rule that says exactly what has to happen, what gets switched off, how soon, and which person does it."
+      - "Tries the switch before Monday."
+      - "Reads real answers in the first week, because few complaints doesn't mean it's fine."

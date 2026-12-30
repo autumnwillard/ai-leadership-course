@@ -1,0 +1,213 @@
+# P5 module quiz. Format: see lib/content.ts (QuizMeta) and the notes in U1's quiz.yaml.
+title: "Developing AI features quiz"
+intro: "Twelve situations about AI in a product your customers use: what it may do, how good it is, what it costs and when to launch. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
+pass: 0.8
+questions:
+  - id: p5.q.grocery-actions
+    objective: p5.autonomy
+    type: multi
+    scenario: "You're a product manager for a grocery delivery app, and your team is adding an AI assistant that customers can type requests to. It sometimes misunderstands them. For each action, you're deciding whether the assistant may do it right away, tell the customer and offer an undo button, or whether the customer has to approve it first."
+    prompt: "Which of these can it do right away, with an undo button? Select all that apply."
+    options:
+      - text: "Adding the ingredients for a recipe to the customer's cart"
+        correct: true
+        why: "The customer sees the cart again before paying, so they have a good chance to spot a wrong item and take it out."
+      - text: "Taking \"no peanuts\" off the customer's profile, which stores use when they have to swap an item"
+        why: "It's easy to switch back, but nobody may notice that it's gone until food with peanuts arrives."
+      - text: "Sorting the shopping list on the screen by aisle"
+        correct: true
+        why: "The customer is looking at the list. If they didn't want it sorted, they've lost a second or two."
+      - text: "Emailing the dinner menu to the customer's guests"
+        why: "The guests may read it within a minute, and an undo button can't make them forget a wrong date or menu."
+      - text: "Placing the order, when the store charges the card and starts packing at once"
+        why: "By the time the customer sees a mistake, they've paid and somebody is already packing the wrong food."
+    explain: "An undo button is enough when the customer will see the mistake in time and pressing the button puts everything back. The peanut setting is the easiest one to get wrong, because it looks like any other setting. For the three that need approval, the assistant can prepare everything and leave the last click to the customer."
+
+  - id: p5.q.dental-schedules
+    objective: p5.autonomy
+    type: single
+    scenario: "Your company makes software for a group of 12 dental offices. You're adding an AI assistant that looks up appointments for receptionists. A receptionist is only allowed to see the schedule of the office they work in. An engineer has built a first version, and its lookup tool can open the schedules of all 12 offices."
+    prompt: "What do you ask for, so that no receptionist sees another office's patients?"
+    options:
+      - text: "Tell the assistant in its instructions to check which office the person works in"
+        why: "It would usually do that. But it can still open every schedule, so one confusing request could show a receptionist the wrong patients."
+      - text: "Have the assistant ask people to confirm their office before each lookup"
+        why: "Somebody can type the wrong office, by accident or on purpose, and the tool would still open it."
+      - text: "Record every lookup, and have a manager read the list each week"
+        why: "The manager would find out up to a week after somebody had seen the wrong patients' details."
+      - text: "Have the tool open only what the signed-in person may see"
+        correct: true
+        why: "Now the software decides, using the access each receptionist already has. The assistant can't show a schedule that the tool won't open."
+    explain: "When an AI feature works for somebody, it shouldn't be able to reach more than that person can. The weekly list is still useful for spotting other problems, and clear instructions will save some failed lookups. But neither of them stops every mistake."
+
+  - id: p5.q.family-days-out
+    objective: p5.good
+    type: single
+    scenario: "You work on a travel app with an AI feature that suggests days out. One of your rules for a good suggestion is \"It suits families with young children.\" You and your colleague Noor each marked the same 20 suggestions pass or fail, and you disagreed on 8. All 8 were places that children would love but that are more than an hour away by bus. You passed them, and Noor failed them."
+    prompt: "What do you do about the rule?"
+    options:
+      - text: "Use a score from 1 to 5, and take the average of your two scores"
+        why: "You might give a long trip a 4 and Noor might give it a 2. The average is 3, and you still haven't decided whether long trips are OK."
+      - text: "Add the longest bus ride you'd accept, then mark them again"
+        correct: true
+        why: "The bus ride is what you disagreed about. Once the rule gives a limit, both of you can look up the time and get the same result."
+      - text: "Agree on those 8 suggestions together, and keep the rule as it is"
+        why: "That settles 8 suggestions. The next time there's a long bus ride, the rule won't tell anyone what you agreed."
+      - text: "Drop the rule, because what suits a family is a matter of taste"
+        why: "You agreed on 12 of the 20, so it isn't all taste. Without a rule, families could be sent anywhere."
+    explain: "When two people mark the same answer differently, look at what each of them noticed. That's usually the part the rule leaves out. You and Noor may still argue about whether the limit should be 30 minutes or 45, but that's a decision you can make once and write down."
+
+  - id: p5.q.dog-license-link
+    objective: p5.good
+    type: single
+    scenario: "You look after a town's website, where an AI assistant answers residents' questions and links to a page for each one. A small program checks that every linked page exists, and all of the last 50 answers passed. Then you notice that somebody who asked how to get a dog license was sent to the page about business licenses."
+    prompt: "What do you do about checking the links?"
+    options:
+      - text: "Keep the program, and have a person judge if the page fits"
+        correct: true
+        why: "The program still finds missing pages for almost nothing. A person can tell that a dog owner doesn't need the business page."
+      - text: "Replace the program with a person who checks everything, since it missed this one"
+        why: "Then somebody spends their time clicking links to see if they open, which the program already does without mistakes."
+      - text: "Have the program check that the question and the page share an important word"
+        why: "The word \"license\" is in the question and on the business page, so this answer would pass again."
+      - text: "Leave it as it is, because 49 of the 50 links were right"
+        why: "You don't know that. The program only told you that 50 pages exist, and nobody has checked whether the others fit."
+    explain: "The program did its job, but the job was smaller than it sounded. When a report says that all the links passed, ask what was checked. Here it was \"the page exists\", and whether it's the right page takes somebody who understands the question."
+
+  - id: p5.q.meal-kit-rank
+    objective: p5.errors
+    type: rank
+    scenario: "You're a product manager at a company that delivers meal kits, which are boxes of ingredients with a recipe. Customers can ask an AI assistant questions while they cook. You read 60 of its answers, sorted the bad ones by what went wrong, and counted each pile. Your team can only work on one pile at a time."
+    prompt: "Rank the piles from the one to fix first to the one to fix last."
+    items:
+      - text: "It said a meal had no nuts, when the label lists cashews (1 answer)"
+        why: "First. Somebody with an allergy could eat the meal because of that answer, and that can't be taken back."
+      - text: "It gave amounts for four people to customers with a box for two (7 answers)"
+        why: "It happens often, and it can spoil a dinner. All seven probably have one cause, such as the assistant not knowing which box the customer has."
+      - text: "It offered a link to a recipe video that doesn't exist (4 answers)"
+        why: "This is annoying, but the customer still has the printed recipe. A program could check each link before the answer is shown."
+      - text: "It opened with two cheerful sentences before the answer (14 answers)"
+        why: "Last. It's the biggest pile, but all it costs the customer is a moment of extra reading."
+    explain: "If you went by the counts alone, you'd have your team shortening greetings while the assistant could still be wrong about nuts. While the first fix is being built, you could have the assistant send allergy questions to the ingredient label. Only your first and last places are scored."
+
+  - id: p5.q.ferry-piles
+    objective: p5.errors
+    type: single
+    scenario: "You work for a ferry company, and you've been reading the answers its AI assistant gives to travelers. Four were wrong. (1) It gave weekday sailing times to somebody traveling on a Sunday. (2) It gave the summer price for a trip in November. (3) It told somebody to eat in the ship's café, and the ship doesn't have one. (4) It recommended a \"Flex ticket\", which you've never sold."
+    prompt: "You want to sort them so that your engineers can see what to fix. Which piles do you make?"
+    options:
+      - text: "2 and 4 as ticket mistakes, 1 as a timetable mistake, and 3 as a mistake about the ship"
+        why: "That sorts them by topic. Answers 2 and 4 are both about tickets, but a fix for the wrong season wouldn't stop it from inventing a ticket."
+      - text: "All four in one pile, because each of them told a traveler something untrue"
+        why: "It's true of all four, but an engineer who gets a pile called \"untrue\" still doesn't know what to change."
+      - text: "1 and 2 as ignoring the travel date, and 3 and 4 as made-up things"
+        correct: true
+        why: "Each pile points to a fix. The assistant needs to use the travel date, and the things it names need to be checked against a list."
+      - text: "1, 2 and 4 as mistakes that could cost a traveler money or a trip, and 3 as a small one"
+        why: "That helps you choose what to fix first. It doesn't show that 1 and 2 have something in common that 4 doesn't."
+    explain: "To test a pile, ask whether one change could fix everything in it. The piles are still a guess about the cause, so have an engineer look. For example, they can find out whether the assistant is ever told the travel date."
+
+  - id: p5.q.two-graders
+    objective: p5.eval
+    type: single
+    scenario: "You're a product manager for an app that small businesses use to send invoices. An AI feature tells them which bills are still unpaid and why. A wrong answer could make somebody pay the same bill twice. You want a second AI, a grader, to mark every answer before it's shown. A person will read the ones it fails, and nobody will read the ones it passes. You marked 50 answers yourself and failed 10, then had two graders mark the same 50. Grader A gave the same mark as you on 45. The other 5 were all bad answers that it passed. Grader B gave the same mark on 43. Of the other 7, one was a bad answer that it passed, and 6 were good answers that it failed."
+    prompt: "Which grader do you keep working on?"
+    options:
+      - text: "Grader A, because it agrees with you on more of the 50 answers"
+        why: "It agrees more often, but it let through half of the 10 bad answers. Those would go straight to customers."
+      - text: "Grader B, because it let only one of the bad answers through"
+        correct: true
+        why: "It caught 9 of the 10 bad answers. The price is that a person reads 6 good answers they didn't need to, and no customer is hurt by that."
+      - text: "Either one, because 90% and 86% are too close to matter"
+        why: "The two percentages are close, but the mistakes behind them are very different. One grader missed 5 bad answers and the other missed 1."
+      - text: "Neither, until one of them agrees with you at least 95% of the time"
+        why: "A grader could agree with you on 48 of the 50, which is 96%, and still let 2 of the bad answers through. That's more than Grader B does now."
+    explain: "A grader can make two kinds of mistake, so ask what each one costs you. Here a missed bad answer reaches a customer, and a good answer marked as bad only takes up a person's time. Grader B isn't ready yet, because 10 bad answers are too few to prove that it's reliable. It's the better one to try on more answers."
+
+  - id: p5.q.rewritten-rule
+    objective: p5.eval
+    type: multi
+    scenario: "You run the website of an online shoe store. On each product page, an AI feature sums up what customers said in their reviews. You're testing a grader, a second AI that marks each summary pass or fail. You marked 60 summaries yourself and failed 12, and the grader missed 5 of those. A colleague rewrote its rules while looking at the 12 bad summaries, and now it catches all of them. Your colleague wants to stop reading summaries by hand."
+    prompt: "Which of these would help you find out whether the new rules are good enough? Select all that apply."
+    options:
+      - text: "Mark some summaries your colleague hasn't seen, then have the grader mark them too"
+        correct: true
+        why: "The rules weren't written to fit these, so the result tells you more about how the grader will do on the next ones."
+      - text: "Run the grader on the same 60 summaries once more"
+        why: "The rules were written to catch the bad ones in that set. Another good score there doesn't tell you what happens with other summaries."
+      - text: "Count how many of the 48 good summaries it fails now"
+        correct: true
+        why: "Stricter rules can go too far. If it now fails lots of good summaries, somebody has to read all of those again."
+      - text: "Ask the grader how confident it is in its marks"
+        why: "It can say it's confident and still be wrong. You need marks from a person to compare with."
+      - text: "Try it on the bad summaries that shoppers have reported since your test"
+        correct: true
+        why: "These are real mistakes that your first set didn't have. If the grader passes them, you know what it still can't catch."
+    explain: "Catching all 12 is a good sign, but your colleague had seen the answers. Keep the 60 summaries, because you can use them again to see whether a later change makes the grader worse. Until it has done well on new ones, a person should keep reading."
+
+  - id: p5.q.homework-helper
+    objective: p5.cost
+    type: single
+    scenario: "You manage a math app for students. You want to add an AI helper without raising the price, and you have $3.00 a month left from each student to pay for it. In your trial, a typical student had 10 conversations a month and asked five questions in each. The first question in a conversation costs 3 cents to answer. The AI has to be sent the whole conversation every time, so each follow-up costs 2 cents more than the question before it. An engineer says, \"That's 50 questions at 3 cents each, so we're fine.\""
+    prompt: "What do you tell the engineer?"
+    options:
+      - text: "We can afford it, because a typical student costs $1.50"
+        why: "That's 50 questions at 3 cents. Only the first question in each conversation is that cheap."
+      - text: "We can just afford it, because a typical student costs $2.50"
+        why: "That's 50 questions at 5 cents, which is what the second question costs. The third, fourth and fifth cost more."
+      - text: "We can't afford it, because a typical student costs $3.50"
+        correct: true
+        why: "One conversation costs 3 + 5 + 7 + 9 + 11 cents, which is 35 cents. Ten of them cost $3.50, and you have $3.00."
+      - text: "We can't come close, because a typical student costs $5.50"
+        why: "That's 50 questions at 11 cents, which is what the fifth question costs. The earlier ones are cheaper."
+    explain: "The engineer's 3 cents is right for a first question, and it's less than half of the 7 cents that a question costs on average here. You're 50 cents short for each typical student, and some will use it more than that. It's worth testing whether a cheaper model does well enough on some of the questions before you announce anything."
+
+  - id: p5.q.coaching-clubs
+    objective: p5.cost
+    type: single
+    scenario: "You're a product manager for an app that tennis clubs pay for every month. It has an AI feature with two jobs. It writes short lists of exercises for a lesson, and long training plans for a season. Your busiest clubs use it a lot. For each of them, the lists cost you $30 a month and the plans cost $20. That's $50, and you have $40 left from each club to pay for AI. A cheaper AI model would halve the cost of either job. In your tests it did just as well on the lists, but its season plans had too many mistakes for a coach to use."
+    prompt: "What do you do about the busiest clubs?"
+    options:
+      - text: "Use the cheaper model for the lists, and the current one for the plans"
+        correct: true
+        why: "The lists drop to $15 and the plans stay at $20. That's $35, which is less than the $40 you have, and the coaches get the same quality."
+      - text: "Use the cheaper model for both jobs, since that saves the most money"
+        why: "The cost falls to $25, but coaches would get season plans they can't use."
+      - text: "Let each club use the feature only half as much as the busiest ones do now"
+        why: "That also brings the cost down to $25. But your busiest clubs would be turned away halfway through the month, when there's a fix they wouldn't notice."
+      - text: "Leave it as it is, because the average club costs far less than $40"
+        why: "You'd keep losing $10 a month on every busy club, although you've already tested a way to stop that."
+    explain: "You don't have to pick one model for the whole feature. Test each job separately, and use the cheaper model where it does as well. Then run the tests again whenever you change the model or its instructions, and check each month what the busiest clubs cost."
+
+  - id: p5.q.bank-assistant
+    objective: p5.launch
+    type: single
+    scenario: "You're a product manager at a bank, and some customers have been trying out an AI assistant in the app. Before the trial, your team agreed on what each type of question needs before you launch it: at least 90% of answers pass, and none does harm that can't be undone. Questions about a charge on the account passed 47 of 50, and the bad answers did no harm. Questions about stopping a payment passed 37 of 40. In one of the 3 bad answers, the assistant said a payment had been stopped when it hadn't, and the customer couldn't get the money back. Questions about planning a budget passed 16 of 20, with no harm done. Your engineers can send any type of question to a person before the assistant sees it."
+    prompt: "What do you launch?"
+    options:
+      - text: "All three types, because 100 of the 110 answers passed, and that's 91%"
+        why: "The 90% was for each type. The total hides that budget questions passed only 80% of the time, and that one answer cost a customer money."
+      - text: "Charges and stopping payments, because both of them passed more than 90%"
+        why: "Stopping payments passed 92.5%, but one of the bad answers lost a customer's money for good. You agreed that this type of harm rules it out."
+      - text: "Nothing yet, because two of the three types didn't meet the standard"
+        why: "Customers would wait for help with charges, which did meet it. You can keep the other types away from the assistant."
+      - text: "Questions about charges, and send the other two types to a person"
+        correct: true
+        why: "Charges passed 94% with no harm done, so they meet both parts of the standard. The other two types each fail one part."
+    explain: "A high pass rate tells you how often an answer is wrong, and you also need to know how bad the wrong ones are. Before you launch, test the part that sorts the questions. If it mistakes a question about stopping a payment for one about a charge, the assistant will answer it after all."
+
+  - id: p5.q.news-summaries
+    objective: p5.launch
+    type: rank
+    scenario: "You're a product manager for a local news app. Next week, an AI feature will start putting a short summary at the top of each article. Your biggest worry is a summary that says something false about a real person, such as naming a witness as the suspect. Readers would share it before you could correct it. If you switch the summaries off, people can still read the articles. You want to agree now on a rule for when to do that."
+    prompt: "Rank these rules from best to worst."
+    items:
+      - text: "If one summary says something false about a named person, Ines switches off all summaries within the hour"
+        why: "Best. Anyone can tell whether it has happened, and it says what to do, how quickly, and who does it."
+      - text: "If ten readers report a false summary in the same week, Ines switches off all summaries that day"
+        why: "It's clear, and one person is responsible. But most readers won't report a mistake, so a lot of harm could be done before the tenth one does."
+      - text: "If a lot of readers report false summaries, the team switches them off as soon as possible"
+        why: "How many is a lot? And if it's the whole team's job, everyone may think that somebody else has done it."
+      - text: "If the summaries aren't good enough anymore, we'll talk about it at the monthly meeting"
+        why: "Worst. People will disagree about what 'good enough' means, false summaries could stay up for weeks, and the rule only promises a talk."
+    explain: "Start from the worst thing that could happen, and ask if you'd accept it a second time. If you wouldn't, one case is enough to switch the feature off. Have Ines try the switch before launch to make sure that it works. Only your first and last places are scored."
