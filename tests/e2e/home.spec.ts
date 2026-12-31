@@ -296,7 +296,7 @@ test("finishing a module shows the module-complete state", async ({ page }) => {
   await expect(item(page, "Continue")).toContainText("U0 complete");
   await expect(readout(page).getByRole("heading", { name: "Module complete" })).toBeVisible();
   await expect(readout(page).getByRole("link", { name: /Next: U1\.1/ })).toBeVisible();
-  await expect(item(page, "Missions")).toContainText(`2/${CORE.length} core lessons · 2 deeper`);
+  await expect(item(page, "Missions")).toContainText(`2/${CORE.length} core lessons · 2 optional`);
   await expect(page.getByRole("img", { name: new RegExp(`4 done\\. Current lesson U1\\.1 `) })).toBeVisible();
 });
 

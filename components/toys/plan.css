@@ -1,4 +1,4 @@
-/* "Correct the plan" (U1.4): notes beside a plan, and the texts the plan turns into. HUD tokens only. */
+/* "Correct the plan" (U1.6): notes beside a plan, and the texts the plan turns into. HUD tokens only. */
 .plan-desk { display: grid; gap: 1rem; }
 .plan-notes, .plan-sheet { min-width: 0; padding: 0.875rem; border: 1px solid var(--line); background: var(--plate); }
 .plan-notes { border-left: 2px solid var(--teal); }

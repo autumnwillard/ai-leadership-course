@@ -63,23 +63,31 @@ async function check(page: Page, name: string, show?: Locator) {
   await page.setViewportSize({ width: 1280, height: 900 });
 }
 
-test("a deeper lesson is labelled, goes on to the next core one, and offers the others by keyboard", async ({ page }) => {
+test("an optional lesson is labelled, goes on to the next one, and offers the others by keyboard", async ({ page }) => {
   await page.goto(`/m/${DEEPER}`);
-  await expect(meta(page)).toContainText("Go deeper", NAV);
+  await expect(meta(page)).toContainText("Optional", NAV);
   await expect(meta(page)).toContainText(/\d+ min \+ \d+ min lab/);
-  await expect(page.getByRole("link", { name: "Next lesson" })).toHaveAttribute("href", "/m/u1-agent-craft/05-off-the-rails");
+  await expect(page.getByRole("link", { name: "Next lesson" })).toHaveAttribute("href", "/m/u1-agent-craft/04-plan-first-then-execute");
   await check(page, "deeper-lesson");
 
-  const more = page.locator("details", { hasText: "Go deeper in U1: 1 optional lesson" });
+  const more = page.locator("details", { hasText: "1 optional lesson in U1" });
   await more.locator("summary").focus();
   await page.keyboard.press("Enter");
   await page.keyboard.press("Tab");
-  await expect(more.getByRole("link", { name: /^U1\.4 / })).toBeFocused();
+  await expect(more.getByRole("link", { name: /^U1\.6 / })).toBeFocused();
   await check(page, "deeper-links", more);
 
   await page.goto(`/m/${FIRST[2]}`);
   await expect(meta(page)).toBeVisible(NAV);
-  await expect(meta(page)).not.toContainText("Go deeper");
+  await expect(meta(page)).not.toContainText("Optional");
+
+  // The last core lesson shows them, and Next goes past them.
+  await page.goto("/m/u1-agent-craft/06-review-output-fast");
+  const offer = page.locator("details", { hasText: "2 optional lessons in U1" });
+  await expect(offer.getByRole("link")).toHaveCount(2, NAV);
+  await expect(offer.getByRole("link").first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "Next lesson" })).toHaveAttribute("href", "/m/u2-your-work-with-agents/01-research-and-synthesis");
+  await check(page, "optional-offer", offer);
 });
 
 test("finishing a deeper lesson adds its questions to the module quiz", async ({ page }) => {
@@ -111,7 +119,7 @@ test("after a core lesson home goes on along the path, and finishing the module'
   await seed([[CORE[3].key]]);
   await page.reload();
   await expect(readout(page).getByRole("link", { name: "Start" })).toHaveAttribute("href", "/m/u1-agent-craft/05-off-the-rails", NAV);
-  await expect(readout(page).getByRole("link", { name: "2 “Go deeper” lessons in U1" })).toBeVisible();
+  await expect(readout(page).getByRole("link", { name: "2 optional lessons in U1" })).toBeVisible();
   await seed([["u1-agent-craft/05-off-the-rails"], ["u1-agent-craft/06-review-output-fast"]]);
   await page.reload();
   await expect(readout(page).getByRole("heading", { name: "Module complete" })).toBeVisible(NAV);

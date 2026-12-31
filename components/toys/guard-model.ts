@@ -1,4 +1,4 @@
-/** "Guard the final scores" (U3.3). Four ways to get a protected file changed, three ordinary jobs, and a hook with two settings. */
+/** "Guard the final scores" (U3.4). Four ways to get a protected file changed, three ordinary jobs, and a hook with two settings. */
 export const FILE = "results/scores.csv";
 const FOLDER = "results/";
 /** Each message goes to this many agents. */

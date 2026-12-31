@@ -1,5 +1,5 @@
 /**
- * Two agents and one web page (U3.2). In one shared folder, a save replaces the whole page. With a
+ * Two agents and one web page (U3.3). In one shared folder, a save replaces the whole page. With a
  * copy each, a save only reaches the agent's own branch, and a merge adds its lines to the main copy.
  */
 export type Mode = "shared" | "copies";

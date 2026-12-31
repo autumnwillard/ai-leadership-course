@@ -1,4 +1,4 @@
-/* "Let an agent book the museum" (U2.4): folders at the top, wires down through the agent and the email setting to the museum. HUD tokens only. */
+/* "Let an agent book the museum" (U2.3): folders at the top, wires down through the agent and the email setting to the museum. HUD tokens only. */
 .gates { --t: var(--cyan); --tg: var(--glow-2); --gap: 1.5rem; padding: 0.875rem; border: 1px solid var(--line); background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 100%, var(--void); }
 .gates [data-tone="violet"] { --t: var(--violet); }
 .gates [data-tone="amber"] { --t: var(--amber); }

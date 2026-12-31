@@ -1,4 +1,4 @@
-/* "One night, eight receipts" (U3.4): a night sky over a row of receipts. HUD tokens only. */
+/* "One night, eight receipts" (U3.2): a night sky over a row of receipts. HUD tokens only. */
 .toy-night-sky { position: relative; overflow: hidden; height: 7rem; border: 1px solid var(--line); background:
   radial-gradient(circle at 12% 30%, var(--fg) 1px, transparent 1.5px), radial-gradient(circle at 27% 14%, var(--dim) 1px, transparent 1.5px), radial-gradient(circle at 41% 38%, var(--fg) 1px, transparent 1.5px),
   radial-gradient(circle at 58% 16%, var(--dim) 1px, transparent 1.5px), radial-gradient(circle at 69% 33%, var(--fg) 1px, transparent 1.5px), radial-gradient(circle at 93% 22%, var(--dim) 1px, transparent 1.5px), var(--void); }

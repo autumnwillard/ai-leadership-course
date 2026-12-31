@@ -18,7 +18,7 @@ export type Marked = {
   caption: string;
 };
 
-/** The proposal from the U2.3 lab (labs/u2-3-writing/draft-memo.md). */
+/** The proposal from the U2.5 lab (labs/u2-5-writing/draft-memo.md). */
 export const PROPOSAL: Marked = {
   title: "Which of these lines would your readers question?",
   heading: "Q1 proposal: self-serve rescheduling",

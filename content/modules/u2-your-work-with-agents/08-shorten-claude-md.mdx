@@ -64,7 +64,7 @@ When you move a line, check that the agent won't read it for every job in its ne
 
 <WhenItsRead />
 
-- **For the steps of one kind of job, use a skill.** U2.5 shows you how to make one.
+- **For the steps of one kind of job, use a skill.** U2.4 shows you how to make one.
 - **For rules about one part of a project,** put a second `CLAUDE.md` in that subfolder. It [loads only when the agent works with files there](https://code.claude.com/docs/en/memory#how-claude-md-files-load). You can also save rules in a folder called `.claude/rules/` and [say which files they're for](https://code.claude.com/docs/en/memory#path-specific-rules).
 - **Linking to a file with `@` doesn't help with this.** If `CLAUDE.md` says `@folders.md`, the agent [reads that whole file at the start too](https://code.claude.com/docs/en/memory#import-additional-files). It keeps things tidy for you, but the agent has just as much to read.
 
@@ -86,7 +86,7 @@ So write each rule in a way that lets you [look at the work and say whether it w
 
 If you can't think of a version that you could check, the line probably isn't telling the agent anything, and you can delete it.
 
-If the agent keeps missing a clear rule, writing [IMPORTANT in front of it probably won't help](https://code.claude.com/docs/en/best-practices). Make the file shorter first. And if a rule must never be broken, even once, it needs a <Term id="hooks">hook</Term>, a check that can stop the agent (U3.3).
+If the agent keeps missing a clear rule, writing [IMPORTANT in front of it probably won't help](https://code.claude.com/docs/en/best-practices). Make the file shorter first. And if a rule must never be broken, even once, it needs a <Term id="hooks">hook</Term>, a check that can stop the agent (U3.4).
 
 </Step>
 

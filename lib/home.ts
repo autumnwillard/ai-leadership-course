@@ -31,7 +31,7 @@ import { sumTime, type Time } from "./time";
 export type HomeLesson = {
   key: string;
   href: string;
-  /** "U2.3" */
+  /** "U2.5" */
   code: string;
   title: string;
   summary: string;
@@ -58,7 +58,7 @@ export type BrainLesson = {
   state: "done" | "started" | "new";
   /** False while the lesson is only planned: there is nothing to open yet. */
   written: boolean;
-  /** Off the core path ("Go deeper"). */
+  /** Off the core path ("Optional"). */
   deeper: boolean;
 };
 

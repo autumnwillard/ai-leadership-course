@@ -1,4 +1,4 @@
-/** "The forgetful new hire" (U1.3). Put five notes somewhere, then see three sessions play out. */
+/** "The forgetful new hire" (U1.5). Put five notes somewhere, then see three sessions play out. */
 export type Place = "prompt" | "claude" | "skill";
 export type NoteId = "point" | "names" | "dates" | "raj" | "steps";
 export type Places = Record<NoteId, Place>;

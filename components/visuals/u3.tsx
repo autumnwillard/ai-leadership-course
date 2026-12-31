@@ -98,7 +98,7 @@ function Lane({ who, tone, row, end }: { who: string; tone: Tone; row: Block[]; 
   );
 }
 
-/** U3.2: agents' time overlaps, the reader's doesn't. */
+/** U3.3: agents' time overlaps, the reader's doesn't. */
 export function YourTimeDoesnt() {
   return (
     <HoloFigure title="Two agents can write at once, but you read one article at a time" caption="Time runs from left to right. “Join” is when you combine the two articles and check that they agree. “Free” is the time you save. The lengths are made up to show the pattern, so compare them with your own times from the lab.">
@@ -121,7 +121,7 @@ export function YourTimeDoesnt() {
   );
 }
 
-/* ---------------------------------------------------------------- U3.3 */
+/* ---------------------------------------------------------------- U3.4 */
 
 type Part = { when?: string; title: string; text: string; icon: HoloIconName; tone: Tone };
 const NEEDS: { ask: string; hint: string; parts: Part[] }[] = [
@@ -139,7 +139,7 @@ const NEEDS: { ask: string; hint: string; parts: Part[] }[] = [
   { ask: "It has to read a lot to find one answer", hint: "And all that reading would fill up your session", parts: [{ title: "Subagent", text: "Does the reading separately and brings back the answer.", icon: "agent", tone: "cyan" }] },
 ];
 
-/** U3.3: the U1.3 flowchart, with the three parts it left out. */
+/** U3.4: the U1.5 flowchart, with the three parts it left out. */
 export function WhichPart() {
   return (
     <HoloFigure title="What's going wrong, and what to use" caption="If none of these is happening, you don't need to add anything. Everything you add is one more thing to look after.">
@@ -179,7 +179,7 @@ const MOMENTS: { when: string; what: string; icon: HoloIconName; tone: Tone }[] 
   { when: "The agent says it's done", what: "Run the tests, and send it back to work if any fail.", icon: "flag", tone: "azure" },
 ];
 
-/** U3.3: where on the path of a session a hook can sit. */
+/** U3.4: where on the path of a session a hook can sit. */
 export function HookMoments() {
   return (
     <HoloFigure title="Four moments when a hook can run">
@@ -198,9 +198,9 @@ export function HookMoments() {
   );
 }
 
-/* ---------------------------------------------------------------- U3.4 */
+/* ---------------------------------------------------------------- U3.2 */
 
-/** U3.4: the contract is a dashed line the agent can slip over; the command's limits are a wall. */
+/** U3.2: the contract is a dashed line the agent can slip over; the command's limits are a wall. */
 export function WordsAndWalls() {
   return (
     <HoloFigure title="The contract asks, and the command blocks" caption="The agent makes a mistake and goes past what the contract asked for. The command still doesn't let it change the pricing page.">
@@ -263,7 +263,7 @@ function Cells({ at, tone, mark, on }: { at: number[]; tone: Tone; mark: string;
   );
 }
 
-/** U3.4: which of a night's 40 items you actually open, and in what order. */
+/** U3.2: which of a night's 40 items you actually open, and in what order. */
 export function NightAudit() {
   return (
     <HoloSteps

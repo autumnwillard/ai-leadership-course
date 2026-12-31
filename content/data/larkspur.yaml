@@ -8,7 +8,7 @@ customers:
   seats: 12000
   largest: Brightpath Clinics # 12 locations, Exchange 2016, renews January 15, 2027
 
-# Dollars per seat, per month (U1.6). Yearly billing is 20% less on every plan.
+# Dollars per seat, per month (U1.4). Yearly billing is 20% less on every plan.
 plans:
   Starter: { price: 8, seats: 5 } # email reminders and Google Calendar only
   Team: { price: 12, seats: 50 } # what most customers have
@@ -17,7 +17,7 @@ plans:
 # New customers who sign up on their own each month, and those who give up during setup (U2.2, P1.4)
 self_serve_a_month: { sign_ups: 40, give_up_in_setup: 15 }
 
-# The named accounts in labs/u2-4-mcp-in-practice/team-drive/customers/accounts.csv
+# The named accounts in labs/u2-3-mcp-in-practice/team-drive/customers/accounts.csv
 named_accounts: { count: 11, dollars_a_year: 196200 }
 
 # What the AI help assistant would cost if every customer had it, in dollars a month (P5.5)
@@ -49,7 +49,7 @@ old_books: { a_month: 60, spreadsheets: 42, paper_diaries: 18, dollars_each_by_h
 team_ai_bill: { october: 4000, november: 8000, finished_october: 44, finished_november: 74 }
 
 outlook_bug:
-  lost: 1 in 50 # bookings that never reach Outlook (U0.4)
+  lost: 1 in 50 # bookings that never reach Outlook (U0.2)
 
 # P3.5's clinic. Esme is on the front desk, and the day screen shows 22 people on a packed day.
 fernhill_physio: { receptionist: Esme, physios: [Bea, Carl, Ivy], packed_day: 22 }
@@ -75,10 +75,10 @@ people:
 
 dates:
   2026-11-02: BrightSend starts sending the reminder texts (U3.7)
-  2026-11-04: The Outlook fix is live for Exchange Online customers (U1.3, U1.4)
-  2026-11-12: Planning meeting for the first quarter (U2.1 to U2.3)
-  2026-12-01: Reminders go out 48 hours ahead by default, up from 24 (U3.2, U3.8)
-  2026-12-09: Target for the Exchange 2016 fix, never promised to customers (U1.4)
-  2027-01-01: Team goes up to $14 a seat for new customers; existing ones keep $12 until they renew on or after February 1 (U1.6)
+  2026-11-04: The Outlook fix is live for Exchange Online customers (U1.5, U1.6)
+  2026-11-12: Planning meeting for the first quarter (U2.1, U2.2, U2.5)
+  2026-12-01: Reminders go out 48 hours ahead by default, up from 24 (U3.3, U3.8)
+  2026-12-09: Target for the Exchange 2016 fix, never promised to customers (U1.6)
+  2027-01-01: Team goes up to $14 a seat for new customers; existing ones keep $12 until they renew on or after February 1 (U1.4)
   2027-03-04: Outlook connections made before 2026 stop working (U2.9)
   2027-03-31: Support for Exchange 2016 ends (U3.5)

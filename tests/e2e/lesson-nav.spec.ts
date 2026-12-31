@@ -5,7 +5,7 @@ import { WRITTEN } from "./course";
 
 // Moving through and between lessons (DESIGN.md §5.6): the whole lesson is on the page, scrolling
 // moves the current step and saves it, nothing has to be answered, "Mark complete" is always there
-// and can be undone, and Next goes straight to the next lesson on the core path.
+// and can be undone, and Next goes straight to the next lesson.
 
 const SHOTS = process.env.SHOT_DIR;
 const NAV = { timeout: 60_000 };
@@ -105,10 +105,10 @@ test("Mark complete works from the top, can be undone, and Next goes on", async 
   await expect.poll(async () => (await progress())?.status).toBe("started");
 
   await page.getByRole("link", { name: "Next lesson" }).click();
-  await expect(page).toHaveURL(/\/04-mcp-in-practice$/, NAV);
+  await expect(page).toHaveURL(/\/06-make-a-skill-good$/, NAV);
   const between = page.getByRole("navigation", { name: "Previous and next" });
-  await between.getByRole("link", { name: /^Previous U2\.2/ }).click();
-  await expect(page).toHaveURL(/\/02-data-analysis$/, NAV);
+  await between.getByRole("link", { name: /^Previous U2\.5/ }).click();
+  await expect(page).toHaveURL(/\/03-writing$/, NAV);
 });
 
 test("Next skips lessons that aren't written, and a module's last core lesson offers its quiz", async ({ page }) => {

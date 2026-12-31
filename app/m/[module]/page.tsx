@@ -178,7 +178,7 @@ async function ModuleHeader({ m }: { m: ModuleMeta }) {
               </li>
               {deeper.length > 0 && (
                 <li>
-                  <span className="num">{deeper.length}</span> to go deeper, another{" "}
+                  <span className="num">{deeper.length}</span> optional, another{" "}
                   <TotalTime time={sumTime(deeper.map(lessonTime))} />
                 </li>
               )}
@@ -220,10 +220,27 @@ const NOW_WORD: Record<Status, string> = {
   completed: "Done",
 };
 
+/** The core lessons, then the optional ones under their own heading. */
 function LessonRows({ m, rows }: { m: ModuleMeta; rows: Row[] }) {
+  return (
+    <>
+      <LessonList m={m} rows={rows} deeper={false} />
+      {m.lessons.some((l) => l.deeper) && (
+        <>
+          <h3 className="mod-opt">Optional lessons</h3>
+          <p className="mod-opt-s">Take the ones you want, now or later, or skip them. You can finish the module without them.</p>
+          <LessonList m={m} rows={rows} deeper />
+        </>
+      )}
+    </>
+  );
+}
+
+function LessonList({ m, rows, deeper }: { m: ModuleMeta; rows: Row[]; deeper: boolean }) {
   return (
     <ol className="mod-rows">
       {m.lessons.map((l, i) => {
+        if (l.deeper !== deeper) return null;
         const r = rows[i];
         const written = isLessonWritten(m.id, l.slug);
         return (
@@ -258,7 +275,6 @@ function LessonRows({ m, rows }: { m: ModuleMeta; rows: Row[] }) {
                 {!written && (
                   <span className="chip mod-unwritten">Coming later</span>
                 )}
-                {l.deeper && <DeeperTag />}
                 {written && l.lab && <LabTag where={l.lab.where} />}
                 {written && (
                   <span className="mod-min">

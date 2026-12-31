@@ -90,8 +90,9 @@ for (const width of [1280, 390]) {
     for (let i = 0; i < 5; i++) await steps.getByRole("button", { name: "Next step" }).press("Enter");
     await expect(steps).toContainText("6/6 It comes back to you");
 
-    // The route map says how much of each part is written.
-    await expect(page.getByRole("img", { name: /^A route map\. Use: \d+ of \d+ ready\./ })).toBeVisible();
+    if (SHOTS) await page.getByRole("figure", { name: /^Everyone takes/ }).screenshot({ path: `${SHOTS}/route-${width}.png` });
+    // The route map says how many lessons each part has.
+    await expect(page.getByRole("img", { name: /^A route map\. Use: \d+ (lessons|of \d+ ready)\./ })).toBeVisible();
 
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     await page.waitForTimeout(600); // fades

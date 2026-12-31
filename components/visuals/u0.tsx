@@ -142,20 +142,20 @@ export function SameContract() {
 /* --- U0.1: the route through the course. Counts come from the content folder, so they stay true as lessons are added. */
 
 const STOPS: { id: string; name: string; icon: HoloIconName; x: number; y: number; end?: boolean; text: string }[] = [
-  { id: "use", name: "Use", icon: "tools", x: 62, y: 374, text: "Give an agent real work from your job, and check what it gives you back." },
-  { id: "judge", name: "Judge", icon: "eye", x: 190, y: 308, text: "Work out whether an AI idea, tool or price is any good." },
-  { id: "lead", name: "Lead", icon: "people", x: 80, y: 222, text: "Help your team start using AI, including the people who aren't keen." },
-  { id: "engineering", name: "Engineering", icon: "code", x: 52, y: 130, text: "Pick this track if your team writes the code." },
-  { id: "product", name: "Product", icon: "chart", x: 290, y: 170, end: true, text: "Pick this one if you decide what gets built." },
-  { id: "capstone", name: "Capstones", icon: "flag", x: 140, y: 58, text: "Two bigger projects that use everything you've learned." },
+  { id: "use", name: "Use", icon: "tools", x: 62, y: 50, text: "Give an agent real work from your job, and check what it gives you back." },
+  { id: "judge", name: "Judge", icon: "eye", x: 190, y: 118, text: "Work out whether an AI idea, tool or price is any good." },
+  { id: "lead", name: "Lead", icon: "people", x: 80, y: 196, text: "Help your team start using AI, including the people who aren't keen." },
+  { id: "engineering", name: "Engineering", icon: "code", x: 45, y: 280, text: "Pick this track if your team writes the code." },
+  { id: "product", name: "Product", icon: "chart", x: 290, y: 300, end: true, text: "Pick this one if you decide what gets built." },
+  { id: "capstone", name: "Capstones", icon: "flag", x: 170, y: 376, text: "Two bigger projects that use everything you've learned." },
 ];
 const ROADS = [
-  "M62 374C160 378 250 356 190 308",
-  "M190 308C110 312 35 275 80 222",
-  "M80 222C30 215 15 165 52 130",
-  "M80 222C200 240 330 230 290 170",
-  "M52 130C-20 100 20 45 140 58",
-  "M290 170C365 130 330 50 140 58",
+  "M62 50C70 100 120 118 190 118",
+  "M190 118C270 125 230 196 80 196",
+  "M80 196C10 205 0 265 45 280",
+  "M80 196C240 196 385 230 290 300",
+  "M45 280C40 340 90 376 170 376",
+  "M290 300C300 350 250 376 170 376",
 ];
 
 export async function CourseRoute() {
@@ -165,15 +165,16 @@ export async function CourseRoute() {
     const lessons = block.modules.flatMap((m) => course.moduleMap[m].lessons.map((l) => isLessonWritten(m, l.slug)));
     const ready = lessons.filter(Boolean).length;
     const tone: Tone = ready === lessons.length ? "teal" : ready ? "cyan" : "azure";
-    return { ...s, ready, tone, status: ready ? `${ready} of ${lessons.length} ready` : "Being written" };
+    return { ...s, ready, tone, status: ready === lessons.length ? `${ready} lessons` : ready ? `${ready} of ${lessons.length} ready` : "Being written" };
   });
+  const allReady = stops.every((s) => s.tone === "teal");
   return (
-    <HoloFigure title="Everyone takes the same road, then picks a track" caption="The counts are lessons you can open today. The rest are still being written.">
+    <HoloFigure title="Everyone takes the same road, then picks a track" caption={allReady ? undefined : "The counts are lessons you can open today. The rest are still being written."}>
       <div className="hz-u0-route">
         <svg viewBox="0 -20 340 416" role="img" aria-label={`A route map. ${stops.map((s) => `${s.name}: ${s.status}`).join(". ")}.`}>
           <g className="hz-u0-floor">
-            {[394, 355, 320, 288, 250, 216, 186, 160, 138, 118].map((y) => <path key={y} d={`M0 ${y}H340`} />)}
-            {[-560, -400, -260, -140, -40, 60, 170, 280, 380, 480, 600, 740, 900].map((x) => <path key={x} d={`M${x} 394L${170 + (x - 170) * 0.2} 118`} />)}
+            {[394, 350, 308, 268, 230, 194, 160, 128, 98, 70, 44].map((y) => <path key={y} d={`M0 ${y}H340`} />)}
+            {[-560, -400, -260, -140, -40, 60, 170, 280, 380, 480, 600, 740, 900].map((x) => <path key={x} d={`M${x} 394L${170 + (x - 170) * 0.2} 44`} />)}
           </g>
           {ROADS.map((d) => (
             <g key={d} data-tone="cyan">
@@ -205,7 +206,7 @@ export async function CourseRoute() {
   );
 }
 
-/* --- U0.4: one booking in 50 goes missing */
+/* --- U0.2: one booking in 50 goes missing */
 
 const LOST = 33;
 const cell = (i: number) => ({ x: (i % 5) * 22, y: Math.floor(i / 5) * 16 });

@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-// "One night, eight receipts" (U3.4): lose, retry and win with the keyboard, on a phone and a desktop, then run axe.
+// "One night, eight receipts" (U3.2): lose, retry and win with the keyboard, on a phone and a desktop, then run axe.
 const SHOTS = process.env.SHOT_DIR;
 test.describe.configure({ timeout: 90_000 });
 

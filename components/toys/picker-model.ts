@@ -1,4 +1,4 @@
-/** "What goes where?" (U3.3). Six situations, six parts, and what each choice leads to. */
+/** "What goes where?" (U3.4). Six situations, six parts, and what each choice leads to. */
 export type PartId = "prompt" | "claude" | "skill" | "hook" | "mcp" | "subagent";
 
 export const PARTS: { id: PartId; name: string; blurb: string }[] = [

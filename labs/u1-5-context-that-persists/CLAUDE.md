@@ -1,4 +1,4 @@
-# Lab U1.3: Stop repeating yourself to an agent
+# Lab U1.5: Stop repeating yourself to an agent
 
 This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
 

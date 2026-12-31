@@ -146,7 +146,7 @@ export type ReviewItem = {
   answer: string;
   rubric: string[];
   objectiveId: string;
-  /** "U1.6 Check an agent's work in ten minutes" */
+  /** "U1.4 Check an agent's work in ten minutes" */
   from: string;
   missed: boolean;
   intervals: Record<Grade, IntervalLabel>;

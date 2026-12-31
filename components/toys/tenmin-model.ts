@@ -1,4 +1,4 @@
-/** "Ten minutes before it goes out" (U1.6). Eight things an agent changed for a school trip, and ten minutes to read them in. */
+/** "Ten minutes before it goes out" (U1.4). Eight things an agent changed for a school trip, and ten minutes to read them in. */
 export const BUDGET = 10;
 
 export type ItemId = "booklet" | "payments" | "badges" | "email" | "poster" | "booking" | "bus" | "seats";

@@ -37,7 +37,7 @@ test("P5.7 uses the same bill, tickets and customers", () => {
 });
 
 test("the plans cost the same in every lab", () => {
-  const plans = csv("labs/u1-6-review-output-fast/baseline/plans.csv").map(([name, price, , seats]) => [name, { price: +price, seats: +seats || seats }]);
+  const plans = csv("labs/u1-4-review-output-fast/baseline/plans.csv").map(([name, price, , seats]) => [name, { price: +price, seats: +seats || seats }]);
   expect(Object.fromEntries(plans)).toEqual(facts.plans);
   const table = read("labs/u2-8-shorten/reference/plans.md").split("\n").filter((l) => l.startsWith("|"));
   const cells = (line: string) => line.split("|").slice(2, 5).map((c) => c.trim());
@@ -46,7 +46,7 @@ test("the plans cost the same in every lab", () => {
 });
 
 test("the named accounts are the ones on the team drive", () => {
-  const rows = csv("labs/u2-4-mcp-in-practice/team-drive/customers/accounts.csv");
+  const rows = csv("labs/u2-3-mcp-in-practice/team-drive/customers/accounts.csv");
   expect({ count: rows.length, dollars_a_year: rows.reduce((sum, r) => sum + +r[2], 0) }).toEqual(facts.named_accounts);
 });
 

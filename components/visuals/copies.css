@@ -1,4 +1,4 @@
-/* U3.2: one web page, two agents, one folder or a copy each. */
+/* U3.3: one web page, two agents, one folder or a copy each. */
 .hz-copies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 0.75rem; margin-top: 1rem; }
 .hz-copies-main { grid-column: 1 / -1; justify-self: center; width: min(100%, 26rem); }
 /* Room for both new lines, so the buttons below stay put. */

@@ -56,7 +56,7 @@ function Page({ has, draft, gone }: { has: AgentId[]; draft?: boolean; gone?: Ag
   );
 }
 
-/** U3.2: the reader has two agents save the same page, first in one folder, then in a worktree each. */
+/** U3.3: the reader has two agents save the same page, first in one folder, then in a worktree each. */
 export function TwoCopies() {
   const [s, setS] = useState<State>(start("shared"));
   const copies = s.mode === "copies";

@@ -28,6 +28,13 @@ lessons:
         for: "Why AI guesses when it doesn't know"
       - fact: hallucination-despite-source
         for: "AI can get a document wrong even when it has it"
+  - slug: 03-meet-larkspur
+    title: "Meet Larkspur, the company in the examples"
+    summary: "Try the made-up company's scheduling app, see the bug that loses bookings, and meet the six people you'll be working with."
+    minutes: 5
+    goals:
+      - text: "Explain what goes wrong for a business when a booking doesn't reach its Outlook calendar."
+        practice: "The company you'll be working for"
   - slug: 01-what-changed-in-the-last-6-months
     deeper: true
     title: "Does your AI plan still hold?"
@@ -76,10 +83,3 @@ lessons:
     goals:
       - text: "Choose which modules to start with, based on your answers to twelve work situations."
         practice: "What your answers are used for"
-  - slug: 03-meet-larkspur
-    title: "Meet Larkspur, the company in the examples"
-    summary: "Try the made-up company's scheduling app, see the bug that loses bookings, and meet the six people you'll be working with."
-    minutes: 5
-    goals:
-      - text: "Explain what goes wrong for a business when a booking doesn't reach its Outlook calendar."
-        practice: "The company you'll be working for"

@@ -1,4 +1,4 @@
-/* "The customer list can only get out when all three are on" (U2.4). HUD tokens only. */
+/* "The customer list can only get out when all three are on" (U2.3). HUD tokens only. */
 .leak-svg { max-width: 29rem; }
 .leak-link .hz-l { stroke-width: 2.25; }
 .leak-link:not([data-off]) { filter: drop-shadow(0 0 3px var(--tg)); }

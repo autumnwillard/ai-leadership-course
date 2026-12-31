@@ -38,7 +38,7 @@ You can, if you write the corrections down as a <Term id="skill">skill</Term>. A
 
 ## Why this job needs a skill
 
-You could keep these instructions in one of three places, and U1.3 went through how to choose. For the digest, it works out like this:
+You could keep these instructions in one of three places, and U1.5 explains how to choose. For the digest, it works out like this:
 
 - **Your message** is the place for something that's only true today, such as "mention that Dana's customer interviews start Monday".
 - **<Term id="claude-md">`CLAUDE.md`</Term>** is a file the agent reads at the start of every session. It suits short rules that apply to nearly everything you do on the project, such as "never name a customer outside the company".
@@ -189,7 +189,7 @@ You don't need a skill for every job. Wait until you've done something twice and
 If other people on your team do the same job, put the skill in the project's `.claude/skills/` folder and share it along with the project's other files. Then everyone's agent can follow the same steps, and somebody can review a change before the whole team gets it.
 
 <Callout title="An agent can still miss a step" kind="note">
-The agent will usually follow a skill, but nothing forces it to. That's why the digest skill includes a script that checks the quotes. If something must never happen, such as posting a customer's name in public, use a hook or a permission rule, which can stop the agent. U3.3 covers those.
+The agent will usually follow a skill, but nothing forces it to. That's why the digest skill includes a script that checks the quotes. If something must never happen, such as posting a customer's name in public, use a hook or a permission rule, which can stop the agent. U3.4 covers those.
 </Callout>
 
 </Step>
@@ -265,7 +265,7 @@ The agent will usually follow a skill, but nothing forces it to. That's why the 
 - Test it in a **new session**, on **new input**. When the result is wrong, correct the skill too.
 </Callout>
 
-You now have a skill that works for the digest. In the next lesson you'll learn how to tell whether a skill is really helping, and how to improve one that isn't.
+You now have a skill that works for the digest. To find out how to tell whether a skill is really helping, and how to improve one that isn't, take U2.6. It's optional.
 
 **Try it this week:** think of something you've done with an agent twice, and turn it into a skill in the same way. Use it the next time the job comes up, and note what you still have to correct.
 

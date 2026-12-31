@@ -1,4 +1,4 @@
-/* "As strong as your evidence" (U2.3): four readers, a four-line proposal, and a dial for each line. HUD tokens only. */
+/* "As strong as your evidence" (U2.5): four readers, a four-line proposal, and a dial for each line. HUD tokens only. */
 .claims-people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
 .claims-people li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-content: start; gap: 0.25rem 0.5rem; padding: 0.625rem; border: 1px solid var(--line); background: var(--void); --t: var(--cyan); --tg: rgb(95 230 255 / 0.35); }
 .claims-people [data-tone="teal"] { --t: var(--teal); --tg: rgb(55 220 192 / 0.45); }

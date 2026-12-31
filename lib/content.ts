@@ -40,7 +40,7 @@ const LessonGoal = z.object({
 
 const LessonMeta = z.object({
   slug: z.string(),
-  /** Off the core path: labelled "Go deeper", and never needed to finish the module (lib/path.ts). */
+  /** Off the core path: labelled "Optional", and never needed to finish the module (lib/path.ts). */
   deeper: z.boolean().default(false),
   title: z.string(),
   summary: z.string(),
@@ -223,7 +223,7 @@ export async function getAllLessons() {
 export type OutlineLesson = {
   /** "<module>/<slug>" */
   key: string;
-  /** "U2.3" */
+  /** "U2.5" */
   code: string;
   href: string;
   module: ModuleMeta;

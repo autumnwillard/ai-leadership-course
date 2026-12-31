@@ -1,6 +1,6 @@
 # Lesson visuals
 
-Read this before adding a figure. The kit is in `components/visuals/`. The model is the flowchart in U1.3 ("Where does this instruction go?").
+Read this before adding a figure. The kit is in `components/visuals/`. The model is the flowchart in U1.5 ("Where does this instruction go?").
 
 ## What earns a place
 

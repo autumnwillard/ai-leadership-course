@@ -48,12 +48,13 @@ async function LessonContent({ params }: { params: Params }) {
   const pos = all.findIndex((x) => x.key === lessonKey(m.id, slug));
   const { time, written, deeper } = all[pos];
   const link = (x?: OutlineLesson): LessonLink | undefined => x && { href: x.href, title: `${x.code} ${x.lesson.title}` };
-  // Previous and next follow the core path (lib/path.ts). The module's deeper lessons are offered beside it.
+  // lib/path.ts decides previous and next. The module's deeper lessons are offered beside them, openly from its last core lesson.
   const near = neighbors(all, all[pos].key);
   const prev = link(near.prev);
   const next = link(near.next);
   const more = near.deeper.map((x) => ({ key: x.key, ...link(x)! }));
   const lastCore = all.findLastIndex((x) => x.module.id === m.id && isCore(x));
+  const atLastCore = pos === lastCore;
   const hasQuiz = lastCore >= 0 && pos >= lastCore && !!(await getQuiz(m.id));
   const quiz = hasQuiz ? { href: `/m/${m.id}/quiz`, title: `Check what you kept from ${m.code}` } : undefined;
 
@@ -124,6 +125,7 @@ async function LessonContent({ params }: { params: Params }) {
             next={next}
             quiz={quiz}
             more={more}
+            atLastCore={atLastCore}
             moduleCode={m.code}
           />
         </Suspense>
@@ -154,6 +156,7 @@ async function LessonWithProgress({
   next,
   quiz,
   more,
+  atLastCore,
   moduleCode,
 }: {
   lessonKeyValue: string;
@@ -167,6 +170,7 @@ async function LessonWithProgress({
   quiz?: LessonLink;
   /** The module's other deeper lessons. */
   more: (LessonLink & { key: string })[];
+  atLastCore: boolean;
   moduleCode: string;
 }) {
   const [progressMap, savedAnswers] = await Promise.all([
@@ -187,7 +191,7 @@ async function LessonWithProgress({
       prev={prev}
       next={next}
       quiz={quiz}
-      deeper={{ code: moduleCode, lessons: more.filter((l) => progressMap[l.key]?.status !== "completed") }}
+      deeper={{ code: moduleCode, atLastCore, lessons: more.filter((l) => progressMap[l.key]?.status !== "completed") }}
       savedAnswers={savedAnswers}
     />
   );
