@@ -25,7 +25,7 @@
 ### U0. Start here (0.6 h)
 1. ⭐ **What AI is, and what this course is for.** The basics with no background assumed: how today's AI works, chat vs. agent, what it's good and bad at, and where the course takes you.
 2. **Does your AI plan still hold?** What changed in the last six months, line by line in a real plan, then a timeline of models, agents, adoption and regulation.
-3. **Find out where to start.** The diagnostic: 12 "what would you do?" scenarios. It recommends modules to skip.
+3. **Find out where to start.** The diagnostic: 12 "what would you do?" scenarios. It recommends up to three modules to start with.
 4. ⭐ **Meet Larkspur, the company in the examples.** Try the made-up company's product, hit its bug and meet the people. Five minutes.
 
 ### U1. Agent craft (2.25 h)

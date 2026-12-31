@@ -174,7 +174,7 @@ test("a check answer is restored after reload, and can be retried", async ({ pag
 test("the module quiz runs end to end, and mastery shows on the module page and dashboard", async ({ page }) => {
   await skipBoot(page);
   await page.goto("/m/u1-agent-craft");
-  await expect(page.getByRole("listitem").filter({ hasText: "u1.brief" })).toContainText("Not started", NAV);
+  await expect(page.locator('[data-objective="u1.brief"]:visible')).toContainText("Not started", NAV);
   await page.getByRole("link", { name: /Module quiz/ }).click();
   await expect(page.getByRole("heading", { name: "Before you start" })).toBeVisible(NAV);
   await expectNoAxeViolations(page);
@@ -187,8 +187,8 @@ test("the module quiz runs end to end, and mastery shows on the module page and 
 
   await page.getByRole("link", { name: "Back to module" }).click();
   await expect(page).toHaveURL(/\/m\/u1-agent-craft$/, NAV);
-  await expect(page.getByRole("listitem").filter({ hasText: "u1.brief" })).toContainText("Proficient", NAV);
-  await expect(page.getByRole("listitem").filter({ hasText: "u1.plan" })).toContainText("Not started");
+  await expect(page.locator('[data-objective="u1.brief"]:visible')).toContainText("Proficient", NAV);
+  await expect(page.locator('[data-objective="u1.plan"]:visible')).toContainText("Not started");
   await expect(page.getByRole("link", { name: /Module quiz/ })).toContainText(`Last · ${N - 1}/${N}`);
   await expectNoAxeViolations(page);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/module-mastery-dark.png`, fullPage: true });

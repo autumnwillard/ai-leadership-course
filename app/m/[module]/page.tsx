@@ -291,14 +291,14 @@ function ObjectiveList({
       {objectives.map((o) => {
         const r = mastery?.[o.id];
         return (
-          <li key={o.id} className="mod-obj">
+          <li key={o.id} className="mod-obj" data-objective={o.id}>
             {mastery ? (
               <RingGauge level={r?.level ?? 0} name={objectiveName(o.id)} />
             ) : (
               <span aria-hidden className="mod-gauge-ph" />
             )}
             <p className="mod-obj-t">
-              <span className="num mod-obj-id">{o.id}</span> {o.text}
+              {o.text}
               {o.deeper && (
                 <span className="mod-due">
                   <DeeperTag />

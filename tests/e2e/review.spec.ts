@@ -113,7 +113,7 @@ test("completing a lesson unlocks its cards; reviewing them by keyboard updates 
 
   // The confident miss cost some mastery: not Proficient any more.
   await page.goto("/m/u1-agent-craft");
-  await expect(page.getByRole("listitem").filter({ hasText: "u1.review" })).toContainText("Familiar", NAV);
+  await expect(page.locator('[data-objective="u1.review"]:visible')).toContainText("Familiar", NAV);
 
   // The dashboard and the header show the lesson's cards as due.
   await page.goto("/");
@@ -159,7 +159,7 @@ test("completing a lesson unlocks its cards; reviewing them by keyboard updates 
   await expect(end).toContainText(`${cards.length} Good or Easy`);
   await expect(end).toContainText(/Next card due in \d+ days?/);
   // Mastery comes from the server after the last grade.
-  await expect(end.getByRole("listitem").filter({ hasText: "u1.review" })).toContainText("Mastered", NAV);
+  await expect(end.locator('[data-objective="u1.review"]:visible')).toContainText("Mastered", NAV);
   await expectNoAxeViolations(page);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/review-end-dark.png`, fullPage: true });
 
@@ -170,7 +170,7 @@ test("completing a lesson unlocks its cards; reviewing them by keyboard updates 
   await expect(reviewReadout(page)).toContainText(/Next card due in \d+ days?/);
   await expect(dueChip(page)).toHaveCount(0);
   await page.goto("/m/u1-agent-craft");
-  await expect(page.getByRole("listitem").filter({ hasText: "u1.review" })).toContainText("Mastered", NAV);
+  await expect(page.locator('[data-objective="u1.review"]:visible')).toContainText("Mastered", NAV);
 
   // Every grade went to the review log and the attempt log.
   const db = createClient({ url: "file:data/test.db", timeout: 5000 });

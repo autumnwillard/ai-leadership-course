@@ -134,7 +134,6 @@
 .mod-obj .gauge svg { max-width: 4.5rem; }
 .mod-gauge-ph { display: block; width: 4.5rem; aspect-ratio: 1; margin: 0 auto; border-radius: 50%; border: 1px solid var(--line-2); }
 .mod-obj-t { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--fg); }
-.mod-obj-id { display: block; margin-bottom: 0.125rem; font-size: 0.8125rem; color: var(--dim); }
 .mod-due { margin-top: 0.5rem; display: flex; width: fit-content; }
 
 .mod-artifact p { margin: 0; font-size: 0.9375rem; line-height: 1.55; color: var(--fg); }
