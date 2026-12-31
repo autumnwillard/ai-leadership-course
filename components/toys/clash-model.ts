@@ -1,5 +1,5 @@
 /**
- * "Get the same result every time" (U2.10). A vet clinic's rules are in three files, and three pairs clash.
+ * "Get the same result every time" (U2.9). A vet clinic's rules are in three files, and three pairs clash.
  * Every result is worked out from what the files say now, so a fix can also break a different job.
  */
 export type RuleId = "limit" | "phone" | "terms" | "page" | "signs" | "time" | "plain" | "name" | "me";

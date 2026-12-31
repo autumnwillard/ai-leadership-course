@@ -269,7 +269,7 @@ terms:
       For a team, a committed CLAUDE.md is a shared asset that makes everyone's agent start from the same playbook.
       It is context, not enforcement: the model usually follows it, but anything that must always happen belongs in a hook or permission rule.
     related: [agents-md, context-window, hooks, skill]
-    lessons: [u1-agent-craft/03-context-that-persists, l1-leading-adoption/04-ship-the-shared-asset, u2-your-work-with-agents/05-package-it, u2-your-work-with-agents/08-shorten-claude-md, u2-your-work-with-agents/09-share-claude-md, u2-your-work-with-agents/10-conflicting-rules]
+    lessons: [u1-agent-craft/03-context-that-persists, l1-leading-adoption/04-ship-the-shared-asset, u2-your-work-with-agents/05-package-it, u2-your-work-with-agents/08-shorten-claude-md, u2-your-work-with-agents/09-share-claude-md]
 
   - id: agents-md
     term: AGENTS.md

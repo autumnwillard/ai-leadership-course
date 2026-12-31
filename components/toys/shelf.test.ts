@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { agreed, CHANGES, decided, fileNow, JOBS, PLACES, reads, RULES, sorted, START, weekLater, work, wrongIn, type Choice, type Decisions, type PlaceId, type Shelves } from "./shelf-model";
+import { JOBS, PLACES, reads, RULES, sorted, START, work, wrongIn, type PlaceId, type Shelves } from "./shelf-model";
 
 const places = PLACES.map((p) => p.id);
 const every: Shelves[] = RULES.reduce<Partial<Shelves>[]>((all, r) => all.flatMap((s) => places.map((p) => ({ ...s, [r.id]: p }))), [{}]) as Shelves[];
@@ -27,32 +27,5 @@ describe("rules in files", () => {
   });
   test("every wrong place for a rule is seen in somebody's work", () => {
     for (const r of RULES) for (const p of places) if (p !== RIGHT[r.id]) expect(JOBS.some((j) => wrongIn({ ...RIGHT, [r.id]: p as PlaceId }, j)), `${r.id} in ${p}`).toBe(true);
-  });
-});
-
-describe("changes to the shared file", () => {
-  const choices: Choice[] = ["asked", "reworded", "no"];
-  const all = CHANGES.reduce<Decisions[]>((ds, c) => ds.flatMap((d) => choices.flatMap((choice) => [{}, { shown: true as const }].map((s) => ({ ...d, [c.id]: { choice, ...s } })))), [{}]);
-  test("wins only with the right line each time, shown to the team before it goes in", () => {
-    const wins = all.filter(agreed);
-    expect(new Set(wins.map((d) => CHANGES.map((c) => d[c.id].choice).join()))).toEqual(new Set(["asked,reworded,reworded,no"]));
-    for (const d of wins) for (const c of CHANGES.slice(0, 3)) expect(d[c.id].shown).toBe(true);
-    expect(wins).toHaveLength(2); // keeping a line needs no showing
-  });
-  test("doing the same thing every time loses", () => {
-    for (const choice of choices) expect(agreed(Object.fromEntries(CHANGES.map((c) => [c.id, { choice, shown: true as const }])))).toBe(false);
-  });
-  test("skipping the team is what the result talks about", () => {
-    const d: Decisions = { allergies: { choice: "asked" } };
-    expect(weekLater(d)[0]).toMatchObject({ ok: false, surprise: expect.stringContaining("Kofi") });
-    expect(decided(d)).toBe(false);
-  });
-  test("the file shows what goes in and what comes out", () => {
-    expect(fileNow({}).every((l) => !l.is)).toBe(true);
-    expect(fileNow({ handful: { choice: "asked" }, length: { choice: "reworded" } })).toEqual([
-      { text: CHANGES[3].line, is: "gone" },
-      { text: expect.stringContaining("cooks"), is: undefined },
-      { text: "Keep welcome emails under 100 words.", is: "new" },
-    ]);
   });
 });

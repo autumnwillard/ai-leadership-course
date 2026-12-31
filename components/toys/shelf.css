@@ -1,4 +1,4 @@
-/* The two toys in U2.9: rules on shelves, and changes to a shared file. HUD tokens only. */
+/* "Put each rule where the right agents read it" (U2.9): rules on shelves. HUD tokens only. */
 .shelf-how { margin: 0 0 0.625rem; }
 .shelf-case { display: grid; gap: 0.625rem; }
 .shelf-case > li { --t: var(--azure); --tg: rgb(90 162 255 / 0.35); display: grid; min-width: 0; border: 1px solid var(--line); border-bottom: 3px solid var(--t); background: var(--void); box-shadow: 0 8px 16px -12px var(--t); }
@@ -38,51 +38,11 @@
 .shelf-end { --t: var(--amber); --tg: rgb(255 182 72 / 0.4); display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0.75rem; margin-top: 0.875rem; padding: 0.75rem; border: 1px solid var(--t); }
 .shelf-end[data-tone="teal"] { --t: var(--teal); --tg: rgb(55 220 192 / 0.45); }
 .shelf-end svg.hz-i { width: 2.25rem; height: 2.25rem; }
-.shelf-end > p > b, .shelf-end h5 { font-weight: 700; color: var(--t); }
-.shelf-end li { margin-top: 0.5rem; }
-.shelf-end li b { color: var(--teal); }
-.shelf-end li[data-bad] b { color: var(--amber); }
-.shelf-end ol + p { margin-top: 0.625rem; color: var(--dim); }
+.shelf-end > p > b { font-weight: 700; color: var(--t); }
 
-.shelf-two { display: grid; gap: 1rem; }
-.shelf-change { min-width: 0; }
-.shelf-change h4 { margin-top: 0.75rem; }
-.shelf-change h4:focus { outline: none; }
-.shelf-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.375rem; }
-.shelf-tabs button, .shelf-ask button { min-height: 2.75rem; padding: 0.375rem 0.75rem; border: 1px solid var(--edge); color: var(--ink); cursor: pointer; }
-.shelf-tabs button { font-family: var(--font-mono); font-weight: 700; }
-.shelf-tabs button:hover, .shelf-ask button:hover { background: var(--sel-fill); }
-.shelf-tabs [aria-pressed="true"], .shelf-tabs [aria-pressed="true"]:hover { border-color: var(--cyan); background: var(--cyan); color: var(--on-cyan); }
-.shelf-diff { display: grid; grid-template-columns: 1rem minmax(0, 1fr); gap: 0.5rem; margin-top: 0.5rem; padding: 0.625rem 0.75rem; border-left: 3px solid var(--teal); background: var(--void); }
-.shelf-diff i { font-family: var(--font-mono); font-style: normal; font-weight: 700; color: var(--teal); }
-.shelf-diff[data-kind="Delete"] { border-color: var(--red); }
-.shelf-diff[data-kind="Delete"] i { color: var(--red); }
-.shelf-ask { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
-.shelf-ask:empty { display: none; }
-.shelf-ask button { flex: 1 1 auto; border-color: var(--cyan); color: var(--cyan); }
-.shelf-talk { display: grid; gap: 0.5rem; }
-.shelf-talk p { margin-top: 0.5rem; padding: 0.5rem 0.875rem; border: 1px solid var(--line); border-radius: 0 0.875rem 0.875rem; background: var(--plate); animation: shelf-in var(--dur-slow) var(--ease-hud); }
-.shelf-talk p + p { margin-top: 0; }
-.shelf-talk b { display: block; font-size: 0.875rem; color: var(--violet); }
-.shelf-pick { display: grid; gap: 0.375rem; margin-top: 0.875rem; }
-.shelf-pick legend { margin-bottom: 0.375rem; font-weight: 700; }
-.shelf-pick label { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: 0.625rem; align-items: center; min-height: 2.75rem; padding: 0.375rem 0.75rem; border: 1px solid var(--edge); line-height: 1.35; cursor: pointer; }
-.shelf-pick label:hover { background: var(--sel-fill); }
-.shelf-pick label:has(input:checked) { border-color: var(--cyan); background: var(--sel-fill); box-shadow: inset 0 0 0 1px var(--cyan); }
-.shelf-pick input { width: 1.125rem; height: 1.125rem; accent-color: var(--cyan); }
-.shelf-file { --t: var(--cyan); --tg: rgb(95 230 255 / 0.4); align-self: start; min-width: 0; padding: 0.875rem 1rem 1rem; border: 1px solid var(--cyan); background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 100%, var(--void); box-shadow: inset 0 0 22px -10px var(--cyan); }
-.shelf-file h4 { display: flex; align-items: center; gap: 0.5rem; }
-.shelf-file svg.hz-i { width: 1.75rem; height: 1.75rem; }
-.shelf-file li { margin-top: 0.5rem; padding-left: 0.75rem; border-left: 3px solid var(--line); line-height: 1.35; }
-.shelf-file li b { display: block; font-size: 0.875rem; color: var(--teal); }
-.shelf-file [data-is="new"] { border-color: var(--teal); animation: shelf-in var(--dur-slow) var(--ease-hud); }
-.shelf-file [data-is="gone"] { border-color: var(--red); color: var(--dim); }
-.shelf-file [data-is="gone"] b { color: var(--red); }
-.toy .shelf-two ~ .toy-row .btn, .toy .shelf-case ~ .toy-row .btn { min-height: 2.75rem; }
-.shelf-left { margin: 0; }
+.toy .shelf-case ~ .toy-row .btn { min-height: 2.75rem; }
 
 @media (min-width: 40rem) {
   .shelf-case > li { grid-template-columns: 15rem minmax(0, 1fr); }
   .shelf-jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .shelf-two { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
 }

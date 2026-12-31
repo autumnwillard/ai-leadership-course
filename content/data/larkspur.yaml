@@ -73,5 +73,5 @@ dates:
   2026-12-01: Reminders go out 48 hours ahead by default, up from 24 (U3.2, U3.8)
   2026-12-09: Target for the Exchange 2016 fix, never promised to customers (U1.4)
   2027-01-01: Team goes up to $14 a seat for new customers; existing ones keep $12 until they renew on or after February 1 (U1.6)
-  2027-03-04: Outlook connections made before 2026 stop working (U2.10)
+  2027-03-04: Outlook connections made before 2026 stop working (U2.9)
   2027-03-31: Support for Exchange 2016 ends (U3.5)
