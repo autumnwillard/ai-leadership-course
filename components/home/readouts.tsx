@@ -5,6 +5,7 @@ import { buttonClass } from "@/components/ui/button";
 import { ChargeLink } from "@/components/ui/charge-link";
 import { Icon } from "@/components/ui/icon";
 import { LabTag } from "@/components/course/lab-tag";
+import { LessonTime, TotalTime } from "@/components/course/lesson-time";
 
 /**
  * The readout panel's content for each menu command (DESIGN.md §5.2). Server-rendered; the
@@ -33,19 +34,20 @@ function DiagnosticLine({ d }: { d: HomeModel["diagnostic"] }) {
   return (
     <div className="read-diag">
       <h3 className="read-sub">Diagnostic</h3>
-      <p>
-        {d.startHere ? (
-          <>
-            Start here:{" "}
-            <Link href={d.startHere.href}>
-              {d.startHere.code} {d.startHere.title}
-            </Link>
-          </>
-        ) : (
-          "No clear starting point: take the modules in order."
-        )}
-      </p>
-      <p>Suggested skips: {d.skips.length ? <span className="num">{d.skips.join(", ")}</span> : "none"}</p>
+      {d.suggestions.length ? (
+        <ol>
+          {d.suggestions.map((s) => (
+            <li key={s.code}>
+              <Link href={s.href}>
+                {s.code} {s.title}
+                {s.quiz && ": take the quiz first"}
+              </Link>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p>Nothing stood out: take the lessons in order.</p>
+      )}
       <p>
         <span className="num">
           {d.correct}/{d.total}
@@ -122,7 +124,13 @@ function Continue({ m }: { m: HomeModel }) {
             </>
           )}
         </span>
-        <span className="num">{n.started ? `~${n.minutesLeft} min left` : `~${n.minutes} min`}</span>
+        <span className="num">{n.started ? (
+            <>
+              ~<TotalTime time={n.left} /> left
+            </>
+          ) : (
+            <LessonTime time={n.time} />
+          )}</span>
       </div>
       {n.lab && (
         <div className="read-row read-lab">
@@ -145,16 +153,14 @@ export function readouts(m: HomeModel): Record<string, ReactNode> {
       <>
         <H>Missions</H>
         <p className="read-big">
-          <span className="num">{m.done}</span> of <span className="num">{m.total}</span> lessons
+          <TotalTime time={m.time} long /> in all
         </p>
         <ul className="read-list" aria-label="Lessons done per block">
           {m.blocks.map((b) => (
             <li key={b.id}>
               <span>{b.title}</span>
-              <span className="num">
-                {b.done}/{b.total}
-              </span>
-              <span className="read-w">{b.done === 0 ? "not started" : b.done === b.total ? "done" : "in progress"}</span>
+              <span className="num">{b.total > 0 && `${b.done}/${b.total}`}</span>
+              <span className="read-w">{b.total === 0 ? "coming later" : b.done === 0 ? "not started" : b.done === b.total ? "done" : "in progress"}</span>
             </li>
           ))}
         </ul>
@@ -174,7 +180,7 @@ export function readouts(m: HomeModel): Record<string, ReactNode> {
             <p>{labNext.summary}</p>
             <div className="read-row">
               {labNext.lab && <LabTag where={labNext.lab.where} />}
-              <span className="num">~{labNext.lab?.minutes ?? labNext.minutes} min</span>
+              <span className="num">{labNext.time.lab} min</span>
             </div>
           </>
         ) : (

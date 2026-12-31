@@ -3,9 +3,9 @@ import { cache } from "react";
 import { and, asc, desc, eq, inArray, isNotNull, sql } from "drizzle-orm";
 import { connection } from "next/server";
 import { db, dbReady, schema } from "./db";
-import { getAllLabs, getCourse, getDiagnostic } from "./content";
+import { getAllLabs, getCourse, getDiagnostic, getDiagnosticModules } from "./content";
 import { computeMastery, labEvidence, type Evidence, type MasteryResult } from "./mastery";
-import { recommendModules, startHere, type DiagnosticAnswer, type ModuleReading } from "./diagnostic";
+import { suggestModules, type DiagnosticAnswer, type Suggestion } from "./diagnostic";
 
 /** Progress reads are per-request: opt out of prerendering, then make sure the DB is migrated. */
 async function ready() {
@@ -169,20 +169,19 @@ export type DiagnosticResult = {
   at: Date;
   correct: number;
   total: number;
-  readings: ModuleReading[];
-  /** The module to begin with, if any. */
-  startHere?: string;
+  /** Three modules at most, in course order. */
+  suggestions: Suggestion[];
 };
 
 /**
- * The recommendation from the latest complete diagnostic run, or undefined if there is none.
+ * The suggestions from the latest complete diagnostic run, or undefined if there is none.
  * Stored as the attempt log itself (source "diagnostic") and recomputed on read, like mastery,
  * so a content change to `informs` applies to past runs. Cached per request: the course map
  * asks once per module.
  */
 export const getDiagnosticResult = cache(async (): Promise<DiagnosticResult | undefined> => {
   await ready();
-  const [diagnostic, course] = await Promise.all([getDiagnostic(), getCourse()]);
+  const [diagnostic, modules] = await Promise.all([getDiagnostic(), getDiagnosticModules()]);
   if (!diagnostic) return undefined;
   const ids = diagnostic.questions.map((q) => q.id);
   const rows = await db
@@ -205,14 +204,11 @@ export const getDiagnosticResult = cache(async (): Promise<DiagnosticResult | un
     .sort((a, b) => b.at.getTime() - a.at.getTime())[0];
   if (!latest) return undefined;
 
-  const order = course.blocks.flatMap((b) => b.modules);
-  const readings = recommendModules(diagnostic.questions, latest.answers, order);
   return {
     at: latest.at,
     correct: Object.values(latest.answers).filter((a) => a.correct).length,
     total: ids.length,
-    readings,
-    startHere: startHere(readings),
+    suggestions: suggestModules(diagnostic.questions, latest.answers, modules),
   };
 });
 

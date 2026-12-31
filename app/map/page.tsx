@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { getCourse } from "@/lib/content";
+import { getCourse, getOutline } from "@/lib/content";
 import { getDiagnosticResult, getLessonProgressMap } from "@/lib/progress";
 import { TickRail } from "@/components/ui/panel";
 import { buildMapModel } from "@/components/map/model";
@@ -29,17 +29,17 @@ export default function MapPage() {
 }
 
 async function Missions() {
-  const [course, progress, diagnostic] = await Promise.all([getCourse(), getLessonProgressMap(), getDiagnosticResult()]);
-  const model = buildMapModel(course, progress, diagnostic);
+  const [course, outline, progress, diagnostic] = await Promise.all([getCourse(), getOutline(), getLessonProgressMap(), getDiagnosticResult()]);
+  const model = buildMapModel(course, outline, progress, diagnostic);
   return (
     <>
       <p className="m-count">
         <span className="num">{model.done}</span> of <span className="num">{model.total}</span> lessons done
       </p>
-      <TickRail lit={model.total ? model.done / model.total : 0} className="m-rail" />
+      <TickRail lit={model.done / model.total} className="m-rail" />
       <PickUp model={model} />
       <BlockNav blocks={model.blocks} />
-      <Legend unwritten={model.total - model.written} />
+      <Legend planned={model.planned} />
       <MissionIndex model={model} />
     </>
   );

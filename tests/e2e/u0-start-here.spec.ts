@@ -53,7 +53,7 @@ test("U0.2 timeline: sourced events, keyboard lane filter, checks, axe", async (
   await page.clock.setFixedTime(new Date("2026-11-05T12:00:00"));
   const res = await page.goto(TIMELINE);
   expect(res?.status()).toBe(200);
-  await expect(page.getByText("Not written yet")).toHaveCount(0);
+  await expect(page.getByText("Coming later")).toHaveCount(0);
   await expectSteps(page);
 
   const timeline = page.getByRole("region", { name: "May to December 2026" });
@@ -183,12 +183,18 @@ test("U0.3 diagnostic: keyboard, recommendations, no mastery, badges on map and 
 
   await expect(page.getByRole("heading", { name: "Results" })).toBeFocused();
   await expect(page.getByText(`${N - 1} of ${N}`)).toBeVisible();
-  const startWith = page.locator("div", { has: page.getByRole("heading", { name: /^Start with these/ }) }).last();
-  await expect(startWith.getByRole("link", { name: /U1 Agent craft/ })).toBeVisible();
-  await expect(startWith).toContainText("Missed while sure");
-  const skips = page.locator("div", { has: page.getByRole("heading", { name: /^Suggested skips/ }) }).last();
-  await expect(skips.getByRole("link", { name: /J1 Concepts that drive decisions/ })).toBeVisible();
-  await expect(page.getByRole("link", { name: /U1 Agent craft/ }).first()).toBeVisible();
+  // Four modules had a confident miss; three are suggested, in course order, each with a reason and a way in.
+  const list = page.locator("div", { has: page.getByRole("heading", { name: "Where to start" }) }).last();
+  const items = list.getByRole("listitem");
+  await expect(items).toHaveCount(3);
+  for (const [i, m] of ["U1", "U2", "P2"].entries()) {
+    await expect(items.nth(i)).toContainText(m);
+    await expect(items.nth(i)).toContainText("You were sure about an answer here");
+  }
+  await items.nth(0).getByRole("link", { name: "Open U1" }).focus();
+  await page.keyboard.press("Shift+Tab");
+  await expect(items.nth(0).getByRole("link", { name: "U1 Agent craft" })).toBeFocused();
+  await expect(list.getByText(/skip/i)).toHaveCount(0);
   await expectNoAxeViolations(page);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/u0-diagnostic-results-dark.png`, fullPage: true });
 
@@ -203,10 +209,9 @@ test("U0.3 diagnostic: keyboard, recommendations, no mastery, badges on map and 
   await page.goto("/map");
   const u1 = page.locator("article", { has: page.getByRole("link", { name: /U1\s*Agent craft/ }) });
   await expect(u1.getByText("Start here")).toBeVisible(NAV);
-  const j1 = page.locator("article", { has: page.getByRole("link", { name: /J1\s*Concepts/ }) });
-  await expect(j1.getByText("Suggested skip")).toBeVisible();
   const u2 = page.locator("article", { has: page.getByRole("link", { name: /U2\s*Your work/ }) });
-  await expect(u2.getByText("Prioritize")).toBeVisible();
+  await expect(u2.getByText("Suggested")).toBeVisible();
+  await expect(page.locator("article .chip").filter({ hasText: /Start here|Suggested|Take the quiz first/ })).toHaveCount(3);
   await expectNoAxeViolations(page);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/u0-map-badges-dark.png`, fullPage: true });
 
@@ -214,7 +219,7 @@ test("U0.3 diagnostic: keyboard, recommendations, no mastery, badges on map and 
   await page.getByRole("navigation", { name: "Main menu" }).getByRole("link", { name: /^Progress/ }).focus();
   const panel = page.getByRole("region", { name: "Progress" });
   await expect(panel.getByRole("link", { name: /U1 Agent craft/ })).toBeVisible(NAV);
-  await expect(panel).toContainText("J1");
+  await expect(panel.locator(".read-diag li")).toHaveCount(3);
   await expectNoAxeViolations(page);
   expect(errors).toEqual([]);
 });

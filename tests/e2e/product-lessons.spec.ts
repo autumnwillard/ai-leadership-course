@@ -77,7 +77,7 @@ for (const key of LESSONS) {
     const res = await page.goto(`/m/${key}`);
     await page.waitForLoadState("networkidle"); // hydrated, so the first click counts
     expect(res?.status()).toBe(200);
-    await expect(page.getByText("Not written yet")).toHaveCount(0);
+    await expect(page.getByText("Coming later")).toHaveCount(0);
     await expectSteps(page);
 
     const setup = page.getByRole("region", { name: /Setup · shell/ });

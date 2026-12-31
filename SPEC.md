@@ -26,11 +26,11 @@ An interactive, local-first course on AI for product managers and engineering ma
 - **Learner:** a PM or EM who wants to lead both product and engineering teams.
 - **Background:** mixed. They know some technical terms, have worked with APIs, know what MCP is and have used AI tools, but learned as needed and on their own, so there are gaps. Likely gaps are a coherent mental model, judging a technical proposal without building it, productivity evidence, the agent security model, cost mechanics and leading adoption.
 - **Usage:** one learner per copy, on localhost.
-- **Size:** about 20 hours for v1 (budget 15–25 h), expandable later.
+- **Size:** the app adds it up from the lessons that are written, reading and labs apart, and shows it on home and the map.
 
 ## 3. Curriculum
 
-**The lesson-level outline is [`docs/TOC.md`](docs/TOC.md), and it is authoritative.** The research tracks ([`curriculum-engineering.md`](docs/research/curriculum-engineering.md), [`curriculum-product.md`](docs/research/curriculum-product.md)) were merged, then restructured after a practitioner review ([`docs/reviews/toc-review.md`](docs/reviews/toc-review.md)). The review cut business fluff and moved hands-on agent use to the front. Taking everything is about 28 h with 36 agent labs.
+**The lesson-level outline is [`docs/TOC.md`](docs/TOC.md), and it is authoritative.** The research tracks ([`curriculum-engineering.md`](docs/research/curriculum-engineering.md), [`curriculum-product.md`](docs/research/curriculum-product.md)) were merged, then restructured after a practitioner review ([`docs/reviews/toc-review.md`](docs/reviews/toc-review.md)). The review cut business fluff and moved hands-on agent use to the front. The outline plans about 28 h with 36 agent labs once everything is written.
 
 ### 3.1 Structure
 | Block | Modules | Hours | Focus |

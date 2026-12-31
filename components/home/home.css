@@ -5,6 +5,10 @@
 main:has(> .home) { max-width: var(--container-stage); padding-top: 1rem; padding-bottom: 2.5rem; }
 .home { position: relative; }
 
+/* What the course is and how much of it there is, above the stage. */
+.home-intro { margin: 0 0 0.875rem; display: grid; gap: 0.125rem; }
+.home-intro p { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--dim); }
+
 /* ---------- stage: menu | brain | readout ---------- */
 .home-stage {
   position: relative;
@@ -118,6 +122,7 @@ main:has(> .home) { max-width: var(--container-stage); padding-top: 1rem; paddin
 .read-q { display: block; font-size: 0.875rem; line-height: 1.35; color: var(--fg); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .read-feed .read-w { display: block; margin-top: 0.125rem; }
 .read-diag { margin-top: 0.875rem; padding-top: 0.75rem; border-top: 1px solid var(--line-2); display: grid; gap: 0.25rem; }
+.read-diag ol { margin: 0; padding: 0 0 0 1.25rem; list-style: decimal; display: grid; gap: 0.25rem; font-size: 0.9375rem; color: var(--dim); }
 .read-sub { margin: 0 0 0.125rem; font-family: var(--font-display); font-size: 0.8125rem; font-weight: 700; letter-spacing: var(--tracking-hud); text-transform: uppercase; color: var(--fg); }
 
 /* ---------- legend ---------- */

@@ -170,17 +170,6 @@
 .qz-verdict.ok { color: var(--teal); }
 .qz-lede { margin: 0; max-width: 62ch; font-size: 1.0625rem; line-height: 1.6; color: var(--ink); }
 .qz-lede b { color: var(--fg); font-weight: 700; }
-.qz-start { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.875rem; margin: 0.25rem 0 0; }
-.qz-start .lbl {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--text-label);
-  letter-spacing: var(--tracking-hud);
-  text-transform: uppercase;
-  color: var(--cyan);
-}
-.qz-start .btn { white-space: normal; text-align: left; }
-
 /* Per-objective rows: a table, laid out as HUD rows. */
 .qz-obj { width: 100%; border-collapse: collapse; text-align: left; font-size: var(--text-ui); }
 .qz-obj thead th {
@@ -217,14 +206,15 @@
 .qz-list .dim { color: var(--dim); }
 
 .qz-grp-h { display: flex; align-items: center; gap: 0.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line-2); }
-.qz-grp-h .num { margin-left: auto; color: var(--fg); font-size: 0.9375rem; letter-spacing: 0; }
 .qz-grp p.blurb { margin: 0.75rem 0 0.5rem; font-size: var(--text-ui); color: var(--dim); }
-.qz-mods > li { flex-wrap: wrap; align-items: baseline; }
-.qz-mods a { flex: 1 1 14rem; color: var(--ink); text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 0.2em; }
-.qz-mods a:hover { color: var(--cyan); text-decoration-color: var(--cyan); }
-.qz-mods a .num { margin-right: 0.5rem; color: var(--cyan); }
-.qz-mods .sc { font-family: var(--font-mono); color: var(--fg); }
-.qz-mods .chip { color: var(--dim); }
+.qz-sugg { margin: 0.25rem 0 0.75rem; }
+.qz-sugg > li { flex-wrap: wrap; align-items: center; }
+.qz-sugg > li:first-child { padding-top: 0.625rem; }
+.qz-sugg .p { flex: 1 1 16rem; }
+.qz-sugg p { margin: 0; }
+.qz-sugg .t a { color: var(--fg); font-weight: 700; text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 0.2em; }
+.qz-sugg .t a:hover { color: var(--cyan); text-decoration-color: var(--cyan); }
+.qz-sugg .t .num { margin-right: 0.25rem; color: var(--cyan); }
 .qz-foot { margin: 0; font-size: var(--text-ui); color: var(--dim); }
 .qz-acts { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 

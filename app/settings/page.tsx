@@ -39,9 +39,11 @@ export default function SettingsPage() {
         </dl>
       </Panel>
 
-      <Panel label="Progress" meta={<span className="chip chip-signal">Coming soon</span>}>
-        <p className="set-note">Export and import of your progress arrive in build phase 9.</p>
-        <p className="set-note">Until then, your progress stays in the course database on this machine.</p>
+      <Panel label="Progress">
+        <p className="set-note">
+          Your progress is saved on this computer, in the course&rsquo;s own folder. You can&rsquo;t export it or move it to
+          another computer yet.
+        </p>
       </Panel>
     </div>
   );

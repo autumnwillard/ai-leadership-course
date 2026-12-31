@@ -15,8 +15,10 @@ import {
   getQuizRuns,
 } from "@/lib/progress";
 import { objectiveName } from "@/lib/home";
+import { lessonTime, sumTime } from "@/lib/time";
 import type { MasteryResult } from "@/lib/mastery";
 import { LabTag } from "@/components/course/lab-tag";
+import { LessonTime, TotalTime } from "@/components/course/lesson-time";
 import { LessonStatus, type Status } from "@/components/course/lesson-status";
 import { DiagnosticBadge } from "@/components/course/diagnostic-badge";
 import { HudFrame, Panel, TickRail } from "@/components/ui/panel";
@@ -43,6 +45,9 @@ export default function ModulePage({ params }: PageProps<"/m/[module]">) {
     </Suspense>
   );
 }
+
+const writtenLessons = (m: ModuleMeta) =>
+  m.lessons.filter((l) => isLessonWritten(m.id, l.slug));
 
 type Progress = Record<
   string,
@@ -82,6 +87,7 @@ function moduleRows(m: ModuleMeta, progress?: Progress): Row[] {
 /* ---------- header: place in block, hours, labs, diagnostic, progress ---------- */
 
 async function HeaderProgress({ m }: { m: ModuleMeta }) {
+  const total = writtenLessons(m).length;
   const rows = moduleRows(m, await getLessonProgressMap());
   const done = rows.filter((r) => r.status === "completed").length;
   const idx = rows.findIndex((r) => r.current);
@@ -94,12 +100,12 @@ async function HeaderProgress({ m }: { m: ModuleMeta }) {
   return (
     <>
       <TickRail
-        lit={m.lessons.length ? done / m.lessons.length : 0}
+        lit={done / total}
         className="mod-rail"
       />
       <p className="mod-progress">
         <span className="num">
-          {done}/{m.lessons.length}
+          {done}/{total}
         </span>{" "}
         lessons done
       </p>
@@ -123,7 +129,9 @@ async function DiagnosticBadgeItem({ moduleId }: { moduleId: string }) {
 async function ModuleHeader({ m }: { m: ModuleMeta }) {
   const course = await getCourse();
   const block = course.blocks.find((b) => b.modules.includes(m.id));
-  const labs = m.lessons.filter((l) => l.lab).length;
+  const written = writtenLessons(m);
+  const planned = m.lessons.length - written.length;
+  const labs = written.filter((l) => l.lab).length;
   return (
     <HudFrame grid className="mod-head">
       <span aria-hidden className="micro mod-micro">
@@ -143,16 +151,27 @@ async function ModuleHeader({ m }: { m: ModuleMeta }) {
         </h1>
         {m.summary && <p className="mod-summary">{m.summary}</p>}
         <ul className="mod-stats">
-          <li>
-            <span className="num">{m.hours.toFixed(1)} h</span>
-          </li>
-          <li>
-            <span className="num">{m.lessons.length}</span> lessons
-          </li>
+          {written.length > 0 && (
+            <>
+              <li>
+                <TotalTime time={sumTime(written.map(lessonTime))} />
+              </li>
+              <li>
+                <span className="num">{written.length}</span>{" "}
+                {written.length === 1 ? "lesson" : "lessons"}
+              </li>
+            </>
+          )}
           {labs > 0 && (
             <li>
               <span className="num">{labs}</span> agent{" "}
               {labs === 1 ? "lab" : "labs"}
+            </li>
+          )}
+          {planned > 0 && (
+            <li>
+              <span className="num">{planned}</span>{" "}
+              {written.length ? "more coming later" : "lessons coming later"}
             </li>
           )}
           <Suspense fallback={null}>
@@ -160,11 +179,13 @@ async function ModuleHeader({ m }: { m: ModuleMeta }) {
           </Suspense>
         </ul>
       </div>
-      <div className="mod-prog">
-        <Suspense fallback={<TickRail lit={0} className="mod-rail" />}>
-          <HeaderProgress m={m} />
-        </Suspense>
-      </div>
+      {written.length > 0 && (
+        <div className="mod-prog">
+          <Suspense fallback={<TickRail lit={0} className="mod-rail" />}>
+            <HeaderProgress m={m} />
+          </Suspense>
+        </div>
+      )}
     </HudFrame>
   );
 }
@@ -206,17 +227,21 @@ function LessonRows({ m, rows }: { m: ModuleMeta; rows: Row[] }) {
               </span>
               <span className="mod-row-body">
                 <span className="mod-row-t">{l.title}</span>
-                <span className="mod-row-s">{l.summary}</span>
+                {written && <span className="mod-row-s">{l.summary}</span>}
               </span>
               <span className="mod-row-meta">
                 {r.current && r.status && (
                   <span className="chip chip-signal">{NOW_WORD[r.status]}</span>
                 )}
                 {!written && (
-                  <span className="chip mod-unwritten">Not written yet</span>
+                  <span className="chip mod-unwritten">Coming later</span>
                 )}
-                {l.lab && <LabTag where={l.lab.where} />}
-                <span className="num mod-min">{l.minutes} min</span>
+                {written && l.lab && <LabTag where={l.lab.where} />}
+                {written && (
+                  <span className="mod-min">
+                    <LessonTime time={lessonTime(l)} />
+                  </span>
+                )}
               </span>
             </Link>
           </li>
@@ -299,7 +324,10 @@ async function ModuleContent({
   const id = (await params).module;
   const [m, quiz] = await Promise.all([getModule(id), getQuiz(id)]);
   if (!m) notFound();
-  const minutes = m.lessons.reduce((s, l) => s + l.minutes, 0);
+  const written = writtenLessons(m);
+  // Only objectives a written lesson teaches: the others can't be practiced yet.
+  const taught = new Set(written.flatMap((l) => l.objectives));
+  const objectives = m.objectives.filter((o) => taught.has(o.id));
   return (
     <div className="mod">
       <ModuleHeader m={m} />
@@ -307,7 +335,11 @@ async function ModuleContent({
       <div className="mod-grid">
         <Panel
           label="Lessons"
-          meta={<span className="num">{minutes} min</span>}
+          meta={
+            written.length > 0 && (
+              <TotalTime time={sumTime(written.map(lessonTime))} />
+            )
+          }
           className="mod-lessons"
         >
           <Suspense fallback={<LessonRows m={m} rows={moduleRows(m)} />}>
@@ -333,15 +365,15 @@ async function ModuleContent({
             </Link>
           )}
 
-          {m.objectives.length > 0 && (
-            <Panel label="Objectives" meta={`${m.objectives.length} to master`}>
-              <Suspense fallback={<ObjectiveList objectives={m.objectives} />}>
-                <ObjectivesWithMastery objectives={m.objectives} />
+          {objectives.length > 0 && (
+            <Panel label="Objectives" meta={`${objectives.length} to master`}>
+              <Suspense fallback={<ObjectiveList objectives={objectives} />}>
+                <ObjectivesWithMastery objectives={objectives} />
               </Suspense>
             </Panel>
           )}
 
-          {m.artifact && (
+          {m.artifact && written.length > 0 && (
             <Panel label="Artifact" className="mod-artifact">
               <p>{m.artifact}</p>
             </Panel>

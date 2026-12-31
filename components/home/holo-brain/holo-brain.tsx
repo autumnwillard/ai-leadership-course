@@ -52,10 +52,10 @@ function resolveHighlight(hl: string | undefined, brain: HomeModel["brain"]): { 
       return block(brain.focusBlock);
     case "missions": {
       const done = new Set(brain.done);
-      return keys("missions", brain.lessons.filter((l) => !done.has(l.key)).map((l) => l.key));
+      return keys("missions", brain.lessons.filter((l) => l.written && !done.has(l.key)).map((l) => l.key));
     }
     case "labs":
-      return keys("labs", brain.lessons.filter((l) => l.lab).map((l) => l.key));
+      return keys("labs", brain.lessons.filter((l) => l.written && l.lab).map((l) => l.key));
     case "review":
       return keys("review", brain.due);
     case "codex":
@@ -105,9 +105,10 @@ export function HoloBrain({ brain, id }: { brain: HomeModel["brain"]; id: string
 
   const cur = brain.lessons.find((l) => l.key === brain.current);
   const n = brain.lessons.length;
+  const written = brain.lessons.filter((l) => l.written).length;
   const label = [
-    `Course network shaped like a brain: ${n} lessons, ${brain.done.length} done.`,
-    cur ? `Current lesson ${cur.code} ${cur.title}.` : brain.done.length === n ? "Every lesson is done." : "",
+    `Course network shaped like a brain: ${n} lessons, ${written} of them written so far, ${brain.done.length} done.`,
+    cur ? `Current lesson ${cur.code} ${cur.title}.` : brain.done.length === written ? "Every lesson is done." : "",
     brain.due.length ? `${brain.due.length} ${brain.due.length === 1 ? "lesson has" : "lessons have"} review cards due.` : "No reviews due.",
     "Agent-lab lessons are diamonds.",
   ]

@@ -69,10 +69,10 @@ lessons:
     objectives: [u0.landscape, u0.sowhat]
   - slug: 02-diagnostic
     title: "Find out where to start"
-    summary: "Answer twelve short work situations and get a list of modules to begin with and ones you might skip."
+    summary: "Answer twelve short work situations and get up to three modules to begin with."
     minutes: 10
     goals:
-      - text: "Choose which modules to start with and which to skip, based on your answers to twelve work situations."
+      - text: "Choose which modules to start with, based on your answers to twelve work situations."
         practice: "What your answers are used for"
   - slug: 03-meet-larkspur
     title: "Meet Larkspur, the company in the examples"

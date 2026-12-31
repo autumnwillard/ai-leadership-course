@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { createClient } from "@libsql/client";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { LESSONS } from "./course";
 
 // Missions, /map (DESIGN.md §5.6): the lesson to pick up, jump links to each block, then every
 // block, module and lesson as plain links. Progress is seeded in the test DB only, and removed
@@ -39,6 +40,7 @@ test.beforeAll(async ({ browser }) => {
   await page.goto("/map");
   await expect(pick(page)).toBeVisible(NAV);
   await page.close();
+  await sql([{ sql: "DELETE FROM lesson_progress" }]); // lessons that earlier specs left open
 });
 
 // First compiles under `next dev` are slow.
@@ -124,7 +126,7 @@ for (const width of [1280, 390]) {
     expect(n).toBeGreaterThan(1);
     for (let i = 0; i < n; i++) {
       const link = links.nth(i);
-      await expect(link).toHaveAccessibleName(/\d+\/\d+ done$/);
+      await expect(link).toHaveAccessibleName(/(\d+\/\d+ done|Coming later)$/);
       const id = (await link.getAttribute("href"))!.slice(1);
       await link.click();
       await expect(page).toHaveURL(new RegExp(`#${id}$`));
@@ -139,8 +141,7 @@ for (const width of [1280, 390]) {
 test("every lesson is one link in course order, and modules link to their page", async ({ page }) => {
   await open(page);
   const rows = page.locator(".m-row");
-  const total = Number((await page.locator(".m-count").innerText()).match(/of (\d+)/)![1]);
-  await expect(rows).toHaveCount(total);
+  await expect(rows).toHaveCount(LESSONS.length);
   const heights = await rows.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height));
   expect(Math.min(...heights)).toBeGreaterThanOrEqual(40);
   await expect(mod(page, /^U1/).locator(".m-row-code")).toHaveText(["U1.1", "U1.2", "U1.3", "U1.4", "U1.5", "U1.6"]);
@@ -159,16 +160,16 @@ test("lessons not written yet say so, once per module when none are", async ({ p
     const hrefs = await m.locator(".m-row").evaluateAll((els) => els.map((e) => e.getAttribute("href")!));
     const missing = hrefs.filter((h) => !existsSync(`content/modules/${h.replace("/m/", "")}.mdx`));
     unwritten += missing.length;
-    const label = m.getByText("Not written yet", { exact: true });
+    const label = m.getByText("Coming later", { exact: true });
     if (missing.length === hrefs.length) {
       await expect(label).toHaveCount(1);
-      await expect(m.locator(".m-row").getByText("Not written yet")).toHaveCount(0);
+      await expect(m.locator(".m-row").getByText("Coming later")).toHaveCount(0);
     } else {
       await expect(label).toHaveCount(missing.length);
-      for (const h of missing) await expect(m.locator(`a[href="${h}"]`)).toContainText("Not written yet");
+      for (const h of missing) await expect(m.locator(`a[href="${h}"]`)).toContainText("Coming later");
     }
   }
-  if (unwritten) await expect(page.getByText(`${unwritten} lessons aren’t written yet`)).toBeVisible();
+  if (unwritten) await expect(page.getByText(`${unwritten} more lessons are planned`)).toBeVisible();
 });
 
 test("keyboard: strip, jump links, then modules and lessons in order", async ({ page }) => {

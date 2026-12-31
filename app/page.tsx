@@ -1,5 +1,5 @@
 import { Suspense, type ReactNode } from "react";
-import { getAllLabs, getAllLessons } from "@/lib/content";
+import { getOutline } from "@/lib/content";
 import { getHomeModel, type HomeModel } from "@/lib/home";
 import { GameMenu, type MenuItem } from "@/components/home/game-menu";
 import { HoloBrain } from "@/components/home/holo-brain/holo-brain";
@@ -12,11 +12,11 @@ import "@/components/home/home.css";
 
 /** Home: the game menu over the course brain, with the instrument deck below (DESIGN.md §5.2). */
 export default async function Home() {
-  const [lessons, labs] = await Promise.all([getAllLessons(), getAllLabs()]);
+  const written = (await getOutline()).filter((l) => l.written);
   return (
     <div className="home">
       <h1 className="sr-only">Starboard: mission control</h1>
-      <BootSequence nodes={lessons.length} labs={labs.length} />
+      <BootSequence nodes={written.length} labs={written.filter((l) => l.lesson.lab).length} />
       <Suspense fallback={<HomeSkeleton />}>
         <HomeStage />
       </Suspense>
@@ -36,6 +36,11 @@ async function HomeStage() {
   const m = await getHomeModel();
   return (
     <>
+      <div className="home-intro">
+        <p>
+          <Num>{m.total}</Num> lessons are ready. <Num>{m.planned}</Num> more are planned, and marked “Coming later”.
+        </p>
+      </div>
       <div className="home-stage">
         <HoloBrain brain={m.brain} id="brain" />
         <GameMenu items={menuItems(m)} readouts={readouts(m)} netId="brain" />

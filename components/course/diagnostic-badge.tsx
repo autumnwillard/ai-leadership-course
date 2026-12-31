@@ -1,34 +1,40 @@
 import { getDiagnosticResult } from "@/lib/progress";
+import type { Suggestion } from "@/lib/diagnostic";
 import { Icon } from "@/components/ui/icon";
 
-/**
- * "Start here", "Prioritize" or "Suggested skip" from the latest diagnostic run (DESIGN §5.4
- * chips: 1px outline, icon plus word). Renders nothing for modules taken as planned.
- */
-export async function DiagnosticBadge({ moduleId }: { moduleId: string }) {
-  const result = await getDiagnosticResult();
-  const reading = result?.readings.find((r) => r.moduleId === moduleId);
-  if (!result || !reading) return null;
-  if (result.startHere === moduleId) {
+export type DiagMark = "start" | "next" | "quiz";
+
+/** How a module is marked by the latest diagnostic: only the suggested ones (three at most) are. */
+export function diagMark(suggestions: Suggestion[] | undefined, moduleId: string): DiagMark | undefined {
+  const s = suggestions?.find((x) => x.moduleId === moduleId);
+  if (!s) return undefined;
+  if (s.action === "quiz") return "quiz";
+  return s === suggestions?.find((x) => x.action === "start") ? "start" : "next";
+}
+
+/** The diagnostic's suggestion as a chip: icon plus words, never colour alone. */
+export function DiagChip({ mark }: { mark?: DiagMark }) {
+  if (!mark) return null;
+  if (mark === "start")
     return (
       <span className="chip chip-signal font-semibold">
-        <Icon name="flag" className="size-3.5" /> Start here
+        <Icon name="flag" /> Start here
       </span>
     );
-  }
-  if (reading.recommendation === "prioritize") {
+  if (mark === "next")
     return (
       <span className="chip border-cyan text-fg">
-        <Icon name="flag" className="size-3.5 text-cyan" /> Prioritize
+        <Icon name="flag" className="text-cyan" /> Suggested
       </span>
     );
-  }
-  if (reading.recommendation === "skip") {
-    return (
-      <span className="chip border-dashed text-dim">
-        <Icon name="skip" className="size-3.5" /> Suggested skip
-      </span>
-    );
-  }
-  return null;
+  return (
+    <span className="chip border-dashed text-dim">
+      <Icon name="ok" /> Take the quiz first
+    </span>
+  );
+}
+
+export async function DiagnosticBadge({ moduleId }: { moduleId: string }) {
+  const mark = diagMark((await getDiagnosticResult())?.suggestions, moduleId);
+  return mark ? <DiagChip mark={mark} /> : null;
 }

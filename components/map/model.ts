@@ -1,4 +1,6 @@
-import { isLessonWritten, lessonKey, type Course } from "@/lib/content";
+import type { Course, OutlineLesson } from "@/lib/content";
+import { diagMark, type DiagMark } from "@/components/course/diagnostic-badge";
+import { sumTime, type Time } from "@/lib/time";
 import type { DiagnosticResult } from "@/lib/progress";
 
 /**
@@ -7,7 +9,6 @@ import type { DiagnosticResult } from "@/lib/progress";
  */
 
 export type LessonState = "done" | "now" | "ahead";
-export type DiagMark = "start" | "prioritize" | "skip";
 
 export type MapLesson = {
   key: string;
@@ -15,7 +16,7 @@ export type MapLesson = {
   code: string;
   title: string;
   href: string;
-  minutes: number;
+  time: Time;
   state: LessonState;
   lab?: "terminal" | "chat" | "either";
   /** False while the lesson is only an outline entry. */
@@ -27,7 +28,8 @@ export type MapModule = {
   code: string;
   title: string;
   href: string;
-  hours: number;
+  /** Of its written lessons, like every count here. */
+  time: Time;
   done: number;
   /** How many of its lessons are written. */
   written: number;
@@ -40,8 +42,10 @@ export type MapBlock = { id: string; title: string; summary: string; done: numbe
 export type MapModel = {
   blocks: MapBlock[];
   done: number;
+  /** Written lessons. */
   total: number;
-  written: number;
+  planned: number;
+  time: Time;
   /**
    * The lesson to pick up: the last one opened and not finished, else the next one not done after
    * the last one opened (as on home), else the first not done. Only written lessons count.
@@ -51,45 +55,38 @@ export type MapModel = {
 
 type Progress = Record<string, { status: "started" | "completed"; startedAt?: Date | null }>;
 
-function diagMark(result: DiagnosticResult | undefined, moduleId: string): DiagMark | undefined {
-  const reading = result?.readings.find((r) => r.moduleId === moduleId);
-  if (!result || !reading) return undefined;
-  if (result.startHere === moduleId) return "start";
-  if (reading.recommendation === "prioritize") return "prioritize";
-  if (reading.recommendation === "skip") return "skip";
-  return undefined;
-}
-
 const time = (d?: Date | null) => (d ? new Date(d).getTime() : 0);
 
-export function buildMapModel(course: Course, progress: Progress, diagnostic: DiagnosticResult | undefined): MapModel {
+export function buildMapModel(course: Course, outline: OutlineLesson[], progress: Progress, diagnostic: DiagnosticResult | undefined): MapModel {
   const blocks = course.blocks.map((b): MapBlock => {
     const modules = b.modules.map((id): MapModule => {
       const m = course.moduleMap[id];
-      const lessons = m.lessons.map((l, i): MapLesson => {
-        const key = lessonKey(m.id, l.slug);
-        const status = progress[key]?.status;
-        return {
-          key,
-          code: `${m.code}.${i + 1}`,
-          title: l.title,
-          href: `/m/${m.id}/${l.slug}`,
-          minutes: l.minutes,
-          state: status === "completed" ? "done" : status === "started" ? "now" : "ahead",
-          lab: l.lab?.where,
-          written: isLessonWritten(m.id, l.slug),
-        };
-      });
+      const lessons = outline
+        .filter((l) => l.module.id === id)
+        .map(({ key, code, href, lesson, time, written }): MapLesson => {
+          const status = progress[key]?.status;
+          return {
+            key,
+            code,
+            title: lesson.title,
+            href,
+            time,
+            state: status === "completed" ? "done" : status === "started" ? "now" : "ahead",
+            lab: lesson.lab?.where,
+            written,
+          };
+        });
+      const written = lessons.filter((l) => l.written);
       return {
         id: m.id,
         code: m.code,
         title: m.title,
         href: `/m/${m.id}`,
-        hours: m.hours,
-        done: lessons.filter((l) => l.state === "done").length,
-        written: lessons.filter((l) => l.written).length,
+        time: sumTime(written.map((l) => l.time)),
+        done: written.filter((l) => l.state === "done").length,
+        written: written.length,
         lessons,
-        diag: diagMark(diagnostic, m.id),
+        diag: diagMark(diagnostic?.suggestions, m.id),
       };
     });
     return {
@@ -97,7 +94,7 @@ export function buildMapModel(course: Course, progress: Progress, diagnostic: Di
       title: b.title,
       summary: b.summary,
       done: modules.reduce((t, m) => t + m.done, 0),
-      total: modules.reduce((t, m) => t + m.lessons.length, 0),
+      total: modules.reduce((t, m) => t + m.written, 0),
       modules,
     };
   });
@@ -111,8 +108,9 @@ export function buildMapModel(course: Course, progress: Progress, diagnostic: Di
   return {
     blocks,
     done: blocks.reduce((t, b) => t + b.done, 0),
-    total: blocks.reduce((t, b) => t + b.total, 0),
-    written: lessons.length,
+    total: lessons.length,
+    planned: outline.length - lessons.length,
+    time: sumTime(lessons.map((l) => l.time)),
     current: opened.find((l) => l.state === "now") ?? lessons.slice(after).find(open) ?? lessons.find(open) ?? null,
   };
 }

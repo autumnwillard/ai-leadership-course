@@ -115,7 +115,7 @@ test("Next skips lessons that aren't written, and a module's last lesson offers 
   await page.getByRole("link", { name: "Next lesson" }).click();
   await expect(page).toHaveURL(/\/m\/j3-/, NAV);
   await expect(page.getByRole("heading", { level: 1, name: /^J3\./ })).toBeVisible(NAV);
-  await expect(page.getByText("Not written yet")).toHaveCount(0);
+  await expect(page.getByText("Coming later")).toHaveCount(0);
 
   await page.goto("/m/u1-agent-craft/06-review-output-fast");
   await page.getByRole("link", { name: /^Module quiz/ }).click();

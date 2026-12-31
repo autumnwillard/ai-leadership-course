@@ -1,7 +1,7 @@
 import { Suspense, cache } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getAllLabs, lessonKey } from "@/lib/content";
+import { getAllLabs, isLessonWritten, lessonKey } from "@/lib/content";
 import { getLabOutcomes, getLessonProgressMap } from "@/lib/progress";
 import { LabTag } from "@/components/course/lab-tag";
 import { HudFrame, TickRail } from "@/components/ui/panel";
@@ -51,7 +51,9 @@ function byModule(labs: Labs) {
 }
 
 export default async function LabsPage() {
-  const labs = await getAllLabs();
+  const all = await getAllLabs();
+  const labs = all.filter((l) => isLessonWritten(l.module.id, l.lesson.slug));
+  const planned = all.length - labs.length;
   const groups = byModule(labs);
   const minutes = labs.reduce((s, l) => s + l.lab.minutes, 0);
   return (
@@ -88,6 +90,11 @@ export default async function LabsPage() {
       <Suspense fallback={<LabGroups groups={groups} />}>
         <LabGroupsWithProgress labs={labs} groups={groups} />
       </Suspense>
+      {planned > 0 && (
+        <p className="labs-later">
+          <span className="num">{planned}</span> more labs are coming later, with lessons that aren&apos;t written yet.
+        </p>
+      )}
     </div>
   );
 }

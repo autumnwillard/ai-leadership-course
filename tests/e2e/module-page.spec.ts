@@ -119,7 +119,7 @@ test("module page: lessons not written yet are labelled and never up next", asyn
   const hrefs = await rows.evaluateAll((els) => els.map((e) => e.getAttribute("href")!));
   for (const [i, href] of hrefs.entries()) {
     const written = existsSync(`content/modules/${href.replace("/m/", "")}.mdx`);
-    await expect(rows.nth(i).getByText("Not written yet")).toHaveCount(written ? 0 : 1);
+    await expect(rows.nth(i).getByText("Coming later")).toHaveCount(written ? 0 : 1);
     if (!written) await expect(rows.nth(i)).not.toHaveAttribute("aria-current");
   }
   await expectNoAxeViolations(page);

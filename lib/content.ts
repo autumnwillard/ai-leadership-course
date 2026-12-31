@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
+import { lessonTime, type Time } from "./time";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
@@ -40,6 +41,7 @@ const LessonMeta = z.object({
   slug: z.string(),
   title: z.string(),
   summary: z.string(),
+  /** The whole lesson, lab included. */
   minutes: z.number().int().positive(),
   objectives: z.array(z.string()).default([]),
   /** What the learner can do afterwards. Shown at the top of the lesson and again at the end. */
@@ -47,13 +49,14 @@ const LessonMeta = z.object({
   /** Fact ids from facts.yaml, and what each one backs up. Listed at the end of the lesson. */
   sources: z.array(z.object({ fact: z.string(), for: z.string() })).default([]),
   lab: LabMeta.optional(),
-});
+}).refine((l) => (l.lab?.minutes ?? 0) <= l.minutes, "`minutes` covers the whole lesson, so it can't be less than its lab's");
 
 const ModuleMeta = z.object({
   id: z.string(),
   code: z.string(),
   title: z.string(),
   block: z.enum(["use", "judge", "lead", "engineering", "product", "capstone"]),
+  /** Planned hours, for the outline. The app adds up the lessons that are written instead (lib/time.ts). */
   hours: z.number().positive(),
   summary: z.string(),
   objectives: z.array(z.object({ id: z.string(), text: z.string() })).default([]),
@@ -206,6 +209,32 @@ export async function getAllLessons() {
   );
 }
 
+export type OutlineLesson = {
+  /** "<module>/<slug>" */
+  key: string;
+  /** "U2.3" */
+  code: string;
+  href: string;
+  module: ModuleMeta;
+  lesson: LessonMeta;
+  /** False while the lesson is only planned. */
+  written: boolean;
+  time: Time;
+};
+
+/** Every lesson in course order, with what pages need to name it, link to it and count it. */
+export async function getOutline(): Promise<OutlineLesson[]> {
+  return (await getAllLessons()).map(({ module, lesson }) => ({
+    key: lessonKey(module.id, lesson.slug),
+    code: `${module.code}.${module.lessons.indexOf(lesson) + 1}`,
+    href: `/m/${module.id}/${lesson.slug}`,
+    module,
+    lesson,
+    written: isLessonWritten(module.id, lesson.slug),
+    time: lessonTime(lesson),
+  }));
+}
+
 export async function getAllLabs() {
   return (await getAllLessons()).flatMap(({ module, lesson }) =>
     lesson.lab ? [{ module, lesson, lab: lesson.lab }] : [],
@@ -265,6 +294,21 @@ export async function getQuizModuleIds() {
   const ids = course.blocks.flatMap((b) => b.modules);
   const quizzes = await Promise.all(ids.map((id) => getQuiz(id)));
   return ids.filter((_, i) => quizzes[i]);
+}
+
+/** Every module as the diagnostic needs it: its name, and whether it has lessons and a quiz to suggest. */
+export async function getDiagnosticModules() {
+  const [course, quizzes] = await Promise.all([getCourse(), getQuizModuleIds()]);
+  return course.blocks
+    .flatMap((b) => b.modules)
+    .map((id) => course.moduleMap[id])
+    .map((m) => ({
+      id: m.id,
+      code: m.code,
+      title: m.title,
+      written: m.lessons.some((l) => isLessonWritten(m.id, l.slug)),
+      quiz: quizzes.includes(m.id),
+    }));
 }
 
 /** Every review card in the course, from `content/modules/<id>/cards.yaml`, validated. */
