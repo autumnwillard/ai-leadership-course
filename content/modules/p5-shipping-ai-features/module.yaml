@@ -71,6 +71,8 @@ lessons:
       - text: "Decide whether a grader's score is a good reason to trust it, and what to test next."
         practice: "Mark eight answers, then check the grader"
     sources:
+      - fact: deny-rule-file-coverage
+        for: "What the lab's settings block, and what they don't"
       - fact: husain-shankar-check-the-grader
         for: "Counting the failures a grader catches, and testing on unseen answers"
       - fact: husain-shankar-100-labels

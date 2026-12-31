@@ -15,6 +15,8 @@ function setup() {
   const labs = path.join(home, "my course's repo", "labs");
   mkdirSync(path.join(labs, "u9-lab", "desk"), { recursive: true });
   writeFileSync(path.join(labs, "u9-lab", "notes.md"), "original");
+  mkdirSync(path.join(labs, "u9-lab", ".claude"));
+  writeFileSync(path.join(labs, "u9-lab", ".claude", "settings.json"), "{}");
   // `claude` is replaced by a stub that prints where it was started.
   const run = (cmd: string) =>
     execFileSync("bash", ["-c", cmd.replace(/&& claude --permission-mode \w+$/, "&& pwd")], { env: { ...process.env, HOME: home } })
@@ -33,6 +35,7 @@ describe("labCommands", () => {
     writeFileSync(notes, "edited");
     run(start);
     expect(readFileSync(notes, "utf8")).toBe("edited");
+    expect(existsSync(path.join(home, "starboard-labs", "u9-lab", ".claude", "settings.json"))).toBe(true);
     expect(existsSync(path.join(home, "starboard-labs", "u9-lab", "u9-lab"))).toBe(false);
   });
 

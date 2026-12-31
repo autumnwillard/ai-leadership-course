@@ -96,7 +96,7 @@ Now you'll do Larkspur's job with a real agent and a practice tracker. In this v
   ]}
 >
 
-Paste the setup command above into your terminal. Claude Code asks whether you trust the folder, and whether to use the `tracker` connection that comes with it. Say yes to both. The tracker is a small program that runs only on your computer, and no emails are sent. The settings in the folder [take away the tool for deleting issues](https://code.claude.com/docs/en/permissions), because this job doesn't need it.
+Paste the setup command above into your terminal. Claude Code asks whether you trust the folder, and whether to use the `tracker` connection that comes with it. Say yes to both. The tracker is a small program that runs only on your computer, and no emails are sent. The settings in the folder [take away the tool for deleting issues](https://code.claude.com/docs/en/permissions), because this job doesn't need it. They also stop Claude's file tools from opening the tracker's own files, which you'll check its work with. [A script could still open them](https://code.claude.com/docs/en/permissions#what-read-and-edit-rules-cover), so `CLAUDE.md` says to leave them alone too.
 
 **Open a second terminal window** for your own checks. With a real tracker you'd open its website and choose a filter. Here, this command does that:
 

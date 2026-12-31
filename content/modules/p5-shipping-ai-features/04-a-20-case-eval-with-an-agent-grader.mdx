@@ -85,6 +85,8 @@ Now you'll do what Raj did, with a different 20 answers, and look at the missed 
   text={`Read criteria.md and answers.csv. Grade all 20 answers and write agent-grades.csv with the columns id,label,reason, where label is pass or fail. Judge each answer only against its help_center_facts and the criteria. Do not open my-labels.csv or reference-labels.csv.`}
 />
 
+The folder's settings also stop Claude's file tools from opening those two files. They [don't cover a script that opens a file](https://code.claude.com/docs/en/permissions#what-read-and-edit-rules-cover), so the prompt says it as well.
+
 **3. Compare the two sets.** Open a second terminal in the lab folder and run this:
 
 <Prompt label="Your terminal" text={`node compare.mjs`} />
