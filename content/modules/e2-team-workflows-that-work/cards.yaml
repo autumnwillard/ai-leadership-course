@@ -60,3 +60,24 @@ cards:
       - "Stops starting new work until the finished jobs have been read."
       - "Plans from the days that people have for reading, and keeps some of them free."
       - "Runs jobs that change the same page one after the other."
+
+  # 04 · Copy habits from a team that's ahead of you
+  - id: e2.c.aquarium-copy
+    lesson: 04-practices-that-transfer
+    objective: e2.transfer
+    prompt: "You manage seven engineers at a company that makes software for aquariums. Your boss comes back from a conference and wants you to work like a team that spoke there: hundreds of agents, no person reading the changes, and a new version every day. Some of your software controls the water in the tanks, and the rest is a website for visitors. What do you ask about that team, and what do you suggest for yours?"
+    answer: "I'd ask what catches their mistakes, now that nobody reads the changes, and how long it took to build. Then I'd sort their habits. We could release the website every day soon, because a mistake there is easy to put back. Before we stop reading changes to the website, agents need a way to run it and show us that it works, and we should watch a few of them first to learn what goes wrong. For the software that controls the tanks, a person goes on reading, because dead fish can't be undone. And we don't need hundreds of agents. I'd add a few once checking doesn't depend on us."
+    rubric:
+      - "Asks what catches mistakes there, or what they built before they stopped reading."
+      - "Separates a habit to use now, one that needs something built first, and one to cut down or leave."
+      - "Treats the tanks differently from the website, because of what a mistake would do."
+
+  - id: e2.c.museum-labels
+    lesson: 04-practices-that-transfer
+    objective: e2.transfer
+    prompt: "You lead a team that makes an app for museum visitors. Pictures are supposed to go through a tool that makes them smaller and adds a description for blind visitors. It takes about ten minutes for each picture, so people and agents put pictures straight into the app. A colleague suggests blocking any picture that hasn't been through the tool. What do you do, in which order, and what does it cost?"
+    answer: "First I'd make the tool quicker, because ten minutes is the reason that people go around it. One command could make the picture smaller and draft the description, and a person would only have to correct the draft. When that works, I'd block pictures that haven't been through it, with a message that shows the command. If we block them first, people will find another way in, or leave pictures out. It costs a few days to build, and somebody still has to read the descriptions, because a draft can be wrong. We also have to put the old pictures through it, or agents will copy how those were done."
+    rubric:
+      - "Makes the right way shorter before blocking the shortcut."
+      - "Says what people would probably do if it were only blocked."
+      - "Names a cost, or something that still needs a person."

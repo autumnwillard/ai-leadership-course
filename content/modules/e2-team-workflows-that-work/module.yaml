@@ -12,6 +12,8 @@ objectives:
     text: "Put team rules and checks in the repo, where every agent finds them."
   - id: e2.fit
     text: "Choose which backlog items suit agents, and which can run in parallel."
+  - id: e2.transfer
+    text: "Choose which of another team's habits would work on yours, and what they need first."
 lessons:
   - slug: 01-same-ticket-twice
     title: "Give an agent the same ticket twice"
@@ -83,6 +85,21 @@ lessons:
       - fact: willison-parallel-scout
         for: "Sending an agent ahead as a scout, to find out where a job gets hard"
   - slug: 04-practices-that-transfer
-    title: "Practices that transfer"
-    summary: "Trust first, then parallel; make the shortcut the correct path. Includes the Lauren Tan / Grok Bot case, with a vendor-voice caveat."
-    minutes: 15
+    title: "Copy habits from a team that's ahead of you"
+    summary: "Another team's results with agents look amazing. Find out what their habits stand on, and decide which to copy, which to cut to size and what to build first."
+    minutes: 28
+    objectives: [e2.transfer]
+    goals:
+      - text: "Decide which of another team's habits to copy, which to cut to size, and what to build first."
+        practice: "Borrow from the famous hospital"
+      - text: "Say what a big number about agents' work counts, and what it leaves out."
+        practice: "Read the big number"
+      - text: "Change a shortcut that your team takes, so that the easy way is also the right way."
+        practice: "Make the easy way the right way"
+    sources:
+      - fact: lauren-tan-3000-changes
+        for: "The 3,000 and 10,926 changes, what came before them, and the shortcut that spread"
+      - fact: lauren-tan-easy-thing-right-thing
+        for: "Making the easy thing the right thing, and mistakes that can't be taken back"
+      - fact: pstack-start-smaller
+        for: "Starting smaller than you think"
