@@ -12,8 +12,6 @@ objectives:
     text: "Push a vendor from a demo to evidence on cases like yours."
   - id: j2.evalset
     text: "Keep a small set of your own tasks and use it to decide whether to switch tools."
-  - id: j2.sprawl
-    text: "Approve, combine or refuse tool requests for reasons you can explain."
 lessons:
   - slug: 03-the-vendor-call
     title: "Get past the demo on a sales call"

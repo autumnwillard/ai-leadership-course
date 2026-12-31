@@ -11,8 +11,6 @@ objectives:
     text: "Choose measures that are hard to game, and spot ones that are being gamed."
   - id: j4.budget
     text: "Set budgets, caps and default tiers that fit the work."
-  - id: j4.exec
-    text: "Answer an executive with a number, its baseline and its limits."
 lessons:
   - slug: 01-why-the-bill-rose-when-prices-fell
     title: "Explain why your AI bill went up"

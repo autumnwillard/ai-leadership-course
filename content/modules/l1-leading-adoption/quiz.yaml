@@ -1,6 +1,6 @@
 # L1 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
 title: "Put AI to work at a larger scale quiz"
-intro: "Six situations about AI at a larger scale. For each one, pick what you'd do and say how sure you are. You need five right to pass, and you can retake it any time."
+intro: "Twelve situations about AI at a larger scale. For each one, pick what you'd do and say how sure you are. You need nine right to pass, and you can retake it any time."
 pass: 0.75
 questions:
   # 01 · Decide where AI should change how work gets done
@@ -59,7 +59,6 @@ questions:
     explain: "Finding problems was the part that used to cost too much. Once it's cheap, the work has moved to whoever fixes them, and that has to be part of the plan."
 
   # 01 · Help 40 people start using AI at work
-  - id: l1.q.quiet-second
 
   # 03 · Turn one good setup into the team's
   - id: l1.q.same-files
@@ -215,7 +214,7 @@ questions:
     scenario: "You lead a small team that designs playgrounds for cities. Your director has read about AI factories and wants one for your designs. You make about eight a year. Each site is different, and it takes an experienced designer two days to tell if a design is safe and fun."
     prompt: "What do you propose?"
     options:
-      - text: "Build it for all eight designs, and have the designer approve each one at the end"
+      - text: "Build it for all eight, and have the designer approve each one at the end"
         why: "You'd spend weeks on a line that runs eight times. Each design would still need its two days."
       - text: "Build it, and have a second agent decide if a design is safe, so it can run by itself"
         why: "Safety is the part that takes an expert two days. An agent's approval isn't a quick check that you can trust."

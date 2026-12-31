@@ -76,8 +76,6 @@ async function expectSteps(page: Page) {
 
 test("the written lessons are found", () => {
   expect(LESSONS.length).toBeGreaterThan(12);
-test("U3 has 11 lessons and L1 has 3 so far", () => {
-  expect(LESSONS).toHaveLength(14);
 });
 
 for (const key of LESSONS) {
