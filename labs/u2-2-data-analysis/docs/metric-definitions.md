@@ -1,6 +1,6 @@
 # Product metric definitions
 
-Owner: Theo (Data). Last reviewed Oct 1, 2026. These are the definitions we report to leadership and the board.
+Owner: Theo (PM). Last reviewed Oct 1, 2026. These are the definitions we report to leadership and the board.
 
 ## Week-4 retention (W4R)
 

@@ -7,9 +7,10 @@ import { Toy } from "./toy";
 const SLOTS = ["9:00", "10:30", "1:00", "3:30"];
 const RIGGED = 2; // the booking that fails to reach Outlook
 
-const PEOPLE = [
+export const PEOPLE = [
   { name: "Priya", role: "Product manager", job: "decides what the team works on next.", ask: "If we fix this first, the new setup screens have to wait. How many customers does the bug really affect?" },
   { name: "Marcus", role: "Engineering manager", job: "leads the engineers who are fixing the bug.", ask: "Send me a short update every Friday. I want to see whether fewer bookings are going missing than last week." },
+  { name: "Dana", role: "Designer", job: "designs the screens that customers and their clients use.", ask: "What does the screen show when a booking doesn't reach Outlook? It has to be clear on a busy day, on a phone, and when something goes wrong." },
   { name: "Gwen", role: "VP of Product", job: "is in charge of the whole product, and reports to the board.", ask: "I repeat the numbers you give me to the board. Please check them before you send them." },
   { name: "Jordan", role: "Sales", job: "sells Larkspur to new customers.", ask: "A big customer is asking when this will be fixed. What can I promise them?" },
   { name: "Sam", role: "Support", job: "helps customers when something goes wrong.", ask: "Customers write to me about this bug. If something changes, tell me first, so I don't hear it from them." },
@@ -59,7 +60,7 @@ export function LarkspurToy() {
   );
 }
 
-/** U0.4: the five people who ask for things in later lessons, and what each needs because of the bug. */
+/** U0.4: the six people who ask for things in later lessons, and what each needs because of the bug. */
 export function LarkspurPeople() {
   const [met, setMet] = useState<string[]>([]);
   const [now, setNow] = useState<string | null>(null);

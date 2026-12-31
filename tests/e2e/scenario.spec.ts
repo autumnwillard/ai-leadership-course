@@ -134,7 +134,7 @@ test("the J3 scenario plays to two endings by keyboard, resumes after reload, an
   await expectNode(resumed, "Two weeks after launch");
   await expect(resumed.getByRole("status")).toContainText("Costly");
   await expect(resumed.getByRole("status")).toContainText("Customer risk up 30 to 60 (worse)");
-  const diff = resumed.locator("details", { hasText: "Dana's proposed fix" });
+  const diff = resumed.locator("details", { hasText: "Marcus's proposed fix" });
   await diff.locator("summary").focus();
   await page.keyboard.press("Enter");
   await expect(diff.getByText("Added:")).toBeAttached();

@@ -76,7 +76,7 @@ lessons:
         practice: "What your answers are used for"
   - slug: 03-meet-larkspur
     title: "Meet Larkspur, the company in the examples"
-    summary: "Try the made-up company's scheduling app, see the bug that loses bookings, and meet the five people you'll be working with."
+    summary: "Try the made-up company's scheduling app, see the bug that loses bookings, and meet the six people you'll be working with."
     minutes: 5
     goals:
       - text: "Explain what goes wrong for a business when a booking doesn't reach its Outlook calendar."

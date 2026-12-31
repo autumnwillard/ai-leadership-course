@@ -9,9 +9,9 @@ In this lesson you'll have an agent read a pile of customer feedback and summari
 
 Here's the situation. You work at Larkspur, a made-up company that sells scheduling software to clinics, salons and law firms, with Priya, the product manager. Next Thursday, Priya and the leadership team will choose what to build in the first three months of next year. Jordan, from Sales, wants to build an AI assistant that moves appointments for people, and says customers keep asking for it.
 
-Building it would use up time the team could spend on something else. So before anyone commits to it, Priya asks you to find out what makes it hard for customers to move an appointment, and how many of them have each problem. She also wants a few real quotes to show the leadership team.
+Building it would use up time the team could spend on something else. So before anyone commits to it, Priya asks you to find out what makes it hard for customers to move an appointment, and how many of them have each problem. Priya also wants a few real quotes to show the leadership team.
 
-The feedback is already in a folder: 20 support tickets, 17 rows of comments from a customer survey and notes from three interviews. Last week Theo, another product manager, had an agent summarize it. The agent's draft says an AI assistant is what customers want most, and it has seven quotes. Nobody has checked it yet, and Priya is planning to paste those quotes into her slides.
+The feedback is already in a folder: 20 support tickets, 17 rows of comments from a customer survey and notes from three interviews. Last week Theo, another product manager, had an agent summarize it. The agent's draft says an AI assistant is what customers want most, and it has seven quotes. Nobody has checked it yet, and Priya is planning to paste those quotes into a slide deck.
 
 If a quote is wrong, the leadership team could choose to build something because of words no customer ever said. So you need to check the draft before Priya uses it.
 
@@ -101,13 +101,13 @@ Last, ask what the feedback leaves out, so that you can tell Priya what it can't
 
 <Prompt
   label="Prompt 3: what's missing"
-  text={`What can't this material tell Priya? List any themes the draft left out, themes that rest on one account, quotes that answer a leading question, and anything her decision needs that nobody in sources/ talked about.`}
+  text={`What can't this material tell Priya? List any themes the draft left out, themes that rest on one account, quotes that answer a leading question, and anything Priya's decision needs that nobody in sources/ talked about.`}
 />
 
 <LookFor>
 **Start with the four quotes in Theo's draft that aren't in the files.** The script marks all four `NOT FOUND`, but something different happened to each one:
 
-- **Made up.** "Honestly, if an AI assistant could handle reschedules for us, we'd pay double." The draft says this was Elise, the office manager at Cobalt Legal. She never said it. She said "I don't need a chatbot. I need the button," meaning a link that lets clients pick a new time.
+- **Made up.** "Honestly, if an AI assistant could handle reschedules for us, we'd pay double." The draft says this was Elise, the office manager at Cobalt Legal. Elise never said it. The real words were "I don't need a chatbot. I need the button," meaning a link that lets clients pick a new time.
 - **Said by somebody else.** "An AI assistant that reschedules for you would be useful." The draft says this was Tom, the manager at Harbor Physio. It's Priya's own question from the interview, turned into a statement.
 - **Two quotes joined into one.** The Oakline Salons quote starts with a survey comment (R-2315) and ends with part of a support ticket (T-4634).
 - **Reworded.** Brightpath Clinics wrote that staff "no longer trust the calendar". The draft has "don't trust the calendar anymore". It means the same, but quotation marks tell the reader those were the exact words.
@@ -141,7 +141,7 @@ Try counting one yourself. This is everything in Larkspur's feedback about moved
 <Check
   id="u2-1.check-count"
   objective="u2.research"
-  question="Priya asks how many customers have the Outlook problem. Going by that list, what do you tell her?"
+  question="Priya asks how many customers have the Outlook problem. Going by that list, what do you say?"
   options={[
     "Six, because it came up six times",
     "Five, because an interview isn't a complaint",
@@ -210,9 +210,9 @@ Now try a different interview.
 
 Now you can answer Priya's question. You could send something like this:
 
-> "Please don't use the quotes in Theo's draft yet. Four of the seven aren't the customer's own words. The biggest problem is that clients can't move their own appointments: six customers told us about it. One customer, Meridian Realty, asked for an AI assistant. None of the three people we interviewed did, and Elise at Cobalt Legal said she doesn't need a chatbot."
+> "Please don't use the quotes in Theo's draft yet. Four of the seven aren't the customer's own words. The biggest problem is that clients can't move their own appointments: six customers told us about it. One customer, Meridian Realty, asked for an AI assistant. None of the three people we interviewed did, and Elise at Cobalt Legal said they don't need a chatbot."
 
-Tell her what the feedback can't show, too. It comes from 13 customers who sent in a ticket, answered the survey or agreed to an interview. You don't know if everyone else has the same problems, or how much it would be worth to fix them. An agent won't always point that out, so ask it what's missing.
+Tell Priya what the feedback can't show, too. It comes from 13 customers who sent in a ticket, answered the survey or agreed to an interview. You don't know if everyone else has the same problems, or how much it would be worth to fix them. An agent won't always point that out, so ask it what's missing.
 
 Here are two more summaries to try this on.
 

@@ -1,6 +1,6 @@
 # Relay AI: proposal for Larkspur
 
-*Received from Relay AI's sales team, Oct 29, 2026. Saved here by Jordan (AE).*
+*Received from Relay AI's sales team, Oct 29, 2026. Saved here by Jordan (Sales).*
 
 ## What Relay does
 

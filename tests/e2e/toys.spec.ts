@@ -83,8 +83,8 @@ for (const width of [1280, 390]) {
       await product.getByRole("button", { name: "1:00" }).press("Enter");
       await expect(product.getByRole("status")).toContainText("The 1:00 never reached Outlook");
       const people = toy(page, "Meet the people");
-      for (const n of ["Priya", "Marcus", "Gwen", "Jordan", "Sam"]) await people.getByRole("button", { name: n }).click();
-      await expect(people.getByText("5 of 5 met")).toBeVisible();
+      for (const n of ["Priya", "Marcus", "Dana", "Gwen", "Jordan", "Sam"]) await people.getByRole("button", { name: n }).click();
+      await expect(people.getByText("6 of 6 met")).toBeVisible();
       await finish(page, `larkspur-${width}`);
     });
   });

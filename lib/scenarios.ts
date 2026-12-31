@@ -68,7 +68,7 @@ const Ending = z.object({
 const Node = z
   .object({
     title: z.string(),
-    /** Who the situation comes from, e.g. "Dana · EM, Support Tools". */
+    /** Who the situation comes from, e.g. "Marcus · Engineering manager". */
     from: z.string().optional(),
     situation: z.string(),
     artifacts: z.array(Artifact).default([]),
