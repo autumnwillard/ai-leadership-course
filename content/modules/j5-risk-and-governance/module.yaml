@@ -3,7 +3,7 @@ code: J5
 title: "Risk and governance"
 block: judge
 hours: 1.0
-summary: "Keep people's data safe when your team uses AI. One lesson is ready so far, about private data that ends up in the wrong tool."
+summary: "Keep people's data safe when your team uses AI. Two lessons are ready: what to do when private data ends up in the wrong tool, and how to write a one-page policy people can follow."
 artifact: "the one-page team AI policy"
 objectives:
   - id: j5.inject

@@ -1,6 +1,6 @@
 # L1 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
 title: "Leading adoption quiz"
-intro: "Situations about helping people use AI at work. For each one, pick what you'd do and say how sure you are. You need 75% to pass, and you can retake it any time."
+intro: "Nine situations about helping people use AI at work. For each one, pick what you'd do and say how sure you are. You need seven right to pass, and you can retake it any time."
 pass: 0.75
 questions:
   # 01 · Help 40 people start using AI at work

@@ -3,7 +3,7 @@ code: J4
 title: "Cost and impact"
 block: judge
 hours: 1.0
-summary: "Explain what AI costs your team and what you get for it. The lesson that's ready takes a doubled bill apart, so you can tell Finance what to cut and what to leave alone."
+summary: "Explain what AI costs your team and what you get for it. Two lessons are ready: one takes a doubled bill apart so you can tell Finance what to cut, and one helps you choose a number that shows if AI is helping your team."
 objectives:
   - id: j4.cost
     text: "Explain an AI bill by cost per finished task, not price per token."

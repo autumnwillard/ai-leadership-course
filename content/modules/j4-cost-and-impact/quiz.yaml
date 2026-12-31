@@ -1,9 +1,9 @@
 # J4 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
-# Only J4.1 is written so far, so every question is about that lesson.
 title: "Cost and impact quiz"
-intro: "Three situations about what a team spends on AI. For each one, pick what you'd do and say how sure you are. You need all but one right to pass, and you can retake it any time."
-pass: 0.66
+intro: "Six situations about what a team spends on AI and what it gets back. For each one, pick what you'd do and say how sure you are. You need all but one right to pass, and you can retake it any time."
+pass: 0.8
 questions:
+  # 01 · Explain why your AI bill went up
   - id: j4.q.top-spender
     objective: j4.budget
     lesson: 01-why-the-bill-rose-when-prices-fell
@@ -59,6 +59,7 @@ questions:
         why: "The bill already includes what you paid. A lower price doesn't tell you what you got for it."
     explain: "Add the bill to the cost of people's time, and divide by the articles you finished. Do the same for March, so that your boss has something to compare it with."
 
+  # 02 · Choose a number that shows if AI is helping your team
   - id: j4.q.museum-guides
     objective: j4.metrics
     lesson: 02-metrics-that-resist-gaming
