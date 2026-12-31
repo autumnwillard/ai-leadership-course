@@ -1,4 +1,6 @@
 import { ClaimsToy } from "@/components/toys/claims-toy";
+import { MarkedPage } from "@/components/visuals/marked";
+import { PROPOSAL } from "@/components/visuals/marked-model";
 import { PushbackLines, ThreeJobs } from "@/components/visuals/u2a";
 
 <Step>
@@ -147,27 +149,9 @@ Open `memo-v2.md` next to the files in `context/`. Look up each number in the fi
 
 ## What was wrong with the proposal
 
-Here are the main problems in the Larkspur proposal. If you did the lab, compare them with what you and the agent found.
+Here's the Larkspur proposal from the lab, shortened. Some of its lines match what customers and engineers told you, and some don't. Look for the ones that Gwen, Marcus, Lena or Dev would question, and open a line to see what the evidence says.
 
-### "Rescheduling is our #1 churn driver"
-
-Churn means customers leaving. The research covers what customers complain about, and it doesn't say why anyone left. When the company did look at that, in October, a different problem came first: appointments that don't update in the customer's Outlook calendar.
-
-### "Recovers 25% of lost bookings across all customers"
-
-One vet's office estimated that about 1 in 4 of its clients who cancel never book again. The proposal turned that into a promise about every customer. Nobody has measured how many bookings are lost, or how many a new link would win back. This is also the kind of promise that caught Gwen out last quarter.
-
-### "Saves front desks around six hours a week each"
-
-This is one customer's guess too. An office manager at a law firm said they spend "maybe six hours a week" on the phone moving appointments. Other offices could spend much more or much less.
-
-### "Three weeks" and "No dependencies"
-
-Lena's estimate is five to seven weeks for one engineer, plus a designer. Raj, the engineer you were counting on, is busy fixing the Outlook problem until at least mid-December, and that could run into January. Your feature needs that fix as well. Every time a client moves an appointment, the calendar has to update, and for some Outlook customers it still doesn't.
-
-### What it leaves out
-
-The request comes in the very last paragraph, and it's so cautious that Gwen could miss it: "it would be worth considering whether self-serve rescheduling could potentially be prioritized". The proposal also doesn't mention that customers want staff to be told when an appointment moves, or that one wants to stop changes in the last 24 hours.
+<MarkedPage {...PROPOSAL} />
 
 ### What you can say on Thursday
 

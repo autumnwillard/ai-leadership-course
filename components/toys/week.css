@@ -1,0 +1,91 @@
+/* "Give Gwen an answer by Friday" (P1.1): sixteen squares of time, and a board of clues to spend them on. HUD tokens only. */
+.week-top, .week-key, .week-board, .week-make, .week-jobs, .week-end { --t: var(--cyan); --tg: transparent; }
+.week-top { position: sticky; top: 5.75rem; z-index: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; padding: 0.5rem 0 0.625rem; border-bottom: 1px solid var(--edge); background: var(--hull); }
+.week-top[data-done] { position: static; }
+.toy .week-top h4, .toy .week-h { scroll-margin-top: 7rem; font-family: var(--font-display); font-size: 1.125rem; }
+.week-top h4:focus, .week-board h5:focus, .week-make:focus { outline: none; }
+.week-top b { color: var(--cyan); }
+.week-strip { flex-basis: 100%; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.1875rem 0; }
+.week-strip i { display: grid; place-items: center; height: 1.625rem; }
+.week-strip i:not([data-first]):not([data-kind="free"]) { border-left-color: transparent; }
+.week-strip i[data-first] { box-shadow: -2px 0 0 var(--hull); }
+.week-strip svg.hz-i { width: 1.125rem; height: 1.125rem; stroke-width: 3; }
+.week-strip i, .week-key i { --t: var(--azure); border: 1px solid var(--t); background: rgb(90 162 255 / 0.22); transition: background-color var(--dur-slow) var(--ease-hud), border-color var(--dur-slow) var(--ease-hud); }
+.week-top [data-kind="check"], .week-key [data-kind="check"] { --t: var(--amber); background: repeating-linear-gradient(135deg, rgb(255 182 72 / 0.3) 0 4px, transparent 4px 8px); }
+.week-top [data-kind="find"], .week-key [data-kind="find"] { --t: var(--on-cyan); border-color: var(--cyan); background: var(--cyan); }
+.week-top [data-kind="make"], .week-key [data-kind="make"] { --t: var(--violet); background: rgb(183 156 255 / 0.2); }
+.week-top [data-kind="free"], .week-key [data-kind="free"] { border: 1px dashed var(--dim); background: none; }
+.week-key { display: flex; flex-wrap: wrap; gap: 0.25rem 0.875rem; margin-top: 0.5rem; font-size: 0.875rem; color: var(--dim); }
+.week-key li { display: flex; align-items: center; gap: 0.375rem; }
+.week-key i { width: 0.875rem; height: 0.875rem; }
+
+.week-h { margin-top: 1.5rem; }
+.week-board { display: grid; gap: 0.625rem; margin-top: 0.625rem; }
+.week-board > li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); align-content: start; align-items: center; gap: 0.25rem 0.625rem; padding: 0.75rem; border: 1px dashed var(--flt); background: var(--void); }
+.week-board > li[data-open] { border: 1px solid var(--edge); background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 100%, var(--plate); animation: week-turn var(--dur-reveal) var(--ease-hud); }
+.week-board > li[data-new] { border-color: var(--cyan); box-shadow: 0 0 14px -4px var(--glow); animation: week-turn var(--dur-reveal) var(--ease-hud); }
+.week-board > li[data-on] { border-color: var(--cyan); box-shadow: inset 0 0 0 1px var(--cyan); }
+@keyframes week-turn { from { opacity: 0; transform: perspective(40rem) rotateY(-50deg); } }
+.week-board svg.hz-i, .week-make svg.hz-i, .week-jobs svg.hz-i { width: 1.75rem; height: 1.75rem; stroke-width: 2.5; }
+.week-board h5 { scroll-margin-top: 13rem; font-weight: 700; line-height: 1.35; }
+.week-board p, .week-pages { grid-column: 1 / -1; }
+.week-about { font-size: 0.875rem; line-height: 1.4; color: var(--dim); }
+.week-found { line-height: 1.45; }
+.week-board button, .week-make button { min-height: 2.75rem; padding: 0.25rem 0.875rem; border: 1px solid var(--edge); font-size: 0.9375rem; color: var(--ink); cursor: pointer; scroll-margin-top: 13rem; }
+.week-board button { grid-column: 1 / -1; justify-self: start; margin-top: 0.375rem; }
+.week-board button.is-spend, .week-make button.is-spend { border-color: var(--cyan); color: var(--cyan); }
+.week-board button:hover, .week-make button:hover { background: var(--sel-fill); }
+.week-board button:disabled, .week-make button:disabled { border-color: var(--line); background: none; color: var(--dim); cursor: default; }
+.week-board button[aria-pressed="true"] { border-color: var(--cyan); background: var(--cyan); color: var(--on-cyan); font-weight: 700; }
+.week-pages { width: 100%; max-width: 16rem; margin-top: 0.25rem; }
+.week-pages [data-tone="off"], .week-answer [data-tone="off"] { --t: var(--flt); }
+.week-pages [data-tone="red"], .week-answer [data-tone="red"], .week-end [data-tone="red"] { --t: var(--red); }
+.week-pages [data-tone="teal"] { --t: var(--teal); }
+.week-answer [data-tone="amber"] { --t: var(--amber); }
+.week-answer [data-tone="cyan"] { --t: var(--cyan); }
+
+.week-make { --t: var(--violet); display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); align-items: center; gap: 0.5rem 0.625rem; margin-top: 0.625rem; padding: 0.75rem; border: 1px solid var(--line); }
+.week-make p { line-height: 1.4; }
+.week-make button { grid-column: 2; justify-self: start; }
+.week-make ul { grid-column: 1 / -1; }
+.week-made { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.week-made li { padding: 0.125rem 0.5rem; border: 1px solid var(--violet); font-size: 0.875rem; }
+
+.week-jobs > li { --t: var(--azure); display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); align-items: center; gap: 0.375rem 0.625rem; padding: 0.625rem 0; border-bottom: 1px solid var(--line-2); }
+.week-jobs > li[data-way="hand"] { --t: var(--amber); }
+.week-jobs > li[data-way="drop"] { --t: var(--flt); }
+.week-jobs p { line-height: 1.4; }
+.week-jobs p b { color: var(--t); white-space: nowrap; }
+.week-jobs > li[data-way="drop"] p b { color: var(--dim); }
+.week-jobs .seg { grid-column: 2; justify-self: start; }
+.week-jobs .seg span { padding-inline: 0.75rem; }
+.week-jobs input { scroll-margin-top: 13rem; }
+.week-jobs input:disabled + span { color: var(--dim); text-decoration: line-through; cursor: default; }
+.week-jobs .week-note { grid-column: 2; font-size: 0.9375rem; color: var(--dim); }
+
+.week-told { display: grid; gap: 0.5rem; margin-top: 0.5rem; }
+.week-told li { min-height: 2.75rem; padding: 0.625rem 0.875rem; border: 1px dashed var(--flt); color: var(--dim); }
+.week-told li[data-on] { border: 1px solid var(--cyan); color: var(--ink); }
+
+.week-end { display: grid; gap: 0.875rem; margin-top: 1rem; }
+.week-end[data-tone="teal"] { --t: var(--teal); }
+.week-end[data-tone="amber"] { --t: var(--amber); }
+.week-talk, .week-harm { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0.75rem; }
+.week-talk { --t: var(--cyan); }
+.week-talk svg.hz-i, .week-harm svg.hz-i { width: 2rem; height: 2rem; }
+.week-talk.is-gwen { padding: 0.75rem; border: 1px solid var(--edge); background: var(--plate); font-size: 1.0625rem; }
+.week-harm { padding: 0.75rem; border: 1px solid var(--t); }
+.week-harm b { color: var(--t); }
+.week-harm ul { margin-top: 0.25rem; padding-left: 1.125rem; list-style: disc; }
+.week-answer { width: 100%; max-width: 30rem; margin-inline: auto; }
+
+@media (min-width: 40rem) {
+  .week-strip { grid-template-columns: repeat(16, minmax(0, 1fr)); }
+  .week-strip i { height: 2.25rem; }
+  .week-strip svg.hz-i { width: 1.375rem; height: 1.375rem; }
+  .week-board, .week-told { grid-template-columns: 1fr 1fr; }
+  .week-make { grid-template-columns: 1.75rem minmax(0, 1fr) auto; }
+  .week-make button { grid-column: 3; }
+  .week-jobs > li { grid-template-columns: 1.75rem minmax(0, 1fr) auto; }
+  .week-jobs .seg { grid-column: 3; }
+}

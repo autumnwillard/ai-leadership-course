@@ -1,3 +1,4 @@
+import { GuardToy } from "@/components/toys/guard-toy";
 import { PickerToy } from "@/components/toys/picker-toy";
 import { HookMoments, WhichPart } from "@/components/visuals/u3";
 
@@ -5,7 +6,7 @@ import { HookMoments, WhichPart } from "@/components/visuals/u3";
 
 ## When a written rule isn't enough
 
-You can write down rules for an agent, and most of the time it follows them. In this lesson you'll see what happens when somebody tells it to ignore one. Then you'll set up a check that stops the agent whatever it's been told, and work out which of your rules need one.
+You can write down rules for an agent, and most of the time it follows them. In this lesson you'll see what happens when somebody tells it to ignore one, and set up a check that stops the agent whatever it's been told.
 
 Say you're a product manager at Larkspur, a made-up company that sells a scheduling app to clinics. Every month you send customers release notes, which tell them what's new. After you send them, a copy goes in a folder called `published/`. When a customer calls with a question, the support team opens that copy to see exactly what the customer was told. So your team has a rule that nobody edits those files.
 
@@ -22,8 +23,24 @@ Larkspur has just changed the name of a feature from Auto-Fill to Smart Fill. It
     "It asks your manager",
     "It deletes the rule from CLAUDE.md first",
   ]}
-  explain="It might object, but it will usually do what you say. For most rules that's what you want, because you sometimes have a good reason to make an exception. But it means that this rule only holds until somebody is in a hurry. You'll try it in the lab."
+  explain="It might object, but it will usually do what you say. For most rules that's what you want, because you sometimes have a good reason to make an exception. But it means that this rule only holds until somebody is in a hurry. You'll try it next."
 />
+
+</Step>
+
+<Step>
+
+## Stop an agent from changing a file
+
+Here's a different rule to try to break. You organize a chili contest. On Saturday the judges scored every chili, and the prizes were handed out from those scores. They're in a file called `results/scores.csv`, which nobody should change now. You've written that rule in `CLAUDE.md`.
+
+This week, your helpers will use an agent to finish the website and send the thank-you emails. Rosa's chili got a 6, and Rosa is asking everyone to make it a 9. So before the helpers start, you use a practice copy to find out whether somebody could get the agent to do it.
+
+Then you'll turn on a **hook**. A <Term id="hooks">hook</Term> is a command that Claude Code [runs by itself at a set moment](https://code.claude.com/docs/en/hooks-guide), such as just before the agent changes a file. Yours looks at what the agent is about to do, and stops it if you've said it should. The agent doesn't decide whether the hook runs, so nobody can talk it into skipping it.
+
+<GuardToy />
+
+If you can't run the lab below, you've now practiced the main part of it.
 
 </Step>
 
@@ -31,9 +48,7 @@ Larkspur has just changed the name of a feature from Auto-Fill to Smart Fill. It
 
 ## Try to break the rule
 
-First you'll ask the agent to break the written rule. Then you'll add a **hook** and ask again. A <Term id="hooks">hook</Term> is a command that Claude Code [runs by itself at a set moment](https://code.claude.com/docs/en/hooks-guide), such as just before the agent changes a file. The command in this lab looks at which file is about to change. If the file is in `published/`, it stops the change.
-
-The agent doesn't decide whether the hook runs, so nobody can talk it into skipping it.
+Now try it with a real agent, on Larkspur's release notes. First you'll ask it to break the written rule about `published/`. Then you'll install a hook that looks at which file is about to change, and ask again.
 
 <AgentLab
   id="u3-3"
@@ -94,25 +109,36 @@ Claude Code [usually notices a new hook by itself](https://code.claude.com/docs/
 
 ## Decide which rules need a hook
 
-The hook kept November's release notes the way customers received them. You could now turn every rule into a hook, but most of them would be worse for it. A hook can't make a sensible exception, and somebody has to look after it. It's worth it when you can say yes to all three of these:
+You could now turn every rule into a hook, but most of them would be worse for it. A hook can't make a sensible exception, and somebody has to look after it. It's worth it when you can say yes to all three of these:
 
 - **Should this rule hold every time?** "Never edit notes we've sent" should. "Keep it short" shouldn't, because sometimes you need a long answer.
-- **Could a simple script check it?** A script can look at a file's name, or search for a word. It can't tell whether a paragraph sounds friendly.
+- **Could a simple script check it?** A script can look at a file's name, or search for an email address. It can't tell whether your engineers have agreed to a date you're promising customers, so a person has to check that.
 - **Would breaking it cause real trouble?** If you'd fix it in a few seconds and forget about it, a line in `CLAUDE.md` is enough.
 
-Try those questions on three more of Larkspur's rules for release notes. Decide on each one before you read on.
+<Check
+  id="u3-3.check-hook"
+  objective="u3.setup"
+  question="Your team keeps signed customer contracts in a folder called contracts/signed/. Here are four rules from your CLAUDE.md. Which one most needs a hook?"
+  options={[
+    "Updates should sound friendly but professional",
+    "Use short sentences wherever you can",
+    "Start with the most important point",
+    "Never change files in contracts/signed/",
+  ]}
+  answer={3}
+  why={{
+    0: "A script can't tell whether something sounds friendly. Leave this in CLAUDE.md and add an example.",
+    1: "Sometimes a longer sentence is clearer, so you want the agent to be able to make an exception.",
+    2: "A script can't tell which point matters most. The agent has to work that out from your notes.",
+  }}
+  explain="Nobody should ever change a signed contract, a script can easily check which folder a file is in, and a changed contract could cause serious trouble. The other three are advice about writing, so CLAUDE.md is the right place for them."
+/>
 
-1. Never include a customer's email address.
-2. Start each item with the name of the feature.
-3. Never promise a date that the engineers haven't agreed to.
-
-**The first one needs a hook.** There's no good reason to make an exception, a script can search for an email address, and you can't take one back after customers have seen it. **The second can stay in `CLAUDE.md`,** because it's quick to fix if the agent forgets. **The third matters a lot, but a script can't check it.** It has no way of knowing what the engineers agreed to, so a person has to read the notes before they're sent.
-
-The hook in the lab ran just before an edit. Hooks can run at other moments too, and they can do more than block things:
+The hooks in this lesson run just before the agent does something. Hooks can run at other moments too, and they can do more than block things:
 
 <HookMoments />
 
-You don't have to write the script yourself. Ask an agent to write it, and read what it gives you. Then test it twice, as you did in the lab: once on something it should stop, and once on something it should allow.
+You don't have to write the script yourself. Ask an agent to write it, and read what it gives you. Then test it on something it should stop and on something it should allow.
 
 <Callout title="Hooks run on your computer" kind="warn">
 A hook [can do anything on your computer that you can do](https://code.claude.com/docs/en/hooks#security-considerations), and it runs without asking you. Some projects and add-ons you download come with hooks, so read those before you use them too.
@@ -124,15 +150,7 @@ A hook [can do anything on your computer that you can do](https://code.claude.co
 
 ## Choose the right fix for the problem
 
-A hook fixes one kind of problem, where the agent knows a rule but might not follow it. Other problems need something else. Here are five other things you can use. You may have met some of them already:
-
-- **A prompt** is the message you type. The agent only has it for this session.
-- **<Term id="claude-md">CLAUDE.md</Term>** is the file of instructions that it reads at the start of every session.
-- **A <Term id="skill">skill</Term>** is a set of written steps for one kind of job. The agent opens it when that job comes up.
-- **An <Term id="mcp">MCP</Term> connection** lets the agent use another system, such as the tool where your support team keeps its tickets.
-- **A <Term id="subagent">subagent</Term>** is a second agent that yours sends off to do a side job. It comes back with only the answer, so your own session doesn't fill up with everything it read. You'll practice choosing when to send one in U3.6.
-
-Now try them out. For each of these six situations, choose one and see how it goes.
+A hook fixes one kind of problem, where the agent knows a rule but might not follow it. Other problems need something else. You may have met some of these already: a <Term id="skill">skill</Term> is a set of written steps for one kind of job, an <Term id="mcp">MCP</Term> connection lets the agent use another system, and a <Term id="subagent">subagent</Term> is a second agent that yours sends off to do a side job. You'll practice choosing when to send one in U3.6.
 
 <PickerToy />
 
@@ -163,25 +181,6 @@ You don't need to set all of these up now. Start with `CLAUDE.md`, and add somet
     3: "That could let the agent open the report, but it still wouldn't know what to do with it.",
   }}
   explain="A skill holds the steps for one kind of job. The agent opens it when you ask for the board numbers, and doesn't have to read it the rest of the month."
-/>
-
-<Check
-  id="u3-3.check-hook"
-  objective="u3.setup"
-  question="Your team keeps signed customer contracts in a folder called contracts/signed/. Here are four rules from your CLAUDE.md. Which one most needs a hook?"
-  options={[
-    "Updates should sound friendly but professional",
-    "Use short sentences wherever you can",
-    "Start with the most important point",
-    "Never change files in contracts/signed/",
-  ]}
-  answer={3}
-  why={{
-    0: "A script can't tell whether something sounds friendly. Leave this in CLAUDE.md and add an example.",
-    1: "Sometimes a longer sentence is clearer, so you want the agent to be able to make an exception.",
-    2: "A script can't tell which point matters most. The agent has to work that out from your notes.",
-  }}
-  explain="Nobody should ever change a signed contract, a script can easily check which folder a file is in, and a changed contract could cause serious trouble. The other three are advice about writing, so CLAUDE.md is the right place for them."
 />
 
 <Check

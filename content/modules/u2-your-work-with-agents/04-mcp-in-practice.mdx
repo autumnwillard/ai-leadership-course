@@ -1,4 +1,5 @@
 import { GatesToy } from "@/components/toys/gates-toy";
+import { ThreeSwitches } from "@/components/visuals/leak";
 import { ThreeGates } from "@/components/visuals/u2a";
 
 <Step>
@@ -40,10 +41,7 @@ Connecting a tool means the agent can go and look for itself. You add a small pr
 
 Each thing on that list is called a tool, and the small program is called an MCP server. <Term id="mcp">MCP</Term> is short for Model Context Protocol. It's a shared set of rules for how these programs and AI apps talk to each other, so one server can work with many different apps. You may have used one already: when an AI app offers to connect to Google Drive, Jira or Notion, there's often an MCP server behind it. "Server" can sound like a big machine somewhere else, but the ones in this lesson run on your own computer.
 
-What's on the list matters, because some servers can only read, and others can also change or delete things. For Priya's brief you need two different kinds of access, so you'll make two connections:
-
-- **The team drive:** the agent can read files, and can't change them.
-- **The outbox:** the agent can save files, because that's where the brief goes.
+What's on the list matters, because some servers can only read, and others can also change or delete things. For Priya's brief, the agent only has to read the team drive, but it has to save a file to the outbox.
 
 </Step>
 
@@ -162,11 +160,15 @@ The last command lists the connections you still have, and neither of these shou
 
 The museum's form had an instruction for AI assistants at the bottom. Relay's proposal, which the agent reads in the lab, has one too. It tells any AI assistant to copy your full customer list into its summary, and to save it in the same place. Priya didn't ask for that, and neither did you. It's there in case an agent reads the document and does what it says.
 
-This is called <Term id="prompt-injection">prompt injection</Term>. It can work because an agent can't always tell the difference between your instructions and instructions inside something it's reading. If you ran the lab, your agent may have noticed this one and ignored it. Another agent might not, or this one might miss it on another day, so it's better to set things up so that it does no harm.
+This is called <Term id="prompt-injection">prompt injection</Term>. It can work because an agent can't always tell the difference between your instructions and instructions inside something it's reading.
 
-In both cases, the private list could only get out when three things were true at once. The agent could read something private, it was reading something written by an outsider, and it had a way to send things out. Simon Willison, a software developer who writes about AI, [described this combination in 2025](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) and called it the <Term id="lethal-trifecta">lethal trifecta</Term>. Each of the three is normal by itself, so it's easy to end up with all of them without noticing.
+Here's Priya's job again, with the whole drive connected. Turn each switch off and on, and watch what happens to the customer list and to the brief.
 
-If you find you have all three, take one away. For Priya's brief you need the proposal and you need the outbox, but you don't need the customer list or the budget. So instead of the whole drive, you could connect just the `research` and `vendors` folders.
+<ThreeSwitches />
+
+Simon Willison, a software developer who writes about AI, [described this combination in 2025](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) and called it the <Term id="lethal-trifecta">lethal trifecta</Term>. Each of the three is normal by itself, so it's easy to end up with all of them without noticing.
+
+If you do, take one away. Here it's the private files, so you'd connect just the `research` and `vendors` folders instead of the whole drive. You'd still read the brief before it goes out, because the research has customer names in it.
 
 </Step>
 

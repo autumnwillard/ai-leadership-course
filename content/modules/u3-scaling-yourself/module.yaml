@@ -67,7 +67,7 @@ lessons:
     summary: "Set up a check that blocks an agent even when you tell it to go ahead, and learn when to use something simpler."
     goals:
       - text: "Set up a check that stops an agent from changing certain files, and test that normal work still gets through."
-        practice: "Try to break the rule"
+        practice: "Stop an agent from changing a file"
       - text: "Decide which of your rules need an automatic check, and which only need to be written down."
         practice: "Decide which rules need a hook"
       - text: "Look at a problem you keep having with an agent and choose the right fix for it."
@@ -83,7 +83,7 @@ lessons:
         for: "Why you should read a hook before you use it"
       - fact: claude-code-which-feature
         for: "Which fix to use for which problem"
-    minutes: 20
+    minutes: 23
     objectives: [u3.setup]
     lab:
       id: u3-3

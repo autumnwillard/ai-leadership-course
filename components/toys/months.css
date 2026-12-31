@@ -1,0 +1,90 @@
+/* "Can your plan last until January?" (U0.2): a plan on the left, and the months happening to it on the right. HUD tokens only. */
+.months-strip, .months { --t: var(--cyan); --tg: rgb(95 230 255 / 0.45); }
+.months-strip [data-tone="teal"], .months [data-tone="teal"] { --t: var(--teal); --tg: rgb(55 220 192 / 0.45); }
+.months-strip [data-tone="red"], .months [data-tone="red"] { --t: var(--red); --tg: rgb(255 133 149 / 0.4); }
+.months [data-tone="amber"] { --t: var(--amber); --tg: rgb(255 182 72 / 0.4); }
+
+.months-strip { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); margin: 0.25rem 0 1rem; font-size: 0.8125rem; text-align: center; color: var(--dim); }
+.months-strip li { position: relative; }
+.months-strip li + li::before { content: ""; position: absolute; top: 0.625rem; right: calc(50% + 0.6875rem); left: calc(-50% + 0.6875rem); border-top: 2px solid var(--line); transition: border-color var(--dur-slow); }
+.months-strip li[data-past]::before { border-color: var(--cyan); }
+.months-strip i { display: grid; place-items: center; width: 1.375rem; height: 1.375rem; margin: 0 auto 0.25rem; border: 1px solid var(--flt); border-radius: 50%; font-style: normal; font-weight: 700; line-height: 1; }
+.months-strip [data-past] i { border-color: var(--cyan); }
+.months-strip [data-tone] i { border-color: var(--t); background: var(--t); color: var(--on-cyan); }
+.months-strip [data-now] { color: var(--ink); font-weight: 700; }
+.months-strip [data-now] i { box-shadow: 0 0 0 3px var(--hull), 0 0 0 4px var(--t), 0 0 14px 2px var(--tg); }
+
+.months { display: grid; gap: 1rem; align-items: start; }
+.months-plan { min-width: 0; border: 1px solid var(--azure); background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 100%, var(--void); }
+.months-plan[data-won] { border-color: var(--teal); box-shadow: 0 0 26px -8px var(--glow-t); }
+.months-plan h4 { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--line); font-family: var(--font-display); color: var(--azure); }
+.months-plan[data-won] h4 { color: var(--teal); }
+.months-plan li { border-bottom: 1px solid var(--line); }
+.months-plan li > * { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0.75rem; align-items: center; width: 100%; min-height: 3.75rem; padding: 0.5rem 0.75rem; text-align: left; }
+.months-plan li > button { cursor: pointer; }
+.months-plan li > button:hover { background: var(--sel-fill); }
+.months-plan [data-open] { background: var(--sel-fill); box-shadow: inset 3px 0 0 var(--cyan); }
+.months-plan [data-tone="red"] { box-shadow: inset 3px 0 0 var(--red); }
+.months-plan svg.hz-i { width: 1.75rem; height: 1.75rem; }
+.months-line { display: grid; font-size: 0.9375rem; line-height: 1.4; }
+.months-line del { font-size: 0.875rem; color: var(--dim); }
+.months-line em { font-style: normal; font-size: 0.875rem; font-weight: 700; color: var(--t); }
+.months-was { color: var(--dim); text-decoration: line-through; text-decoration-color: var(--red); }
+.months-none { color: var(--dim); }
+
+.months-days { padding: 0.75rem; font-size: 0.9375rem; }
+.months-days > span { display: flex; gap: 0.1875rem; margin-bottom: 0.25rem; }
+.months-days i { flex: 1; max-width: 1.5rem; height: 0.75rem; border: 1px solid var(--flt); }
+.months-days .is-on { border-color: var(--cyan); background: var(--cyan); }
+.months-days .is-over { border-color: var(--amber); background: repeating-linear-gradient(135deg, var(--amber) 0 3px, transparent 3px 6px); }
+.months-days[data-over] p { color: var(--amber); }
+
+.months-side { display: grid; gap: 0.75rem; justify-items: start; min-width: 0; }
+.months-side > :not(button) { width: 100%; }
+.months-side > [role="status"]:empty { display: none; }
+.months-side h4 { scroll-margin-top: 7rem; font-size: 1.125rem; line-height: 1.35; }
+.months-side h4:focus { outline: none; }
+.months-side > button { scroll-margin-top: 7rem; }
+.months-about, .months-ready { font-size: 0.9375rem; color: var(--dim); }
+.months-opts { display: grid; gap: 0.5rem; }
+.months-opts button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.875rem; align-items: center; width: 100%; min-height: 3.5rem; padding: 0.625rem 0.875rem; border: 1px solid var(--edge); text-align: left; line-height: 1.4; cursor: pointer; }
+.months-opts button:hover { background: var(--sel-fill); border-color: var(--cyan); }
+.months-opts button[aria-pressed="true"] { border-color: var(--cyan); background: var(--sel-fill); box-shadow: inset 0 0 0 1px var(--cyan); }
+.months-opts small { font-size: 0.9375rem; font-weight: 700; color: var(--cyan); white-space: nowrap; }
+.months-tried { grid-column: 1 / -1; font-size: 0.875rem; color: var(--dim); }
+.months-tried b { color: var(--red); }
+
+.months-stop b, .months-end b { color: var(--t); }
+.months-stop { --t: var(--red); font-size: 1.0625rem; }
+.months-end { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0.75rem; padding: 0.75rem; border: 1px solid var(--t); box-shadow: inset 0 0 18px -8px var(--tg); }
+.months-end svg.hz-i { width: 2.25rem; height: 2.25rem; }
+
+.months-feed { display: grid; gap: 0.375rem; }
+.months-feed > li { --t: var(--flt); border: 1px solid var(--line); border-left: 3px solid var(--t); background: var(--plate); font-size: 0.9375rem; line-height: 1.45; animation: months-in var(--dur-slow) var(--ease-hud); }
+.months-feed > li[data-tone="red"] { --t: var(--red); }
+.months-feed > li[data-tone="teal"] { --t: var(--teal); }
+@keyframes months-in { from { opacity: 0; transform: translateY(-8px); } }
+.months-feed time { font-family: var(--font-mono); font-size: 0.875rem; color: var(--dim); }
+.months-feed summary { position: relative; display: grid; min-height: 2.75rem; padding: 0.5rem 2.25rem 0.5rem 0.875rem; list-style: none; cursor: pointer; }
+.months-feed summary::-webkit-details-marker { display: none; }
+.months-feed summary::after { content: "+"; position: absolute; right: 0.875rem; top: 0.375rem; font-family: var(--font-mono); font-size: 1.25rem; color: var(--cyan); }
+.months-feed [open] > summary::after { content: "−"; }
+.months-feed summary:hover { background: var(--sel-fill); }
+.months-feed summary b { font-size: 0.875rem; color: var(--t); }
+.months-feed > li:not([data-tone]) summary b { color: var(--dim); }
+.months-what { font-weight: 700; line-height: 1.35; }
+.months-feed details > p { padding-inline: 0.875rem; }
+.months-feed details > p:last-child { padding-bottom: 0.75rem; }
+.months-feed a { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
+.months-feed a svg { display: inline; width: 0.8125rem; height: 0.8125rem; margin-left: 0.1875rem; vertical-align: -0.0625rem; }
+.months-fx { margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--line-2); }
+.months-fx b { color: var(--t); }
+
+@media (min-width: 48rem) {
+  .months { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); }
+  /* The plan stays in view while the months happen to it. */
+  .months-plan { position: sticky; top: 6.5rem; }
+}
+@media (max-width: 47.99rem) {
+  .months-strip { margin-inline: -0.5rem; }
+}

@@ -1,10 +1,11 @@
+import { InterviewToy } from "@/components/toys/interview-toy";
 import { FiftyEchoes, TwoReadings } from "@/components/visuals/p12";
 
 <Step>
 
 ## Can AI stand in for your customers?
 
-Interviewing customers takes time, and AI can help with parts of it. It can also do something that looks like interviewing but isn't: play the customer and make up the answers. In this lesson you'll turn those made-up answers into good questions for real people. Then you'll read part of an interview and compare what you noticed with what an AI noticed.
+Interviewing customers takes time, and AI can help with parts of it. It can also do something that looks like interviewing but isn't: play the customer and make up the answers. In this lesson you'll interview a front desk manager yourself, and see what AI customers can't give you. Then you'll read part of a second interview and compare what you noticed with what an AI noticed.
 
 Here's the situation. You're a product manager at <Term id="larkspur">Larkspur</Term>, a made-up company that sells a scheduling app to clinics. When a client needs to move an appointment, the clinic can send them a link to do it online. But at a lot of clinics, clients still phone, and somebody at the front desk moves the appointment for them.
 
@@ -28,21 +29,17 @@ Jordan, from Sales, has a faster idea: "I can get you 50 interviews by tomorrow.
 
 <Step>
 
-## Why 50 AI interviews don't beat two real ones
+## Find out why clients phone
 
-When an AI plays a customer, it's called a synthetic user. Here's what you get from 50 of them, next to what you get from two real managers.
+Before you answer Jordan and Gwen, you have the first of your two real interviews, with Nell. Jordan has already tried one AI interview, and sends you three things the AI manager said:
 
-<FiftyEchoes />
+- "Clients find the link confusing."
+- "We lose about an hour every Monday to phone calls."
+- "I'd love it if clients got a second reminder with the link in it."
 
-There are three problems with using the 50 to decide what to build:
+Nobody at a real front desk said any of that, so these are only guesses. Nell can tell you what really happens, if you ask in a way that lets them.
 
-- **They mostly tell you what you'd expect.** You interview people to hear what you didn't think of. A real manager might say that the doctors work from a paper list, so somebody at the desk has to write the change down anyway. An AI is unlikely to bring that up, because nothing in your description mentioned paper.
-- **You can't count them.** If 40 of the 50 say the link is confusing, that isn't 40 people. It's the same AI, given the same description 40 times.
-- **They tend to agree with you.** Ask an AI manager whether a better link would help, and there's a good chance it says yes. AI often goes along with whatever you seem to want, which is called <Term id="sycophancy">sycophancy</Term>. When the research firm Nielsen Norman Group tried out AI customers in 2024, it found their feedback was ["often favorable and vague"](https://www.nngroup.com/articles/synthetic-users/).
-
-Teresa Torres, who teaches product teams how to interview customers, made a similar point in June 2024. Torres wrote that synthetic customers give you [generalizations and made-up specifics](https://www.producttalk.org/generative-ai-discovery/), and called the result "a nice summary of pretend people". AI tools have changed since then, but a newer one still hasn't worked at your customers' front desks.
-
-So your answer to Gwen is that 50 isn't more than two here, because none of the 50 is a person. The danger is that somebody puts "managers told us the link is confusing" on a slide, and the team spends months on a problem nobody has confirmed.
+<InterviewToy />
 
 </Step>
 
@@ -50,90 +47,56 @@ So your answer to Gwen is that 50 isn't more than two here, because none of the 
 
 ## Turn a guess into a good question
 
-You don't have to throw Jordan's idea away. What the AI says is a guess, and a guess can remind you to ask about something. The trick is to ask in a way that doesn't give the guess away.
+If you asked Nell whether the link is confusing, they said it could be clearer. That question suggests its own answer, so it's called a leading question. It's easy to just say yes to one, and "Would a second reminder help?" has the same problem.
 
-Say the AI manager tells you, "Clients find the link confusing." You could ask a real manager, "Do clients find the link confusing?" But that suggests the answer, and it's easy to just say yes. It's called a leading question. Ask this one instead: "Tell me about the last time a client phoned to move an appointment. What did they say?" If the link confused them, you'll probably hear about it. If it was something else, you'll hear that too. Torres [recommends asking about the last time](https://www.producttalk.org/story-based-customer-interviews/) something happened, because people aren't very good at summing up what they usually do.
+"Why do your clients phone?" doesn't suggest an answer, but Nell could only guess, because they had to sum up a lot of different calls. People aren't very good at that, so Teresa Torres, who teaches product teams how to interview customers, [recommends asking about the last time](https://www.producttalk.org/story-based-customer-interviews/) something happened. Once Nell is talking about one real call, you can ask what the client said and did.
 
-Now try it yourself. Here are two more things the AI manager said. For each one, write a question for a real manager that doesn't suggest an answer.
+So let the AI's guess choose the subject, and leave the guess itself out of your question. For "We lose about an hour every Monday", you could ask, "What was last Monday morning like at the desk?" That still makes sense if Mondays are quiet.
 
-1. "We lose about an hour every Monday to phone calls."
-2. "I'd love it if clients got a second reminder with the link in it."
+AI can help you get ready, too. Paste in your questions and ask it, "Flag every question that suggests its own answer." Or let it play a manager, so you can practice following up. Just don't write down its answers as if a customer said them.
 
-</Step>
+Now try it with another team at Larkspur. They want to know why salon owners turn off the reminder texts that go to their clients.
 
-<Step>
-
-## Compare your questions with ours
-
-1. **"What was last Monday morning like at the desk?"** Follow up with "How long did the calls take?" if they mention calls. If you ask "Do you lose a lot of time on Mondays?", you've told them both the day and the problem.
-2. **"What happens after you send a client the link?"** If you ask "Would a second reminder help?", most people will politely say yes. That doesn't tell you what they'd do.
-
-Yours can be worded differently. Check that each one asks about something that really happened, and that it would still make sense if the AI's guess was wrong.
-
-AI is useful for checking your questions, too. Paste in your list and ask it, "Flag every question that suggests its own answer." Then rewrite those yourself. You can also practice by letting the AI play a manager, so you get used to asking follow-up questions. Just don't write down its answers as if a customer said them.
-
-</Step>
-
-<Step>
-
-## Write down what you noticed first
-
-Now it's a week later, and you've done your first real interview. Here's part of the transcript. (We made this up for the lesson, like the rest of Larkspur.)
-
-**You:** Tell me about the last time somebody phoned to move an appointment.
-
-**Manager:** This morning. A client wanted to move their own visit and their son's together. The link only does one at a time, so I did both.
-
-**You:** Does that happen often?
-
-**Manager:** No, that's the only one I can remember. Mostly it's our older clients. We send them the link and they phone anyway, because they don't trust it. One of them thought it was a scam.
-
-**You:** What's the link like for you to use?
-
-**Manager:** It's fine.
-
-That's the end of the transcript. But you were in the room, so you know one more thing. Before the manager said "It's fine", there was a long pause.
-
-Write two or three short notes on what you learned. Do that before you go on, because next you'll see what an AI made of the same transcript.
+<Check
+  id="p2-2.check-claim"
+  objective="p2.discovery"
+  question="An AI playing a salon owner says, 'About a third of my clients complain about the reminder texts.' What should the team do with that?"
+  options={[
+    "Put it in the slides as an example of what owners say",
+    "Use it to work out how many clients are unhappy",
+    "Delete it, because nothing an AI customer says is useful",
+    "Ask real owners what clients have said about the texts",
+  ]}
+  answer={3}
+  why={{
+    0: "People who see the slide will think a real owner said it.",
+    1: "Nobody counted anything to get 'a third', so whatever you work out from it is made up too.",
+    2: "You can't use it as evidence, but it can still remind you to ask about complaints.",
+  }}
+  explain="It's a guess, so use it to choose what to ask. Notice that the question doesn't mention 'a third' or suggest that clients complain, so an owner can give a different answer."
+/>
 
 </Step>
 
 <Step>
 
-## Compare your notes with the AI's
+## Why 50 AI interviews don't beat two real ones
 
-You paste the transcript into an AI and ask for the main themes. It gives you three:
+Now back to Jordan's idea. When an AI plays a customer, it's called a synthetic user. Here's what you get from 50 of them, next to two real managers.
 
-1. Older clients don't trust the link.
-2. Managers move bookings for two family members together.
-3. The link works well for managers.
+<FiftyEchoes />
 
-Here's how that might compare with your own notes.
+There are three problems with using the 50 to decide what to build:
 
-<TwoReadings />
+- **They mostly tell you what you'd expect.** A real manager might say that the doctors work from a paper list. An AI is unlikely to bring that up if your description doesn't mention paper.
+- **You can't count them.** If 40 of the 50 say the link is confusing, that isn't 40 people. It's the same AI, given the same description 40 times.
+- **They tend to agree with you.** Real people do that to be polite, but you can ask them about something that happened. AI often goes along with whatever you seem to want, which is called <Term id="sycophancy">sycophancy</Term>. When the research firm Nielsen Norman Group tried out AI customers in 2024, it found their feedback was ["often favorable and vague"](https://www.nngroup.com/articles/synthetic-users/).
 
-You both noticed the first one. The other two need checking, so go back to the interview:
+Torres made a similar point in June 2024, writing that synthetic customers give you [generalizations and made-up specifics](https://www.producttalk.org/generative-ai-discovery/), and called the result "a nice summary of pretend people". AI tools have changed since then, but a newer one still hasn't worked at your customers' front desks.
 
-- **Bookings for two family members.** Maybe you missed this one, and it's useful. But the AI wrote "managers", as if it happens a lot. In the transcript, one manager remembers it happening once.
-- **The link works well for managers.** All the AI had to go on was "It's fine", because this transcript doesn't show the pause. Torres points out that most AI tools [only work from the transcript](https://www.producttalk.org/customer-interview-analysis-ai/), so they miss tone of voice and body language. You heard it, so you have a reason to doubt that answer. Ask the manager to show you how they use the link.
+So your answer to Gwen is that 50 isn't more than two here, because none of the 50 is a person. The 50 can still give you things to ask about. The danger is that somebody puts "managers told us the link is confusing" on a slide, and the team spends months on a problem nobody has confirmed.
 
-Now imagine you'd read the AI's list first. It sounds sensible, so you'd probably look through the transcript for those three themes, and find all three. You might never think about the pause again. That's why it helps to do it in this order:
-
-1. **Write your own notes** within an hour of the interview, while you still remember it. Five rough bullets are enough.
-2. **Ask the AI for its themes.** Don't show it your notes, or it may just agree with them.
-3. **Look up every difference** in the transcript. Check the AI's quotes and numbers there too, which U2.1 shows you how to do.
-
-Torres used to be against using AI to find themes in interviews. In December 2025, Torres and Petra Wille, a product coach, said they [now see a use for it](https://www.producttalk.org/customer-interview-analysis-all-things-product-podcast-with-teresa-torres-petra-wille/), **but only if the interviews were good and you tell the AI what it needs to know about them**. That condition matters, because AI can't find an answer to something you never asked.
-
-So what do you tell Jordan and Gwen? One real interview has already given you a reason to look into: some older clients don't trust a link in a message. It's only one clinic, so you'll ask about it in the second interview. And Jordan can help, because Sales knows a lot of customers: "Let's keep the 50 as a list of guesses. Could you get me three more front desk managers to talk to?"
-
-</Step>
-
-<Step>
-
-## Try it on a new project
-
-These questions are about another team at Larkspur. They want to know why salon owners turn off the reminder texts that go to their clients.
+The team that's asking about reminder texts has the same choice to make.
 
 <Check
   id="p2-2.check-use"
@@ -154,6 +117,59 @@ These questions are about another team at Larkspur. They want to know why salon 
   explain="This makes the questions better, and the answers still come from real owners. In the other three, the AI's guesses decide what the team asks or what it notices."
 />
 
+</Step>
+
+<Step>
+
+## Write down what you noticed first
+
+Now it's a week later, and you're interviewing the second manager, who works at a different clinic. Here's part of the transcript. (It's made up, like the rest of Larkspur.)
+
+**You:** Tell me about the last time somebody phoned to move an appointment.
+
+**Manager:** This morning. A client wanted to move their own visit and their son's together. The link only does one at a time, so I did both.
+
+**You:** Does that happen often?
+
+**Manager:** No, that's the only one I can remember. Mostly it's our older clients. We send them the link and they phone anyway, because they don't trust it. One of them thought it was a scam.
+
+**You:** What's the link like for you to use?
+
+**Manager:** It's fine.
+
+That's the end of the transcript. But you were in the room, so you know one more thing. Before the manager said "It's fine", there was a long pause.
+
+Write two or three short notes on what you learned before you go on. Next you'll see what an AI made of the same transcript.
+
+</Step>
+
+<Step>
+
+## Compare your notes with the AI's
+
+You ask an AI for the main themes in the transcript, and it gives you three:
+
+1. Older clients don't trust the link.
+2. Managers move bookings for two family members together.
+3. The link works well for managers.
+
+Here's how that might compare with your own notes.
+
+<TwoReadings />
+
+The first one is on both lists. The other two need checking, so go back to the interview:
+
+- **Bookings for two family members.** Maybe you missed this one, and it's useful. But the AI wrote "managers", as if it happens a lot. In the transcript, one manager remembers it happening once.
+- **The link works well for managers.** All the AI had to go on was "It's fine", because this transcript doesn't show the pause. Torres points out that most AI tools [only work from the transcript](https://www.producttalk.org/customer-interview-analysis-ai/), so they miss tone of voice and body language. You heard it, so you have a reason to doubt that answer. Ask the manager to show you how they use the link.
+
+If you'd read the AI's list first, you'd probably have looked for those three themes, found all three, and never thought about the pause again. That's why it helps to do it in this order:
+
+1. **Write your own notes** within an hour of the interview, while you still remember it.
+2. **Ask the AI for its themes.** Don't show it your notes, or it may just agree with them.
+3. **Look up every difference** in the transcript. Check the AI's quotes and numbers there too, which U2.1 shows you how to do.
+
+The team that's asking about reminder texts did it the other way round.
+
 <Check
   id="p2-2.check-order"
   objective="p2.discovery"
@@ -173,24 +189,15 @@ These questions are about another team at Larkspur. They want to know why salon 
   explain="Priya checked that the themes are there, but not whether anything is missing. If Priya had written notes first, there would be two separate lists to compare, and the differences would show where to look again."
 />
 
-<Check
-  id="p2-2.check-claim"
-  objective="p2.discovery"
-  question="An AI playing a salon owner says, 'About a third of my clients complain about the reminder texts.' What should the team do with that?"
-  options={[
-    "Put it in the slides as an example of what owners say",
-    "Use it to work out how many clients are unhappy",
-    "Delete it, because nothing an AI customer says is useful",
-    "Ask real owners what clients have said about the texts",
-  ]}
-  answer={3}
-  why={{
-    0: "People who see the slide will think a real owner said it.",
-    1: "Nobody counted anything to get 'a third', so whatever you work out from it is made up too.",
-    2: "You can't use it as evidence, but it can still remind you to ask about complaints.",
-  }}
-  explain="It's a guess, so use it to choose what to ask. Notice that the question doesn't mention 'a third' or suggest that clients complain, so an owner can give a different answer."
-/>
+Torres used to be against using AI to find themes in interviews. In December 2025, Torres and Petra Wille, a product coach, said they [now see a use for it](https://www.producttalk.org/customer-interview-analysis-all-things-product-podcast-with-teresa-torres-petra-wille/), **but only if the interviews were good and you tell the AI what it needs to know about them**. AI can't find an answer to something you never asked.
+
+</Step>
+
+<Step>
+
+## Answer Jordan and Gwen
+
+So what do you tell Jordan and Gwen? Your two real interviews have given you two different reasons to look into. At Nell's clinic, the link had already stopped working when clients got it. At the other one, some older clients don't trust a link in a message. That's only two clinics, so you need to hear from more, and Jordan can help, because Sales knows a lot of customers: "Let's keep the 50 as a list of guesses. Could you get me three more front desk managers to talk to?"
 
 </Step>
 

@@ -39,9 +39,9 @@ lessons:
     summary: "Turn words like \"accurate and helpful\" into checks that two people would use the same way."
     goals:
       - text: "Rewrite a vague word like \"helpful\" as a pass or fail check that two people would use the same way."
-        practice: "Rewrite three pieces of feedback"
+        practice: "Beat the check, then fix it"
       - text: "Sort your checks into the ones a computer program can do and the ones that need a person's judgment."
-        practice: "Rewrite three pieces of feedback"
+        practice: "Beat the check, then fix it"
     sources:
       - fact: husain-shankar-pass-fail-one-expert
         for: "Pass or fail instead of ratings, with one person who decides"

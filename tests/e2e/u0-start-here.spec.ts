@@ -94,10 +94,7 @@ test("U0.2 timeline: sourced events, keyboard lane filter, checks, axe", async (
   await page.keyboard.press("Enter");
   await expect(events).toHaveCount(total);
 
-  // Prediction and checks.
-  const predict = page.locator("fieldset", { has: page.getByRole("button", { name: "Lock in prediction" }) });
-  await predict.getByText("Some of the strongest models are offered only").click();
-  await predict.getByRole("button", { name: "Lock in prediction" }).click();
+  // Checks.
   const graded = page.locator("fieldset", { has: page.getByRole("button", { name: "Check answer" }) });
   const nChecks = await graded.count();
   expect(nChecks).toBeGreaterThanOrEqual(2);

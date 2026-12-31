@@ -74,48 +74,6 @@ export function BottleneckMoves() {
   );
 }
 
-export function WeekShift() {
-  const u = 20;
-  const x0 = 10;
-  return (
-    <HoloFigure title="Same 16 hours, moved to the scarce work" caption="Customers, choosing and trying builds are blocks A, G and H. Documents and scanning are B to E.">
-      <svg viewBox="0 0 340 262" style={{ maxWidth: 540 }} role="img" aria-label="Last week: 11.5 hours on documents and scanning, 1 hour in the status meeting, 3.5 hours on customers, choosing and trying builds. Reworked: 5 hours on documents and scanning, and 11 hours on customers, choosing and trying builds. 7.5 hours moved.">
-        <T x={x0} y={18} a="start" k="q">Last week</T>
-        <g data-tone="azure">
-          <rect className="hz-p12-fill" x={x0} y={28} width={11.5 * u} height={50} />
-          <T x={x0 + 115} y={49}>Documents, scanning</T>
-          <text x={x0 + 115} y={69} textAnchor="middle" className="hz-t is-k">11.5 h</text>
-        </g>
-        <g data-tone="amber">
-          <rect className="hz-p12-fill" x={x0 + 230} y={28} width={u} height={50} />
-          <path className="hz-l" d={`M${x0 + 240} 28V18H262`} />
-          <T x={266} y={18} a="start">Meeting</T>
-        </g>
-        <g data-tone="cyan">
-          <rect className="hz-p12-fill" x={x0 + 250} y={28} width={3.5 * u} height={50} />
-          <text x={x0 + 285} y={59} textAnchor="middle" className="hz-t is-k">3.5 h</text>
-          {/* what moved */}
-          <rect className="hz-p12-haze" x={x0 + 100} y={80} width={150} height={78} />
-          {[125, 155, 185, 215, 245].map((x) => <path key={x} className="hz-run amb" d={`M${x} 82V150`} opacity="0.7" />)}
-          <rect x={121} y={104} width={128} height={28} fill="var(--void)" stroke="var(--t)" />
-          <T x={185} y={123} k="k">7.5 hours freed</T>
-          <rect className="hz-p12-fill hz-g" x={x0 + 100} y={160} width={11 * u} height={56} />
-          <T x={x0 + 210} y={183}>Customers, choosing,</T>
-          <T x={x0 + 210} y={203}>trying builds</T>
-          <text x={x0 + 320} y={238} textAnchor="end" className="hz-p12-num">11 h</text>
-        </g>
-        <g data-tone="azure">
-          <rect className="hz-p12-fill" x={x0} y={160} width={5 * u} height={56} />
-          <T x={x0 + 50} y={183}>Briefing,</T>
-          <T x={x0 + 50} y={203}>checking</T>
-          <text x={x0} y={238} className="hz-p12-num">5 h</text>
-        </g>
-        <T x={170} y={256} k="q">Reworked</T>
-      </svg>
-    </HoloFigure>
-  );
-}
-
 /* ---------- P1.2 */
 
 export function SplitTheBundle() {
@@ -163,43 +121,6 @@ export function SplitTheBundle() {
 }
 
 /* ---------- P1.3 */
-
-export function SourceScale() {
-  const block = (x: number, y: number, label: string) => (
-    <g key={label}>
-      <rect x={x - 60} y={y} width={120} height={27} fill="var(--void)" />
-      <rect className="hz-p12-fill" x={x - 60} y={y} width={120} height={27} />
-      <T x={x} y={y + 19}>{label}</T>
-    </g>
-  );
-  return (
-    <HoloFigure title="Weighing up Torres's article on testing an AI coach" caption="The reasons to trust it weigh more. Still check any advice that would lead you to buy a course or the partner's tool.">
-      <svg viewBox="0 0 340 290" style={{ maxWidth: 500 }} role="img" aria-label="A balance scale. The left pan, reasons to trust it, holds three weights: built it, you can try it, says what failed. The right pan, reasons to check, holds two: sells courses, has a tool partner. The scale tips to the left.">
-        <Projector cx={170} cy={262} rx={78} />
-        <g data-tone="azure">
-          <path className="hz-l hz-g" d="M170 48V258M150 260H190" strokeWidth="2.5" />
-          <path className="hz-l hz-g" d="M74 60L266 36" strokeWidth="2.5" />
-          <circle cx={170} cy={48} r={6} className="hz-b" />
-        </g>
-        <g data-tone="teal">
-          <T x={74} y={42} k="k">Trust</T>
-          <path className="hz-l" d="M74 60L10 202M74 60L138 202" opacity="0.55" />
-          <path className="hz-l hz-g" d="M4 202H144Q134 222 74 222T4 202Z" />
-          {block(74, 116, "Built it")}
-          {block(74, 145, "You can try it")}
-          {block(74, 174, "Says what failed")}
-        </g>
-        <g data-tone="amber">
-          <T x={266} y={20} k="k">Check</T>
-          <path className="hz-l" d="M266 36L202 160M266 36L330 160" opacity="0.55" />
-          <path className="hz-l hz-g" d="M196 160H336Q326 180 266 180T196 160Z" />
-          {block(266, 103, "Sells courses")}
-          {block(266, 132, "Tool partner")}
-        </g>
-      </svg>
-    </HoloFigure>
-  );
-}
 
 export function TwoQuestions() {
   return (

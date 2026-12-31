@@ -205,54 +205,6 @@ export async function CourseRoute() {
   );
 }
 
-/* --- U0.2: five changes, and the line of an April plan each one affects */
-
-const PLAN: { icon: HoloIconName; line: string; value: string; now: string }[] = [
-  { icon: "brain", line: "Model", value: "use the best one", now: "The best one keeps changing" },
-  { icon: "money", line: "Budget", value: "April's prices", now: "Prices have moved since" },
-  { icon: "lock", line: "Access", value: "sign up and start", now: "You may need approval" },
-  { icon: "eye", line: "Review", value: "same as always", now: "There's more to check" },
-  { icon: "flag", line: "Rules and safety", value: "sort out later", now: "Some rules already apply" },
-];
-
-export function PlanMarkup() {
-  return (
-    <HoloSteps
-      title="What changed for each line of the plan"
-      steps={[
-        { label: "New models keep coming out", text: "In September and October, four labs released new models: Anthropic, OpenAI, Meta and Google. By late December, Anthropic and OpenAI had already replaced some of theirs. So the best model in April probably isn't the best one now, and the one you pick today may not be for long." },
-        { label: "Most prices fell, but not all of them", text: "AI use is billed by the token, a small chunk of text. In September, OpenAI and Anthropic both cut prices on the same day. Google launched a model at a temporary price that was set to double after November 30. Your bill also depends on how much text the assistant reads, so a lower price doesn't always mean a smaller bill." },
-        { label: "Some models aren't open to everyone", text: "Anthropic offers the less restricted version of its top model only to organizations that have been verified. Google gave one new model to security teams about two weeks before other customers. In June, a top Anthropic model was suspended for nearly three weeks after a US government order. OpenAI cancelled a model after safety testing." },
-        { label: "Agents write more, and people have to check it", text: "On GitHub, a site where teams store and review code, 17% of proposed changes started as an agent's draft in March. By September it was more than 40%. In one study of companies using agents, people proposed about a third more changes, and each one took 56% longer to get through review." },
-        { label: "Some rules can't wait", text: <>The EU now requires AI-made content to be marked. For new AI products, that started on August 2, 2026. Products that were already on sale got until <b>December 2, 2026</b>. Its rules for high-risk uses, such as hiring, were pushed back to December 2027 and August 2028. Safety can&apos;t wait either: at one company, a coding agent published a secret key by mistake, and an outsider used it to download saved samples of what customers had typed.</> },
-      ]}
-    >
-      <div className="hz-u0-plan">
-        <p>Our AI plan, April 2026</p>
-        <ol>
-          {PLAN.map((p, i) => {
-            const since = [1, 2, 3, 4, 5].slice(i).join(" ");
-            return (
-              <li key={p.line}>
-                <i aria-hidden="true" className="hz-u0-now" data-on={i + 1} data-hide="" />
-                <HoloIcon name={p.icon} />
-                <p>
-                  <b>{p.line}:</b>{" "}
-                  <span className="hz-u0-was">
-                    {p.value}
-                    <i aria-hidden="true" data-on={since} data-hide="" />
-                  </span>
-                </p>
-                <p data-tone="amber" data-on={since} data-hide="" className="hz-u0-fix">{p.now}</p>
-              </li>
-            );
-          })}
-        </ol>
-      </div>
-    </HoloSteps>
-  );
-}
-
 /* --- U0.4: one booking in 50 goes missing */
 
 const LOST = 33;

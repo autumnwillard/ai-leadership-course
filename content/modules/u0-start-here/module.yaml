@@ -34,7 +34,7 @@ lessons:
     minutes: 10
     goals:
       - text: "Go through a plan that uses AI and pick out the lines that need changing."
-        practice: "Try it on other plans"
+        practice: "Write a plan that lasts until January"
       - text: "Decide whether to switch to a new AI model by trying it on your own work."
         practice: "Try it on other plans"
       - text: "Look up when a new AI rule starts to cover something your company already sells."
@@ -42,6 +42,24 @@ lessons:
     sources:
       - fact: fable-5-suspension
         for: "A model that was taken away for nearly three weeks"
+      - fact: mythos-gated-access
+        for: "A model you can only get if your organization is verified"
+      - fact: eu-omnibus-in-force
+        for: "When the EU changed its AI law"
+      - fact: eu-gpai-and-transparency
+        for: "When the EU's rules about being open that AI is involved began"
+      - fact: opus-5-5-launch
+        for: "Anthropic's price cut in September"
+      - fact: gpt-6-sol-luna-price-war
+        for: "OpenAI's cheaper models, released the same day"
+      - fact: gemini-4-argon
+        for: "A temporary price that was set to double"
+      - fact: together-agent-credential-leak
+        for: "A coding agent that gave away a secret key"
+      - fact: openai-fine-tuning-shutdown
+        for: "OpenAI's training service closing"
+      - fact: agents-prs-vs-issues-2026
+        for: "More code changes and a longer wait for review at companies using agents"
       - fact: gpt-6-1-astra-cancelled
         for: "A model that was cancelled after testing"
       - fact: benchmark-margins-unreliable
