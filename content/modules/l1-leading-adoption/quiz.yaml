@@ -1,6 +1,6 @@
 # L1 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
 title: "Put AI to work at a larger scale quiz"
-intro: "Twelve situations about AI at a larger scale. For each one, pick what you'd do and say how sure you are. You need nine right to pass, and you can retake it any time."
+intro: "Eighteen situations about AI at a larger scale. For each one, pick what you'd do and say how sure you are. You need fourteen right to pass, and you can retake it any time."
 pass: 0.75
 questions:
   # 01 · Decide where AI should change how work gets done
