@@ -548,7 +548,7 @@ test("an unwritten lesson says so and offers nothing to open", async ({ page }) 
   await openReady(page);
   await explore(page).focus();
   await page.keyboard.press("Enter");
-  // The course ends with the capstones, which aren't written; Previous wraps round from the first lesson.
+  // The course ends with a capstone that isn't written yet; Previous wraps round from the first lesson.
   const prev = card(page).getByRole("button", { name: "Previous lesson" });
   for (let i = 0; i < 6; i++) await prev.click();
   await expect(card(page).locator(".hc-pos")).toHaveText(new RegExp(`^Lesson ${LESSONS.length}/ of ${LESSONS.length}$`));

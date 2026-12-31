@@ -39,7 +39,8 @@ const PAGES = [
   "/m/j5-risk-and-governance/02-permissions-and-sandboxing-you-should-demand",
   "/m/j5-risk-and-governance/03-work-nobody-understands",
   "/m/e3-review-quality-and-security/01-when-pr-volume-triples",
-  "/m/capstones", // nothing written yet
+  "/m/capstones",
+  "/m/capstones/03-the-mostly-fine-feature",
   "/m/e1-piloting-coding-agents",
   "/m/e1-piloting-coding-agents/quiz",
   "/m/e1-piloting-coding-agents/02-designing-a-fair-bake-off",

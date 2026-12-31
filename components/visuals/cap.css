@@ -1,0 +1,9 @@
+/* One cause, two effects (CAP.3). HUD tokens only. */
+.hz-cap, .hz-cap ol, .hz-cap ul { display: grid; gap: 1.5rem; }
+.hz-cap .hz-card { position: relative; display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: center; gap: 0.75rem; line-height: 1.4; }
+.hz-cap .hz-card svg { width: 2rem; height: 2rem; }
+.hz-cap ol .hz-card::after { content: ""; position: absolute; top: 100%; left: 50%; height: 1.5rem; border-left: 2px solid var(--t); }
+@media (min-width: 40rem) {
+  .hz-cap ul { position: relative; grid-template-columns: 1fr 1fr; padding-top: 1rem; }
+  .hz-cap ul::before { content: ""; position: absolute; top: 0; left: 25%; right: 25%; height: 1rem; border: 2px solid var(--amber); border-bottom: 0; }
+}
