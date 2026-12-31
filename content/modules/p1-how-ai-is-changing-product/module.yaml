@@ -20,7 +20,7 @@ lessons:
       - text: "Sort the work in your week into what to keep, what to hand to an agent and what to drop."
         practice: "Plan a better week"
       - text: "Find what's holding a team up when it makes more but customers don't notice."
-        practice: "Why more output isn't enough"
+        practice: "Plan a better week"
     sources:
       - fact: agents-prs-vs-issues-2026
         for: "More work started, a little more finished, longer waits"

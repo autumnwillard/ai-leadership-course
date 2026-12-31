@@ -1,44 +1,18 @@
-import { PlanMarkup } from "@/components/visuals/u0";
+import { MonthsToy } from "@/components/toys/months-toy";
 
 <Step>
 
-## Does a plan from April still hold?
+## Write a plan that lasts until January
 
-Let's take a plan that was written in April 2026 and see how much of it is still true.
+In this lesson you'll write a short plan in April 2026, then watch what really happened in AI from June to December and see which parts of your plan are still right.
 
-You're a product manager, so you decide what your team builds. Your company makes an app that small shops use to run their online orders, and some of those shops are in the EU. In April you wrote a plan to add an AI assistant that answers shoppers' emails, like "Where's my order?" The engineers have been busy with another project, so they'll start building the assistant in January.
+You're a product manager, so you decide what your team builds. Your company makes an app that small shops use to run their online orders, and some of those shops are in the EU. You want to add an AI assistant that answers shoppers' emails, like "Where's my order?"
 
-The plan says five things about AI:
+The engineers are busy with another project and can't start until January. But they need your plan now, so it has to still be right eight months later. If part of it goes out of date and nobody notices, the team could spend January building on a model they can't get, or launch something that legal then stops.
 
-- **Model: use the best one.** The model is the AI itself, the part that reads an email and writes a reply. You don't make your own. You pay a company like OpenAI, Anthropic or Google to use one of theirs. People often call these companies AI labs.
-- **Budget: April's prices.** You pay for every email the assistant reads and every reply it writes, so you used the price list to estimate the monthly bill.
-- **Access: sign up and start.** You assumed that anyone who pays can use any model.
-- **Review: same as always.** Your engineers will use AI <Term id="agent">agents</Term> to help write the code. Another engineer checks each change before it goes into the app, and you didn't plan any extra time for that.
-- **Rules and safety: sort out later.** You left this until the assistant was nearly finished.
+The plan has five lines about AI. Pick what each one should say. Some choices take days of your team's time to get ready, and they can only spare 12.
 
-It's now late December, and your boss asks whether the plan still holds. Nobody has looked at it for eight months. If a line is out of date and you don't notice, the team could spend January building on a model you can't get, or launch something that legal then stops. So your job is to go through the five lines and say which ones need to change.
-
-<Predict
-  id="u0-1.predict-access"
-  question="Take the access line first. Since the spring, what has changed about getting hold of the very strongest AI models?"
-  options={[
-    "Anyone who signs up as a developer gets the newest top model on launch day",
-    "Mostly price: the top models got much cheaper",
-    "Some of the strongest models are offered only to approved organizations, and others were pulled or cancelled",
-    "Not much: the same few models lead, on the same terms",
-  ]}
-  explain="Paying isn't always enough anymore. Anthropic offers the less restricted version of its top model only to organizations that have been verified. An earlier top model from Anthropic was suspended for nearly three weeks in June. OpenAI cancelled a model in September after safety testing. You can still buy very good models, but 'sign up and start' isn't a safe thing to assume about the strongest ones."
-/>
-
-</Step>
-
-<Step>
-
-## What happened to each line
-
-Step through the plan to see what changed between May and December 2026, and which line it affects.
-
-<PlanMarkup />
+<MonthsToy />
 
 </Step>
 
@@ -46,19 +20,15 @@ Step through the plan to see what changed between May and December 2026, and whi
 
 ## What to tell your boss
 
-All five lines need to change, but you can still build the assistant and still start in January. Here's what you could write instead.
+It's now late December, and your boss asks whether the plan still holds. The lines that broke were mostly bets on one lab, one price or one answer from legal staying the same. The ones that held expected things to change, and said what you'd do about it. So you can tell your boss that the assistant goes ahead in January, and what you'll do when something changes again.
 
-**Model: a mid-priced one that passes our own test, plus a backup.** Labs often sell a top model, a cheaper one for everyday work, and an even cheaper one for simple jobs. These levels are called <Term id="model-tier">tiers</Term>, and the everyday one is often called the workhorse. Answering "Where's my order?" probably doesn't need the top one. To find out, collect 8 to 10 real emails from shoppers, give them to two or three models, and compare the replies. Labs publish test scores of their own, called <Term id="benchmark">benchmarks</Term>, but those tests don't use your shoppers' emails. Keep your set, because you can run it again whenever a new model comes out.
+Here's what's behind each line, for when you write a plan of your own:
 
-**Budget: today's prices, checked every month, with a spending limit.** Write down the date you looked up the price and whether it's a temporary offer. The limit protects you if the assistant gets more email than you expected.
-
-**Access: sign up for both models before January.** Send each of them a real email and make sure you get a reply. If one is withdrawn later, the team can switch to the other.
-
-**Review: set time aside for it.** If agents help your engineers write more changes, somebody has to check more changes. Agree who will do that, and have automatic tests catch the simple mistakes first.
-
-**Rules and safety: talk to legal now, and decide what the assistant is allowed to do.** Ask legal whether the EU rule about marking AI-made content applies to its replies. Then make two lists. It might be allowed to look up an order and answer a question about it, but need a person's approval to give a refund.
-
-So you can tell your boss that the project goes ahead with these five changes, and explain what happened since April that made each one necessary.
+- **Model:** labs often sell a top model, a cheaper one for everyday work, and an even cheaper one for simple jobs. These levels are called <Term id="model-tier">tiers</Term>. "Where's my order?" probably doesn't need the top one, and trying 8 to 10 real emails will tell you. The test scores that labs publish, called <Term id="benchmark">benchmarks</Term>, don't use your shoppers' emails.
+- **Budget:** you pay by the <Term id="tokens">token</Term>, a small chunk of text. So if emails get longer or more of them come in, your bill can go up even when the price goes down.
+- **Access:** paying isn't always enough. Anthropic offers the less restricted version of its top model [only to organizations that have been verified](https://platform.claude.com/docs/en/models/fable-5-1/overview), and in September OpenAI [cancelled a model after safety testing](https://aljazeera.com/economy/2026/9/29/openai-scraps-release-of-latest-ai-model-over-safety-concerns).
+- **Review:** if agents help your engineers write more changes, somebody has to check more changes. Agree who will do that.
+- **Rules:** ask legal whether the EU rule about marking AI-made content applies to your replies. Also decide what the assistant can do by itself. It might look up an order, but need a person's approval to give a refund.
 
 </Step>
 
@@ -66,9 +36,9 @@ So you can tell your boss that the project goes ahead with these five changes, a
 
 ## See where this comes from
 
-Your boss may ask how you know all this, and your own team's plan will have different lines in it. So here are the events behind this lesson, along with others that might matter to you. Each one has a date and a link to its source.
+Your own team's plan will have different lines in it, so other events may matter to you. Here are about forty, including the ones you just played through. Each one has a date and a link to its source.
 
-There are about forty, and you don't need to read them all. Use the buttons to pick the group closest to your plan:
+You don't need to read them all. Use the buttons to pick the group closest to your plan:
 
 - **Models:** new AI models, their prices, and who can use them.
 - **Agents and tools:** new products for building or running agents.
@@ -120,6 +90,7 @@ Most links go to the company, regulator or study itself. The ones marked **Press
     { fact: "together-agent-credential-leak", lane: "rules", title: "A coding agent publishes a secret key, and customer data leaks" },
     { fact: "gpt-6-3-astra-release", lane: "models", title: "OpenAI's next top model, at a lower price than the last" },
     { fact: "anthropic-activity-overstates-productivity", lane: "adoption", title: "Anthropic says counting messages and code overstates what agents add" },
+    { fact: "openai-fine-tuning-shutdown", lane: "models", title: "OpenAI closes the service for training its models on your own examples" },
     { fact: "agents-prs-vs-issues-2026", lane: "adoption", title: "A study of agents: many more code changes, a few more finished tasks" },
     { fact: "opus-5-6-release", lane: "models", title: "Anthropic replaces its mid-priced models, at the same prices" },
   ]}

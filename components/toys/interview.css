@@ -1,0 +1,57 @@
+/* "Talk to Nell" (P2.2): a face, what they just said, and what you could do next. */
+.interview-stage { display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: center; gap: 0.25rem 1rem; min-height: 15rem; padding: 1rem; border: 1px solid var(--line); background: radial-gradient(ellipse 60% 80% at 20% 70%, rgb(90 162 255 / 0.14), transparent 75%), var(--void); scroll-margin: 7rem 0; }
+.interview-nell { width: 100%; fill: none; stroke: var(--cyan); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.interview-body { filter: drop-shadow(0 0 4px rgb(95 230 255 / 0.4)); }
+.interview-body .f { fill: var(--cyan); stroke: none; }
+.interview-body path:first-child { fill: var(--void); }
+.interview-clock, .interview-desk { stroke: var(--azure); }
+.interview-gone { fill: rgb(255 182 72 / 0.35); stroke: none; }
+.interview-hand { stroke: var(--amber); }
+.interview-now > div { animation: interview-in var(--dur-slow) var(--ease-hud) backwards; }
+.interview-now > .is-wait :is(.interview-bubble, .interview-does) { animation: interview-in 400ms var(--ease-hud) 1200ms backwards; }
+@keyframes interview-in { from { opacity: 0; transform: translateY(4px); } }
+/* A pause is motion too, so it goes when motion is off. */
+:root[data-motion="off"] .interview-now * { animation: none; }
+@media (prefers-reduced-motion: reduce) { .interview-now .is-wait * { animation: none !important; } }
+.interview-you { font-size: 0.9375rem; color: var(--dim); }
+.interview-bubble { position: relative; margin-top: 0.625rem; padding: 0.75rem 1rem; border: 1px solid var(--cyan); background: var(--plate); font-size: 1.125rem; line-height: 1.45; }
+.interview-bubble::before { content: ""; position: absolute; left: -0.4375rem; top: 1.125rem; width: 0.75rem; height: 0.75rem; border: solid var(--cyan); border-width: 0 0 1px 1px; background: var(--plate); transform: rotate(45deg); }
+.interview-does { margin-top: 0.5rem; font-style: italic; color: var(--ink); }
+
+.interview-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin: 1.125rem 0 0.5rem; }
+.interview-h span { font-weight: 400; color: var(--amber); }
+.interview-h:focus, .interview-out h4:focus { outline: none; }
+.interview-asks { display: grid; gap: 0.5rem; }
+.interview-asks button { width: 100%; min-height: 2.75rem; padding: 0.5rem 0.875rem; border: 1px solid var(--edge); text-align: left; line-height: 1.4; color: var(--ink); cursor: pointer; }
+.interview-asks button:hover { border-color: var(--cyan); background: var(--sel-fill); }
+.interview-end.btn { min-height: 2.75rem; margin-top: 0.75rem; }
+.interview-log { margin-top: 1.25rem; padding-top: 0.75rem; border-top: 1px solid var(--line); font-size: 0.9375rem; }
+.interview-log h4 { color: var(--dim); font-size: 0.9375rem; }
+.interview-log li { margin-top: 0.5rem; }
+
+.interview-out, .interview-claims section, .interview-marked li { --t: var(--amber); --tg: rgb(255 182 72 / 0.4); }
+.interview-out[data-tone="teal"], .interview-claims [data-tone="teal"], .interview-marked [data-tone="teal"] { --t: var(--teal); --tg: rgb(55 220 192 / 0.45); }
+.interview-marked [data-tone="azure"] { --t: var(--azure); --tg: rgb(90 162 255 / 0.45); }
+.interview-marked [data-tone="dim"] { --t: var(--dim); --tg: transparent; }
+.interview-out { display: flex; gap: 0.875rem; padding: 0.875rem; border: 1px solid var(--t); box-shadow: inset 0 0 18px -8px var(--tg); }
+.interview-out h4 { font-size: 1.125rem; color: var(--t); scroll-margin: 8rem 0; }
+.interview-claims { display: grid; gap: 0.75rem; margin-top: 0.75rem; }
+.interview-claims section { padding: 0.75rem 0.875rem; border-top: 2px solid var(--t); background: var(--plate); }
+.interview-claims h4 { color: var(--t); }
+.interview-claims li { margin-top: 0.625rem; }
+.interview-claims b { display: block; }
+.interview-marked li { display: grid; gap: 0.25rem 1rem; margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-left: 3px solid var(--t); background: var(--plate); }
+.interview-mark { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9375rem; font-weight: 700; color: var(--t); }
+.interview-mark svg.hz-i { width: 1.5rem; height: 1.5rem; stroke-width: 2.5; }
+
+@media (min-width: 40rem) {
+  .interview-stage { grid-template-columns: 13rem minmax(0, 1fr); gap: 1.5rem; padding: 1.25rem; }
+  .interview-claims { grid-template-columns: 1fr 1fr; }
+  .interview-marked li { grid-template-columns: minmax(0, 1fr) 11.5rem; align-items: center; }
+}
+@media (max-width: 39.99rem) {
+  .interview-stage { grid-template-columns: minmax(0, 1fr); align-content: start; min-height: 22rem; }
+  .interview-nell { width: 8.5rem; }
+  .interview-bubble { margin-top: 0.75rem; }
+  .interview-bubble::before { left: 3.25rem; top: -0.4375rem; border-width: 1px 0 0 1px; }
+}

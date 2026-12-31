@@ -1,0 +1,49 @@
+/* U3.2: one web page, two agents, one folder or a copy each. */
+.hz-copies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 0.75rem; margin-top: 1rem; }
+.hz-copies-main { grid-column: 1 / -1; justify-self: center; width: min(100%, 26rem); }
+/* Room for both new lines, so the buttons below stay put. */
+.hz-copies-main .hz-copies-page { min-height: 10.75rem; }
+.hz-copies h4 { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; color: var(--t); }
+.hz-copies h4 svg.hz-i { width: 1.75rem; height: 1.75rem; }
+.hz-copies small { display: block; margin-top: 0.5rem; font-size: 0.875rem; color: var(--dim); }
+.hz-copies-side { display: flex; flex-direction: column; min-width: 0; }
+.hz-copies-side > section { flex: 1; display: flex; flex-direction: column; }
+
+.hz-copies-link { position: relative; display: flex; justify-content: center; height: 2.75rem; color: var(--t); }
+.hz-copies-link svg { width: 1rem; height: 100%; }
+.hz-copies-link b { position: absolute; left: calc(50% + 0.75rem); top: 50%; translate: 0 -50%; }
+
+.hz-copies-page { margin-top: 0.5rem; padding: 0.5rem 0.625rem; background: var(--hover); font-size: 0.9375rem; line-height: 1.4; }
+.hz-copies-page li { padding: 0.125rem 0.25rem; }
+.hz-copies-page b { color: var(--fg); }
+.hz-copies-page .is-new { color: var(--teal); font-weight: 700; outline: 1px solid var(--teal); animation: hz-copies-in 400ms var(--ease-hud) both; }
+.hz-copies-page .is-draft { outline-style: dashed; color: var(--ink); font-weight: 400; animation: none; }
+.hz-copies-page .is-gone { color: var(--red); font-weight: 700; outline: 1px dashed var(--red); }
+@keyframes hz-copies-in { from { opacity: 0; transform: translateY(0.75rem); } }
+
+.hz-copies-where { font-size: 0.9375rem; }
+.hz .hz-copies-where b, .hz-copies-words dt { color: var(--cyan); }
+.hz-copies code { font-family: var(--font-code); font-size: 0.8125rem; overflow-wrap: anywhere; }
+.hz-copies-branch { min-height: 5.25rem; margin-top: 0.625rem; font-size: 0.875rem; color: var(--dim); }
+.hz-copies-branch svg { display: inline-block; width: 5.25rem; height: 1.125rem; margin-right: 0.375rem; vertical-align: middle; }
+.hz-copies-branch span { display: block; }
+
+.hz-copies-do { min-height: 2.75rem; margin-top: auto; padding: 0.375rem 0.5rem; border: 1px solid var(--cyan); background: var(--sel-fill); color: var(--cyan); font-weight: 700; line-height: 1.25; cursor: pointer; }
+.hz-copies-do:hover { background: var(--hover); }
+.hz-copies-do[aria-disabled="true"] { border-color: transparent; background: none; color: var(--teal); cursor: default; }
+.hz-copies-page + .hz-copies-do { margin-top: 0.75rem; }
+
+.hz-copies-say { min-height: 4.5rem; margin-top: 1rem; }
+.hz-copies-words { display: grid; gap: 0.25rem; margin-bottom: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--line); }
+.hz-copies-words div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); }
+.hz-copies-words dt { font-weight: 700; }
+@media (max-width: 40rem) {
+  .hz-copies { column-gap: 0.5rem; }
+  .hz-copies-side .hz-card { padding: 0.625rem 0.5rem; }
+  .hz-copies-side .hz-copies-page { padding-inline: 0.25rem; }
+  .hz-copies-side h4 { align-items: flex-start; gap: 0.375rem; line-height: 1.25; }
+  .hz-copies-side h4 svg.hz-i { width: 1.25rem; height: 1.25rem; }
+  .hz-copies-branch { min-height: 6.5rem; }
+  .hz-copies-branch code { padding: 0; border: 0; background: none; }
+  .hz-copies-say { min-height: 7.5rem; }
+}

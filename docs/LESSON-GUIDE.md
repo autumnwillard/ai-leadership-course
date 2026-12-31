@@ -5,11 +5,15 @@ Read this before writing or rebuilding a lesson. For the writing, the models are
 ## The shape
 
 1. **Say what we're doing, then do it.** Open with what the reader will do or learn and why it's useful, in a sentence or two. Then get to something they can touch. The explanation comes after, and refers back to what just happened.
-2. **Keep the gaps short.** Aim for 100–300 words between things to do.
+2. **Keep the gaps short.** Aim for 100–300 words between things to do. A still figure or an exercise on paper doesn't count as something to do, and neither does a lab, because many readers skip labs.
+   - **Early:** the reader has something to play with in the first 300 words or so.
+   - **Later:** the second half has something to do as well, and it isn't another quiz question. It can be small, like a switch that changes a figure.
+   - **Different from its neighbors:** check which toys the lessons on either side use. We already have plenty where you sort things into groups and press run.
+   - **Answers stay hidden:** if you ask the reader to work something out, don't put your answer in plain view under the question.
 3. **Give it a goal.** "Can you ship 30 by 5 pm?" beats "Move the sliders." The learner should only be able to win by using the idea.
 4. **Vary it.** One lesson can be a single big toy, another a mystery, another a story with choices. Don't give every lesson a predict, a table, three checks and a takeaway box.
 5. **Keep only the checks that earn their place.** Two is plenty after a good toy. Cut any check the toy already covers.
-6. **Show it.** Every lesson has at least one figure that carries an idea. See [VISUALS.md](VISUALS.md).
+6. **Show it.** Every lesson has at least one figure that carries an idea. See [VISUALS.md](VISUALS.md). If a paragraph describes steps in order, a comparison on several points, parts of a whole or something the reader would see on a screen, draw it and cut the text it replaces. Leave stories and arguments as prose.
 
 ## Goals
 

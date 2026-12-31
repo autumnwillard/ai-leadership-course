@@ -1,4 +1,5 @@
-import { BottleneckMoves, WeekShift } from "@/components/visuals/p12";
+import { WeekToy } from "@/components/toys/week-toy";
+import { BottleneckMoves } from "@/components/visuals/p12";
 
 <Step>
 
@@ -51,6 +52,41 @@ When work piles up waiting for somebody to check it, that's called a <Term id="r
 
 <Step>
 
+## Plan a better week
+
+Back to the clinics that give up. An agent can't tell you why they do, because nobody has written the reason down. To find out, you need to talk to some of them and try the setup yourself, and that takes time.
+
+There are 16 hours this week that you get to decide about, and 15 of them already have a job in them. You can **keep** a job and do it yourself, **hand it over** to an agent, or **drop** it. Handing a job over doesn't bring its hours down to zero, because you still have to explain what you want and check what comes back.
+
+<WeekToy />
+
+The time to call clinics had to come from somewhere. A good place to find it is a job like the status update, because an agent can write the draft and you'll easily spot a mistake. But then you have to decide what the saved time is for, or it will go on making more screens and documents.
+
+When you plan your own week, ask this about each job: could somebody who doesn't know your product or your customers do this just as well? If so, it's a good one to hand over.
+
+<Check
+  id="p1-1.check-hand-over"
+  objective="p1.shift"
+  question="Next month you'll be looking after a second product as well, so you need some hours back. Each of these takes you two hours a week. Which one would you hand over to an agent first?"
+  options={[
+    "Phoning customers who have just cancelled, to ask them why",
+    "Listing every request that came up in last week's recorded calls",
+    "Choosing which two requests the engineers work on next",
+    "Trying out finished features and deciding if they're ready",
+  ]}
+  answer={1}
+  why={{
+    0: "This is how you find out what's going wrong, and people tell you more when you can ask the next question yourself.",
+    2: "An agent can lay out the options, but choosing is your job. A bad choice costs the team weeks of work.",
+    3: "You know what your customers expect, so you'll notice problems that somebody else would miss.",
+  }}
+  explain="It's a first read through a lot of material, which AI does quickly, and you can check it by listening to a few of the calls. Leave yourself some time for that. The other three depend on you knowing the product and the customers."
+/>
+
+</Step>
+
+<Step>
+
 ## Is this happening at other companies?
 
 It looks that way. Two researchers, Chen and Stratton, studied several hundred companies before and after they started using AI agents. Here's what they found in [their December 2026 paper](https://fion.ac/jellyfish.pdf):
@@ -61,7 +97,7 @@ It looks that way. Two researchers, Chen and Stratton, studied several hundred c
 
 So people started a lot more work, finished a little more, and waited longer for somebody to check it. Doing more with AI didn't mean that much more got finished.
 
-That's useful to know, but it doesn't answer Gwen's question. The study didn't look at whether customers were better off, and it's an early paper that hasn't been reviewed by other researchers yet. It also can't tell you what's happening on your own team. To find that out, look at your team's recent work:
+That's useful to know, but it couldn't have told you why Larkspur's clinics give up. The study didn't look at whether customers were better off, and it's an early paper that hasn't been reviewed by other researchers yet. It also can't tell you what's happening on your own team. To find that out, look at your team's recent work:
 
 - How long did each change wait for a review?
 - What reached customers?
@@ -69,58 +105,6 @@ That's useful to know, but it doesn't answer Gwen's question. The study didn't l
 
 <Callout title="Look at who's saying it" kind="note">
 Anthropic, the company that makes Claude, has said that counting messages and new code ["almost certainly overstates how much more productive agents are"](https://www.anthropic.com/institute/scaling-agents). It sells agents, so it has a reason to say the opposite, and that makes this worth noticing. The company also hasn't said how big the gap is.
-</Callout>
-
-</Step>
-
-<Step>
-
-## Plan a better week
-
-Back to the clinics that give up. To find out why, you need to talk to some of them and try the setup yourself, and that takes time. So let's look at where your time goes now.
-
-The table below shows 16 hours from your last week at Larkspur. These are the hours you get to decide about. Only one of them was spent with a customer.
-
-For each row, choose one of three things: **keep** it and do it yourself, **hand it over** to an agent and check the result, or **drop** it. Then decide what you'd do with the time you saved. It helps to copy the table somewhere and write your answers down before you scroll on.
-
-| # | What you did | Hours | Keep, hand over or drop? |
-|---|---|---|---|
-| A | A call with one customer, Harbor Physio | 1 | |
-| B | Reading and sorting the week's customer feedback | 3 | |
-| C | Writing the plan for a new feature that lets clients move their own appointments | 5 | |
-| D | Writing the weekly status update for Gwen | 1.5 | |
-| E | Reading about what competitors released | 2 | |
-| F | A Friday meeting where everyone reads out their status | 1 | |
-| G | Choosing what to build next quarter, with the engineering manager | 1.5 | |
-| H | Trying out what the team built before customers get it | 1 | |
-
-</Step>
-
-<Step>
-
-## One way to do it
-
-Here's one answer. Yours can be different and still be a good one.
-
-<WeekShift />
-
-| # | Decision | New hours | Why |
-|---|---|---|---|
-| A | **Keep, and do more** | 4 | This is how you find out why clinics get stuck during setup |
-| B | **Hand over** | 1 | The agent sorts it. You read some of it, plus anything it wasn't sure about |
-| C | **Hand over the draft** | 3 | You still decide what problem to solve and what the feature should do |
-| D | **Hand over the draft** | 0.5 | You know what happened this week, so mistakes are easy to spot |
-| E | **Hand over** | 0.5 | It isn't a disaster if it misses something. Ask for links so you can check |
-| F | **Drop** | 0 | Everyone can read the update from row D |
-| G | **Keep, and do more** | 3 | The team builds faster now, so a bad choice costs you sooner |
-| H | **Keep, and do more** | 4 | There's more to try out, and this is where you'll notice that something doesn't work |
-
-The saved hours went to talking to customers, choosing what to build, and trying it out. That gives you a real chance of finding out why clinics give up, so the team can fix that instead of guessing. Watch out for the opposite, where you save time on documents and then use it to write more documents.
-
-You can also ask this about each row: could somebody who doesn't know your product or your customers do this just as well? If so, it's a good one to hand over.
-
-<Callout title="Leave time for checking" kind="note">
-Rows B to E still add up to five hours. You have to explain what you want, and then read what comes back. If you plan as though that takes no time, you'll run out of week.
 </Callout>
 
 </Step>
@@ -144,25 +128,6 @@ Rows B to E still add up to five hours. You have to explain what you want, and t
     3: "Then there would be even more drafts waiting for somebody to choose between them.",
   }}
   explain="Writing the plans got faster, but choosing one and approving it didn't. Only a few people can do that, and you're probably one of them."
-/>
-
-<Check
-  id="p1-1.check-hand-over"
-  objective="p1.shift"
-  question="Next month you'll be looking after a second product as well, so you need some hours back. Each of these takes you two hours a week. Which one would you hand over to an agent first?"
-  options={[
-    "Phoning customers who have just cancelled, to ask them why",
-    "Listing every request that came up in last week's recorded calls",
-    "Choosing which two requests the engineers work on next",
-    "Trying out finished features and deciding if they're ready",
-  ]}
-  answer={1}
-  why={{
-    0: "This is how you find out what's going wrong, and people tell you more when you can ask the next question yourself.",
-    2: "An agent can lay out the options, but choosing is your job. A bad choice costs the team weeks of work.",
-    3: "You know what your customers expect, so you'll notice problems that somebody else would miss.",
-  }}
-  explain="It's a first read through a lot of material, which AI does quickly, and you can check it by listening to a few of the calls. Leave yourself some time for that. The other three depend on you knowing the product and the customers."
 />
 
 </Step>

@@ -30,7 +30,7 @@ lessons:
     summary: "Turn an AI's guesses into questions for real customers, and compare its reading of an interview with your own."
     goals:
       - text: "Turn something an AI made up about your customers into a question for a real one, without hinting at the answer."
-        practice: "Turn a guess into a good question"
+        practice: "Find out why clients phone"
       - text: "Write your own notes on an interview before you see an AI's, then use the transcript to settle where they differ."
         practice: "Write down what you noticed first"
     sources:

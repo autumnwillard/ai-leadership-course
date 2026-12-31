@@ -1,4 +1,5 @@
 import { LanesToy } from "@/components/toys/lanes-toy";
+import { TwoCopies } from "@/components/visuals/copies";
 import { YourTimeDoesnt } from "@/components/visuals/u3";
 
 <Step>
@@ -56,20 +57,17 @@ Next you'll do the same with real agents and the two help articles. If you can't
 
 ## Give each agent its own copy of the folder
 
-Both help articles are in the same folder too, so one agent could save over the other's changes, as you saw with the web page. To prevent that, you give each agent its own copy of the whole folder. When they're finished, you bring their changes back into the original, which we'll call the main copy.
+In the school fair, two of the jobs went on the same web page. If two agents have that page open at once, one of them can save over the other's work. To prevent that, you can give each agent its own copy of the whole folder. When they're finished, you bring their changes back into the original, which we'll call the main copy.
 
-Engineers do this all the time, using a program called **git**. It keeps track of every change to the files in a folder. You'll see four of its words in this lesson:
+Engineers do this all the time, using a program called **git**. It keeps track of every change to the files in a folder. Try it both ways here, and you'll meet the four git words you need for the lab.
 
-- Saving a version that you can go back to is called making a **commit**.
-- A series of saved versions, kept apart from the main ones, is called a **branch**. Each agent will work on its own.
-- A second copy of the folder, with its own branch, is called a <Term id="worktree">worktree</Term>. You may also hear it called a separate checkout.
-- Bringing the changes from one branch into another is called a **merge**.
+<TwoCopies />
 
-You don't have to make the copies yourself. This command tells Claude Code to make one called `reminders` and start an agent in it:
+You don't have to make the copies yourself. This command tells Claude Code to make a <Term id="worktree">worktree</Term> called `reminders` and start an agent in it:
 
 <Prompt label="Example" text={`claude --worktree reminders`} />
 
-[The copy goes in `.claude/worktrees/reminders`](https://code.claude.com/docs/en/worktrees), on a branch called `worktree-reminders`. Whatever the agent changes there, your main copy stays as it is until you merge.
+[The copy goes in `.claude/worktrees/reminders`](https://code.claude.com/docs/en/worktrees), on a branch called `worktree-reminders`.
 
 This only works in a folder that git is already keeping track of, called a repository or "repo", with at least one commit in it. The lab has a script that sets that up for you.
 
