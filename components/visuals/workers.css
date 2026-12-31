@@ -1,0 +1,5 @@
+.hz-workers { display: grid; gap: 0.875rem; }
+.hz-workers li { display: grid; gap: 0.625rem; align-content: start; font-size: 0.9375rem; line-height: 1.4; }
+.hz-workers-n { display: flex; align-items: center; gap: 0.625rem; font-size: 1.0625rem; }
+.hz-workers span { display: block; font-size: 0.875rem; color: var(--dim); }
+@media (min-width: 48rem) { .hz-workers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

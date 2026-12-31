@@ -1,0 +1,100 @@
+# J3 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
+title: "Should this be AI? quiz"
+intro: "Five situations about whether a job needs AI, and how much of a proposal to approve. For each one, pick what you'd do and say how sure you are. You need four right to pass, and you can retake it any time."
+pass: 0.8
+questions:
+  # 01 · Decide if a job needs AI at all
+  - id: j3.q.parking
+    objective: j3.fit
+    lesson: 01-ai-not-ai-ai-human
+    type: single
+    scenario: "You run a parking garage. A camera takes a picture of every car as it comes in and as it leaves. The driver then pays $4 for each hour that has started. A supplier offers you one AI that looks at both pictures and tells the driver what to pay. About 1 plate in 50 is dirty or half covered."
+    prompt: "How do you want it set up?"
+    options:
+      - text: "AI does the whole thing, and drivers can press a button if they think the price is wrong"
+        why: "Some totals would be wrong for no reason. A driver who's charged too little won't press the button, and one who's charged a little too much may not notice."
+      - text: "AI reads the plates, a program works out the price, and staff see any plate that's unclear"
+        correct: true
+        why: "Each step goes to the one that's good at it. A dirty plate needs somebody to look, and there are only a few of those."
+      - text: "A program does the whole thing, with a rule for each way that a plate can be dirty or covered"
+        why: "You'd never finish that list of rules. Reading a messy picture is the part where AI helps."
+      - text: "Staff read every plate and AI works out the price, so that a person has seen each car"
+        why: "That's the wrong way around. Staff would spend their day typing plates, and the sum would be left to the one that can slip."
+    explain: "Look for the step with a rule in it. Four dollars for each started hour is a rule, and it has to be the same for everybody. Reading a plate isn't, so that's the only place where you'd pay for AI."
+
+  - id: j3.q.same-list
+    objective: j3.fit
+    lesson: 01-ai-not-ai-ai-human
+    type: single
+    scenario: "You work for a sports league. Every Monday, 80 clubs send you their results as spreadsheets, and an AI puts them all into the league's own layout. The clubs' files look the same every week. Each time, one or two scores come out wrong, and never at the same club. Checking them takes you all morning."
+    prompt: "What do you try?"
+    options:
+      - text: "Ask a second AI to compare the finished layout with the clubs' files before you do"
+        why: "It might find some of them. But it can slip as well, so you'd still have to check, and you'd pay for two."
+      - text: "Send each club's file to the AI separately, so that it has less to read at once"
+        why: "It may slip less often that way. The mistakes would still turn up in a new place each week, and you'd still look for them all morning."
+      - text: "Add last week's mistakes to its instructions, so that it knows what to look out for"
+        why: "Last week's mistakes were at other clubs. They don't come from a rule that it has wrong, so there's nothing here for it to learn."
+      - text: "Have it write a program that does this, and test that on weeks you've checked before"
+        correct: true
+        why: "Copying scores from files that never change is a rule. If the program gets one wrong, it's wrong every week, so you find it once."
+    explain: "It's fine to use AI here, for one afternoon and not for every Monday. You already have the best test there is: old weeks where you know every score. If a club changes its file, the program may stop or go wrong, so compare the number of games in and out each time."
+
+  - id: j3.q.pool-steps
+    objective: j3.fit
+    lesson: 01-ai-not-ai-ai-human
+    type: multi
+    scenario: "You manage a swimming pool that gives lessons. You've written down the steps of running a course, and you want to see how much of it an ordinary program could do, without any AI."
+    prompt: "Which steps would you give to a program? Select all that apply."
+    options:
+      - text: "Close a course as soon as 12 people have signed up for it"
+        correct: true
+        why: "It's a number, and the 13th person should get the same answer every time."
+      - text: "Understand messages like \"my little one's ear is bad again, can we do Friday?\""
+        why: "People will write this in a hundred ways. That's a step for AI, which can hand over a name and a day for somebody to check."
+      - text: "Text everybody the time of their lesson on the evening before"
+        correct: true
+        why: "The time and the message are the same rule every week. AI would add a cost and a chance of a wrong time."
+      - text: "Decide what to do about a swimmer who keeps frightening the others"
+        why: "It's rare, and a family will want to talk to whoever decided. That's for a person."
+      - text: "Give back half of the price to anybody who cancels at least a week before"
+        correct: true
+        why: "It has a date and a sum in it. Test it on somebody who cancels exactly seven days before."
+    explain: "Three of the five steps don't need AI. If a supplier offers you an agent for all of it, you now know which two steps are worth talking about."
+
+  # 04 · Decide whether to approve an AI proposal
+  - id: j3.q.hotline-ask
+    objective: j3.ask
+    lesson: 04-what-a-credible-plan-contains
+    type: single
+    scenario: "You manage a water company's call center. A team proposes an AI that listens to calls and writes down the address of each leak, so that a crew can go there. They tested it on 300 real calls, and it got 96% of the addresses right. They've worked out the cost for each call, and one of them will be in charge."
+    prompt: "What do you still need to ask before you decide?"
+    options:
+      - text: "Whether they could test it on another 300 calls, to be more certain about the 96%"
+        why: "It would make the number a little more exact. You'd still know nothing about the other 4%, and those are the ones that matter here."
+      - text: "Whether a more capable AI model would get them closer to 100% of the addresses"
+        why: "It might, and it's worth trying later. There would still be some wrong ones, and you don't know what happens then."
+      - text: "What the 4% have in common, and how anybody would notice before a crew drives off"
+        correct: true
+        why: "If most of them are calls from the countryside, those callers can't rely on it. And a wrong address needs to be caught while the caller is still on the line."
+      - text: "Whether other water companies already use it, and what they've said about it"
+        why: "It's good to know, but their calls and their streets are different. The test on your own calls tells you more."
+    explain: "They've done a lot of it well: real calls, a cost and a name. What's missing is the result for each type of call, and what happens when it's wrong. An easy answer to the second one would be to read the address back to the caller."
+
+  - id: j3.q.garden-scope
+    objective: j3.scope
+    lesson: 04-what-a-credible-plan-contains
+    type: single
+    scenario: "You run a chain of garden centers. A team wants an AI to answer customers' questions on your website, without anybody reading the answers first. On 200 past questions, it was right about opening hours and deliveries 99 times out of 100. About which plants are poisonous to pets, it was right 82 times out of 100. The team says that it's over 90% overall, and wants to start on Monday."
+    prompt: "What do you tell them?"
+    options:
+      - text: "Start on Monday with hours and deliveries, and send questions about pets to your staff"
+        correct: true
+        why: "One part has good results, and a mistake there is easy to put right. The other part isn't ready to answer without a person."
+      - text: "Start on Monday with everything, and add a line that says answers may contain mistakes"
+        why: "Somebody with a sick cat won't be helped by that line. Nearly 1 in 5 answers about pets was wrong."
+      - text: "Wait until it gets 99 out of 100 on both, so that customers only see one good service"
+        why: "Customers could have quick answers about deliveries now. Nothing about the plants makes those less reliable."
+      - text: "Start on Monday with everything for a month, and then look at the complaints you've had"
+        why: "You'd find out about the wrong answers from people whose pets ate the plant."
+    explain: "The overall number mixes an easy kind of question with one where a mistake hurts. When you approve the first part, agree on who's in charge and what would make you stop. For the second, the AI could still find the page about the plant for your staff to read."

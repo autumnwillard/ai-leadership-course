@@ -25,6 +25,8 @@ const PAGES = [
   "/m/j1-concepts-that-drive-decisions/quiz",
   "/m/e3-review-quality-and-security/quiz",
   "/m/e3-review-quality-and-security/03-risk-classified-review-lanes",
+  "/m/j3-should-this-be-ai-judging-proposals/quiz",
+  "/m/j3-should-this-be-ai-judging-proposals/01-ai-not-ai-ai-human",
   "/m/j4-cost-and-impact/quiz",
   "/m/j5-risk-and-governance/quiz",
   "/m/l1-leading-adoption/quiz",

@@ -84,7 +84,7 @@
 *Artifact: your eval set, kept and re-run.*
 
 ### J3. Should this be AI? Judging proposals (0.75 h)
-1. **AI / not AI / AI + human.** → swipe drill.
+1. **Decide if a job needs AI at all.** A program when the rule can be written down, AI for messy words, a person when somebody must stand behind it → take a cheese maker's ordering job apart, then have AI write a program once instead of asking it every time.
 2. **When your team proposes X.** The levers as Ask cards (fine-tune, RAG, "an agent that takes actions," "the best model").
 3. **Decide whether to approve an AI proposal.** Review one proposal: ask for what's missing, then approve the part the results support.
 4. **Build, compose or buy.** → decide using a vendor quote, an internal estimate and data constraints.

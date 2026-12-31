@@ -1,0 +1,43 @@
+# J3 review cards. Format: see lib/content.ts (CardsMeta); authoring notes in README.md.
+cards:
+  # 01 · Decide if a job needs AI at all
+  - id: j3.c.expenses
+    lesson: 01-ai-not-ai-ai-human
+    objective: j3.fit
+    prompt: "Your orchestra goes on tour, and 70 musicians bring back receipts: photos, crumpled paper, some in other languages. Everybody gets back what they spent on food, up to $45 a day. A supplier offers an AI that reads the receipts, works out what each person gets, and pays it. How would you split the job, and where would you catch a mistake?"
+    answer: "I'd have AI read the receipts, because they all look different. It would hand over a list with the name, date and amount of each one. A program would add up each day, stop at $45 and work out what to pay, since that's a rule and has to be the same for everybody. I'd catch mistakes right after the reading: the program stops amounts that are unlikely, like $900 for lunch, and each musician sees their own list and corrects it. A person decides about the strange ones, like a receipt for a violin string, and approves the payment."
+    rubric:
+      - "AI reads the receipts, and a program does the sums and the limit."
+      - "Says what's handed over between them, in a form that can be checked."
+      - "Catches mistakes before the money is paid, and keeps a person for the unusual ones."
+
+  - id: j3.c.ask-or-write
+    lesson: 01-ai-not-ai-ai-human
+    objective: j3.fit
+    prompt: "A colleague at a museum asks an AI every day to work out which school groups get a discount. The rule is 25 pupils or more. It's right nearly every time, so they check all of them, and last month it was wrong about a different school each week. They want to know which AI would be more reliable. What do you tell them?"
+    answer: "I wouldn't look for another AI yet. \"25 pupils or more\" is a rule, so I'd ask AI once to write a small program for it, and use that every day. If the program has a mistake, it makes the same one every time, so we can find it and fix it. I'd ask for its rules in plain words, and test it on a group of exactly 25, and on last month's schools, where we know the answers. After that, they only have to test it again when the rule changes."
+    rubric:
+      - "Notices that it's a rule, so a program can do it."
+      - "Has AI write the program once, and doesn't ask AI each day."
+      - "Tests it exactly on the limit, or on cases with known answers."
+
+  # 04 · Decide whether to approve an AI proposal
+  - id: j3.c.demo-translation
+    lesson: 04-what-a-credible-plan-contains
+    objective: j3.ask
+    prompt: "You're in charge of a hospital's patient leaflets. A colleague shows you an AI that translates them, and the three Spanish ones they picked look excellent. They'd like to translate all 400 leaflets into six languages this month, and the cost is low. What do you ask for before you say yes?"
+    answer: "Three leaflets that they chose, in one language, is a demo. I'd ask for results on more of our real leaflets, for each of the six languages, checked by people who speak them and know the subject. I'd want to know what happens when a translation is wrong. A clumsy sentence is fine, and a wrong dose isn't, so I'd ask who reads those before a patient does. I'd also ask how we do it today, and who would be in charge and decide to stop."
+    rubric:
+      - "Asks for results on real leaflets, for each language or type."
+      - "Asks what a mistake would cost, and who would catch it before a patient does."
+      - "Asks who's in charge, or what they're comparing it with."
+
+  - id: j3.c.part-yes
+    lesson: 04-what-a-credible-plan-contains
+    objective: j3.scope
+    prompt: "Your team tested an AI that sorts reports from tenants of your apartment buildings and sends each one to the right repair person. With leaks and heating, it was right 97 times out of 100. With electrical faults, it was right 70 times out of 100, and a few dangerous ones went to the painter. The team asks for a yes or a no. What do you say, and what do you agree on before it starts?"
+    answer: "Yes to leaks and heating, and not yet to electrical faults. Those are still read by a person, because a mistake there could hurt somebody. I'd also want to know how it tells an electrical fault from the rest, since a dangerous one mustn't end up in the wrong pile. Before it starts, we'd agree on who's in charge, how many reports they check each week, and what would make us stop, such as one electrical fault that was sent to the wrong place. When it does well on past electrical reports, we talk again."
+    rubric:
+      - "Approves the part with good results, and not the whole thing."
+      - "Keeps a person on the electrical faults."
+      - "Names who's in charge, what they'll check, or when to stop."
