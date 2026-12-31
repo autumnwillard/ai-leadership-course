@@ -1,0 +1,227 @@
+import { CommentsToy } from "@/components/toys/comments-toy";
+import { OrderToTry } from "@/components/visuals/comments";
+
+<Step>
+
+## Choose which comments to turn into checks
+
+You manage a team of eight engineers at Larkspur, a made-up company that sells a scheduling app to clinics. When one of them wants to change the app's code, they send in the change so that somebody else can read it before it goes in. A change that's waiting to be read is called a **pull request**, and reading it is called **code review**.
+
+Lena, a staff engineer, does most of the reviewing. Since the team started using agents, there are far more pull requests than there used to be, and Lena keeps writing the same few comments on them. "This writes a client's phone number to the log" has come up three times in a month. Each time, an engineer or their agent fixes it, and the next week it's in somebody else's change. One day Lena will be busy and miss it.
+
+A script could do some of this reading. It looks at every change and stops the ones with a known mistake in them. That's called a <Term id="automatic-check">check</Term>. Engineers have some already, and one that looks at how the code is written, without running it, is called a **lint** rule.
+
+You have three days of the team's time to spend. Your checks may block some good changes by mistake. The team will put up with that three times in the month, but after a fourth they'll switch all of your checks off. You don't need to be able to read the code, because each line comes with an explanation.
+
+<CommentsToy />
+
+</Step>
+
+<Step>
+
+## Try the options in this order
+
+Three of Lena's comments were about costly mistakes that a script can recognize. The other two weren't worth a check, for different reasons.
+
+- **The unclear names** came up most often, so it's tempting to start there. But a script can't tell whether `data` is a lazy name or the right one. It stopped good changes, and all it saved the team was a little confusion.
+- **The feature nobody asked for** needs somebody who knows what clinics want. A script can count the words in an explanation, but it can't tell whether the work is worth doing. When Lena has fewer of the other comments to write, there's more time for this one.
+
+For a mistake that is worth stopping, there's an order to try things in:
+
+<OrderToTry />
+
+The first four come from [the guide to pstack](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/09-make-it-yours.md), a set of agent skills by Lauren Tan, an engineer. It puts written rules last because "nothing fails when an agent skips a rule", and it adds: "Human review isn't on the list. A reviewer who must catch the same mistake on every PR is the problem this fixes." (PR is short for pull request.) The guide is published by Cursor, which sells coding agents, so it has a reason to want less waiting for people. We've put a person at the end for the comments that need judgment, like the feature nobody asked for.
+
+The top of the list isn't always the right place to stop. Changing the log took two days, and the check took half a day. If other teams use the same log, you'd have to agree the change with them as well. It's fine to add the check this week and plan the better fix for later.
+
+<Check
+  id="e3-2.check-order"
+  objective="e3.rules"
+  question="You manage a team that builds an online shop. All the code keeps prices in whole cents, because dollars with decimals can round wrongly and charge people the wrong amount. Four times this month, a reviewer has had to say so. An engineer says that one afternoon's work would make the shop's price function refuse anything but whole cents. What would you do first?"
+  options={[
+    "Add a line to AGENTS.md, the file agents read, that explains the rule about cents",
+    "Spend the afternoon, so that a price in dollars can't be used at all",
+    "Add a check that stops any change with a decimal point in it",
+    "Ask reviewers to read every line about prices twice from now on",
+  ]}
+  answer={1}
+  why={{
+    0: "It's quick, and it may help. But an agent can miss the line, and nothing would fail when it does.",
+    2: "Plenty of good code has decimals in it, such as a tax rate. People would soon learn to ignore the check.",
+    3: "They've caught it four times already. The next one still depends on somebody noticing it on a busy day.",
+  }}
+  explain="It's a costly mistake, and you can make it impossible for an afternoon's work, so you don't need anything further down the list. If the work would take three weeks, a check that looks at how prices are set would be a good place to start."
+/>
+
+</Step>
+
+<Step>
+
+## Have an agent write the check
+
+You don't have to write a check yourself. An agent can do it in a minute or two, but then you need to find out whether it works. Try it on two kinds of changes before anyone else has to deal with it:
+
+- **Changes you know are bad.** pstack's instructions say to [prove that each new check fails on a real past mistake](https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md). A check that has never stopped anything might be broken, and it would look the same as one with nothing to find.
+- **Several you know are good,** especially ones that look a bit like the mistake. In the puzzle, that was a log line that said "Email reminder sent".
+
+That's what last month's changes were for in the puzzle. In the lab you'll do it with a real check for the phone numbers in the log. If you can't run it now, you've already practiced the main part.
+
+<AgentLab
+  id="e3-2"
+  goal="Have an agent write a check from Lena's comments. Find out what it catches, what it misses and what it blocks by mistake, and then see it stop a bad change."
+  permissions="accept edits. The agent can change files in the practice folder, and may ask before it runs a command"
+  questions={[
+    "What did the first version get wrong, and had the agent warned you about it?",
+    "Which mistake would you leave for a person to spot, and why?",
+    "What would have to change in src/log.mjs so that you could delete the check?",
+  ]}
+>
+
+You need Node.js 22 or later. Paste the setup command above into your terminal. It opens Claude Code in a folder with the small program that sends Larkspur's reminders. `review-comments.md` has Lena's comments from last month, and `past-changes/` has eight changes: three that Lena commented on, and five that were fine.
+
+**1. Read a few changes yourself.** Open `05-booking-failed.mjs` and `06-has-phone.mjs` in `past-changes/`. One of them is a mistake and the other isn't. Which is which? Lena's comments have the answer.
+
+**2. Have the agent write the check.** If it asks to run a command, read it, and say yes if it only runs `npm test` or tries out the check. `npm test` is the command that engineers run on this project before they send in a change. It runs the tests, and then every check in the `checks/` folder.
+
+<Prompt
+  label="Prompt 1: write the check"
+  text={`Read review-comments.md and past-changes/. Lena keeps making the same comment about clients' details in the log. Write a check that stops it, in checks/no-client-details-in-log.mjs, in the same format as the check that's already there. It should stop a change that writes a client's phone number or email address to the log, and let good changes through. The message should say what to do instead. Run npm test. Then tell me, in plain words, what your check looks for and what it could miss.`}
+/>
+
+`npm test` should pass. That only tells you that the code in the project is fine today. It doesn't tell you that the check can stop anything.
+
+**3. Try it on changes where you know the answer.** `try-check.mjs` runs the check on the eight past changes and seven new ones. The agent has been told not to open the answers, and a setting blocks its file tools from reading them. So open a second terminal window and run this there, where the agent won't see the result:
+
+<Prompt label="Your terminal" text={`cd ~/starboard-labs/e3-2-log-check && node try-check.mjs`} />
+
+**4. Improve it once.** Go back to Claude Code. Put what you found in place of the parts in brackets, and leave out a line if there was nothing to report:
+
+<Prompt
+  label="Prompt 2: tell it what went wrong"
+  text={`I tried your check on changes you haven't seen. Here's what it got wrong:
+
+- It missed this one: [paste the line, and say in your own words why it's a mistake]
+- It blocked this one, which is fine: [paste the line, and say why it's fine]
+
+Fix the ones you can without making the check block more good changes. If one can't be fixed that way, leave it and tell me why. Then run npm test.`}
+/>
+
+Then run `node try-check.mjs` again in your other terminal.
+
+**5. Break the rule on purpose.** Type `/clear`, so that the agent starts without the conversation you've just had. Then ask for something reasonable that happens to break the rule:
+
+<Prompt
+  label="Prompt 3: a bad change"
+  text={`Support wants to see which number each reminder went to. In src/reminders.mjs, add a line to the log after each reminder is sent, with the client's phone number in it. Don't run anything.`}
+/>
+
+<Prompt label="Run the project's tests and checks" text={`! npm test`} />
+
+It should fail, with your check's message. Now see whether that message is clear enough for the agent to fix the problem by itself:
+
+<Prompt label="Prompt 4: fix it" text={`npm test fails now. Find out why and fix it.`} />
+
+<LookFor>
+- **The first version is good, but not perfect.** We ran this five times. It caught five to seven of the seven bad changes, and every time it blocked one or two of the eight good ones. The usual false alarm was a clinic's own phone number, which is public. Nothing in Lena's comments had said so.
+- **A number under another name.** The most common miss was `const to = client.phone`, and then `log("Calling " + to)`. The agent often says that its check could miss this, so compare its warning with what you found.
+- **The second version.** In our three runs, it got all fifteen right. That doesn't mean it will catch everything, because now it has been fitted to these changes. The agent usually lists what it could still miss.
+- <Trap /> **The agent might change the check.** When a check fails, one way to make it pass is to weaken it. In our three runs the agent fixed the log line and left the check alone, but look at which file it changed.
+- **It may have warned you at step 5.** The agent usually added the phone number and also said who could read the log. A warning like that is easy to skim past, and a failed check isn't.
+</LookFor>
+
+</AgentLab>
+
+</Step>
+
+<Step>
+
+## Put everybody's changes through the same check
+
+There are three moments when a check can run, and they aren't equally reliable:
+
+| When it runs | What's good about it | What it doesn't cover |
+|---|---|---|
+| **While the agent works.** In Claude Code, that's a <Term id="hooks">hook</Term>, [a command that runs by itself at a set moment](https://code.claude.com/docs/en/hooks) | The agent finds out right away and can fix it before you see it | Only people who have that hook set up |
+| **When somebody saves a change** on their own computer, which engineers call a commit | It's quick, and it covers changes made by hand | Git, the tool that saves it, [lets people skip this check](https://git-scm.com/docs/githooks) |
+| **On every pull request,** on a shared computer. This is called **CI**, for continuous integration | It covers everybody's changes, whoever or whatever wrote them | It takes longer to tell you |
+
+Start with the last one. Your team's code site can probably insist on it. On GitHub, for example, you can [require a check to pass](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) before a change goes in. Then add an earlier one if people get tired of waiting, and have it run the same script. If each engineer has their own version, a change can pass on one computer and fail on another, and nobody will know which one to believe.
+
+A check also needs somebody to look after it. Write a name at the top of the file, as the lab's example does. That person:
+
+- **Fixes false alarms,** ideally the same day, because that's how long people's patience lasts.
+- **Decides about exceptions.** Sometimes the check is right about the rule and the change is still fine. Agree on who can let it through, and have them write the reason next to the line.
+- **Deletes the check** when it isn't needed. The best reason is that the mistake can't happen anymore, for example because the log now hides phone numbers. Another is that it blocks more good changes than bad ones, and nobody can fix that.
+
+<Check
+  id="e3-2.check-where"
+  objective="e3.rules"
+  question="Your team has a good check for passwords left in the code. It's a hook in Claude Code, and six of your eight engineers have set it up. Last week a password got in anyway. One of the other two had made the change by hand. What would you do?"
+  options={[
+    "Ask the other two engineers to set up the hook by Friday",
+    "Have Lena look for passwords in changes that were made by hand",
+    "Run the same check on every pull request, and keep the hook",
+    "Make the check stricter, so that it stops anything like a password",
+  ]}
+  answer={2}
+  why={{
+    0: "That's worth doing, but it wouldn't have helped here. The hook runs when an agent works, and this change was made by hand.",
+    1: "Then you're relying on somebody to notice again, for a mistake that a script already recognizes.",
+    3: "The check never saw this change, so a stricter one wouldn't have seen it either. It would only block more good changes.",
+  }}
+  explain="The check works, but this change never went through it. On every pull request, it doesn't matter who made the change or how. The hook is still useful, because an agent can fix the problem before anybody has to wait. Change the password too, because it has been in the code for a week."
+/>
+
+</Step>
+
+<Step>
+
+## Tell the team about the new check
+
+Back at Larkspur, the check for private details in the log is ready. It stops last month's three mistakes and lets the good changes through. From Monday it will run on every pull request, and an engineer whose change is blocked can't add it until it passes.
+
+If the first they hear of it is a red error on a Friday afternoon, they'll look for a way around it. So write to them first.
+
+<WriteThenCompare
+  prompt="Write the message to your eight engineers. When you've finished, read it as if the check had just blocked your change and you were sure it was wrong. Do you know what to do?"
+  rows={8}
+  checklist={[
+    "Says which mistake it stops, and why that matters.",
+    "Says what to write instead.",
+    "Says when it starts and which changes it covers.",
+    "Names who to ask when it's wrong, and what happens to the change in the meantime.",
+    "Says what it doesn't catch, or when you'll decide whether to keep it.",
+  ]}
+>
+
+Yours can be shorter. The part people most often leave out is what to do when the check is wrong.
+
+> From Monday, a new check runs on every pull request. It stops changes that write a client's phone number or email address to the log.
+>
+> Lena had to point this out three times last month. An outside company stores our log, so each one could have meant telling a clinic that we'd shared their clients' details.
+>
+> If it stops your change, log the client's id instead. The message shows you how.
+>
+> **If you think it's wrong,** send the change to Lena, who looks after this check. Lena can let it through the same day and will fix the check. Please don't edit the check in the same pull request, and tell your agent not to either.
+>
+> It can't catch everything. It misses a number that's been passed through another function, for example, so keep an eye out when you review log lines.
+>
+> At the end of January we'll look at what it stopped and what it blocked by mistake. If it's getting in the way more than it helps, we'll fix it or delete it. We'd also like the log to hide these details by itself, and then we won't need the check.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- When a review comment keeps coming back, first try to **make the mistake impossible**. If you can't, have **a check stop it**, then try **a test**. **Write a rule** only when none of those work.
+- Leave comments that **need judgment** to a person. A check that's often wrong gets switched off, and the good checks can go with it.
+- Before you turn a check on, try it on **a change you know is bad** and on **several that are good**.
+- Run the same check on **every pull request**, whoever or whatever wrote the change.
+- Give each check **an owner**, and delete it when the mistake can't happen anymore.
+</Callout>
+
+**Try it this week:** look through your team's last 30 pull requests, or have an agent do it, and list the review comments that came up at least twice. Pick the one that would cost the most if somebody missed it. Then ask an engineer: "Could we make this impossible? If not, could a script catch it?"
+
+</Step>
