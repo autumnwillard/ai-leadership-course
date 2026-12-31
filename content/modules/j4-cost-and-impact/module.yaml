@@ -65,7 +65,3 @@ lessons:
       title: "The misleading dashboard"
       minutes: 10
       where: terminal
-  - slug: 05-exec-q-a
-    title: "Exec Q&A"
-    summary: "Including \"why aren't we 10x?\" → simulator."
-    minutes: 10

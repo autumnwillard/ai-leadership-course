@@ -1,40 +1,29 @@
 id: l1-leading-adoption
 code: L1
-title: "Leading adoption"
+title: "Put AI to work at a larger scale"
 block: lead
-hours: 1.9
-summary: "Help a team get real results from AI. Four lessons are ready: getting people started, finding the step that holds the work up, learning from each other's sessions, and talking with people who doubt AI, fear it or overdo it."
+hours: 1.75
+summary: "Think beyond one person and one agent: decide where AI should change how work gets done, find what holds it up, and plan systems where agents do much of the work."
 objectives:
-  - id: l1.rollout
-    text: "Plan adoption around people who show each other, not a mandate."
+  - id: l1.change
+    text: "Decide where AI should change how work gets done, and where it isn't worth it."
   - id: l1.unblock
     text: "Find the step that is holding a team back now, and choose a fix that fits it."
   - id: l1.share
     text: "Turn one good practice into something the whole team uses and someone maintains."
-  - id: l1.talk
-    text: "Hold an honest conversation with a skeptic, a worried junior and an over-enthusiast."
-  - id: l1.skills
-    text: "Hire for judgment, and keep people able to judge work they no longer do by hand."
+  - id: l1.crew
+    text: "Decide when several agents beat one, and stop one agent's mistake from reaching the rest."
+  - id: l1.factory
+    text: "Design a system where agents take work from start to finish, with checks and people where they matter."
+  - id: l1.stages
+    text: "Plan the stages from people using AI to agents running work, and say what has to be true before each one."
+  - id: l1.team
+    text: "Work out what people on a team should do when agents do much of the work."
 lessons:
-  - slug: 01-adoption-is-social-and-the-rollout-shape
-    title: "Help 40 people start using AI at work"
-    summary: "Plan the first eight weeks: who to help first, what to ask managers to do, and why a rule or a leaderboard backfires."
-    minutes: 14
-    objectives: [l1.rollout]
-    goals:
-      - text: "Choose who to help first and what to ask managers to do, so that people use AI for real work."
-        practice: "Plan eight weeks with 40 people"
-      - text: "Tell your director what to do about a slow first month."
-        practice: "Leave time for a slower first month"
-      - text: "Write a first message that asks for volunteers and lets people say no."
-        practice: "Write the first message to all 40 people"
-    sources:
-      - fact: microsoft-social-adoption
-        for: "Engineers were likelier to try a tool when people around them, or their manager, used it"
-      - fact: dora-j-curve
-        for: "Why work often gets slower before it gets faster"
-      - fact: wharton-workflow-redesign-roi
-        for: "Departments that changed how they work say AI pays off more often"
+  - slug: 01-where-ai-should-change-the-work
+    title: "Decide where AI should change how work gets done"
+    summary: "Look at everything a department does, and choose the few places where AI should change the work itself. Leave the rest alone."
+    minutes: 15
   - slug: 02-where-it-gets-stuck
     title: "Find the step that's holding your team up"
     summary: "See why faster drafts don't always reach customers sooner, look at what four companies changed, and find where your own team's work waits."
@@ -62,7 +51,7 @@ lessons:
     title: "Learn from each other's real AI work"
     summary: "Run a half-hour meeting where one person shows a session with an agent, mistakes included, and the team leaves with one habit to keep."
     minutes: 14
-    objectives: [l1.rollout, l1.share]
+    objectives: [l1.share]
     goals:
       - text: "Host a meeting about somebody's work with an agent, so that the team learns one habit and the person is glad they shared."
         practice: "Host the first session"
@@ -73,41 +62,19 @@ lessons:
     sources:
       - fact: bitly-over-the-shoulder
         for: "How Bitly's engineers showed each other real work with AI"
-  - slug: 04-ship-the-shared-asset
-    title: "Ship the shared asset"
-    summary: "Turn one person's good setup into the team's: what to share, how people join, who prunes it. Includes Figma's PM OS."
+  - slug: 04-agents-that-run-agents
+    title: "Decide when agents should run other agents"
+    summary: "One agent splits up the work, others do it, and another checks it. See when that beats a single agent, and how one mistake spreads."
     minutes: 15
-    lab:
-      id: l1-3
-      title: "Ship the shared asset"
-      minutes: 15
-      where: terminal
-  - slug: 05-hard-conversations
-    title: "Talk to people who doubt AI, fear it or overdo it"
-    summary: "Practice three honest conversations: with a skeptic who's partly right, a junior who's worried about their job, and somebody who sends work they haven't read."
-    minutes: 28
-    objectives: [l1.talk]
-    goals:
-      - text: "Get somebody to tell you what's behind their worry or enthusiasm before you answer it."
-        practice: "Have three conversations"
-      - text: "Agree on one small thing to try, with a date, without promising what you can't be sure of."
-        practice: "Have three conversations"
-      - text: "Start a hard conversation with two sentences you'd really say."
-        practice: "Write your first two sentences"
-    sources:
-      - fact: wharton-headcount
-        for: "Staff cuts in departments that say AI is paying off"
-    lab:
-      id: l1-4
-      title: "Practice a hard conversation"
-      minutes: 15
-      where: chat
-      whereWhy: "You only need to talk. There are no files."
-  - slug: 06-hiring-roles-and-staying-sharp
-    title: "Hiring, roles and staying sharp"
-    summary: "Interviews for an AI-allowed world, how juniors learn, and keeping people able to judge work they no longer do by hand."
+  - slug: 05-design-an-ai-factory
+    title: "Design an AI factory"
+    summary: "Build a system where agents take work from start to finish. Choose what goes in, what checks it, and where a person decides."
     minutes: 15
-  - slug: 07-staying-current
-    title: "Staying current"
-    summary: "A short feed, with re-running your eval set as the habit."
+  - slug: 06-plan-the-stages
+    title: "Plan the stages to get there"
+    summary: "Go from people using AI on their own to agents running work, and decide what has to be true before each stage."
+    minutes: 15
+  - slug: 07-a-team-of-people-and-agents
+    title: "Plan a team where agents do much of the work"
+    summary: "Decide what people should do, what they should still learn, and who to hire next."
     minutes: 15

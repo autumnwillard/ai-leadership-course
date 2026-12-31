@@ -1,30 +1,9 @@
 # L1 review cards. Format: see lib/content.ts (CardsMeta); authoring notes in README.md.
 cards:
   # 01 · Help 40 people start using AI at work
-  - id: l1.c.leaderboard
-    lesson: 01-adoption-is-social-and-the-rollout-shape
-    objective: l1.rollout
-    prompt: "You manage one of six teams at a publishing company. At a managers' meeting, somebody suggests a monthly prize for the team that uses AI most. \"It's fun, and it'll get people moving,\" they say. Everybody seems to like the idea. What do you say, and what do you suggest instead?"
-    answer: "It would get people moving, and the number would go up in the first month. But we'd be rewarding how much people use it, so some would use it for nothing much, or for jobs where it shouldn't be used. People might also stop helping other teams. I'd suggest that each of us tries it on one of our own jobs this week and tells our team how it went. Then we could give ten minutes of the monthly meeting to somebody who shows a real piece of work, including what went wrong."
-    rubric:
-      - "Agrees that it would work at first, and says what it would lead to later."
-      - "Suggests that managers go first, on their own work."
-      - "Suggests a way for people to see each other's real work."
-
-  - id: l1.c.slow-start
-    lesson: 01-adoption-is-social-and-the-rollout-shape
-    objective: l1.rollout
-    prompt: "You manage the team that plans events for a city. Next month, four of your ten people will start using AI to write event plans. Your boss expects plans to come out faster from the first week, and has already promised two extra festivals. What do you tell your boss before you start?"
-    answer: "I'd say that it will probably be slower at first. People have to learn it, and somebody has to check every plan, because a mistake could mean no first aid at a festival. I can't say how long that will last. So I'd ask to move one of the two festivals, or to take something else off those four people. I'd also suggest a date, about two months from now, when we look at whether plans are better or quicker, and decide whether to go on."
-    rubric:
-      - "Says before it starts that it may be slower at first, and why."
-      - "Asks for something to move, to make room."
-      - "Agrees on when to look at it again, and what should be better by then."
-
-  # 03 · Learn from each other's real AI work
   - id: l1.c.first-session
     lesson: 03-show-your-session
-    objective: l1.rollout
+    objective: l1.share
     prompt: "You manage a team of recruiters. They've all had training on AI, and hardly anybody uses it. You've asked Femi to show the others how an agent helped them compare applications. It worked in the end, but at first it had ignored everybody whose file was a photo. Femi is nervous about showing that part. How do you prepare, and how do you open the meeting?"
     answer: "The day before, I'd go through it with Femi, take out the applicants' names and details or use a made-up copy, and agree on what we'll show. I'd tell Femi that the ignored photos are the most useful part, and promise that it won't come up in a review. I'd open the meeting with a mistake of my own that an agent made and I nearly missed. Then I'd ask Femi how they noticed that people were missing, so the others know what to look for."
     rubric:
@@ -43,22 +22,3 @@ cards:
       - "Has a way to keep the next meeting off the subject of tools."
 
   # 05 · Talk to people who doubt AI, fear it or overdo it
-  - id: l1.c.afraid-to-fall-behind
-    lesson: 05-hard-conversations
-    objective: l1.talk
-    prompt: "You manage a small accounting team. Noor, who's in their first year, has an agent prepare nearly all of their accounts now. The work is fast and looks right. In a one-to-one, Noor says, \"I suppose you won't need people like me for much longer.\" What do you say first, and what might you change about their work?"
-    answer: "I'd ask first: \"What's made you think that?\" Then I'd be honest that I don't know what the job will look like in a few years, say what I do know about our team, and tell them when we'll talk again. If it turns out that Noor can't explain the accounts the agent prepares, I'd change the work. For example, they could do one set a week by hand, or explain one of the agent's to me every Friday for a month. That way they learn to judge the work, and not only pass it on."
-    rubric:
-      - "Asks a question before answering."
-      - "Doesn't promise that the job is safe, and says what they do and don't know."
-      - "Gives Noor work that builds judgment, with a date to look at how it's going."
-
-  - id: l1.c.right-about-one-thing
-    lesson: 05-hard-conversations
-    objective: l1.talk
-    prompt: "You run the customer service team of a furniture store. Olek has worked there for eleven years and tells you, in front of two others, that the AI replies are \"an embarrassment\". You know that customers' ratings have gone up since you started using them. How do you handle the next conversation with Olek?"
-    answer: "I'd talk to Olek alone, and I wouldn't start with the ratings. I'd ask to see the replies that bothered them most. If there's a pattern, such as replies about damaged furniture that sound cold, then they've found something the average rating hides. I'd ask Olek to write down what a good reply to those has to do, give them time for it, and try it for two weeks. If we don't find a pattern, I'd say that honestly as well, and agree on what we'd look at next."
-    rubric:
-      - "Asks to see examples before mentioning the ratings."
-      - "Accepts that Olek can be right about part of it, even though the ratings are up."
-      - "Gives Olek a real part in the standard, with time and a date."

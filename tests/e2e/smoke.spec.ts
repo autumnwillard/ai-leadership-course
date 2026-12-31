@@ -37,7 +37,7 @@ const PAGES = [
   "/m/j5-risk-and-governance/03-work-nobody-understands",
   "/m/e1-piloting-coding-agents", // nothing written yet
   "/m/j2-tools-vendors-and-hype/04-your-personal-eval-set",
-  "/m/j2-tools-vendors-and-hype/05-tool-sprawl",
+  "/m/l1-leading-adoption/01-where-ai-should-change-the-work",
   "/glossary",
   "/review",
   "/settings",

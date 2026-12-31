@@ -33,7 +33,3 @@ lessons:
     title: "From problem to spec"
     summary: "Interviews, a prototype and a spec for one Larkspur problem, with a decision to stop or go at each step."
     minutes: 25
-  - slug: 05-the-ceo-10x-memo
-    title: "The CEO \"10x\" memo"
-    summary: "A spoken-style answer plus a counter-proposal."
-    minutes: 25

@@ -60,7 +60,3 @@ lessons:
       tierWhy: "The script compares the fast tier with the workhorse tier. Any model can help you write the tasks."
       folder: j2-4-eval-set
       mode: acceptEdits
-  - slug: 05-tool-sprawl
-    title: "Tool sprawl"
-    summary: "Approve, consolidate or deny five team requests."
-    minutes: 10

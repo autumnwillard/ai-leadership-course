@@ -12,6 +12,8 @@
 >
 > Later the same day, at the owner's request: private data, regulation and the one-page policy cut from J5, because they read like compliance training. What not to paste is now a short section in U2.1, unfairness between groups is in P5.3, and J5 has a new lesson on work that nobody understands.
 >
+> And after that, also with the owner's agreement: the same change across Judge and Lead. L1 is now about planning AI at a larger scale, with new lessons on agents that run other agents and on AI factories. The lessons on starting a rollout, hard conversations, hiring and staying current are gone, along with tool sprawl (J2), executive Q&A (J4) and the "10x" memo capstone.
+>
 > **Order:** Use → Judge → Lead, then the two role tracks, then capstones. Nothing is locked.
 >
 > **Lessons:** 10–15 min each, 20–35 with a lab, situation first. Each has one to three goals, shown at the top and again at the end. In the Use block, the hands-on mechanics *are* the skill. Each module ends with a short scenario quiz (mastery at 80%). Where there's an artifact, it is something you keep and use (a setup folder, a skill, a repo diff, an eval set, or a policy), not a memo written for the course.
@@ -20,7 +22,7 @@
 >
 > ⭐ marks a **core** lesson in the Use block. The other Use lessons are optional, and the app labels them "Go deeper". Every lesson in the other blocks is core.
 >
-> **Total ≈ 29 h:** Use 11.5 · Judge 4.25 · Lead 1.9 · Engineering 3 · Product 6.1 · Capstones 2.5 (with slack for labs running long). **36 agent labs.**
+> **Total ≈ 29 h:** Use 11.5 · Judge 4.25 · Lead 1.75 · Engineering 3 · Product 6.1 · Capstones 2.5 (with slack for labs running long). **34 agent labs.**
 
 ---
 
@@ -78,7 +80,6 @@
 ### J2. Tools, vendors and hype (1.1 h)
 1. **Get past the demo on a sales call.** What a benchmark, a demo or the word "agent" tells you, then ask for evidence on cases like yours → a 30-minute call, then sign, try it or say no, and write the terms of a trial.
 2. 🧪 [T] **Decide whether to switch AI tools, using your own work.** A personal eval set of 8–10 real tasks → pick five that would show a difference, write what a good answer contains, then run two tiers and judge the answers blind.
-3. **Tool sprawl.** Approve, consolidate or deny five team requests.
 
 *Artifact: your eval set, kept and re-run.*
 
@@ -92,7 +93,6 @@
 1. **Explain why your AI bill went up.** Cost per finished piece of work, with people's time → take a doubled bill apart, choose what to change, set limits that stop accidents, and answer Finance.
 2. **Choose a number that shows if AI is helping your team.** Outcomes vs. outputs, a baseline, and a pair of numbers that pull against each other → a quarter with the number you picked, then a reply to your director.
 3. 🧪 [T] **The misleading dashboard.** An agent analyzes the usage export, you catch the denominator trick, then write a 3-sentence exec summary with a baseline.
-4. **Exec Q&A.** Including "why aren't we 10x?" → simulator.
 
 ### J5. What can go wrong with agents (0.9 h)
 1. 🧪 [T] **Keep a hidden instruction from leaking your data.** Text from outsiders, private data and a way out → run a guesthouse for a day, then try three settings on a real agent.
@@ -101,16 +101,16 @@
 
 ---
 
-# Shared: Lead (1.9 h)
+# Shared: Lead (1.75 h)
 
-### L1. Leading adoption (1.9 h)
-1. **Help 40 people start using AI at work.** Peer effects, managers first, the early dip, and why mandates fail → plan eight weeks, then write the first message.
+### L1. Put AI to work at a larger scale (1.75 h)
+1. **Decide where AI should change how work gets done.** Look at everything a department does and choose the few places worth changing, and what to leave alone.
 2. **Find the step that's holding your team up.** Sharing, setup, environments, review, tests: what Shopify, Figma, Stripe and Anthropic hit, and what they changed → review simulator, then find your team's stuck step.
-3. **Learn from each other's real AI work.** A half-hour meeting where one person shows a real session, mistakes included → host one, then write the invitation.
-4. 🧪 [T] **Ship the shared asset.** Turn one person's good setup into the team's: what to share, how people join, who prunes it. Includes Figma's PM OS.
-5. 🧪 [C] **Talk to people who doubt AI, fear it or overdo it.** Three conversations where trust decides what you're told → practice your own in chat.
-6. **Hiring, roles and staying sharp.** Interviews for an AI-allowed world, how juniors learn, and keeping people able to judge work they no longer do by hand.
-7. **Staying current.** A short feed, with re-running your eval set as the habit.
+3. **Turn one good setup into the team's.** Show a real session, keep what worked, decide where it lives and who looks after it. The written part so far is about showing a session.
+4. **Decide when agents should run other agents.** One splits the work, others do it, another checks it: when that beats one agent, how a mistake spreads, and what it costs.
+5. **Design an AI factory.** What goes in, which steps agents do, what checks the work, where a person decides, and when a factory isn't worth building.
+6. **Plan the stages to get there.** From people using AI on their own, to shared setups, to agents running work, and what has to be true before each stage.
+7. **Plan a team where agents do much of the work.** What people do, what they still have to learn, and who to hire next.
 
 ---
 
@@ -187,13 +187,12 @@ Two different uses of AI, kept apart on purpose: P2 is AI in the team's *own pro
 2. **The PR flood.** Agent output is overwhelming code review.
 3. **The "mostly fine" feature.** Diagnose it and explain the 3x bill.
 4. **From problem to spec.** Interviews, a prototype and a spec for one problem, with a stop-or-go decision at each step.
-5. **The CEO "10x" memo.** A spoken-style answer plus a counter-proposal.
 
 **Then vs. now:** re-run the U0 diagnostic *and* your J2 eval set, and compare.
 
 ## Reference (always available)
 - **Glossary:** ~90 terms, with hover popovers.
 - **Ask cards:** every "When your team proposes X" card in one place.
-- **Labs index:** all 36 agent labs, filterable by where, model tier and effort.
+- **Labs index:** all 34 agent labs, filterable by where, model tier and effort.
 - **Toolkit:** your artifacts and templates.
 - **Review queue:** spaced-repetition review.

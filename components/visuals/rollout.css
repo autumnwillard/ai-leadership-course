@@ -1,7 +1,0 @@
-/* Figure for L1.1 (docs/VISUALS.md). */
-.hz-dip { display: grid; gap: 1rem; align-items: center; }
-.hz-dip svg { width: 100%; max-width: 24rem; margin: 0 auto; }
-.hz-dip ul { display: grid; gap: 0.625rem; line-height: 1.45; }
-.hz-dip li { padding-left: 0.75rem; border-left: 2px solid var(--amber); }
-.hz-dip b { display: block; }
-@media (min-width: 40rem) { .hz-dip { grid-template-columns: 1.15fr 1fr; } }
