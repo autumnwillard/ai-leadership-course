@@ -1,0 +1,6 @@
+/* Figure for J5.5 (docs/VISUALS.md). */
+.hz-policy > div { position: relative; display: grid; gap: 0.125rem 1.25rem; padding: 0.75rem 0.875rem; border-left: 3px solid var(--t); }
+.hz-policy > div + div { border-top: 1px solid var(--line-2); }
+.hz-policy dt { font-size: 0.9375rem; font-weight: 700; color: var(--t); }
+.hz-policy dd { font-size: 1.0625rem; line-height: 1.45; }
+@media (min-width: 40rem) { .hz-policy > div { grid-template-columns: 11rem minmax(0, 1fr); align-items: baseline; } }

@@ -75,7 +75,7 @@
 ### J2. Tools, vendors and hype (1.25 h)
 1. **Reading claims.** Benchmarks, demos, and the real range of productivity evidence → claim triage.
 2. **Agent washing and the demo-to-production gap.** → red-flag hunt in a vendor demo.
-3. **The vendor call.** → role-play: push back on a pitch.
+3. **Get past the demo on a sales call.** Ask for evidence on cases like yours → a 30-minute call, then sign, try it or say no, and write the terms of a trial.
 4. 🧪 [T] **Your personal eval set.** 8–10 of your real tasks, run on two tiers or tools and compared. This is your launch-day answer to "should we switch?"
 5. **Tool sprawl.** Approve, consolidate or deny five team requests.
 
@@ -89,8 +89,8 @@
 5. **Build, compose or buy.** → decide using a vendor quote, an internal estimate and data constraints.
 
 ### J4. Cost and impact (1.0 h)
-1. **Why the bill rose when prices fell.** Cost per task, not per token → bill explainer.
-2. **Metrics that resist gaming.** Outcomes vs. outputs, and the "N PRs a month" trap → Goodhart game.
+1. **Explain why your AI bill went up.** Cost per finished piece of work, with people's time → take a doubled bill apart, choose what to change, and answer Finance.
+2. **Choose a number that shows if AI is helping your team.** Outcomes vs. outputs, a baseline, and a pair of numbers that pull against each other → a quarter with the number you picked, then a reply to your director.
 3. 🧪 [T] **The misleading dashboard.** An agent analyzes the usage export, you catch the denominator trick, then write a 3-sentence exec summary with a baseline.
 4. **Budgets, caps and tier defaults.** → cost calculator.
 5. **Exec Q&A.** Including "why aren't we 10x?" → simulator.
@@ -98,9 +98,9 @@
 ### J5. Risk and governance (1.0 h)
 1. 🧪 [T] **Inject your own agent.** A planted instruction in a sandbox, then the lethal trifecta across permission settings.
 2. **Permissions and sandboxing you should demand.** Modes, least privilege, MCP and skill approval.
-3. **Data, ownership and shadow AI.** What goes into which tool, and who owns what comes out → the paste incident (branching).
+3. **Handle private data in the wrong AI tool.** Shadow AI, what goes into which tool, and who owns what comes out → the paste incident (branching), then four jobs to paste safely.
 4. **Regulation.** EU AI Act dates, US state laws, provider vs. deployer → flag the high-risk features.
-5. **A one-page AI policy.** An owner per row, including who answers for a biased or wrong decision, stress-tested against 8 incidents.
+5. **Write an AI policy that fits on one page.** An owner for every line → fix a vague draft and run it through eight weeks of incidents, then copy a template and write your two hardest lines.
 
 *Artifact: the one-page team AI policy.*
 
@@ -109,11 +109,11 @@
 # Shared: Lead (1.75 h)
 
 ### L1. Leading adoption (1.75 h)
-1. **Adoption is social, and the rollout shape.** Peer effects, why mandates fail, pilot → champions → visible wins → norms.
+1. **Help 40 people start using AI at work.** Peer effects, managers first, the early dip, and why mandates fail → plan eight weeks, then write the first message.
 2. **Find the step that's holding your team up.** Sharing, setup, environments, review, tests: what Shopify, Figma, Stripe and Anthropic hit, and what they changed → review simulator, then find your team's stuck step.
-3. **Show your session.** Upskilling by reviewing real agent sessions together, not with slide decks.
+3. **Learn from each other's real AI work.** A half-hour meeting where one person shows a real session, mistakes included → host one, then write the invitation.
 4. 🧪 [T] **Ship the shared asset.** Turn one person's good setup into the team's: what to share, how people join, who prunes it. Includes Figma's PM OS.
-5. 🧪 [C] **Hard conversations.** Role-play the skeptic, the anxious junior and the over-enthusiast in chat (scripted in-app version also available).
+5. 🧪 [C] **Talk to people who doubt AI, fear it or overdo it.** Three conversations where trust decides what you're told → practice your own in chat.
 6. **Hiring, roles and staying sharp.** Interviews for an AI-allowed world, how juniors learn, and keeping people able to judge work they no longer do by hand.
 7. **Staying current.** A short feed, with re-running your eval set as the habit.
 

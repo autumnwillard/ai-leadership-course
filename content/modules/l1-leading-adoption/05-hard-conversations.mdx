@@ -1,0 +1,162 @@
+import { TalkToy } from "@/components/toys/talk-toy";
+
+<Step>
+
+## Have three conversations
+
+In this lesson you'll practice talking to somebody who thinks AI is making things worse, somebody who's afraid for their job, and somebody who uses it far too much.
+
+You manage a team of engineers at Larkspur, a made-up company that sells a scheduling app to clinics. In September you asked everybody to use AI <Term id="agent">agents</Term> for as much of their work as they could. Most people did, and three of them now need to talk to you.
+
+- **Lena,** your most experienced engineer, says the app is getting worse.
+- **Mina,** who's in their first job, wonders if there's any point in learning it.
+- **Raj** sends everybody long documents written by an agent. You suspect that Raj hasn't read them.
+
+It would be easy to answer all three quickly: things are improving, your job is safe, please send less. Try it and see what happens.
+
+<TalkToy />
+
+</Step>
+
+<Step>
+
+## Each of them needed something different
+
+What all three had in common is that the first thing they said wasn't the whole story. You only heard the rest if you asked before you answered, and if they trusted you enough to say it.
+
+**Lena had evidence.** You could have argued with "the app's getting worse", because most of the changes were fine. But Lena was right about the calendar code, and had a list to prove it. When somebody experienced says that quality is dropping, ask to see what they've found. If they're right about part of it, give them a real say in the standard, and take some other work off them so that they have time.
+
+**Mina needed the truth, and better work.** "Your job's safe" made Mina feel better, but it wasn't yours to promise. You can say what you know, what you don't, and when you'll tell them more. Then change the work. Somebody who only passes on what an agent wrote doesn't learn to judge it, so give them problems to explain, and somebody to explain them to.
+
+**Raj was doing what you'd asked.** In September you'd shown the team a chart of who used AI the most, and Raj didn't want to be near the bottom of it again. So the chart had to go. Raj needed to hear what it had cost Dana, the designer, and the team needed a rule that includes you: **read what you send**, and say what you've checked.
+
+Every good ending also had one small thing to try and a date to look at it again. You don't have to settle the future of the job in half an hour.
+
+You may be tempted to answer a worry like Mina's with a statistic. For example, Wharton, a US business school, surveyed companies in 2026. Departments that said they were getting strongly positive returns from AI reported [no more staff cuts or hiring freezes than other departments](https://knowledge.wharton.upenn.edu/special-report/2026-ai-adoption-report/). That's worth knowing, but it describes other companies, and it can't tell Mina what yours will do.
+
+<Check
+  id="l1-5.check-translator"
+  objective="l1.talk"
+  question="You run a team of translators. Ana, who has been there twelve years, says: “The AI drafts are ruining our work. I spend all day fixing them.” Customer complaints haven't gone up. What do you say first?"
+  options={[
+    "“Complaints are flat, so I think the quality is holding up better than it feels.”",
+    "“Could you show me two or three that took you the longest to fix?”",
+    "“I understand. You don't have to use the drafts if you'd rather not.”",
+    "“I promise that nobody here is going to be replaced by this.”",
+  ]}
+  answer={1}
+  why={{
+    0: "Complaints may be flat because Ana fixes everything first. You'd be using their work as proof that they're wrong.",
+    2: "It sounds kind, but you've made a decision before you know what's wrong. The others would go on getting the same bad drafts.",
+    3: "Ana didn't ask about that, and it may not be yours to promise. The problem they brought you is the drafts.",
+  }}
+  explain="Looking at real examples together shows Ana that you take it seriously, and it tells you what kind of problem you have. Maybe legal texts go wrong and simple emails don't. Then you can ask Ana to help decide which ones should start from an AI draft."
+/>
+
+</Step>
+
+<Step>
+
+## Practice your own conversation
+
+You can practice with a chat AI before you talk to the real person. It plays them, and then it tells you which of your sentences helped. If you can't do this now, you've already practiced the main part above.
+
+<AgentLab
+  id="l1-4"
+  goal="Practice one conversation you've been putting off, with an AI playing the other person."
+  privacy="Leave out names, health, pay, and anything somebody told you in private. Describe the person so that nobody could tell who it is, and use an AI tool your company allows."
+  questions={[
+    "Which of your sentences would you use again, and which would you drop?",
+    "What did you promise that you couldn't be sure of?",
+    "What do you still need to ask the real person?",
+  ]}
+>
+
+**1. Fill in the four lines at the top** and paste the whole thing into a new chat. Change a few details that don't matter, such as the job title or how long they've worked there.
+
+<Prompt
+  label="Prompt: play the other person"
+  text={`I manage a team, and I'd like to practice a hard conversation before I have it. Please play the other person.
+
+Who they are: [their role and experience, without a name]
+What has happened: [two or three sentences]
+What I think they care about: [one or two things]
+What I don't know: [what you'd like to find out]
+
+How to play them:
+- They have good reasons for how they feel. Don't make them silly, rude or easy to win over.
+- Before you start, decide on one thing they'd be slow to tell me. Don't hint that it exists. Tell me only if I ask something that makes it easy to say.
+- If I promise something I can't be sure of, or argue instead of listening, let them become more guarded, the way a real person would.
+- Answer in one to three sentences, then wait for me. Don't coach me while we're talking.
+
+When I write "stop", come out of the role and tell me:
+1. The sentence of mine that got them to say more, and the one that made them say less. Quote both.
+2. What they were slow to tell me, and whether I gave them a chance to say it.
+3. Anything I promised or claimed that I might not be able to stand behind.
+4. What you made up about them that I should check with the real person.
+Don't give me a score.
+
+Start with the first thing they'd say when we sit down.`}
+/>
+
+**2. Talk for four or five turns.** Write what you'd really say, even if it comes out clumsy.
+
+**3. Write "stop"** and read what it tells you. Then start a new chat, paste the prompt again and try a different first sentence.
+
+<LookFor>
+- **It should get quieter if you brush it off.** We tried this three times. When we said "your job is safe, I promise", the person thanked us and got ready to leave. Afterward, the AI told us what they hadn't said.
+- **It may not find anything wrong.** In our gentlest run, it said that nothing we'd said had closed the person down. A real person might not agree.
+- **Most of the person is invented.** Every time, it made up a cause, such as a remark from an old manager. Number 4 in its answer lists these. Don't walk into the real conversation believing them.
+</LookFor>
+
+</AgentLab>
+
+This kind of practice helps you hear your own sentences. It can mislead you about the other person, because the AI only knows what you told it. If you've misjudged them, it will play your mistake back to you convincingly. So use it to improve your questions, and don't use it to predict the answers.
+
+</Step>
+
+<Step>
+
+## Write your first two sentences
+
+The start is often the hardest part, and it's the only part you can prepare. After that, you're listening.
+
+<WriteThenCompare
+  prompt="Think of somebody on your team who doubts AI, worries about it or overdoes it. Write the first two sentences you'd really say to them. Leave out their name."
+  rows={4}
+  checklist={[
+    "Mentions something specific that they said or did.",
+    "Asks a question that can't be answered with yes or no.",
+    "Doesn't promise anything you can't be sure of.",
+    "Doesn't give your own answer yet.",
+  ]}
+>
+
+Here's one for each of the three people in this lesson:
+
+> **To Lena:** "You said on Monday that the app is getting worse, and I moved on too fast. Which changes worried you most?"
+>
+> **To Mina:** "You asked if there's any point in getting better at this, and I'd like to give you a proper answer. What happened that made you ask?"
+>
+> **To Raj:** "I've seen four long plans from you this week, and I'd like to understand what you want them to do. What do you hope happens when you send one?"
+
+Read yours aloud. If you wouldn't say it that way to somebody across a table, make it plainer.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- **Ask before you answer.** The first thing somebody says is rarely the whole story.
+- **Say what you don't know.** A comforting promise that isn't yours to make will cost you their trust later.
+- Take a doubter's **evidence** seriously, and give them a real part in setting the standard.
+- Give people who are still learning **work that builds judgment**, such as explaining why something broke.
+- **Read what you send**, and make that the rule for everybody, including you.
+- Finish with **one small thing to try, and a date**.
+</Callout>
+
+**Try it this week:** have one of these conversations. Say your two sentences, and then don't explain anything until they've answered.
+
+</Step>

@@ -1,0 +1,9 @@
+/* J4.1: one bar for each month, split into people's time and AI. */
+.hz-j4 { display: grid; gap: 1.125rem; }
+.hz-j4 p { display: flex; justify-content: space-between; gap: 1rem; }
+.hz-j4 p > span { font-family: var(--font-mono); font-size: 1.125rem; }
+.hz-j4 div { display: flex; gap: 2px; margin: 0.25rem 0; }
+.hz-j4 i { height: 1.25rem; border: 1px solid var(--t); background: color-mix(in srgb, var(--t) 30%, transparent); }
+.hz-j4 i[data-tone="amber"] { background: var(--t); }
+.hz-j4 .hz-j4-parts { justify-content: start; flex-wrap: wrap; gap: 0 1.25rem; }
+.hz-j4 .hz-j4-parts span { font-family: var(--font-sans); font-size: 0.9375rem; color: var(--t); }

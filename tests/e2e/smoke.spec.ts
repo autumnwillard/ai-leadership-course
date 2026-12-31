@@ -24,8 +24,15 @@ const PAGES = [
   "/m/p5-shipping-ai-features/quiz",
   "/m/j1-concepts-that-drive-decisions/quiz",
   "/m/e3-review-quality-and-security/quiz",
+  "/m/j4-cost-and-impact/quiz",
+  "/m/j5-risk-and-governance/quiz",
+  "/m/l1-leading-adoption/quiz",
   "/m/u2-your-work-with-agents",
-  "/m/j2-tools-vendors-and-hype", // nothing written yet
+  "/m/j2-tools-vendors-and-hype",
+  "/m/j2-tools-vendors-and-hype/quiz",
+  "/m/j4-cost-and-impact",
+  "/m/j5-risk-and-governance",
+  "/m/e1-piloting-coding-agents", // nothing written yet
   "/m/j2-tools-vendors-and-hype/01-reading-claims",
   "/glossary",
   "/review",

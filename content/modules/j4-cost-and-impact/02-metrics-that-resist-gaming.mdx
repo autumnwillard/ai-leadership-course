@@ -1,0 +1,118 @@
+import { GaugeToy } from "@/components/toys/gauge-toy";
+import { WhereYouCount } from "@/components/visuals/gauge";
+
+<Step>
+
+## Your director wants a number
+
+In this lesson you'll choose a number that shows whether AI is helping your team. You'll see what people do once they know it's being counted, and then you'll write to the director who asked for it.
+
+You're an engineering manager at Larkspur, a made-up company that sells a scheduling app to clinics. Your team looks after the reminders that patients get before an appointment. When a reminder is late or wrong, a clinic reports it, and your team fixes it. That took about 12 days last quarter. One report is much harder than the rest: some reminders ignore changes made in the clinic's calendar, and it has been waiting for nine weeks.
+
+Everyone on your team is getting an AI coding tool in January. Two people have been trying it out. On Monday, your director writes: "We're paying a lot for this, and I have to say what we get for it. Could you send me pull requests per person each month?" (A pull request is one proposed change to the code.) "If that doesn't suit you, the share of people using AI would do."
+
+It's a fair question. The company is spending the money, and your director has to answer for it. But your team will notice whatever you count, and it will change what they do.
+
+</Step>
+
+<Step>
+
+## Choose what to measure
+
+<GaugeToy />
+
+</Step>
+
+<Step>
+
+## What the good pairs have in common
+
+Nobody on the team cheated. Three small pull requests really are easier to review than one big one. But the team had been told what counted, so they did more of it. This happens so often that it has a name, <Term id="goodharts-law">Goodhart's law</Term>: when a measure becomes a target, it stops being a good measure.
+
+Five things made it harder for the number to go up without helping a clinic:
+
+- **It counts an outcome.** Pull requests are output, which means something your team made. A fix that works is an outcome, which means something changed for a clinic. (P1.1 looks at the same difference in a product manager's week.)
+- **It has a baseline.** You knew it was 12 days before AI, so you could see it change. If nobody measured something last quarter, look for records that let you work it out.
+- **It comes with a second number that pulls the other way.** If people hurry, fixes arrive sooner but more of them come back. You only believe the first number if the second one holds.
+- **It's about the team.** Once each person had a row in a table, Lena stopped helping Wes, because helping only improved somebody else's row.
+- **The team knows what it's for and when it stops.** People guess when they aren't told, and they usually guess that it's about their jobs.
+
+<WhereYouCount />
+
+You might want to count missed appointments, since that's what clinics care about most. But the weather and school holidays change those too, so you couldn't tell what your team had done. The fix is a good place to count, because a clinic notices it and your team controls most of it. Even then, you can't be sure that AI caused the change. In P5.7 you could compare customers who had a feature with customers who didn't, but a single team has nobody to compare itself with.
+
+</Step>
+
+<Step>
+
+## Why you can't just ask people how much faster they are
+
+People find it hard to judge their own speed. In [a 2025 experiment by METR](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/), a research group, experienced developers took 19% longer when they were allowed to use AI. Afterwards, they believed it had made them 20% faster.
+
+That doesn't mean AI slows people down today. METR says those results are out of date, and that developers are probably faster with AI now. But when it repeated the experiment, many developers didn't want to work without AI, so [the new data was too unreliable](https://metr.org/blog/2026-02-24-uplift-update/) to say how much faster.
+
+Counting output has a different problem. Microsoft found that engineers who took up AI agents got [about 24% more pull requests accepted](https://arxiv.org/html/2607.01418), and the authors say it's still an open question whether the software got any better. Another study, which other researchers haven't reviewed yet, found [35.7% more pull requests per person but only 13.7% more finished tasks](https://fion.ac/jellyfish.pdf), and the second figure could be chance. Even Anthropic, which sells AI agents, says that the amount of new code ["almost certainly overstates"](https://www.anthropic.com/institute/scaling-agents) how much more they get done.
+
+So ask people what AI helps with and where it gets in the way, because only they can tell you. Don't use their guesses as the number.
+
+<Check
+  id="j4-2.check-documents"
+  objective="j4.metrics"
+  question="You manage four people who answer questions from shops that sell your company's bikes. AI now drafts their replies, and you want to know if that helps the shops. In a normal month, half of the questions are answered within a day. Which would you track for the team?"
+  options={[
+    "Replies sent, and how many of them AI drafted",
+    "Questions answered within a day, and shops that had to ask again",
+    "Questions answered within a day, and the average time to a first reply",
+    "Replies sent by each person, and how shops rate that person",
+  ]}
+  answer={1}
+  why={{
+    0: "Both go up if people send more replies, whether or not a shop got what it needed.",
+    2: "A quick, useless reply improves both of these. You'd never see that the shop had to write again.",
+    3: "The ratings are useful, but ranking four people gives them a reason to keep the easy questions and stop helping each other.",
+  }}
+  explain="Quick replies are only good if they answer the question, so the second number shows you when people are hurrying too much. It still misses something: a shop that gives up and never asks again looks the same as a happy one. You could phone a few shops each month to find out."
+/>
+
+</Step>
+
+<Step>
+
+## Reply to your director
+
+Your director has to say something about AI in a budget meeting on Friday. You can't just turn down the request, so offer something better.
+
+<WriteThenCompare
+  prompt="Write back to your director in four to six sentences. Offer numbers that show whether AI is helping your team, and be honest about what they can't show."
+  checklist={[
+    "Offers a number that a clinic would notice, with last quarter's value.",
+    "Adds a second number that would get worse if people hurried.",
+    "Keeps it to the whole team, and says why.",
+    "Says something the numbers can't show.",
+    "Says when you'll send it, and when you'll stop or look at it again.",
+  ]}
+>
+
+> I'd rather not send pull requests, because we can double those without a clinic noticing. I suggest two numbers for the whole team: how many days it takes us to fix what a clinic reports, and how many fixes get reported again. Last quarter those were 12 days and 4 out of 40. I'll send them at the end of each month until June, and then we can decide if we still need them. They won't tell you how much of a change is due to AI, because Wes has only just joined us, and they won't show which hard requests are still waiting, so I'll add a line about the oldest one. I haven't split them by person, because the team would stop helping each other. For Friday, you could say that we know where we started and will have a first answer at the end of January.
+
+</WriteThenCompare>
+
+Your director may be a little disappointed, because one number for each person would have been easier to put on a slide. If they still want to know who's using AI, you can offer that for a few weeks, to find out who needs help getting started.
+
+Before you send anything, tell the team what you're counting, why, who will see it and when it stops. Then ask them how they'd make it look good without helping a clinic. They'll find the weak spot faster than you will.
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- Count **something a customer would notice**, and not how much your team made.
+- Know what the number was **before**, or you can't say that it changed.
+- Add **a second number that gets worse** when people take a shortcut.
+- Look at **the team**, and don't rank people.
+- **Tell the team** what it's for and when it stops, and tell your boss what it can't show.
+</Callout>
+
+**Try it this week:** take one number your team already reports. Ask two people on the team how they could make it look better without helping a customer, then find a second number that would show it.
+
+</Step>

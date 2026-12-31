@@ -1,0 +1,131 @@
+import { SessionToy } from "@/components/toys/session-toy";
+import { MeetingPlan } from "@/components/visuals/session";
+
+<Step>
+
+## Host the first session
+
+In this lesson you'll plan a short, regular meeting where one person shows the team a real piece of work they did with an AI <Term id="agent">agent</Term>, including where it went wrong.
+
+Here's why you might want one. You manage four product managers and a designer at Larkspur, a made-up company that sells a scheduling app to clinics. In September, all five went on a day of AI training. They saw slides about what agents can do, with tidy examples from other companies, and they said it was useful. Three months later, they work the way they did before. None of them has seen a colleague use an agent on a job like their own, get a wrong answer, and notice.
+
+So you're trying something else. For 30 minutes every two weeks, one person will put a session on the screen. A session is the whole conversation with an agent: what the person asked for, what the agent did, and what the person did next.
+
+Theo, one of the product managers, has agreed to go first. Theo wanted to know how many clinics had stopped sending appointment reminders to their clients, and an agent gave them the wrong number.
+
+<SessionToy />
+
+</Step>
+
+<Step>
+
+## Why it helps to show your own mistake first
+
+If you started with your own mistake, Theo gave you honest answers straight away. If you didn't, Theo's first answer was careful, because they couldn't tell how people would take it. A second fair question could still win them over. But praising Theo as the expert made it harder to say "I didn't check".
+
+Bitly, a company that makes short web links, did something like this when its 60 engineers started using coding agents. Volunteers shared their screens while they did real work, and [explained what they did "when things went wrong"](https://bitly.com/blog/rolling-out-ai-coding-tools/). The early sessions were run by senior engineers who were new to the tools themselves. Bitly calls it one of its most effective tactics. That's the company's own opinion, and it says it couldn't measure exactly how much its AI tools had helped.
+
+Bitly started with a session every day and later went down to one a month. Thirty minutes every two weeks is our suggestion. It's short enough to keep going, and nobody has to prepare much.
+
+</Step>
+
+<Step>
+
+## Choose a session, and what to leave out
+
+Look for a session that's **small, finished and familiar**. Everybody should understand the job without an explanation, and there should be one moment where something looked wrong and the person did something about it. A session where everything worked is nice to watch, but it doesn't show anybody what to look out for.
+
+Then **ask about the work**. These three questions suit almost any session:
+
+- "What did you check?"
+- "What made you notice that?"
+- "What would you do differently next time?"
+
+If people start to argue about which AI is best, offer to take that up another day.
+
+Two things don't belong on the screen. The first is **private information**. A session can have customers' names, prices or messages anywhere in it, so go through it together the day before and take them out, or show a copy. The second is **blame**. Don't use what somebody shares here in their performance review, and tell the team that you won't. If a mistake did real harm, handle it separately, before the meeting.
+
+<Check
+  id="l1-3.check-which"
+  objective="l1.rollout"
+  question="You manage a team that plans conferences. Four people have offered to show a session at your first meeting. Which one do you choose?"
+  options={[
+    "An agent wrote a whole event website in an hour, and nothing needed fixing",
+    "An agent's room plan put 80 people in a room for 50, and a planner spotted it",
+    "An agent has been helping with next year's budget, and it's about half finished",
+    "An agent emailed the wrong date to 300 guests last week, and people are still upset",
+  ]}
+  answer={1}
+  why={{
+    0: "People would enjoy it, but they wouldn't see what to do when something goes wrong. It could be a good one for later.",
+    2: "Nobody knows yet whether it worked, so there's no ending to learn from. Budgets often have private numbers in them, too.",
+    3: "It's an important mistake, and it needs its own conversation first. In front of everybody, it would feel like a trial.",
+  }}
+  explain="Everybody on the team has planned a room, so they'll follow it easily. It's finished, nobody was hurt by it, and you can ask how the planner noticed. The answer is something the others can do tomorrow."
+/>
+
+</Step>
+
+<Step>
+
+## Turn one finding into something the team shares
+
+People will forget most of what they see. So before the meeting ends, choose **one** thing and put it where the team will come across it while they work. Theo's session could have become any of these:
+
+- **A line of instructions** that everybody's agent reads: "Before you count anything, say what the file covers and what it leaves out." It's the quickest to add. An agent can still miss it.
+- **A <Term id="skill">skill</Term>**, which is a saved set of instructions for one kind of job. If the team counts customers every month, somebody could write down all the steps, including which files to use. [U2.5](/m/u2-your-work-with-agents/05-package-it) shows you how.
+- **A <Term id="automatic-check">check</Term>**, where a script stops the mistake. It could refuse to count reminders unless it has both files. That takes more work, so keep it for mistakes that are costly and keep coming back. [E3.2](/m/e3-review-quality-and-security/02-compile-a-review-comment) helps you decide.
+
+Whichever you choose, write down who looks after it. Otherwise nobody will notice when it's out of date.
+
+</Step>
+
+<Step>
+
+## Plan the first meeting
+
+Here's the whole plan. You can use it as it is.
+
+<MeetingPlan />
+
+Before all that, people need to know what they're coming to. If the invitation only says "AI show and tell", they'll expect a demo, and the people who find AI difficult will stay quiet.
+
+<WriteThenCompare
+  prompt="Write the invitation to your own team's first session. You want people to come, and you want somebody to offer to go second."
+  rows={7}
+  checklist={[
+    "Says what will happen, and how long it takes.",
+    "Says that the session will include something that went wrong.",
+    "Says that you'll go first, or names a mistake of your own.",
+    "Says what people don't need to do, or what won't happen with what they share.",
+  ]}
+>
+
+> **Thursday, 2:00 to 2:30: one real session with an agent**
+>
+> The training in September showed us what agents can do. It didn't show us what to do when they get something wrong, and I'd like us to learn that from each other.
+>
+> Theo is going to show how they counted the clinics that stopped sending reminders, including the wrong number they nearly used. I'll start with a mistake of my own, from last week.
+>
+> You don't need to prepare anything or be good at this. It isn't about who uses AI the most, and nothing you share will come up in a review. We'll finish by choosing one thing to do differently.
+>
+> We'll do this every two weeks until the end of February, and then decide together if it's worth keeping. If you have a session that went a bit wrong, I'd love to see it next.
+
+Yours can be much shorter. The part people most often leave out is the promise about what happens to what they share. Only make it if you can keep it.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- Show **one real session**, including the moment it went wrong and how somebody noticed.
+- **Go first** with a mistake of your own, so that it's safe for the next person.
+- Ask **what they checked** and **what they'd do differently**. Leave out customers' details and blame.
+- Finish with **one thing written down**, where people will use it, and one person who looks after it.
+</Callout>
+
+**Try it this week:** find a mistake an agent made for you, and tell one person on your team how you noticed it. Then ask if they have one they'd be happy to show the others.
+
+</Step>

@@ -3,7 +3,7 @@ code: J2
 title: "Tools, vendors and hype"
 block: judge
 hours: 1.25
-summary: ""
+summary: "Decide which AI products are worth paying for. The lesson that's ready is a sales call, where you find out if a product would work on your own cases before you sign."
 artifact: "your eval set, kept and re-run"
 objectives:
   - id: j2.claims
@@ -24,9 +24,17 @@ lessons:
     summary: "→ red-flag hunt in a vendor demo."
     minutes: 10
   - slug: 03-the-vendor-call
-    title: "The vendor call"
-    summary: "→ role-play: push back on a pitch."
-    minutes: 10
+    title: "Get past the demo on a sales call"
+    summary: "You have 30 minutes with a seller whose demo looked wonderful. Find out how it would do on your own cases, then sign, try it or say no."
+    minutes: 14
+    objectives: [j2.vendor]
+    goals:
+      - text: "Ask a seller questions that get you facts about your own cases, your data and the price."
+        practice: "Have the call, then decide"
+      - text: "Decide whether to sign, pay for a trial or say no, and explain why."
+        practice: "Have the call, then decide"
+      - text: "Write the terms of a trial, so that everyone can tell whether it passed."
+        practice: "Write down what counts as a pass"
   - slug: 04-your-personal-eval-set
     title: "Your personal eval set"
     summary: "8–10 of your real tasks, run on two tiers or tools and compared. This is your launch-day answer to \"should we switch?\""

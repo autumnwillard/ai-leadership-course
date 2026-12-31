@@ -38,6 +38,12 @@ messages:
   minutes_to_sort_one: 4
   minutes_to_check_one: 1
 
+# Moving new customers' old appointment books into Larkspur by hand (J2.3)
+old_books: { a_month: 60, spreadsheets: 42, paper_diaries: 18, dollars_each_by_hand: 30 }
+
+# What one engineering team of 14 spends on its own AI tools (J4.1)
+team_ai_bill: { october: 4000, november: 8000, finished_october: 44, finished_november: 74 }
+
 outlook_bug:
   lost: 1 in 50 # bookings that never reach Outlook (U0.4)
 
@@ -55,6 +61,9 @@ people:
   Sam: { role: Support lead, is: "support" }
   Lena: { role: Staff engineer, is: "engineer|Staff Eng" }
   Raj: { role: Engineer, is: "engineer|Eng" }
+  Wes: { role: Engineer who joined in October 2026, is: "engineer|Eng" }
+  Nina: { role: Product analyst, is: "analyst" }
+  Mina: { role: "Junior engineer, a year into their first job", is: "engineer|first job" } # L1.5
   Dev: { role: Finance, is: "finance" }
 
 dates:

@@ -3,7 +3,7 @@ code: J5
 title: "Risk and governance"
 block: judge
 hours: 1.0
-summary: ""
+summary: "Keep people's data safe when your team uses AI. Two lessons are ready: what to do when private data ends up in the wrong tool, and how to write a one-page policy people can follow."
 artifact: "the one-page team AI policy"
 objectives:
   - id: j5.inject
@@ -31,14 +31,48 @@ lessons:
     summary: "Modes, least privilege, MCP and skill approval."
     minutes: 10
   - slug: 03-data-and-shadow-ai
-    title: "Data, ownership and shadow AI"
-    summary: "What goes into which tool, and who owns what comes out (copyright) → the paste incident (branching)."
-    minutes: 10
+    title: "Handle private data in the wrong AI tool"
+    summary: "Somebody good on your team pasted a customer's patient list into a personal AI account. Decide what to do, then make the safe way the easy one."
+    minutes: 14
+    objectives: [j5.data]
+    goals:
+      - text: "Get the facts in the first hour, and tell the people who decide what happens next."
+        practice: "Decide what to do about Nina's file"
+      - text: "Decide whether something can go into any AI tool, only an approved one, or nowhere without asking."
+        practice: "Sort the data before you paste it"
+      - text: "Write to your team so that they know what to do, and will tell you about the next mistake."
+        practice: "Write to your team the next morning"
+    sources:
+      - fact: eu-breach-72-hours
+        for: "The EU deadline for telling a regulator"
+      - fact: openai-personal-and-business-training
+        for: "When OpenAI trains on what you type"
+      - fact: anthropic-personal-training
+        for: "When Anthropic trains on chats from personal accounts"
+      - fact: anthropic-business-training
+        for: "What Anthropic does with business accounts"
+      - fact: us-copyright-needs-a-person
+        for: "When AI output is protected by copyright in the US"
   - slug: 04-regulation
     title: "Regulation"
     summary: "EU AI Act dates, US state laws, provider vs. deployer → flag the high-risk features."
     minutes: 10
   - slug: 05-a-one-page-ai-policy
-    title: "A one-page AI policy"
-    summary: "An owner per row, including who answers for a biased or wrong decision, stress-tested against 8 incidents."
-    minutes: 10
+    title: "Write an AI policy that fits on one page"
+    summary: "Fix a vague draft, see whether it helps when something goes wrong, and leave with a page you can copy for your own team."
+    minutes: 14
+    objectives: [j5.policy, j5.duty]
+    goals:
+      - text: "Test a policy on ordinary things that go wrong, and fix the lines that don't help."
+        practice: "Test your page on eight ordinary weeks"
+      - text: "Say who has to decide, and when to ask Legal, before AI is used to judge people."
+        practice: "Decisions about people need a person, and usually Legal"
+      - text: "Write a rule that says what's allowed, who decides and what to do when that person can't be reached."
+        practice: "Copy the page and write your two hardest lines"
+    sources:
+      - fact: eu-high-risk-employment
+        for: "AI for hiring and judging performance is on the EU's high-risk list"
+      - fact: eu-high-risk-delay
+        for: "When the EU's duties for those uses start"
+      - fact: colorado-ai-law-replaced
+        for: "What Colorado's law on automated decisions covers"

@@ -1,0 +1,43 @@
+# J5 review cards. Format: see lib/content.ts (CardsMeta); authoring notes in README.md.
+cards:
+  # 03 · Handle private data in the wrong AI tool
+  - id: j5.c.vet-records
+    lesson: 03-data-and-shadow-ai
+    objective: j5.data
+    prompt: "You manage the front office of a group of vets. At 5 pm, a receptionist tells you they used a free AI app this morning to write 60 reminder letters. They pasted in the owners' names, addresses and unpaid bills. They ask if they should delete the chat. What do you say, and what do you do before you go home?"
+    answer: "Thank you for telling me today. Please don't delete it yet. Can you show me what you pasted, and tell me which app it was and whether anybody else has it? I'd write that down, then call whoever handles privacy for the group this evening with what we know and what we don't. They decide whether the owners have to be told. Tomorrow I'd ask why the app was easier than our own system, and fix that."
+    rubric:
+      - "Thanks them, and asks what went where without blaming them."
+      - "Keeps the chat until Privacy has said what to do with it."
+      - "Tells Privacy the same day, and leaves the decision about telling owners to them."
+
+  - id: j5.c.three-groups
+    lesson: 03-data-and-shadow-ai
+    objective: j5.data
+    prompt: "A new colleague at your cleaning company asks which of these they can put into AI: the price list from your website, next month's staff rota with first names on it, and a letter from an employee about a health problem. The company has one approved AI tool. What do you tell them, and why?"
+    answer: "The price list can go anywhere, because it's already public. The rota is everyday work, so it can go in the approved tool, and I'd take the names out if the job doesn't need them. The letter doesn't go in anywhere unless HR says yes, because it's private and it's about somebody's health. If a file has a bit of everything in it, treat it like the most private thing in there, or take that part out."
+    rubric:
+      - "Puts each one in the right group: anywhere, the approved tool, and ask first."
+      - "Gives a reason that would help with a fourth document."
+      - "Says to take out what the job doesn't need."
+
+  # 05 · Write an AI policy that fits on one page
+  - id: j5.c.no-ai-ban
+    lesson: 05-a-one-page-ai-policy
+    objective: j5.policy
+    prompt: "You've just started managing a team at a housing charity. The AI policy is one sentence: \"Staff must not use AI.\" In your first week, you notice that three people use it to draft letters to tenants, on their own phones. They ask you not to tell anyone. What do you do about the policy?"
+    answer: "I'd thank them for being honest, and ask them not to put tenants' details in until we've sorted this out. The ban hasn't stopped anybody. It has only moved the work onto their own phones, where we can't help if something goes wrong. I'd ask whoever owns the policy to replace it with a line people can follow: which tool they can use, on which account, what must never go in, and that the sender checks each letter and answers for it. It needs one named person to ask, and what to do when that person isn't there."
+    rubric:
+      - "Sees that the ban has hidden the problem, and deals with tenants' details right away."
+      - "Replaces it with what people can do, including the tool or account."
+      - "Names one person to ask, or says what to do when you aren't sure."
+
+  - id: j5.c.scholarships
+    lesson: 05-a-one-page-ai-policy
+    objective: j5.duty
+    prompt: "You help run a college's scholarship program. There are 600 applications and three readers. A colleague suggests that AI scores each essay, and that the readers only look at the top 60. \"A person still makes the final choice,\" they say. How do you answer?"
+    answer: "It would save a lot of time, but nobody would ever look at the 540 it left out, so the AI would be making most of the decisions. If it marks down people who write in a second language, for example, we wouldn't see it. This changes people's lives, so before we try it, I'd ask Legal whether we can use AI here at all, and for what. Meanwhile, we could find more readers, or make the application shorter. If Legal agrees to something, one named person should answer for the result, and somebody should read the evidence for everyone who's turned down."
+    rubric:
+      - "Points out that nobody sees the people the AI left out."
+      - "Asks Legal before it's tried on real applicants."
+      - "Has a named person decide from the evidence, or suggests a way to manage without the scores."

@@ -1,0 +1,365 @@
+# Scenario: the pasted patient list (J5.3 "Handle private data in the wrong AI tool"). Format: lib/scenarios.ts.
+# Fictional company and people; all details are part of the story.
+id: j5-pasted-patient-list
+title: "Nina got it done by noon"
+module: j5-risk-and-governance
+intro: >-
+  Nina, a product analyst on your team, has pasted a customer's patient list into a personal AI
+  account. Each decision you make changes the three scores below. "Would tell you next time" is
+  how likely your team is to come to you when something goes wrong.
+objectives: [j5.data]
+
+meters:
+  - id: facts
+    label: What you know
+    start: 10
+    better: higher
+  - id: tell
+    label: Would tell you next time
+    start: 60
+    better: higher
+  - id: risk
+    label: Risk to patients
+    start: 50
+    better: lower
+
+start: tuesday
+
+nodes:
+  tuesday:
+    title: "Good news in the team chat"
+    from: "Nina · Product analyst"
+    situation: |
+      It's 2:10 on Tuesday afternoon. Summit Dental, a customer with several dental offices, had a call
+      with your team at noon and was very happy with a chart that Nina made. Then you read how it was made.
+    artifacts:
+      - kind: chat
+        title: "Team chat, 2:04 pm"
+        body: |
+          Nina: Summit loved the missed-appointments chart! I only got their export at 11:20,
+          so I put the whole thing into the AI on my own account. Ten minutes!!
+          Theo: You saved that call. Can you show me how?
+    objective: j5.data
+    choices:
+      - id: channel
+        text: "Reply in the chat right away: \"Nobody may put customer data in a personal AI account. Nina, delete it now.\""
+        to: silence
+        grade: poor
+        effects: { facts: -5, tell: -35, risk: 5 }
+        rationale: >-
+          The rule is right, and everybody has now read it. They've also seen what happens to somebody who
+          mentions it. And if Nina deletes the chat, it gets harder to find out what was in it.
+      - id: thursday
+        text: "Wait for your regular meeting with Nina on Thursday. The call went well, and it would be a shame to spoil today."
+        to: questionnaire
+        grade: poor
+        effects: { risk: 20 }
+        rationale: >-
+          It's a kind thought. But patients' details are in an account that Larkspur can't see, and
+          Theo is about to do the same thing. By Thursday, other things will seem more urgent.
+      - id: call
+        text: "Call Nina now. Say you're not looking for someone to blame, then ask what was pasted, where, and who else has it. Ask Nina to leave the chat as it is for now."
+        to: facts
+        grade: good
+        expert: true
+        effects: { facts: 50, tell: 10, risk: -5 }
+        rationale: >-
+          You need to know what happened, and Nina is the only person who can tell you. People remember
+          more when they aren't defending themselves. The chat stays until somebody who knows the rules
+          says what to do with it, because it's also your record of what was in there.
+      - id: delete
+        text: "Message Nina privately: \"Great chart. Please delete that chat, though, and use the approved tool next time.\""
+        to: questionnaire
+        grade: ok
+        effects: { facts: 5, tell: 5, risk: 10 }
+        rationale: >-
+          You were quick, and you didn't embarrass anyone. But you still don't know what was pasted, and
+          deleting a chat doesn't prove that every copy is gone. Nobody who decides about patients' data
+          has heard about it.
+
+  facts:
+    title: "What Nina tells you"
+    from: "Nina · Product analyst"
+    situation: |
+      Nina goes quiet, and then answers everything you ask. You write it down while you talk. It's now
+      2:40, and there's nobody else on the call. Who do you tell?
+    artifacts:
+      - kind: doc
+        title: "Your notes from the call"
+        table:
+          columns: ["Question", "Answer"]
+          rows:
+            - ["What was pasted?", "Summit's whole export, with 1,912 appointments"]
+            - ["What's in it?", "Patients' names, phone numbers, appointment times, and a notes column. Some notes say why the patient is coming in"]
+            - ["Where did it go?", "Nina's personal account with an AI company. Larkspur has no contract for it"]
+            - ["May the AI company learn from it?", "Nina doesn't know which setting is on"]
+            - ["Who else has it?", "Nobody. The chart that Summit saw has no names in it"]
+    objective: j5.data
+    choices:
+      - id: summit
+        text: "Phone Summit Dental yourself this afternoon. They're your customer, and they deserve to hear it from you."
+        to: cause
+        grade: ok
+        effects: { facts: 5, risk: 5 }
+        rationale: >-
+          You're right that Summit matters most here. But the contract and the law may say who has to tell
+          them, how soon and what to say. You couldn't answer their first question, which is whether the
+          data is gone. Privacy takes over that evening and has to correct two things you said.
+      - id: privacy
+        text: "Send your notes to Privacy now, with what you don't know yet. Ask what to do about the chat, and leave it to them whether to tell Summit."
+        to: cause
+        grade: good
+        expert: true
+        effects: { facts: 20, risk: -15 }
+        rationale: >-
+          There may be a deadline for telling somebody, and it may already have started. Privacy or Legal
+          has to decide that. Your job is to get them the facts early, even with gaps in them.
+      - id: report
+        text: "Take until Friday to write a full report first, so that Privacy gets the whole story and not half of it."
+        to: late
+        grade: poor
+        effects: { facts: 10, risk: 20 }
+        rationale: >-
+          A careful report sounds responsible. But Privacy could have used today's notes today, and
+          they know which questions to ask better than you do.
+      - id: small
+        text: "Make a note of it and leave it there. Only a chart left the company, and nobody was harmed."
+        to: questionnaire
+        grade: poor
+        effects: { tell: 5, risk: 15 }
+        rationale: >-
+          The chart is harmless, but the whole list went to the AI company. Whether that has to be
+          reported isn't your decision, and it isn't Nina's either.
+
+  silence:
+    title: "Nobody writes anything"
+    from: "Theo · Product manager"
+    situation: |
+      The chat is silent for the rest of the day. Nina has deleted everything, and can only tell you that it
+      was "most of the export".
+
+      That evening, Theo writes to you alone: "I've done the same with two other customers. Should I delete
+      mine too?"
+    objective: j5.data
+    choices:
+      - id: repair
+        text: "Thank Theo, and say not to delete anything. Call Privacy tonight. Tomorrow, tell the team you handled it badly, and ask everyone to tell you what went where."
+        to: cause
+        grade: good
+        expert: true
+        effects: { facts: 35, tell: 25, risk: -15 }
+        rationale: >-
+          Theo took a risk by telling you, and it's worth showing the others that this went well. You've lost
+          some of the record, so Privacy has less to go on. But you now know that it's more than one
+          person, which you wouldn't have found out from an angry message.
+      - id: clean
+        text: "Say yes. If everybody deletes what they have, the problem is gone and you can start again."
+        to: hidden
+        grade: poor
+        effects: { facts: -10, risk: 20 }
+        rationale: >-
+          You can't tell three customers what happened to their data if nobody knows. And your team has
+          learned that you'd like them to tidy up quietly.
+      - id: hr
+        text: "Report Nina and Theo to HR, so that everyone can see how serious this is."
+        to: hidden
+        grade: poor
+        effects: { tell: -20, risk: 10 }
+        rationale: >-
+          It is serious. But the only two people who told you anything are now in trouble for it, and
+          everyone else is deciding what not to say.
+
+  questionnaire:
+    title: "Summit Dental sends a form"
+    from: "Jordan · Sales"
+    situation: |
+      Three weeks later, nobody has mentioned the patient list again. Then Jordan from Sales forwards you a
+      form from Summit Dental. They send it to every supplier once a year, and it's due on Friday.
+
+      Question 14 says: "Has any of our patients' data been entered into an AI tool that isn't covered by our
+      contract?"
+    objective: j5.data
+    choices:
+      - id: own-up
+        text: "Call Privacy today. Tell them what Nina did, and that you've known for three weeks. Ask Jordan to hold the form until they've decided."
+        to: cause
+        grade: good
+        expert: true
+        effects: { facts: 30, risk: -20 }
+        rationale: >-
+          This will be an uncomfortable call, and it would have been a much easier one three weeks ago. But
+          Summit has asked a direct question, and Privacy can still help them get a true answer.
+      - id: not-aware
+        text: "Answer \"Not that we know of\". The chart had no names in it, and the chat is probably gone by now."
+        to: found
+        grade: poor
+        effects: { facts: -5, risk: 20, tell: -10 }
+        rationale: >-
+          You do know of it. Until now this was a mistake somebody made in a hurry. A false answer to a
+          customer is a decision, and you made it.
+      - id: ask-nina
+        text: "Ask Nina to fill in question 14, since Nina knows best what was pasted that day."
+        to: found
+        grade: poor
+        effects: { tell: -30, risk: 15 }
+        rationale: >-
+          Nina knows what was pasted, and nothing about what the contract says. You're asking the person with
+          the most to lose to choose between owning up alone and hiding it for you.
+
+  cause:
+    title: "Why was the wrong tool the easy one?"
+    from: "Nina · Product analyst"
+    situation: |
+      Privacy has taken over. They're asking the AI company to delete the data, and they'll decide with Legal
+      what Summit Dental is told. You're not needed for that part.
+
+      So you ask Nina and the rest of the team why they didn't use the AI tool that Larkspur has approved.
+      What do you change first?
+    artifacts:
+      - kind: doc
+        title: "What six people told you"
+        table:
+          columns: ["Reason", "People"]
+          rows:
+            - ["The approved tool refuses large files, and nobody answered when Nina asked for more in October", "3"]
+            - ["Didn't know that we had an approved tool", "2"]
+            - ["Thought a paid personal account was fine", "1"]
+    objective: j5.data
+    choices:
+      - id: block
+        text: "Have IT block every other AI tool on work computers this week, so that it can't happen again."
+        to: hidden
+        grade: poor
+        effects: { tell: -20, risk: 10 }
+        rationale: >-
+          Blocking may have a place once people have something that works. Today it leaves Nina with a
+          customer at noon, a tool that refuses the file, and a phone that isn't blocked.
+      - id: fix
+        text: "Get the approved tool to accept large files, and make an export without names. Until then, name one person who answers urgent requests within the hour."
+        to: fair
+        grade: good
+        expert: true
+        effects: { tell: 10, risk: -10 }
+        rationale: >-
+          You're fixing what stopped three of the six. The export without names helps even more, because most
+          charts never needed the names. It costs an engineer a week, and somebody has to be on call.
+      - id: course
+        text: "Have everybody take the one-hour data protection course again, and sign that they've read the rules."
+        to: repeat
+        grade: ok
+        effects: { risk: -5 }
+        rationale: >-
+          It helps the three who didn't know. But Nina knew there was a better way, had asked for it in
+          October, and got no answer. Another course doesn't make the tool accept the file.
+
+  fair:
+    title: "\"So nothing happens to Nina?\""
+    from: "Lena · Staff engineer"
+    situation: |
+      Lena stops you after a meeting. "I sat up until nine one night in October to do an export the
+      proper way. Nina used the quick way and got thanked for it. So nothing happens?"
+
+      It's a fair point. What do you do?
+    objective: j5.data
+    choices:
+      - id: warning
+        text: "Give Nina a formal warning. It's only fair to the people who follow the rules."
+        to: hidden
+        grade: poor
+        effects: { tell: -35 }
+        rationale: >-
+          You told Nina that you weren't looking for someone to blame, and Nina answered every question. If
+          that ends in a warning, nobody will answer you next time.
+      - id: shrug
+        text: "Tell Lena that Nina meant well, that the customer was happy, and that it's time to move on."
+        to: optional
+        grade: poor
+        effects: { tell: 5, risk: 15 }
+        rationale: >-
+          Lena hears that doing it properly was a waste of an evening. Meaning well matters, but
+          the patients on that list had no say in it.
+      - id: plain
+        text: "Thank Lena, and say you should have fixed the tool in October. Tell Nina plainly that it was serious. Agree with HR what happens if somebody does it once the safe way works."
+        to: better
+        grade: good
+        expert: true
+        effects: { tell: 10, risk: -5 }
+        rationale: >-
+          You take your own share of it, Nina knows where you stand, and the rule is clear from now on. Lena
+          may still think that Nina got off lightly. You can understand that without changing your mind.
+
+  better:
+    title: "A month later"
+    situation: |
+      Privacy told Summit Dental what happened. Summit was angry, and wants a new clause in the contract.
+      Nina had a bad few weeks, and Lena still thinks you were too soft.
+
+      But most charts are now made from the export without names. And last Thursday, Theo called you ten
+      minutes after sending a file to the wrong place, and Privacy dealt with it the same day.
+    ending:
+      rating: good
+      demonstrates: [j5.data]
+      debrief: >-
+        You found out what happened, passed it to the people who decide, and then fixed the reason for it. It
+        still cost you some of a customer's trust. The best sign is Theo's call, because the next mistake
+        reached you in ten minutes.
+
+  repeat:
+    title: "It happens again in March"
+    situation: |
+      Everyone knows the rule now. The approved tool still refuses large files, and on a busy Monday
+      somebody else pastes a customer's list into a personal account. They tell you two days later,
+      and say sorry.
+    ending:
+      rating: mixed
+      debrief: >-
+        Nobody was treated unfairly, and people still talk to you. But the quick way is still the
+        unsafe one, so the next person in a hurry did what Nina did. If a rule keeps getting broken by
+        good people, look at what they'd have to do to follow it.
+
+  optional:
+    title: "The rule turns out to be optional"
+    situation: |
+      The export without names is ready, and about half the team uses it. The others paste whatever they
+      have, because nothing happened last time. Lena has stopped staying late to do it properly.
+    ending:
+      rating: mixed
+      debrief: >-
+        You fixed the tool, and nobody is afraid to talk to you. But you never said that it was serious, so
+        people decided that it wasn't. You can go easy on a person and still be clear about what they did.
+
+  late:
+    title: "Your report arrives on Friday"
+    situation: |
+      Privacy reads your report on Friday evening. It's thorough. But one of the deadlines that applied to
+      Summit's data ran out that afternoon, and now they have to explain the delay as well as the mistake.
+    ending:
+      rating: bad
+      debrief: >-
+        You asked the right questions, and Nina was honest with you. The three days went into making the
+        report complete, and nobody needed that. Send what you know within the hour, say what's
+        missing, and add to it later.
+
+  found:
+    title: "Summit finds out another way"
+    situation: |
+      In February, Summit Dental's lawyer asks why the form said no. An old message in your team's chat
+      says that the whole export went into a personal account. Summit starts looking for another supplier, and
+      your VP asks when you first knew.
+    ending:
+      rating: bad
+      debrief: >-
+        Customers can forgive a mistake that you tell them about. It's much harder to explain why you
+        kept quiet. You could have made one short call to Privacy at any time in those three weeks.
+
+  hidden:
+    title: "It all goes quiet"
+    situation: |
+      For two months nobody reports a problem, and it looks as if everyone follows the rules. Then a new
+      analyst asks which personal account the team uses, "because the others said not to mention it to you".
+    ending:
+      rating: bad
+      debrief: >-
+        People are still in a hurry, so some of them still take the quick way. The only thing that changed is
+        that they don't tell you. You can't protect a customer's data if you don't know
+        where it is.

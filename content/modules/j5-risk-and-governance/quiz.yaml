@@ -1,0 +1,114 @@
+# J5 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
+title: "Risk and governance quiz"
+intro: "Six situations about private data, AI tools and the rules a team writes for them. For each one, pick what you'd do and say how sure you are. You need all but one right to pass, and you can retake it any time."
+pass: 0.8
+questions:
+  # 03 · Handle private data in the wrong AI tool
+  - id: j5.q.school-trip
+    objective: j5.data
+    lesson: 03-data-and-shadow-ai
+    type: single
+    scenario: "You run the office of a school. A teacher wants AI to turn a class trip into a one-page timetable, and has a document with the plan for the day, the bus times, the pupils' names and a list of their allergies. The school has an approved AI tool for everyday work. Its rule is that private details about a pupil never go in without asking the principal, who is away until Monday. The timetable is needed this afternoon."
+    prompt: "What do you suggest?"
+    options:
+      - text: "Wait until Monday, and ask the principal about the whole document"
+        why: "That's safe, but the timetable is late. Most of what's in the document was never a problem."
+      - text: "Use the approved tool for the whole document, because the school pays for it"
+        why: "The tool is approved for everyday work. The school's own rule says that allergies need a yes first."
+      - text: "Take out the names and allergies, and paste the rest into the approved tool"
+        correct: true
+        why: "A timetable doesn't need to know who is allergic to what. Without those, it's everyday work."
+      - text: "Use the teacher's own AI account, and delete the chat when it's done"
+        why: "The pupils' details would go to a company that the school has no contract with, and deleting the chat doesn't undo that."
+    explain: "Before you ask whether a file may go in, ask what the job needs from it. The teacher can add the allergies by hand afterwards, on the copy that stays at school."
+
+  - id: j5.q.same-company
+    objective: j5.data
+    lesson: 03-data-and-shadow-ai
+    type: single
+    scenario: "You manage a team at an accounting firm. The firm has a business account with an AI company, and its contract covers clients' data. A colleague prefers their own paid account with the same AI company, because it keeps their favorite settings. They've been using it for clients' tax papers. \"It's the same AI,\" they say, \"and I pay more for mine.\""
+    prompt: "What do you tell them?"
+    options:
+      - text: "It's fine, as long as they turn off the setting that lets the AI company train on it"
+        why: "That's one difference. The clients' papers would still be in an account that the firm can't see, under terms the firm never agreed to."
+      - text: "Move to the firm's account, and tell Privacy which clients' papers went in"
+        correct: true
+        why: "The contract covers the firm's account and not theirs. Privacy needs to know about the papers that are already there."
+      - text: "It's fine, because a paid account is as well protected as a business one"
+        why: "Paying gets them more use of the AI. It doesn't make the firm's contract apply to their account."
+      - text: "Move to the firm's account from now on, and leave the old chats where they are"
+        why: "That fixes tomorrow. Clients' tax papers are still in a personal account, and nobody who decides about that knows."
+    explain: "It helps to find out which settings they'd miss. If the firm's account can have them too, there's no reason to go back."
+
+  - id: j5.q.after-the-ban
+    objective: j5.data
+    lesson: 03-data-and-shadow-ai
+    type: single
+    scenario: "You've just started managing a team at a travel insurance company. Last spring, somebody pasted customers' medical forms into a free AI app and was given a formal warning in front of the team. Nobody has reported a problem since. The approved tool takes two days to give people access, and you've noticed that reports come back much faster than anybody could write them by hand."
+    prompt: "What do you do first?"
+    options:
+      - text: "Ask how people do the work, and agree with HR that being honest is safe"
+        correct: true
+        why: "You need to know what's going on before you can fix it, and the last person who was found out got a warning."
+      - text: "Remind everybody of the rule, and of what happened last spring"
+        why: "They remember. That's probably why nobody has told you anything."
+      - text: "Nothing yet, since there hasn't been a single report in months"
+        why: "It could mean that all is well. But the fast reports and the slow approved tool suggest that people have found another way."
+      - text: "Check everybody's work computer for AI apps before you say anything about it to them"
+        why: "You might find some, but not the ones on their phones. And you'd start your new job by showing them that they were right to hide it."
+    explain: "Silence after somebody is punished doesn't tell you much. Once you know what people use and why, getting them access in an hour instead of two days will probably do more than another reminder."
+
+  # 05 · Write an AI policy that fits on one page
+  - id: j5.q.translations
+    objective: j5.policy
+    lesson: 05-a-one-page-ai-policy
+    type: single
+    scenario: "You run a museum's visitor team. Staff use AI to translate signs and leaflets. Your one-page policy says: \"Take care with translations.\" Last week a leaflet told Spanish visitors that the elevator was a fire exit. The person who made it had read it through twice, but they don't speak Spanish."
+    prompt: "Which new line would have helped them most?"
+    options:
+      - text: "\"Take extra care with translations, above all when safety is involved.\""
+        why: "They did take care. The line still doesn't say what to do when you can't read the language."
+      - text: "\"Don't use AI to translate anything that visitors will read.\""
+        why: "The leaflets still have to be done, and a translator takes a week. Some people will use AI anyway and not mention it."
+      - text: "\"The whole team is responsible for checking translations before they're printed.\""
+        why: "Everybody could assume that somebody else had checked. It also doesn't say how to check a language you don't speak."
+      - text: "\"Somebody who speaks the language reads it first. Ines keeps the list of who can.\""
+        correct: true
+        why: "It says what to do, and who to ask if you don't know anybody who speaks Spanish."
+    explain: "Try a new line on the thing that went wrong. Would that person, on that day, have known what to do? If they'd still have to guess what \"care\" means, the line needs more work."
+
+  - id: j5.q.committee
+    objective: j5.policy
+    lesson: 05-a-one-page-ai-policy
+    type: single
+    scenario: "You manage a team at a travel agency. Your AI page is clear, and people have read it. It says that the AI steering group decides which new tools are allowed. The group has nine members and meets every six weeks. Three people have asked about new tools since the spring. You've just found out that all three started using them without an answer."
+    prompt: "What do you change?"
+    options:
+      - text: "Name one person who decides within a few days, and can ask the group for advice"
+        correct: true
+        why: "People get an answer while they still need it, and the group's knowledge isn't lost."
+      - text: "Remind everybody that they have to wait until the group has met"
+        why: "They knew. Six weeks is longer than the work could wait, so the next person will do the same."
+      - text: "Have the group meet every two weeks instead of six, so that nobody waits as long for an answer"
+        why: "It's better, but nine people still have to agree, and it costs all of them more time. A question on Tuesday still waits."
+      - text: "Drop the rule, because nobody follows it"
+        why: "Then nobody looks at a new tool before customers' details go into it. People did ask, so they were willing to follow it."
+    explain: "People broke this rule because the answer came too late to be useful. A group can give advice, but a question on an ordinary day needs one person who can say yes or no."
+
+  - id: j5.q.shifts
+    objective: j5.duty
+    lesson: 05-a-one-page-ai-policy
+    type: single
+    scenario: "You manage a chain of six cafés. An AI tool suggests which staff should lose hours in the quiet months, using sales and attendance. A manager shows you the list. Two of the five people on it were off sick for a long time last year. The manager says that they'll approve the list themselves, so a person is making the decision."
+    prompt: "What do you say?"
+    options:
+      - text: "\"Take the two who were off sick off the list, and then go ahead with the rest.\""
+        why: "You'd fix the problem you happened to notice. The other three might be there for a reason that's just as unfair."
+      - text: "\"That's fine, as long as you sign it and keep a copy in case anybody asks.\""
+        why: "A signature shows who approved it. It doesn't show that anybody looked at whether the list was fair."
+      - text: "\"Stop here. Let's ask Legal, and then decide from what we know about each person.\""
+        correct: true
+        why: "It affects people's pay, and it may count sick leave against them. That needs advice, and then somebody who looks at the evidence."
+      - text: "\"Ask the tool to explain why it chose each of them, and check that it makes sense.\""
+        why: "It will give you reasons that sound sensible. They might not show that it counted sick leave as poor attendance."
+    explain: "Approving a list isn't the same as deciding. Somebody has to look at each person's situation, with the time and the authority to reach a different answer. And when a decision touches pay and sick leave, Legal should see it before anybody is told."

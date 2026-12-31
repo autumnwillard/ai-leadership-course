@@ -368,13 +368,13 @@
   tags: [u0, j2]
 
 - id: wharton-workflow-redesign-roi
-  claim: 'Wharton, a US business school, found that 67% of departments that had finished redesigning how they work got a strongly positive return on their AI spending. Among departments that hadn''t, it was 19%.'
+  claim: 'Wharton, a US business school, found that 67% of leaders whose departments had finished redesigning how they work reported a strongly positive return on their AI spending. Among leaders whose departments hadn''t, it was 19%.'
   source: https://knowledge.wharton.upenn.edu/special-report/2026-ai-adoption-report/
   sourceTitle: 'Wharton, 2026 AI Adoption Report'
   date: "2026-10-13"
-  checked: "2026-11-05"
+  checked: "2026-12-30"
   confidence: primary
-  notes: 'Wharton''s wording is departments that "achieve all three transformation components", which the research summarized as "workflows redesigned". Same report - 58% with a chief AI officer vs 8% without; 50% on one standardized platform vs 9% still experimenting; 35% tracking a growth metric vs 13% tracking efficiency only.'
+  notes: 'Leaders judged their own departments, so it''s an association. Wharton''s wording is departments that "achieve all three transformation components", which the research summarized as "workflows redesigned". Same report - 58% with a chief AI officer vs 8% without; 50% on one standardized platform vs 9% still experimenting; 35% tracking a growth metric vs 13% tracking efficiency only.'
   tags: [j4, l1]
 
 - id: wharton-agent-autonomy
@@ -391,7 +391,7 @@
   source: https://knowledge.wharton.upenn.edu/special-report/2026-ai-adoption-report/
   sourceTitle: 'Wharton, 2026 AI Adoption Report'
   date: "2026-10-13"
-  checked: "2026-11-05"
+  checked: "2026-12-30"
   confidence: primary
   tags: [l1, j4]
 
@@ -400,19 +400,19 @@
   source: https://arxiv.org/html/2607.01418
   sourceTitle: '"Adoption and Impact of Command-Line AI Coding Agents" (Murphy-Hill, Butler, Savelieva; Microsoft)'
   date: "2026-07-01"
-  checked: "2026-11-05"
+  checked: "2026-12-30"
   confidence: primary
   notes: '95% CI +14.5% to +33.7%. Authors call quality "the pressing open question". The agents were Claude Code and GitHub Copilot CLI. The measure is merged pull requests per engineer.'
   tags: [j2, j4, e1]
 
 - id: microsoft-social-adoption
-  claim: 'In the same Microsoft study, engineers whose skip-level peers had more than 25% Copilot CLI use had 216% higher odds of trying it, and a direct manager''s use raised the odds by 82%.'
+  claim: 'In the same Microsoft study, engineers had 216% higher odds of trying Copilot CLI when more than a quarter of the people who share their manager''s manager had used it. When their own manager used it, the odds were 82% higher for trying it and 22% higher for sticking with it.'
   source: https://arxiv.org/html/2607.01418
   sourceTitle: '"Adoption and Impact of Command-Line AI Coding Agents" (Microsoft)'
   date: "2026-07-01"
-  checked: "2026-11-05"
+  checked: "2026-12-30"
   confidence: primary
-  notes: 'Junior engineers (IC2–IC3) were slightly less likely to try it (−13% and −14% odds vs IC4). The authors say retention "is substantially behavioral".'
+  notes: 'An association: the authors can''t separate peer influence from similar people working together, and say a manager''s use could reflect directives. Junior engineers (IC2–IC3) were slightly less likely to try it (−13% and −14% odds vs IC4). The authors say retention "is substantially behavioral".'
   tags: [l1, e1]
 
 - id: metr-2025-slowdown
@@ -420,7 +420,7 @@
   source: https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/
   sourceTitle: 'METR, "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity"'
   date: "2025-07-10"
-  checked: "2026-11-05"
+  checked: "2026-12-30"
   confidence: primary
   notes: 'Foundational. METR now marks these results as out of date. Always pair with metr-2026-update.'
   tags: [j2, j4]
@@ -430,49 +430,49 @@
   source: https://metr.org/blog/2026-02-24-uplift-update/
   sourceTitle: 'METR, "We are Changing our Developer Productivity Experiment Design"'
   date: "2026-02-24"
-  checked: "2026-11-05"
+  checked: "2026-12-30"
   confidence: primary
-  notes: 'Read via search summary of the METR post. METR''s May 2026 risk report described the late-2025 result as small (~4–20%) benefits, likely an underestimate.'
+  notes: 'Checked against the post itself on December 30, 2026. Developers choosing not to take part, lower pay and people running several agents at once all made the data unreliable. METR''s May 2026 risk report described the late-2025 result as small (~4–20%) benefits, likely an underestimate.'
   tags: [j2, j4]
 
 - id: dora-j-curve
   claim: 'DORA''s 2026 report on what AI coding tools pay back says most organizations should expect a temporary drop in productivity before the gains. People need time to learn the tools, somebody has to check the code AI writes, and later steps in the process have to change too.'
-  source: https://www.infoq.com/news/2026/05/dora-roi-ai-assisted-dev-report/
-  sourceTitle: 'InfoQ, "DORA ROI of AI-assisted Software Development report"'
+  source: https://services.google.com/fh/files/misc/dora-roi-of-ai-assisted-software-development-2026.pdf
+  sourceTitle: 'DORA (Google Cloud), "ROI of AI-assisted Software Development"'
   date: "2026-05-11"
-  checked: "2026-11-05"
-  confidence: press
-  notes: 'Pre-window (May 2026). The research claim that DORA says AI value "runs through code review" is not supported; review appears only as a cost. Primary PDF at services.google.com was not read. The report calls the dip a "J-curve" and the cost of reviewing AI code the "verification tax".'
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Pre-window (May 2026). The research claim that DORA says AI value "runs through code review" is not supported; review appears only as a cost. The report itself (v. 2026.1) was read on 2026-12-30. It says the depth and length of the dip "remain unpredictable". The date is InfoQ''s article about it. The report calls the dip a "J-curve" and the cost of reviewing AI code the "verification tax".'
   tags: [j4, e3]
 
 - id: orosz-ai-spend-per-dev
-  claim: 'The Pragmatic Engineer found AI spend per developer ranging from about $150 to $3,000 a month across companies, with spend peaking in June–July 2026 at nearly all of them.'
+  claim: 'The Pragmatic Engineer found AI spending across 27 companies ranging from a limit of $150 a month for each developer to $3,000 a month, with spending highest in June and July 2026 at nearly all of them.'
   source: https://newsletter.pragmaticengineer.com/p/whats-the-roi-of-software-engineers
   sourceTitle: 'Gergely Orosz, "What''s the ROI of software engineers'' spending on AI?"'
   date: "2026-10-20"
-  checked: "2026-11-05"
+  checked: "2026-12-30"
   confidence: press
-  notes: 'Caps are common and "easily avoided"; one 5,000-person company saw flat PR frequency but 3x PR size. The incident.io $4,500 → $1,600 figure is not in the free portion and is unverified.'
+  notes: 'The $150 is a cap at a 1,500-engineer public company; the $3,000 is what a two-person startup spends. Company size and spend were unrelated. Costs have "roughly halved" since the peak for those on API plans. Caps are common and "easily avoided"; one 5,000-person company saw flat PR frequency but 3x PR size. The incident.io $4,500 → $1,600 figure is not in the free portion and is unverified.'
   tags: [j4]
 
 - id: claude-code-typical-cost
   claim: 'Anthropic says Claude Code costs enterprises about $13 per developer per active day, or $150–250 per developer per month, with 90% of users under $30 per active day.'
   source: https://code.claude.com/docs/en/costs
   sourceTitle: 'Claude Code docs, "Manage costs effectively"'
-  date: "2026-11-05"
-  checked: "2026-11-05"
+  date: "2026-12-30"
+  checked: "2026-12-30"
   confidence: primary
   notes: 'Docs page is undated; `date` is the access date.'
   tags: [j4, e1]
 
 - id: epoch-cost-decline
   claim: 'Epoch AI estimates that the cost of reaching a fixed benchmark score has fallen about 47% per quarter since 2023, roughly 13-fold a year.'
-  source: https://www.stateof.ai/2026-explore/business
-  sourceTitle: 'State of AI Report 2026, Business section'
-  date: "2026-10-08"
-  checked: "2026-11-05"
-  confidence: press
-  notes: 'Epoch''s own analysis (Sep 22, 2026) was not opened. This is cost at fixed capability, not total spend.'
+  source: https://epoch.ai/publications/the-plunging-price-of-thought
+  sourceTitle: 'Epoch AI, "The plunging price of thought"'
+  date: "2026-09-22"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Five benchmarks in math, science and games of skill. This is cost at fixed capability, not total spend. The authors say the figures "should not be read as exact".'
   tags: [j4]
 
 - id: forrester-adoption-gap
@@ -814,7 +814,7 @@
   source: https://artificialintelligenceact.eu/article/113/
   sourceTitle: 'EU AI Act Article 113 as amended (AI Act Explorer)'
   date: "2026-07-27"
-  checked: "2026-11-05"
+  checked: "2026-12-30"
   confidence: primary
   notes: 'AI Act dates as changed by the Digital Omnibus. The first group is Annex III systems, the second is Annex I.'
   tags: [u0, j5, p5]
@@ -853,14 +853,24 @@
   tags: [j5, e3]
 
 - id: colorado-ai-law-replaced
-  claim: 'Colorado''s narrower law on automated decision-making technology (SB 26-189) takes effect January 1, 2027, its rules follow on January 14, and the Attorney General has announced a three-month grace period before enforcement.'
-  source: https://www.privacyworld.blog/2026/12/decisions-decisions-colorado-issues-admt-act-rules/
-  sourceTitle: 'Privacy World, "Decisions, Decisions: Colorado Issues ADMT Act Rules"'
-  date: "2026-12-22"
-  checked: "2026-12-24"
-  confidence: secondary
-  notes: 'Law-firm summary; statute and rules not read directly. It replaced the 2024 Colorado AI Act.'
+  claim: 'Colorado''s law on automated decision-making technology (SB 26-189) covers decisions about jobs and pay, among others, from January 1, 2027. When the technology played a real part in turning somebody down, they can ask for a person to review it, as far as that''s commercially reasonable.'
+  source: https://leg.colorado.gov/bills/sb26-189
+  sourceTitle: 'Colorado General Assembly, "SB26-189 Automated Decision-Making Technology"'
+  date: "2026-05-14"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Bill page and signed act read. It replaced the 2024 Colorado AI Act. The act says a reviewer needs the authority to change the decision, looks at the evidence and doesn''t default to the output. Law-firm summaries (Ogletree, Privacy World) say the rules take effect January 14, 2027, and that the Attorney General announced a three-month pause in enforcement on December 11; neither was read at the source, and there is a pending court case. Check enforcement again before stating it in a lesson.'
   eventDate: "2027-01-01"
+  tags: [j5]
+
+- id: eu-high-risk-employment
+  claim: 'The EU AI Act lists AI made to filter job applications, evaluate candidates, or monitor and evaluate how people perform at work among its high-risk uses.'
+  source: https://artificialintelligenceact.eu/annex/3/
+  sourceTitle: 'EU AI Act Annex III (AI Act Explorer)'
+  date: "2026-07-27"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Point 4, employment. The dates are in eu-high-risk-delay. Article 6 has exceptions, so Legal has to say whether a tool counts.'
   tags: [j5]
 
 # ---------------------------------------------------------------------------
@@ -872,7 +882,7 @@
   source: https://fion.ac/jellyfish.pdf
   sourceTitle: 'Chen and Stratton, job-market paper (December 2026 version)'
   date: "2026-12-16"
-  checked: "2026-12-24"
+  checked: "2026-12-30"
   confidence: primary
   notes: 'Working paper, not peer reviewed. Press coverage quotes older versions with other numbers. The measures are pull requests opened, issues resolved, and time from review submission to merge.'
   tags: [j4, e3, p1]
@@ -932,7 +942,7 @@
   source: https://www.anthropic.com/institute/scaling-agents
   sourceTitle: 'Anthropic Institute, on scaling agents'
   date: "2026-12-15"
-  checked: "2026-12-24"
+  checked: "2026-12-30"
   confidence: primary
   tags: [j4, e3, p1]
 
@@ -1001,6 +1011,16 @@
   confidence: primary
   notes: 'Self-reported. Launched July 2025. No per-site permissions: any employee can see and overwrite any site.'
   tags: [l1, p3]
+
+- id: bitly-over-the-shoulder
+  claim: 'Bitly''s engineers held "Over the Shoulder" sessions, where volunteers showed real work with AI coding tools, including how they "refined results when things went wrong". Senior engineers who were new to the tools ran the early ones.'
+  source: https://bitly.com/blog/rolling-out-ai-coding-tools/
+  sourceTitle: 'Bitly, "How We Rolled Out AI Coding Tools at Bitly: Six Months and Counting"'
+  date: "2025-11-17"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Self-reported. "One of our most effective tactics", with no measurement of the sessions themselves; on AI tools overall, "We know there is an impact, but we''re not sure how much." 60 engineers. Daily for two weeks, then weekly, then monthly.'
+  tags: [l1]
 
 - id: figma-pm-os
   claim: 'Figma product managers share PM OS, a toolkit of 31 skills that every PM can download, alongside a private workspace for their own context.'
@@ -2390,3 +2410,57 @@
   confidence: primary
   notes: '"After enabling required status checks, all required status checks must pass before collaborators can merge changes into the protected branch." By default, people with admin permission can get around it. The page is undated.'
   tags: [e3]
+
+# ---------------------------------------------------------------------------
+# J5.3 private data in the wrong AI tool
+# ---------------------------------------------------------------------------
+
+- id: openai-personal-and-business-training
+  claim: 'OpenAI may use what people type into personal ChatGPT accounts (Free, Plus and Pro) to train its models unless they turn that off. By default, it doesn''t do that with business accounts or its API.'
+  source: https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance
+  sourceTitle: 'OpenAI Help Center, "How your data is used to improve model performance"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Product terms, so recheck before relying on them. The page is undated. It lists an exception for some API customers, whose content may be used to train safety classifiers. Rating an answer on a personal plan can share that conversation even after opting out.'
+  tags: [j5]
+
+- id: anthropic-personal-training
+  claim: 'Anthropic uses chats from personal Claude accounts to improve its models if the person allows it, or if a chat is flagged for safety review.'
+  source: https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training
+  sourceTitle: 'Anthropic Privacy Center, "Is my data used for model training?" (consumer)'
+  date: "2026-03-16"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Product terms, so recheck before relying on them. Covers Free, Pro and Max. Chats sent as feedback are also stored.'
+  tags: [j5]
+
+- id: anthropic-business-training
+  claim: 'By default, Anthropic doesn''t train its models on what goes into or comes out of its business products, such as Claude for Work and the API.'
+  source: https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training
+  sourceTitle: 'Anthropic Privacy Center, "Is my data used for model training?" (commercial)'
+  date: "2026-08-18"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Product terms, so recheck before relying on them. The exceptions are feedback or bug reports that somebody sends, and data an organization chooses to share.'
+  tags: [j5]
+
+- id: eu-breach-72-hours
+  claim: 'Under EU data protection law, a company responsible for personal data has to tell the regulator about a breach within 72 hours of becoming aware of it, unless it''s unlikely to put people at risk.'
+  source: https://www.edpb.europa.eu/sme-data-protection-guide/data-breaches_en
+  sourceTitle: 'European Data Protection Board, guide for small businesses, "Data breaches"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'GDPR Article 33. A company that handles data for somebody else has to tell that customer without undue delay. The page is undated. Whether a paste into an AI tool counts as a breach is for Privacy or Legal to decide.'
+  tags: [j5]
+
+- id: us-copyright-needs-a-person
+  claim: 'The US Copyright Office concluded that AI output can be protected by copyright only where a person has determined enough of the expression in it, and that providing prompts isn''t enough by itself.'
+  source: https://www.copyright.gov/newsnet/2025/1060.html
+  sourceTitle: 'US Copyright Office, NewsNet 1060, on Part 2 of its AI report'
+  date: "2025-01-29"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"only where a human author has determined sufficient expressive elements ... but not the mere provision of prompts." US only.'
+  tags: [j5]

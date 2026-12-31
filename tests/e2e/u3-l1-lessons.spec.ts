@@ -26,8 +26,13 @@ const TOYS = [
   "u3-scaling-yourself/08-build-a-reviewer",
   "u3-scaling-yourself/09-choose-a-connection",
   "u3-scaling-yourself/10-change-a-shared-tool",
+  "l1-leading-adoption/01-adoption-is-social-and-the-rollout-shape",
   "l1-leading-adoption/02-where-it-gets-stuck",
+  "l1-leading-adoption/03-show-your-session",
+  "l1-leading-adoption/05-hard-conversations",
 ];
+// Short lessons have one check.
+const SHORT = ["l1-leading-adoption/01-adoption-is-social-and-the-rollout-shape", "l1-leading-adoption/03-show-your-session", "l1-leading-adoption/05-hard-conversations"];
 const SHOTS = process.env.SHOT_DIR;
 
 // Other specs share the test DB, so leave no progress behind.
@@ -68,8 +73,8 @@ async function expectSteps(page: Page) {
   expect(total).toBeGreaterThanOrEqual(4);
 }
 
-test("U3 has 11 lessons and L1 has 1 so far", () => {
-  expect(LESSONS).toHaveLength(12);
+test("U3 has 11 lessons and L1 has 4 so far", () => {
+  expect(LESSONS).toHaveLength(15);
 });
 
 for (const key of LESSONS) {
@@ -77,6 +82,7 @@ for (const key of LESSONS) {
     const errors = collectErrors(page);
     const res = await page.goto(`/m/${key}`);
     expect(res?.status()).toBe(200);
+    await page.waitForLoadState("networkidle"); // a click before the page is ready is lost
     await expect(page.getByText("Coming later")).toHaveCount(0);
     await expectSteps(page);
 
@@ -95,8 +101,9 @@ for (const key of LESSONS) {
     }
 
     const graded = page.locator("fieldset", { has: page.getByRole("button", { name: "Check answer" }) });
+    await expect(graded.first()).toBeVisible();
     const nChecks = await graded.count();
-    expect(nChecks).toBeGreaterThanOrEqual(2);
+    expect(nChecks).toBeGreaterThanOrEqual(SHORT.includes(key) ? 1 : 2);
     for (let i = 0; i < nChecks; i++) {
       const check = graded.first(); // answered checks drop out of the locator
       await check.locator("label").first().click();

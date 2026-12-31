@@ -1,0 +1,64 @@
+/* "Three conversations" (L1.5): who you're talking to, how much they trust you, and what they haven't said. HUD tokens only. */
+.talk-who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 0.75rem; }
+.talk-who button { display: grid; align-content: start; justify-items: start; min-height: 3.5rem; padding: 0.5rem 0.75rem; border: 1px solid var(--edge); text-align: left; color: var(--ink); cursor: pointer; }
+.talk-who button:hover { background: var(--sel-fill); }
+.talk-who [aria-pressed="true"] { border-color: var(--cyan); background: var(--sel-fill); box-shadow: inset 0 -3px 0 var(--cyan); }
+.talk-who small { font-size: 0.875rem; line-height: 1.3; color: var(--dim); }
+.talk-who .is-won { color: var(--teal); font-weight: 700; }
+
+.talk-stage { display: grid; gap: 0.875rem; padding: 1rem; border: 1px solid var(--line); background: radial-gradient(ellipse 60% 70% at 15% 45%, rgb(90 162 255 / 0.16), transparent 75%), var(--void); scroll-margin: 7rem 0; }
+.talk-stage[data-tone="teal"] { border-color: var(--teal); }
+.talk-stage[data-tone="amber"] { border-color: var(--amber); }
+.talk-them { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: center; gap: 1rem; }
+.talk-face { width: 100%; fill: var(--void); stroke: var(--cyan); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.talk-face g { transform-origin: 50% 100%; transition: transform var(--dur-slow) var(--ease-hud); filter: drop-shadow(0 0 4px rgb(95 230 255 / 0.35)); }
+.talk-face .n { fill: none; }
+.talk-face .f { fill: currentColor; stroke: none; color: var(--cyan); }
+.talk-face[data-mood="shut"] { stroke: var(--amber); }
+.talk-face[data-mood="shut"] .f { color: var(--amber); }
+.talk-face[data-mood="shut"] g { transform: rotate(-4deg) scale(0.92); filter: none; }
+.talk-face[data-mood="open"] g { transform: rotate(3deg); }
+:root[data-motion="off"] .talk-face g { transition: none; }
+.talk-trust span { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.25rem; max-width: 11rem; margin-top: 0.25rem; }
+.talk-trust i { height: 0.625rem; border: 1px dashed var(--flt); }
+.talk-trust i.is-on { border: 1px solid var(--cyan); background: var(--cyan); box-shadow: 0 0 8px -1px var(--cyan); }
+
+.talk-now { min-height: 11rem; }
+.talk-now > div { animation: talk-in var(--dur-slow) var(--ease-hud) backwards; }
+@keyframes talk-in { from { opacity: 0; transform: translateY(4px); } }
+:root[data-motion="off"] .talk-now > div { animation: none; }
+.talk-dim { font-size: 0.9375rem; color: var(--dim); }
+.talk-bubble { margin-top: 0.625rem; padding: 0.75rem 1rem; border: 1px solid var(--cyan); background: var(--plate); font-size: 1.125rem; line-height: 1.45; }
+.talk-does { margin-top: 0.5rem; font-style: italic; }
+.talk-does span { display: inline-block; margin-left: 0.5rem; font-style: normal; font-weight: 700; font-size: 0.9375rem; }
+.talk-stage [data-tone="teal"] { color: var(--teal); }
+.talk-stage [data-tone="amber"] { color: var(--amber); }
+.talk-stage [data-tone="dim"] { color: var(--dim); }
+.toy .talk-title { margin: 0.25rem 0 0.375rem; font-size: 1.1875rem; color: var(--amber); }
+.talk-stage[data-tone="teal"] .talk-title { color: var(--teal); }
+.talk-fact { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); align-items: center; gap: 0.75rem; min-height: 3rem; padding: 0.5rem 0.75rem; border: 1px dashed var(--flt); color: var(--dim); }
+.talk-fact svg.hz-i { width: 1.75rem; height: 1.75rem; stroke: var(--dim); }
+.talk-fact.is-told { border: 1px solid var(--teal); background: rgb(55 220 192 / 0.08); color: var(--ink); }
+.talk-fact.is-told svg.hz-i { stroke: var(--teal); }
+
+.talk-after { display: grid; gap: 0.5rem; margin-top: 0.75rem; padding: 0.625rem 0.875rem; border-left: 3px solid var(--amber); background: var(--plate); }
+.toy .talk-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin: 1rem 0 0.5rem; }
+.talk-h:focus { outline: none; }
+.talk-h span { font-weight: 400; color: var(--amber); }
+.talk-picks { display: grid; gap: 0.5rem; }
+.talk-picks button { width: 100%; min-height: 2.75rem; padding: 0.5rem 0.875rem; border: 1px solid var(--edge); text-align: left; line-height: 1.4; color: var(--ink); cursor: pointer; }
+.talk-picks button:hover { border-color: var(--cyan); background: var(--sel-fill); }
+.talk-log { display: grid; gap: 0.375rem; }
+.talk-log li { padding: 0.375rem 0.75rem; border-left: 3px solid var(--dim); font-size: 0.9375rem; }
+.talk-log b { color: var(--dim); }
+.talk-log [data-tone="teal"] { border-color: var(--teal); }
+.talk-log [data-tone="teal"] b { color: var(--teal); }
+.talk-log [data-tone="amber"] { border-color: var(--amber); }
+.talk-log [data-tone="amber"] b { color: var(--amber); }
+
+@media (min-width: 40rem) {
+  .talk-stage { grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem 1.5rem; padding: 1.25rem; }
+  .talk-them { grid-template-columns: minmax(0, 1fr); gap: 0.625rem; }
+  .talk-now { display: grid; align-content: center; min-height: 13rem; }
+  .talk-fact { grid-column: 1 / -1; }
+}

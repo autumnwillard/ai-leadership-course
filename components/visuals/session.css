@@ -1,0 +1,10 @@
+/* Figure for L1.3 (docs/VISUALS.md). */
+.hz-session { display: grid; gap: 0.375rem; margin: 0.625rem 0; }
+.hz-session li { display: grid; grid-template-columns: 5.75rem 2rem minmax(0, 1fr); align-items: center; gap: 0.75rem; padding: 0.375rem 0.75rem; border: 1px solid var(--line); border-left: 4px solid var(--t); background: rgb(6 18 31 / 0.9); }
+.hz-session svg.hz-i { width: 2rem; height: 2rem; }
+.hz-session p, .hz-session-side { font-size: 0.9375rem; line-height: 1.45; }
+.hz-session b, .hz-session-side b { display: block; color: var(--t); }
+.hz-session .hz-session-t { font-family: var(--font-mono); white-space: nowrap; }
+.hz-session-t span { font-size: 0.875rem; color: var(--dim); }
+.hz-session-side { padding: 0.5rem 0.75rem; border: 1px dashed var(--flt); }
+@media (max-width: 39.99rem) { .hz-session li { grid-template-columns: 2rem minmax(0, 1fr); } .hz-session-t { grid-column: 1 / -1; } }

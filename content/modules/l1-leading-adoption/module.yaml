@@ -3,7 +3,7 @@ code: L1
 title: "Leading adoption"
 block: lead
 hours: 1.75
-summary: "Help a team get real results from AI. The lesson that's ready shows how to find the step that holds everything up."
+summary: "Help a team get real results from AI. Four lessons are ready: getting people started, finding the step that holds the work up, learning from each other's sessions, and talking with people who doubt AI, fear it or overdo it."
 objectives:
   - id: l1.rollout
     text: "Plan adoption around people who show each other, not a mandate."
@@ -17,9 +17,24 @@ objectives:
     text: "Hire for judgment, and keep people able to judge work they no longer do by hand."
 lessons:
   - slug: 01-adoption-is-social-and-the-rollout-shape
-    title: "Adoption is social, and the rollout shape"
-    summary: "Peer effects, why mandates fail, pilot → champions → visible wins → norms."
-    minutes: 15
+    title: "Help 40 people start using AI at work"
+    summary: "Plan the first eight weeks: who to help first, what to ask managers to do, and why a rule or a leaderboard backfires."
+    minutes: 14
+    objectives: [l1.rollout]
+    goals:
+      - text: "Choose who to help first and what to ask managers to do, so that people use AI for real work."
+        practice: "Plan eight weeks with 40 people"
+      - text: "Tell your director what to do about a slow first month."
+        practice: "Leave time for a slower first month"
+      - text: "Write a first message that asks for volunteers and lets people say no."
+        practice: "Write the first message to all 40 people"
+    sources:
+      - fact: microsoft-social-adoption
+        for: "Engineers were likelier to try a tool when people around them, or their manager, used it"
+      - fact: dora-j-curve
+        for: "Why work often gets slower before it gets faster"
+      - fact: wharton-workflow-redesign-roi
+        for: "Departments that changed how they work say AI pays off more often"
   - slug: 02-where-it-gets-stuck
     title: "Find the step that's holding your team up"
     summary: "See why faster drafts don't always reach customers sooner, look at what four companies changed, and find where your own team's work waits."
@@ -44,9 +59,20 @@ lessons:
       - fact: anthropic-ci-strain
         for: "Testing that couldn't keep up at Anthropic"
   - slug: 03-show-your-session
-    title: "Show your session"
-    summary: "Upskilling by reviewing real agent sessions together, not with slide decks."
-    minutes: 15
+    title: "Learn from each other's real AI work"
+    summary: "Run a half-hour meeting where one person shows a session with an agent, mistakes included, and the team leaves with one habit to keep."
+    minutes: 14
+    objectives: [l1.rollout, l1.share]
+    goals:
+      - text: "Host a meeting about somebody's work with an agent, so that the team learns one habit and the person is glad they shared."
+        practice: "Host the first session"
+      - text: "Choose a session that's worth showing, and decide what to leave out."
+        practice: "Choose a session, and what to leave out"
+      - text: "Write an invitation that makes it safe to show a mistake."
+        practice: "Plan the first meeting"
+    sources:
+      - fact: bitly-over-the-shoulder
+        for: "How Bitly's engineers showed each other real work with AI"
   - slug: 04-ship-the-shared-asset
     title: "Ship the shared asset"
     summary: "Turn one person's good setup into the team's: what to share, how people join, who prunes it. Includes Figma's PM OS."
@@ -57,14 +83,26 @@ lessons:
       minutes: 15
       where: terminal
   - slug: 05-hard-conversations
-    title: "Hard conversations"
-    summary: "Role-play the skeptic, the anxious junior and the over-enthusiast in chat (scripted in-app version also available)."
-    minutes: 15
+    title: "Talk to people who doubt AI, fear it or overdo it"
+    summary: "Practice three honest conversations: with a skeptic who's partly right, a junior who's worried about their job, and somebody who sends work they haven't read."
+    minutes: 28
+    objectives: [l1.talk]
+    goals:
+      - text: "Get somebody to tell you what's behind their worry or enthusiasm before you answer it."
+        practice: "Have three conversations"
+      - text: "Agree on one small thing to try, with a date, without promising what you can't be sure of."
+        practice: "Have three conversations"
+      - text: "Start a hard conversation with two sentences you'd really say."
+        practice: "Write your first two sentences"
+    sources:
+      - fact: wharton-headcount
+        for: "Staff cuts in departments that say AI is paying off"
     lab:
       id: l1-4
-      title: "Hard conversations"
+      title: "Practice a hard conversation"
       minutes: 15
       where: chat
+      whereWhy: "You only need to talk. There are no files."
   - slug: 06-hiring-roles-and-staying-sharp
     title: "Hiring, roles and staying sharp"
     summary: "Interviews for an AI-allowed world, how juniors learn, and keeping people able to judge work they no longer do by hand."

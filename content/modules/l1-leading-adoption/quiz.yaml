@@ -1,0 +1,167 @@
+# L1 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
+title: "Leading adoption quiz"
+intro: "Nine situations about helping people use AI at work. For each one, pick what you'd do and say how sure you are. You need seven right to pass, and you can retake it any time."
+pass: 0.75
+questions:
+  # 01 · Help 40 people start using AI at work
+  - id: l1.q.first-helper
+    objective: l1.rollout
+    lesson: 01-adoption-is-social-and-the-rollout-shape
+    type: single
+    scenario: "You lead the office staff at a hospital, 30 people in four teams. You have one afternoon a week to help people use AI. The IT team is keen and already uses it, but the other teams rarely speak to them. The bookings team works with everybody all day. Most people there are unsure about AI, but Rosa has asked you twice for help with a weekly report."
+    prompt: "Where do you spend your first afternoon?"
+    options:
+      - text: "With the IT team, because they'll learn fastest and give you an early success"
+        why: "They'd do well, but they already are. The other three teams wouldn't see it, so it wouldn't help them start."
+      - text: "With all four teams together, so that nobody feels left out"
+        why: "One afternoon for 30 people means a talk with general examples. Nobody would get help with their own work."
+      - text: "With whoever is most against it, because the others will follow if they change their mind"
+        why: "You'd spend the afternoon arguing with somebody who didn't ask. Rosa did ask, and has a job to try it on."
+      - text: "With Rosa, on the report that has to be done this week anyway"
+        correct: true
+        why: "Rosa is willing and has real work to try it on, and the other teams will see how it went."
+    explain: "Look for two things at once: somebody who wants help, and a place where others will see what they do. The keenest team only has the first. After the report, ask Rosa to show the bookings team, including what the AI got wrong."
+
+  - id: l1.q.usage-target
+    objective: l1.rollout
+    lesson: 01-adoption-is-social-and-the-rollout-shape
+    type: single
+    scenario: "You manage a claims team at an insurance company. In March, the company told everybody to use AI at least three times a week. Now 95% of your team does. When you sit with a few of them, you find out that most ask it something small on Fridays. One person uses it for medical claims, though they don't trust the answers, because they needed a third use."
+    prompt: "What do you do first?"
+    options:
+      - text: "Tell your boss about the medical claims, and ask to drop the target for your team"
+        correct: true
+        why: "The target has pushed somebody into a risky use. Until it's gone, people have a reason to do that again."
+      - text: "Raise the target to five times, so that people get past the small questions"
+        why: "People would ask two more small questions. The person with the medical claims would be under even more pressure."
+      - text: "Leave it alone, because 95% shows that most people have got into the habit"
+        why: "The habit is asking something on a Friday. The number can't tell you whether it helps with claims."
+      - text: "Run a training session on how to write better questions for it"
+        why: "It might help a little. But people don't lack skill here. They're using it to be counted."
+    explain: "The number is high because people were told to make it high. Look into the medical claims right away, too. Then start again with one or two people who have a job that AI could help with, and let the others say which jobs it shouldn't touch."
+
+  - id: l1.q.good-no
+    objective: l1.rollout
+    lesson: 01-adoption-is-social-and-the-rollout-shape
+    type: single
+    scenario: "You manage 12 people at a company that looks after elevators. Most have started using AI for reports. Tomas, who signs off safety inspections, says that they won't use it: \"If I sign it, I have to have seen it myself.\" A colleague says that Tomas is holding the team back, and that you should set an example by insisting."
+    prompt: "What do you do?"
+    options:
+      - text: "Let Tomas off quietly, and don't mention it to the others"
+        why: "Tomas is fine, but nobody else learns why. The next person who signs inspections might use AI for them."
+      - text: "Write down that inspections are done without AI, and why, and tell the whole team"
+        correct: true
+        why: "Tomas has told you where AI doesn't belong. Now everybody knows, including whoever covers for them."
+      - text: "Ask Tomas to try it on two or three inspections before they make up their mind"
+        why: "Their reason isn't about how well it works. They're the person who answers for each elevator being safe."
+      - text: "Insist, because if one person gets an exception, other people will ask for one as well"
+        why: "If others have reasons as good as this one, you want to hear them. Insisting teaches people to keep quiet."
+    explain: "Someone who won't use AI may know something about the work that you don't. Ask why before you decide what to do. Tomas could still use it for other things, such as planning which elevators to visit, if they want to."
+
+  - id: l1.q.quiet-second
+    objective: l1.rollout
+    lesson: 03-show-your-session
+    type: single
+    scenario: "You run the fundraising team at a museum. Last week, your most confident colleague opened the first meeting about real AI work with a session where an agent wrote a perfect grant letter. Everybody clapped. You've asked for somebody to go next, and nobody has answered."
+    prompt: "What do you do?"
+    options:
+      - text: "Ask the same colleague to show another one, since people enjoyed it"
+        why: "It would fill the slot. But the others would be even surer that this meeting is for experts."
+      - text: "Make a list, so that everybody has a turn in alphabetical order"
+        why: "You'd get your sessions. But people who feel unsafe would pick something that went perfectly, and nobody would learn much."
+      - text: "Show a session of your own next, where the agent got something wrong"
+        correct: true
+        why: "People then see that an ordinary job with a mistake in it is welcome, and that nothing bad happens to whoever shows it."
+      - text: "Offer a small prize for the most impressive use of AI each month"
+        why: "A prize for impressive work tells people to hide the mistakes, and those are what the others could learn from."
+    explain: "A perfect first session sets a standard that most people don't think they can meet. The quickest way to change it is for the person with the most authority to show something that wasn't perfect."
+
+  - id: l1.q.what-to-ask
+    objective: l1.rollout
+    lesson: 03-show-your-session
+    type: single
+    scenario: "You manage buyers at a chain of garden centers. Ines is showing the others how an agent compared prices from six suppliers. Halfway through, Ines says, \"And here I noticed that one of the prices was for a box of twelve, so I had it start again.\" There's time for one question."
+    prompt: "What do you ask?"
+    options:
+      - text: "\"What made you look at that one price again?\""
+        correct: true
+        why: "The answer is something the other buyers can look for in their own comparisons."
+      - text: "\"How long would it have taken by hand?\""
+        why: "You'd hear a number that sounds good. It wouldn't help anybody find the next wrong price."
+      - text: "\"Did any wrong prices get into last month's orders?\""
+        why: "You may need to know, but ask Ines alone. In front of everybody, it turns a story they offered into an investigation."
+      - text: "\"Have you tried the other AI? I've heard it's better with prices.\""
+        why: "It might be. But the others would start to compare AIs, and Ines's way of finding the mistake would get lost."
+    explain: "The most useful moment in a session is when somebody notices that something is off. They often can't say how they did it until you ask."
+
+  - id: l1.q.make-it-stick
+    objective: l1.share
+    lesson: 03-show-your-session
+    type: single
+    scenario: "You lead the team that writes a city's website. In today's session, a colleague showed that their agent had used last year's opening hours for the swimming pools, and that they caught it by comparing one pool with the sign on its door. Everybody writes pages with opening hours in them. Five minutes are left."
+    prompt: "What do you finish with?"
+    options:
+      - text: "Send everybody the recording, so they can watch the useful parts again"
+        why: "Few people watch a recording of a meeting they were in. When they next write about a pool, it won't be in front of them."
+      - text: "Add \"compare one place's hours with its sign\" to the page checklist, with an owner"
+        correct: true
+        why: "People will meet it at the moment they need it, and somebody will change it when it stops being right."
+      - text: "Ask everybody to be more careful with facts that an agent gives them"
+        why: "They'll agree, and it won't tell them what to check. Your colleague's trick would be forgotten by next week."
+      - text: "Write down all nine tips that came up, and put them on the team's shared drive"
+        why: "It feels thorough. But nobody can start nine habits at once, and few will open the list while they're writing a page."
+    explain: "One small thing in the right place does more than a long record of the meeting. Next time, you can ask if anybody used it, and drop it if they didn't."
+
+  - id: l1.q.partly-right
+    objective: l1.talk
+    lesson: 05-hard-conversations
+    type: single
+    scenario: "You manage a hospital's appointment letters. Bo, who has written them for fifteen years, says the letters that AI drafts are \"dangerous\". You look at 50 of them together. 46 are fine. Four told patients to eat before a test that needs an empty stomach."
+    prompt: "What do you do next?"
+    options:
+      - text: "Tell Bo that 46 out of 50 is better than you'd expected, and carry on as you are"
+        why: "It's true about the 46. But the four could hurt people, and Bo would learn that bringing you evidence changes nothing."
+      - text: "Stop using AI for all of the letters, because Bo has shown that it isn't safe"
+        why: "The mistakes are all of one kind. You'd lose the help with the other letters, where Bo found nothing wrong."
+      - text: "Ask Bo to read every letter from now on, since they know what to look for"
+        why: "Bo would soon have a pile of ordinary letters to read, and would be more likely to miss a dangerous one."
+      - text: "Have Bo write the rule for letters about tests, and give them time to do it"
+        correct: true
+        why: "It deals with the letters that can do harm, and the person who found the problem decides what \"safe\" means."
+    explain: "People who doubt AI are often right about one part of the work. Find out which part, fix that with them, and set a date to look at whether it's working."
+
+  - id: l1.q.what-you-can-say
+    objective: l1.talk
+    lesson: 05-hard-conversations
+    type: single
+    scenario: "You manage a claims team at an insurance company. Kit, who joined last year, asks, \"Will I still have a job here next summer?\" You haven't heard of any plans to cut jobs. You do know that next year's budget is decided in March, and nobody has told you what's in it."
+    prompt: "What do you say?"
+    options:
+      - text: "\"You're one of our best people, so you've got nothing to worry about.\""
+        why: "Kit will feel better today. If the budget is bad, they'll remember that you said this without knowing."
+      - text: "\"I haven't heard of any cuts. The budget's decided in March, and I don't know what's in it. What made you ask?\""
+        correct: true
+        why: "Kit hears what you know, what you don't, and when there'll be more to say. The question may also bring out what's behind this."
+      - text: "\"I can't talk about that. If there's anything to announce, HR will send a message to everybody at the same time.\""
+        why: "It sounds as if you know something bad. You do have things you can say, and Kit will probably guess at worse ones."
+      - text: "\"Nobody can predict that. The best thing you can do is get really good with AI, because that's what companies want.\""
+        why: "It gives Kit homework in place of an answer. You also can't be sure that it would protect them."
+    explain: "Being honest doesn't mean saying that you know nothing. Say which part you know and which part you don't, give a date when you'll talk again, and keep to it even if there's no news."
+
+  - id: l1.q.unread
+    objective: l1.talk
+    lesson: 05-hard-conversations
+    type: single
+    scenario: "You manage a team that plans bus routes. Ada sends the others about ten AI-written reports a week, and yesterday a colleague lost a morning because of one with a wrong street in it. You ask Ada what they're hoping for, and they say, \"You told us that you wanted to see more AI in our work. I thought you'd be pleased.\""
+    prompt: "What do you agree on?"
+    options:
+      - text: "Ada stops sending reports until they've been on a course about writing with AI"
+        why: "Ada did what they thought you wanted. A course doesn't correct that, and it feels like a punishment."
+      - text: "Ada keeps sending them, and marks each one \"written by AI, may contain mistakes\""
+        why: "Everybody else would still have to find the mistakes. The label only warns them that nobody has looked."
+      - text: "You say what you meant, and everybody reads a report before sending it"
+        correct: true
+        why: "It corrects the message that started this. Whoever sends a report has then checked it before it costs somebody a morning."
+      - text: "Another colleague reads all of Ada's reports first and passes on the good ones"
+        why: "The reading would move to somebody who didn't ask for the reports, and Ada wouldn't learn which ones are good."
+    explain: "When somebody overdoes it, look at what they were told or rewarded for. If you asked for more AI and never said what for, fixing that is your part of the agreement."

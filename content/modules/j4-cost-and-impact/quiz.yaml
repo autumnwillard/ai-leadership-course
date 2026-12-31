@@ -1,0 +1,115 @@
+# J4 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
+title: "Cost and impact quiz"
+intro: "Six situations about what a team spends on AI and what it gets back. For each one, pick what you'd do and say how sure you are. You need all but one right to pass, and you can retake it any time."
+pass: 0.8
+questions:
+  # 01 · Explain why your AI bill went up
+  - id: j4.q.top-spender
+    objective: j4.budget
+    lesson: 01-why-the-bill-rose-when-prices-fell
+    type: single
+    scenario: "You manage ten people at a company that makes maps for hikers. Last month's AI bill was $3,000, and Farah spent $1,100 of it. Nobody else spent more than $300. Your finance partner asks you to limit Farah to $300, like everybody else. You don't know what Farah has been using it for."
+    prompt: "What do you do first?"
+    options:
+      - text: "Set the limit now, and raise it later if Farah asks you to"
+        why: "If the money was buying useful work, that work stops today. Farah may just do it by hand and never tell you."
+      - text: "Leave it, because the people who spend most usually do the most"
+        why: "They might. But Farah could also have a job that's stuck, or one that nobody needs anymore. You haven't looked."
+      - text: "Ask Farah to use AI for about half as many jobs next month"
+        why: "You'd lose good jobs along with the bad, because you don't know which are which."
+      - text: "Look at what Farah's $1,100 went on, and what came of it"
+        correct: true
+        why: "It could be a third of the team's finished maps, or a job that got stuck. You'd do something different in each case."
+    explain: "The amount tells you where to look. What you do next depends on what the money bought. If Farah has found a good way of working, the rest of the team could learn it."
+
+  - id: j4.q.which-limit
+    objective: j4.budget
+    lesson: 01-why-the-bill-rose-when-prices-fell
+    type: single
+    scenario: "You run a team at a company that sells train tickets. Agents run jobs overnight, and a normal job costs between $5 and $30. Last week one got stuck and spent $900 before anybody came in. Most people on your team spend $200 to $700 a month, and you're happy with what they get for it."
+    prompt: "Which limit do you set?"
+    options:
+      - text: "A limit of $60 for each job, with a message to whoever started it"
+        correct: true
+        why: "It's twice what a normal job costs, so it would have stopped this one early and left the others alone."
+      - text: "A limit of $300 a month for each person, to share the budget fairly"
+        why: "It would stop people whose work you're happy with. The stuck job could still have spent $300 in one night."
+      - text: "No jobs at night, when there's nobody around to watch"
+        why: "It would stop this kind of accident, and every useful night job as well."
+      - text: "A limit of $5,000 a month for the whole team, with a warning at $4,000"
+        why: "A stuck job could spend $900 without reaching it. If it did, everybody would have to stop."
+    explain: "Match the limit to what went wrong. Here it was one job that nobody was watching, so the limit belongs on each job. Look at what your good jobs cost, and set it well above that."
+
+  - id: j4.q.worth-it
+    objective: j4.cost
+    lesson: 01-why-the-bill-rose-when-prices-fell
+    type: multi
+    scenario: "You manage the team that writes help articles for a bank's app. Your AI bill went from $1,000 in March to $2,000 in April. Your boss asks if the extra $1,000 was worth it. You'd like to compare the cost of each finished article in March and April."
+    prompt: "What do you need to know for both months? Choose all that apply."
+    options:
+      - text: "How many articles were published and are still in use"
+        correct: true
+        why: "It's what the money was for. If you published twice as many, the AI cost of each one didn't change."
+      - text: "How many hours people spent asking for articles and checking them"
+        correct: true
+        why: "That time costs money too, and it isn't on the AI bill. If checking takes longer now, each article may cost more."
+      - text: "How many drafts the AI wrote, including the ones you didn't use"
+        why: "More drafts could mean more work done or more thrown away. You've already paid for them in the bill."
+      - text: "How much the price of the AI model has changed since last year"
+        why: "The bill already includes what you paid. A lower price doesn't tell you what you got for it."
+    explain: "Add the bill to the cost of people's time, and divide by the articles you finished. Do the same for March, so that your boss has something to compare it with."
+
+  # 02 · Choose a number that shows if AI is helping your team
+  - id: j4.q.museum-guides
+    objective: j4.metrics
+    lesson: 02-metrics-that-resist-gaming
+    type: single
+    scenario: "You run the team that writes audio guides for a group of museums. Since the writers started using AI, you've reported how many guides they finish each month, and it has gone from 6 to 14. The museums' director is delighted. But the people at the front desk say that more visitors are handing the headphones back halfway through."
+    prompt: "What do you report next month?"
+    options:
+      - text: "The number of guides, along with how many each writer finished"
+        why: "You'd find out who writes the most. You still wouldn't know why visitors stop listening."
+      - text: "The number of guides, and the hours writers say that AI saved"
+        why: "Both are about how fast the guides get written. Visitors could go on giving up, and this report would still look good."
+      - text: "Nothing, until somebody finds a number that can't be gamed"
+        why: "There's no such number. Meanwhile the director goes on thinking that everything is fine."
+      - text: "How many visitors listen to the end, compared with last year"
+        correct: true
+        why: "It's what the guides are for, and last year's figure shows whether it has changed."
+    explain: "The number of guides was true, but it counted what the team made. It helps to keep it as a second number, because a team could also raise the share of visitors who finish by writing only a few very short guides."
+
+  - id: j4.q.second-number
+    objective: j4.metrics
+    lesson: 02-metrics-that-resist-gaming
+    type: single
+    scenario: "You lead a team that checks insurance claims, and AI now reads each claim first. You've agreed to report how many days a customer waits for a decision. Last quarter it was nine days. You want a second number that would warn you if people start to rush."
+    prompt: "Which one do you add?"
+    options:
+      - text: "Decisions that were changed after the customer complained"
+        correct: true
+        why: "If people rush, more decisions will be wrong and more will have to be changed. So this gets worse just when the first number looks better."
+      - text: "Claims that each person on the team finishes in a day"
+        why: "This goes up when people rush, so both of your numbers would look good while decisions got worse."
+      - text: "How often people open the AI summary before they decide"
+        why: "It tells you whether they use the tool. A person can open the summary and still rush the decision."
+      - text: "Days from the first letter to the final payment to the customer"
+        why: "It mostly measures the same wait again, so it would improve along with the first number."
+    explain: "Before you add a second number, imagine somebody in a hurry and ask what would get worse. Even this pair misses something, because a customer who was wrongly refused may never complain. Reading a few refused claims each month would help with that."
+
+  - id: j4.q.told-the-team
+    objective: j4.metrics
+    lesson: 02-metrics-that-resist-gaming
+    type: single
+    scenario: "You manage eight people who plan routes for a delivery company. For two months you've sent your boss one figure for the team: how many parcels arrive on the promised day. You also send the number of complaints. You hadn't told the team. Today somebody found the report, and now three people have asked you whether AI is going to replace them."
+    prompt: "What do you do first?"
+    options:
+      - text: "Stop sending the report, so that people can calm down"
+        why: "People would still wonder what it was for, and your boss would lose a useful pair of numbers."
+      - text: "Tell the team what the report is for, who reads it and when it ends"
+        correct: true
+        why: "They're guessing because nobody told them. Also say that you should have done it two months ago."
+      - text: "Send each person their own figures, so that nobody feels anything is hidden"
+        why: "It's meant to be open, but now people would compare themselves, and the worry about jobs would grow."
+      - text: "Tell the three people who asked that they have nothing to worry about"
+        why: "The other five would hear about it second-hand. And you may not be able to promise that."
+    explain: "The numbers were fine, because they're about customers and about the whole team. What was missing was the conversation. Only say what you know to be true about jobs, and say so if you don't know."

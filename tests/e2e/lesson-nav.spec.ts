@@ -1,6 +1,7 @@
 import { createClient } from "@libsql/client";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { WRITTEN } from "./course";
 
 // Moving through and between lessons (DESIGN.md §5.6): the whole lesson is on the page, scrolling
 // moves the current step and saves it, nothing has to be answered, "Mark complete" is always there
@@ -111,10 +112,12 @@ test("Mark complete works from the top, can be undone, and Next goes on", async 
 });
 
 test("Next skips lessons that aren't written, and a module's last core lesson offers its quiz", async ({ page }) => {
-  await page.goto("/m/j1-concepts-that-drive-decisions/03-decode-the-meeting");
+  const last = "j1-concepts-that-drive-decisions/03-decode-the-meeting";
+  const next = WRITTEN[WRITTEN.findIndex((l) => l.key === last) + 1];
+  await page.goto(`/m/${last}`);
   await page.getByRole("link", { name: "Next lesson" }).click();
-  await expect(page).toHaveURL(/\/m\/j3-/, NAV);
-  await expect(page.getByRole("heading", { level: 1, name: /^J3\./ })).toBeVisible(NAV);
+  await expect(page).toHaveURL(new RegExp(`/m/${next.key}$`), NAV);
+  await expect(page.getByRole("heading", { level: 1, name: next.code })).toBeVisible(NAV);
   await expect(page.getByText("Coming later")).toHaveCount(0);
 
   await page.goto("/m/u2-your-work-with-agents/05-package-it");

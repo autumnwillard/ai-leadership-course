@@ -1,0 +1,127 @@
+import { BillToy } from "@/components/toys/bill-toy";
+import { CostOfOnePiece } from "@/components/visuals/j4";
+
+<Step>
+
+## Finance wants to know why your AI bill doubled
+
+In this lesson you'll take your team's AI bill apart to see where the money went. Then you'll decide what to change and what to leave alone, and explain it to Finance in three sentences.
+
+You're an engineering manager at <Term id="larkspur">Larkspur</Term>, a made-up company that sells a scheduling app to clinics and salons. There are 14 people on your team, and they use AI tools and <Term id="agent">agents</Term> to write code, test it and look into problems. The company pays for what they use. In October that came to $4,000. In November it was $8,000.
+
+Dev, who works in Finance, planned for $4,500. They've read that AI keeps getting cheaper, so they ask you two fair questions: why did the bill go up, and should everybody be limited to $300 a month? Dev has to tell the rest of the company what next year will cost, and a bill that doubles in a month makes that impossible.
+
+Dev is right about prices. Epoch AI, a research group, estimates that the cost of getting an AI to reach the same score on a test [has fallen by about 47% every three months since 2023](https://epoch.ai/publications/the-plunging-price-of-thought). But that's the price of doing the same thing. Your bill also depends on how many people use it, how much they give it to do, and how often a job has to be done again.
+
+</Step>
+
+<Step>
+
+## Take the bill apart, then choose what to change
+
+Dev has sent you a list of who spent what. Start there, and then look at the same money in two other ways.
+
+<BillToy />
+
+</Step>
+
+<Step>
+
+## Count what got finished
+
+The list of names pointed at Omar and Raj. But most of Omar's money went on one stuck job, and Raj's went on work that customers are using now. You couldn't tell them apart until you looked at what each of them got for the money.
+
+So put a number next to the bill: how many pieces of work were finished. Choose a meaning that's hard to argue with, such as "released, and still in use two weeks later". Then add what the AI bill leaves out, which is the time people spend explaining each job and checking the result. Divide the total by the finished pieces, and you have the <Term id="cost-per-task">cost per finished piece of work</Term>.
+
+<CostOfOnePiece />
+
+In November, your team finished 74 pieces of work instead of 44, so most of the extra money bought something. About $45 of the $108 didn't. That's the $3,300 for the stuck job, the unread report and the tries that were thrown away, shared across the 74 pieces.
+
+The figure compares November with two earlier numbers, because $250 means nothing by itself. A number you compare with is called a baseline. If you don't have one, start counting this month. And be careful with yours: pieces of work aren't all the same size, and a team can finish more by choosing smaller ones. The cost of each piece can also fall because you finished less, so look at both numbers. They help you ask good questions about the bill. They aren't a score for the people on it.
+
+</Step>
+
+<Step>
+
+## Set a limit that stops accidents
+
+A limit of $300 each sounds fair, and it would have made the bill much smaller. But it's low enough to stop Raj and Lena in the first week, and they finished 30 of the 74 pieces. By hand, each of those would have taken about six hours.
+
+The stuck job needed a different kind of limit, one for each job. A job that nobody is watching stops at $50 and tells the person who started it. Most good jobs never get that far. If one does, somebody looks at it and lets it carry on.
+
+You can set a limit for each person too. Put it well above what your busiest good month looks like, and decide who can raise it and how quickly. Then it catches mistakes, and nobody has to stop in the middle of useful work.
+
+Before you limit your biggest spenders, ask what they're doing. They may have found a way of working that the others could learn, or they may be stuck. You can't tell which from the amount. If somebody is using an expensive model for a simple job, [J1.1](/m/j1-concepts-that-drive-decisions/01-tiers-effort-and-the-costqualityspeed-dial) shows how to choose one. This lesson is about what your own team spends. For a feature that your customers use, see [P5.5](/m/p5-shipping-ai-features/05-what-each-use-costs).
+
+### Is $8,000 a lot for 14 people?
+
+It's about $570 each. Dev may ask what other companies pay, and the answers are very far apart:
+
+- **Anthropic,** which sells Claude Code, says that companies pay [about $150 to $250 a month for each developer](https://code.claude.com/docs/en/costs) on average. That's for its own tool only.
+- **Gergely Orosz,** who writes a newsletter for software engineers, [collected figures from 27 companies](https://newsletter.pragmaticengineer.com/p/whats-the-roi-of-software-engineers) in October 2026. One limits each developer to $150 a month, and another spends $3,000. At nearly all of them, the bill was highest in June and July.
+
+So you can find a company that makes your bill look small, and one that makes it look huge. Neither tells you whether yours was worth it.
+
+</Step>
+
+<Step>
+
+## Answer Dev in three sentences
+
+Dev has a meeting about next year's budget this afternoon. Suppose you've decided to stop unattended jobs at $50, switch off the report, and have people write down what "done" means before they start a job. You think December will come to about $5,200.
+
+<WriteThenCompare
+  prompt="Write three sentences to Dev: why the bill went up, what you're changing, and what you'd like to protect and why."
+  checklist={[
+    "Says what the extra money bought, with a number for October and one for November.",
+    "Admits how much was wasted, and says what will stop it.",
+    "Explains why a $300 limit for everyone would cost more than it saves.",
+    "Gives Dev a number to plan with, and a day when you'll both check it.",
+  ]}
+>
+
+> The bill doubled because three more people started using AI and we gave it bigger jobs: we finished 74 pieces of work instead of 44, but about $3,300 of the $8,000 went on a job that got stuck, a report nobody reads, and tries we threw away. We're fixing those three things, so please plan for $5,500 in December, and I'll send you the bill and the number of finished pieces on January 8. I'd rather not limit everyone to $300, because the two people it would stop finished 30 of those 74 pieces, and doing that work by hand would cost far more than we'd save.
+
+Dev may still say that $5,500 is more than they planned for, and they'd be right. You're asking them to find another $1,000, and you've shown them what it buys. If they can't find it, talk about which work to stop. That's more honest than setting a limit and hoping that nobody notices what didn't get done.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+## Try it on another team's bill
+
+<Check
+  id="j4-1.check-translators"
+  objective="j4.cost"
+  question="You're the product manager for a museum's website. Your team uses AI to prepare descriptions of the paintings. Last month it cost $600 and you published 200 descriptions. This month a colleague switched to a cheaper AI, so it cost $300 and you published 200 again. But people now spend 15 minutes correcting each one, and it used to be 5. Their time costs $30 an hour. What do you tell your boss?"
+  options={[
+    "We cut the cost of each description in half, from $3 to $1.50",
+    "Each description costs more now, about $9 instead of $5.50",
+    "The cost is about the same, because we published 200 both times",
+    "We can't compare the two months, because we used a different AI",
+  ]}
+  answer={1}
+  why={{
+    0: "That's only the AI bill. People now spend 50 hours a month correcting descriptions, and it used to be about 17.",
+    2: "The number of descriptions stayed the same. What went into each one didn't.",
+    3: "You can, because you published the same thing both times. That's what makes it a good baseline.",
+  }}
+  explain="Last month, each description cost $3 for the AI and $2.50 for five minutes of somebody's time. This month it's $1.50 and $7.50. The AI bill fell by $300, and the cost of people's time went up by $1,000."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- A lower price doesn't mean a lower bill. Ask **who used it, what for, and what got finished.**
+- Work out the **cost of each finished piece,** including people's time, and compare it with an earlier month.
+- Set a limit that **stops accidents** and is high enough to leave good work alone.
+- **Ask your biggest spenders what they do** before you limit them.
+</Callout>
+
+**Try it this week:** ask for last month's AI bill, split by person and by job if you can get it. Find the biggest item, and ask what came of it.
+
+</Step>
