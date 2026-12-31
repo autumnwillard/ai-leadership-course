@@ -2512,3 +2512,43 @@
   confidence: primary
   notes: 'Shen and Tamkin, arXiv 2601.20245. Anthropic sells Claude. Small sample, one library, quiz right after the task. "Our qualitative analysis does not draw a causal link between interaction patterns and learning outcomes". The assistant sat in a sidebar and wasn''t an agent; the authors expect a stronger effect with agents, but didn''t test it.'
   tags: [j5]
+
+- id: anthropic-multi-agent-research
+  claim: 'Anthropic''s research system, where a lead agent starts others to search in parallel, did 90.2% better than a single agent on the company''s own research eval. In its data, multi-agent systems use about 15 times as many tokens as chats, and single agents about 4 times. Tasks where all agents need the same context, or depend on each other a lot, aren''t a good fit.'
+  source: https://www.anthropic.com/engineering/multi-agent-research-system
+  sourceTitle: 'Anthropic, "How we built our multi-agent research system"'
+  date: "2025-06-13"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Anthropic sells Claude, and the eval is internal. "Early agents made errors like spawning 50 subagents for simple queries". "some domains that require all agents to share the same context or involve many dependencies between agents are not a good fit for multi-agent systems today". Older models.'
+  tags: [l1]
+
+- id: anthropic-multi-agent-when
+  claim: 'Anthropic says that in its testing, multi-agent setups typically use 3 to 10 times as many tokens as one agent on equivalent tasks. It advises splitting work by the context each part needs, not by the type of work, so an agent that builds a feature should also test it.'
+  source: https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them
+  sourceTitle: 'Anthropic, "Building multi-agent systems: When and how to use them"'
+  date: "2026-01-23"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Anthropic sells Claude. "Dividing by type of work (one agent writes features, another writes tests, a third reviews code) creates constant coordination overhead. Each handoff loses context." It also recommends a separate verification agent at the end, given the original criteria. It has seen teams spend months on several agents, and then get the same result with better prompts for one.'
+  tags: [l1]
+
+- id: scaling-agent-systems-2026
+  claim: 'A study of 260 setups on six benchmarks, with the same number of tokens for one agent and for several, found results from 80.8% better on a financial analysis that splits up well to 70.0% worse on sequential planning, where every multi-agent setup did worse, by 39% to 70%.'
+  source: https://arxiv.org/abs/2512.08296
+  sourceTitle: 'Kim et al., "Towards a Science of Scaling Agent Systems" (arXiv 2512.08296)'
+  date: "2026-04-08"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Version 3; first submitted December 9, 2025. Most authors are at Google Research, others at MIT and elsewhere. Google sells AI models. A preprint. The planning benchmark is PlanCraft, a crafting game. Setups without a central check spread errors more than those with one.'
+  tags: [l1]
+
+- id: cognition-reviewer-clean-context
+  claim: 'Cognition has one agent review another''s code, and found that this works best when the two agents don''t share any context beforehand.'
+  source: https://cognition.com/blog/multi-agents-working
+  sourceTitle: 'Cognition, "Multi-Agents: What''s Actually Working"'
+  date: "2026-04-22"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'By Walden Yan. Cognition sells Devin, a coding agent. "we found this technique to work best when the coding and review agents do not share any context beforehand." It adds that the coding agent should then use its wider context to filter the reported bugs.'
+  tags: [l1]
