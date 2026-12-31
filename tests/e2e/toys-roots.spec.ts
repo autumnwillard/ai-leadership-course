@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-// J3.4's two toys, by keyboard, on a phone and a desktop: "Two years with what you chose" and "Choose, try it for a week, choose again".
+// J3.3's two toys, by keyboard, on a phone and a desktop: "Two years with what you chose" and "Choose, try it for a week, choose again".
 const SHOTS = process.env.SHOT_DIR;
 const LESSON = "/m/j3-should-this-be-ai-judging-proposals/05-build-compose-or-buy";
 test.describe.configure({ timeout: 120_000 });

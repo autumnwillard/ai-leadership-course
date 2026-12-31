@@ -1,6 +1,6 @@
 import type { Course, OutlineLesson } from "@/lib/content";
 import { diagMark, type DiagMark } from "@/components/course/diagnostic-badge";
-import { currentLesson, isCore, type PathProgress } from "@/lib/path";
+import { corePath, currentLesson, type PathProgress } from "@/lib/path";
 import { sumTime, type Time } from "@/lib/time";
 import type { DiagnosticResult } from "@/lib/progress";
 
@@ -36,6 +36,8 @@ export type MapModule = {
   done: number;
   /** Core lessons: none until one is written. */
   total: number;
+  /** Where each of those stands, in order. */
+  core: LessonState[];
   /** Written lessons off the core path. */
   deeper: number;
   lessons: MapLesson[];
@@ -56,6 +58,7 @@ export type MapModel = {
 };
 
 export function buildMapModel(course: Course, outline: OutlineLesson[], progress: PathProgress, diagnostic: DiagnosticResult | undefined): MapModel {
+  const onPath = new Set(corePath(outline, progress).map((l) => l.key));
   const blocks = course.blocks.map((b): MapBlock => {
     const modules = b.modules.map((id): MapModule => {
       const m = course.moduleMap[id];
@@ -75,7 +78,7 @@ export function buildMapModel(course: Course, outline: OutlineLesson[], progress
             deeper,
           };
         });
-      const core = lessons.filter(isCore);
+      const core = lessons.filter((l) => onPath.has(l.key));
       return {
         id: m.id,
         code: m.code,
@@ -84,6 +87,7 @@ export function buildMapModel(course: Course, outline: OutlineLesson[], progress
         time: sumTime(core.map((l) => l.time)),
         done: core.filter((l) => l.state === "done").length,
         total: core.length,
+        core: core.map((l) => l.state),
         deeper: lessons.filter((l) => l.deeper).length,
         lessons,
         diag: diagMark(diagnostic?.suggestions, m.id),
@@ -100,7 +104,7 @@ export function buildMapModel(course: Course, outline: OutlineLesson[], progress
   });
 
   const lessons = blocks.flatMap((b) => b.modules.flatMap((m) => m.lessons));
-  const core = lessons.filter(isCore);
+  const core = lessons.filter((l) => onPath.has(l.key));
   const deeper = lessons.filter((l) => l.deeper);
   const current = currentLesson(outline, progress);
   return {

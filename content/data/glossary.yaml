@@ -341,7 +341,7 @@ terms:
       Most RAG quality problems are search problems: if the right passage isn't retrieved, the model can't use it.
       It does not stop hallucination on its own; models can still misread or ignore the retrieved text, so it needs evals.
     related: [embeddings, fine-tuning, context-window, hallucination]
-    lessons: [j1-concepts-that-drive-decisions/02-the-four-levers, j3-should-this-be-ai-judging-proposals/03-when-your-team-proposes-x]
+    lessons: [j1-concepts-that-drive-decisions/02-the-four-levers]
 
   - id: embeddings
     term: Embeddings
@@ -462,7 +462,7 @@ terms:
       When a team proposes it, ask what they tried first: better context, RAG or tools usually solve the problem more cheaply.
       It is a poor way to teach facts; facts change, and retrieval handles them better.
     related: [rag, eval, model-tier]
-    lessons: [j1-concepts-that-drive-decisions/02-the-four-levers, j3-should-this-be-ai-judging-proposals/03-when-your-team-proposes-x]
+    lessons: [j1-concepts-that-drive-decisions/02-the-four-levers]
 
   - id: multimodal
     term: Multimodal
@@ -655,7 +655,7 @@ terms:
       In practice: read-only connections first, scoped tokens, no production credentials, and approval for writes.
       Convenience pushes the other way, so least privilege needs to be a default, not a reminder.
     related: [permission-mode, sandbox, secrets, mcp]
-    lessons: [j5-risk-and-governance/02-permissions-and-sandboxing-you-should-demand, e3-review-quality-and-security/04-agent-security-controls, u2-your-work-with-agents/04-mcp-in-practice]
+    lessons: [j5-risk-and-governance/02-permissions-and-sandboxing-you-should-demand, u2-your-work-with-agents/04-mcp-in-practice]
 
   - id: sandbox
     term: Sandbox
@@ -667,7 +667,7 @@ terms:
       Ask what is actually isolated: the filesystem, the network, secrets in environment variables, or all of them.
       A sandbox with network access and real credentials is much less of a sandbox than it sounds.
     related: [least-privilege, permission-mode, unattended-run]
-    lessons: [j5-risk-and-governance/02-permissions-and-sandboxing-you-should-demand, e3-review-quality-and-security/04-agent-security-controls]
+    lessons: [j5-risk-and-governance/02-permissions-and-sandboxing-you-should-demand]
 
   - id: secrets
     term: Secrets
@@ -679,7 +679,7 @@ terms:
       Keep production credentials out of agent environments and use scoped, short-lived tokens where agents need access.
       "The agent wouldn't do that" is not a control; an injected instruction can make it do exactly that.
     related: [least-privilege, sandbox, prompt-injection]
-    lessons: [e3-review-quality-and-security/04-agent-security-controls]
+    lessons: [p1-how-ai-is-changing-product/02-who-builds-now]
 
   - id: data-retention
     term: Data retention (AI vendors)
@@ -691,7 +691,7 @@ terms:
       Before approving a tool, confirm retention, training use, and where data is processed in the contract, not the marketing page.
       "Enterprise" in a product name doesn't by itself mean your data isn't kept or used.
     related: []
-    lessons: [u2-your-work-with-agents/01-research-and-synthesis, e1-piloting-coding-agents/03-making-the-call]
+    lessons: [u2-your-work-with-agents/01-research-and-synthesis]
 
   - id: human-in-the-loop
     term: Human in the loop
@@ -764,7 +764,7 @@ terms:
       Ask what the limits are on the plan you'd actually buy, and what happens when the team hits them.
       Hitting a limit mid-task can leave an agent's work half-finished, so plan for it.
     related: [budget-cap, seat-vs-usage, parallel-agents]
-    lessons: [e1-piloting-coding-agents/03-making-the-call]
+    lessons: []
 
   - id: seat-vs-usage
     term: Seats vs. usage pricing
@@ -776,7 +776,7 @@ terms:
       Heavy agent users can cost many times more than light ones, so averages from a pilot can mislead a rollout budget.
       The cheapest plan in a pilot is rarely the cheapest at scale.
     related: [budget-cap, cost-per-task, rate-limit]
-    lessons: [e1-piloting-coding-agents/03-making-the-call, e1-piloting-coding-agents/04-case-the-budget-blown-in-4-months]
+    lessons: []
 
   - id: budget-cap
     term: Budget cap
@@ -788,7 +788,7 @@ terms:
       Pair them with tier defaults so the cheap tier is the default and the expensive one is a choice.
       A cap that silently blocks work at month end creates its own costs; decide in advance what happens when it is hit.
     related: [cost-per-task, seat-vs-usage, model-tier, unattended-run]
-    lessons: [j4-cost-and-impact/01-why-the-bill-rose-when-prices-fell, e1-piloting-coding-agents/04-case-the-budget-blown-in-4-months]
+    lessons: [j4-cost-and-impact/01-why-the-bill-rose-when-prices-fell]
 
   # ---------------------------------------------------------------- team
   - id: trust-ladder

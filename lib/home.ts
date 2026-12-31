@@ -18,7 +18,7 @@ import { RHYTHM_GOAL, weekDays, type RhythmDay } from "./rhythm";
 import { formatDueIn } from "./srs";
 import type { Level } from "./mastery";
 import { suggestionHref } from "./diagnostic";
-import { coreDone, currentLesson, isAway, isCore, lastOpened, openObjectives } from "./path";
+import { coreDone, corePath, currentLesson, isAway, isCore, lastOpened, openObjectives } from "./path";
 import { stepTitlesFromSource } from "./step-titles";
 import { sumTime, type Time } from "./time";
 
@@ -167,7 +167,7 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
     lab: l.lesson.lab && { where: l.lesson.lab.where, title: l.lesson.lab.title },
   });
 
-  const core = lessons.filter(isCore);
+  const core = corePath(lessons, progress);
   const doneKeys = lessons.filter((l) => isDone(l.key)).map((l) => l.key);
   const last = lastOpened(lessons, progress);
   const lastDone = !!last && isDone(last.key);
@@ -242,7 +242,7 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
     done: core.filter((l) => isDone(l.key)).length,
     planned: outline.length - lessons.length,
     time: sumTime(core.map((l) => l.time)),
-    deeper: { done: lessons.filter((l) => l.deeper && isDone(l.key)).length, total: lessons.length - core.length },
+    deeper: { done: lessons.filter((l) => l.deeper && isDone(l.key)).length, total: lessons.filter((l) => l.deeper).length },
     away,
     next: nextLesson ? await withSteps(nextLesson) : null,
     finished,

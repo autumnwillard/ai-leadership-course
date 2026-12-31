@@ -3,7 +3,7 @@ import { parse } from "yaml";
 
 /** The course as the content folder has it, so counts in the specs stay right as lessons are written. */
 const read = (rel: string) => parse(readFileSync(`content/${rel}`, "utf8"));
-type Meta = { code: string; lessons: { slug: string; lab?: object; deeper?: boolean; objectives?: string[] }[] };
+type Meta = { code: string; pick?: number; lessons: { slug: string; lab?: object; deeper?: boolean; objectives?: string[] }[] };
 
 export const LESSONS = (read("course.yaml") as { blocks: { id: string; modules: string[] }[] }).blocks.flatMap((b) =>
   b.modules.flatMap((module) => {
@@ -15,12 +15,13 @@ export const LESSONS = (read("course.yaml") as { blocks: { id: string; modules: 
       code: `${m.code}.${i + 1}`,
       lab: !!l.lab,
       deeper: !!l.deeper,
+      pick: m.pick,
       objectives: l.objectives ?? [],
       written: existsSync(`content/modules/${module}/${l.slug}.mdx`),
     }));
   }),
 );
 export const WRITTEN = LESSONS.filter((l) => l.written);
-/** The core path (lib/path.ts). */
-export const CORE = WRITTEN.filter((l) => !l.deeper);
+/** The core path for a new learner (lib/path.ts): where a module lets you pick, its first few count. */
+export const CORE = WRITTEN.filter((l) => !l.deeper).filter((l, _, core) => !l.pick || core.filter((x) => x.module === l.module).indexOf(l) < l.pick);
 export const PLANNED = LESSONS.length - WRITTEN.length;

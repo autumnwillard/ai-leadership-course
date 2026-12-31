@@ -1,4 +1,4 @@
-/* "Two years with what you chose" (J3.4): the first month stands above the ground, and what came later grows below it. HUD tokens only. */
+/* "Two years with what you chose" (J3.3): the first month stands above the ground, and what came later grows below it. HUD tokens only. */
 .roots-scene { border: 1px solid var(--line); background: var(--void); overflow: hidden; }
 .roots-scene > ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .roots-scene li { display: grid; grid-template-rows: subgrid; grid-row: span 5; padding-top: 0.75rem; text-align: center; line-height: 1.25; }

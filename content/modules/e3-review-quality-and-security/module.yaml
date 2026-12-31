@@ -2,7 +2,7 @@ id: e3-review-quality-and-security
 code: E3
 title: "Review, quality and security"
 block: engineering
-hours: 1.7
+hours: 1.35
 summary: "Keep up with more code changes than people can read. Find out where the changes are waiting, turn a repeated review comment into an automatic check, and decide which changes a person has to read."
 artifact: "a review-lanes policy"
 objectives:
@@ -12,8 +12,6 @@ objectives:
     text: "Turn a repeated review comment into an automatic check."
   - id: e3.lanes
     text: "Set review by risk, and say what an AI reviewer may and may not approve."
-  - id: e3.security
-    text: "Limit what an agent can reach, and learn from an incident without blaming a person."
 lessons:
   - slug: 01-when-pr-volume-triples
     title: "Keep up when code changes triple"
@@ -98,11 +96,3 @@ lessons:
         for: "What an author writes can change a model's opinion of the risk"
       - fact: claude-approvals-protected-files
         for: "A change to the rules themselves needs a person"
-  - slug: 04-agent-security-controls
-    title: "Agent security controls"
-    summary: "Sandboxing, least privilege, secrets → the \"can it access prod?\" and \"can it run overnight or auto-merge?\" Ask cards."
-    minutes: 10
-  - slug: 05-postmortem
-    title: "Postmortem"
-    summary: "An agent-caused incident → pick the 3 changes that would have prevented it."
-    minutes: 10

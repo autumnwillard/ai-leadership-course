@@ -1,4 +1,4 @@
-# Scenario: the support auto-reply pitch (J3.3 "Decide whether to approve an AI proposal").
+# Scenario: the support auto-reply pitch (J3.2 "Decide whether to approve an AI proposal").
 # Format: lib/scenarios.ts. Fictional company and people; all numbers are part of the story.
 id: j3-support-autoreply
 title: "The support auto-reply pitch"

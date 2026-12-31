@@ -107,7 +107,7 @@ export function HoloBrain({ brain, id }: { brain: HomeModel["brain"]; id: string
   const n = brain.lessons.length;
   const written = brain.lessons.filter((l) => l.written).length;
   const label = [
-    `Course network shaped like a brain: ${n} lessons, ${written} of them written so far, ${brain.done.length} done.`,
+    `Course network shaped like a brain: ${n} lessons, ${written < n ? `${written} of them written so far, ` : ""}${brain.done.length} done.`,
     cur ? `Current lesson ${cur.code} ${cur.title}.` : brain.done.length ? "Every core lesson is done." : "",
     brain.due.length ? `${brain.due.length} ${brain.due.length === 1 ? "lesson has" : "lessons have"} review cards due.` : "No reviews due.",
     "Agent-lab lessons are diamonds.",

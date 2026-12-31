@@ -6,7 +6,8 @@
 export type PathLesson = {
   /** "<module>/<slug>" */
   key: string;
-  module: { id: string };
+  /** `pick`: finishing this many of the module's lessons is enough, and the learner chooses which. */
+  module: { id: string; pick?: number };
   lesson: { slug: string; objectives: string[] };
   written: boolean;
   deeper: boolean;
@@ -14,6 +15,20 @@ export type PathLesson = {
 export type PathProgress = Record<string, { status: "started" | "completed"; startedAt?: Date | null } | undefined>;
 
 export const isCore = (l: { written: boolean; deeper: boolean }) => l.written && !l.deeper;
+
+/**
+ * The core lessons that count. In a module where the learner picks some, that's the ones they've
+ * finished, then those they've started, then the first of the rest, up to the number to pick.
+ */
+export function corePath<T extends PathLesson>(lessons: T[], progress: PathProgress = {}): T[] {
+  const core = lessons.filter(isCore);
+  const rank = (l: T) => ({ completed: 0, started: 1, new: 2 })[progress[l.key]?.status ?? "new"];
+  return core.filter(({ key, module: { id, pick } }) => {
+    if (!pick) return true;
+    const picked = core.filter((l) => l.module.id === id).sort((a, b) => rank(a) - rank(b)).slice(0, pick);
+    return picked.some((l) => l.key === key);
+  });
+}
 
 const isDone = (p: PathProgress, l: PathLesson) => p[l.key]?.status === "completed";
 const openedAt = (p: PathProgress, l: PathLesson) => +(p[l.key]?.startedAt ?? 0);
@@ -32,13 +47,14 @@ export function lastOpened<T extends PathLesson>(lessons: T[], progress: PathPro
 export function currentLesson<T extends PathLesson>(lessons: T[], progress: PathProgress): T | undefined {
   const last = lastOpened(lessons, progress);
   if (last && !isDone(progress, last)) return last;
-  const open = (l: T) => isCore(l) && !isDone(progress, l);
+  const path = new Set(corePath(lessons, progress));
+  const open = (l: T) => path.has(l) && !isDone(progress, l);
   return lessons.slice(last ? lessons.indexOf(last) + 1 : 0).find(open) ?? lessons.find(open);
 }
 
-/** True when every core lesson in the list is done. A list without any is never done. */
+/** True when every core lesson that counts is done. A list without any is never done. */
 export function coreDone(lessons: PathLesson[], progress: PathProgress): boolean {
-  const core = lessons.filter(isCore);
+  const core = corePath(lessons, progress);
   return core.length > 0 && core.every((l) => isDone(progress, l));
 }
 
@@ -53,9 +69,10 @@ export function neighbors<T extends PathLesson>(lessons: T[], key: string): { pr
   };
 }
 
-/** Objectives taught by the core lessons and by the deeper ones the learner has finished. */
+/** Objectives taught by the core lessons that count and by the deeper ones the learner has finished. */
 export function openObjectives(lessons: PathLesson[], progress: PathProgress): Set<string> {
-  return new Set(lessons.filter((l) => isCore(l) || (l.written && isDone(progress, l))).flatMap((l) => l.lesson.objectives));
+  const path = new Set(corePath(lessons, progress));
+  return new Set(lessons.filter((l) => path.has(l) || (l.written && isDone(progress, l))).flatMap((l) => l.lesson.objectives));
 }
 
 /**

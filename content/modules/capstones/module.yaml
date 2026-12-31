@@ -2,6 +2,7 @@ id: capstones
 code: CAP
 title: "Capstones"
 block: capstone
+pick: 2
 hours: 2.5
 summary: "Four longer cases that use ideas from the whole course. You get the evidence and a deadline, and you decide what to do. Pick the two that are closest to your work."
 objectives:

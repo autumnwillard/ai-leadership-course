@@ -2,8 +2,8 @@ id: j3-should-this-be-ai-judging-proposals
 code: J3
 title: "Should this be AI? Judging proposals"
 block: judge
-hours: 1
-summary: "Decide if a job needs AI, and what to do when somebody proposes it. Three lessons are ready: take a job apart into steps for a program, AI or a person, judge a plan to have an agent answer support tickets, and choose whether to buy a tool or build one."
+hours: 0.9
+summary: "Decide if a job needs AI, and what to do when somebody proposes it. Take a job apart into steps for a program, AI or a person, judge a plan to have an agent answer support tickets, and choose whether to buy a tool or build one."
 objectives:
   - id: j3.fit
     text: "Decide whether a job needs AI, an ordinary program, a person, or a mix."
@@ -35,10 +35,6 @@ lessons:
         for: "The same question can get different answers"
       - fact: anthropic-skills-code-reliability
         for: "Why some jobs need a program, even inside an agent"
-  - slug: 03-when-your-team-proposes-x
-    title: "When your team proposes X"
-    summary: "The levers as Ask cards (fine-tune, RAG, \"an agent that takes actions,\" \"the best model\")."
-    minutes: 10
   - slug: 04-what-a-credible-plan-contains
     title: "Decide whether to approve an AI proposal"
     summary: "Review a proposal for an AI that answers customers. Ask for what's missing, then decide how much of it to approve."

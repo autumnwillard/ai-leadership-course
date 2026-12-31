@@ -1,4 +1,4 @@
-/** "Lend it out for a week first" (J3.4). Choose a product, run a quick version for a week, and choose again. */
+/** "Lend it out for a week first" (J3.3). Choose a product, run a quick version for a week, and choose again. */
 export type NeedId = "pay" | "remind" | "map" | "scores" | "days" | "other" | "parts" | "photo";
 export const FEATURES: Record<NeedId, string> = {
   pay: "Online payment",

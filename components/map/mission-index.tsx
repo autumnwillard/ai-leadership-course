@@ -7,7 +7,6 @@ import { LessonStatus } from "@/components/course/lesson-status";
 import { buttonClass } from "@/components/ui/button";
 import { ChargeLink } from "@/components/ui/charge-link";
 import { Icon } from "@/components/ui/icon";
-import { isCore } from "@/lib/path";
 import type { MapBlock, MapLesson, MapModel, MapModule } from "./model";
 
 /* The Missions page's parts (DESIGN.md §5.6). Server-rendered; everything is a plain link. */
@@ -141,11 +140,9 @@ function Module({ m, current }: { m: MapModule; current?: string }) {
               </span>
             </p>
             <div aria-hidden className="m-segs">
-              {m.lessons
-                .filter(isCore)
-                .map((l) => (
-                  <i key={l.key} data-s={l.state} />
-                ))}
+              {m.core.map((state, i) => (
+                <i key={i} data-s={state} />
+              ))}
             </div>
           </>
         ) : (

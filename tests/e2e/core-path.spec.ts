@@ -1,7 +1,7 @@
 import { createClient } from "@libsql/client";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { CORE, PLANNED } from "./course";
+import { CORE, PLANNED, WRITTEN } from "./course";
 
 // The core path (lib/path.ts) beyond the map: a deeper lesson's page, the quiz it adds questions to,
 // home after a week away and at the end of the path, and "I can't run labs".
@@ -96,7 +96,8 @@ test("home says who it's for, how long it is and what's still planned", async ({
   await page.goto("/");
   await expect(page.locator(".home-intro")).toContainText("For product and engineering managers", NAV);
   await expect(page.locator(".home-intro")).toContainText(new RegExp(`${CORE.length} lessons, about [\\d.]+ hours`));
-  await expect(page.locator(".home-intro")).toContainText(`${PLANNED} more lessons are planned`);
+  if (PLANNED) await expect(page.locator(".home-intro")).toContainText(`${PLANNED} more lessons are planned`);
+  else await expect(page.locator(".home-intro")).not.toContainText("planned");
   await check(page, "home-new");
 });
 
@@ -139,6 +140,24 @@ test("the course is complete when the core path is", async ({ page }) => {
   await expect(readout(page).getByRole("heading", { name: "Course complete" })).toBeVisible(NAV);
   await expect(readout(page)).toContainText(`All ${CORE.length} core lessons done`);
   await check(page, "home-done");
+});
+
+test("any two capstones finish the course", async ({ page }) => {
+  const caps = WRITTEN.filter((l) => l.pick);
+  const others = CORE.filter((l) => !l.pick);
+  await seed([...others, caps[3]].map((l): [string] => [l.key]));
+  await page.goto("/m/capstones");
+  await expect(page.getByText("1/2 lessons done")).toBeVisible(NAV);
+  await expect(page.locator(".mod-stats")).toContainText("pick 2 of 4 lessons");
+  await check(page, "capstones");
+  await seed([[caps[2].key]]);
+  await page.goto("/map");
+  await expect(page.getByRole("region", { name: "All caught up" })).toBeVisible(NAV);
+  await expect(page.locator(".m-count")).toContainText(`${CORE.length} of ${CORE.length} core lessons done`);
+  await expect(page.locator("#capstone")).toContainText("2 of 2 done");
+  await page.goto("/m/capstones");
+  await expect(page.getByText("2/2 lessons done")).toBeVisible(NAV);
+  await expect(page.locator(".mod-act")).toHaveCount(0);
 });
 
 test("“I can't run labs” hides labs and their time, stays on, and each lab can still be opened", async ({ page }) => {
