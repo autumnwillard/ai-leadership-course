@@ -37,7 +37,7 @@ cards:
     lesson: 02-who-builds-now
     objective: p1.build
     prompt: "You're an engineering manager at a company that makes software for dentists. From Monday, your boss wants all nine product managers to use AI agents to make small changes to the code themselves. You've already agreed which kinds of change they can make. One of your engineers, Yusuf, will review them, on top of reviewing the team's own work. What else do you want settled before Monday?"
-    answer: "First, how many of these changes Yusuf will review each week. Nine people could easily send more than he has time for, and the team's own reviews would fall behind. Second, for each change, which engineer has agreed to fix it if it breaks later, because a product manager may not understand the code. Third, an automatic check of every change for passwords and access keys, because an agent can put one in the code and a tired reviewer can miss it. I'd also give the agents access only to what they need."
+    answer: "First, how many of these changes Yusuf will review each week. Nine people could easily send more than Yusuf has time for, and the team's own reviews would fall behind. Second, for each change, which engineer has agreed to fix it if it breaks later, because a product manager may not understand the code. Third, an automatic check of every change for passwords and access keys, because an agent can put one in the code and a tired reviewer can miss it. I'd also give the agents access only to what they need."
     rubric:
       - "Sets a limit on how many changes get reviewed each week."
       - "Has a named engineer agree to look after each change before it goes in."

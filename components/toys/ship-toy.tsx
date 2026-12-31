@@ -107,7 +107,7 @@ export function ShipToy() {
       goal={
         <>
           Choose a lane for each pull request, and cut one in two if that helps. Then let the week run. To be safe, plan for a bad week: every change an agent made has a mistake in it, and the review misses it.{" "}
-          <b>Can you reach Friday with no lasting harm, no quick fix left waiting, and Lena inside her 8 hours?</b>
+          <b>Can you reach Friday with no lasting harm, no quick fix left waiting, and Lena inside 8 hours?</b>
         </>
       }
       note="The changes, mistakes and hours are made up."
@@ -134,7 +134,7 @@ export function ShipToy() {
             <div>
               <p>
                 <b>{w.win ? "You got through the week." : "This week didn't work."}</b>
-                {w.win && ` Everything that went wrong could be put right, and Lena used ${hours(w.time)} of her 8.`}
+                {w.win && ` Everything that went wrong could be put right, and Lena used ${hours(w.time)} of the 8.`}
                 {w.win && w.stricter && " You were stricter than you had to be in places, which is fine. An engineer can always move a change down a lane."}
               </p>
               {!w.win && (
@@ -142,7 +142,7 @@ export function ShipToy() {
                   {w.lasting > 0 && <li>{w.lasting === 1 ? "One pull request" : "Two pull requests"} did harm that nobody can undo.</li>}
                   {w.stuck > 0 && <li>{w.stuck === 1 ? "One pull request" : "Two pull requests"} got in clinics&apos; way, and nobody could switch {w.stuck === 1 ? "it" : "them"} off.</li>}
                   {w.waits > 0 && <li>{w.waits === 1 ? "A quick fix was" : "Two quick fixes were"} left waiting for no good reason.</li>}
-                  {over > 0 && <li>Lena needed {hours(w.time)} and had 8, so her own team&apos;s reviews are late.</li>}
+                  {over > 0 && <li>Lena needed {hours(w.time)} and had 8, so the team&apos;s own reviews are late.</li>}
                 </ul>
               )}
               {!w.win && <p>Change what you&apos;d do differently, and run the week again.</p>}

@@ -103,7 +103,7 @@ Try it with the filter for today's appointments, which was one of Monday's five 
     "“Here's a filter, with a flag to switch it off. Do you have time to review it, and would you look after it?”",
     "“Marcus says PMs can open pull requests now, so I've added you as the reviewer.”",
   ]}
-  explain="The third message says how to switch the filter off, and asks Lena for both of the things she'd be taking on: the review, and fixing it later. She can still say no. In the second, Priya promises to fix a problem in code that an agent wrote and that Priya may not understand. The first and last don't mention what happens after the review."
+  explain="The third message says how to switch the filter off, and asks Lena for both of the things an engineer would be taking on: the review, and fixing it later. Lena can still say no. In the second, Priya promises to fix a problem in code that an agent wrote and that Priya may not understand. The first and last don't mention what happens after the review."
 />
 
 </Step>
@@ -168,17 +168,17 @@ Get a yes to both before you invite more PMs to do this. The same goes for agent
 <Check
   id="p1-2.check-load"
   objective="p1.build"
-  question="PMs open ten pull requests in one week. All of them are lane 1. Lena reviews them, and falls behind on the reviews her own team needs. What would you change?"
+  question="PMs open ten pull requests in one week. All of them are lane 1. Lena reviews them, and falls behind on the reviews the engineers need. What would you change?"
   options={[
     "Let PMs put lane 1 changes in without a review",
     "Ask Lena to spend less time on each review",
-    "Agree with Marcus how many PM changes she reviews each week",
+    "Agree with Marcus how many PM changes Lena reviews each week",
     "Stop PMs opening pull requests until Lena has caught up",
   ]}
   answer={2}
   why={{
     0: "Some of the ten will have mistakes in them, and nobody would have looked. A lane 1 review is already a quick one.",
-    1: "Then she'd read the risky changes less carefully too.",
+    1: "Then Lena would read the risky changes less carefully too.",
     3: "You'd lose the useful fixes as well, and the same thing would happen again when PMs start back up.",
   }}
   explain="Each change is small, but ten of them still take up a good part of Lena's week. With a limit, PMs have to choose the ones that matter most, and Lena knows what to expect."

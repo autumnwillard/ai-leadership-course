@@ -72,7 +72,7 @@ questions:
         why: "Capitals don't carry a message over to the next session. A new session doesn't see what you typed in this one."
       - text: "Keep one session open and use it for every meeting"
         why: "The session fills up with old meetings, and your rules get harder to follow among them. You'd also have to type them again the day you start a new one."
-    explain: "CLAUDE.md is a good place for rules that apply nearly every time you work in a folder. When you notice you've typed the same correction twice, that's a good moment to add it."
+    explain: "CLAUDE.md is a good place for rules that apply nearly every time you work in a folder. When you notice you've typed the same correction twice, first ask whether a script could catch it. If it couldn't, that's a good moment to add it."
 
   - id: u1.q.context-bloat
     objective: u1.context
