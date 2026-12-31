@@ -43,6 +43,7 @@ const PAGES = [
   "/m/e1-piloting-coding-agents",
   "/m/e1-piloting-coding-agents/quiz",
   "/m/e1-piloting-coding-agents/02-designing-a-fair-bake-off",
+  "/m/e2-team-workflows-that-work/03-task-fit-at-team-scale",
   "/m/j2-tools-vendors-and-hype/04-your-personal-eval-set",
   "/m/l1-leading-adoption/01-where-ai-should-change-the-work",
   "/m/l1-leading-adoption/03-share-a-good-setup",

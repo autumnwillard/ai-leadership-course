@@ -126,7 +126,7 @@
 ### E2. Team workflows that work (1.0 h)
 1. 🧪 [T] **Same ticket, twice.** "Just fix it" vs. spec → plan → isolate → verify, on the demo codebase.
 2. 🧪 [T] **The repo is the interface.** Commit an `AGENTS.md`, a `/verify` skill and a hook, and give agents an environment they can't break (Stripe's devboxes).
-3. **Task fit at team scale.** Backlog sorter, and when to parallelize.
+3. **Plan two weeks of work for people and agents.** What goes first, what can run side by side and how much people can read → a two-week board with clashes, waits and a surprise, then two questions that turn a vague request into a job.
 4. **Practices that transfer.** Trust first, then parallel; make the shortcut the correct path. Includes the Lauren Tan / Grok Bot case, with a vendor-voice caveat.
 
 *Artifact: the repo diff from E2.2.*

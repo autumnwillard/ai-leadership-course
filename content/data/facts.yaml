@@ -2832,3 +2832,23 @@
   confidence: primary
   notes: 'Section 5.2.2: any use, +24.9% [+23.0%, +26.8%] and +11.4% [+9.4%, +13.6%]. Engineers who used both were excluded. An observational comparison, without random assignment. "heavier-use weeks may carry a lighter task mix". "Merged PRs are an imperfect proxy for throughput and reward small, frequent PRs". "Microsoft sells AI tools, encourages their use, and owns GitHub, the maker of Copilot CLI." The survey "does not explain why" one came out ahead.'
   tags: [e1]
+
+- id: github-copilot-well-scoped
+  claim: 'GitHub says that its Copilot agent does better with clear, well-scoped tasks that say what a good solution looks like, and lists tasks with ambiguous requirements among those you may choose to do yourself.'
+  source: https://docs.github.com/en/copilot/tutorials/coding-agent/get-the-best-results
+  sourceTitle: 'GitHub Docs, "Best practices for using GitHub Copilot to work on tasks"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"GitHub Copilot provides better results when assigned clear, well-scoped tasks." An ideal task includes "Complete acceptance criteria on what a good solution looks like". "Issues that you may choose to work on yourself, rather than assigning to Copilot, include: ... Ambiguous tasks ... tasks with ambiguous requirements, open-ended tasks". Undated page; date is the date read. GitHub sells Copilot.'
+  tags: [e2]
+
+- id: willison-parallel-scout
+  claim: 'Simon Willison recommends a tip from Josh Bleecher Snyder: send an agent ahead as a scout, on a hard task whose code you don''t plan to keep, to see which files it changes and how it approaches the problem.'
+  source: https://simonwillison.net/2025/Oct/5/parallel-coding-agents/
+  sourceTitle: 'Simon Willison, "Embracing the parallel coding agent lifestyle"'
+  date: "2025-10-05"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"Send out a scout. Hand the AI agent a task just to find out where the sticky bits are, so you don''t have to make those mistakes." Willison: "I''ve tried this a few times with good results: give the agent a genuinely difficult task against a large codebase, with no intention of actually landing its code, just to get ideas from which files it modifies and how it approaches the problem." The same post: "the natural bottleneck on all of this is how fast I can review the results."'
+  tags: [e2]

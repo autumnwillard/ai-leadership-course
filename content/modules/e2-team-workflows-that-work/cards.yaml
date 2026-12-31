@@ -1,0 +1,22 @@
+# E2 review cards. Format: see lib/content.ts (CardsMeta); authoring notes in README.md.
+cards:
+  # 03 · Plan two weeks of work for people and agents
+  - id: e2.c.school-buses
+    lesson: 03-task-fit-at-team-scale
+    objective: e2.fit
+    prompt: "You manage the software for a company that runs school buses. Two engineers are free for two weeks, and you can use agents. These jobs are waiting: a new list of stops that every part of the app will use, a page where parents see their bus on a map (it needs the new list), a sign-up form for drivers in Spanish (already translated), and “make it easier for schools”, which most of your schools have asked for. What happens on the first two days, and why?"
+    answer: "One engineer builds the new list of stops together with an agent. The map page is built on it, and it changes every part of the app, so I don't want anything else changing those parts at the same time. The map page starts when the list is done. The other engineer spends the two days with a couple of schools, to see what's hard for them, because nobody could build that request yet and most schools want it. The Spanish form comes after the list. It's small, and an agent can do it alone once somebody has time to read it."
+    rubric:
+      - "Starts with the list of stops, and has the map page wait for it."
+      - "Sends a person to find out what the schools mean before anything is built."
+      - "Keeps other changes out of the way of the list, or says why one of them can't collide with it."
+
+  - id: e2.c.hiking-agents
+    lesson: 03-task-fit-at-team-scale
+    objective: e2.fit
+    prompt: "You manage four engineers who make an app with hiking trails. On Monday, they started 11 agents. It's Thursday, eight of the jobs are finished, and two have been read. Three of the finished ones changed the same page, and they don't fit together. An engineer suggests starting six more agents, so that nobody has to wait. What do you do today, and how do you plan the next two weeks?"
+    answer: "Nothing new starts today. Two people read the finished jobs, beginning with the ones that hikers are waiting for, and one fits the three on that page together. For the next two weeks, I'd first count how many days the four of them really have for reading, and take off a few for things that break. Then I'd choose jobs until those days are used up. Jobs that change the same page go one after the other, and I'd spread the starts out so that something small is finished every day or two."
+    rubric:
+      - "Stops starting new work until the finished jobs have been read."
+      - "Plans from the days that people have for reading, and keeps some of them free."
+      - "Runs jobs that change the same page one after the other."
