@@ -196,7 +196,13 @@ test("U0.3 diagnostic: keyboard, recommendations, no mastery, badges on map and 
   await expect(items.nth(0).getByRole("link", { name: "U1 Agent craft" })).toBeFocused();
   await expect(list.getByText(/skip/i)).toHaveCount(0);
   await expectNoAxeViolations(page);
-  if (SHOTS) await page.screenshot({ path: `${SHOTS}/u0-diagnostic-results-dark.png`, fullPage: true });
+  if (SHOTS) {
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.locator("#main").getByRole("heading", { name: "Results" }).scrollIntoViewIfNeeded();
+      await page.screenshot({ path: `${SHOTS}/diagnostic-result-${width}.png`, fullPage: true });
+    }
+  }
 
   // Recorded as diagnostic attempts, never with an objective, so mastery ignores them.
   const db = createClient({ url: "file:data/test.db", timeout: 5000 });
