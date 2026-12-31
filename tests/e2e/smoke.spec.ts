@@ -46,6 +46,7 @@ const PAGES = [
   "/m/capstones/01-agent-run-workflow",
   "/m/capstones/02-the-pr-flood",
   "/m/capstones/03-the-mostly-fine-feature",
+  "/m/capstones/04-from-problem-to-spec",
   "/m/e1-piloting-coding-agents",
   "/m/e1-piloting-coding-agents/quiz",
   "/m/e1-piloting-coding-agents/02-designing-a-fair-bake-off",

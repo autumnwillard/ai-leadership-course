@@ -186,7 +186,7 @@ Two different uses of AI, kept apart on purpose: P2 is AI in the team's *own pro
 1. 🧪 [T] **Run a job with several agents, and check it.** Three agents say that everything is fine → plan an afternoon, decide who waits for whom and who shows proof, then follow the riskiest things through every part. Write a brief, and get a guidebook ready for the printer with real agents.
 2. **Three times the code changes, and everybody's waiting.** A company's engineers got agents, and its customers get hardly more → work out why from papers that seem to disagree, back it up, then plan six months and decide whether to go on when the numbers get worse first.
 3. **The "mostly fine" feature.** It scores 91% and costs three times the plan → spend a day at an evidence desk, back up what you found, then give the team ten days of work and see the next month.
-4. **From problem to spec.** Interviews, a prototype and a spec for one problem, with a stop-or-go decision at each step.
+4. **From problem to spec.** A physio calls in sick and twelve patients have to know → six days to listen, try something out and write a spec, or to stop, then watch one real morning with what the agent built.
 
 **Then vs. now:** re-run the U0 diagnostic *and* your J2 eval set, and compare.
 

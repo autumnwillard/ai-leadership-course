@@ -1,0 +1,143 @@
+import { SickDayToy } from "@/components/toys/sickday-toy";
+import { SixtyMessages } from "@/components/toys/sickday-sixty";
+
+<Step>
+
+## A physio calls in sick at 7:30
+
+In this capstone you'll take one problem the whole way: from listening to people, to trying something out, to writing a spec, which is the set of rules that an <Term id="agent">agent</Term> builds from. At each step you can go on, change direction or stop. Nothing is taught first, and it takes about 25 minutes.
+
+You're a product manager at <Term id="larkspur">Larkspur</Term>, a made-up company that sells a scheduling app to clinics and salons. When somebody at a clinic calls in sick, all of their patients that day have to hear about it before they leave home. Larkspur doesn't help with that yet. The front desk looks up each patient and phones them, one after another, and some patients still come in for an appointment that isn't happening.
+
+Jordan, from Sales, wants this fixed for Brightpath Clinics, your largest customer. "They've told me exactly what they need," says Jordan. "One button that moves everybody to another day. An agent could build that by Friday."
+
+It could. Lena, the engineer in charge, has an agent ready to start on it in six working days, and it will build whatever your spec says. Gwen, the VP of Product, has left the rest to you: "Find out if it's worth doing, and what it should do. If the answer is no, that's fine, but tell me why."
+
+</Step>
+
+<Step>
+
+## Take it from the problem to the spec
+
+<SickDayToy />
+
+</Step>
+
+<Step>
+
+## What was there to find out
+
+If you haven't finished yet, stop here, because the rest of the page gives it away.
+
+Moving an appointment is easy. The hard part of a sick day is that the twelve patients aren't all the same, and each source could tell you about only some of them:
+
+- **Two were about to leave home.** Rita, who runs the front desk, knew this. But you had to try it to learn that an hour's warning is too short.
+- **Two couldn't wait.** One was five days out of an operation. Rita knew this, too.
+- **Two didn't answer.** Rita told you that everybody had been called, and that was true. Only the phone log showed that two of them never picked up.
+- **One had an interpreter.** That was in one message out of 60.
+
+Brightpath's head of operations was the loudest, and wasn't wrong about the problem. At 12 clinics, somebody is off sick most weeks. But they'd never moved a patient themselves, so they described a solution and couldn't tell you what would go wrong with it. The survey had the same weakness. It asked managers what they'd do, and nobody checks that answer against what they did last time.
+
+The AI summary was different, because the fact you needed was in the messages. See what happens when you ask for it in other ways.
+
+<SixtyMessages />
+
+A summary keeps what many people said. That's useful when you want to know what's common, but in a spec it's often the rare case that needs a rule. So when you ask for a summary, ask for the ones that don't fit as well, and check that the counts add up.
+
+</Step>
+
+<Step>
+
+## Why the demo didn't help
+
+Everybody loved the demo, and it taught you nothing. The people who saw it had no sick physio and no patients to phone, so nothing could go wrong. It also cost you something, because Brightpath told its clinics that the button was coming.
+
+The rough version was worth two days because somebody had to do the job with it. That's how you'd have found out that two people phone the same patient when they share a list, or that patients think a text is a scam when it doesn't say which visit it's about. No interview would have told you that, because nobody had done it before.
+
+But acting it out only tests what you thought of. If you didn't know that some patients don't answer, your colleagues all picked up, and the test went well. If you did know, you could ask two of them not to. Doing it by hand on a real sick day doesn't have that weakness, but it takes longer, and if you've missed something, real patients pay for it.
+
+</Step>
+
+<Step>
+
+## Four answers you could defend
+
+| You could | You get | You give up |
+|---|---|---|
+| **Build the call list** | All twelve know. It takes the front desk 48 minutes, down from 75 minutes | They still phone everybody |
+| **Build the text with a link** | All twelve know, five of them choose their own time, and it takes 28 minutes | It needs every rule to be right, so there's more to look after |
+| **Stop, and share the sheet** that you made by hand | Clinics get most of the help now, and Lena's team can build something else | Somebody has to fill it in each time, and Brightpath doesn't get its button |
+| **Stop, because it's rare** | The team fixes something that hurts the same clinics every day | Three patients still come in for nothing each time |
+
+The last one depends on what you'd learn from the usage data. At three out of four clinics, this happens about four times a year. That doesn't decide it for you, because at the largest customers it's most weeks. But if you'd built something without knowing it, somebody would have asked you in March why so few clinics use it.
+
+The button isn't on the list. Even with every rule right, it gives people a time without asking them, and some of them can't come then.
+
+You also couldn't build your way around what you didn't know. "Stop and ask me" was a good last rule, because the agent could see a second booking in the calendar and ask you about it. It couldn't see that a patient leaves home at 8:10 or doesn't read texts, so it had nothing to ask. You only find those out from people.
+
+</Step>
+
+<Step>
+
+## Write the rules for one part
+
+Lena is ready to give the agent its first part: **what happens when a patient doesn't answer**. Use the call list or the text with a link, whichever you'd defend.
+
+<WriteThenCompare
+  prompt="Write this part of the spec: the problem in a sentence, the rule, two examples with the result you expect, one thing not to build, and when the agent should stop and ask you."
+  rows={10}
+  checklist={[
+    "Says who has the problem and what happened to them.",
+    "Has a rule with a number in it, so that two people would read it the same way.",
+    "Has an example that a wrong version would fail, such as one right at the limit.",
+    "Names something the agent shouldn't build.",
+    "Says what it should bring back to you instead of deciding.",
+  ]}
+>
+
+> **Problem.** When a physio is off sick, some patients don't answer. At Quarry Lane two of them were never tried again, and both came in for nothing.
+>
+> **Rule.** A patient counts as told only when they've chosen a new time, or when somebody at the front desk has marked that they spoke to them. If neither has happened 30 minutes after the text, put the patient at the top of the front desk's call list. If their visit is less than two hours away when the physio calls in sick, don't wait: put them there right away.
+>
+> **Examples.**
+> 1. The text goes out at 7:35 for a visit at 10:45. At 8:04 the patient isn't on the list. At 8:05 they are.
+> 2. The text was delivered and opened, but the patient hasn't chosen a time. At 8:05 they're on the list, because opening it doesn't count.
+>
+> **Don't build** more texts or automatic calls.
+>
+> **Stop and ask** if a patient has no phone number, or has a second booking at the same time.
+
+The 30 minutes comes from one test with one front desk, so say that to Lena. It's a good number to start with, and it's the first one to look at again after a few real sick days.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+## Which lessons to go back to
+
+If something in the case surprised you, this is where it was taught.
+
+| If you | Go back to |
+|---|---|
+| started with the button because Brightpath asked for it | [P1.4, choose what to build](/m/p1-how-ai-is-changing-product/04-choose-what-to-build) |
+| believed the survey, or that "everybody" had been told | [P2.2, find out what really happened](/m/p2-ai-in-your-product-process/02-discovery-without-fake-customers) |
+| read the summary and left out the messages | [P2.2](/m/p2-ai-in-your-product-process/02-discovery-without-fake-customers), and [U2.1, checking a summary](/m/u2-your-work-with-agents/01-research-and-synthesis) |
+| showed a demo, or built without trying it | [P3.1, what a prototype can answer](/m/p3-prototyping-to-learn/01-prototype-or-write), and [P3.2, build one and test it](/m/p3-prototyping-to-learn/02-build-one) |
+| left Brightpath waiting for something you'd only sketched | [P3.3, when a prototype gets out](/m/p3-prototyping-to-learn/03-the-prototype-escaped) |
+| liked how it looked and didn't ask who'd be using it at 7:30 | [P3.4, is it good enough](/m/p3-prototyping-to-learn/04-is-it-good-enough) |
+| left a rule open, or wrote one that could be read in two ways | [P4.1, rules an agent can build from](/m/p4-specs-agents-can-execute/01-write-a-prd-slice-with-acceptance-checks) |
+| stopped without a reason, or never thought of stopping | [P1.4](/m/p1-how-ai-is-changing-product/04-choose-what-to-build) |
+
+<Callout title="What to remember" kind="key">
+- The people you listen to first decide **what you'll think of making**. Include somebody who does the job.
+- Ask what happened last time, and then **look at a record of it**.
+- A test only tells you something if **it could have gone wrong**.
+- An agent fills every gap in a spec. It can ask about **what it can see**, and never about what you didn't find out.
+- **Stopping is a result** when you can say what the problem costs and how often it happens.
+</Callout>
+
+**Try it this week:** take something your team is about to build. Write down who told you about the problem, and whether any of them does the job every day. If nobody does, talk to one person who does before anybody writes the spec.
+
+</Step>

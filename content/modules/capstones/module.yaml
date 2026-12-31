@@ -66,5 +66,13 @@ lessons:
     objectives: [cap.judge]
   - slug: 04-from-problem-to-spec
     title: "From problem to spec"
-    summary: "Interviews, a prototype and a spec for one Larkspur problem, with a decision to stop or go at each step."
+    summary: "Clinics want help when somebody calls in sick. Take six days to find out what they need, try something out and write a spec, or decide to stop. Then see what an agent builds from it."
+    goals:
+      - text: "Choose who to listen to and what to try, so that you find out what a customer's problem really is."
+        practice: "Take it from the problem to the spec"
+      - text: "Decide whether to go on, change direction or stop, and give a reason that you could defend."
+        practice: "Take it from the problem to the spec"
+      - text: "Write part of a spec that an agent can build, with examples that would show if it got a rule wrong."
+        practice: "Write the rules for one part"
     minutes: 25
+    objectives: [cap.spec]
