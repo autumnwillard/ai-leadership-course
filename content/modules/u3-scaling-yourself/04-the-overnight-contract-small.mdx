@@ -118,8 +118,11 @@ Update the contract to cover the cases that matter to you.
 It's fine if you don't follow all of it. These are the lines that matter:
 
 - `--permission-mode dontAsk` means the agent never stops to ask for permission. It can still do things that never need permission, such as reading files in the folder. [Anything else that isn't on the allowed list is refused](https://code.claude.com/docs/en/permission-modes).
-- `--allowedTools` is that list. The agent can read files, edit the ones in `articles/`, and write `log.md`.
+- `--allowedTools` is that list. It lets the agent edit the files in `articles/` and write `log.md`.
+- `--disallowedTools` names something the agent must not do, even though it's in the folder. Here, that's opening the answer sheet.
 - `--max-turns 60` and `--max-budget-usd 3` [stop the run](https://code.claude.com/docs/en/cli-reference) after 60 steps or about $3.
+
+Reading isn't on the allowed list, and that's deliberate. The agent can already read this folder. If you added the word `Read` to the list, you'd be allowing it to [read files outside the folder too](https://code.claude.com/docs/en/permissions), such as your own documents. We tried it: with `Read` on the list the agent opened a file in a different folder, and without it the agent was refused. So when somebody gives you a script like this one, check how far each permission reaches.
 
 Now go back to what you wrote under "You may not". For each item, decide whether `run.sh` would stop the agent from doing it, or whether you're relying on the agent to follow the contract. We'll come back to this after the run.
 
