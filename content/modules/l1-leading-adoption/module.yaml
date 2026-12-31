@@ -2,7 +2,7 @@ id: l1-leading-adoption
 code: L1
 title: "Leading adoption"
 block: lead
-hours: 1.75
+hours: 1.9
 summary: "Help a team get real results from AI. Four lessons are ready: getting people started, finding the step that holds the work up, learning from each other's sessions, and talking with people who doubt AI, fear it or overdo it."
 objectives:
   - id: l1.rollout

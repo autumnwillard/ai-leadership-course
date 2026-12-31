@@ -18,11 +18,11 @@
 >
 > ⭐ marks a **core** lesson in the Use block. The other Use lessons are optional, and the app labels them "Go deeper". Every lesson in the other blocks is core.
 >
-> **Total ≈ 29.5 h:** Use 10.75 · Judge 5 · Lead 1.75 · Engineering 3.25 · Product 6.1 · Capstones 2.5 (with slack for labs running long). **36 agent labs.**
+> **Total ≈ 30 h:** Use 11.5 · Judge 4.75 · Lead 1.9 · Engineering 3 · Product 6.1 · Capstones 2.5 (with slack for labs running long). **36 agent labs.**
 
 ---
 
-# Shared: Use (10.75 h)
+# Shared: Use (11.5 h)
 
 ### U0. Start here (0.6 h)
 1. ⭐ **What AI is, and what this course is for.** The basics with no background assumed: how today's AI works, chat vs. agent, what it's good and bad at, and where the course takes you.
@@ -38,7 +38,7 @@
 5. ⭐ 🧪 [T] **Step in when an agent goes wrong.** Spot loops, scope creep and test-gaming, then interrupt, rewind or restart.
 6. ⭐ 🧪 [T] **Check an agent's work in ten minutes.** Demand evidence, read diffs rather than narration, spot-check by risk.
 
-### U2. Your work with agents (4 h)
+### U2. Your work with agents (4.25 h)
 1. ⭐ 🧪 [T] **Check an agent's summary of customer feedback.** Tickets, NPS comments and transcripts → catch the fabricated quote.
 2. ⭐ 🧪 [T] **Find out what's behind a number.** A usage export → catch the wrong cohort definition.
 3. 🧪 [T/C] **Get honest criticism of your writing.** The agent as drafter, critic and editor, and how to beat sycophancy.
@@ -51,7 +51,7 @@
 
 *Artifact: your personal agent setup: a folder with a `CLAUDE.md`, one skill, one MCP connection, and a started "what AI did / what I fixed" log.*
 
-### U3. Scaling yourself (4 h)
+### U3. Scaling yourself (4.4 h)
 1. ⭐ **Decide how closely to check an agent.** The trust ladder: fifty runs, three jobs, one price per mistake → watched → checked → filtered by a script → sampled. How many agents to run is a separate question (U3.2).
 2. 🧪 [T] **Run two agents at the same time.** Separate checkouts, a clash git can't see, and the bottleneck moving to your review.
 3. 🧪 [T] **Stop an agent from breaking a rule.** A hook that holds even when you ask to break the rule, which rules need one, then what prompts, `CLAUDE.md`, skills, hooks, MCP and subagents are each for.
@@ -66,14 +66,14 @@
 
 ---
 
-# Shared: Judge (5 h)
+# Shared: Judge (4.75 h)
 
 ### J1. Concepts that drive decisions (0.75 h)
 1. **Choose a model, and how hard it should think.** Tiers, effort and the cost/quality/speed tradeoff → set both for a team's AI jobs and test them.
 2. **Work out why an AI gets it wrong, and fix it.** The four levers: context, RAG, tools, fine-tuning → look at what the AI was given, then pick the fix.
 3. **Ask the question that tests a vague claim.** Sit in on a design review, spot the hand-wavy claims and pick the best follow-up questions.
 
-### J2. Tools, vendors and hype (1.0 h)
+### J2. Tools, vendors and hype (1.1 h)
 1. **Get past the demo on a sales call.** What a benchmark, a demo or the word "agent" tells you, then ask for evidence on cases like yours → a 30-minute call, then sign, try it or say no, and write the terms of a trial.
 2. 🧪 [T] **Decide whether to switch AI tools, using your own work.** A personal eval set of 8–10 real tasks → pick five that would show a difference, write what a good answer contains, then run two tiers and judge the answers blind.
 3. **Tool sprawl.** Approve, consolidate or deny five team requests.
@@ -92,7 +92,7 @@
 3. 🧪 [T] **The misleading dashboard.** An agent analyzes the usage export, you catch the denominator trick, then write a 3-sentence exec summary with a baseline.
 4. **Exec Q&A.** Including "why aren't we 10x?" → simulator.
 
-### J5. Risk and governance (1.0 h)
+### J5. Risk and governance (1.4 h)
 1. 🧪 [T] **Keep a hidden instruction from leaking your data.** Private data, text from outsiders and a way to send things out: take one away → run a guesthouse with two agents, then give a real agent one job with three settings and see what each makes impossible.
 2. **Say yes to an agent, with the right limits.** What it could do and whose account it uses; rules, approvals and sandboxes; skills and connectors from the internet → agree terms with an engineer, see one bad night, then write a yes with conditions.
 3. **Handle private data in the wrong AI tool.** Shadow AI, what goes into which tool, and who owns what comes out → the paste incident (branching), then four jobs to paste safely.
@@ -103,9 +103,9 @@
 
 ---
 
-# Shared: Lead (1.75 h)
+# Shared: Lead (1.9 h)
 
-### L1. Leading adoption (1.75 h)
+### L1. Leading adoption (1.9 h)
 1. **Help 40 people start using AI at work.** Peer effects, managers first, the early dip, and why mandates fail → plan eight weeks, then write the first message.
 2. **Find the step that's holding your team up.** Sharing, setup, environments, review, tests: what Shopify, Figma, Stripe and Anthropic hit, and what they changed → review simulator, then find your team's stuck step.
 3. **Learn from each other's real AI work.** A half-hour meeting where one person shows a real session, mistakes included → host one, then write the invitation.
@@ -116,7 +116,7 @@
 
 ---
 
-# Engineering track (3.25 h)
+# Engineering track (3 h)
 
 ### E1. Piloting coding agents (0.75 h)
 1. **Designing a fair bake-off.** Which jobs to pair on, delegate or automate, then a fair comparison. Trust before parallelism as a pilot rule; feedback flags bias.

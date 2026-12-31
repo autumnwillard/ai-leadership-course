@@ -2,7 +2,7 @@ id: j2-tools-vendors-and-hype
 code: J2
 title: "Tools, vendors and hype"
 block: judge
-hours: 1.0
+hours: 1.1
 summary: "Decide which AI products are worth paying for, and when to change. Two lessons are ready: a sales call, where you find out if a product would work on your own cases, and a small test of your own that tells you whether to switch tools."
 artifact: "your eval set, kept and re-run"
 objectives:
