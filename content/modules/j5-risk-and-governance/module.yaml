@@ -3,7 +3,7 @@ code: J5
 title: "Risk and governance"
 block: judge
 hours: 1.0
-summary: ""
+summary: "Keep people's data safe when your team uses AI. One lesson is ready so far, about private data that ends up in the wrong tool."
 artifact: "the one-page team AI policy"
 objectives:
   - id: j5.inject
@@ -31,9 +31,28 @@ lessons:
     summary: "Modes, least privilege, MCP and skill approval."
     minutes: 10
   - slug: 03-data-and-shadow-ai
-    title: "Data, ownership and shadow AI"
-    summary: "What goes into which tool, and who owns what comes out (copyright) → the paste incident (branching)."
-    minutes: 10
+    title: "Handle private data in the wrong AI tool"
+    summary: "Somebody good on your team pasted a customer's patient list into a personal AI account. Decide what to do, then make the safe way the easy one."
+    minutes: 14
+    objectives: [j5.data]
+    goals:
+      - text: "Get the facts in the first hour, and tell the people who decide what happens next."
+        practice: "Decide what to do about Nina's file"
+      - text: "Decide whether something can go into any AI tool, only an approved one, or nowhere without asking."
+        practice: "Sort the data before you paste it"
+      - text: "Write to your team so that they know what to do, and will tell you about the next mistake."
+        practice: "Write to your team the next morning"
+    sources:
+      - fact: eu-breach-72-hours
+        for: "The EU deadline for telling a regulator"
+      - fact: openai-personal-and-business-training
+        for: "When OpenAI trains on what you type"
+      - fact: anthropic-personal-training
+        for: "When Anthropic trains on chats from personal accounts"
+      - fact: anthropic-business-training
+        for: "What Anthropic does with business accounts"
+      - fact: us-copyright-needs-a-person
+        for: "When AI output is protected by copyright in the US"
   - slug: 04-regulation
     title: "Regulation"
     summary: "EU AI Act dates, US state laws, provider vs. deployer → flag the high-risk features."

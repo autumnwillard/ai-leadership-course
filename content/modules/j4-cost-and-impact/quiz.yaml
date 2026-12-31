@@ -58,3 +58,57 @@ questions:
       - text: "How much the price of the AI model has changed since last year"
         why: "The bill already includes what you paid. A lower price doesn't tell you what you got for it."
     explain: "Add the bill to the cost of people's time, and divide by the articles you finished. Do the same for March, so that your boss has something to compare it with."
+
+  - id: j4.q.museum-guides
+    objective: j4.metrics
+    lesson: 02-metrics-that-resist-gaming
+    type: single
+    scenario: "You run the team that writes audio guides for a group of museums. Since the writers started using AI, you've reported how many guides they finish each month, and it has gone from 6 to 14. The museums' director is delighted. But the people at the front desk say that more visitors are handing the headphones back halfway through."
+    prompt: "What do you report next month?"
+    options:
+      - text: "The number of guides, along with how many each writer finished"
+        why: "You'd find out who writes the most. You still wouldn't know why visitors stop listening."
+      - text: "The number of guides, and the hours writers say that AI saved"
+        why: "Both are about how fast the guides get written. Visitors could go on giving up, and this report would still look good."
+      - text: "Nothing, until somebody finds a number that can't be gamed"
+        why: "There's no such number. Meanwhile the director goes on thinking that everything is fine."
+      - text: "How many visitors listen to the end, compared with last year"
+        correct: true
+        why: "It's what the guides are for, and last year's figure shows whether it has changed."
+    explain: "The number of guides was true, but it counted what the team made. It helps to keep it as a second number, because a team could also raise the share of visitors who finish by writing only a few very short guides."
+
+  - id: j4.q.second-number
+    objective: j4.metrics
+    lesson: 02-metrics-that-resist-gaming
+    type: single
+    scenario: "You lead a team that checks insurance claims, and AI now reads each claim first. You've agreed to report how many days a customer waits for a decision. Last quarter it was nine days. You want a second number that would warn you if people start to rush."
+    prompt: "Which one do you add?"
+    options:
+      - text: "Decisions that were changed after the customer complained"
+        correct: true
+        why: "If people rush, more decisions will be wrong and more will have to be changed. So this gets worse just when the first number looks better."
+      - text: "Claims that each person on the team finishes in a day"
+        why: "This goes up when people rush, so both of your numbers would look good while decisions got worse."
+      - text: "How often people open the AI summary before they decide"
+        why: "It tells you whether they use the tool. A person can open the summary and still rush the decision."
+      - text: "Days from the first letter to the final payment to the customer"
+        why: "It mostly measures the same wait again, so it would improve along with the first number."
+    explain: "Before you add a second number, imagine somebody in a hurry and ask what would get worse. Even this pair misses something, because a customer who was wrongly refused may never complain. Reading a few refused claims each month would help with that."
+
+  - id: j4.q.told-the-team
+    objective: j4.metrics
+    lesson: 02-metrics-that-resist-gaming
+    type: single
+    scenario: "You manage eight people who plan routes for a delivery company. For two months you've sent your boss one figure for the team: how many parcels arrive on the promised day. You also send the number of complaints. You hadn't told the team. Today somebody found the report, and now three people have asked you whether AI is going to replace them."
+    prompt: "What do you do first?"
+    options:
+      - text: "Stop sending the report, so that people can calm down"
+        why: "People would still wonder what it was for, and your boss would lose a useful pair of numbers."
+      - text: "Tell the team what the report is for, who reads it and when it ends"
+        correct: true
+        why: "They're guessing because nobody told them. Also say that you should have done it two months ago."
+      - text: "Send each person their own figures, so that nobody feels anything is hidden"
+        why: "It's meant to be open, but now people would compare themselves, and the worry about jobs would grow."
+      - text: "Tell the three people who asked that they have nothing to worry about"
+        why: "The other five would hear about it second-hand. And you may not be able to promise that."
+    explain: "The numbers were fine, because they're about customers and about the whole team. What was missing was the conversation. Only say what you know to be true about jobs, and say so if you don't know."

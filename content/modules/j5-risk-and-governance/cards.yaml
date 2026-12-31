@@ -1,0 +1,22 @@
+# J5 review cards. Format: see lib/content.ts (CardsMeta); authoring notes in README.md.
+cards:
+  # 03 · Handle private data in the wrong AI tool
+  - id: j5.c.vet-records
+    lesson: 03-data-and-shadow-ai
+    objective: j5.data
+    prompt: "You manage the front office of a group of vets. At 5 pm, a receptionist tells you they used a free AI app this morning to write 60 reminder letters. They pasted in the owners' names, addresses and unpaid bills. They ask if they should delete the chat. What do you say, and what do you do before you go home?"
+    answer: "Thank you for telling me today. Please don't delete it yet. Can you show me what you pasted, and tell me which app it was and whether anybody else has it? I'd write that down, then call whoever handles privacy for the group this evening with what we know and what we don't. They decide whether the owners have to be told. Tomorrow I'd ask why the app was easier than our own system, and fix that."
+    rubric:
+      - "Thanks them, and asks what went where without blaming them."
+      - "Keeps the chat until Privacy has said what to do with it."
+      - "Tells Privacy the same day, and leaves the decision about telling owners to them."
+
+  - id: j5.c.three-groups
+    lesson: 03-data-and-shadow-ai
+    objective: j5.data
+    prompt: "A new colleague at your cleaning company asks which of these they can put into AI: the price list from your website, next month's staff rota with first names on it, and a letter from an employee about a health problem. The company has one approved AI tool. What do you tell them, and why?"
+    answer: "The price list can go anywhere, because it's already public. The rota is everyday work, so it can go in the approved tool, and I'd take the names out if the job doesn't need them. The letter doesn't go in anywhere unless HR says yes, because it's private and it's about somebody's health. If a file has a bit of everything in it, treat it like the most private thing in there, or take that part out."
+    rubric:
+      - "Puts each one in the right group: anywhere, the approved tool, and ask first."
+      - "Gives a reason that would help with a fourth document."
+      - "Says to take out what the job doesn't need."

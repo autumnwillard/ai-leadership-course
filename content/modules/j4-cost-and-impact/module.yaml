@@ -34,9 +34,28 @@ lessons:
       - fact: orosz-ai-spend-per-dev
         for: "What 27 companies told a newsletter they spend on AI for each developer"
   - slug: 02-metrics-that-resist-gaming
-    title: "Metrics that resist gaming"
-    summary: "Outcomes vs. outputs, and the \"N PRs a month\" trap → Goodhart game."
-    minutes: 10
+    title: "Choose a number that shows if AI is helping your team"
+    summary: "Your director wants a number. Pick one, see what your team does once it's being counted, and write back with something better."
+    minutes: 13
+    objectives: [j4.metrics]
+    goals:
+      - text: "Choose a pair of numbers that only look good when customers are better off."
+        practice: "Choose what to measure"
+      - text: "Say what sensible people would do to raise a number, before you start counting it."
+        practice: "Choose what to measure"
+      - text: "Offer your boss a better number than the one they asked for, and say what it can't show."
+        practice: "Reply to your director"
+    sources:
+      - fact: metr-2025-slowdown
+        for: "People can be wrong about how much AI speeds them up"
+      - fact: metr-2026-update
+        for: "Why nobody can say yet how much faster AI makes developers now"
+      - fact: microsoft-cli-agents-prs
+        for: "More pull requests with AI, and no answer yet on quality"
+      - fact: agents-prs-vs-issues-2026
+        for: "More pull requests, but far fewer extra finished tasks"
+      - fact: anthropic-activity-overstates-productivity
+        for: "Why the amount of new code overstates what gets done"
   - slug: 03-the-misleading-dashboard
     title: "The misleading dashboard"
     summary: "An agent analyzes the usage export, you catch the denominator trick, then write a 3-sentence exec summary with a baseline."

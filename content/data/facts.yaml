@@ -400,7 +400,7 @@
   source: https://arxiv.org/html/2607.01418
   sourceTitle: '"Adoption and Impact of Command-Line AI Coding Agents" (Murphy-Hill, Butler, Savelieva; Microsoft)'
   date: "2026-07-01"
-  checked: "2026-11-05"
+  checked: "2026-12-30"
   confidence: primary
   notes: '95% CI +14.5% to +33.7%. Authors call quality "the pressing open question". The agents were Claude Code and GitHub Copilot CLI. The measure is merged pull requests per engineer.'
   tags: [j2, j4, e1]
@@ -420,7 +420,7 @@
   source: https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/
   sourceTitle: 'METR, "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity"'
   date: "2025-07-10"
-  checked: "2026-11-05"
+  checked: "2026-12-30"
   confidence: primary
   notes: 'Foundational. METR now marks these results as out of date. Always pair with metr-2026-update.'
   tags: [j2, j4]
@@ -430,9 +430,9 @@
   source: https://metr.org/blog/2026-02-24-uplift-update/
   sourceTitle: 'METR, "We are Changing our Developer Productivity Experiment Design"'
   date: "2026-02-24"
-  checked: "2026-11-05"
+  checked: "2026-12-30"
   confidence: primary
-  notes: 'Read via search summary of the METR post. METR''s May 2026 risk report described the late-2025 result as small (~4–20%) benefits, likely an underestimate.'
+  notes: 'Checked against the post itself on December 30, 2026. Developers choosing not to take part, lower pay and people running several agents at once all made the data unreliable. METR''s May 2026 risk report described the late-2025 result as small (~4–20%) benefits, likely an underestimate.'
   tags: [j2, j4]
 
 - id: dora-j-curve
@@ -872,7 +872,7 @@
   source: https://fion.ac/jellyfish.pdf
   sourceTitle: 'Chen and Stratton, job-market paper (December 2026 version)'
   date: "2026-12-16"
-  checked: "2026-12-24"
+  checked: "2026-12-30"
   confidence: primary
   notes: 'Working paper, not peer reviewed. Press coverage quotes older versions with other numbers. The measures are pull requests opened, issues resolved, and time from review submission to merge.'
   tags: [j4, e3, p1]
@@ -932,7 +932,7 @@
   source: https://www.anthropic.com/institute/scaling-agents
   sourceTitle: 'Anthropic Institute, on scaling agents'
   date: "2026-12-15"
-  checked: "2026-12-24"
+  checked: "2026-12-30"
   confidence: primary
   tags: [j4, e3, p1]
 
@@ -2390,3 +2390,57 @@
   confidence: primary
   notes: '"After enabling required status checks, all required status checks must pass before collaborators can merge changes into the protected branch." By default, people with admin permission can get around it. The page is undated.'
   tags: [e3]
+
+# ---------------------------------------------------------------------------
+# J5.3 private data in the wrong AI tool
+# ---------------------------------------------------------------------------
+
+- id: openai-personal-and-business-training
+  claim: 'OpenAI may use what people type into personal ChatGPT accounts (Free, Plus and Pro) to train its models unless they turn that off. By default, it doesn''t do that with business accounts or its API.'
+  source: https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance
+  sourceTitle: 'OpenAI Help Center, "How your data is used to improve model performance"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Product terms, so recheck before relying on them. The page is undated. It lists an exception for some API customers, whose content may be used to train safety classifiers. Rating an answer on a personal plan can share that conversation even after opting out.'
+  tags: [j5]
+
+- id: anthropic-personal-training
+  claim: 'Anthropic uses chats from personal Claude accounts to improve its models if the person allows it, or if a chat is flagged for safety review.'
+  source: https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training
+  sourceTitle: 'Anthropic Privacy Center, "Is my data used for model training?" (consumer)'
+  date: "2026-03-16"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Product terms, so recheck before relying on them. Covers Free, Pro and Max. Chats sent as feedback are also stored.'
+  tags: [j5]
+
+- id: anthropic-business-training
+  claim: 'By default, Anthropic doesn''t train its models on what goes into or comes out of its business products, such as Claude for Work and the API.'
+  source: https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training
+  sourceTitle: 'Anthropic Privacy Center, "Is my data used for model training?" (commercial)'
+  date: "2026-08-18"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Product terms, so recheck before relying on them. The exceptions are feedback or bug reports that somebody sends, and data an organization chooses to share.'
+  tags: [j5]
+
+- id: eu-breach-72-hours
+  claim: 'Under EU data protection law, a company responsible for personal data has to tell the regulator about a breach within 72 hours of becoming aware of it, unless it''s unlikely to put people at risk.'
+  source: https://www.edpb.europa.eu/sme-data-protection-guide/data-breaches_en
+  sourceTitle: 'European Data Protection Board, guide for small businesses, "Data breaches"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'GDPR Article 33. A company that handles data for somebody else has to tell that customer without undue delay. The page is undated. Whether a paste into an AI tool counts as a breach is for Privacy or Legal to decide.'
+  tags: [j5]
+
+- id: us-copyright-needs-a-person
+  claim: 'The US Copyright Office concluded that AI output can be protected by copyright only where a person has determined enough of the expression in it, and that providing prompts isn''t enough by itself.'
+  source: https://www.copyright.gov/newsnet/2025/1060.html
+  sourceTitle: 'US Copyright Office, NewsNet 1060, on Part 2 of its AI report'
+  date: "2025-01-29"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"only where a human author has determined sufficient expressive elements ... but not the mere provision of prompts." US only.'
+  tags: [j5]

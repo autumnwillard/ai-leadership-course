@@ -24,6 +24,8 @@ const PAGES = [
   "/m/p5-shipping-ai-features/quiz",
   "/m/j1-concepts-that-drive-decisions/quiz",
   "/m/e3-review-quality-and-security/quiz",
+  "/m/j4-cost-and-impact/quiz",
+  "/m/j5-risk-and-governance/quiz",
   "/m/u2-your-work-with-agents",
   "/m/j2-tools-vendors-and-hype",
   "/m/j2-tools-vendors-and-hype/quiz",

@@ -61,6 +61,8 @@ people:
   Sam: { role: Support lead, is: "support" }
   Lena: { role: Staff engineer, is: "engineer|Staff Eng" }
   Raj: { role: Engineer, is: "engineer|Eng" }
+  Wes: { role: Engineer who joined in October 2026, is: "engineer|Eng" }
+  Nina: { role: Product analyst, is: "analyst" }
   Dev: { role: Finance, is: "finance" }
 
 dates:
