@@ -29,14 +29,14 @@ questions:
     scenario: "You run the swimming lessons at a city pool. Parents often sign their child up for the wrong level, so you've rewritten the descriptions of the levels. You want to know if parents can now pick the right one. An agent has made a prototype of the sign-up page for you to show to five parents. It has the pool's logo and colors, and it looks finished. Under each level it says \"Description goes here.\""
     prompt: "What do you ask the agent to change before the parents see it?"
     options:
-      - text: "Connect it to the sign-up system, so that parents see the real classes and free places"
-        why: "That's a lot of work for a page you'll throw away, and free places don't tell you whether the descriptions are clear."
+      - text: "Connect it to the sign-up system, so parents see real classes"
+        why: "That's a lot of work for a page you'll throw away, and real classes don't tell you whether the descriptions are clear."
       - text: "Put in your new descriptions, make the rest plain, and label it a draft"
         correct: true
         why: "Parents choose a level by reading the descriptions, so those have to be the real ones. The plain page and the label stop people from thinking they can sign up."
-      - text: "Add photos of the pool and the teachers, so that it feels like the real website"
+      - text: "Add photos of the pool, so that it feels like the real website"
         why: "Parents may talk about the photos, or think that sign-up has opened. They still couldn't choose a level from \"Description goes here.\""
-      - text: "Nothing yet, since you can explain the levels to each parent as they try it"
+      - text: "Nothing yet, since you can explain the levels as they try it"
         why: "Then you'd be testing your explanation. Parents who sign up at home will only have the page."
     explain: "Work out what people need to see to answer your question, and make that part real. When you test it, give each parent a child to sign up, such as one who can float but can't swim yet, and see which level they choose."
 
@@ -50,7 +50,7 @@ questions:
         why: "It may say yes when something is missing. Booking a fridge yourself takes a minute, and you'd see what your colleague will see."
       - text: "Have the agent improve the spacing and add a picture for each item"
         why: "The page would look nicer, but you still wouldn't know if it says anything about the first Monday."
-      - text: "Book a fridge yourself, and read what the page tells you"
+      - text: "Book a fridge pickup yourself, and read what the page tells you"
         correct: true
         why: "The fridge is the case you're testing. If the page lets you book one for Thursday, your colleague can't show you whether the rule is clear."
       - text: "Leave the page alone, and let your colleague find any problems"

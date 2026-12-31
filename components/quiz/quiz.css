@@ -47,9 +47,8 @@
 .qz-stats dd { margin: 0.125rem 0 0; font-family: var(--font-wide); font-stretch: 112%; font-weight: 300; font-size: 1.75rem; line-height: 1.2; color: var(--fg); }
 .qz-intro .btn { margin-top: 1.5rem; }
 
-/* ---------- question header: counter, objective chip, progress cells ---------- */
+/* ---------- question header: counter, progress cells ---------- */
 .qz-qhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
-.qz-qhead .chip { color: var(--dim); }
 .qz-pips { display: flex; gap: 0.375rem; margin: 0.75rem 0 1rem; padding-left: 0.25rem; }
 .qz-pips i { flex: 1; max-width: 3rem; height: 0.375rem; border: 1px solid var(--edge); transform: skewX(-24deg); }
 .qz-pips i.on { background: var(--teal); border-color: var(--teal); }
@@ -184,7 +183,6 @@
 .qz-obj tbody tr { border-top: 1px solid var(--line-2); }
 .qz-obj tbody th, .qz-obj td { padding: 0.75rem 1rem 0.75rem 0; vertical-align: top; }
 .qz-obj tbody th { font-weight: 400; color: var(--ink); }
-.qz-obj .oid { display: block; margin-bottom: 0.125rem; font-family: var(--font-mono); font-size: 0.8125rem; color: var(--cyan); }
 .qz-obj td.num { white-space: nowrap; color: var(--fg); }
 .qz-obj td:last-child { padding-right: 0; }
 .qz-lv { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.625rem; color: var(--fg); }
@@ -204,6 +202,10 @@
 .qz-res.no { color: var(--red); }
 .qz-list .p { flex: 1; min-width: 0; }
 .qz-list .dim { color: var(--dim); }
+.qz-revisit { display: flex; width: fit-content; align-items: flex-start; gap: 0.5rem; margin-top: 0.25rem; padding-block: 0.25rem; color: var(--cyan); }
+.qz-revisit svg { flex: none; width: 1rem; height: 1rem; margin-top: 0.25rem; }
+.qz-revisit .t { text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 0.2em; }
+.qz-revisit:hover .t { text-decoration-color: var(--cyan); }
 
 .qz-grp-h { display: flex; align-items: center; gap: 0.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line-2); }
 .qz-grp p.blurb { margin: 0.75rem 0 0.5rem; font-size: var(--text-ui); color: var(--dim); }

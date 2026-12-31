@@ -82,9 +82,9 @@ questions:
     options:
       - text: "Ask the agent to make a costume that's 17 days late cost $20"
         why: "It may add something that only handles 17 days. A costume that's 18 days late could still cost $36."
-      - text: "Rewrite the rule about late fees in more detail, and leave the examples as they are"
+      - text: "Rewrite the late-fee rule in more detail, and leave the examples alone"
         why: "The rule already says that the fee is never more than $20, and it can't be read another way. No test would tell you if the agent missed it again."
-      - text: "Use the calculator as it is, because all six of the examples you wrote have passed"
+      - text: "Use the calculator as it is, because all six examples passed"
         why: "They only show that it's right for costumes that are up to four days late. You've just seen it get another one wrong."
       - text: "Have it fix the code to follow the rule, and add an example over 10 days late"
         correct: true

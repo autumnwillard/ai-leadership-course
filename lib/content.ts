@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
+import { lessonToRevisit } from "./quiz";
 import { lessonTime, type Time } from "./time";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
@@ -103,7 +104,10 @@ const QuizBase = {
   id: z.string().regex(/^[a-z0-9][a-z0-9.-]*$/, "use lowercase letters, digits, dots and dashes"),
   /** The module objective this question assesses. Required in a module quiz. */
   objective: z.string().optional(),
-  /** The lesson it's about, when its objective is taught in more than one. Decides who is asked it (lib/path.ts). */
+  /**
+   * Slug of the lesson it's about: where a miss sends you back to, and who is asked it (lib/path.ts).
+   * Needed only when several lessons teach the objective.
+   */
   lesson: z.string().optional(),
   /** Diagnostic only, and required there: the module ids this question helps place you in. */
   informs: z.array(z.string()).min(1).optional(),
@@ -158,11 +162,12 @@ const CardsMeta = z.object({
 
 export type ReviewCardContent = z.infer<typeof CardsMeta>["cards"][number] & { moduleId: string };
 
-export type QuizQuestion = z.infer<typeof QuizQuestion>;
+/** `revisit` is added by `getQuiz`: the lesson that teaches the question. */
+export type QuizQuestion = z.infer<typeof QuizQuestion> & { revisit?: { href: string; title: string } };
 /** A diagnostic question: like a quiz question, but `informs` replaces `objective`. */
 export type DiagnosticQuestion = QuizQuestion & { informs: string[] };
 export type Diagnostic = Omit<Quiz, "questions"> & { questions: DiagnosticQuestion[] };
-export type Quiz = z.infer<typeof QuizMeta>;
+export type Quiz = Omit<z.infer<typeof QuizMeta>, "questions"> & { questions: QuizQuestion[] };
 export type LabMeta = z.infer<typeof LabMeta>;
 export type LessonMeta = z.infer<typeof LessonMeta>;
 export type ModuleMeta = z.infer<typeof ModuleMeta>;
@@ -268,7 +273,7 @@ export async function getQuiz(moduleId: string): Promise<Quiz | undefined> {
     if (seen.has(q.id)) throw new Error(`content/${rel}: duplicate question id "${q.id}"`);
     seen.add(q.id);
   }
-  return quiz;
+  return { ...quiz, questions: quiz.questions.map((q) => ({ ...q, revisit: lessonToRevisit(q, mod) })) };
 }
 
 /** Where the U0 diagnostic lives: its questions file and the lesson that runs it. */
