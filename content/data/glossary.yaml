@@ -873,7 +873,7 @@ terms:
       It needs an owner and review like code, since it shapes every teammate's agent.
       More rules aren't better; a short, maintained file beats a long one nobody updates.
     related: [claude-md, skill, hooks, agents-md]
-    lessons: [e2-team-workflows-that-work/02-the-repo-is-the-interface, u2-your-work-with-agents/09-share-claude-md]
+    lessons: [e2-team-workflows-that-work/02-the-repo-is-the-interface, u2-your-work-with-agents/09-share-claude-md, l1-leading-adoption/03-share-a-good-setup]
 
   - id: session-review
     term: Session review
@@ -885,7 +885,7 @@ terms:
       It also normalizes talking about failures, which is where most of the learning is.
       It isn't a performance review; if people feel judged, they will only show their best sessions.
     related: [shared-team-asset, trust-ladder]
-    lessons: [l1-leading-adoption/03-show-your-session]
+    lessons: [l1-leading-adoption/03-share-a-good-setup]
 
   - id: larkspur
     term: Larkspur

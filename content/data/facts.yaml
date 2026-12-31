@@ -1003,7 +1003,7 @@
   tags: [l1, p3]
 
 - id: bitly-over-the-shoulder
-  claim: 'Bitly''s engineers held "Over the Shoulder" sessions, where volunteers showed real work with AI coding tools, including how they "refined results when things went wrong". Senior engineers who were new to the tools ran the early ones.'
+  claim: 'Bitly''s engineers held "Over the Shoulder" sessions, where volunteers showed real work with AI coding tools, "from tool setup, prompts, and rules to how they refined results when things went wrong". Senior engineers who were new to the tools ran the early ones.'
   source: https://bitly.com/blog/rolling-out-ai-coding-tools/
   sourceTitle: 'Bitly, "How We Rolled Out AI Coding Tools at Bitly: Six Months and Counting"'
   date: "2025-11-17"
@@ -1017,9 +1017,9 @@
   source: https://www.figma.com/blog/inside-a-figma-pms-ai-toolkit/
   sourceTitle: 'Figma, "Inside a Figma PM''s AI toolkit"'
   date: "2026-12-09"
-  checked: "2026-12-24"
+  checked: "2026-12-30"
   confidence: primary
-  notes: 'An interview. It gives no measured results.'
+  notes: 'An interview. It gives no measured results. Ezra Mechaber: "We had that sort of Cambrian explosion of a thousand skills and then started to whittle stuff down." and "As the models have gotten better, I''ve been trying to take stuff out that''s no longer useful." Data scientists have "essentially a fork".'
   tags: [l1, p1, p2]
 
 - id: stripe-minions
@@ -1031,6 +1031,36 @@
   confidence: primary
   notes: 'Self-reported volume, not quality. Part 2 (Feb 19, 2026) gives 1,300+.'
   tags: [u3, l1, e2, e3]
+
+- id: stripe-smaller-box
+  claim: 'Stripe has a central server of nearly 500 tools for its agents, and gives each kind of agent only the few that fit its task, because it finds that agents perform best when given a "smaller box".'
+  source: https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2
+  sourceTitle: 'Stripe, "Minions: Stripe''s one-shot, end-to-end coding agents, Part 2"'
+  date: "2026-02-19"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Self-reported, with no measurement. "Agents perform best when given a “smaller box” with a tastefully curated set of tools". It also uses "unconditional global rules very judiciously", since they would fill the context window.'
+  tags: [l1]
+
+- id: claude-code-plugins
+  claim: A Claude Code plugin is a folder of skills, agents, hooks, MCP servers or other parts that Claude Code installs and loads as one unit.
+  source: https://code.claude.com/docs/en/plugins/overview
+  sourceTitle: 'Claude Code docs, "Plugins overview"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Living documentation, no date shown. The date is the day it was checked.'
+  tags: [l1]
+
+- id: claude-code-plugin-updates
+  claim: Automatic updates are off by default for a plugin marketplace that a team hosts. Each user can turn them on, or an administrator can turn them on for everyone.
+  source: https://code.claude.com/docs/en/plugins/host-marketplace
+  sourceTitle: 'Claude Code docs, "Host and maintain a marketplace"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"Background auto-update is off for your marketplace by default". The page also covers release channels, for giving one group a version before the others. Living documentation, no date shown.'
+  tags: [l1]
 
 - id: anthropic-ci-strain
   claim: 'Anthropic reported that its CI jobs grew 25 times in six months. Three successive patches lasted 70 days, 29 days and less than one day before a redesign.'

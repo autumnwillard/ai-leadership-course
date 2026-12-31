@@ -106,7 +106,7 @@
 ### L1. Put AI to work at a larger scale (1.75 h)
 1. **Decide where AI should change how work gets done.** Look at everything a department does and choose the few places worth changing, and what to leave alone.
 2. **Find the step that's holding your team up.** Sharing, setup, environments, review, tests: what Shopify, Figma, Stripe and Anthropic hit, and what they changed → review simulator, then find your team's stuck step.
-3. **Turn one good setup into the team's.** Show a real session, keep what worked, decide where it lives and who looks after it. The written part so far is about showing a session.
+3. **Turn one good setup into the team's.** Watch one job to find what isn't in the files, then choose how it reaches six teams, who looks after it, who tries a change first and what goes in → six months of a shared setup, then answer a request to add to it.
 4. **Decide when agents should run other agents.** One splits the work, others do it, another checks it: when that beats one agent, how a mistake spreads, and what it costs.
 5. **Design an AI factory.** What goes in, which steps agents do, what checks the work, where a person decides, and when a factory isn't worth building.
 6. **Plan the stages to get there.** From people using AI on their own, to shared setups, to agents running work, and what has to be true before each stage.

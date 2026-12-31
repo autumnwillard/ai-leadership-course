@@ -27,10 +27,10 @@ const TOYS = [
   "u3-scaling-yourself/09-choose-a-connection",
   "u3-scaling-yourself/10-change-a-shared-tool",
   "l1-leading-adoption/02-where-it-gets-stuck",
-  "l1-leading-adoption/03-show-your-session",
+  "l1-leading-adoption/03-share-a-good-setup",
 ];
 // Short lessons have one check.
-const SHORT = ["l1-leading-adoption/03-show-your-session"];
+const SHORT = ["l1-leading-adoption/03-share-a-good-setup"];
 const SHOTS = process.env.SHOT_DIR;
 
 // Other specs share the test DB, so leave no progress behind.

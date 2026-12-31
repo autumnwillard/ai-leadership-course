@@ -1,60 +1,59 @@
 # L1 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
 title: "Put AI to work at a larger scale quiz"
-intro: "Three situations about helping people use AI at work. For each one, pick what you'd do and say how sure you are. You need all three right to pass, and you can retake it any time."
+intro: "Three situations about putting AI to work across several teams. For each one, pick what you'd do and say how sure you are. You need all three right to pass, and you can retake it any time."
 pass: 0.75
 questions:
-  # 01 · Help 40 people start using AI at work
-  - id: l1.q.quiet-second
+  # 03 · Turn one good setup into the team's
+  - id: l1.q.same-files
     objective: l1.share
-    lesson: 03-show-your-session
+    lesson: 03-share-a-good-setup
     type: single
-    scenario: "You run the fundraising team at a museum. Last week, your most confident colleague opened the first meeting about real AI work with a session where an agent wrote a perfect grant letter. Everybody clapped. You've asked for somebody to go next, and nobody has answered."
-    prompt: "What do you do?"
+    scenario: "You run a company that plans weddings. Femi's agent writes budgets that hold up, so you gave Femi's files to the four other planners. Their budgets still come out thousands too low. Femi says there's nothing more to it than the files, and means it."
+    prompt: "What do you do first?"
     options:
-      - text: "Ask the same colleague to show another one, since people enjoyed it"
-        why: "It would fill the slot. But the others would be even surer that this meeting is for experts."
-      - text: "Make a list, so that everybody has a turn in alphabetical order"
-        why: "You'd get your sessions. But people who feel unsafe would pick something that went perfectly, and nobody would learn much."
-      - text: "Show a session of your own next, where the agent got something wrong"
+      - text: "Sit with Femi through one real budget, and note what they type and open"
         correct: true
-        why: "People then see that an ordinary job with a mistake in it is welcome, and that nothing bad happens to whoever shows it."
-      - text: "Offer a small prize for the most impressive use of AI each month"
-        why: "A prize for impressive work tells people to hide the mistakes, and those are what the others could learn from."
-    explain: "A perfect first session sets a standard that most people don't think they can meet. The quickest way to change it is for the person with the most authority to show something that wasn't perfect."
+        why: "You'd see what Femi no longer notices, such as a price list they always attach or a word they add to the request."
+      - text: "Ask Femi to write a complete guide to how they make a budget with the agent"
+        why: "Femi would write down what they know they do. You need the part that they've already told you doesn't exist."
+      - text: "Have the four planners add 15% to every budget until the reason turns up"
+        why: "Some budgets would now be too high, and you still wouldn't know which part of them is wrong."
+      - text: "Give the planners a stronger model, since they have less practice than Femi"
+        why: "Femi gets good budgets from the model you have. A stronger one still wouldn't know what Femi adds."
+    explain: "The files are the same, so the difference is in what Femi does around them. People are often the last to notice their own habits, so watching one job tells you more than asking."
 
-  - id: l1.q.what-to-ask
+  - id: l1.q.one-page-plans
     objective: l1.share
-    lesson: 03-show-your-session
+    lesson: 03-share-a-good-setup
     type: single
-    scenario: "You manage buyers at a chain of garden centers. Ines is showing the others how an agent compared prices from six suppliers. Halfway through, Ines says, \"And here I noticed that one of the prices was for a box of twelve, so I had it start again.\" There's time for one question."
-    prompt: "What do you ask?"
+    scenario: "You run 14 language schools. Their teachers' agents all use one setup for lesson plans, and whatever you change in it reaches every school the same night. A school asks you to add a line: \"Keep every plan to one page.\" You like it, because the plans have become long."
+    prompt: "How do you add it?"
     options:
-      - text: "\"What made you look at that one price again?\""
+      - text: "Add it tonight, and take it out again if any of the schools complain"
+        why: "By the time somebody complains, 14 schools have taught from those plans. Some won't know what's missing, so they won't complain."
+      - text: "Send the line to all 14 heads, and add it once everyone has agreed"
+        why: "They'd wait for each other, and then agree, because it sounds good. Nobody would have seen a plan made with it."
+      - text: "Put it in the notes for new teachers, and leave the setup as it is"
+        why: "The agents write the plans, and they'd never read it. The plans would stay as long as they are now."
+      - text: "Let two schools use it for next week's plans, and read what comes out"
         correct: true
-        why: "The answer is something the other buyers can look for in their own comparisons."
-      - text: "\"How long would it have taken by hand?\""
-        why: "You'd hear a number that sounds good. It wouldn't help anybody find the next wrong price."
-      - text: "\"Did any wrong prices get into last month's orders?\""
-        why: "You may need to know, but ask Ines alone. In front of everybody, it turns a story they offered into an investigation."
-      - text: "\"Have you tried the other AI? I've heard it's better with prices.\""
-        why: "It might be. But the others would start to compare AIs, and Ines's way of finding the mistake would get lost."
-    explain: "The most useful moment in a session is when somebody notices that something is off. They often can't say how they did it until you ask."
+        why: "If the agent saves space by dropping the exercises, two schools find out in a week and the other 12 never see it."
+    explain: "The faster a change reaches everybody, the more it matters that somebody has used it first. A week in two schools costs little, and you'll know what a one-page plan leaves out."
 
-  - id: l1.q.make-it-stick
+  - id: l1.q.friday-evenings
     objective: l1.share
-    lesson: 03-show-your-session
+    lesson: 03-share-a-good-setup
     type: single
-    scenario: "You lead the team that writes a city's website. In today's session, a colleague showed that their agent had used last year's opening hours for the swimming pools, and that they caught it by comparing one pool with the sign on its door. Everybody writes pages with opening hours in them. Five minutes are left."
-    prompt: "What do you finish with?"
+    scenario: "Nine garden centers order their plants with a setup that Ines built. It works well. Suppliers change their price lists every few weeks, and Ines repairs the setup on Friday evenings, at home. Nobody else has ever changed it. Your budget has room for about two days of work on it each month."
+    prompt: "How do you use the two days?"
     options:
-      - text: "Send everybody the recording, so they can watch the useful parts again"
-        why: "Few people watch a recording of a meeting they were in. When they next write about a pool, it won't be in front of them."
-      - text: "Add \"compare one place's hours with its sign\" to the page checklist, with an owner"
+      - text: "Give both days to Ines, so that they don't have to do it on Fridays"
+        why: "That's fairer to Ines, and the repairs would come sooner. But when Ines is away, nine garden centers order at old prices."
+      - text: "Have Ines spend them on a manual that covers every part of the setup"
+        why: "It'd be out of date after a few price lists. And you'd only find out what it leaves out on the day you need it."
+      - text: "Give Ines one, and a colleague the other to make the next repair themselves"
         correct: true
-        why: "People will meet it at the moment they need it, and somebody will change it when it stops being right."
-      - text: "Ask everybody to be more careful with facts that an agent gives them"
-        why: "They'll agree, and it won't tell them what to check. Your colleague's trick would be forgotten by next week."
-      - text: "Write down all nine tips that came up, and put them on the team's shared drive"
-        why: "It feels thorough. But nobody can start nine habits at once, and few will open the list while they're writing a page."
-    explain: "One small thing in the right place does more than a long record of the meeting. Next time, you can ask if anybody used it, and drop it if they didn't."
-
+        why: "Ines gets time for the work, and you find out now whether somebody else can do it."
+      - text: "Have each center look after its own copy, and spend the two days teaching them"
+        why: "Every new price list would then need nine repairs, and the copies would soon give different answers."
+    explain: "It works today because one person gives up their evenings. That's easy to miss, since nothing is broken. The colleague's first repair will be slow, and it's better to do that while Ines is there to ask."
