@@ -14,11 +14,11 @@ cards:
     lesson: 03-the-vendor-call
     objective: j2.vendor
     prompt: "You work for a chain of gyms. Your boss saw a demo of an AI that answers members' emails, and wants to sign a one-year contract tomorrow. You've had one call with the seller. It would cost less than you spend now, even after the first year. But it has never been tried on your members' emails, and you don't know who can read them. What do you tell your boss?"
-    answer: "The price looks good, for next year as well. There are two things we don't know yet: how it does with our own members' emails, and who can read them. I'd like to pay for a short trial instead of signing for a year. We'd use our own emails, including angry and complicated ones, and write down what counts as a pass before we start. Legal would need to approve what happens to the emails first. It means we start a few weeks later, and I can give you the date when we'll know."
+    answer: "The price looks good, for next year as well. There are two things we don't know yet: how it does with our own members' emails, and who can read them. I'd like to pay for a short trial instead of signing for a year. We'd use our own emails, including angry and complicated ones, and write down what counts as a pass before we start. Before we send any, we'd take out members' names and get the seller to put in writing who can read them. It means we start a few weeks later, and I can give you the date when we'll know."
     rubric:
       - "Says what you know and what you don't, instead of just \"I'm not sure\"."
       - "Suggests a small trial on your own emails, with a pass mark agreed first."
-      - "Has Legal look at the data before it starts, and is honest about the delay."
+      - "Finds out who can read the emails before it starts, and is honest about the delay."
   # 04 · Decide whether to switch AI tools, using your own work
   - id: j2.c.hotel-complaint
     lesson: 04-your-personal-eval-set

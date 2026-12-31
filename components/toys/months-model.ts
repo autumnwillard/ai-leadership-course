@@ -56,12 +56,12 @@ export const LINES: Line[] = [
   {
     id: "rules",
     name: "Rules",
-    ask: "When do you talk to legal?",
-    about: "Some of your shops are in the EU, which has a law about AI.",
+    ask: "When do you look up the EU's rules on AI?",
+    about: "Some of your shops are in the EU, which has a law about AI. It says what companies have to do, and from when.",
     options: [
-      { id: "settled", text: "Now. We get their full advice, so it's settled before anyone builds", days: 3 },
-      { id: "again", text: "A short talk now, and another in December before anyone builds", days: 2 },
-      { id: "later", text: "When there's a working version to show them", days: 0 },
+      { id: "settled", text: "Now. We read all of them, so it's settled before anyone builds", days: 3 },
+      { id: "again", text: "A quick look now, and another in December before anyone builds", days: 2 },
+      { id: "later", text: "When there's a working version to compare with them", days: 0 },
     ],
   },
 ];
@@ -100,12 +100,12 @@ export const EVENTS: Happening[] = [
   {
     date: "2026-07-27",
     title: "The EU changes its AI law",
-    text: "The [changes took effect on July 27](eu-omnibus-in-force), so advice from before then may be out of date.",
+    text: "The [changes took effect on July 27](eu-omnibus-in-force), so notes from before then may be out of date.",
     hits: [
       {
         line: "rules",
-        breaks: { settled: "Your advice is from April. The plan calls it settled, so nobody asks legal to check it again." },
-        holds: { again: "You're talking to legal again in December, so they can tell you what changed.", later: "You haven't asked legal anything yet, so you have no old advice to correct." },
+        breaks: { settled: "Your notes are from April. The plan calls them settled, so nobody looks again." },
+        holds: { again: "You're looking again in December, so you'll see what changed.", later: "You haven't looked anything up yet, so you have no old notes to correct." },
       },
     ],
   },
@@ -116,8 +116,8 @@ export const EVENTS: Happening[] = [
     hits: [
       {
         line: "rules",
-        breaks: { later: "Legal won't see the assistant until it works. If they say its replies need marking, your engineers have to go back and change what they built." },
-        holds: { again: "Legal hears about the assistant before anyone builds it, so you can ask whether its replies need marking." },
+        breaks: { later: "Nobody looks up the rules until the assistant works. If its replies need marking, your engineers have to go back and change what they built." },
+        holds: { again: "You read about this before anyone builds, so you can plan for marking the replies." },
       },
     ],
   },

@@ -44,11 +44,11 @@ export const TOPICS: Record<Topic, { label: string; ways: [Line, Line, Line]; ne
     label: "Our clients' data",
     ways: [
       { ask: "Is our data safe with you?", kind: "vague", says: "Absolutely. We take security very seriously, and we have the certificates to prove it.", does: "Wren gives a thumbs-up." },
-      { ask: "How do we know you aren't selling it?", kind: "hard", says: "We aren't, and our terms say so. Your lawyers can read them.", does: "Wren's voice goes flat." },
+      { ask: "How do we know you aren't selling it?", kind: "hard", says: "We aren't, and our terms say so. You can read them.", does: "Wren's voice goes flat." },
       { ask: "Where do our clients' names go, who can see them, and how long do you keep them?", kind: "plain", says: "They go to our servers and to the company that runs the AI model. The people who check can see them. We keep books for 12 months, and we use them to improve the product unless you tell us not to.", does: "Wren counts the places off on their fingers.", gives: "data" },
     ],
     next: [
-      { ask: "Could the contract say that ours are deleted after 30 days and never used to improve the product?", kind: "plain", says: "Yes to both. Two other customers have that. Your legal team should look at the exact words with ours.", selling: "I'm sure we can work something out once you've signed.", does: "Wren makes a note.", gives: "deleted" },
+      { ask: "Could the contract say that ours are deleted after 30 days and never used to improve the product?", kind: "plain", says: "Yes to both. Two other customers have that. I'll send you the exact words.", selling: "I'm sure we can work something out once you've signed.", does: "Wren makes a note.", gives: "deleted" },
       { ask: "And you were going to tell us that when?", kind: "hard", says: "It's on page six of the terms.", does: "Wren looks down at the desk." },
     ],
   },
@@ -163,7 +163,7 @@ export const NOTES: Record<Fact, string> = {
   people: "People at Bookferry check about 4 books in 10.",
   busy: "In a busy month, some books take four days.",
   data: "They keep clients' names for 12 months, and use them to improve the product.",
-  deleted: "They'd agree to delete ours after 30 days. Legal has to check the wording.",
+  deleted: "They'd put in the contract that ours are deleted after 30 days.",
   price: "$20 a book now, at least $1,000 a month, and $35 a book when we renew.",
   held: "They could probably cap the second year at $24.",
   wrong: "The clinic would notice a mistake first. Bookferry redoes the book in two days.",
