@@ -66,9 +66,22 @@ lessons:
       folder: e2-2-first-try/reminders
       mode: acceptEdits
   - slug: 03-task-fit-at-team-scale
-    title: "Task fit at team scale"
-    summary: "Backlog sorter, and when to parallelize."
-    minutes: 15
+    title: "Plan two weeks of work for people and agents"
+    summary: "Two people, plenty of agents and more requests than time. Decide what goes first, what can run side by side, and how much to start."
+    minutes: 22
+    objectives: [e2.fit]
+    goals:
+      - text: "Put two weeks of work in order, so that nothing gets built too early and no two jobs get in each other's way."
+        practice: "Plan two weeks on a board"
+      - text: "Turn a vague request into a job that an agent could do alone."
+        practice: "Get a vague job ready"
+      - text: "Decide how much agent work to start from how many days your people have to read it."
+        practice: "Plan two weeks for another team"
+    sources:
+      - fact: github-copilot-well-scoped
+        for: "GitHub's advice on which jobs to give to its agent"
+      - fact: willison-parallel-scout
+        for: "Sending an agent ahead as a scout, to find out where a job gets hard"
   - slug: 04-practices-that-transfer
     title: "Practices that transfer"
     summary: "Trust first, then parallel; make the shortcut the correct path. Includes the Lauren Tan / Grok Bot case, with a vendor-voice caveat."

@@ -113,3 +113,57 @@ questions:
       - text: "Move everybody to the AI tool that Priit uses, with the same model and the same settings"
         why: "If the difference is something that Priit wrote down for themselves, the others would still be missing it in the new tool."
     explain: "Priit probably told their agent about the two kinds of field so long ago that they've forgotten. People are bad at listing what they know, so it's quicker to watch an agent that doesn't have it."
+
+  - id: e2.q.bakery-order
+    objective: e2.fit
+    lesson: 03-task-fit-at-team-scale
+    type: single
+    scenario: "You manage the software for a chain of bakeries. Next week, two of your engineers are free, and so are plenty of agents. Four jobs are waiting. One changes how every order is saved, in all parts of the app. Two new kinds of discount will use the new orders. The fourth corrects the allergy icons on the menu page, which has nothing to do with orders, and a list says what's right."
+    prompt: "What do you start on Monday?"
+    options:
+      - text: "The two discounts, since those are what customers will notice first"
+        why: "They'd be built on the way orders are saved today. After the change, somebody would have to build both again."
+      - text: "All four with agents, so that the engineers can read them together on Thursday"
+        why: "Three of the four change the same things at once. The engineers would spend Thursday fitting them together, and not reading them."
+      - text: "The change to orders, and nothing else until everybody has tried it out"
+        why: "It should go first. But the icons can't get in its way, so you'd be holding up an easy job for nothing."
+      - text: "The change to orders with an engineer, and the icons with an agent"
+        correct: true
+        why: "The job that others are built on is done first, with somebody who can settle it at once. The icons change something else, so they can be done in the same days."
+    explain: "Two questions sort this out: what is built on what, and what changes the same part of the app. The discounts need the new orders, so they come after. The icons need nothing and touch nothing that's moving, and the second engineer can read them."
+
+  - id: e2.q.vet-vague
+    objective: e2.fit
+    lesson: 03-task-fit-at-team-scale
+    type: single
+    scenario: "You manage four engineers at a company that makes software for animal clinics. Of your 60 clinics, 45 have asked you to “make the morning less chaotic”. You also have five small, clear requests from one or two clinics each. One engineer has two free days, and agents are available."
+    prompt: "What does the engineer do with the two days?"
+    options:
+      - text: "Spend them at two clinics from opening time, and write down what goes wrong"
+        correct: true
+        why: "It's the request that most clinics share, and nobody can build it yet. After two mornings, you'd have one or two jobs that an agent could start on."
+      - text: "Have five agents do the five small requests, and read what they make"
+        why: "You'd finish five things for a few clinics. The other 45 would wait another two weeks, with nobody any closer to knowing what they need."
+      - text: "Have three agents each build a different idea for the morning, and pick the best one"
+        why: "You'd be choosing between three guesses, and nobody on your team could say which one would help a clinic."
+      - text: "Write to all 45 clinics and ask how important a calmer morning is to them"
+        why: "They'd say that it's very important. You know that already, and you still wouldn't know what to build."
+    explain: "The small requests are ready and the big one isn't, so it's tempting to do the small ones first. Getting the big one ready is the work that only a person can do here. The five small ones can wait for the next day that somebody has free to read them."
+
+  - id: e2.q.theater-read
+    objective: e2.fit
+    lesson: 03-task-fit-at-team-scale
+    type: single
+    scenario: "You manage three engineers at a company that sells theater tickets online. You're planning two weeks, and you've counted: the three of them have 12 days for reading what agents make, and the jobs you've chosen need 11. In each of the last three plans, something broke that took somebody three or four days. Your boss asks if you can add two more agent jobs, because agents are cheap."
+    prompt: "What do you answer?"
+    options:
+      - text: "Yes, because there's a day left, and two small jobs won't take much longer than that"
+        why: "That day will probably be gone by the second week, along with a few others. The two extra jobs would push out ones that matter more."
+      - text: "No, and I'd like to take one or two out, because something will probably break again"
+        correct: true
+        why: "You need about three days for that, and you have one. It's better to choose now what doesn't get done."
+      - text: "Yes, as long as the engineers read the small jobs more quickly than the big ones"
+        why: "When people are told to read faster, they miss more. You'd find that out from somebody who can't get into the theater."
+      - text: "No, but we can add them if nothing has broken by the end of the first week"
+        why: "It's fair to add work later if there's room. But the plan is too full already, and this doesn't change that."
+    explain: "The price of an agent isn't what limits you here. Your three engineers have 12 days, and going by the last three plans, only eight or nine of those are really yours to plan with. If nothing breaks this time, you can add a job in the second week."

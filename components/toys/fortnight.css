@@ -1,0 +1,99 @@
+/* "Plan two weeks for five people" (E2.3): a board with a row for each part of the app, and two people underneath. HUD tokens only. */
+.fort-jobs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.375rem; }
+@media (min-width: 40rem) { .fort-jobs { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.fort-jobs button { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 0 0.5rem; min-height: 3.25rem; padding: 0.375rem 0.5rem; border: 1px dashed var(--flt); text-align: left; font-size: 0.875rem; line-height: 1.35; color: var(--ink); cursor: pointer; }
+.fort-jobs button:hover { background: var(--hover); }
+.fort-jobs b { grid-column: 1 / -1; }
+.fort-jobs span { color: var(--cyan); }
+.fort-jobs small { font-size: 0.8125rem; color: var(--dim); }
+.fort-jobs [data-in] { border-style: solid; border-color: var(--edge); background: var(--plate); }
+.fort-jobs [data-done] { border-color: var(--teal); }
+.fort-jobs [data-done] small { font-weight: 700; color: var(--teal); }
+.fort-jobs [aria-pressed="true"] { border-color: var(--cyan); background: var(--sel-fill); box-shadow: inset 0 0 0 1px var(--cyan); }
+@media (min-width: 40rem) { .fort-jobs button { grid-template-columns: 1fr; } }
+
+.fort-card { margin-top: 0.75rem; padding: 0.75rem; border: 1px solid var(--cyan); background: var(--void); }
+.fort-card > p { margin-top: 0.25rem; }
+.fort-card .fort-facts { font-size: 0.9375rem; color: var(--dim); }
+.fort-pick { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.625rem 1rem; margin-top: 0.625rem; }
+.fort-pick .btn { min-height: 2.75rem; }
+@media (min-width: 40rem) { .fort-card > p:not(.fort-facts) { min-height: 3rem; } }
+
+/* Rows: the name above its track on a phone, beside it on a desktop. */
+.fort-board { --lab: 0rem; position: relative; margin-top: 0.75rem; padding: 0.5rem; border: 1px solid var(--line); background: linear-gradient(var(--void), var(--plate)); }
+.fort-row { display: grid; }
+.fort-row > span { font-size: 0.8125rem; line-height: 1.4; color: var(--dim); }
+.fort-row > ul, .fort-row > div { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 20%); }
+@media (min-width: 40rem) {
+  .fort-board { --lab: 7rem; padding: 0.75rem; }
+  .fort-row { grid-template-columns: var(--lab) minmax(0, 1fr); align-items: center; }
+  .fort-row > span { font-size: 0.875rem; }
+}
+.fort-row.fort-days { margin-bottom: 0.375rem; }
+.fort-days > span { color: var(--ink); font-weight: 700; }
+.fort-days > div { gap: 2px; }
+.fort-days button { min-height: 2.75rem; border: 1px solid var(--edge); background: var(--void); font-size: 0.875rem; color: var(--ink); cursor: pointer; }
+.fort-days button:hover:not(:disabled) { background: var(--sel-fill); }
+.fort-days button[aria-pressed="true"] { background: var(--cyan); border-color: var(--cyan); font-weight: 700; color: var(--on-cyan); }
+.fort-days button:disabled { border-style: dashed; color: var(--dim); cursor: not-allowed; }
+.fort-days button span { display: none; }
+@media (min-width: 40rem) { .fort-days button span { display: inline; } }
+
+.fort-area { position: relative; }
+.fort-area .fort-row { position: relative; padding-block: 0.1875rem; border-top: 1px solid var(--line-2); }
+.fort-area ul { min-height: 2.75rem; gap: 2px 0; }
+.fort-area li { --c: var(--cyan); position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; min-width: 0; min-height: 2.75rem; margin-inline: 1px; padding: 0.125rem 0.25rem; overflow: hidden; border: 1px dashed var(--c); background: linear-gradient(90deg, color-mix(in srgb, var(--c) 26%, var(--void)) calc(var(--p) * 100%), var(--void) 0); font-size: 0.8125rem; line-height: 1.15; }
+.fort-area li .hz-i { display: none; }
+.fort-area li em { font-style: normal; font-weight: 700; color: var(--c); }
+.fort-area li:not([data-state="plan"]) { border-style: solid; }
+.fort-area li[data-picked] { box-shadow: inset 0 0 0 1px var(--c); background: var(--sel-fill); }
+.fort-area li[data-clash] { --c: var(--amber); background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--amber) 24%, var(--void)) 0 4px, var(--void) 4px 9px); }
+.fort-area li[data-state="wait"] { --c: var(--amber); }
+.fort-area li[data-state="out"] { --c: var(--teal); background-image: none; background-color: color-mix(in srgb, var(--teal) 16%, var(--void)); }
+.fort-area li[data-state="back"], .fort-area li[data-state="late"] { --c: var(--red); background-image: none; background-color: color-mix(in srgb, var(--red) 14%, var(--void)); }
+.fort-area li[data-state="back"] > span:first-of-type { text-decoration: line-through; }
+@media (min-width: 40rem) {
+  .fort-area li { grid-template-columns: 1.25rem minmax(0, 1fr); gap: 0 0.375rem; padding-inline: 0.375rem; font-size: 0.875rem; }
+  .fort-area li .hz-i { display: block; width: 1.25rem; height: 1.25rem; grid-row: 1 / span 2; align-self: center; --t: var(--c); }
+  .fort-area li em { grid-column: 2; font-size: 0.8125rem; }
+}
+@media (max-width: 39.99rem) { .fort-area .fort-row > span { position: relative; z-index: 1; justify-self: start; padding-right: 0.375rem; background: var(--void); } }
+/* The one job that touches every part casts its days over all the rows. */
+.fort-wash { position: absolute; inset-block: 0; left: calc(var(--lab) + (100% - var(--lab)) * var(--s) / 5); width: calc((100% - var(--lab)) / 5); background: color-mix(in srgb, var(--cyan) 13%, transparent); border-inline: 1px solid var(--cyan); }
+
+.fort-people { margin-top: 0.5rem; padding-top: 0.375rem; border-top: 1px solid var(--edge); }
+.fort-people .fort-row { padding-block: 0.125rem; }
+.fort-person > span { font-weight: 700; color: var(--ink); }
+.fort-person > ul { grid-template-columns: repeat(10, minmax(0, 1fr)); min-height: 2rem; border: 1px dashed var(--line); }
+.fort-person li, .fort-key li { --t: var(--violet); }
+.fort-person li { display: flex; align-items: center; justify-content: center; gap: 0.25rem; min-width: 0; height: 2rem; margin-inline: 1px; border: 1px solid var(--t); background: color-mix(in srgb, var(--t) 16%, var(--void)); font-size: 0.8125rem; line-height: 1.05; }
+.fort-person li > span:not(.sr-only) { display: none; }
+.fort-person .hz-i, .fort-key .hz-i { flex: none; width: 1.25rem; height: 1.25rem; }
+.fort-person [data-does="ask"], .fort-key [data-does="ask"] { --t: var(--azure); }
+.fort-person [data-does="read"], .fort-key [data-does="read"] { --t: var(--teal); }
+.fort-person [data-does="untangle"], .fort-key [data-does="untangle"] { --t: var(--amber); }
+.fort-person [data-does="break"], .fort-key [data-does="break"] { --t: var(--red); }
+@media (min-width: 40rem) { .fort-person li > span:not(.sr-only) { display: block; } }
+.fort-wait ul { background: none; }
+.fort-wait li { display: flex; align-items: center; justify-content: flex-end; gap: 0.25rem; min-height: 1.75rem; padding-right: 0.25rem; font-size: 0.875rem; }
+.fort-wait li > span:not(.sr-only) { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px; }
+.fort-wait i { width: 0.5rem; height: 0.5rem; border: 1px solid var(--dim); }
+.fort-wait [data-many] { color: var(--amber); }
+.fort-wait [data-many] i { border-color: var(--amber); background: var(--amber); }
+.fort-key { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: 0.5rem; font-size: 0.875rem; color: var(--dim); }
+.fort-key li { display: flex; align-items: center; gap: 0.375rem; }
+.fort-now { position: absolute; inset-block: 0; left: calc(0.5rem + var(--lab) + (100% - var(--lab) - 1rem) * var(--t)); width: 2px; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+@media (min-width: 40rem) { .fort-now { left: calc(0.75rem + var(--lab) + (100% - var(--lab) - 1.5rem) * var(--t)); } }
+
+.fort-score { flex: 1 1 10rem; color: var(--dim); }
+.fort-score b { font-family: var(--font-mono); font-size: 1.375rem; color: var(--ink); }
+.fort-score span { display: block; height: 0.5rem; border: 1px solid var(--edge); }
+.fort-score i { display: block; height: 100%; background: var(--teal); }
+
+.fort-end { --t: var(--amber); margin-top: 1rem; padding: 1rem; border: 1px solid var(--t); background: var(--void); }
+.fort-end[data-tone="teal"] { --t: var(--teal); }
+.fort-end[data-tone="red"] { --t: var(--red); }
+.toy .fort-end h4 { font-family: var(--font-display); font-size: 1.25rem; color: var(--t); }
+.fort-end ul { display: grid; gap: 0.625rem; margin-top: 0.75rem; }
+.fort-end li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.625rem; }
+.fort-end .hz-i { width: 1.5rem; height: 1.5rem; }
