@@ -62,21 +62,29 @@ lessons:
         for: "Giving each agent its own separate computer"
       - fact: anthropic-ci-strain
         for: "Testing that couldn't keep up at Anthropic"
-  - slug: 03-show-your-session
-    title: "Learn from each other's real AI work"
-    summary: "Run a half-hour meeting where one person shows a session with an agent, mistakes included, and the team leaves with one habit to keep."
-    minutes: 14
+  - slug: 03-share-a-good-setup
+    title: "Turn one good setup into the team's"
+    summary: "One person's setup makes them much better with agents. Find out what makes it work, then keep six teams on it for six months."
+    minutes: 18
     objectives: [l1.share]
     goals:
-      - text: "Host a meeting about somebody's work with an agent, so that the team learns one habit and the person is glad they shared."
-        practice: "Host the first session"
-      - text: "Choose a session that's worth showing, and decide what to leave out."
-        practice: "Choose a session, and what to leave out"
-      - text: "Write an invitation that makes it safe to show a mistake."
-        practice: "Plan the first meeting"
+      - text: "Find out what makes one person's setup work, including what they do that isn't in the files."
+        practice: "Find out what makes it work"
+      - text: "Choose how a shared setup reaches people, who looks after it and who tries a change first, so that it still works after six months."
+        practice: "Keep six teams on one setup"
+      - text: "Answer a request to add something: put it in for everybody, keep it in one team, or leave it out."
+        practice: "Decide what goes in, and what comes out"
     sources:
       - fact: bitly-over-the-shoulder
-        for: "How Bitly's engineers showed each other real work with AI"
+        for: "How Bitly's engineers showed each other everything they did"
+      - fact: claude-code-plugins
+        for: "Packing a setup together so that people install it once"
+      - fact: claude-code-plugin-updates
+        for: "Why updates have to be turned on"
+      - fact: stripe-smaller-box
+        for: "Giving each agent a few of the shared tools"
+      - fact: figma-pm-os
+        for: "Starting with too many skills, and taking some out"
   - slug: 04-agents-that-run-agents
     title: "Decide when agents should run other agents"
     summary: "One agent splits up the work, others do it, and another checks it. See when that beats a single agent, and how one mistake spreads."

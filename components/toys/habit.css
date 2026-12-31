@@ -1,0 +1,26 @@
+/* "Get Jordan the same brief" (L1.3): two briefs from the same files, side by side. HUD tokens only. */
+.habit-pair { display: grid; gap: 0.75rem; }
+@media (min-width: 40rem) { .habit-pair { grid-template-columns: 1fr 1fr; } }
+.habit-brief { min-width: 0; padding: 0.75rem 1rem; border: 1px solid var(--line); background: var(--plate); }
+.habit-brief[data-own] { border-color: var(--edge); background: var(--void); }
+.toy .habit-brief h4 { font-family: var(--font-display); font-size: 1.125rem; }
+.habit-brief > p { font-size: 0.875rem; color: var(--dim); }
+.habit-brief dl > div { margin-top: 0.625rem; padding-left: 0.75rem; border-left: 3px solid var(--edge); }
+.habit-brief dt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.75rem; font-size: 0.875rem; color: var(--dim); }
+.habit-brief dt small { font-size: 0.875rem; }
+.habit-brief dd { min-height: 3em; animation: habit-in var(--dur-reveal) var(--ease-hud); }
+@keyframes habit-in { from { opacity: 0.2; } }
+.habit-brief [data-same="true"] { border-color: var(--teal); }
+.habit-brief [data-same="true"] small { color: var(--teal); }
+.habit-brief [data-same="false"] { border-left-style: dashed; border-color: var(--amber); }
+.habit-brief [data-same="false"] small { color: var(--amber); }
+
+.habit-moves { margin-top: 1rem; }
+.habit-moves legend { font-weight: 700; }
+.habit-moves label { display: grid; align-items: center; gap: 0 1rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.habit-moves .habit-share { display: flex; align-items: center; gap: 0.625rem; min-height: 2.25rem; color: var(--cyan); }
+.habit-moves input { flex: none; width: 1.25rem; height: 1.25rem; accent-color: var(--cyan); }
+@media (min-width: 48rem) { .habit-moves label { grid-template-columns: minmax(0, 1fr) 15rem; } }
+.habit-call { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); align-items: center; gap: 0.75rem; margin-top: 1rem; padding: 0.75rem 1rem; border: 1px solid var(--t); --t: var(--amber); }
+.habit-call[data-good="true"] { --t: var(--teal); }
+.habit-call b { color: var(--t); }

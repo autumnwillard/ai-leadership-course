@@ -22,24 +22,22 @@ cards:
       - "Settles who will act on the result, or who checks it, before starting."
 
   # 01 · Help 40 people start using AI at work
-  - id: l1.c.first-session
-    lesson: 03-show-your-session
+  - id: l1.c.seven-copies
+    lesson: 03-share-a-good-setup
     objective: l1.share
-    prompt: "You manage a team of recruiters. They've all had training on AI, and hardly anybody uses it. You've asked Femi to show the others how an agent helped them compare applications. It worked in the end, but at first it had ignored everybody whose file was a photo. Femi is nervous about showing that part. How do you prepare, and how do you open the meeting?"
-    answer: "The day before, I'd go through it with Femi, take out the applicants' names and details or use a made-up copy, and agree on what we'll show. I'd tell Femi that the ignored photos are the most useful part, and promise that it won't come up in a review. I'd open the meeting with a mistake of my own that an agent made and I nearly missed. Then I'd ask Femi how they noticed that people were missing, so the others know what to look for."
+    prompt: "You run seven libraries. In January you sent each one a copy of a setup that helps an agent answer readers' emails. It's June, and every library has changed its copy. Two give the wrong opening hours, and one has added a very good way to handle lost books. You want all seven on one version again, and you want it to stay that way. What do you do?"
+    answer: "I'd put the seven copies side by side and ask of each difference who else needs it. The lost books go into the shared version for everybody. What only one library needs goes into that library's own file. Then I'd make the shared version arrive by itself, so that nobody has to fetch it, and start with one library for a week before the other six. Two people would look after it, with some time set aside, so that the next change of opening hours is made once."
     rubric:
-      - "Takes out the applicants' private details beforehand."
-      - "Opens with a mistake of their own, or makes it safe for Femi in another believable way."
-      - "Plans to ask how Femi noticed the problem."
+      - "Keeps the good change for everybody, and keeps local things local, instead of just replacing all the copies."
+      - "Makes the shared version reach the libraries without any effort from them."
+      - "Names somebody to look after it, or has one library try it first."
 
-  - id: l1.c.half-hour-gone
-    lesson: 03-show-your-session
+  - id: l1.c.long-setup
+    lesson: 03-share-a-good-setup
     objective: l1.share
-    prompt: "You run a team of tour guides who use an agent to write their scripts. For the third time, your half-hour session has turned into a debate about which AI writes best. Today, one guide did mention that they always ask the agent where each date comes from, and that it had caught two mistakes. Nobody picked up on it. What do you do before everybody leaves, and what do you change next time?"
-    answer: "I'd stop the debate and go back to what that guide said: ask how it works, and have them show us once. Then we'd write one line into the instructions for our scripts, \"say where each date comes from\", and I'd ask somebody to look after it. Next time, I'd say at the start that we'll talk about the work, and that questions about which AI is best can wait for another day. At the end I'd ask if anybody had used the new line."
+    prompt: "You look after the setup that agents use to write condition reports in five museums. In a year it has grown from 40 lines to 190, one sensible request at a time. Lately the reports sometimes leave out the frame, although there's a line about frames. A sixth museum has just asked you to add 20 lines about textiles, which only that museum has. What do you do about the request, and about the 190 lines?"
+    answer: "The 20 lines go into the sixth museum's own file, because nobody else has textiles. The other museums' agents shouldn't have to read them. Then I'd make the shared setup shorter, because the line about frames is probably getting lost among the others. For each part, I'd ask what goes wrong without it. I'd take some out, write a few reports I already know the right answer to, and put a part back only if something got worse. One museum would use the short version for a week before the rest. And I'd do it again in two or three months."
     rubric:
-      - "Goes back to the useful habit before the meeting ends."
-      - "Turns it into one written thing in a place the guides will use, with an owner."
-      - "Has a way to keep the next meeting off the subject of tools."
-
-  # 05 · Talk to people who doubt AI, fear it or overdo it
+      - "Keeps the textile lines with the one museum that needs them."
+      - "Shortens the setup, instead of adding a louder line about frames."
+      - "Checks the shorter version on real or known reports before every museum gets it."
