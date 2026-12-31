@@ -1,8 +1,63 @@
 # J5 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
 title: "Risk and governance quiz"
-intro: "Six situations about private data, AI tools and the rules a team writes for them. For each one, pick what you'd do and say how sure you are. You need all but one right to pass, and you can retake it any time."
+intro: "Nine situations about hidden instructions, private data and the rules a team writes for AI. For each one, pick what you'd do and say how sure you are. You need all but one right to pass, and you can retake it any time."
 pass: 0.8
 questions:
+  # 01 · Keep a hidden instruction from leaking your data
+  - id: j5.q.four-agents
+    objective: j5.inject
+    lesson: 01-inject-your-own-agent
+    type: single
+    scenario: "You run the office of a small construction company. Over the past year, people have set up four AI agents. None of them has ever done anything odd. This week you have time to look closely at one."
+    prompt: "Which one do you start with?"
+    options:
+      - text: "The one that reads building news on the web, and emails you a summary each morning"
+        why: "It reads what outsiders write and can send email, but it can't open anything private. A hidden instruction could spoil the summary, and that's about all."
+      - text: "The one that sorts your signed contracts into folders by customer and year"
+        why: "It can open private files. But it doesn't read messages from outsiders, and it has no way to send anything out."
+      - text: "The one that reads suppliers' emails, checks your price agreements, and answers"
+        correct: true
+        why: "It has something private, text from outsiders and a way to send things out. A note in one email could ask for another supplier's prices."
+      - text: "The one that takes start dates from your staff list, and emails new people a welcome"
+        why: "It has private data and can send email. But only your own staff write in that list, so it's hard for an outsider to get an instruction in."
+    explain: "Each of the four has at least one of the three things. Look for the one that has all of them, even if it has behaved well for a year. You could have it write the answers and send them yourself."
+
+  - id: j5.q.shared-folder
+    objective: j5.inject
+    lesson: 01-inject-your-own-agent
+    type: single
+    scenario: "You manage events for a university. An agent reads the offers that caterers send in, compares them with your private budget, and saves its notes in a folder. The caterers can open that folder, because it's where they upload their offers. A colleague says there's nothing to worry about, since the agent can't send email."
+    prompt: "What do you say?"
+    options:
+      - text: "\"Good point. Without email, it has no way to get the budget to anybody outside.\""
+        why: "The caterers can open the folder where it saves its notes. That's a way out, even though nobody calls it sending."
+      - text: "\"Let's have it save its notes somewhere that only we can open.\""
+        correct: true
+        why: "It can still read the offers and compare them with the budget. Now whatever it writes stays with you."
+      - text: "\"Let's add a line that says never to write our budget in the notes.\""
+        why: "That's sensible, and it'll usually work. But an offer with a hidden instruction could still get the budget into that folder."
+      - text: "\"Let's go back to comparing the offers by hand, so that no agent sees the budget.\""
+        why: "It's safe, but you'd lose all the time that the agent saves. Changing one folder is enough."
+    explain: "To find the ways out, ask who can see each thing the agent can write, and whether it can open web addresses. Email is only the most obvious one."
+
+  - id: j5.q.filter
+    objective: j5.inject
+    lesson: 01-inject-your-own-agent
+    type: single
+    scenario: "You're a manager at a real estate agency. Your agent reads messages from people who want to rent, can open the owners' files, and writes back by itself. A software company offers you a filter that looks for hidden instructions in each message. In its tests, the filter caught 98 out of 100."
+    prompt: "What do you decide?"
+    options:
+      - text: "Buy it, and leave the agent as it is, since 98 out of 100 is better than any person would do"
+        why: "Somebody who wants an owner's file can send as many messages as they like. Two in 100 get through, and then nothing else is in the way."
+      - text: "Don't buy it, because a filter that misses any of them is useless"
+        why: "It would stop a lot of attempts, and that's worth something. It just can't be the only thing you rely on."
+      - text: "Buy it, and check every month whether the filter's score has gone down"
+        why: "The score tells you about the tests that the company ran. It doesn't change what the agent can give away when one gets past."
+      - text: "Take away its access to the owners' files first, and then see if you still want the filter"
+        correct: true
+        why: "Most questions about renting don't need those files. Once the agent can't open them, a message that gets past the filter can't get them out."
+    explain: "The same question works for a filter, a better model or a stricter instruction: what happens when it misses one? If the answer is that a stranger gets private data, change what the agent can reach."
+
   # 03 · Handle private data in the wrong AI tool
   - id: j5.q.school-trip
     objective: j5.data
