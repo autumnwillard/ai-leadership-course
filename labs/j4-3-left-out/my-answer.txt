@@ -1,0 +1,5 @@
+Type a number after each colon and save the file. Then run: node check.mjs
+
+How many people used it in September:
+Out of how many:
+How many percent more requests people finish with it:

@@ -40,3 +40,23 @@ cards:
       - "Sees that the goal caused the behavior, and doesn't blame the team."
       - "Puts off the decision, because the figure can't support it."
       - "Picks something customers notice, with a value from before June and a second number."
+
+  # 03 · Find what a good-looking chart leaves out
+  - id: j4.c.swimming-pool
+    lesson: 03-the-misleading-dashboard
+    objective: j4.metrics
+    prompt: "You manage three swimming pools. In November, an AI started to set the heating. A chart from the company that sells it shows that the heating bill fell 35% between January and June. You're deciding whether to pay for it for another year. Every number on the chart is right. What do you ask, and which chart would you like to see instead?"
+    answer: "It's colder in January than in June, so the bill would have fallen anyway. I'd ask what we paid in each month last year, before we had the AI, and whether anything else changed, such as the opening hours or the price of gas. The chart I'd like shows how much gas each pool used from November to June, next to the same months a year earlier. If one of the pools didn't have the AI, I'd put that beside the others. Then I'd compare what we saved with what the AI costs."
+    rubric:
+      - "Sees that the chart starts in winter and ends in summer, so the bill would fall anyway."
+      - "Asks for the same months a year earlier, or a pool without the AI."
+      - "Ties it to the decision, such as what was saved next to what the AI costs."
+  - id: j4.c.hollow-average
+    lesson: 03-the-misleading-dashboard
+    objective: j4.metrics
+    prompt: "You work for a charity with 200 volunteers. A colleague proudly tells you that volunteers with the AI phone app do four visits a month, and the others do two. They want to buy the app for everybody. You've learned that 30 volunteers have it, that they asked for it, and that they did nearly four visits a month before. What do you tell your colleague, in two or three sentences?"
+    answer: "Your numbers are right, and the volunteers with the app really do twice as many visits. But they were doing nearly four a month before they had it, so the app doesn't seem to be the reason, and we don't know what it would do for somebody who didn't ask for it. Before we buy 170 more, let's lend it to a few of the others, chosen by drawing names, and see if their visits go up."
+    rubric:
+      - "Agrees that the numbers are right."
+      - "Explains that these volunteers did more visits before they had the app."
+      - "Says what isn't known, and suggests a small step before buying it for everybody."

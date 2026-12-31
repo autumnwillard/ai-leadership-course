@@ -1,0 +1,89 @@
+/* "Pull the frame back" (J4.3): three charts, each with a bright frame around the part you're shown. HUD tokens only. */
+.frame-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.375rem; }
+.frame-tabs button { min-height: 2.75rem; padding: 0.375rem 0.625rem; border: 1px solid var(--edge); text-align: left; line-height: 1.25; color: var(--ink); cursor: pointer; }
+.frame-tabs button:hover { background: var(--sel-fill); }
+.frame-tabs button[aria-pressed="true"] { border-color: var(--cyan); background: var(--sel-fill); box-shadow: inset 0 -3px 0 var(--cyan); }
+.frame-tabs small { display: block; font-size: 0.875rem; color: var(--dim); }
+.frame-tabs [data-state="fair"] small { color: var(--teal); }
+.frame-tabs [data-state="bad"] small { color: var(--amber); }
+
+.toy .frame-ask { margin: 1rem 0 0.625rem; font-family: var(--font-display); font-size: 1.125rem; line-height: 1.3; scroll-margin: 7rem 0 24rem; }
+.frame-ask:focus, .frame-end h4:focus { outline: none; }
+.frame-ask small { display: block; font-family: var(--font-sans); font-weight: 400; font-size: 0.875rem; color: var(--dim); }
+
+.frame-card { padding: 0.875rem 1rem 0.75rem; border: 1px solid var(--line); background: var(--void); }
+.frame-head { min-height: 5.75rem; padding-bottom: 0.625rem; }
+@media (min-width: 40rem) { .frame-head { min-height: 4rem; } }
+.frame-head b { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.2; color: var(--fg); }
+.frame-head p + p { margin-top: 0.125rem; color: var(--dim); }
+
+.frame-plot { position: relative; }
+.frame-edge { position: absolute; inset-block: 0; border: 2px solid var(--cyan); box-shadow: 0 0 16px -3px var(--cyan), inset 0 0 22px -10px var(--cyan); pointer-events: none; transition: left 700ms var(--ease-hud-inout), right 700ms var(--ease-hud-inout); }
+.frame-edge.is-other { border-color: var(--amber); box-shadow: 0 0 14px -4px var(--amber); }
+.frame-hide { position: absolute; inset-block: 0; display: grid; place-items: center; background: repeating-linear-gradient(135deg, var(--line-2) 0 2px, transparent 2px 9px), var(--void); transition: left 700ms var(--ease-hud-inout), right 700ms var(--ease-hud-inout); }
+.frame-hide em { padding: 0.125rem 0.5rem; background: var(--void); font-style: normal; font-size: 0.875rem; text-align: center; color: var(--dim); }
+.frame-under { position: absolute; top: 100%; left: 0; right: 0; display: flex; padding-top: 0.5rem; font-size: 0.875rem; line-height: 1.25; }
+.frame-under span { flex: 0 0 auto; padding-right: 0.5rem; }
+.frame-under b { display: block; font-size: 1rem; }
+.frame-under [data-off] { visibility: hidden; }
+
+.is-crowd { height: 11rem; margin-bottom: 4rem; }
+.frame-dots { display: grid; grid-auto-flow: column; grid-template-rows: repeat(10, 1fr); grid-template-columns: repeat(20, 1fr); height: 100%; padding: 0.375rem 0; }
+.frame-dots i, .frame-key i { width: 0.625rem; height: 0.625rem; place-self: center; border: 1.5px solid var(--dim); border-radius: 50%; }
+.frame-dots i { transition: background-color 400ms; }
+.frame-dots [data-on], .frame-key .is-on { border-color: var(--teal); background: var(--teal); }
+
+.is-line { height: 12rem; margin-bottom: 0.25rem; }
+.is-line svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.is-line polyline { fill: none; stroke: var(--teal); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.is-line path { fill: none; stroke: var(--amber); stroke-width: 1.5; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
+.frame-spring { position: absolute; inset-block: 0; background: var(--hover); }
+.frame-word { position: absolute; transform: translateX(-50%); font-size: 0.875rem; color: var(--dim); }
+.frame-mark { position: absolute; width: 0; height: 0; }
+.frame-mark::before { content: ""; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--m); }
+.frame-mark b { position: absolute; bottom: 0.5rem; left: 0; transform: translateX(-50%); padding: 0 0.1875rem; background: var(--void); font-size: 1rem; line-height: 1.2; color: var(--m); }
+.is-was { --m: var(--amber); }
+.is-now { --m: var(--teal); }
+.is-now.frame-mark b { left: 0.125rem; transform: translateX(-100%); }
+.is-edge.frame-mark b { left: 0; transform: none; }
+.frame-came { position: absolute; bottom: 0; height: 1.625rem; padding-left: 0.25rem; border-left: 2px solid var(--violet); font-size: 0.875rem; color: var(--violet); }
+
+.is-bars { height: 11rem; margin-bottom: 4rem; }
+.frame-people { display: flex; align-items: end; height: 100%; }
+.frame-people i { position: relative; flex: 1 1 0; height: 100%; }
+.frame-people b, .frame-people u { position: absolute; bottom: 0; left: 18%; right: 18%; }
+.frame-people b { background: var(--teal); }
+.frame-people i:nth-child(n + 13) b { background: var(--azure); }
+.frame-people i:nth-child(n + 21) b, .frame-people [data-other] b { background: var(--flt); }
+.frame-people u { left: 0; right: 0; border-top: 2px dashed var(--amber); }
+.frame-avg { --m: var(--cyan); position: absolute; border-top: 2px solid var(--m); transition: bottom 700ms var(--ease-hud-inout), width 700ms var(--ease-hud-inout), left 700ms var(--ease-hud-inout); }
+.frame-avg.is-was { --m: var(--amber); }
+.frame-avg b { position: absolute; right: 0.25rem; bottom: 0.125rem; padding: 0 0.1875rem; background: var(--void); line-height: 1.2; color: var(--m); }
+.frame-avg.is-was b { bottom: auto; top: 0.125rem; }
+
+.frame-key { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: 0.5rem; font-size: 0.875rem; color: var(--dim); }
+.frame-key span { display: inline-flex; align-items: center; gap: 0.375rem; }
+.frame-ctl { display: grid; gap: 0.875rem; margin-top: 1rem; }
+.frame-ctl .seg span { min-height: 2.75rem; }
+.frame-ctl label span { font-weight: 400; color: var(--cyan); }
+.frame-ctl .seg label span { color: var(--fg); }
+.frame-ctl .seg input:checked + span { font-weight: 700; color: var(--on-cyan); }
+@media (max-width: 39.99rem) {
+  .frame-ctl .seg { display: grid; width: 100%; }
+  .frame-ctl .seg label:not(:last-child) span { border-right: 0; border-bottom: 1px solid var(--edge); }
+}
+
+.frame-tabs ~ .toy-rungs label { align-content: start; }
+.frame-end { --t: var(--teal); margin-top: 1rem; padding: 1rem; border: 1px solid var(--t); background: var(--void); }
+.frame-end[data-tone="amber"] { --t: var(--amber); }
+.frame-end[data-tone="red"] { --t: var(--red); }
+.toy .frame-end h4 { margin-bottom: 0.375rem; font-family: var(--font-display); font-size: 1.25rem; color: var(--t); scroll-margin: 7rem 0 14rem; }
+.frame-end p + p { margin-top: 0.5rem; }
+.frame-found { display: grid; gap: 0.375rem; margin-bottom: 1rem; padding-left: 0.875rem; border-left: 3px solid var(--teal); }
+.frame-found span { display: block; font-size: 0.9375rem; color: var(--dim); }
+.frame-seats { margin: 0.5rem 0 0.875rem; }
+.frame-seats > div { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 0.25rem; margin-bottom: 0.375rem; }
+@media (min-width: 48rem) { .frame-seats > div { grid-template-columns: repeat(30, minmax(0, 1fr)); } }
+.frame-seats i { justify-self: center; width: 0.75rem; height: 0.75rem; border: 1px dotted var(--flt); border-radius: 2px; }
+.frame-seats [data-paid] { border: 1.5px solid var(--amber); }
+.frame-seats [data-on] { border-color: var(--teal); background: var(--teal); }
