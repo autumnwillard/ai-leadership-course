@@ -109,7 +109,7 @@
 # Shared: Lead (1.75 h)
 
 ### L1. Leading adoption (1.75 h)
-1. **Adoption is social, and the rollout shape.** Peer effects, why mandates fail, pilot → champions → visible wins → norms.
+1. **Help 40 people start using AI at work.** Peer effects, managers first, the early dip, and why mandates fail → plan eight weeks, then write the first message.
 2. **Find the step that's holding your team up.** Sharing, setup, environments, review, tests: what Shopify, Figma, Stripe and Anthropic hit, and what they changed → review simulator, then find your team's stuck step.
 3. **Show your session.** Upskilling by reviewing real agent sessions together, not with slide decks.
 4. 🧪 [T] **Ship the shared asset.** Turn one person's good setup into the team's: what to share, how people join, who prunes it. Includes Figma's PM OS.

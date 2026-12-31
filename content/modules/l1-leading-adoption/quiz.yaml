@@ -1,0 +1,59 @@
+# L1 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
+title: "Leading adoption quiz"
+intro: "Situations about helping people use AI at work. For each one, pick what you'd do and say how sure you are. You need 75% to pass, and you can retake it any time."
+pass: 0.75
+questions:
+  # 01 · Help 40 people start using AI at work
+  - id: l1.q.first-helper
+    objective: l1.rollout
+    lesson: 01-adoption-is-social-and-the-rollout-shape
+    type: single
+    scenario: "You lead the office staff at a hospital, 30 people in four teams. You have one afternoon a week to help people use AI. The IT team is keen and already uses it, but the other teams rarely speak to them. The bookings team works with everybody all day. Most people there are unsure about AI, but Rosa has asked you twice for help with a weekly report."
+    prompt: "Where do you spend your first afternoon?"
+    options:
+      - text: "With the IT team, because they'll learn fastest and give you an early success"
+        why: "They'd do well, but they already are. The other three teams wouldn't see it, so it wouldn't help them start."
+      - text: "With all four teams together, so that nobody feels left out"
+        why: "One afternoon for 30 people means a talk with general examples. Nobody would get help with their own work."
+      - text: "With whoever is most against it, because the others will follow if they change their mind"
+        why: "You'd spend the afternoon arguing with somebody who didn't ask. Rosa did ask, and has a job to try it on."
+      - text: "With Rosa, on the report that has to be done this week anyway"
+        correct: true
+        why: "Rosa is willing and has real work to try it on, and the other teams will see how it went."
+    explain: "Look for two things at once: somebody who wants help, and a place where others will see what they do. The keenest team only has the first. After the report, ask Rosa to show the bookings team, including what the AI got wrong."
+
+  - id: l1.q.usage-target
+    objective: l1.rollout
+    lesson: 01-adoption-is-social-and-the-rollout-shape
+    type: single
+    scenario: "You manage a claims team at an insurance company. In March, the company told everybody to use AI at least three times a week. Now 95% of your team does. When you sit with a few of them, you find out that most ask it something small on Fridays. One person uses it for medical claims, though they don't trust the answers, because they needed a third use."
+    prompt: "What do you do first?"
+    options:
+      - text: "Tell your boss about the medical claims, and ask to drop the target for your team"
+        correct: true
+        why: "The target has pushed somebody into a risky use. Until it's gone, people have a reason to do that again."
+      - text: "Raise the target to five times, so that people get past the small questions"
+        why: "People would ask two more small questions. The person with the medical claims would be under even more pressure."
+      - text: "Leave it alone, because 95% shows that most people have got into the habit"
+        why: "The habit is asking something on a Friday. The number can't tell you whether it helps with claims."
+      - text: "Run a training session on how to write better questions for it"
+        why: "It might help a little. But people don't lack skill here. They're using it to be counted."
+    explain: "The number is high because people were told to make it high. Look into the medical claims right away, too. Then start again with one or two people who have a job that AI could help with, and let the others say which jobs it shouldn't touch."
+
+  - id: l1.q.good-no
+    objective: l1.rollout
+    lesson: 01-adoption-is-social-and-the-rollout-shape
+    type: single
+    scenario: "You manage 12 people at a company that looks after elevators. Most have started using AI for reports. Tomas, who signs off safety inspections, says that they won't use it: \"If I sign it, I have to have seen it myself.\" A colleague says that Tomas is holding the team back, and that you should set an example by insisting."
+    prompt: "What do you do?"
+    options:
+      - text: "Let Tomas off quietly, and don't mention it to the others"
+        why: "Tomas is fine, but nobody else learns why. The next person who signs inspections might use AI for them."
+      - text: "Write down that inspections are done without AI, and why, and tell the whole team"
+        correct: true
+        why: "Tomas has told you where AI doesn't belong. Now everybody knows, including whoever covers for them."
+      - text: "Ask Tomas to try it on two or three inspections before they make up their mind"
+        why: "Their reason isn't about how well it works. They're the person who answers for each elevator being safe."
+      - text: "Insist, because if one person gets an exception, other people will ask for one as well"
+        why: "If others have reasons as good as this one, you want to hear them. Insisting teaches people to keep quiet."
+    explain: "Someone who won't use AI may know something about the work that you don't. Ask why before you decide what to do. Tomas could still use it for other things, such as planning which elevators to visit, if they want to."

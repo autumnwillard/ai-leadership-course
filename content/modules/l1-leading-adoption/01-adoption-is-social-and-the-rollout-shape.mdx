@@ -1,0 +1,132 @@
+import { RolloutToy } from "@/components/toys/rollout-toy";
+import { TheDip } from "@/components/visuals/rollout";
+
+<Step>
+
+## Plan eight weeks with 40 people
+
+In this lesson you'll plan how a group of people starts using AI at work: who to help first, what to ask their managers to do, and what to leave alone.
+
+Let's start with an example. You're an engineering manager at Fernway, a made-up company that delivers groceries to small shops. In January, Fernway bought AI tools for the 40 people in its main office. It's now April. Six people use them every day, ten tried them once, and the other 24 haven't started.
+
+Your director has to explain the bill, and has asked you to lead this. The goal they gave you is "everybody using AI by June".
+
+You could get everybody to open it by Friday, just by telling them to. But the company bought it so that orders, replies and invoices would go better, and that needs people who use it on their real work and notice when it's wrong. A few jobs shouldn't have AI in them at all. So you've agreed with your director to look at both: the number on the usage page, and what people really do with it.
+
+<RolloutToy />
+
+</Step>
+
+<Step>
+
+## People start when somebody near them does
+
+Engineering looked like the best place to start, because the keenest people were there. But they only sit with Product, so most of the office never saw what they did. Support started with one daily user, and three other teams go to them for help. When somebody there showed how they answered a late delivery, Dispatch and Finance saw it too.
+
+Real companies seem to work like this as well. Microsoft [studied its own engineers](https://arxiv.org/html/2607.01418) as they got a new AI coding tool. Two things went with trying it:
+
+- **People around them used it.** Each engineer was compared with the wider group who share their manager's manager. If more than a quarter of that group had used the tool, the engineer's odds of trying it were 216% higher than if nobody had.
+- **Their own manager used it.** That went with 82% higher odds of trying it, and 22% higher odds of sticking with it.
+
+This is one company, and one kind of tool. The authors say that they can't tell whether people copied each other, or whether similar people just work together. So it's a good reason to start this way, and it isn't proof that it will work for you.
+
+It does suggest what to do first. **Find people who are willing,** in a team that others go to for help. Sit with them while they do a job that's already on their list, and then have them show it, including the part that went wrong. And **ask the managers to go first**, with a job of their own. If they only tell their team to use it, people learn that it matters to somebody above them. If they show what it got wrong on their own budget, people learn how to use it.
+
+</Step>
+
+<Step>
+
+## Leave time for a slower first month
+
+In the toy, people slipped back if you didn't move a deadline. DORA, a research group at Google, tells companies to [expect a temporary dip](https://services.google.com/fh/files/misc/dora-roi-of-ai-assisted-software-development-2026.pdf) when they start using AI to write software. (Google sells AI tools too.) The reasons it gives fit other kinds of work as well.
+
+<TheDip />
+
+So tell your director about the dip before it happens, and agree on something that can wait. If the first they hear of it is a late release, it will look as if AI has failed.
+
+<Check
+  id="l1-1.check-dip"
+  objective="l1.rollout"
+  question="You run a customer support group. Four weeks ago, two of your five teams started using AI for replies. They're now answering slightly fewer customers a day than before, though they've stopped sending two kinds of wrong answer. Your director says: “It's slower. Either we stop, or everybody starts on Monday so that it pays off.” What do you suggest?"
+  options={[
+    "Keep the two teams going, and agree today on what should be better in a month",
+    "Start all five teams on Monday, because they can learn from each other as they go along",
+    "Stop for now, and try again when the tools have improved",
+    "Ask the two teams to use it for every reply, so they get through the slow part",
+  ]}
+  answer={0}
+  why={{
+    1: "Then all five teams slow down at once, and you don't yet have anybody who can show the others a good way to work.",
+    2: "Four weeks in, it's normal to be slower. If you stop now, you've paid for the hard part and learned very little.",
+    3: "They'd use it on replies where it doesn't help. You'd lose what they're learning about when to leave it alone.",
+  }}
+  explain="A slower first month is what you'd expect, and fewer wrong answers is a good sign. But a dip can also be the start of something that isn't working. That's why you agree now on what should be better, and by when. If it isn't, stopping is a fair decision."
+/>
+
+</Step>
+
+<Step>
+
+## Let people say no, and keep what works
+
+In the toy, the person in Support who answers questions about allergies had a good reason not to use AI: a wrong answer could make somebody very ill. If you treat a no like that as resistance, you lose the best advice you'll get about where AI shouldn't go. So ask people why, write down the jobs that are off limits, and tell everybody. Someone who's worried, or just doesn't like it, needs a longer talk, which is what the lesson on hard conversations is for.
+
+This is also what goes wrong when you require it or publish a leaderboard. The number goes up right away, which is why they're tempting. But people start using it to be counted. The ones who should say no use it anyway, and nobody tells you when it doesn't help. A training day does less harm. It just doesn't last unless somebody is there the week after, when people are stuck on their own work.
+
+What makes it last is a habit that doesn't need you. Ten minutes in a meeting you already have is enough to start with. Then change the work itself: if AI drafts the morning summary, decide who checks it and drop the old one. In [Wharton's 2026 survey](https://knowledge.wharton.upenn.edu/special-report/2026-ai-adoption-report/), 67% of leaders whose departments had finished changing how they work around AI said it was paying off strongly. Among the rest, it was 19%. Those are leaders judging their own departments, and well-run ones may do better at both.
+
+So what do you tell your director in June? You can't say "everybody". You can say how many people use it for real work, what's better because of it, and which jobs you've kept it out of. Choosing those measures well is a lesson of its own, on metrics.
+
+</Step>
+
+<Step>
+
+## Write the first message to all 40 people
+
+It's Monday, and nothing has started yet. People have heard that the tools were expensive, and a few wonder if this is about cutting jobs. Your director has agreed that nobody has to use it, and that one release can move.
+
+<WriteThenCompare
+  prompt="Write your first message to the 40 people at Fernway. When you've finished, read it twice: once as somebody who's keen, and once as somebody who has a good reason to say no."
+  rows={8}
+  checklist={[
+    "Says why you're doing this, in terms of their work.",
+    "Asks for a few willing people, with a job they already have.",
+    "Says what the managers will do themselves.",
+    "Says that it may be slower at first, and what's been moved to make room.",
+    "Makes it safe to say no, and says who to tell.",
+  ]}
+>
+
+Yours can be shorter. The parts people most often leave out are the slower start and the permission to say no.
+
+> Hi all. We've had AI tools since January, and most of us haven't found a good use for them yet. I'd like to change that a little at a time, starting with work that annoys us.
+>
+> **I'm looking for four people** with a dull job on their list this week. I'll sit with you for an hour while you try it. If it helps, I'll ask you to show your team, and the ones near you, how it went, including what it got wrong.
+>
+> Your managers are going first. By Friday, each of them will have tried it on one of their own jobs, and they'll tell you what happened.
+>
+> Expect it to be slower to begin with. We've moved the May release by two weeks to make room.
+>
+> **You don't have to use it.** Some jobs here shouldn't have AI in them, and you know yours better than I do. If you think yours is one, tell me why, because I'm writing down where we won't use it. We can see how many of us open the tools, but nobody will be asked about their own use.
+>
+> I know some of you wonder whether this is about cutting jobs. I haven't been told of any plan like that. If I hear of one, I won't pretend that I haven't.
+
+The last part is only worth writing if it's true. If you don't know, ask your director before you send it, and say what you were told.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- Start with **willing people doing real work**, in a team that others go to for help. Then let others see it.
+- **Managers go first,** with a job of their own.
+- **Expect it to be slower at first.** Say so early, and move something to make room.
+- **Some people should say no.** Their reasons show you where AI doesn't belong.
+- A rule or a leaderboard gets people to open it. **A weekly habit** gets them to keep using what works.
+</Callout>
+
+**Try it this week:** draw your own office like the one in the toy. Put a dot for each person who uses AI for real work, and a line between teams that ask each other for help. Then pick one person to sit with for an hour. Look for somebody willing whom others go to.
+
+</Step>
