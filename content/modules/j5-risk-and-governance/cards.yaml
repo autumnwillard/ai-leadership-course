@@ -21,6 +21,27 @@ cards:
       - "Asks what the agent could give away if it missed one."
       - "Suggests a limit on what it can open or send, and not only a better instruction."
 
+  # 02 · Say yes to an agent, with the right limits
+  - id: j5.c.course-dates
+    lesson: 02-permissions-and-sandboxing-you-should-demand
+    objective: j5.access
+    prompt: "You manage an evening school. Tariq, who runs the timetable, wants an agent to move classes when a teacher is ill and to text the students. It would use Tariq's login, which can also change grades. \"It'll only ever touch the timetable,\" Tariq says. \"I've written that in its instructions.\" What do you ask, and what do you agree to?"
+    answer: "I'd ask what else that login can do, what happens if the agent moves the wrong class, and how I'd stop it if Tariq were away. Then I'd say yes, with a few limits. It gets its own login that can only change the timetable, so it can't touch grades whatever its instructions say. It writes the texts, and Tariq or I send them, because we can't take back a message that sends 30 people home. The school system keeps a list of its changes, and two of us know how to turn it off. After a month, we'll see if it can send the texts itself."
+    rubric:
+      - "Notices that an instruction doesn't stop it from changing grades, and asks for a login that does."
+      - "Keeps a person on the texts, and doesn't ask for approval on everything."
+      - "Says yes, with a way to stop it and a time to look at it again."
+
+  - id: j5.c.which-limit
+    lesson: 02-permissions-and-sandboxing-you-should-demand
+    objective: j5.access
+    prompt: "A colleague is setting up an agent that tidies old files on your charity's computers. They say it's safe for three reasons: it has a rule against deleting anything in the donors' folder, it asks before each deletion, and it runs in a sandbox. What does each of those protect you from, and what would you ask about each one?"
+    answer: "The rule holds every time, but only for that folder. I'd ask which other files we'd miss, and add those. Asking first depends on somebody reading each question. I'd ask how many there are in a day, and if it's more than a few, I'd have it move files to an archive and let it do that without asking. The sandbox keeps it away from whatever isn't inside. So I'd ask what is inside, whether it can reach the internet, and whether everything the agent does runs in there or only some of it."
+    rubric:
+      - "Rule: holds every time, but only for what's listed."
+      - "Approval: depends on a person's attention, so ask how many there are."
+      - "Sandbox: ask what's inside it, and what still runs outside."
+
   # 03 · Handle private data in the wrong AI tool
   - id: j5.c.vet-records
     lesson: 03-data-and-shadow-ai

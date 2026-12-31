@@ -1385,7 +1385,7 @@
   claim: Anthropic advises using skills only from sources you trust, because a malicious skill can direct Claude to use tools or run code in ways that don't match its stated purpose. For any other skill, it says to review every bundled file first, including scripts.
   source: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview
   sourceTitle: Claude docs, "Agent Skills"
-  checked: "2026-12-27"
+  checked: "2026-12-30"
   confidence: primary
   notes: '"Review all files bundled in the Skill: SKILL.md, scripts, images, and other resources." Living documentation, no date shown.'
   tags:
@@ -2142,7 +2142,7 @@
   source: https://code.claude.com/docs/en/security
   sourceTitle: 'Claude Code docs, "Security"'
   date: "2026-12-28"
-  checked: "2026-12-28"
+  checked: "2026-12-30"
   confidence: primary
   notes: 'See MCP security.'
   tags: [u3]
@@ -2483,4 +2483,34 @@
   checked: "2026-12-30"
   confidence: primary
   notes: '"A 1% attack success rate—while a significant improvement—still represents meaningful risk. No browser agent is immune to prompt injection". Self-reported, for one model and browser use only. Newer models have replaced it.'
+  tags: [j5]
+
+- id: permission-rules-enforced-by-app
+  claim: 'Permission rules in Claude Code are enforced by Claude Code, not by the model. Instructions in a prompt or in CLAUDE.md shape what Claude tries to do, but they don''t change the rules.'
+  source: https://code.claude.com/docs/en/permissions
+  sourceTitle: 'Claude Code docs, "Configure permissions"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"Permission rules are enforced by Claude Code, not by the model."'
+  tags: [j5]
+
+- id: sandbox-whole-app
+  claim: 'Claude Code''s built-in sandbox only limits shell commands. To close off its file tools, MCP servers and hooks as well, you run the whole app in the sandbox runtime, a container or a virtual machine. With any approach, a session that can reach the network can leak data that Claude can read.'
+  source: https://code.claude.com/docs/en/sandbox-environments
+  sourceTitle: 'Claude Code docs, "Sandbox environments"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"With any approach, a session that can reach the network can leak data Claude can read." Living documentation, no date shown.'
+  tags: [j5]
+
+- id: managed-mcp-approved-list
+  claim: 'An organization can publish a list of approved MCP servers for Claude Code. People add the ones they want, and anything else is blocked.'
+  source: https://code.claude.com/docs/en/managed-mcp
+  sourceTitle: 'Claude Code docs, "Managed MCP configuration"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'The "Approved catalog" pattern: allowedMcpServers with allowManagedMcpServersOnly. In the desktop app, the allowlist doesn''t filter claude.ai connectors.'
   tags: [j5]
