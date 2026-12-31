@@ -109,7 +109,26 @@ lessons:
   - slug: 05-design-an-ai-factory
     title: "Design an AI factory"
     summary: "Build a system where agents take work from start to finish. Choose what goes in, what checks it, and where a person decides."
-    minutes: 15
+    minutes: 20
+    objectives: [l1.factory]
+    goals:
+      - text: "Design a line of agents on a limited budget, and choose which work a person has to look at."
+        practice: "Build a line that agents run"
+      - text: "Choose what to look at each week, so that you notice when the agents' work gets worse."
+        practice: "Notice when the work gets worse"
+      - text: "Tell which work isn't worth building a line for."
+        practice: "Know when not to build one"
+    sources:
+      - fact: osmani-software-factories
+        for: "What a software factory is, and how far to let it run by itself"
+      - fact: strongdm-software-factory
+        for: "A team where nobody reads the code, and how agents got past its tests"
+      - fact: horthy-software-factories-fail
+        for: "A company that tried the same thing and rewrote its code"
+      - fact: humanlayer-joins-factory
+        for: "What that company's founders do now"
+      - fact: posthog-software-factories
+        for: "How much of the agents' work PostHog still looks at"
   - slug: 06-plan-the-stages
     title: "Plan the stages to get there"
     summary: "Go from people using AI on their own to agents running work, and decide what has to be true before each stage."

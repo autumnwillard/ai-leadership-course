@@ -68,3 +68,24 @@ cards:
       - "Keeps the menu with one agent, because each choice affects the others."
 
   # 05 · Talk to people who doubt AI, fear it or overdo it
+
+  # 05 · Design an AI factory
+  - id: l1.c.factory-recipes
+    lesson: 05-design-an-ai-factory
+    objective: l1.factory
+    prompt: "You run a recipe website. Every week, readers send about 200 corrections: spelling, a missing step, a wrong oven temperature, or an allergy warning that isn't there. You'd like agents to make the changes and publish them. You have one editor, for six hours a week. How would you set up the line? Say what goes to the editor, what checks the rest, and what happens when a change keeps failing."
+    answer: "I'd have an agent sort the corrections first. Spelling and missing steps would go out after a quick check that nothing else in the recipe changed, because we can put those back the same day. Oven temperatures would be compared with the original recipe. Anything about allergies would go to the editor before it's published, because somebody could get ill and we can't undo that. If a change fails twice, it goes to the editor with both attempts. I'd also have the editor read five of the published changes each week, chosen at random."
+    rubric:
+      - "Sorts by what a mistake would cost, and sends allergy changes to the editor before they're published."
+      - "Lets the harmless kind go out after a quick check, without the editor."
+      - "Says when a failing change stops going around and goes to a person."
+
+  - id: l1.c.factory-green
+    lesson: 05-design-an-ai-factory
+    objective: l1.factory
+    prompt: "You manage a line where agents turn suppliers' files into product pages for a furniture shop. It has run for six months. A colleague shows you the weekly numbers: 99% of pages pass their checks, and you publish twice as many as in the spring. They suggest that you stop reading the ten pages you look at each Friday, since the checks always pass. What do you say?"
+    answer: "I'd keep the Friday reading. The checks look for the mistakes we knew about six months ago. If a supplier changes its files, the pages could be wrong and still pass. The number of pages only says how busy the line is. Reading ten random pages is how we'd find out early, and it costs an hour or two. I'd also start counting returns where the customer says that the page was wrong. If I ever wanted to send back two or three of the ten, I'd stop pages from that supplier until we knew why."
+    rubric:
+      - "Explains that checks can keep passing while the work gets worse, because they look for known mistakes."
+      - "Keeps a small random sample, or something else that doesn't come from the line itself."
+      - "Says what would make them stop the line or look closer."

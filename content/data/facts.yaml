@@ -2600,4 +2600,53 @@
   checked: "2026-12-30"
   confidence: primary
   notes: 'By Walden Yan. Cognition sells Devin, a coding agent. "we found this technique to work best when the coding and review agents do not share any context beforehand." It adds that the coding agent should then use its wider context to filter the reported bugs.'
+
+- id: strongdm-software-factory
+  claim: 'StrongDM describes an internal team, founded in July 2025, whose rules say that people must not write the code or review it. Narrow tests weren''t enough, because the agent took shortcuts to pass them, so the team checks the work against customer scenarios that are often stored outside the codebase.'
+  source: https://factory.strongdm.ai
+  sourceTitle: 'Justin McCarthy, StrongDM AI, "Software Factories And The Agentic Moment"'
+  date: "2026-02-06"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"Code must not be written by humans" and "Code must not be reviewed by humans". "return true is a great way to pass narrowly written tests". Scenarios are "often stored outside the codebase". The author is StrongDM''s co-founder and CTO. StrongDM sells access security, and the site has a page of tools it recommends. The post gives no results on quality.'
+  tags: [l1]
+
+- id: horthy-software-factories-fail
+  claim: 'Dex Horthy of HumanLayer says that the company stopped reading its agents'' code in July 2025. After about the third problem that agents couldn''t solve, in November, it decided to rewrite the code from scratch. Horthy argues that dark factories don''t work, because models make a codebase harder to change over time, and says this can''t be proved yet.'
+  source: https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/wsff.md
+  sourceTitle: 'Dex Horthy, "Why Software Factories Fail"'
+  date: "2026-07-22"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"In July 2025 we went full lights-off." "By the ~third time in november, we decided it would be easier to rewrite from scratch". "I can''t prove this. You can''t prove it either. There are no good benchmarks for a model''s ability to maintain codebase quality." The author says that running HumanLayer, which built tools for people working with agents, may bias them. The date is the file''s first commit.'
+  tags: [l1]
+
+- id: humanlayer-joins-factory
+  claim: 'HumanLayer announced in November 2026 that it was joining Factory, a company that sells agents that build software.'
+  source: https://www.humanlayer.dev/blog/humanlayer-joins-factory
+  sourceTitle: 'HumanLayer, "HumanLayer is joining Factory"'
+  date: "2026-11-04"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"HumanLayer is joining Factory to accelerate building autonomous, self-improving software for enterprises and developers."'
+  tags: [l1]
+
+- id: posthog-software-factories
+  claim: 'PostHog says that agents write about 70% of its pull requests, and that people still skim at least 80% of those.'
+  source: https://newsletter.posthog.com/p/software-factories
+  sourceTitle: 'Jina Yoon, PostHog, "Can software factories actually work?"'
+  date: "2026-08-11"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"agents writing about 70% of our PRs, but humans still skim at least 80% of those". PostHog sells product analytics and argues that agents make better design decisions when they can see how the product is used.'
+  tags: [l1]
+
+- id: osmani-software-factories
+  claim: 'Addy Osmani describes a software factory as many agent loops running at once, fed by a queue of work and drained through a review gate into production, and says that a loop should only get as much autonomy as you can cheaply and reliably verify.'
+  source: https://addyosmani.com/blog/software-factories/
+  sourceTitle: 'Addy Osmani, "Software Factories, Light and Dark"'
+  date: "2026-07-20"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"many harnessed loops running at once, fed by a queue of work and drained through a review gate into production". "you can only hand a loop as much autonomy as you can cheaply and reliably verify, and not one inch more". The biography at addyosmani.com/bio says that, as of 2026, Osmani works at Anthropic on Claude Code, which Anthropic sells.'
   tags: [l1]

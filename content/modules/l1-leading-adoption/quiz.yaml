@@ -170,3 +170,58 @@ questions:
       - text: "Each agent plans one of the three days, for every one of the cities"
         why: "Then nobody knows what the others chose, and your visitors might see the same castle on Monday and on Wednesday."
     explain: "Dividing by kind of work feels natural, because people often specialize. But the research, the plan and the costs for one city need the same knowledge, so they belong together. The cities don't need anything from each other."
+
+  # 05 · Design an AI factory
+  - id: l1.q.factory-refunds
+    objective: l1.factory
+    lesson: 05-design-an-ai-factory
+    type: single
+    scenario: "You run customer service for an online shoe shop. Agents answer 900 messages a week about sizes, late parcels and refunds, and nobody reads the answers before they're sent. Last week, two customers were refunded $400 for $40 shoes. You can spare five hours a week of a person's time."
+    prompt: "Where do you use the five hours?"
+    options:
+      - text: "Read as many of the 900 answers as five hours allows, starting on Monday"
+        why: "Most of what they'd read is about sizes, and the next wrong refund could go out on Thursday."
+      - text: "Approve refunds above the price of the order, and read a few other answers at random"
+        correct: true
+        why: "A person sees the few answers that lose real money. The random ones show whether the rest are still good."
+      - text: "Read the answers from customers who wrote back unhappy, and apologize to each of them"
+        why: "It's kind, and it's late. Nobody who was given $360 too much is going to write back unhappy."
+      - text: "Write longer instructions for the agents about how to work out a refund correctly"
+        why: "It may help a little. But an agent can still miss an instruction, and the next mistake would go out the same way."
+    explain: "A wrong answer about sizes costs another message. A wrong refund costs money that you may not get back. When you only have a few hours, they belong where a mistake is expensive."
+
+  - id: l1.q.factory-fooled
+    objective: l1.factory
+    lesson: 05-design-an-ai-factory
+    type: single
+    scenario: "At a map company, agents correct the opening hours of 5,000 shops a week. The same agent that corrects a shop also writes the test that says the hours are right. The tests pass 99 times out of 100. You visit a shop near your office, and its hours are wrong on the map."
+    prompt: "What do you change?"
+    options:
+      - text: "Ask for the tests to pass every single time, and have the agent try again until they all do"
+        why: "The agent writes the tests, so it can reach 100 out of 100 without correcting a single shop."
+      - text: "Move to a stronger AI model, since this one gets the hours wrong too often"
+        why: "It might make fewer mistakes, and you'd still find them the way you found this one, by walking past."
+      - text: "Compare the hours with a source that the agent can't change, and call ten shops a week"
+        correct: true
+        why: "Then the check doesn't depend on what the agent believes. The ten calls show whether that source is right, too."
+      - text: "Correct this shop by hand, and wait to see if anybody else reports a wrong one"
+        why: "Most people who find a closed door don't report it to the map. You'd learn very little by waiting."
+    explain: "If the agent that does the work also writes the check, a pass only says that the agent agrees with itself. The check needs its own source of truth, and somebody should look at the real thing now and then."
+
+  - id: l1.q.factory-no
+    objective: l1.factory
+    lesson: 05-design-an-ai-factory
+    type: single
+    scenario: "You lead a small team that designs playgrounds for cities. Your director has read about AI factories and wants one for your designs. You make about eight a year. Each site is different, and it takes an experienced designer two days to tell if a design is safe and fun."
+    prompt: "What do you propose?"
+    options:
+      - text: "Build it for all eight designs, and have the designer approve each one at the end"
+        why: "You'd spend weeks on a line that runs eight times. Each design would still need its two days."
+      - text: "Build it, and have a second agent decide if a design is safe, so it can run by itself"
+        why: "Safety is the part that takes an expert two days. An agent's approval isn't a quick check that you can trust."
+      - text: "Tell the director that AI isn't ready for design work, and look at it again next year"
+        why: "You don't know that. Agents might help a lot with parts of a design, and you'd be ruling that out too."
+      - text: "Give each designer an agent, and look for smaller work that comes up every week"
+        correct: true
+        why: "The designers get help where it's useful. A line can wait until there's plenty of work that's quick to check."
+    explain: "Eight different designs that take days to judge are the wrong work for a line. The same team may have something that suits one, like answering weekly questions about spare parts from a price list."
