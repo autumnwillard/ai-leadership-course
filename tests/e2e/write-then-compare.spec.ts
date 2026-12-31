@@ -16,6 +16,7 @@ const EXERCISES = [
   { path: "/m/l1-leading-adoption/03-share-a-good-setup", hidden: "Yes to showing who has agreed", points: 4 },
   { path: "/m/l1-leading-adoption/04-agents-that-run-agents", hidden: "Use at most six agents", points: 5 },
   { path: "/m/l1-leading-adoption/05-design-an-ai-factory", hidden: "Nina builds one report by hand", points: 5 },
+  { path: "/m/l1-leading-adoption/06-plan-the-stages", hidden: "is the animal still there", points: 5 },
 ];
 
 async function expectNoAxeViolations(page: Page) {

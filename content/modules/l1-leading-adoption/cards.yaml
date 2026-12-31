@@ -85,3 +85,24 @@ cards:
       - "Explains that checks can keep passing while the work gets worse, because they look for known mistakes."
       - "Keeps a small random sample, or something else that doesn't come from the line itself."
       - "Says what would make them stop the line or look closer."
+
+  # 06 · Plan the stages to get there
+  - id: l1.c.stages-order
+    lesson: 06-plan-the-stages
+    objective: l1.stages
+    prompt: "You manage the office of a chain of 80 swimming pools. People there answer parents' questions about lessons, and each of them uses AI in their own way. The owner wants agents to answer everything by themselves within a year. Which things would you build before you get there, in what order, and why that order?"
+    answer: "First, I'd have the people who answer best write down how they do it, because a setup for everybody is only as good as that. Then everybody would use one shared setup, and write down what they correct. After a few months, I'd turn the corrections that keep coming back into a check, for example that the times match the timetable. I couldn't build that earlier, because I wouldn't know what goes wrong. Then agents could write the answers while a person reads each one. Before agents send answers alone, I'd want a quick way to find and correct everybody who got a wrong one. If any of that isn't there yet, we'd wait, even if the year is over."
+    rubric:
+      - "Starts with how the work is done, then a shared setup, before agents do any of it alone."
+      - "Says that the check is made from what people corrected, so it can't come first."
+      - "Has a way to undo mistakes before nobody reads every answer."
+
+  - id: l1.c.stages-back
+    lesson: 06-plan-the-stages
+    objective: l1.stages
+    prompt: "At a company that rents out party tents, agents have written the price quotes for six months, and a person approves each one. People used to change about 2 in 100. In April, you added heated tents and wooden floors. Now they change 11 in 100, and two colleagues have gone back to writing quotes themselves. The plan says that agents start to send quotes alone in May. What do you do?"
+    answer: "I wouldn't start in May. The numbers went up after we added the heated tents and the floors, so the check was probably made for quotes without them. I'd look at what people changed to make sure. Then people would write the quotes with the new products again, and agents would carry on with the ordinary ones, as long as those are still at about 2 in 100. We'd add the new prices and rules to the check. I'd also ask the two colleagues what they noticed. Then I'd count again after a month, and agents would only send quotes alone if it's 2 in 100 or fewer for both kinds."
+    rubric:
+      - "Doesn't move on in May, and connects the corrections with what changed in April."
+      - "Steps back at least for the new products, and updates the check with what people correct."
+      - "Names a number or a sign that would let the work move up again."

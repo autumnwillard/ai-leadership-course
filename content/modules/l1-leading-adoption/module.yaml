@@ -132,7 +132,18 @@ lessons:
   - slug: 06-plan-the-stages
     title: "Plan the stages to get there"
     summary: "Go from people using AI on their own to agents running work, and decide what has to be true before each stage."
-    minutes: 15
+    minutes: 20
+    objectives: [l1.stages]
+    goals:
+      - text: "Decide what to build before agents take over more of a job, and in what order."
+        practice: "Spend a year moving the work up"
+      - text: "Tell when a job should move on, stay where it is or go back a stage."
+        practice: "Know when to stay, and when to step back"
+      - text: "Plan one next step, with a test that could tell you not to take it."
+        practice: "Choose a test that could say no"
+    sources:
+      - fact: pstack-before-running-alone
+        for: "What has to be true before an agent works alone"
   - slug: 07-a-team-of-people-and-agents
     title: "Plan a team where agents do much of the work"
     summary: "Decide what people should do, what they should still learn, and who to hire next."

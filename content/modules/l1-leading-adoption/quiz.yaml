@@ -224,3 +224,58 @@ questions:
         correct: true
         why: "The designers get help where it's useful. A line can wait until there's plenty of work that's quick to check."
     explain: "Eight different designs that take days to judge are the wrong work for a line. The same team may have something that suits one, like answering weekly questions about spare parts from a price list."
+
+  # 06 · Plan the stages to get there
+  - id: l1.q.stages-next
+    objective: l1.stages
+    lesson: 06-plan-the-stages
+    type: single
+    scenario: "You run the customer desk of a gas company. Since summer, all 30 people have used the same setup to answer questions about bills. They've kept a list of what they correct, and most of it is one thing: the answer uses last year's prices. Another company's agents already answer bill questions with nobody reading along, and your boss wants to know why yours don't."
+    prompt: "What do you do next quarter?"
+    options:
+      - text: "Have agents answer bill questions alone, and correct the wrong ones when customers call"
+        why: "You already know what they'd get wrong. Customers would pay the wrong amount before anybody called."
+      - text: "Build a check that compares each price in an answer with this year's list"
+        correct: true
+        why: "It's made from what your people kept correcting. Once it catches those, agents can write the answers and a person can read them."
+      - text: "Ask the 30 people to add their own improvements, so the setup gets better in many ways at once"
+        why: "You'd have 30 setups again. The list already says what's wrong, and it's the same thing for everybody."
+      - text: "Write a plan with a month for every stage until agents run the whole desk"
+        why: "Your boss would like it. But you can't know yet when the later stages are ready, and nothing gets built meanwhile."
+    explain: "The shared setup has done its work: it showed you what goes wrong. The next thing to build comes straight from that list, and it's what has to be there before agents take over a part."
+
+  - id: l1.q.stages-test
+    objective: l1.stages
+    lesson: 06-plan-the-stages
+    type: single
+    scenario: "At a moving company, agents suggest how big a van each customer needs, and a planner looks at every suggestion. You'd like the agents to book the vans by themselves from June. In May, you'll decide whether to do it. If a van is too small, a family stands on the street with half of their furniture."
+    prompt: "What will you look at in May?"
+    options:
+      - text: "Whether customers have complained about the size of their van since the agents started"
+        why: "The planners correct bad suggestions before a customer sees a van. There would be no complaints in a bad month either."
+      - text: "Whether all of the planners now use the suggestions, and say that they save time"
+        why: "That's nice to know. They could be saving time and still changing every sixth van."
+      - text: "How many of the last 200 suggestions the planners changed, against a limit you set now"
+        correct: true
+        why: "It can come out either way, and you'll have chosen the limit before anybody is hoping for June."
+      - text: "Whether the ten suggestions from the week before the decision were all the right size"
+        why: "If one in 15 is wrong, you'd often see ten good ones in a row. That's too few to tell you."
+    explain: "Ask of a test what it would show if you weren't ready. If the answer is “the same thing”, it can't help you decide. And if June does go ahead, somebody still needs a way to send a bigger van the same day."
+
+  - id: l1.q.stages-uneven
+    objective: l1.stages
+    lesson: 06-plan-the-stages
+    type: single
+    scenario: "You lead the office of a large choir festival. Agents have answered questions about tickets for three months, with a person reading a few, and it's going well. Choosing which choirs may perform is different: three judges read each application, and they often disagree. A colleague says it looks odd that one part of the office is so far ahead of the other."
+    prompt: "What do you do about the applications?"
+    options:
+      - text: "Let agents choose too, but have a judge look at every choir that they turn down"
+        why: "The judges disagree with each other, so one judge can't tell you if the agent was right. You'd get an agent's taste, with one judge's added."
+      - text: "Bring the tickets back a stage, until both parts can move on at the same time"
+        why: "Nothing is wrong with the tickets. You'd give up work that goes well so that a chart looks even."
+      - text: "Train an agent on ten years of the judges' choices, and move up when it agrees with them"
+        why: "With which of them? They don't agree with each other, so there's no right answer for it to match."
+      - text: "Leave the choice to the judges, and let agents check that applications are complete"
+        correct: true
+        why: "Whether a recording is missing is easy to check. Which choir is better isn't, so that part stays where it is."
+    explain: "Different kinds of work can be at different stages for years. If good judges disagree, you can't build a check for the decision, and there's no next stage to plan. The part around the decision can still move."

@@ -1,0 +1,72 @@
+/* "Move four jobs up in a year" (L1.6): four climbing plants on a trellis that the reader builds. HUD tokens only. */
+.trellis-top { --t: var(--ink); }
+.trellis-top[data-tone="teal"] { --t: var(--teal); }
+.trellis-top[data-tone="red"] { --t: var(--red); }
+.toy .trellis-top h4 { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.3; color: var(--t); scroll-margin: 7rem 0 20rem; }
+.trellis-top h4:focus { outline: none; }
+.trellis-top dl { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 0.375rem; }
+.trellis-top dt { font-size: 0.875rem; color: var(--dim); }
+.trellis-top dd { font-family: var(--font-display); font-size: 1.375rem; font-weight: 700; line-height: 1.3; }
+.trellis-top [data-bad] dd { color: var(--red); }
+.trellis-top .trellis-slots { display: flex; align-items: center; gap: 0.375rem; min-height: 1.75rem; }
+.trellis-slots i { width: 1.125rem; height: 1.125rem; border: 1px solid var(--flt); }
+.trellis-slots i[data-on] { border-color: var(--cyan); background: var(--cyan); }
+.trellis-bar { position: relative; height: 0.5rem; margin: 0.625rem 0 0; background: var(--line-2); }
+.trellis-bar i { display: block; height: 100%; background: var(--azure); transition: width var(--dur-slow, 400ms) var(--ease-hud); }
+.trellis-bar i[data-ok] { background: var(--teal); }
+.trellis-bar span { position: absolute; top: -0.25rem; bottom: -0.25rem; width: 2px; background: var(--ink); }
+.trellis-end { margin-top: 0.875rem; }
+
+.trellis-board { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr); gap: 0.125rem; margin-top: 1rem; padding: 0.75rem 0.25rem 0.625rem 0.375rem; border: 1px solid var(--line); background: var(--void); }
+.trellis-board > ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.trellis-gutter { position: relative; height: 368px; font-size: 0.875rem; line-height: 1.15; }
+.trellis-gutter > * { position: absolute; left: 0; right: 0; transform: translateY(-50%); }
+.trellis-gutter span { color: var(--dim); }
+.trellis-gutter span::before { content: ""; display: block; width: 1rem; margin-bottom: 0.1875rem; border-top: 2px solid var(--cyan); }
+.trellis-board li { min-width: 0; text-align: center; }
+.trellis-board li > b { display: block; padding-top: 0.375rem; border-top: 1px solid var(--edge); font-size: 0.875rem; line-height: 1.2; }
+.trellis-col { position: relative; height: 368px; }
+.trellis-art { position: absolute; top: 0; left: calc(50% - 32px); width: 64px; height: 368px; overflow: visible; }
+.trellis-art path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.trellis-art .is-post { stroke: var(--line); stroke-dasharray: 2 6; }
+.is-rung path { stroke: var(--flt); stroke-width: 1.5; stroke-dasharray: 3 6; }
+.is-rung[data-rung="ok"] path { stroke: var(--cyan); stroke-width: 3; stroke-dasharray: none; }
+.is-rung[data-rung="planned"] path { stroke: var(--cyan); stroke-width: 2; stroke-dasharray: 6 5; }
+.is-rung[data-rung="cracked"] path { stroke: var(--red); stroke-width: 3; stroke-dasharray: none; }
+.is-rung[data-rung="never"] path { stroke: var(--amber); stroke-width: 2; stroke-dasharray: none; }
+.trellis-art { --v: var(--amber); }
+.trellis-art[data-firm] { --v: var(--teal); }
+.trellis-art .is-vine { stroke: var(--v); stroke-width: 2.5; stroke-dasharray: 1; transition: stroke-dashoffset 700ms var(--ease-hud); }
+.trellis-art .is-leaf { stroke: var(--v); stroke-width: 1.5; opacity: 0; transition: opacity 400ms; }
+.trellis-art .is-leaf[data-on] { opacity: 1; }
+.trellis-art .is-top { transition: transform 700ms var(--ease-hud); }
+.trellis-art .is-top path { fill: var(--void); stroke: var(--v); stroke-width: 2; }
+.trellis-art .is-ghost { stroke: var(--v); stroke-width: 2; stroke-dasharray: 1 6; }
+.trellis-art .is-limp { stroke: var(--red); stroke-width: 2.5; }
+.trellis-sway { transform-origin: 0 368px; animation: trellis-sway 1.6s ease-in-out infinite alternate; }
+@keyframes trellis-sway { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }
+
+.trellis-do { position: absolute; left: 50%; display: grid; place-content: center; width: min(5.5rem, 100% - 3px); min-height: 2.75rem; padding: 0; transform: translate(-50%, -50%); border: 1px solid var(--edge); background: var(--hull); color: var(--ink); font-size: 0.875rem; line-height: 1.15; cursor: pointer; }
+.trellis-do small { font-size: 0.875rem; color: var(--teal); }
+.trellis-do[data-fix] { border: 2px solid var(--red); }
+.trellis-do:hover:not(:disabled) { background: var(--hover); }
+.trellis-do[aria-pressed="true"] { border-color: var(--cyan); background: var(--cyan); color: var(--on-cyan); font-weight: 700; }
+.trellis-do[aria-pressed="true"] small { color: var(--on-cyan); }
+.trellis-do:disabled { border-style: dashed; border-color: var(--flt); color: var(--dim); cursor: default; }
+.trellis-do:disabled small { color: var(--dim); }
+.trellis-do:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; z-index: 1; }
+@media (min-width: 40rem) { .trellis-board { grid-template-columns: 8rem minmax(0, 1fr); padding: 1rem 0.75rem; } .trellis-board li > b { font-size: 1rem; } .trellis-gutter { font-size: 0.9375rem; } }
+
+.trellis-say { min-height: 3rem; margin-top: 0.75rem; }
+.trellis-say + .toy-row { margin-top: 0.25rem; }
+.trellis-news { display: grid; gap: 0.625rem; margin-top: 1rem; }
+.trellis-news li { padding: 0.125rem 0 0.125rem 0.75rem; border-left: 3px solid var(--azure); }
+.trellis-news [data-tone="teal"] { border-color: var(--teal); }
+.trellis-news [data-tone="amber"] { border-color: var(--amber); }
+.trellis-news [data-tone="red"] { border-color: var(--red); }
+.trellis-about { margin-top: 1rem; }
+.trellis-about summary { min-height: 2.75rem; padding-top: 0.625rem; font-weight: 700; color: var(--cyan); cursor: pointer; }
+.trellis-about dl { display: grid; gap: 0.625rem 1.5rem; }
+.trellis-about dt { font-weight: 700; }
+.trellis-about dd { color: var(--fg); }
+@media (min-width: 40rem) { .trellis-about dl { grid-template-columns: 1fr 1fr; } }

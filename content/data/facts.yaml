@@ -2652,3 +2652,13 @@
   confidence: primary
   notes: '"many harnessed loops running at once, fed by a queue of work and drained through a review gate into production". "you can only hand a loop as much autonomy as you can cheaply and reliably verify, and not one inch more". The biography at addyosmani.com/bio says that, as of 2026, Osmani works at Anthropic on Claude Code, which Anthropic sells.'
   tags: [l1]
+
+- id: pstack-before-running-alone
+  claim: 'The guide to pstack, Lauren Tan''s set of agent skills, says to let an agent run alone only after four things hold: you''ve done the task by hand or watched an agent do it, the agent has the tools you''d use, every stage proves its work and can stop the line, and you''ve turned repeated failures into tools, skills or checks.'
+  source: https://github.com/cursor/plugins/blob/main/pstack/docs/guide/07-overnight.md
+  sourceTitle: 'pstack guide, "Run work while you sleep" (Lauren Tan, in Cursor''s plugin repository)'
+  date: "2026-11-16"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"A loop you don''t trust just produces unchecked work faster, and the mess compounds with every iteration." and "You''ve read a few transcripts and turned the repeated failures into tools, skills, or checks." and "Make the loop autonomous only after all four hold. Until then, run it while you watch." It''s about agents that write code. Cursor sells coding agents. Date is the page''s latest commit when checked.'
+  tags: [l1]
