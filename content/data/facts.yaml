@@ -2290,3 +2290,13 @@
   confidence: primary
   notes: '"while unsupervised fine-tuning offers some improvement, RAG consistently outperforms it, both for existing knowledge encountered during training and entirely new knowledge." 2023 models; abstract read. Revised January 2024.'
   tags: [j1, j3]
+
+- id: shopify-grading-defines-quality
+  claim: 'Vanessa Lee, VP of Product at Shopify, said in March 2026 that product managers there define what a good answer from its AI assistant looks like by grading conversations, where a PRD used to do that. Two of them grade the same conversation to check that they agree.'
+  source: https://productschool.com/resources/product-podcast/vanessa-lee-shopify-transforming-saas-ai-native
+  sourceTitle: 'Vanessa Lee on The Product Podcast (Product School, transcript)'
+  date: "2026-03-18"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"A PRD used to define what "good" looks like. Now, we use this tool so PMs can define quality by grading conversations over and over." and "We have two different PMs rate the same conversation to ensure alignment on subjective goals." About Sidekick, Shopify''s assistant. The marks are then used to build an automated judge. Shopify sells Sidekick, and Product School sells courses.'
+  tags: [p5]

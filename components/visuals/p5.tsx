@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { HoloFigure, type Tone } from "./holo";
 import { HoloGlyph, HoloIcon } from "./icons";
+import { likelyRange } from "./p5-model";
 import "./p5.css";
 
 /** A glowing straight line. (An SVG filter can't blur one: its box has no height.) */
@@ -322,14 +323,15 @@ const BETA = [
   { type: "Cancelling, messaging clients or exporting data", passed: 7, of: 10, severe: 1, worst: "Said clients wouldn't be told about cancelled appointments. They are, at once." },
 ];
 
-/** The beta's pass rates by question type against the 90% bar. */
+/** The beta's pass rates by question type against the 90% bar, each with its likely range. */
 export function BetaBars() {
   return (
-    <HoloFigure title="Two types of question passed, and two fell well short" caption="Overall, 112 of 130 answers passed. That's 86%. Invented numbers.">
+    <HoloFigure title="Two types of question reached 90%, but one was only tested 20 times" caption="The white line shows where the real pass rate is likely to be. Overall, 112 of 130 answers passed. That's 86%. Invented numbers.">
       <p className="hz-p5-axis" aria-hidden="true"><span >Needed: 90%</span></p>
       <ul className="hz-p5-beta">
         {BETA.map((b) => {
           const pct = Math.round((b.passed / b.of) * 100);
+          const [lo, hi] = likelyRange(b.passed, b.of);
           return (
             <li key={b.type} data-tone={pct >= 90 ? "teal" : "red"}>
               <p className="hz-p5-beta-h">
@@ -337,9 +339,10 @@ export function BetaBars() {
                 <span>{b.passed} of {b.of} passed</span>
               </p>
               <div className="hz-p5-track">
-                <div aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>
+                <div aria-hidden="true"><i style={{ width: `${pct}%` }} /><b style={{ left: `${lo}%`, width: `${hi - lo}%` }} /></div>
                 <span>{pct}%</span>
               </div>
+              <p className="hz-p5-likely">Likely between {lo}% and {hi}%</p>
               <p className="hz-p5-worst">
                 {b.severe > 0 && <strong><HoloIcon name="warning" />{b.severe} severe</strong>}
                 <span><small>Worst answer: </small>{b.worst}</span>
@@ -363,7 +366,7 @@ export function RouterSplit() {
         </div>
         <ul>
           <li data-tone="teal">
-            <div className="hz-card"><HoloIcon name="agent" /><p><b>The assistant answers</b>How-tos and suggested setting changes</p></div>
+            <div className="hz-card"><HoloIcon name="agent" /><p><b>The assistant answers</b>How-tos, for more customers at each stage. Setting suggestions, for a small group, and a person reads every one.</p></div>
           </li>
           <li data-tone="amber" className="is-leak">
             <div><p><b>If the router gets it wrong</b>A question about cancelling gets sorted as a how-to, and the assistant answers it after all.</p></div>

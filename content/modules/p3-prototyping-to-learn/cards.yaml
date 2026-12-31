@@ -16,7 +16,7 @@ cards:
     lesson: 01-prototype-or-write
     objective: p3.choose
     prompt: "You work for an electric company. When nobody can read a customer's meter, the bill shows an estimate, and you want to know if customers will understand that. An agent made a prototype of the new bill, with your logo and a colorful chart. Where the explanation should be, it wrote \"Info about your bill.\" You showed it to three people. One liked the chart, one didn't like the colors, and one asked if they had to pay it. What do you change before you show it to anyone else, and what do you say first?"
-    answer: "I'd put in the exact words we plan to use about the estimate, with a believable amount, because that's what I'm testing. I'd make everything else plain, take out the chart and put \"Draft\" at the top. Before I show it, I'd say: \"This is a rough draft of a bill, with made-up numbers. You don't have to pay anything.\" I wouldn't mention the estimate, because I want to see if they notice it."
+    answer: "I'd put in the exact words we plan to use about the estimate, with a believable amount, because that's what I'm testing. I'd make everything else plain, take out the chart and put \"Draft\" at the top. Before I show it, I'd say: \"This is a rough draft of a bill, with made-up numbers. You don't have to pay anything.\" I wouldn't mention the estimate, because I want to see if they understand it without my help."
     rubric:
       - "Puts the real wording about the estimate on the page."
       - "Makes the rest plain, so people don't talk about the chart and the colors."

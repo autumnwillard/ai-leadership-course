@@ -10,12 +10,12 @@ import "./ship.css";
 
 const LANES: { id: Lane; icon: HoloIconName; does: string; lena: string }[] = [
   { id: 1, icon: "eye", does: "Lena reads it, and it goes out.", lena: hours(COST[1]) },
-  { id: 2, icon: "flag", does: "Lena reviews it and tries it. It goes out behind a flag.", lena: hours(COST[2]) },
-  { id: 3, icon: "lock", does: "Lena plans it. An engineer builds it after this week.", lena: hours(COST[3]) },
+  { id: 2, icon: "flag", does: "Lena reviews it, and Dana checks the design. It goes out behind a flag.", lena: hours(COST[2]) },
+  { id: 3, icon: "lock", does: "Lena plans the approval, tests and staged release. It goes out after this week.", lena: hours(COST[3]) },
 ];
-const ICON: Record<PartId, HoloIconName> = { typo: "note", filter: "search", notes: "book", move: "loop", color: "tools", link: "plug", fee: "money" };
+const ICON: Record<PartId, HoloIconName> = { typo: "note", filter: "search", notes: "book", move: "loop", color: "tools", link: "plug", trial: "money" };
 const TONE: Record<State, string> = { undone: "teal", held: "teal", waits: "amber", stuck: "red", lasting: "red" };
-const LABEL: Record<State, string> = { undone: "Out, then put right", held: "Held for an engineer", waits: "Left waiting", stuck: "Out, with no way to switch it off", lasting: "Out, and can't be undone" };
+const LABEL: Record<State, string> = { undone: "Out, then put right", held: "Held for approval and tests", waits: "Left waiting", stuck: "Out, with no way to switch it off", lasting: "Out, and can't be undone" };
 /** Bar scale: every change on its own in lane 3. */
 const MOST = PRS.flat().length * COST[3];
 

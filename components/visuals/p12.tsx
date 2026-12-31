@@ -79,7 +79,7 @@ export function BottleneckMoves() {
 export function SplitTheBundle() {
   return (
     <HoloFigure title="Split in two, the wording doesn't have to wait" caption="As one pull request, both changes would be lane 3.">
-      <svg viewBox="0 0 340 372" style={{ maxWidth: 480 }} role="img" aria-label="Theo's pull request holds two changes. The wording goes down lane 1, where one engineer reads it and it can go in today. The reminder goes down lane 3, where PMs can't ship changes themselves: Theo writes up the idea and an engineer builds it. Lane 2, for small screen changes that can be switched off, isn't needed.">
+      <svg viewBox="0 0 340 372" style={{ maxWidth: 480 }} role="img" aria-label="Theo's pull request holds two changes. The wording goes down lane 1, where one engineer reads it and it can go in today. The reminder goes down lane 3, where it needs approval and tests, and an engineer is responsible for it. Lane 2, for small screen changes that can be switched off, isn't needed.">
         <g data-tone="azure">
           <rect className="hz-b" x={62} y={26} width={216} height={56} />
           <T x={170} y={17} k="k">Theo&apos;s pull request</T>
@@ -112,8 +112,8 @@ export function SplitTheBundle() {
           <HoloGlyph name="lock" x={282} y={208} size={38} />
           <path className="hz-l" d="M282 234V262M275 256l7 9 7-9" strokeDasharray="4 4" />
           <HoloGlyph name="person" x={282} y={294} size={34} />
-          <T x={282} y={336}>An engineer</T>
-          <T x={282} y={355}>builds it</T>
+          <T x={282} y={336}>Approval,</T>
+          <T x={282} y={355}>then tests</T>
         </g>
       </svg>
     </HoloFigure>

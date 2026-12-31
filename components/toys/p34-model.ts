@@ -25,11 +25,13 @@ export function comments({ words, rest, label }: Rough): Said[] {
   ];
 }
 
-/* --- "What would answer it?" (P3.1): six situations, six ways to find out. */
-export type Tool = "proto" | "door" | "spec" | "spike" | "change" | "hand";
+/* --- "What would answer it?" (P3.1): eight situations, eight ways to find out. */
+export type Tool = "proto" | "several" | "feel" | "commit" | "spec" | "spike" | "change" | "hand";
 export const TOOLS: { id: Tool; label: string; gives: string }[] = [
   { id: "proto", label: "Clickable prototype", gives: "Whether people understand a page" },
-  { id: "door", label: "Fake door", gives: "Whether people go for it when it's offered" },
+  { id: "several", label: "Two or three versions", gives: "Which way of doing it works better" },
+  { id: "feel", label: "Realistic prototype", gives: "How it feels to use" },
+  { id: "commit", label: "Signed pilot or paid trial", gives: "Whether people want it enough to commit" },
   { id: "spec", label: "Written spec", gives: "What exactly to build, case by case" },
   { id: "spike", label: "Engineer's spike", gives: "Whether it works with the real system" },
   { id: "change", label: "Just change it", gives: "Nothing new, but the problem is fixed" },
@@ -39,18 +41,32 @@ export const TOOLS: { id: Tool; label: string; gives: string }[] = [
 export type Case = { text: string; asks: string; answer: Tool; right: string; wrong: Partial<Record<Tool, string>> };
 export const CASES: Case[] = [
   {
-    text: "When a client asks for a late change, the clinic's front desk will see “waiting for approval” next to it in their list of the day's appointments. You aren't sure they'll notice it.",
-    asks: "Will they notice it?",
+    text: "When a client asks for a late change, the clinic's front desk will see “waiting for approval” next to it in their list of the day's appointments. You aren't sure they'll know that they have to do something about it.",
+    asks: "Will they understand it?",
     answer: "proto",
-    right: "Show two or three front-desk people a page with a realistic busy day on it, and see if they spot the changes that are waiting. Make those look the way you plan to, and keep the rest plain.",
-    wrong: { spec: "You can write “staff will notice it”, but you won't know if that's true until somebody looks at a screen.", hand: "This would work, but it takes weeks. You can show somebody a rough page today." },
+    right: "Show two or three front-desk people a page with a believable day on it and the exact words you plan to use. Then ask what they'd do next. The rest can be plain, because you're testing the words.",
+    wrong: { spec: "You can write “staff will know what to do”, but you won't find out if that's true until somebody looks at a screen.", hand: "This would work, but it takes weeks. You can show somebody a rough page today.", feel: "This would work too, but it takes longer to make. You're only testing a few words, so the rest of the page can be plain." },
+  },
+  {
+    text: "Clients could pick their new time from a list or from a week's calendar, or the page could suggest three times. Your team has argued about it for two weeks.",
+    asks: "Which one is better?",
+    answer: "several",
+    right: "Have an agent make a rough version of each. Give a few people the same task in all three, in a different order each time, and watch where they slow down or make mistakes. You may end up combining two of them.",
+    wrong: { proto: "One prototype shows how one version does. You'd have nothing to compare it with.", spec: "You'd have to choose one before you could write it down, and that's what you can't agree on." },
+  },
+  {
+    text: "Clients will drag an appointment to a new time on their phone. In a rough version, everyone knew what to do. You don't know if it's comfortable with one thumb, while standing at a bus stop.",
+    asks: "Does it feel right to use?",
+    answer: "feel",
+    right: "Make the layout, the sizes and the speed as they'd be in the real app, and have people try it on their own phones. The appointments can still be made up.",
+    wrong: { proto: "A rough one has already shown that people know what to do. The sizes and the speed weren't real, so it can't show how the real one would feel.", several: "This would help if you had another way of doing it to compare. First find out if this one is comfortable." },
   },
   {
     text: "Jordan, from Sales, says salons would pay for a waitlist, so that when a client cancels, somebody else gets the free time. No salon has asked you for it.",
     asks: "Do they want it?",
-    answer: "door",
-    right: "Add an “Add a waitlist” button to the app for a few salons and count who clicks it. Tell them it isn't built yet, and ask two of them what they were hoping for. Jordan may well be right, and this is how you find out.",
-    wrong: { proto: "Salons will probably say it looks great, to be polite. You still won't know if they'd use it.", spec: "You'd know exactly how to build it, but still not whether any salon wants it." },
+    answer: "commit",
+    right: "Ask Jordan to offer it to five salons. Will they sign up for a pilot with a start date, or pay for a trial? A salon that does has given up something, so you can believe it more than a “sounds great”. Jordan may well be right, and this is how you find out.",
+    wrong: { proto: "Salons will probably say it looks great, to be polite. You still won't know if they'd use it.", spec: "You'd know exactly how to build it, but still not whether any salon wants it.", hand: "Running a waitlist by hand for one salon is a good second step. First you need a salon that wants it enough to say yes." },
   },
   {
     text: "Some clients pay up front for a set of ten weekly sessions. Lena, a staff engineer, asks what should happen to the other nine when a client moves one of them.",

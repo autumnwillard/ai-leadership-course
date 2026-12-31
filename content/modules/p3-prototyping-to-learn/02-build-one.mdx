@@ -5,7 +5,7 @@ import { DayLine, TestScale } from "@/components/visuals/p34";
 
 ## What we're going to make
 
-In this lesson you'll have an <Term id="agent">agent</Term> build a rough web page, ask a colleague to try it, and write down what you learned. It takes about twenty minutes, and you don't need to write any code.
+In this lesson you'll have an <Term id="agent">agent</Term> build a rough web page, ask a colleague to try it, and write down what you learned. It takes about twenty-five minutes, and you don't need to write any code.
 
 Here's what the page is for. You're a product manager at Larkspur, a made-up company that sells a scheduling app to clinics and salons. Soon their clients will be able to change the time of an appointment themselves, online. If the appointment is 24 hours or more away, it moves straight away. If it's sooner than that, the clinic's office has to approve the change, and until it does, the client keeps the original time.
 
@@ -42,6 +42,7 @@ Think about how that looks to the client. They move two appointments that are bo
 A few things keep this quick:
 
 - **Plan to throw it away.** It's one file with made-up data, so nobody has to look after it.
+- **Plain styling is fine here,** because you're testing what the words say. If your question was whether people notice something, or how it feels to use, you'd have the agent use your company's real design system (its own colors, type and buttons), since those could change the answer.
 - **Pretend wherever you can.** The page can act as if the office got the request, without sending anything. Just keep a list of what's pretend.
 - **Make the rules yourself.** The agent may want a rule you haven't decided, such as a fee for late changes. Tell it to ask you, so that a made-up rule doesn't end up on the page.
 
@@ -65,8 +66,8 @@ In the lab you'll do the same with the appointment page, and this time the agent
 
 <AgentLab
   id="p3-2"
-  goal="Build a rough page for changing an appointment, try it on a colleague, and write down what the test did and didn't show."
-  permissions="accept edits. The agent writes prototype.html in this folder without asking"
+  goal="Have an agent build two rough versions of a page for changing an appointment, try one on a colleague, and write down what the test did and didn't show."
+  permissions="accept edits. The agent writes the two pages in this folder without asking. It may ask before it opens a browser to try them, and that's fine here"
   questions={[
     "Could your tester say which time they were expected at? What words did they use?",
     "What did the agent add or make up that you removed?",
@@ -83,18 +84,24 @@ Paste the setup command above into your terminal. It opens Claude Code in a prac
 Before the agent builds anything, check that it has understood the question:
 
 <Prompt
-  label="Prompt 1: restate, and list the fakes"
-  text={`Read question.md, customer-notes.md and sample-appointments.json. Don't build anything yet. Restate in your own words the one question this prototype must answer. Then list: what the prototype will fake, what it will leave out, any rule you would need that question.md doesn't give you, and where the notes disagree.`}
+  label="Prompt 1: restate, list the fakes, suggest two ways"
+  text={`Read question.md, customer-notes.md and sample-appointments.json. Don't build anything yet. Restate in your own words the one question this prototype must answer. Then list: what the prototype will fake, what it will leave out, any rule you would need that question.md doesn't give you, and where the notes disagree. Finally, suggest two different ways the page could make it clear that a late change isn't settled yet, in two sentences each. They should work differently, not just look different.`}
 />
 
-Read its answer and correct anything that's wrong by replying. If it lists a missing rule, either decide the rule now or tell the agent to leave it out. Then ask it to build:
+Read its answer and correct anything that's wrong by replying. If it lists a missing rule, either decide the rule now or tell the agent to leave it out. If its two ideas are nearly the same, ask for another one. It's easy to settle on the first idea an agent has, and a second one costs you a couple of minutes. Then ask it to build both and try them itself:
 
 <Prompt
-  label="Prompt 2: build"
-  text={`Build prototype.html: one self-contained file with no network requests, laid out for a phone, using the sample data. Only what's needed to answer the question. Plain styling, with a small label saying it's a prototype with sample data. Both a move 24 hours or more ahead and a move inside 24 hours must be reachable. Don't add features or rules I haven't agreed. When you're done, list every place you made a choice I didn't make.`}
+  label="Prompt 2: build both, and try them"
+  text={`Build both ways, as prototype-a.html and prototype-b.html. Each is one self-contained file with no network requests, laid out for a phone, using the sample data. Only what's needed to answer the question. Plain styling, with a small label saying it's a prototype with sample data. Both a move 24 hours or more ahead and a move inside 24 hours must be reachable. Don't add features or rules I haven't agreed.
+
+Then open each page in a browser yourself, move the knee assessment and the massage, and tell me word for word what the page said after each one. Fix anything that doesn't work. If you can't open a browser here, say so plainly, tell me what you checked by reading the code instead, and don't install anything.
+
+When you're done, list every place you made a choice I didn't make.`}
 />
 
-Open the page by double-clicking the file. You can also type `! open prototype.html` into Claude Code on a Mac, or `! xdg-open prototype.html` on Linux. Make the window as narrow as a phone. Then move the knee assessment and the massage yourself, because those are the two cases you're testing.
+Read what it says each page showed. If it couldn't open a browser, it has only read its own code, so nobody has seen the pages work yet. Either way, look for yourself. Open each page by double-clicking the file, and make the window as narrow as a phone. Then move the knee assessment and the massage, because those are the two cases you're testing.
+
+**Choose one to test:** the one you think a patient in a hurry is less likely to misread. Keep the other in case the test goes badly.
 
 Ask the agent for one round of fixes at most. Once both cases work and the two final screens say what you want to test, **stop**. Changing the spacing or the colors won't help you answer the question.
 
@@ -111,10 +118,11 @@ Write down exactly what they say. Then make a new file in the lab folder called 
   text={`Here are my notes from the test: [paste them]. Read learned.md. Which statements claim more than these notes support? Don't edit the file.`}
 />
 
-**If you'd rather use chat:** run the setup command, exit Claude Code, and attach the three files from `~/starboard-labs/p3-2-build-one` to a chat. Use prompts 1 and 2, but ask for "an interactive HTML artifact" where it says `prototype.html`, and test the page in the preview. Never attach real customer data.
+**If you'd rather use chat:** run the setup command, exit Claude Code, and attach the three files from `~/starboard-labs/p3-2-build-one` to a chat. Use prompts 1 and 2, but ask for "two interactive HTML artifacts" where it names the two files. The agent may not be able to try them itself there, so do that in the preview. Never attach real customer data.
 
 <LookFor>
 - **Whether the two cases come out right.** The page should treat "now" as November 17, 2 pm. The knee assessment (November 18, 11:30 am) is 21.5 hours away, so it needs approval. The massage (November 18, 4 pm) is 26 hours away, so it moves straight away. The other two appointments are 140 and 308 hours away, so they move straight away too.
+- **How it checked its own pages.** "I moved the knee assessment and the page said…" is a test. "The code should show…" isn't.
 - <Trap /> **You never see the approval step.** This happens if the page uses your computer's clock and ignores the date in the practice data. It also happens if you only try the first appointment in the file, which is six days away.
 - <Trap /> **The same success screen for both.** If the page shows a green tick and "Done!" when a client has only sent a request, it will cause the mistake you're trying to prevent.
 - <Trap /> **Rules nobody decided.** Look for a $40 fee for moving (the clinic's owner hasn't decided that), a promise such as "we'll reply within 2 hours", or requests that expire by themselves.
@@ -184,8 +192,9 @@ There are also things a test like this can't tell you however it goes. With the 
 <Step>
 
 <Callout title="What to remember" kind="key">
-- Before the agent builds, have it **repeat the question back** and list what will be pretend.
-- **Try the difficult case yourself.** If the page only shows the easy one, you can't learn anything from the test.
+- Before the agent builds, have it **repeat the question back**, list what will be pretend and suggest **two ways** to do it.
+- Have the agent **try the page itself** and tell you what it saw.
+- Then **try the difficult case yourself.** If the page only shows the easy one, you can't learn anything from the test.
 - **Stop** when the part you're testing works.
 - If a colleague gets it wrong, you've found a problem. If they get it right, you've only learned a little.
 - Write down **what the test didn't show**, then delete the page.
