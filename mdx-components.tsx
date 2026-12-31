@@ -8,6 +8,7 @@ import { Compare, Side } from "@/components/lesson/compare";
 import { Scenario } from "@/components/lesson/scenario";
 import { Term } from "@/components/glossary/term";
 import { Timeline } from "@/components/lesson/timeline";
+import { WriteThenCompare } from "@/components/lesson/write-then-compare";
 import { Diagnostic } from "@/components/quiz/diagnostic";
 import { LarkspurToy } from "@/components/toys/larkspur-toy";
 import { NotesToy } from "@/components/toys/notes-toy";
@@ -27,6 +28,7 @@ const components: MDXComponents = {
   Trap,
   Compare,
   Side,
+  WriteThenCompare,
   Scenario,
   Term,
   Timeline,

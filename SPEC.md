@@ -26,20 +26,20 @@ An interactive, local-first course on AI for product managers and engineering ma
 - **Learner:** a PM or EM who wants to lead both product and engineering teams.
 - **Background:** mixed. They know some technical terms, have worked with APIs, know what MCP is and have used AI tools, but learned as needed and on their own, so there are gaps. Likely gaps are a coherent mental model, judging a technical proposal without building it, productivity evidence, the agent security model, cost mechanics and leading adoption.
 - **Usage:** one learner per copy, on localhost.
-- **Size:** about 20 hours for v1 (budget 15–25 h), expandable later.
+- **Size:** the app adds it up from the lessons that are written, reading and labs apart, and shows it on home and the map.
 
 ## 3. Curriculum
 
-**The lesson-level outline is [`docs/TOC.md`](docs/TOC.md), and it is authoritative.** The research tracks ([`curriculum-engineering.md`](docs/research/curriculum-engineering.md), [`curriculum-product.md`](docs/research/curriculum-product.md)) were merged, then restructured after a practitioner review ([`docs/reviews/toc-review.md`](docs/reviews/toc-review.md)). The review cut business fluff and moved hands-on agent use to the front. Taking everything is about 28 h with 36 agent labs.
+**The lesson-level outline is [`docs/TOC.md`](docs/TOC.md), and it is authoritative.** The research tracks ([`curriculum-engineering.md`](docs/research/curriculum-engineering.md), [`curriculum-product.md`](docs/research/curriculum-product.md)) were merged, then restructured after a practitioner review ([`docs/reviews/toc-review.md`](docs/reviews/toc-review.md)). The review cut business fluff and moved hands-on agent use to the front. The outline plans about 29.5 h with 36 agent labs once everything is written.
 
 ### 3.1 Structure
 | Block | Modules | Hours | Focus |
 |---|---|---|---|
-| **Use** | U0 Start here · U1 Agent craft · U2 Your work with agents · U3 Scaling yourself | 5 | Nearly all agent labs. Briefing, context, planning, recovery, review, MCP, skills, parallel and unattended runs, debugging sessions. |
+| **Use** | U0 Start here · U1 Agent craft · U2 Your work with agents · U3 Scaling yourself | 10.75 | Nearly all agent labs. Briefing, context, planning, recovery, review, MCP, skills, parallel and unattended runs, debugging sessions. |
 | **Judge** | J1 Concepts · J2 Tools, vendors and hype · J3 Should this be AI? · J4 Cost and impact · J5 Risk and governance | 5 | Decisions, with one real lab per module (personal eval set, dashboard analysis, prompt-injection sandbox). |
 | **Lead** | L1 Leading adoption | 1.75 | Social adoption, company bottlenecks, session reviews, shared team assets, hard conversations, hiring and roles, staying current. |
-| **Engineering** | E1 Piloting coding agents · E2 Team workflows · E3 Review, quality and security | 3.0 | Pilots, repo-as-interface, compiling review comments into rules, review lanes. |
-| **Product** | P1 How AI is changing product management · P2 AI in your product process · P3 Prototyping · P4 Specs agents can execute · P5 Developing AI features | 4.5 | The changing role, internal processes, prototypes, executable specs, autonomy, evals with an agent grader, cost per use. |
+| **Engineering** | E1 Piloting coding agents · E2 Team workflows · E3 Review, quality and security | 3.25 | Pilots, repo-as-interface, compiling review comments into rules, review lanes. |
+| **Product** | P1 How AI is changing product management · P2 AI in your product process · P3 Prototyping · P4 Specs agents can execute · P5 Developing AI features | 6.1 | The changing role, internal processes, prototypes, executable specs, autonomy, evals with an agent grader, cost per use. |
 | **Capstones** | Pick 2 of 5 | 2.5 | Includes an agent-run workflow capstone, graded on the audit and setup files rather than the code. |
 
 ### 3.2 Course order

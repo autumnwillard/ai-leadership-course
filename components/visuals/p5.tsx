@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { HoloFigure, type Tone } from "./holo";
 import { HoloGlyph, HoloIcon } from "./icons";
+import { likelyRange } from "./p5-model";
 import "./p5.css";
 
 /** A glowing straight line. (An SVG filter can't blur one: its box has no height.) */
@@ -279,30 +280,33 @@ export function GrowingTurns() {
   );
 }
 
-const ACCOUNTS: { name: string; n: number; use: string; bill: number; left: string; tone: Tone }[] = [
-  { name: "150 light accounts", n: 150, use: "5 seats, 20 questions a person", bill: 750, left: "You keep $35 on each", tone: "azure" },
-  { name: "40 regular accounts", n: 40, use: "10 seats, 60 questions a person", bill: 1440, left: "You keep $44 on each", tone: "cyan" },
-  { name: "10 heavy accounts", n: 10, use: "5 seats, 150 questions a person", bill: 750, left: "You lose $35 on each", tone: "red" },
+/** The totals must match content/data/larkspur.yaml (lib/larkspur.test.ts). `left` is dollars a month for one account. */
+export const ACCOUNTS: { kind: string; n: number; seats: number; asks: number; bill: number; left: number; tone: Tone }[] = [
+  { kind: "light", n: 1500, seats: 5, asks: 20, bill: 7500, left: 35, tone: "azure" },
+  { kind: "regular", n: 400, seats: 10, asks: 60, bill: 14400, left: 44, tone: "cyan" },
+  { kind: "heavy", n: 100, seats: 5, asks: 150, bill: 7500, left: -35, tone: "red" },
 ];
+const PER_DOT = 10;
+const num = (n: number) => n.toLocaleString("en-US");
 
-/** 200 accounts as dots, and the AI bill they share. */
+/** 2,000 accounts as dots, ten to a dot, and the AI bill they share. */
 export function HeavyFew() {
   return (
-    <HoloFigure title="10 of the 200 accounts cause a quarter of the AI bill" caption="An estimate for one month, with invented numbers. Each seat pays $12 and has $4 of other costs, which leaves $8 to pay for AI.">
+    <HoloFigure title="100 of the 2,000 accounts cause a quarter of the AI bill" caption="Each dot is 10 accounts. An estimate for one month, with invented numbers. It counts every seat at $12, with $4 of other costs, which leaves $8 to pay for AI.">
       <ul className="hz-p5-accounts">
         {ACCOUNTS.map((a) => (
-          <li key={a.name} data-tone={a.tone}>
-            <p><b>{a.name}</b>{a.use}<strong>{a.left}</strong></p>
-            <span aria-hidden="true">{Array.from({ length: a.n }, (_, i) => <i key={i} />)}</span>
+          <li key={a.kind} data-tone={a.tone}>
+            <p><b>{num(a.n)} {a.kind} accounts</b>{a.seats} seats, {a.asks} questions a person<strong>You {a.left < 0 ? "lose" : "keep"} ${Math.abs(a.left)} on each</strong></p>
+            <span aria-hidden="true">{Array.from({ length: a.n / PER_DOT }, (_, i) => <i key={i} />)}</span>
           </li>
         ))}
       </ul>
-      <p className="hz-p5-bill-h">The AI bill: <b>$2,940</b></p>
+      <p className="hz-p5-bill-h">The AI bill: <b>${num(ACCOUNTS.reduce((sum, a) => sum + a.bill, 0))}</b></p>
       <ul className="hz-p5-bill">
         {ACCOUNTS.map((a) => (
-          <li key={a.name} data-tone={a.tone} style={{ flexGrow: a.bill }}>
-            {a.name.split(" ")[1]}
-            <b>${a.bill.toLocaleString("en-US")}</b>
+          <li key={a.kind} data-tone={a.tone} style={{ flexGrow: a.bill }}>
+            {a.kind}
+            <b>${num(a.bill)}</b>
           </li>
         ))}
       </ul>
@@ -319,14 +323,15 @@ const BETA = [
   { type: "Cancelling, messaging clients or exporting data", passed: 7, of: 10, severe: 1, worst: "Said clients wouldn't be told about cancelled appointments. They are, at once." },
 ];
 
-/** The beta's pass rates by question type against the 90% bar. */
+/** The beta's pass rates by question type against the 90% bar, each with its likely range. */
 export function BetaBars() {
   return (
-    <HoloFigure title="Two types of question passed, and two fell well short" caption="Overall, 112 of 130 answers passed. That's 86%. Invented numbers.">
+    <HoloFigure title="Two types of question reached 90%, but one was only tested 20 times" caption="The white line shows where the real pass rate is likely to be. Overall, 112 of 130 answers passed. That's 86%. Invented numbers.">
       <p className="hz-p5-axis" aria-hidden="true"><span >Needed: 90%</span></p>
       <ul className="hz-p5-beta">
         {BETA.map((b) => {
           const pct = Math.round((b.passed / b.of) * 100);
+          const [lo, hi] = likelyRange(b.passed, b.of);
           return (
             <li key={b.type} data-tone={pct >= 90 ? "teal" : "red"}>
               <p className="hz-p5-beta-h">
@@ -334,9 +339,10 @@ export function BetaBars() {
                 <span>{b.passed} of {b.of} passed</span>
               </p>
               <div className="hz-p5-track">
-                <div aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>
+                <div aria-hidden="true"><i style={{ width: `${pct}%` }} /><b style={{ left: `${lo}%`, width: `${hi - lo}%` }} /></div>
                 <span>{pct}%</span>
               </div>
+              <p className="hz-p5-likely">Likely between {lo}% and {hi}%</p>
               <p className="hz-p5-worst">
                 {b.severe > 0 && <strong><HoloIcon name="warning" />{b.severe} severe</strong>}
                 <span><small>Worst answer: </small>{b.worst}</span>
@@ -360,7 +366,7 @@ export function RouterSplit() {
         </div>
         <ul>
           <li data-tone="teal">
-            <div className="hz-card"><HoloIcon name="agent" /><p><b>The assistant answers</b>How-tos and suggested setting changes</p></div>
+            <div className="hz-card"><HoloIcon name="agent" /><p><b>The assistant answers</b>How-tos, for more customers at each stage. Setting suggestions, for a small group, and a person reads every one.</p></div>
           </li>
           <li data-tone="amber" className="is-leak">
             <div><p><b>If the router gets it wrong</b>A question about cancelling gets sorted as a how-to, and the assistant answers it after all.</p></div>
@@ -370,6 +376,32 @@ export function RouterSplit() {
           </li>
         </ul>
       </div>
+    </HoloFigure>
+  );
+}
+
+/* ---------- P5.7 */
+
+const FELL: { n: number; who: string; tone: Tone; gap?: { n: number; why: string } }[] = [
+  { n: 900, who: "Before launch, in either half", tone: "azure" },
+  { n: 840, who: "Now, without the assistant", tone: "azure", gap: { n: 60, why: "fewer anyway" } },
+  { n: 768, who: "Now, with the assistant", tone: "cyan", gap: { n: 72, why: "fewer because of the assistant" } },
+];
+
+/** How-to tickets from 1,000 customers: some of the fall would have happened without the assistant. The scale starts at 600. */
+export function FellAnyway() {
+  const at = (n: number) => `${((n - 600) / 300) * 100}%`;
+  return (
+    <HoloFigure title="Of the 132 tickets that went away, 60 would have gone anyway" caption="How-to tickets from 1,000 customers in four weeks. To make the differences easier to see, the bars start at 600. Invented numbers.">
+      <ul className="hz-p5-fell">
+        {FELL.map((f) => (
+          <li key={f.n} data-tone={f.tone}>
+            <p><b>{f.n}</b> {f.who}</p>
+            <div aria-hidden="true"><i style={{ width: at(f.n) }} />{f.gap && <s style={{ left: at(f.n), width: `${(f.gap.n / 300) * 100}%` }} />}</div>
+            {f.gap && <p className="hz-p5-gap" data-tone={f.tone === "cyan" ? "teal" : "amber"}><b>{f.gap.n}</b> {f.gap.why}</p>}
+          </li>
+        ))}
+      </ul>
     </HoloFigure>
   );
 }

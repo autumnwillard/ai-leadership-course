@@ -16,8 +16,8 @@ const LANES: Lane[] = [
     rows: [
       ["Such as", "A help link, or the wording of a button"],
       ["If it's wrong", "People are confused for a while"],
-      ["An engineer", "Reads what changed"],
-      ["A PM", "Can ship it"],
+      ["Who checks it", "An engineer reads what changed"],
+      ["Who ships it", "The PM can"],
     ],
   },
   {
@@ -25,8 +25,8 @@ const LANES: Lane[] = [
     rows: [
       ["Such as", "A new filter, or a different layout"],
       ["If it's wrong", "People get stuck until it's switched off"],
-      ["An engineer", "Reviews the code, and somebody also tries it in the running app"],
-      ["A PM", "Can ship it"],
+      ["Who checks it", "An engineer reviews the code. A designer looks at it in the running app, or it follows a pattern they've already agreed"],
+      ["Who ships it", "The PM can"],
     ],
   },
   {
@@ -34,8 +34,8 @@ const LANES: Lane[] = [
     rows: [
       ["Such as", "Money, customer data, who can see what, connections to other systems, messages to customers"],
       ["If it's wrong", "Somebody has been charged, or has seen something private"],
-      ["An engineer", "Builds the real thing"],
-      ["A PM", "Describes the problem, and can attach a prototype"],
+      ["Who checks it", "Whoever owns the rule or price approves it. Then it's tested on real cases, and a few customers get it first"],
+      ["Who ships it", "An engineer is responsible for it, and can use the PM's change or rebuild it"],
     ],
   },
 ];

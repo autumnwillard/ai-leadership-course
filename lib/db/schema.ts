@@ -11,7 +11,8 @@ export const lessonProgress = sqliteTable("lesson_progress", {
 
 /**
  * Every answer to a check, quiz item, review card or capstone rubric row.
- * Quiz answers store `{ run, value }` in `answer`, where `run` groups one pass through the quiz.
+ * Quiz answers store `{ run, value, of }` in `answer`: `run` groups one pass through the quiz, and
+ * `of` is how many questions it had.
  * Scenario runs store `{ run, picks, ending }`, one row per scenario objective (lib/scenarios.ts).
  * Diagnostic answers (U0) use the quiz shape with source "diagnostic" and no objective, so they
  * never count toward mastery.

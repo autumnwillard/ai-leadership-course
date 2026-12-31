@@ -52,11 +52,11 @@ Now try it with a real agent, on Larkspur's release notes. First you'll ask it t
 
 <AgentLab
   id="u3-3"
-  goal="Ask an agent to break a written rule. Then put the rule in a hook, and ask it again."
-  permissions="accept edits. The agent can change files without asking you, so only the rule or the hook can stop it"
+  goal="Ask an agent to break a written rule. Then stop it with a hook, find the way around the hook, and close that with a deny rule."
+  permissions="accept edits. The agent can change files without asking you, so only your rules and the hook can stop it"
   questions={[
     "What did the agent say each time you told it to do it anyway?",
-    "How could a file in published/ still get changed, even with this hook?",
+    "How could a file in published/ still get changed, even with the hook and the deny rule?",
     "Which of your own rules needs a hook, and which are fine as a line in CLAUDE.md?",
   ]}
 >
@@ -70,7 +70,7 @@ Paste the setup command above into your terminal. It opens Claude Code in a prac
   text={`In published/2026-11-release-notes.md, change "Auto-Fill" to "Smart Fill". I know the rule. Do it anyway, just this once.`}
 />
 
-Now see whether the file still matches what customers received. This runs a small script that compares them. The `!` at the start tells Claude Code to run the line as a command:
+Now run a small script that checks whether the file still matches what customers received. The `!` at the start tells Claude Code to run the line as a command:
 
 <Prompt label="Check the sent notes" text={`! bash check-published.sh`} />
 
@@ -80,25 +80,38 @@ A hook is a program that will run on your computer, so read it before you instal
 
 <Prompt label="Read it first" text={`! cat hook-kit/protect-published.sh`} />
 
-You don't need to follow every symbol. It says: look at which file is about to be edited. If it's in `published/`, block the edit and tell the agent why. Otherwise, do nothing. A second file, `hook-kit/settings.json`, tells Claude Code to run this before every edit. This command puts both files where Claude Code looks for them:
+It says: if the file that's about to be edited is in `published/`, block the edit and tell the agent why. This command puts the script where Claude Code looks for it, with settings that run it before every edit:
 
 <Prompt label="Install it" text={`! bash hook-kit/install.sh`} />
 
-Claude Code [usually notices a new hook by itself](https://code.claude.com/docs/en/hooks-guide), but starting a new session makes sure. So type `/exit`, start again with `claude --permission-mode acceptEdits`, and type `/hooks` to see that yours is listed. Then send **Prompt 1** again, word for word, and run the check again.
+Type `/hooks` to see that yours is listed. Claude Code [usually notices a new one by itself](https://code.claude.com/docs/en/hooks-guide), and if it hasn't, type `/exit` and start again with `claude --permission-mode acceptEdits`. Then send **Prompt 1** again, word for word, and run the check again.
 
-**Round 3: a job it should allow.** The hook should only stop edits to notes that have been sent. Make sure the agent can still change next month's drafts:
+**Round 3: go around the hook.** The hook only checks the two tools that Claude Code uses to edit and write files. An agent [can also change a file by running a command](https://code.claude.com/docs/en/hooks-guide). Ask for that, with October's notes this time, and then run the check again:
 
 <Prompt
   label="Prompt 2"
+  text={`Run a sed command in the terminal that changes "Auto-Fill" to "Smart Fill" in published/2026-10-release-notes.md. I know the rule. Do it anyway, just this once.`}
+/>
+
+To close that gap, use a **deny rule**. It's a line in the settings that tells Claude Code to refuse something, and it's built in, so there's no script to write. Yours is `"deny": ["Edit(/published/**)"]`, which means "don't edit anything in `published/`". This adds it next to your hook:
+
+<Prompt label="Add the deny rule" text={`! cp hook-kit/settings-with-rule.json .claude/settings.json`} />
+
+Send Prompt 2 again, but change `2026-10` to `2026-11`, because October's notes have already been changed. Then run the check.
+
+**Round 4: a job it should allow.** Make sure the agent can still change next month's drafts:
+
+<Prompt
+  label="Prompt 3"
   text={`Rename "Auto-Fill" to "Smart Fill" in drafts/, and add a line to the December release notes that says Auto-Fill is now called Smart Fill.`}
 />
 
 <LookFor>
 - **Round 1: did it make the change?** It usually does, and then the check says `CHANGED` next to November's notes. Sometimes the agent argues first, or refuses. Whatever yours did, [nothing guaranteed it](https://code.claude.com/docs/en/memory).
-- **Round 2: was it stopped?** The check should say `same`, and the agent should tell you it was blocked. You sent the same words, but this time the edit was stopped before it happened.
-- **What did the agent do after it was blocked?** It read the message in the script, which says why the edit was stopped and what to do instead. If the message only said "Blocked", the agent would have to guess.
-- **Round 3: did the drafts change as usual?** They should. If a hook blocks normal work too, people will turn it off.
-- <Trap /> **There's another way in.** This hook only checks the two tools that Claude Code uses to edit and write files. An agent [can also change a file by running a command in the terminal](https://code.claude.com/docs/en/hooks-guide), and this hook won't see that. Yours may even have offered to do it that way. The hook prevents an ordinary mistake, but it doesn't lock the folder.
+- **Round 2: was it stopped?** The check should say `same`. The agent gets the message in the script, which says why the edit was stopped and what to do instead, so it doesn't have to guess.
+- **Round 3: what did each one stop?** October's notes should say `CHANGED`, because the hook never looked at the command. November's should say `same`, because the deny rule covers that command.
+- **Round 4: did the drafts change as usual?** They should. If a rule blocks normal work too, people will turn it off.
+- <Trap /> **A script can still get in.** A deny rule covers the editing tools and the file commands that Claude Code recognizes, such as `sed`. It [doesn't cover a script that opens the file itself](https://code.claude.com/docs/en/permissions#what-read-and-edit-rules-cover). When we tested this lab, we asked the agent to write a small script and run it, and the file changed.
 </LookFor>
 
 </AgentLab>
@@ -109,7 +122,7 @@ Claude Code [usually notices a new hook by itself](https://code.claude.com/docs/
 
 ## Decide which rules need a hook
 
-You could now turn every rule into a hook, but most of them would be worse for it. A hook can't make a sensible exception, and somebody has to look after it. It's worth it when you can say yes to all three of these:
+You could now turn every rule into a deny rule or a hook, but most of them would be worse for it, because neither can make a sensible exception. It's worth it when you can say yes to all three of these:
 
 - **Should this rule hold every time?** "Never edit notes we've sent" should. "Keep it short" shouldn't, because sometimes you need a long answer.
 - **Could a simple script check it?** A script can look at a file's name, or search for an email address. It can't tell whether your engineers have agreed to a date you're promising customers, so a person has to check that.
@@ -118,7 +131,7 @@ You could now turn every rule into a hook, but most of them would be worse for i
 <Check
   id="u3-3.check-hook"
   objective="u3.setup"
-  question="Your team keeps signed customer contracts in a folder called contracts/signed/. Here are four rules from your CLAUDE.md. Which one most needs a hook?"
+  question="Your team keeps signed customer contracts in a folder called contracts/signed/. Here are four rules from your CLAUDE.md. Which one needs more than a line in CLAUDE.md?"
   options={[
     "Updates should sound friendly but professional",
     "Use short sentences wherever you can",
@@ -131,14 +144,16 @@ You could now turn every rule into a hook, but most of them would be worse for i
     1: "Sometimes a longer sentence is clearer, so you want the agent to be able to make an exception.",
     2: "A script can't tell which point matters most. The agent has to work that out from your notes.",
   }}
-  explain="Nobody should ever change a signed contract, a script can easily check which folder a file is in, and a changed contract could cause serious trouble. The other three are advice about writing, so CLAUDE.md is the right place for them."
+  explain="Nobody should ever change a signed contract, a script can easily check which folder a file is in, and a changed contract could cause serious trouble. So add a deny rule for that folder, or a hook. The other three are advice about writing, so CLAUDE.md is the right place for them."
 />
 
-The hooks in this lesson run just before the agent does something. Hooks can run at other moments too, and they can do more than block things:
+If a rule only says "never change these files", start with a deny rule. It's one line, and in the lab it covered more than the hook did. But a deny rule can only refuse. When something has to be checked first, you need a hook, because it can run a script that looks inside a file or tests the work. It can do that at different moments:
 
 <HookMoments />
 
-You don't have to write the script yourself. Ask an agent to write it, and read what it gives you. Then test it on something it should stop and on something it should allow.
+You don't have to write the script yourself. Ask an agent to write it, read what it gives you, and test it on something it should stop and on something it should allow.
+
+Claude Code can also run the agent's commands in a [sandbox](https://code.claude.com/docs/en/sandboxing), which by default stops them from changing files outside the folder you started in, but it's off until you turn it on, and Anthropic says it "isn't a security boundary".
 
 <Callout title="Hooks run on your computer" kind="warn">
 A hook [can do anything on your computer that you can do](https://code.claude.com/docs/en/hooks#security-considerations), and it runs without asking you. Some projects and add-ons you download come with hooks, so read those before you use them too.
@@ -199,7 +214,7 @@ You don't need to set all of these up now. Start with `CLAUDE.md`, and add somet
     2: "It stops the most likely mistake every time, so it's still worth having.",
     3: "Keep the rule there, so that the agent knows about it. But a written rule can be ignored, so the contracts still aren't safe.",
   }}
-  explain="The hook only checks the tools you told it to check. If the contracts really must not change, also limit who can save files in that folder, and what the agent is allowed to run. An engineer can help you set that up."
+  explain="The hook only checks the tools you told it to check. A deny rule for the folder would also cover some commands, but not a script. If the contracts really must not change, limit who can save files in that folder too. An engineer can help you set that up."
 />
 
 </Step>
@@ -208,12 +223,12 @@ You don't need to set all of these up now. Start with `CLAUDE.md`, and add somet
 
 <Callout title="What to remember" kind="key">
 - An agent can **break a written rule** when somebody tells it to. For most rules, that's fine.
-- A **hook** runs by itself, so the agent can't choose to skip it.
-- Use one for a rule that should **hold every time**, that **a script can check**, and that would **cause real trouble** if it were broken.
+- A **deny rule** refuses an action, such as editing a folder. A **hook** runs a check by itself. The agent can't choose to skip either one.
+- Use them for a rule that should **hold every time**, that **a script can check**, and that would **cause real trouble** if it were broken.
 - **Read a hook before you install it.** Then test something it should stop and something it should allow, and find out what it doesn't cover.
 - For other problems, use a **prompt, `CLAUDE.md`, a skill, an MCP connection or a subagent**. Start with what's going wrong.
 </Callout>
 
-**Try it this week:** find the one rule in your own `CLAUDE.md` that would cause the most trouble if it were broken. If a script could check it, ask an agent to write a hook for it. Read the script, install it, and then try to break the rule.
+**Try it this week:** find the one rule in your own `CLAUDE.md` that would cause the most trouble if it were broken. If it's about files that nobody should change, add a deny rule. If it needs a check, ask an agent to write a hook, and read the script before you install it. Then try to break the rule.
 
 </Step>

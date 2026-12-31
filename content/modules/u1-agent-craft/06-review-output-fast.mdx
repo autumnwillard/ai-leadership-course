@@ -147,6 +147,14 @@ So what do you tell Priya? The files aren't ready, and now you can say exactly w
 
 > "Not yet. The agent cut the Starter discount in the billing file and changed the notice period in Legal's terms. The email also tells existing customers they'll pay more from January 1, and one FAQ answer still has the old price. I'll get those four things fixed and check the changes again."
 
+Before you move on, ask one more question: which of these four could a script have caught?
+
+- **The old price in the FAQ:** `check-prices.sh` already caught it.
+- **The Starter discount and the legal terms:** a script could catch both. It would compare the files with the last saved version, and fail if `terms.md` changed at all or if anything in `plans.csv` changed besides the Team price.
+- **The email:** only partly. A script can find a date, but somebody who knows what customers were promised has to read what the email says about it.
+
+So have the agent add those two checks now. Next time there's a price change, you can spend more of your ten minutes on the email.
+
 </Step>
 
 <Step>

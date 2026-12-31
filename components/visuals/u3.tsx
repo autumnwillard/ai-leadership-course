@@ -28,7 +28,7 @@ export function PriceOfMistake() {
                 <p>
                   <b>{t.name}</b>
                   <span>
-                    {c.total.toFixed(1)} h: {worth ? "read a sample" : "check each one"}
+                    {c.total.toFixed(1)} h: {worth ? "saves time" : "costs more"}
                   </span>
                 </p>
                 <div className="hz-u3-bar" aria-hidden="true">
@@ -49,12 +49,11 @@ export function PriceOfMistake() {
   );
 }
 
-const RUNGS: { name: string; you: string; gate: string; agents: number[]; tone: Tone }[] = [
-  { name: "Unattended", you: "It runs while you do something else.", gate: "set limits it can't cross, and have someone read a sample.", agents: [186], tone: "cyan" },
-  { name: "Parallel", you: "Two or more agents work at once.", gate: "make sure the jobs don't depend on each other, and that you have time to read all the results.", agents: [140, 178], tone: "cyan" },
-  { name: "Longer", you: "You hand over a bigger job.", gate: "agree on a plan, and on when it should stop.", agents: [116], tone: "cyan" },
-  { name: "Checked", you: "It works alone, and you read each result.", gate: "watch enough runs to know what its mistakes look like.", agents: [86], tone: "cyan" },
-  { name: "Watched", you: "You approve each step.", gate: "", agents: [56], tone: "teal" },
+const RUNGS: { name: string; you: string; gate: string; agent: number; tone: Tone }[] = [
+  { name: "Sampled", you: "It runs while you do something else, and you read some of the results.", gate: "set limits it can't cross, and see what it does when something goes wrong.", agent: 186, tone: "cyan" },
+  { name: "Filtered", you: "A script stops the mistakes you know about, and you read what it can't judge.", gate: "turn the mistakes you've found into a check.", agent: 142, tone: "cyan" },
+  { name: "Checked", you: "It works alone, and you read each result.", gate: "watch enough runs to know what its mistakes look like.", agent: 99, tone: "cyan" },
+  { name: "Watched", you: "You approve each step.", gate: "", agent: 56, tone: "teal" },
 ];
 
 /** U3.1: the ladder itself, with the gap between you and the agent widening as you climb. */
@@ -73,12 +72,10 @@ export function TrustLadder() {
             <svg viewBox="0 0 208 44" aria-hidden="true" className="hz-u3-gap">
               <g data-tone="azure">
                 <HoloGlyph name="person" x={20} y={22} size={34} />
-                {r.agents[0] > 60 && <path className="hz-q" strokeDasharray="2 5" d={`M40 24H${r.agents[0] - 20}`} />}
+                {r.agent > 60 && <path className="hz-q" strokeDasharray="2 5" d={`M40 24H${r.agent - 20}`} />}
               </g>
               <g data-tone="violet">
-                {r.agents.map((x) => (
-                  <HoloGlyph key={x} name="agent" x={x} y={22} size={34} />
-                ))}
+                <HoloGlyph name="agent" x={r.agent} y={22} size={34} />
               </g>
             </svg>
           </li>
@@ -137,7 +134,7 @@ const NEEDS: { ask: string; hint: string; parts: Part[] }[] = [
       { when: "One kind of job", title: "Skill", text: "Opened when that job comes up.", icon: "book", tone: "azure" },
     ],
   },
-  { ask: "It knows the rule, but it doesn't always follow it", hint: "And you need it to, every time", parts: [{ title: "Hook", text: "Runs by itself. The check has to be simple enough for a script.", icon: "lock", tone: "cyan" }] },
+  { ask: "It knows the rule, but it doesn't always follow it", hint: "And you need it to, every time", parts: [{ title: "Deny rule or hook", text: "A deny rule refuses an action. A hook runs a check that a script can do.", icon: "lock", tone: "cyan" }] },
   { ask: "It can't open something it needs", hint: "You keep copying it in from another system", parts: [{ title: "MCP connection", text: "Lets the agent use that system itself.", icon: "plug", tone: "cyan" }] },
   { ask: "It has to read a lot to find one answer", hint: "And all that reading would fill up your session", parts: [{ title: "Subagent", text: "Does the reading separately and brings back the answer.", icon: "agent", tone: "cyan" }] },
 ];

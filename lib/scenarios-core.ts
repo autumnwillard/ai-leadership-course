@@ -61,7 +61,7 @@ export type ScenarioEnding = {
 
 export type ScenarioNode = {
   title: string;
-  /** Who the situation comes from, e.g. "Dana · EM, Support Tools". */
+  /** Who the situation comes from, e.g. "Marcus · Engineering manager". */
   from?: string;
   situation: string;
   artifacts: ScenarioArtifact[];

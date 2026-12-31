@@ -2,8 +2,8 @@ id: e3-review-quality-and-security
 code: E3
 title: "Review, quality and security"
 block: engineering
-hours: 1.0
-summary: ""
+hours: 1.25
+summary: "Keep up with more code changes than people can read. The first lesson shows how to turn a review comment you keep repeating into an automatic check."
 artifact: "a review-lanes policy"
 objectives:
   - id: e3.flow
@@ -20,14 +20,38 @@ lessons:
     summary: "Where the queue moves: review, then tests, then merging. What an AI reviewer catches and misses → bottleneck simulator."
     minutes: 10
   - slug: 02-compile-a-review-comment
-    title: "Compile a review comment"
-    summary: "For the whole codebase: turn a repeated comment into a lint rule, hook or `AGENTS.md` rule, then verify it fires on everyone's changes."
-    minutes: 10
+    title: "Turn a repeated review comment into a check"
+    summary: "Decide which of your team's repeated review comments a script could catch, test the check before you turn it on, and tell the team about it."
+    minutes: 35
+    objectives: [e3.rules]
+    goals:
+      - text: "Decide whether to make a repeated mistake impossible, have a script stop it, or leave it for a person to spot."
+        practice: "Choose which comments to turn into checks"
+      - text: "Try a check on changes you know are bad and on good ones, before everybody's work has to pass it."
+        practice: "Choose which comments to turn into checks"
+      - text: "Tell your team about a new check, including what to do when it's wrong."
+        practice: "Tell the team about the new check"
+    sources:
+      - fact: pstack-order-for-repeated-mistakes
+        for: "The order to try things in when a mistake keeps coming back"
+      - fact: pstack-prove-a-check
+        for: "Trying a new check on a mistake that really happened"
+      - fact: hooks-basics
+        for: "What a hook in Claude Code does"
+      - fact: git-pre-commit-can-be-skipped
+        for: "People can skip a check that runs when they save a change"
+      - fact: github-required-status-checks
+        for: "Requiring a check to pass before a change goes in"
+      - fact: deny-rule-file-coverage
+        for: "What the lab's settings block, and what they don't"
     lab:
       id: e3-2
-      title: "Compile a review comment"
-      minutes: 10
+      title: "Turn a repeated review comment into a check"
+      minutes: 15
       where: terminal
+      whereWhy: "The agent writes a script and runs the project's tests in the lab folder."
+      folder: e3-2-log-check
+      mode: acceptEdits
   - slug: 03-risk-classified-review-lanes
     title: "Risk-classified review lanes"
     summary: "Which changes a person must read, and which an AI reviewer can clear → design lanes for a fictional codebase."

@@ -210,11 +210,8 @@ export function ReviewSession({
               <h3 className="hud-title">Objectives practiced</h3>
               <ul>
                 {practised.map((id) => (
-                  <li key={id}>
-                    <p>
-                      <span className="num">{id}</span>
-                      {objectives[id].text}
-                    </p>
+                  <li key={id} data-objective={id}>
+                    <p>{objectives[id].text}</p>
                     <MasteryIndicator level={objectives[id].level} checkDue={objectives[id].checkDue} variant="chip" />
                   </li>
                 ))}

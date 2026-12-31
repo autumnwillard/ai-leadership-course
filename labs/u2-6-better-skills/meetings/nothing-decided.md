@@ -1,6 +1,6 @@
 # Waitlist ideas, Mon Nov 9, 2026
 
-Present: Priya (product), Dana (research), Marcus (engineering)
+Present: Priya (product), Dana (design), Marcus (engineering)
 
 - Talked about whether offices want a waitlist for full days.
 - Dana: two of six interviews mentioned it, neither as the main problem.

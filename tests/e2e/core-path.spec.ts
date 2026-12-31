@@ -1,0 +1,171 @@
+import { createClient } from "@libsql/client";
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { CORE, PLANNED } from "./course";
+
+// The core path (lib/path.ts) beyond the map: a deeper lesson's page, the quiz it adds questions to,
+// home after a week away and at the end of the path, and "I can't run labs".
+
+const SHOTS = process.env.SHOT_DIR;
+const NAV = { timeout: 60_000 };
+const DAY = 86_400_000;
+const DEEPER = "u1-agent-craft/03-context-that-persists";
+const FIRST = ["u0-start-here/00-what-ai-is", "u0-start-here/03-meet-larkspur", "u1-agent-craft/01-the-agent-loop-felt"];
+
+async function sql(statements: { sql: string; args?: (string | number | null)[] }[]) {
+  const db = createClient({ url: "file:data/test.db", timeout: 5000 });
+  try {
+    for (const s of statements) await db.execute({ sql: s.sql, args: s.args ?? [] });
+  } finally {
+    db.close();
+  }
+}
+const clear = () => sql([{ sql: "DELETE FROM lesson_progress" }, { sql: "DELETE FROM activity" }]).catch(() => {}); // no tables before the first request
+
+/** Lessons in the order they were opened, the last one `ago` days back. A step means it isn't finished. */
+const seed = (rows: [key: string, step?: number][], ago = 0) =>
+  sql(
+    rows.map(([key, step], i) => {
+      const at = Date.now() - ago * DAY - (rows.length - i) * 60_000;
+      return {
+        sql: "INSERT OR REPLACE INTO lesson_progress (lesson_key, status, step, started_at, completed_at) VALUES (?, ?, ?, ?, ?)",
+        args: [key, step === undefined ? "completed" : "started", step ?? 3, at, step === undefined ? at : null],
+      };
+    }),
+  );
+
+test.describe.configure({ mode: "serial" });
+test.beforeEach(async ({ page }) => {
+  test.slow(); // first compiles under `next dev`
+  await page.addInitScript(() => sessionStorage.setItem("sb-boot", "1"));
+  await page.goto("/settings");
+  await clear();
+});
+test.afterAll(clear);
+
+const readout = (page: Page) => page.locator("section.gm-read");
+// While the page streams in, a hidden copy of the header can be in the document too.
+const meta = (page: Page) => page.locator(".lsn-meta").filter({ visible: true });
+
+async function check(page: Page, name: string, show?: Locator) {
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await show?.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(700); // fades, and the title after a refresh
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${name} scrolls sideways at ${width}`).toBeLessThanOrEqual(0);
+    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name}-${width}.png` });
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
+}
+
+test("a deeper lesson is labelled, goes on to the next core one, and offers the others by keyboard", async ({ page }) => {
+  await page.goto(`/m/${DEEPER}`);
+  await expect(meta(page)).toContainText("Go deeper", NAV);
+  await expect(meta(page)).toContainText(/\d+ min \+ \d+ min lab/);
+  await expect(page.getByRole("link", { name: "Next lesson" })).toHaveAttribute("href", "/m/u1-agent-craft/05-off-the-rails");
+  await check(page, "deeper-lesson");
+
+  const more = page.locator("details", { hasText: "Go deeper in U1: 1 optional lesson" });
+  await more.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  await expect(more.getByRole("link", { name: /^U1\.4 / })).toBeFocused();
+  await check(page, "deeper-links", more);
+
+  await page.goto(`/m/${FIRST[2]}`);
+  await expect(meta(page)).toBeVisible(NAV);
+  await expect(meta(page)).not.toContainText("Go deeper");
+});
+
+test("finishing a deeper lesson adds its questions to the module quiz", async ({ page }) => {
+  const count = page.locator(".qz-stats dd").first();
+  await page.goto("/m/u1-agent-craft/quiz");
+  const before = Number(await count.innerText(NAV));
+  await expect(page.locator(".qz-intro")).toContainText("about the core lessons");
+  await seed([[DEEPER]]);
+  await page.reload();
+  await expect.poll(async () => Number(await count.innerText()), NAV).toBeGreaterThan(before);
+});
+
+test("home says who it's for, how long it is and what's still planned", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".home-intro")).toContainText("For product and engineering managers", NAV);
+  await expect(page.locator(".home-intro")).toContainText(new RegExp(`${CORE.length} lessons, about [\\d.]+ hours`));
+  await expect(page.locator(".home-intro")).toContainText(`${PLANNED} more lessons are planned`);
+  await check(page, "home-new");
+});
+
+test("after a core lesson home goes on along the path, and finishing the module's core ones finishes it", async ({ page }) => {
+  await seed([...FIRST.map((k): [string] => [k]), [CORE[3].key, 2]]);
+  await page.goto("/");
+  await expect(readout(page)).toContainText("Current mission", NAV);
+  await expect(readout(page)).toContainText("Resume");
+  await check(page, "home-active");
+
+  await seed([[CORE[3].key]]);
+  await page.reload();
+  await expect(readout(page).getByRole("link", { name: "Start" })).toHaveAttribute("href", "/m/u1-agent-craft/05-off-the-rails", NAV);
+  await expect(readout(page).getByRole("link", { name: "2 “Go deeper” lessons in U1" })).toBeVisible();
+  await seed([["u1-agent-craft/05-off-the-rails"], ["u1-agent-craft/06-review-output-fast"]]);
+  await page.reload();
+  await expect(readout(page).getByRole("heading", { name: "Module complete" })).toBeVisible(NAV);
+});
+
+test("after a week away home says where they were and shows up to three cards due", async ({ page }) => {
+  await seed([...FIRST.map((k): [string] => [k]), [CORE[3].key, 2]], 6);
+  await page.goto("/");
+  await expect(readout(page).getByRole("heading", { name: "Current mission" })).toBeVisible(NAV);
+
+  await seed([...FIRST.map((k): [string] => [k]), [CORE[3].key, 2]], 9);
+  await page.reload();
+  await expect(readout(page).getByRole("heading", { name: "Welcome back" })).toBeVisible(NAV);
+  await expect(readout(page)).toContainText(/You were on step 3 of \d+: \S/);
+  await expect(readout(page).getByRole("link", { name: "Resume" })).toHaveAttribute("href", `/m/${CORE[3].key}`);
+  const cards = await readout(page).getByRole("listitem").count();
+  expect(cards).toBeGreaterThan(0);
+  expect(cards).toBeLessThanOrEqual(3);
+  await expect(readout(page).getByRole("link", { name: /^Review \d+ cards?$/ })).toHaveAttribute("href", "/review");
+  await check(page, "home-away");
+});
+
+test("the course is complete when the core path is", async ({ page }) => {
+  await seed(CORE.map((l): [string] => [l.key]));
+  await page.goto("/");
+  await expect(readout(page).getByRole("heading", { name: "Course complete" })).toBeVisible(NAV);
+  await expect(readout(page)).toContainText(`All ${CORE.length} core lessons done`);
+  await check(page, "home-done");
+});
+
+test("“I can't run labs” hides labs and their time, stays on, and each lab can still be opened", async ({ page }) => {
+  await page.goto("/m/u0-start-here/00-what-ai-is");
+  const toggle = page.getByRole("switch", { name: "I can’t run labs" });
+  await expect(toggle).toHaveAttribute("aria-checked", "false", NAV);
+  await page.waitForLoadState("networkidle");
+  await toggle.focus();
+  await page.keyboard.press("Space");
+  await expect(toggle).toHaveAttribute("aria-checked", "true");
+  await check(page, "u01-need", toggle);
+
+  await page.goto(`/m/${FIRST[2]}`);
+  const lab = page.getByRole("region", { name: "Watch an agent work" });
+  const show = page.getByRole("button", { name: "Show the lab" });
+  await expect(show).toBeVisible(NAV);
+  await expect(lab).toBeHidden();
+  await expect(meta(page)).not.toContainText(/min lab/, { useInnerText: true });
+  await page.waitForLoadState("networkidle");
+  await show.focus();
+  await check(page, "lab-hidden", show);
+  await page.keyboard.press("Enter");
+  await expect(lab).toBeVisible();
+  await expect(page.getByRole("button", { name: "Hide the lab" })).toBeFocused();
+
+  await page.goto("/settings");
+  await expect(toggle).toHaveAttribute("aria-checked", "true", NAV);
+  await check(page, "settings");
+  await toggle.click();
+  await page.goto(`/m/${FIRST[2]}`);
+  await expect(lab).toBeVisible(NAV);
+  await expect(show).toBeHidden();
+});

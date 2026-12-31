@@ -7,6 +7,7 @@ import { labCommands } from "@/lib/lab-commands";
 import { CopyBlock } from "./copy-block";
 import { CheckBack } from "./check-back";
 import { InlineText } from "./inline-text";
+import { LabGate } from "./lab-gate";
 import "./blocks.css";
 
 const WHERE_VALUE: Record<LabMeta["where"], string> = {
@@ -56,96 +57,98 @@ export async function AgentLab({
   const bars = EFFORT_BARS[lab.effort];
 
   return (
-    <section
-      aria-labelledby={`lab-${id}`}
-      className="not-prose lab hud-ticks"
-    >
-      <header className="lab-hd">
-        <span className="lab-kicker">
-          <FlaskConical aria-hidden className="size-4" /> Agent lab · <span className="num">{module.code}</span>
-        </span>
-        <span className="ml-auto flex flex-wrap items-center gap-3">
-          <span className="num flex items-center gap-1 text-caption text-dim">
-            <Timer aria-hidden className="size-3.5" /> ~{lab.minutes} min
+    <LabGate minutes={lab.minutes}>
+      <section
+        aria-labelledby={`lab-${id}`}
+        className="not-prose lab hud-ticks"
+      >
+        <header className="lab-hd">
+          <span className="lab-kicker">
+            <FlaskConical aria-hidden className="size-4" /> Agent lab · <span className="num">{module.code}</span>
           </span>
-          <LabTag where={lab.where} />
-        </span>
-      </header>
-
-      <div className="space-y-6 px-5 pb-6 pt-4">
-        <div>
-          <h3 id={`lab-${id}`} className="font-display text-h3 font-semibold text-fg">
-            {lab.title}
-          </h3>
-          {goal && <p className="mt-1 text-dim">{goal}</p>}
-        </div>
-
-        <div>
-          <p className="lab-sec-h mb-2">Mission parameters</p>
-          <dl className="lab-params">
-            <Param icon={<MonitorSmartphone aria-hidden className="size-3.5" />} term="Where" value={WHERE_VALUE[lab.where]} why={lab.whereWhy} />
-            <Param
-              icon={<Cpu aria-hidden className="size-3.5" />}
-              term="Model"
-              value={lab.tier === "any" ? "Any" : tier.label}
-              detail={lab.tier !== "any" && tier.examples.length ? `today: ${tier.examples.join(", ")}` : undefined}
-              why={lab.tierWhy}
-              muted={lab.tier === "any"}
-            />
-            <Param
-              icon={<Gauge aria-hidden className="size-3.5" />}
-              term="Effort"
-              value={lab.effort === "any" ? "Default" : lab.effort[0].toUpperCase() + lab.effort.slice(1)}
-              meter={bars}
-              why={lab.effortWhy}
-              muted={lab.effort === "any"}
-            />
-          </dl>
-        </div>
-
-        <p className="flex items-start gap-2 text-ui text-dim">
-          <ShieldCheck aria-hidden className="mt-0.5 size-4 shrink-0" />
-          <span>
-            Use only the fictional data in this lab, never real customer data.
-            {lab.where !== "chat" && <> Permission mode: {permissions}.{cmds && " The setup command starts in the right mode."}</>}
+          <span className="ml-auto flex flex-wrap items-center gap-3">
+            <span className="num flex items-center gap-1 text-caption text-dim">
+              <Timer aria-hidden className="size-3.5" /> ~{lab.minutes} min
+            </span>
+            <LabTag where={lab.where} />
           </span>
-        </p>
+        </header>
 
-        {(folderCmd || setup) && (
-          <LabSection n={1} title="Setup">
-            {cmds && (
-              <>
-                <CopyBlock label="Setup · shell" text={cmds.start} shell />
-                <p className="mt-2 max-w-[65ch] text-caption text-dim">
-                  The lab runs from a copy in <code className="font-code">~/starboard-labs</code>, which keeps your lab separate from the course files.
-                </p>
-              </>
-            )}
-            {setup && (
-              <div className="mt-2 max-w-[65ch] [&_code]:bg-plate [&_code]:px-1 [&_code]:font-code [&_code]:text-[0.9em]">
-                <InlineText>{setup}</InlineText>
-              </div>
-            )}
-            {cmds && (
-              <div className="mt-4">
-                <p className="mb-2 max-w-[65ch] text-caption text-dim">
-                  Start over: deletes your lab copy and copies a fresh one. This discards your changes to the lab copy.
-                </p>
-                <CopyBlock label="Start over · shell" text={cmds.reset} shell />
-              </div>
-            )}
-          </LabSection>
-        )}
-
-        <LabSection n={folderCmd || setup ? 2 : 1} title="Run it">
-          <div className="space-y-3 text-ink [&>p]:max-w-[65ch] [&_code]:bg-plate [&_code]:px-1 [&_code]:font-code [&_code]:text-[0.9em]">
-            {children}
+        <div className="space-y-6 px-5 pb-6 pt-4">
+          <div>
+            <h3 id={`lab-${id}`} className="font-display text-h3 font-semibold text-fg">
+              {lab.title}
+            </h3>
+            {goal && <p className="mt-1 text-dim">{goal}</p>}
           </div>
-        </LabSection>
 
-        <CheckBack labId={id} questions={questions} />
-      </div>
-    </section>
+          <div>
+            <p className="lab-sec-h mb-2">Mission parameters</p>
+            <dl className="lab-params">
+              <Param icon={<MonitorSmartphone aria-hidden className="size-3.5" />} term="Where" value={WHERE_VALUE[lab.where]} why={lab.whereWhy} />
+              <Param
+                icon={<Cpu aria-hidden className="size-3.5" />}
+                term="Model"
+                value={lab.tier === "any" ? "Any" : tier.label}
+                detail={lab.tier !== "any" && tier.examples.length ? `today: ${tier.examples.join(", ")}` : undefined}
+                why={lab.tierWhy}
+                muted={lab.tier === "any"}
+              />
+              <Param
+                icon={<Gauge aria-hidden className="size-3.5" />}
+                term="Effort"
+                value={lab.effort === "any" ? "Default" : lab.effort[0].toUpperCase() + lab.effort.slice(1)}
+                meter={bars}
+                why={lab.effortWhy}
+                muted={lab.effort === "any"}
+              />
+            </dl>
+          </div>
+
+          <p className="flex items-start gap-2 text-ui text-dim">
+            <ShieldCheck aria-hidden className="mt-0.5 size-4 shrink-0" />
+            <span>
+              Use only the fictional data in this lab, never real customer data.
+              {lab.where !== "chat" && <> Permission mode: {permissions}.{cmds && " The setup command starts in the right mode."}</>}
+            </span>
+          </p>
+
+          {(folderCmd || setup) && (
+            <LabSection n={1} title="Setup">
+              {cmds && (
+                <>
+                  <CopyBlock label="Setup · shell" text={cmds.start} shell />
+                  <p className="mt-2 max-w-[65ch] text-caption text-dim">
+                    The lab runs from a copy in <code className="font-code">~/starboard-labs</code>, which keeps your lab separate from the course files.
+                  </p>
+                </>
+              )}
+              {setup && (
+                <div className="mt-2 max-w-[65ch] [&_code]:bg-plate [&_code]:px-1 [&_code]:font-code [&_code]:text-[0.9em]">
+                  <InlineText>{setup}</InlineText>
+                </div>
+              )}
+              {cmds && (
+                <div className="mt-4">
+                  <p className="mb-2 max-w-[65ch] text-caption text-dim">
+                    Start over: deletes your lab copy and copies a fresh one. This discards your changes to the lab copy.
+                  </p>
+                  <CopyBlock label="Start over · shell" text={cmds.reset} shell />
+                </div>
+              )}
+            </LabSection>
+          )}
+
+          <LabSection n={folderCmd || setup ? 2 : 1} title="Run it">
+            <div className="space-y-3 text-ink [&>p]:max-w-[65ch] [&_code]:bg-plate [&_code]:px-1 [&_code]:font-code [&_code]:text-[0.9em]">
+              {children}
+            </div>
+          </LabSection>
+
+          <CheckBack labId={id} questions={questions} />
+        </div>
+      </section>
+    </LabGate>
   );
 }
 

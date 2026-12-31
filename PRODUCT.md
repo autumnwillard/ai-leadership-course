@@ -10,7 +10,7 @@ web
 
 ## Users
 
-Product managers, engineering managers and people who want to lead both kinds of team through AI adoption. Each person runs their own local copy. Mixed technical background. They know APIs and MCP and have used AI tools, but learned ad hoc, so expect gaps in: a coherent mental model, judging technical proposals, productivity evidence, the agent security model, cost mechanics and leading adoption. They study in 10–15 minute sessions, about 20 hours in total, on localhost.
+Product managers, engineering managers and people who want to lead both kinds of team through AI adoption. Each person runs their own local copy. Mixed technical background. They know APIs and MCP and have used AI tools, but learned ad hoc, so expect gaps in: a coherent mental model, judging technical proposals, productivity evidence, the agent security model, cost mechanics and leading adoption. They study in 10–15 minute sessions, on localhost. The app adds up how long the course takes from the lessons that are written, so no total is written down here.
 
 ## Product Purpose
 
@@ -30,7 +30,7 @@ A course built around real agent labs: the app gives precise instructions, the l
 ## Capabilities and Constraints
 
 - Screens: Dashboard, Course map, Lesson (one scrolling page, sticky bar with Mark complete and Next), Module quiz (80% to pass, retake any time), Review (FSRS queue), Glossary, Progress, Settings, Labs index.
-- Curriculum: Use (U0–U3) → Judge (J1–J5) → Lead (L1) → Engineering (E1–E3) / Product (P1–P5) → Capstones. 96 lessons, 36 agent labs. Nothing is locked.
+- Curriculum: Use (U0–U3) → Judge (J1–J5) → Lead (L1) → Engineering (E1–E3) / Product (P1–P5) → Capstones. 99 lessons, 36 agent labs. Nothing is locked.
 - Per-objective mastery: Not started → Attempted → Familiar → Proficient → Mastered. Mastered needs a correct answer on a later spaced check, and levels decay.
 - Confidence rating (Guess / Unsure / Sure) on every check; confident wrong answers come back sooner.
 - No XP, leaderboards or punitive daily streaks.

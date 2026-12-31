@@ -56,7 +56,7 @@ export function SwitchoffToy() {
       title="Write the rule for switching it off"
       goal={
         <>
-          On Monday the assistant goes live for how-to answers and setting suggestions. Below is the rule that Jordan, from Sales, wrote for switching it off. Play it to see what the first four weeks would be like, then change it. You can add a second rule. <b>Can you stop each problem the day it&apos;s found, and leave on whatever still works?</b>
+          On Monday the assistant goes live for its first customers, with how-to answers and setting suggestions. Below is the rule that Jordan, from Sales, wrote for switching it off. Play it to see what the first four weeks would be like, then change it. You can add a second rule. <b>Can you stop each problem the day it&apos;s found, and leave on whatever still works?</b>
         </>
       }
       note="The events and numbers are invented."

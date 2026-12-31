@@ -85,6 +85,8 @@ Now you'll do what Raj did, with a different 20 answers, and look at the missed 
   text={`Read criteria.md and answers.csv. Grade all 20 answers and write agent-grades.csv with the columns id,label,reason, where label is pass or fail. Judge each answer only against its help_center_facts and the criteria. Do not open my-labels.csv or reference-labels.csv.`}
 />
 
+The folder's settings also stop Claude's file tools from opening those two files. They [don't cover a script that opens a file](https://code.claude.com/docs/en/permissions#what-read-and-edit-rules-cover), so the prompt says it as well.
+
 **3. Compare the two sets.** Open a second terminal in the lab folder and run this:
 
 <Prompt label="Your terminal" text={`node compare.mjs`} />
@@ -156,6 +158,21 @@ So what do you tell Priya about Raj's grader? It missed 4 of 6 bad answers, so i
 
 <Step>
 
+## Agree who decides what "good" means
+
+Look at what your marks are used for now. The grader is judged by them, and the team changes the assistant until it passes them. So if you mark an answer as good, the team will build more answers like it. Your marked examples have become the description of what the product should do.
+
+Some companies do this on purpose. Vanessa Lee, a VP of Product at Shopify, [said in March 2026](https://productschool.com/resources/product-podcast/vanessa-lee-shopify-transforming-saas-ai-native) that a PRD (a document describing what to build) "used to define what 'good' looks like. Now, we use this tool so PMs can define quality by grading conversations over and over." Two PMs grade the same conversation, to check that they agree. (Shopify sells the assistant that has these conversations.)
+
+So treat the examples like any other product decision:
+
+- **Who agrees them?** Name one person who settles disagreements. At Larkspur that could be you, with Sam from Support checking the facts.
+- **When do they change?** Look at them again when the product, the help center or a rule changes, or when a real answer shows that a mark was wrong. Write down what changed and why, and then run the grader again, because its old score no longer counts.
+
+</Step>
+
+<Step>
+
 ## Would you trust these two graders?
 
 <Check
@@ -205,6 +222,7 @@ So what do you tell Priya about Raj's grader? It missed 4 of 6 bad answers, so i
 - When someone tells you how often a grader agrees, ask **how many bad answers it missed.**
 - After you change a rule, **test it on answers you haven't looked at.**
 - Twenty answers can show you a weak grader. They can't prove a good one.
+- Your marked examples **define what good means,** so agree who can change them.
 </Callout>
 
 **Try it this week:** collect 20 real answers from an AI tool you use. Include the bad ones you know about. Mark them, have an AI mark them too, and count what it missed.

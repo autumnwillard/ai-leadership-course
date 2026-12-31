@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # The unattended run. Nobody can approve anything while it works, so whatever
-# would need approval and isn't allowed below is refused.
+# would need approval and isn't allowed below is refused. Reading this folder
+# needs no approval. Don't add a bare "Read": it also allows files outside it.
 set -uo pipefail
 cd "$(dirname "$0")"
 [ -d .git ] || { echo "Run setup first: bash setup.sh"; exit 1; }
@@ -14,7 +15,7 @@ git add contract.md && git diff --cached --quiet || git commit -q -m "Contract f
 echo "Started $(date +%H:%M). You can walk away."
 claude -p "Carry out the contract in contract.md." \
   --permission-mode dontAsk \
-  --allowedTools "Read" "Edit(/articles/**)" "Edit(/log.md)" \
+  --allowedTools "Edit(/articles/**)" "Edit(/log.md)" \
   --disallowedTools "Read(/answers.md)" \
   --max-turns 60 \
   --max-budget-usd 3 \

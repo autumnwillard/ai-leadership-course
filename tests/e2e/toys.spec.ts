@@ -65,7 +65,7 @@ for (const width of [1280, 390]) {
     test("trust: each job has its own best setting", async ({ page }) => {
       await page.goto("/m/u3-scaling-yourself/01-the-trust-ladder");
       const t = toy(page, "Fifty runs");
-      for (const [job, setting] of [["Team digest", /read a sample/], ["Ticket sorting", /read a sample/], ["Customer emails", /Check each result/]] as const) {
+      for (const [job, setting] of [["Team digest", /read a sample/], ["Ticket sorting", /script stop known mistakes/], ["Customer emails", /Check each result/]] as const) {
         await t.getByRole("radio", { name: job }).check({ force: true });
         await t.getByRole("radio", { name: setting }).check();
         await t.getByRole("button", { name: "Run it 50 times" }).press("Enter");
@@ -83,8 +83,8 @@ for (const width of [1280, 390]) {
       await product.getByRole("button", { name: "1:00" }).press("Enter");
       await expect(product.getByRole("status")).toContainText("The 1:00 never reached Outlook");
       const people = toy(page, "Meet the people");
-      for (const n of ["Priya", "Marcus", "Gwen", "Jordan", "Sam"]) await people.getByRole("button", { name: n }).click();
-      await expect(people.getByText("5 of 5 met")).toBeVisible();
+      for (const n of ["Priya", "Marcus", "Dana", "Gwen", "Jordan", "Sam"]) await people.getByRole("button", { name: n }).click();
+      await expect(people.getByText("6 of 6 met")).toBeVisible();
       await finish(page, `larkspur-${width}`);
     });
   });

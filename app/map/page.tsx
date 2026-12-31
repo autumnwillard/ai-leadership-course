@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { getCourse } from "@/lib/content";
+import { getCourse, getOutline } from "@/lib/content";
 import { getDiagnosticResult, getLessonProgressMap } from "@/lib/progress";
+import { CoreLength } from "@/components/course/core-length";
 import { TickRail } from "@/components/ui/panel";
 import { buildMapModel } from "@/components/map/model";
 import { BlockNav, Legend, MissionIndex, PickUp } from "@/components/map/mission-index";
@@ -19,7 +20,9 @@ export default function MapPage() {
     <div className="map">
       <header className="m-head">
         <h1>Missions</h1>
-        <p>Every lesson in the course, in the order we recommend. Nothing is locked.</p>
+        <p>
+          The core path is <CoreLength />. Lessons marked “Go deeper” are extra, and nothing is locked.
+        </p>
       </header>
       <Suspense fallback={<div className="m-skeleton" role="status" aria-busy="true" aria-label="Loading your progress" />}>
         <Missions />
@@ -29,17 +32,22 @@ export default function MapPage() {
 }
 
 async function Missions() {
-  const [course, progress, diagnostic] = await Promise.all([getCourse(), getLessonProgressMap(), getDiagnosticResult()]);
-  const model = buildMapModel(course, progress, diagnostic);
+  const [course, outline, progress, diagnostic] = await Promise.all([getCourse(), getOutline(), getLessonProgressMap(), getDiagnosticResult()]);
+  const model = buildMapModel(course, outline, progress, diagnostic);
   return (
     <>
       <p className="m-count">
-        <span className="num">{model.done}</span> of <span className="num">{model.total}</span> lessons done
+        <span className="num">{model.done}</span> of <span className="num">{model.total}</span> core lessons done
+        {model.deeper.done > 0 && (
+          <>
+            , and <span className="num">{model.deeper.done}</span> of <span className="num">{model.deeper.total}</span> deeper ones
+          </>
+        )}
       </p>
-      <TickRail lit={model.total ? model.done / model.total : 0} className="m-rail" />
+      <TickRail lit={model.done / model.total} className="m-rail" />
       <PickUp model={model} />
       <BlockNav blocks={model.blocks} />
-      <Legend unwritten={model.total - model.written} />
+      <Legend planned={model.planned} />
       <MissionIndex model={model} />
     </>
   );

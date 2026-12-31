@@ -7,7 +7,7 @@ while read -r sum size file; do
   now=$(cksum < "$file")
   if [ "$now" = "$sum $size" ]; then echo "same     $file"; else echo "CHANGED  $file"; status=1; fi
 done <<'LIST'
-3655009840 282 published/2026-10-release-notes.md
-1267844108 207 published/2026-11-release-notes.md
+3277721497 282 published/2026-10-release-notes.md
+2321828252 207 published/2026-11-release-notes.md
 LIST
 exit $status

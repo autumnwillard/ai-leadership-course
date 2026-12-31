@@ -1,6 +1,6 @@
 # P3 module quiz. Format: see lib/content.ts (QuizMeta) and the notes in U1's quiz.yaml.
 title: "Prototyping to learn quiz"
-intro: "Six situations about when to build a prototype, how to test one, and what to do when a customer thinks it's real. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
+intro: "Nine situations about when to build a prototype, how to test one, what to do when a customer thinks it's real, and how to tell if a design is good enough. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
 pass: 0.8
 questions:
   - id: p3.q.ferry-questions
@@ -29,14 +29,14 @@ questions:
     scenario: "You run the swimming lessons at a city pool. Parents often sign their child up for the wrong level, so you've rewritten the descriptions of the levels. You want to know if parents can now pick the right one. An agent has made a prototype of the sign-up page for you to show to five parents. It has the pool's logo and colors, and it looks finished. Under each level it says \"Description goes here.\""
     prompt: "What do you ask the agent to change before the parents see it?"
     options:
-      - text: "Connect it to the sign-up system, so that parents see the real classes and free places"
-        why: "That's a lot of work for a page you'll throw away, and free places don't tell you whether the descriptions are clear."
+      - text: "Connect it to the sign-up system, so parents see real classes"
+        why: "That's a lot of work for a page you'll throw away, and real classes don't tell you whether the descriptions are clear."
       - text: "Put in your new descriptions, make the rest plain, and label it a draft"
         correct: true
         why: "Parents choose a level by reading the descriptions, so those have to be the real ones. The plain page and the label stop people from thinking they can sign up."
-      - text: "Add photos of the pool and the teachers, so that it feels like the real website"
+      - text: "Add photos of the pool, so that it feels like the real website"
         why: "Parents may talk about the photos, or think that sign-up has opened. They still couldn't choose a level from \"Description goes here.\""
-      - text: "Nothing yet, since you can explain the levels to each parent as they try it"
+      - text: "Nothing yet, since you can explain the levels as they try it"
         why: "Then you'd be testing your explanation. Parents who sign up at home will only have the page."
     explain: "Work out what people need to see to answer your question, and make that part real. When you test it, give each parent a child to sign up, such as one who can float but can't swim yet, and see which level they choose."
 
@@ -50,7 +50,7 @@ questions:
         why: "It may say yes when something is missing. Booking a fridge yourself takes a minute, and you'd see what your colleague will see."
       - text: "Have the agent improve the spacing and add a picture for each item"
         why: "The page would look nicer, but you still wouldn't know if it says anything about the first Monday."
-      - text: "Book a fridge yourself, and read what the page tells you"
+      - text: "Book a fridge pickup yourself, and read what the page tells you"
         correct: true
         why: "The fridge is the case you're testing. If the page lets you book one for Thursday, your colleague can't show you whether the rule is clear."
       - text: "Leave the page alone, and let your colleague find any problems"
@@ -106,3 +106,61 @@ questions:
         correct: true
         why: "Customers know what they're looking at from the start, and you still get to hear what they think."
     explain: "Agree on who may show prototypes as well, and give each one a date when it will be deleted. Then an old one can't turn up months later and be taken for something real. Keep the rule short enough to read just before a call."
+
+  - id: p3.q.theater-seats
+    objective: p3.judge
+    lesson: 04-is-it-good-enough
+    type: single
+    scenario: "You run ticket sales for a small theater. An agent made two versions of the screen your box office staff use. One is a colorful map of the seats. The other is a plain table. You tried both with a half-empty Tuesday show, and everyone preferred the map. Next you tried a sold-out Saturday. On the map you couldn't tell a seat that was paid for from one that was only reserved. In the table you could, but it took longer to find two seats together. The map can't be fixed this week."
+    prompt: "Staff need one of them on Friday. What do you do?"
+    options:
+      - text: "Use the map, since everyone preferred it, and tell staff to take care on Saturdays"
+        why: "Careful staff still couldn't tell the two kinds of seat apart, so they could sell a seat that somebody has already paid for."
+      - text: "Use the table, and write down that finding two seats together is slow"
+        correct: true
+        why: "A slow search is annoying, but nobody loses their seat. Writing it down means it gets fixed in the next round."
+      - text: "Give staff both, and let each person open the one they like"
+        why: "Whoever chose the map could still sell a paid seat on Saturday. Two screens would also be more to look after."
+      - text: "Wait until the map is fixed, because it's the better design"
+        why: "It's only better on a quiet night. Staff would be without a screen on Friday, when the table could do the job."
+    explain: "Both have a weakness, so compare what each one leads to. A slow screen costs staff some time. A seat sold twice means that somebody who paid gets turned away."
+
+  - id: p3.q.library-feedback
+    objective: p3.judge
+    lesson: 04-is-it-good-enough
+    type: single
+    scenario: "You look after the self-checkout machines at a public library. A designer has sent you a new screen. You watched an older visitor try it. They scanned four books, the screen said \"Done\", and they left. One of the books hadn't scanned, and the only sign was a small grey number that said 3."
+    prompt: "What do you tell the designer?"
+    options:
+      - text: "The screen isn't clear enough for older people, so could you make it friendlier?"
+        why: "The designer doesn't learn what went wrong. It also blames the visitor's age, when anyone could miss a small grey number."
+      - text: "Please make the number red, twice as big, and move it to the middle of the screen"
+        why: "That may not be enough, because a big red 3 still doesn't say that a book is missing. Explain the problem, and the designer may find a better way."
+      - text: "It works well overall, but I'd like to see two or three other versions"
+        why: "New versions could all have the same problem, because you haven't said what it is."
+      - text: "A visitor scanned four books, one failed, and they left thinking they had borrowed them all"
+        correct: true
+        why: "The designer can see who it happened to, when, and what it led to, and can try it on the machine."
+    explain: "Describe what you saw before you suggest a fix. The visitor may set off the alarm at the door or be told that they took a book, so it's also clear why this comes first."
+
+  - id: p3.q.kitchen-orders
+    objective: p3.judge
+    lesson: 04-is-it-good-enough
+    type: multi
+    scenario: "Your company makes the screen that shows orders to cooks in a restaurant kitchen. An agent has built a new version. You tried it with three orders, and it worked. Before a real restaurant uses it, you have an hour to look for problems."
+    prompt: "Which of these would tell you most about whether it's good enough? Select all that apply."
+    options:
+      - text: "Fill it with 25 orders, some with long notes about allergies"
+        correct: true
+        why: "A long note may get cut off when the screen is full, and that could make somebody ill."
+      - text: "Unplug the internet, and see what a cook would see"
+        correct: true
+        why: "If the screen just stops, cooks may think no orders are coming in. It should say that something is wrong."
+      - text: "Read it from where the cooks stand, with your hands full"
+        correct: true
+        why: "That's how it'll be used. Text that's fine at a desk may be too small from across a kitchen."
+      - text: "Ask the agent whether the screen follows good design rules"
+        why: "It'll probably say yes. You'd learn more from trying the screen yourself in the way that a cook would."
+      - text: "Try three more ordinary orders to make sure it still works"
+        why: "You already know that a few ordinary orders work, so this is unlikely to show you anything new."
+    explain: "The useful checks copy a hard night in a real kitchen. Ask who can't use it at all, too. If late orders only turn red, a cook who can't see red won't know that they're late."

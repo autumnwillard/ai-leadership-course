@@ -82,7 +82,6 @@ export function Check({ id, question, options, answer, explain, why, objective, 
       <legend>
         <span aria-hidden className="ck-h">
           {predict ? "Predict" : "Check"}
-          {objective && <span className="w">Obj · {objective}</span>}
         </span>
         <span className="ck-q">{question}</span>
       </legend>

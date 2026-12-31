@@ -1,0 +1,166 @@
+import { VersionsToy } from "@/components/toys/versions-toy";
+import { FeedbackParts } from "@/components/visuals/versions";
+
+<Step>
+
+## Three versions, and all of them work
+
+When you ask an <Term id="agent">agent</Term> for a screen, you can have three working versions by the end of the afternoon. Then somebody has to decide if any of them is good enough for customers. In this lesson you'll choose one, decide what has to change first, and learn to explain your choice in a way that a designer or an agent can use.
+
+You're a product manager at Larkspur, a made-up company that sells a scheduling app to clinics. The screen is the one a clinic's front desk has open all day. It shows who's coming in and which physio they're seeing, and it's where the receptionist checks people in.
+
+The first person to use it will be Esme, the receptionist at Fernhill Physio, which has three physios called Bea, Carl and Ivy. The physios don't use this screen. They look at their own Outlook calendars, and Larkspur copies each booking there. Now and then a copy fails. If nobody notices, a patient can arrive to find that their physio has gone home.
+
+This afternoon an agent made three versions, and everything in them works. In the demo, everybody liked the Timeline best. Dana, Larkspur's designer, has asked you which one to take further, and Esme starts using it on Monday.
+
+</Step>
+
+<Step>
+
+## Choose a version and what to change
+
+A demo usually shows a day when nothing goes wrong. You have time to look at some other days as well, but not all of them, so think about which ones would hurt Esme most.
+
+<VersionsToy />
+
+The Timeline looked best in the demo because there were only six people in it, all with short names. The List looked dull, but it was the easiest to read on a full day. Its real weakness was that it treated a failed booking like any other line.
+
+You could defend the List or Up next. Each has one problem that could leave a patient with nobody to see, or with the wrong treatment, and each can be ready by Monday if you fix that one first. The extras, such as the AI summary, sounded useful too. But each one used up time and gave Esme something else to read. Sometimes it helped more to take something out, such as the booking numbers in the List.
+
+</Step>
+
+<Step>
+
+## Ask if it's good after you know it works
+
+"Does it work?" and "is it good?" are different questions. All three versions work, because every button does what it should. To find out if one is good, you have to ask how it goes for the person using it, on the kind of day they really have. These questions will find most problems:
+
+- **What does it look like when it's full?** Try the longest names and the busiest day you can find.
+- **What does it look like when it's empty?** On a clinic's first morning, only Up next said that nothing was booked. In the other two, a new customer might think the screen was broken.
+- **What happens when something fails?** Somebody has to notice, understand it and know what to do next.
+- **Where will they use it?** Try it on the phone or computer they'll have, while you're doing something else.
+- **Who can't use this screen at all?** A red dot is no help to somebody who has the screen read aloud to them, or who can't tell red from other colors. They need the problem in words, and buttons they can reach with a keyboard.
+
+Ask the agent to show you these situations before you look at the ordinary one. It can fill the screen with long names or make a booking fail in a few minutes, but it often won't unless you ask.
+
+</Step>
+
+<Step>
+
+## Write feedback Dana can use
+
+"I don't like the Timeline" doesn't help Dana. It could mean the colors, the layout or the whole idea, so Dana would have to guess. An agent would guess too, and then change something you were happy with. It's more useful to describe what happens to the person using it:
+
+<FeedbackParts />
+
+Notice that this doesn't say how to fix it. "Make the dot bigger" might not help, and Dana may know a better way. You can still suggest something, as long as you've explained the problem first. If you're writing to an agent, also say what it should leave alone.
+
+Now it's your turn. Pick any problem you saw in one of the three versions, apart from the red dot.
+
+<WriteThenCompare
+  prompt="Write Dana two or three sentences about one version. What's the first problem you'd want fixed, and why?"
+  rows={5}
+  checklist={[
+    "Names the version, and who has the problem.",
+    "Says when it happens, such as on a busy day or on a phone.",
+    "Says what the person sees or does, in words Dana could check on the screen.",
+    "Says what it leads to for Esme, a physio or a patient.",
+  ]}
+>
+
+Here's one about the List:
+
+> "I'd take the List further, because Esme can read every name even with 22 people booked. But when a booking isn't copied to Outlook, the only sign is 'Sync error 409' on a line that's off the bottom of the screen. Esme won't see it, so Carl could go home while a patient is on the way. Can we make it something Esme notices as soon as the screen opens, and say what to do about it?"
+
+Yours can be about another version. Check that Dana could open the screen and find the problem without asking you anything.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+## See what Dana would do
+
+Dana picked the List too, and gave these reasons:
+
+- **Esme looks at this screen a hundred times a day.** So being quick to read matters more than looking impressive the first time.
+- **The failed booking comes first.** Finding a free time slowly annoys a caller. Missing a failed booking means a patient has nobody to see.
+- **The booking numbers go.** Esme never uses them, and without them the names are easier to find.
+- **Keep the empty spaces from the Timeline in mind.** They showed a free time better than anything else did, so Dana wants to try that idea in the List later.
+
+Dana could be wrong. If Esme mostly works standing up, with a phone in one hand, Up next might suit the desk better. Dana plans to watch Esme for an hour on Monday to find out.
+
+Then Dana asked about something that wasn't in any of the versions: why does Esme have to pass the message on? Carl is the one who needs to know, so Larkspur could text Carl when a booking doesn't reach Outlook. The agent hadn't suggested it, because you'd asked for a screen.
+
+That's why choosing from what an agent made is only part of designing. Loredana Crisan is Chief Design Officer at Figma, which sells design software, including AI tools. In a July 2026 interview, Crisan said that ["a lot of the taste comes from doing"](https://www.itsnicethat.com/features/in-house-figma-loredana-crisan-creative-industry-080726), and called it "an oversimplification that humans can just come and pick one of the variants that AI gives them."
+
+You can get better at this without becoming a designer. Look closely at a screen, decide what you'd change, and write down what you expect to happen. Then watch somebody use it and see if you were right.
+
+</Step>
+
+<Step>
+
+## Share the work with a designer
+
+When anybody can make a working screen, it's easy to skip the designer. You and Dana each know things the other doesn't, so agree early on who does what:
+
+- **You bring** what the customer has to get done, which mistakes would hurt them, and how much time there is.
+- **Dana brings** other ways to solve the problem, how the parts of the screen fit together, and whether it matches the rest of the app.
+- **You do together** the looking: the full day, the empty day and the failed booking, on a real phone. Then you both watch a customer use it.
+
+If you have no designer, those jobs are still there. Ask the agent for a version with a different idea behind it, and have somebody who does the customer's job try it.
+
+<Check
+  id="p3-4.check-ready"
+  objective="p3.judge"
+  question="An agent built a screen where a vet's receptionist sees which pets are waiting. You've tried it with four pets, and it looks great. The vet wants it tomorrow. You have time to check one more thing. What do you check?"
+  options={[
+    "Whether the colors and type match the rest of the app",
+    "How it looks with 30 pets waiting and one of them an emergency",
+    "Whether the agent can add photos, so that pets are easier to recognize",
+    "How it looks with four different pets, in case the first four were lucky",
+  ]}
+  answer={1}
+  why={{
+    0: "That's worth fixing at some point. But a receptionist can work with the wrong shade of blue.",
+    2: "That's one more thing to check, and you still don't know how the screen does on a hard day.",
+    3: "Four pets fit on the screen whichever four you choose, so you'd probably see the same thing again.",
+  }}
+  explain="You already know it works on an easy day. The day that could hurt somebody is a full waiting room with an emergency in it, because the receptionist has to spot that pet straight away."
+/>
+
+<Check
+  id="p3-4.check-feedback"
+  objective="p3.judge"
+  question="A new page lets salon owners see the week's takings. You tried it on your phone, and you had to scroll sideways to reach the total. What do you write to the designer?"
+  options={[
+    "The page feels cluttered on a phone. Could we make it cleaner and more modern?",
+    "Please move the total to the top left, make it 24 pixels high and put it in bold",
+    "Owners check this on a phone after closing, and the total is off the side of the screen",
+    "I showed it to a few people here, and most of us preferred the old page",
+  ]}
+  answer={2}
+  why={{
+    0: "The designer can't tell what's in the way or what you were trying to find, so they'd have to guess.",
+    1: "This might work, but the designer doesn't know what it's for. They may know a way that suits the whole page better.",
+    3: "That tells the designer you're unhappy, but not what went wrong or for whom.",
+  }}
+  explain="It says who's using the page, when, and what they can't see. The designer can check it on a phone in a minute, and then choose the best way to fix it."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- **Working isn't the same as good.** Look at a full day, an empty one, a failure and a phone before you choose.
+- Fix **what could hurt somebody** first, then what's slow. Write down what you're leaving for later.
+- Before you add something, see if **taking something out** would help more.
+- In feedback, say **who, when, what happens and what it leads to**.
+- The best answer may be something **none of the versions has**, so ask a designer what's missing.
+</Callout>
+
+**Try it this week:** pick a screen your team is about to release. Ask for it with the longest names, with nothing in it and with an error, and write your designer two sentences about the worst thing you see.
+
+</Step>

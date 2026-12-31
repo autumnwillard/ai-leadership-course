@@ -36,6 +36,7 @@ lessons:
     minutes: 15
     objectives: [u3.ladder]
   - slug: 02-two-agents-at-once
+    deeper: true
     title: "Run two agents at the same time"
     summary: "Give two agents a job each, put their work together, and find out how much you can keep up with."
     goals:
@@ -63,6 +64,7 @@ lessons:
       whereWhy: "Each agent works in its own copy of a folder, and you put the results together yourself."
       folder: u3-2-two-agents
   - slug: 03-hooks
+    deeper: true
     title: "Stop an agent from breaking a rule"
     summary: "Set up a check that blocks an agent even when you tell it to go ahead, and learn when to use something simpler."
     goals:
@@ -79,17 +81,21 @@ lessons:
         for: "Why a rule in CLAUDE.md can be broken"
       - fact: hooks-protect-files-gap
         for: "Blocking edits to a folder, and the way round it"
+      - fact: deny-rule-file-coverage
+        for: "What a deny rule covers, and what gets past it"
+      - fact: bash-sandbox-limits
+        for: "What a sandbox does, and its limits"
       - fact: hooks-run-with-your-permissions
         for: "Why you should read a hook before you use it"
       - fact: claude-code-which-feature
         for: "Which fix to use for which problem"
-    minutes: 23
+    minutes: 25
     objectives: [u3.setup]
     lab:
       id: u3-3
       mode: acceptEdits
       title: "Stop an agent from breaking a rule"
-      minutes: 10
+      minutes: 12
       where: terminal
       whereWhy: "Hooks are a Claude Code feature that runs on your machine, before the agent's action goes through."
       folder: u3-3-hooks
@@ -106,6 +112,8 @@ lessons:
     sources:
       - fact: dontask-mode
         for: "Refusing anything that would need your permission"
+      - fact: deny-rule-file-coverage
+        for: "Which files a rule for reading covers"
       - fact: cli-run-limits
         for: "Limiting the steps and the spending"
       - fact: agents-overrate-own-work
@@ -123,6 +131,7 @@ lessons:
       whereWhy: "The run happens with nobody at the keyboard, so its limits have to be set on the command line."
       folder: u3-4-overnight
   - slug: 05-debug-a-bad-session
+    deeper: true
     title: "Find what caused an agent's mistake, and fix it"
     summary: "Read back through a session that went badly, find the files behind each mistake, and change them so it doesn't happen again."
     goals:
@@ -150,6 +159,7 @@ lessons:
       whereWhy: "You change the setup files, then rerun the same brief in a fresh session to see if the cause is gone."
       folder: u3-5-debug-session
   - slug: 06-when-to-use-a-subagent
+    deeper: true
     title: "Decide when to use a subagent"
     summary: "Your agent can start other agents to do side jobs. Plan a morning's work, see what a subagent saves you, and find out when it only makes things slower."
     goals:
@@ -171,6 +181,7 @@ lessons:
     minutes: 12
     objectives: [u3.subagents]
   - slug: 07-brief-a-subagent
+    deeper: true
     title: "Tell a subagent what it needs to know"
     summary: "A subagent hasn't seen your conversation. Write the message it works from, see what it does with the gaps, and check the parts of its report that matter."
     goals:
@@ -204,6 +215,7 @@ lessons:
       whereWhy: "Claude Code starts the subagent, and you can open its work to see what it was told and what it read."
       folder: u3-7-brief-a-subagent
   - slug: 08-build-a-reviewer
+    deeper: true
     title: "Build a subagent that checks your work"
     summary: "Make a reviewer you can use again: one that starts without your assumptions, can't change your files, and tells you only what matters."
     goals:
@@ -237,6 +249,7 @@ lessons:
       whereWhy: "The reviewer is a small file that Claude Code reads from your project folder."
       folder: u3-8-reviewer
   - slug: 09-choose-a-connection
+    deeper: true
     title: "Decide what to connect an agent to"
     summary: "Your agent can work in the tools your team already uses, such as an issue tracker. Work out which connections are worth having, and what to check before you sign in."
     goals:
@@ -260,6 +273,7 @@ lessons:
     minutes: 15
     objectives: [u3.connect]
   - slug: 10-change-a-shared-tool
+    deeper: true
     title: "Let an agent change things in a shared tool"
     summary: "When an agent closes the wrong issue, your colleagues get the email and your name is on it. Limit what it can do, approve a list first, and start small."
     goals:
@@ -285,6 +299,7 @@ lessons:
       whereWhy: "Claude Code connects to a practice issue tracker that runs on your computer, so nothing real can change."
       folder: u3-10-shared-tracker
   - slug: 11-check-a-connected-agent
+    deeper: true
     title: "Check what an agent did in another system"
     summary: "An agent's report says what it thinks it did. Compare it with the tool's own record, and find out whether it saw everything before you use its answer."
     goals:
@@ -299,6 +314,8 @@ lessons:
         for: "Seeing whether a connection is working"
       - fact: mcp-deny-rule-hides-tool
         for: "Turning off deleting in the lab"
+      - fact: deny-rule-file-coverage
+        for: "What the lab's settings block, and what they don't"
     minutes: 28
     objectives: [u3.connect]
     lab:

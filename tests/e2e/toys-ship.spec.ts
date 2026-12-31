@@ -58,10 +58,10 @@ for (const width of [1280, 390]) {
     await cut.press("Enter");
     await expect(t.getByRole("button", { name: /^Join them again \(Correct/ })).toBeFocused();
     await lane("Correct", 1);
-    await lane("Raise", 3);
+    await lane("Shorten", 3);
     await run.press("Enter");
     await expect(status).toContainText("You got through the week.");
-    await expect(status).toContainText("Lena used 6½ hours of her 8");
+    await expect(status).toContainText("Lena used 6½ hours of the 8");
     await shot("won");
     await clean(page);
 

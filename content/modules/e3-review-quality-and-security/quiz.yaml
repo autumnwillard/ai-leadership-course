@@ -1,0 +1,78 @@
+# E3 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
+# Only E3.2 is written so far, so every question is about that lesson.
+title: "Review, quality and security quiz"
+intro: "Four situations about turning repeated review comments into checks. For each one, pick what you'd do and say how sure you are. You need 75% to pass, and you can retake it any time."
+pass: 0.75
+questions:
+  - id: e3.q.form-dates
+    objective: e3.rules
+    lesson: 02-compile-a-review-comment
+    type: single
+    scenario: "You run the office of a language school. Staff type each course's start date into a web form, and some write 3/4 for March 4 while others mean April 3. A colleague reads every entry and has fixed this mistake five times this term. When they missed one, nine students came on the wrong day. The form's settings let you choose a date from a calendar instead of typing it."
+    prompt: "What do you change first?"
+    options:
+      - text: "Write a guide to dates, and pin it above the form for everybody to read"
+        why: "It might help for a while. But when somebody forgets, nothing stops the wrong date from going in."
+      - text: "Ask a second colleague to read every entry as well"
+        why: "Two people can both miss 3/4, because it looks like a normal date. It also takes more time, every week."
+      - text: "Have staff pick the date from a calendar in the form"
+        correct: true
+        why: "Then nobody can enter a date that could mean two things, so there's nothing left to check."
+      - text: "Reject any entry where the day is 12 or lower, because it could be read both ways"
+        why: "It would stop the unclear dates, but also every correct one in the first twelve days of a month. Staff would be stuck."
+    explain: "When a mistake keeps coming back, first look for a way to make it impossible. Here it's one setting. A check, a guide and a careful reader are all worth considering when there isn't an easy way to do that."
+
+  - id: e3.q.only-bad
+    objective: e3.rules
+    lesson: 02-compile-a-review-comment
+    type: single
+    scenario: "You manage the engineers at a bank's mobile app. Twice last month, a change removed the step that asks customers to confirm a payment. An agent has now written a check that stops changes like that. You ran it on both of last month's bad changes, and it stopped them. You're about to turn it on for all 30 engineers."
+    prompt: "What do you do first?"
+    options:
+      - text: "Run it on several good changes that also edit the payment steps"
+        correct: true
+        why: "You know it stops bad changes. This shows you whether it also stops good ones, before 30 people find out for you."
+      - text: "Ask the agent whether it's confident that the check is right"
+        why: "It can say yes without trying anything. You'd have an opinion about the check and still no result to look at."
+      - text: "Run it on the two bad changes again, to be sure that it stops them every time"
+        why: "A script does the same thing each time it's given the same change, so you'd learn nothing new."
+      - text: "Turn it on now, since it stopped every bad change you had"
+        why: "It might stop every change to the payment steps, good or bad. You haven't tried a good one, so you can't tell."
+    explain: "A check that stops everything would also have stopped both bad changes. Pick good changes that look like the mistake, because those are the ones it's most likely to get wrong."
+
+  - id: e3.q.which-comments
+    objective: e3.rules
+    lesson: 02-compile-a-review-comment
+    type: multi
+    scenario: "You manage a team that makes a cooking app. You've listed the review comments that came up more than twice last month, and you want scripts to take over the ones they can. Each of these mistakes annoyed or misled people who use the app."
+    prompt: "Which comments could a simple check take over? Choose all that apply."
+    options:
+      - text: "\"This recipe has no list of allergens. Every recipe needs one.\""
+        correct: true
+        why: "A script can look for the list in every recipe, and stop the change if it isn't there."
+      - text: "\"These instructions would confuse somebody who has never cooked.\""
+        why: "Somebody has to imagine being a beginner. A script could count long words, but it would stop clear recipes and pass confusing ones."
+      - text: "\"This picture is over our size limit, so the page loads slowly.\""
+        correct: true
+        why: "The limit is a number, and a script can compare the size of every picture with it."
+      - text: "\"This new screen makes the app harder to use than it was.\""
+        why: "That's a judgment about the whole app. It needs a person who knows how people use it."
+    explain: "A check works when the rule can be answered by looking at the change: is the list there, and is the picture too big? A script can't tell whether the allergen list is right, though, so a person still has to read it. The other two comments are why it helps to give your reviewers that time back."
+
+  - id: e3.q.noisy-check
+    objective: e3.rules
+    lesson: 02-compile-a-review-comment
+    type: single
+    scenario: "You've taken over a team at a travel company. One of its checks stops any change that uses the old booking system. It was written two years ago, when engineers kept using that system by mistake. The old system was removed in the spring. Since then the check has stopped 14 changes, all of them good ones that only mention the old name in a note."
+    prompt: "What do you do about the check?"
+    options:
+      - text: "Leave it on, because it might still catch something one day"
+        why: "The old system is gone, so there's nothing for it to catch. Meanwhile, people are learning that a blocked change usually means nothing."
+      - text: "Delete it, and tell the team why it isn't needed"
+        correct: true
+        why: "Nobody can use a system that's been removed. The check only costs people time now."
+      - text: "Tell engineers to ignore it, but leave it running"
+        why: "Once people are used to ignoring one check, they may ignore the others as well."
+      - text: "Have an agent rewrite it so that it skips the notes and only looks at code"
+        why: "The false alarms would stop. But you'd be looking after a check for a mistake that can't happen anymore."
+    explain: "A check is worth having while the mistake can still happen. When it can't, the check is one more thing to look after. Its owner should look now and then at what it has stopped, and say when it's time to delete it."

@@ -3,13 +3,16 @@ import path from "node:path";
 import { Suspense, type ReactNode } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getAllLessons, getLesson, getQuiz, isLessonWritten, lessonKey } from "@/lib/content";
-import { getLatestAttempts, getLessonProgress } from "@/lib/progress";
+import { getAllLessons, getOutline, getLesson, getQuiz, lessonKey, type OutlineLesson } from "@/lib/content";
+import { getLatestAttempts, getLessonProgressMap } from "@/lib/progress";
+import { isCore, neighbors } from "@/lib/path";
 import { stepTitlesFromSource } from "@/lib/step-titles";
 import { collectCheckIds, splitSteps } from "@/lib/split-steps";
 import { LessonLinks, LessonShell, type LessonGoal, type LessonLink } from "@/components/lesson/lesson-shell";
 import { Sources } from "@/components/lesson/sources";
+import { DeeperTag } from "@/components/course/deeper-tag";
 import { LabTag } from "@/components/course/lab-tag";
+import { LessonTime } from "@/components/course/lesson-time";
 import "@/components/lesson/lesson.css";
 
 type Params = PageProps<"/m/[module]/[lesson]">["params"];
@@ -41,18 +44,17 @@ async function LessonContent({ params }: { params: Params }) {
   if (!found) notFound();
   const { module: m, lesson, index } = found;
 
-  const all = await getAllLessons();
-  const pos = all.findIndex((x) => x.module.id === m.id && x.lesson.slug === slug);
-  // Previous and next skip lessons that aren't written yet, so they never lead to a placeholder.
-  const written = (x: (typeof all)[number]) => isLessonWritten(x.module.id, x.lesson.slug);
-  const link = (x?: (typeof all)[number]): LessonLink | undefined =>
-    x && {
-      href: `/m/${x.module.id}/${x.lesson.slug}`,
-      title: `${x.module.code}.${x.module.lessons.indexOf(x.lesson) + 1} ${x.lesson.title}`,
-    };
-  const prev = link(all.slice(0, pos).findLast(written));
-  const next = link(all.slice(pos + 1).find(written));
-  const hasQuiz = index === m.lessons.length - 1 && !!(await getQuiz(m.id));
+  const all = await getOutline();
+  const pos = all.findIndex((x) => x.key === lessonKey(m.id, slug));
+  const { time, written, deeper } = all[pos];
+  const link = (x?: OutlineLesson): LessonLink | undefined => x && { href: x.href, title: `${x.code} ${x.lesson.title}` };
+  // Previous and next follow the core path (lib/path.ts). The module's deeper lessons are offered beside it.
+  const near = neighbors(all, all[pos].key);
+  const prev = link(near.prev);
+  const next = link(near.next);
+  const more = near.deeper.map((x) => ({ key: x.key, ...link(x)! }));
+  const lastCore = all.findLastIndex((x) => x.module.id === m.id && isCore(x));
+  const hasQuiz = lastCore >= 0 && pos >= lastCore && !!(await getQuiz(m.id));
   const quiz = hasQuiz ? { href: `/m/${m.id}/quiz`, title: `Check what you kept from ${m.code}` } : undefined;
 
   let steps: ReactNode[] | null = null;
@@ -87,8 +89,13 @@ async function LessonContent({ params }: { params: Params }) {
         <span>
           Lesson <span className="num">{index + 1}</span> of <span className="num">{m.lessons.length}</span>
         </span>
-        <span className="chip text-dim">~{lesson.minutes} min</span>
-        {lesson.lab && <LabTag where={lesson.lab.where} />}
+        {deeper && <DeeperTag />}
+        {written && (
+          <span className="chip text-dim">
+            <LessonTime time={time} />
+          </span>
+        )}
+        {written && lesson.lab && <LabTag where={lesson.lab.where} />}
       </p>
     </>
   );
@@ -116,6 +123,8 @@ async function LessonContent({ params }: { params: Params }) {
             prev={prev}
             next={next}
             quiz={quiz}
+            more={more}
+            moduleCode={m.code}
           />
         </Suspense>
       ) : (
@@ -123,8 +132,8 @@ async function LessonContent({ params }: { params: Params }) {
           <header className="lsn-hd hud-grid">{titleBlock}</header>
           <div className="lsn-wrap">
             <div className="lsn-plate lsn-todo">
-              <p className="hud-title">Not written yet</p>
-              <p className="mt-2 text-prose text-ink">{lesson.summary}</p>
+              <p className="hud-title">Coming later</p>
+              <p className="mt-2 text-prose text-ink">This lesson is planned but not written yet, so there&apos;s nothing to do here for now.</p>
               <LessonLinks prev={prev} next={next} />
             </div>
           </div>
@@ -144,6 +153,8 @@ async function LessonWithProgress({
   prev,
   next,
   quiz,
+  more,
+  moduleCode,
 }: {
   lessonKeyValue: string;
   steps: ReactNode[];
@@ -154,11 +165,15 @@ async function LessonWithProgress({
   prev?: LessonLink;
   next?: LessonLink;
   quiz?: LessonLink;
+  /** The module's other deeper lessons. */
+  more: (LessonLink & { key: string })[];
+  moduleCode: string;
 }) {
-  const [progress, savedAnswers] = await Promise.all([
-    getLessonProgress(lessonKeyValue),
+  const [progressMap, savedAnswers] = await Promise.all([
+    getLessonProgressMap(),
     getLatestAttempts(collectCheckIds(steps)),
   ]);
+  const progress = progressMap[lessonKeyValue];
   return (
     <LessonShell
       lessonKey={lessonKeyValue}
@@ -172,6 +187,7 @@ async function LessonWithProgress({
       prev={prev}
       next={next}
       quiz={quiz}
+      deeper={{ code: moduleCode, lessons: more.filter((l) => progressMap[l.key]?.status !== "completed") }}
       savedAnswers={savedAnswers}
     />
   );

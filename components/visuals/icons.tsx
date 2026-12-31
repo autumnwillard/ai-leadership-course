@@ -27,6 +27,7 @@ const ART = {
   loop: <><path d="M39 19A16 16 0 0 0 10 17M9 29a16 16 0 0 0 29 2" /><path d="M10 8v9h9M38 40v-9h-9" /></>,
   tools: <path d="M29 7a10 10 0 0 0-9 14L6 35l7 7 14-14a10 10 0 0 0 14-9l-7 4-6-2-2-6 7-6c-1-1-3-2-4-2z" />,
   door: <><path d="M12 42V6h24v36M6 42h36" /><path d="M12 6l15 6v35l-15-5z" /><path className="f" d="M21 26h3v4h-3z" /></>,
+  copies: <><rect x="16" y="6" width="26" height="26" rx="2" /><path d="M16 14H8a2 2 0 0 0-2 2v24a2 2 0 0 0 2 2h24a2 2 0 0 0 2-2v-8" /><path d="M22 15h14M22 23h9" /></>,
 } satisfies Record<string, ReactNode>;
 
 export type HoloIconName = keyof typeof ART;

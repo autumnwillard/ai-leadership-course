@@ -1,9 +1,9 @@
 # Plans
 
-| | Starter | Team | Group |
+| | Starter | Team | Business |
 |---|---|---|---|
-| Price per month | $35 | $89 | $219 |
-| Calendars included | 8 | 20 | No limit |
+| Price per person, each month | $10 | $16 | $28 |
+| Calendars included, one per person | 8 | 75 | No limit |
 | Offices | 1 | 5 | No limit |
 | Email reminders | Yes | Yes | Yes |
 | Text reminders | Yes | Yes | Yes |

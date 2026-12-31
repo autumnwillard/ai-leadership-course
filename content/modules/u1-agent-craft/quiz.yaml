@@ -1,6 +1,8 @@
 # U1 module quiz. Format: see lib/content.ts (QuizMeta).
 # Types: single (one best answer), multi (select all that apply), rank (items in best→worst order;
 # scored on first and last place). Every question maps to one module objective.
+# Add `lesson: <slug>` when several lessons teach that objective: it's where a missed question links to.
+# Options are shuffled on every attempt, so never write "both of the above" or "the first one".
 title: "Agent craft quiz"
 intro: "Ten situations you could run into when you work with an agent. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
 pass: 0.8
@@ -18,7 +20,7 @@ questions:
         why: "An agent only knows what it has seen in the session. It never saw your tickets, so it wrote what a summary of support tickets usually says."
       - text: "It remembered the file from a session last week"
         why: "A new session doesn't include what was said or opened in an earlier one. The agent would have to open the file again."
-      - text: "It's a faster, cheaper model, and those skip the reading step"
+      - text: "It's a cheaper model, and those skip the reading step"
         why: "Every model has to open a file to know what's in it. A cheaper one doesn't get to see it any other way."
     explain: "Don't use this summary in your report, because nothing in it came from your tickets. Ask the agent to open tickets.csv and give the ticket number behind each point, so you can look a few of them up."
 
@@ -35,8 +37,8 @@ questions:
       - text: "Merge duplicates in roadmap.csv, so no two rows are the same feature. List any you weren't sure about."
         correct: true
         why: "It says what to do, how to tell when it's done, and what to do about names that might or might not be the same feature."
-      - text: "Use the strongest model available to clean up roadmap.csv."
-        why: "A stronger model may guess better, but it still has to guess what 'clean up' means to you."
+      - text: "Delete every duplicate row in roadmap.csv, then check your work."
+        why: "The names are slightly different, so it has to guess which rows are the same feature. You'd find out what it deleted only by comparing the old file with the new one."
     explain: "Good instructions say what you want and how you'll both know it's right. Here you can check the result by looking for two rows about the same feature. Asking for a list of the unclear ones means you decide about those, so the agent doesn't have to guess."
 
   - id: u1.q.brief-rank
@@ -68,9 +70,9 @@ questions:
         why: "Claude Code reads CLAUDE.md at the start of every session in that folder, so the rules are there before you type anything."
       - text: "Type it once more in capitals so that it sticks"
         why: "Capitals don't carry a message over to the next session. A new session doesn't see what you typed in this one."
-      - text: "Switch to a stronger model that will remember it"
-        why: "A stronger model also starts a new session without your earlier messages. It needs the rules in a file it reads."
-    explain: "CLAUDE.md is a good place for rules that apply nearly every time you work in a folder. When you notice you've typed the same correction twice, that's a good moment to add it."
+      - text: "Keep one session open and use it for every meeting"
+        why: "The session fills up with old meetings, and your rules get harder to follow among them. You'd also have to type them again the day you start a new one."
+    explain: "CLAUDE.md is a good place for rules that apply nearly every time you work in a folder. When you notice you've typed the same correction twice, first ask whether a script could catch it. If it couldn't, that's a good moment to add it."
 
   - id: u1.q.context-bloat
     objective: u1.context

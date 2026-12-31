@@ -4,7 +4,7 @@ title: "AI in your product process"
 block: product
 hours: 1.25
 summary: "Use AI for your team's own work: choose the right job to start with, keep talking to real customers, have an agent sort your feedback, and make sure somebody keeps checking it."
-artifact: "an agent that sorts customer feedback by your rules, and a one-page plan for checking it every week"
+artifact: "an agent that sorts customer feedback by your rules, and a one-page plan for checking it"
 objectives:
   - id: p2.pick
     text: "Choose which of your team's jobs to hand to AI first, from how often it happens, how easy it is to check and what a mistake costs."
@@ -13,7 +13,7 @@ objectives:
   - id: p2.loop
     text: "Have an agent sort customer feedback, compare its choices with yours, and write rules that still work next week."
   - id: p2.own
-    text: "Write a plan for an agent that runs every week: who checks it, what they read, and when to switch it off."
+    text: "Write a plan for an agent that runs every day: who checks it, what they read, and when to switch it off."
 lessons:
   - slug: 01-pick-the-process
     title: "Choose which job to hand to AI first"
@@ -79,12 +79,12 @@ lessons:
       mode: acceptEdits
   - slug: 04-run-it-as-a-team
     title: "Keep checking an agent's work"
-    summary: "An agent's mistake cost you a customer, and nobody noticed. Choose what to check each week, and when to switch the agent off."
+    summary: "An agent's mistake cost you a customer, and nobody noticed. Choose what to check each day, and when to switch the agent off."
     minutes: 15
     goals:
-      - text: "Choose which ten pieces of an agent's work to read each week, so a serious mistake doesn't slip past."
+      - text: "Choose which ten pieces of an agent's work to read each day, so a serious mistake doesn't slip past."
         practice: "Which messages should you read?"
-      - text: "Write a one-page plan for an agent that runs every week: who checks it, when to switch it off, and when to test it again."
+      - text: "Write a one-page plan for an agent that runs every day: who checks it, when to switch it off, and when to test it again."
         practice: "Write a plan you and Sam can agree on"
     sources:
       - fact: husain-shankar-error-analysis

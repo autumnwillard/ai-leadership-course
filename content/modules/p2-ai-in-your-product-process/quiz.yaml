@@ -9,14 +9,14 @@ questions:
     scenario: "You're a product manager at a company that makes a recipe app. Your team has time to hand one of its regular jobs to AI this month. You'd like to know within a few weeks how often the AI gets it right, and you don't want its early mistakes to do much harm."
     prompt: "Which job do you start with?"
     options:
-      - text: "Writing the monthly email that tells all 90,000 subscribers what's new in the app"
+      - text: "Writing the monthly email to all 90,000 subscribers"
         why: "You'd only see one email a month, so it would take a long time to learn how often it's wrong. And if you missed a mistake, 90,000 people would read it."
-      - text: "Writing a report every three months on why people cancel their subscriptions"
+      - text: "Writing a report every three months on why people cancel"
         why: "To check it, somebody would have to go back through three months of cancellations. That's most of the work of writing it."
       - text: "Spotting which of the 30 new bug reports a day are about a known bug"
         correct: true
         why: "It happens every day, and anyone on the team can compare two reports in a minute. If two were matched by mistake, you can separate them again."
-      - text: "Deciding which of the features people have asked for the team should build next"
+      - text: "Deciding which of the requested features to build next"
         why: "There's no right answer to compare its choice with, and it could be months before you know how it turned out. Somebody on the team has to answer for that decision."
     explain: "You can also try this job before you rely on it. Give the AI some old bug reports that people have already matched, and count how often it agrees with them. Once it's running, have somebody check a few matches every week, because a new bug that's been matched to an old one by mistake is easy to miss."
 
@@ -51,7 +51,7 @@ questions:
         why: "This tells them there are too many steps. They'll probably name one to be helpful, even if the screen has never bothered them."
       - text: "\"In a normal month, how many times do you forget to send an invoice?\""
         why: "It assumes that they forget. It also asks them to sum up a normal month, and people aren't very good at that."
-      - text: "\"Would you send your invoices sooner if the screen had fewer steps?\""
+      - text: "\"Would fewer steps help you send your invoices sooner?\""
         why: "It's easy to say yes to that and be polite. You still wouldn't know what they do now, or if the steps are the reason."
       - text: "\"Can you tell me how you got paid for the last walk you did?\""
         correct: true
@@ -85,12 +85,12 @@ questions:
     scenario: "You look after a museum's app, and visitors send you comments about it. You want an agent to sort the comments, so you sorted 40 by hand and had it sort the same ones. It agreed with you on 31. You showed it the nine it got wrong, and together you improved its written rules. Then it sorted the same 40 again, and this time all 40 matched. A colleague wants to start using it on Monday."
     prompt: "What do you do before then?"
     options:
-      - text: "Have it sort the same 40 comments again in a new session, to see if it still gets them all"
+      - text: "Have it sort the same 40 again in a new session, to be sure"
         why: "The rules were written to fix mistakes in those 40. A good score on them doesn't tell you what happens with a comment nobody has seen."
       - text: "Sort some newer comments by hand, and test it on those in a new session"
         correct: true
         why: "Neither the agent nor the rules have seen these comments. If it does well here, the rules probably cover more than your first 40."
-      - text: "Ask the agent to read its rules, add anything that seems to be missing, and tell you when they're ready"
+      - text: "Ask the agent to read its rules and add anything that's missing"
         why: "It doesn't know the habits your team never wrote down. You find those when it sorts a new comment differently from you."
       - text: "Nothing more, but plan to read any comments that it marks as unsure once it's running"
         why: "You'd never see the ones it got wrong while it was sure. And you'd be finding out how good the rules are on real visitors."

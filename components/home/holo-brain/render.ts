@@ -21,7 +21,10 @@ import { covers, faceAngles, FACING, leader, LOST, nearestTurn, pickNode, placeC
 export type { Highlight };
 
 export type Palette = { bg: string; bg2: string; fg: string; dim: string; line: string; lit: string; now: string; lab: string; due: string; accent: string };
-export type HoloData = { lessons: BrainLesson[]; done: Set<string>; current: string | null; due: Set<string> };
+export type HoloData = { lessons: BrainLesson[]; done: Set<string>; current: string | null; due: Set<string>;
+  /** Share of the core path done, 0 to 1. */
+  progress: number;
+};
 export type HoloView = {
   palette: Palette;
   /** False: one still frame at a 3/4 angle; `frame()` isn't called. Drag still turns it. */
@@ -120,9 +123,7 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView, e
   let arcSX = new Float32Array(0),
     arcSY = new Float32Array(0),
     arcF = new Float32Array(0);
-  let nowIdx = -1,
-    doneCount = 0,
-    total = 0;
+  let nowIdx = -1;
   let yaw = STILL_YAW,
     yawVel = 0,
     pitchOff = 0;
@@ -194,14 +195,11 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView, e
   function relight() {
     const { anchors, arcMeta, NEAR, NEARD, spacing } = geo;
     nowIdx = -1;
-    doneCount = 0;
-    total = anchors.length;
     anchors.forEach((a, k) => {
       a.done = data.done.has(a.key);
       a.due = data.due.has(a.key);
       a.now = data.current === a.key;
       if (a.now) nowIdx = k;
-      if (a.done) doneCount++;
     });
     findMarked();
     arcMeta.forEach((m) => (m.done = anchors[m.ia].done && anchors[m.ib].done));
@@ -841,8 +839,7 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView, e
   function drawHud(t: number, live: boolean, flick: number, fadeY: number | null) {
     const p = colors,
       cx = OX,
-      cy = OY - 0.05 * S,
-      MONO = view.mono;
+      cy = OY - 0.05 * S;
     const R = Math.min(S * 1.08, W / 2 - 6, (cy - 4) / 1.12);
     const tt = live ? t : 9000;
     g.lineCap = "butt";
@@ -882,27 +879,13 @@ export function mountHolo(host: HTMLElement, data0: HoloData, view0: HoloView, e
       g.lineTo(cx + Math.cos(an) * r2, cy + Math.sin(an) * r2);
     }
     g.stroke();
-    // progress arc: done / total, fixed at lower left
-    const frac = total ? doneCount / total : 0;
+    // progress arc: share of the core path, fixed at lower left. The menu gives the count.
+    const frac = data.progress;
     const ps = Math.PI * 1.06,
       pl = Math.PI * 0.4;
     arc(R * 1.11, ps, pl, p.line, 0.25, 3);
     if (frac > 0) arc(R * 1.11, ps, pl * frac, p.lit, 0.9, 3);
     g.globalCompositeOperation = "source-over";
-    const ex = cx + Math.cos(ps) * R * 1.11,
-      ey = cy + Math.sin(ps) * R * 1.11;
-    if (W >= 480) {
-      g.font = "500 10px " + MONO;
-      g.textBaseline = "middle";
-      const txt = doneCount + "/" + total,
-        lab2 = "SYNC " + Math.round(frac * 100) + "%";
-      const tw2 = Math.max(g.measureText(txt).width, g.measureText(lab2).width);
-      const tx = clamp(ex - tw2 - 12, 6, W - 6);
-      g.fillStyle = rgba(p.lit, 0.95);
-      g.fillText(lab2, tx, clamp(ey + 2, 10, H - 10));
-      g.fillStyle = rgba(p.dim, 0.9);
-      g.fillText(txt, tx, clamp(ey + 15, 10, H - 10));
-    }
   }
 
   function drawDisc(t: number, live: boolean, flick: number) {

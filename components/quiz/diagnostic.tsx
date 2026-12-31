@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { DIAGNOSTIC, getCourse, getDiagnostic, type Diagnostic as DiagnosticData } from "@/lib/content";
+import { DIAGNOSTIC, getDiagnostic, getDiagnosticModules, type Diagnostic as DiagnosticData } from "@/lib/content";
 import { getDiagnosticResult } from "@/lib/progress";
 import { QuizRunner } from "./quiz-runner";
 import "./quiz.css";
@@ -10,12 +10,8 @@ import type { ModuleInfo } from "./diagnostic-recommendation";
  * diagnostic mode. Questions come from content/modules/u0-start-here/diagnostic.yaml.
  */
 export async function Diagnostic() {
-  const [diagnostic, course] = await Promise.all([getDiagnostic(), getCourse()]);
+  const [diagnostic, modules] = await Promise.all([getDiagnostic(), getDiagnosticModules()]);
   if (!diagnostic) throw new Error(`<Diagnostic>: content/modules/${DIAGNOSTIC.module}/diagnostic.yaml is missing`);
-  const modules: ModuleInfo[] = course.blocks
-    .flatMap((b) => b.modules)
-    .map((id) => course.moduleMap[id])
-    .map((m) => ({ id: m.id, code: m.code, title: m.title }));
   return (
     <div className="not-prose my-8">
       <Suspense fallback={<div aria-hidden className="qz-skeleton" />}>

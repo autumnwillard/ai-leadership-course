@@ -50,26 +50,26 @@ for (const width of [1280, 390])
       await check(page);
     });
 
-    test("sample: a mix finds the risky mistake every week", async ({ page }) => {
+    test("sample: a mix finds the risky mistake every day", async ({ page }) => {
       await page.goto("/m/p2-ai-in-your-product-process/04-run-it-as-a-team");
       const t = page.getByRole("region", { name: "Which ten do you read?" });
-      const toWeekTen = async () => {
+      const toDayTen = async () => {
         for (let n = 2; n <= 10; n++) {
-          await press(t, "button", "Next week");
-          await expect(t.getByText(`Week ${n} of 10`)).toBeVisible();
+          await press(t, "button", "Next day");
+          await expect(t.getByText(`Day ${n} of 10`)).toBeVisible();
         }
       };
       await firstPress(() => press(t, "radio", "Risky only"), () => expect(t.getByText(/^All five risky messages, plus/)).toBeVisible({ timeout: 500 }));
-      await toWeekTen();
+      await toDayTen();
       await expect(t.getByRole("status")).toContainText("You only looked where you expected trouble");
       await press(t, "radio", "A mix");
-      await expect(t.getByText("Week 1 of 10")).toBeVisible();
-      await toWeekTen();
+      await expect(t.getByText("Day 1 of 10")).toBeVisible();
+      await toDayTen();
       await expect(t.getByRole("status")).toContainText("You did it.");
       await check(page);
     });
 
-    test("prototype: rough it up, then match six situations", async ({ page }) => {
+    test("prototype: rough it up, then match eight situations", async ({ page }) => {
       await page.goto("/m/p3-prototyping-to-learn/01-prototype-or-write");
       const r = page.getByRole("region", { name: "How rough should it be?" });
       await expect(r.getByRole("status")).toContainText("0 of 3");
@@ -79,12 +79,16 @@ for (const width of [1280, 390])
       await expect(r.getByRole("status")).toContainText("All three");
 
       const a = page.getByRole("region", { name: "What would answer it?" });
-      const right = ["Clickable prototype", "Fake door", "Written spec", "Engineer's spike", "Just change it", "Run it by hand"];
+      const right = ["Clickable prototype", "Two or three versions", "Realistic prototype", "Signed pilot or paid trial", "Written spec", "Engineer's spike", "Just change it", "Run it by hand"];
+      await press(a, "radio", "Written spec"); // one wrong try, so the score isn't perfect
+      await press(a, "button", "Try it");
+      await expect(a.getByRole("status")).toContainText("That won't tell you.");
       for (const [i, name] of right.entries()) {
         await press(a, "radio", name);
+        await press(a, "button", "Try it");
         if (i < right.length - 1) await press(a, "button", "Next situation");
       }
-      await expect(a.getByRole("status")).toContainText("That's all six");
+      await expect(a.getByRole("status")).toContainText("That's all eight, and you got 7 on your first try");
       await check(page);
     });
 

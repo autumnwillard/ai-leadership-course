@@ -27,6 +27,8 @@ lessons:
         for: "Showing engineers a prototype, with a PRD to fill the gaps"
       - fact: anthropic-tests-hardcoding
         for: "Agents sometimes make tests pass without solving the problem"
+      - fact: deny-rule-file-coverage
+        for: "What the lab's settings block, and what they don't"
     lab:
       id: p4-1
       title: "Write rules an agent can build from"

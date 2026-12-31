@@ -3,7 +3,7 @@ code: J3
 title: "Should this be AI? Judging proposals"
 block: judge
 hours: 1.0
-summary: ""
+summary: "Judge a proposal to use AI. In the lesson that's ready, a team wants an agent to answer support tickets, and you decide which part of the plan to approve."
 objectives:
   - id: j3.ask
     text: "Ask for the evidence a credible AI proposal needs: results on real cases by type, the cost of being wrong, and who catches errors."
@@ -29,9 +29,9 @@ lessons:
     objectives: [j3.ask, j3.scope]
     goals:
       - text: "Spot what's missing from a proposal to use AI, and ask for it."
-        practice: "Review Dana's proposal"
+        practice: "Review Marcus's proposal"
       - text: "Approve only the parts of a proposal that the test results support, and set conditions for them."
-        practice: "Review Dana's proposal"
+        practice: "Review Marcus's proposal"
     sources:
       - fact: overall-score-hides-subsets
         for: "How a good overall result can hide a weak one"

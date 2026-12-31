@@ -1,6 +1,6 @@
 # Customer call: Northwind Dental (churn risk) — Oct 30
 
-Attendees: Priya (PM), Sam (CSM), customer: office manager at Northwind
+Attendees: Priya (PM), Sam (Support), customer: office manager at Northwind
 
 - Customer says double-bookings started in September after their Outlook migration.
 - They are evaluating a competitor. Renewal is Dec 15.

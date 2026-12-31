@@ -17,11 +17,11 @@ describe("ship toy", () => {
     expect(own?.time).toBe(26);
     expect(own?.stricter).toBe(false);
   });
-  test("every win cuts the fee from the link and keeps what can't be undone in lane 3", () => {
+  test("every win cuts the trial from the link and keeps what can't be undone in lane 3", () => {
     expect(wins.length).toBeGreaterThan(1);
     for (const { cuts, lanes } of wins) {
       expect(cuts).toContain(4);
-      expect([lanes.fee, lanes.notes]).toEqual([3, 3]);
+      expect([lanes.trial, lanes.notes]).toEqual([3, 3]);
       expect(lanes.filter).toBeGreaterThan(1);
       expect(lanes["move+color"] ?? lanes.move).toBeGreaterThan(1);
       expect(lanes.typo).toBeLessThan(3);
@@ -36,7 +36,7 @@ describe("ship toy", () => {
     for (const p of plays) if (new Set(Object.values(p.lanes)).size === 1) expect(p.win).toBe(false);
   });
   test("one choice that's a lane stricter still wins", () => {
-    const own: Lanes = { typo: 1, filter: 2, notes: 3, "move+color": 2, link: 1, fee: 3 };
+    const own: Lanes = { typo: 1, filter: 2, notes: 3, "move+color": 2, link: 1, trial: 3 };
     for (const id of ["typo", "filter", "move+color", "link"]) expect(week(allUnits([4]), { ...own, [id]: own[id]! + 1 } as Lanes)).toMatchObject({ win: true, stricter: true });
   });
   test("the strictest lane for everything runs over Lena's day", () => {
@@ -44,7 +44,7 @@ describe("ship toy", () => {
     expect(timeFor(units, Object.fromEntries(units.map((u) => [u.id, 3])))).toBeGreaterThan(DAY);
   });
   test("cutting makes one unit per change, and hours read naturally", () => {
-    expect(unitsOf(["link", "fee"], true).map((u) => u.id)).toEqual(["link", "fee"]);
+    expect(unitsOf(["link", "trial"], true).map((u) => u.id)).toEqual(["link", "trial"]);
     expect([0, 1, 4, 5, 26].map(hours)).toEqual(["0 hours", "¼ hour", "1 hour", "1¼ hours", "6½ hours"]);
   });
 });

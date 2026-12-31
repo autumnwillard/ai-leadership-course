@@ -149,9 +149,11 @@ The tools line in the file is a limit on the reviewer, and on nobody else. The r
 
 <WhoCanEdit />
 
-This is usually what you want. The reviewer finds the mistakes, you decide which ones to fix, and your agent fixes them. If you don't want your agent to change anything yet, tell it: "Show me the report, and don't change the notes." If a file must never change, that's a job for a hook, a check that runs before each edit (U3.3).
+This is usually what you want. The reviewer finds the mistakes, you decide which ones to fix, and your agent fixes them. If you don't want your agent to change anything yet, tell it: "Show me the report, and don't change the notes." If a file must never change, that's a job for a deny rule or a hook, which can stop the edit itself (U3.3).
 
 It also means that somebody still has to read the report. The reviewer is an AI model too, so it can miss something or get something wrong. That's why you ask it to quote both lines: you can see for yourself whether they disagree.
+
+You can also have a different model do the review. It may catch mistakes that yours misses, but every extra reviewer brings more false alarms for you to read. So test it the same way, on work with known mistakes and on work with none, and keep it only if it finds something the first one didn't.
 
 You may have saved a set of instructions before, as a <Term id="skill">skill</Term>. The two are different:
 

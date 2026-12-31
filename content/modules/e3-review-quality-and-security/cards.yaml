@@ -1,0 +1,32 @@
+# E3 review cards. Format: see lib/content.ts (CardsMeta); authoring notes in README.md.
+cards:
+  # 02 · Turn a repeated review comment into a check
+  - id: e3.c.fourth-time
+    lesson: 02-compile-a-review-comment
+    objective: e3.rules
+    prompt: "You manage engineers at a company that sells concert tickets. For the fourth time in two months, a reviewer has written: \"This sends real emails to customers when we run our tests.\" Once, nobody noticed, and 600 people got an email about a concert that doesn't exist. An engineer suggests adding a line about it to the instructions that the team's agents read. What do you say?"
+    answer: "Let's try something stronger first, because nothing stops an agent or a person who misses that line. Could we make it impossible, for example by not giving the tests a way to send real email? If that takes too long for now, let's have a check stop any test that uses the real email sender. The line in the instructions can go in as well, but we shouldn't depend on it."
+    rubric:
+      - "First asks whether the mistake can be made impossible."
+      - "Suggests a check, or a test, if that can't be done soon."
+      - "Explains that a written rule can be missed, and nothing happens when it is."
+
+  - id: e3.c.switched-off
+    lesson: 02-compile-a-review-comment
+    objective: e3.rules
+    prompt: "You manage a team that builds software for hotels. In June you turned on a check that stops changes with a guest's passport number in them. It looks for any nine digits in a row, so it also stops phone numbers, order numbers and dates. In August you find out that most of the team has been skipping it since the second week. What went wrong, and what do you do now?"
+    answer: "The check blocked so many good changes that people stopped believing it, and now it wouldn't stop a real passport number either. I'd have its owner make it more exact, for example by looking for the field where we keep passport numbers. Then we'd try it on a change that we know is bad and on several good ones with phone and order numbers in them. When it gets those right, I'd tell the team what changed and who to ask if it's wrong, and run it on every pull request. I'd also check whether a passport number got in since June."
+    rubric:
+      - "Says that the false alarms taught people to skip it."
+      - "Makes the check more exact, and tries it on good changes as well as bad ones before turning it on again."
+      - "Tells the team what changed, and who to ask when it's wrong."
+
+  - id: e3.c.where-it-runs
+    lesson: 02-compile-a-review-comment
+    objective: e3.rules
+    prompt: "You manage two teams that work on the same app for a bus company. One team has a check that stops timetables with a missing stop. It runs on each engineer's own computer when they save a change. Last week, a timetable with a missing stop came from the other team, which had never heard of the check. That team's manager offers to have their engineers install it. What do you suggest?"
+    answer: "Thanks, but let's run it on every pull request, on the shared computer that tests our changes. Then it covers both teams, new people, and anything an agent writes, whether or not somebody has installed it. People can still run the same script on their own computers to find problems sooner. We should also agree on one person who looks after it, since both teams will depend on it."
+    rubric:
+      - "Has the check run on every pull request, so it doesn't depend on who installed it."
+      - "Keeps one script for everybody, wherever it runs."
+      - "Names one owner for the check."

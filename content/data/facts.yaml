@@ -56,12 +56,12 @@
 
 - id: mythos-gated-access
   claim: 'Claude Mythos is the less restricted twin of Anthropic''s top Fable model. It''s offered only to organizations that have been verified, through programs such as the Cyber Verification Program, so paying for an account isn''t enough to get it.'
-  source: https://platform.claude.com/docs/en/models/fable-5-1/overview
-  sourceTitle: 'Claude Fable 5.1 model overview (Claude docs)'
-  date: "2026-09-01"
-  checked: "2026-12-24"
+  source: https://platform.claude.com/docs/en/models/fable-5-2/overview
+  sourceTitle: 'Claude Fable 5.2 model overview (Claude docs)'
+  date: "2026-11-09"
+  checked: "2026-12-30"
   confidence: primary
-  notes: 'Launched this way with 5.1 on 2026-09-01; the split was kept in 5.2 (2026-11-09).'
+  notes: 'The 5.2 page: "only to organizations verified through Anthropic''s verification programs". Launched this way with 5.1 on 2026-09-01; the split was kept in 5.2 (2026-11-09).'
   tags: [u0, j2, j5]
 
 - id: gpt-6-astra-release
@@ -650,13 +650,13 @@
   tags: [u1, u3, j5]
 
 - id: auto-mode-classifier
-  claim: 'In auto mode, a separate classifier model reviews actions before they run and blocks ones that go beyond your request or look driven by hostile content; Anthropic says it reduces prompts but "does not guarantee safety."'
+  claim: 'New Claude Code sessions in a terminal or VS Code start in auto mode from version 2.1.283. In auto mode, a separate classifier model reviews actions before they run and blocks ones that go beyond your request or look driven by hostile content; Anthropic says it reduces prompts but "does not guarantee safety."'
   source: https://code.claude.com/docs/en/permission-modes
   sourceTitle: 'Claude Code docs, "Permission modes"'
-  date: "2026-11-05"
-  checked: "2026-11-05"
+  date: "2026-12-30"
+  checked: "2026-12-30"
   confidence: primary
-  notes: 'Auto mode pauses and returns to prompting after 3 consecutive or 20 total blocks. Blocked by default includes curl | bash, force push and production deploys.'
+  notes: '"A classifier model reviews actions before they run and blocks the ones it judges risky." Auto mode pauses and returns to prompting after 3 consecutive or 20 total blocks. Blocked by default includes curl | bash, force push and production deploys.'
   tags: [u3, j5]
 
 - id: checkpoints-rewind
@@ -2167,6 +2167,26 @@
   notes: 'Tried in v2.1.356 with two denied tools: they were missing from the list Claude gave. The ask setting makes Claude Code ask every time.'
   tags: [u3]
 
+- id: deny-rule-file-coverage
+  claim: 'A Read or Edit deny rule in Claude Code''s settings covers the built-in file tools and the file commands it recognizes, such as cat and sed. It doesn''t cover a script that opens the file itself. Deny rules apply even in a folder you haven''t trusted yet.'
+  source: https://code.claude.com/docs/en/permissions
+  sourceTitle: 'Claude Code docs, "Configure permissions"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Tried in v2.1.356, in copies of labs P4.1, P5.4, U3.3 and U3.11: Read, cat and sed were refused, and a Node script still changed the file. A Read rule also blocks Edit and Write on the same path.'
+  tags: [u3, p4, p5]
+
+- id: bash-sandbox-limits
+  claim: 'Claude Code can run the agent''s shell commands in a sandbox that stops them from writing outside the folder you started in. It''s off until you turn it on, and Anthropic says it "isn''t a security boundary".'
+  source: https://code.claude.com/docs/en/sandboxing
+  sourceTitle: 'Claude Code docs, "Bash sandboxing overview"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Commands can also write to a temporary folder. The sandbox doesn''t cover the built-in Read, Edit and Write tools, hooks or local MCP servers.'
+  tags: [u3, j5]
+
 - id: mcp-org-tool-controls
   claim: 'An organization can set a tool from a claude.ai connector to ask, so that every call needs approval, or to blocked, so that Claude never sees it.'
   source: https://code.claude.com/docs/en/mcp
@@ -2290,3 +2310,83 @@
   confidence: primary
   notes: '"while unsupervised fine-tuning offers some improvement, RAG consistently outperforms it, both for existing knowledge encountered during training and entirely new knowledge." 2023 models; abstract read. Revised January 2024.'
   tags: [j1, j3]
+
+- id: shopify-grading-defines-quality
+  claim: 'Vanessa Lee, VP of Product at Shopify, said in March 2026 that product managers there define what a good answer from its AI assistant looks like by grading conversations, where a PRD used to do that. Two of them grade the same conversation to check that they agree.'
+  source: https://productschool.com/resources/product-podcast/vanessa-lee-shopify-transforming-saas-ai-native
+  sourceTitle: 'Vanessa Lee on The Product Podcast (Product School, transcript)'
+  date: "2026-03-18"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"A PRD used to define what "good" looks like. Now, we use this tool so PMs can define quality by grading conversations over and over." and "We have two different PMs rate the same conversation to ensure alignment on subjective goals." About Sidekick, Shopify''s assistant. The marks are then used to build an automated judge. Shopify sells Sidekick, and Product School sells courses.'
+  tags: [p5]
+
+- id: crisan-prioritizing-is-an-art
+  claim: 'Loredana Crisan, chief design officer at Figma, was asked in July 2026 how they decide which feedback gets addressed, and called prioritizing an art that people pretend is a science.'
+  source: https://www.itsnicethat.com/features/in-house-figma-loredana-crisan-creative-industry-080726
+  sourceTitle: 'Interview with Loredana Crisan (It''s Nice That)'
+  date: "2026-07-08"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"Prioritisation is always an art that we pretend is a science." Asked: "How do you decide which feedback gets addressed?" They go on to say that sometimes a good idea has to wait "because something else has to come first". Figma sells design software.'
+  tags: [p1]
+
+- id: lee-courage-as-a-service
+  claim: 'Vanessa Lee, VP of Product at Shopify, said in March 2026 that product managers give a team "courage as a service", because they make the hard calls, including throwing away months of work.'
+  source: https://productschool.com/resources/product-podcast/vanessa-lee-shopify-transforming-saas-ai-native
+  sourceTitle: 'Vanessa Lee on The Product Podcast (Product School, transcript)'
+  date: "2026-03-18"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"I believe PMs provide "courage as a service" to the team. They are the people who make the hard calls and say, "You know what? We worked on this for three months, but I don''t think it''s the right thing. We have to change course and throw away that work."" Shopify sells software for online stores, and Product School sells courses.'
+  tags: [p1]
+
+- id: figma-taste-comes-from-doing
+  claim: 'Loredana Crisan, Chief Design Officer at Figma, said in a July 2026 interview that "a lot of the taste comes from doing", and called it "an oversimplification that humans can just come and pick one of the variants that AI gives them."'
+  source: https://www.itsnicethat.com/features/in-house-figma-loredana-crisan-creative-industry-080726
+  sourceTitle: 'It''s Nice That, interview with Loredana Crisan of Figma'
+  date: "2026-07-08"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Exact words: "in reality, a lot of the taste comes from doing, and you don''t discover an idea until you''ve gone into the rabbit hole looking for it. It''s an oversimplification that humans can just come and pick one of the variants that AI gives them." Title from the author note on Figma''s blog (June 2026). Figma''s Q2 2026 prepared remarks add that Crisan will also lead the product function. Figma sells design software and AI design tools.'
+  tags: [p3]
+
+- id: pstack-order-for-repeated-mistakes
+  claim: 'The guide to pstack, Lauren Tan''s set of agent skills, ranks what to do when agents repeat a mistake: make it impossible, block it with types or with a lint or CI check, catch it with a test, and only then write it down. Human review isn''t on the list.'
+  source: https://github.com/cursor/plugins/blob/main/pstack/docs/guide/09-make-it-yours.md
+  sourceTitle: 'pstack guide, "Make it yours" (Lauren Tan, in Cursor''s plugin repository)'
+  date: "2026-12-29"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"Human review isn''t on the list. A reviewer who must catch the same mistake on every PR is the problem this fixes." and "Nothing fails when an agent skips a rule, so this comes last." The plugin names Lauren Tan as its author. Cursor sells coding agents. Date is the repository''s latest commit when checked.'
+  tags: [e3, u2]
+
+- id: pstack-prove-a-check
+  claim: 'pstack''s instructions for turning a repeated mistake into a check say to prove that each new check fails on a real past mistake, and to run the same command on an engineer''s computer and in CI.'
+  source: https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md
+  sourceTitle: 'pstack skill, "Correct" (Lauren Tan, in Cursor''s plugin repository)'
+  date: "2026-12-29"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"Prove each new check fails on a real past mistake. Run the same command locally and in CI. Exceptions go on the offending line with a reason, an expiry date, and a human''s approval." It doesn''t mention trying the check on good changes; that part is the course''s own advice.'
+  tags: [e3]
+
+- id: git-pre-commit-can-be-skipped
+  claim: 'Git can run a check on an engineer''s computer each time they save a change (a pre-commit hook), but the engineer can skip it with --no-verify.'
+  source: https://git-scm.com/docs/githooks
+  sourceTitle: 'Git documentation, "githooks"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"This hook is invoked by git-commit(1), and can be bypassed with the --no-verify option." The page is undated.'
+  tags: [e3]
+
+- id: github-required-status-checks
+  claim: 'On GitHub, a team can require named checks to pass before anybody can merge a change into a protected branch.'
+  source: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
+  sourceTitle: 'GitHub Docs, "About protected branches"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"After enabling required status checks, all required status checks must pass before collaborators can merge changes into the protected branch." By default, people with admin permission can get around it. The page is undated.'
+  tags: [e3]

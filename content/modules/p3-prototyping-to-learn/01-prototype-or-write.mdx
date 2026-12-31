@@ -12,7 +12,7 @@ Here's an example. You're a product manager (PM) at Larkspur, a made-up company 
 
 On Monday, Gwen, the VP of Product, reads your notes and writes: "Customers want to move their own appointments. Can we see a prototype by Friday?"
 
-You could have an agent start on it this afternoon. But Gwen hasn't said what she wants to find out from it. She might be wondering if clients will understand the page, or if enough clinics would use it, or if it can work with the calendars those clinics already have. A clickable prototype helps with the first of those, and not with the other two. If you guess wrong, you'll spend the week making something that doesn't help Gwen decide.
+You could have an agent start on it this afternoon. But Gwen hasn't said what it should help decide. Maybe it's whether clients will understand the page, or whether enough clinics would use it, or whether it can work with the calendars those clinics already have. A clickable prototype helps with the first of those, and not with the other two. If you guess wrong, you'll spend the week making something that doesn't help Gwen decide.
 
 <Predict
   id="p3-1.predict-first-move"
@@ -20,10 +20,10 @@ You could have an agent start on it this afternoon. But Gwen hasn't said what sh
   options={[
     "Build the prototype today, so there's something to react to",
     "Write the full plan for the feature first, so the prototype is accurate",
-    "Ask Gwen what she needs to find out, then choose how to do that",
+    "Ask Gwen what the prototype needs to answer, then choose how to do that",
     "Ask an engineer how long the real feature would take",
   ]}
-  explain="Start by asking Gwen. It takes one message, and the answer could change what you make. If she wants to know whether clients will understand the page, build a prototype. If she wants to know whether it works with an old calendar system, you need an engineer to try it, and a prototype would only look as if it worked."
+  explain="Start by asking Gwen. It takes one message, and the answer could change what you make. If the question is whether clients will understand the page, build a prototype. If the question is whether it works with an old calendar system, you need an engineer to try it, and a prototype would only look as if it worked."
 />
 
 </Step>
@@ -32,22 +32,24 @@ You could have an agent start on it this afternoon. But Gwen hasn't said what sh
 
 ## Pick the quickest way to find out
 
-First, write down what you don't know as a question. Then look for the way of finding out that fits it. Here are six:
+First, write down what you don't know as a question. Then look for the way of finding out that fits it. Here are eight:
 
 - **"Will people understand it?"** Show them a **clickable prototype**, which is a few screens that work just well enough to try.
-- **"Do people want it?"** Put up a [**fake door**](https://posthog.com/tutorials/fake-door-test). That's a button for something that doesn't exist yet. You count who clicks it, then tell them it isn't built. Don't use one where somebody could be harmed by relying on it.
+- **"Which of these directions is better?"** Make **two or three rough versions**, and have the same people do the same task in each. An agent can make three in a morning, so you don't have to stick with the first idea.
+- **"Does it feel right to use?"** Make a **realistic prototype**, with the real layout and speed, and let people try it on their own phone or computer.
+- **"Do people want it?"** Ask a few customers to **commit to something**, such as a signed pilot (a trial with a start date) or a trial they pay for. If your product gets thousands of visits a day, you can also use a [**fake door**](https://posthog.com/tutorials/fake-door-test). That's a button for something that doesn't exist yet. You count who clicks it, then tell them it isn't built. Don't use one where somebody could be harmed by relying on it.
 - **"What exactly should happen?"** Write a **spec**, which is a description of the rules, including the unusual cases.
 - **"Can it be done?"** Ask an engineer for a [**spike**](http://www.extremeprogramming.org/rules/spike.html), a short experiment in code that usually gets thrown away afterwards.
-- **"What will people do on a normal working day?"** **Run it by hand** for a while. You and the customer do the job over email or on paper before anybody builds it.
+- **"What will people do on a normal working day?"** **Run it by hand** for a few customers. You do the job together over email or on paper before anybody builds it.
 - **Nothing, because you already know the answer.** **Just change it.**
 
-Now try it on six real situations.
+Now try it on eight real situations.
 
 <AnswerToy />
 
 Two of these are easy to get wrong with a prototype:
 
-- **Whether people want something.** If you show a customer your prototype and they say it looks great, they may just be being polite. It costs them nothing to say so. You learn more from what they do, such as clicking the button in the real app or giving up time to try it out.
+- **Whether people want something.** If you show a customer your prototype and they say it looks great, they may just be being polite. It costs them nothing to say so. You learn more when saying yes costs them something, such as paying for a trial or giving up time every week to do it with you by hand.
 - **Whether it can be done.** A prototype can show an appointment arriving in a customer's calendar, because the agent drew it that way. Nothing was sent to a real calendar, so you still don't know if it would work.
 
 </Step>
@@ -56,15 +58,17 @@ Two of these are easy to get wrong with a prototype:
 
 ## Make only the important part realistic
 
-Back to Gwen's message. You ask what she wants to find out, and she replies: "I'm worried about the 24-hour limit. If a client thinks a late change has gone through when it hasn't, they'll turn up at the wrong time. If people get that wrong, I want it fixed before the engineers start."
+Back to Gwen's message. You ask what the prototype needs to answer, and Gwen replies: "I'm worried about the 24-hour limit. If a client thinks a late change has gone through when it hasn't, they'll turn up at the wrong time. If people get that wrong, I want it fixed before the engineers start."
 
-Now you have a question: will clients understand that a late change needs the office's approval? It's about understanding, so a clickable prototype is a good way to answer it. Gwen has also told you what she'd do with the answer, so you know the test is worth running.
+Now you have a question: will clients understand that a late change needs the office's approval? It's about understanding, so a clickable prototype is a good way to answer it. You also know what Gwen would do with the answer, so you know the test is worth running.
 
 You ask an agent to build one, and you show it to three people.
 
 <RoughToy />
 
-The agent's first version looked finished, so people talked about the colors or thought it was ready to use. Agents often make things look finished unless you ask them not to. So ask for a plain page, and say which part has to be realistic. Here it's the wording of the warning, because that's what you're testing. The logo can stay a grey box.
+The agent's first version looked finished, so people talked about the colors or thought it was ready to use. Agents often make things look finished unless you ask them not to. So tell the agent to **make realistic whatever could change the answer**, and to keep the rest plain. Here the answer depends on the wording of the warning, so the wording has to be real. The logo can stay a grey box.
+
+With a different question, more of the page has to be real. Suppose you wanted to know if clients *notice* the warning. On an almost empty page, nobody could miss it. So you'd need the real layout, with everything else that will be competing for their attention.
 
 The label matters too, and so does what you say. A customer may take a prototype as a promise, and somebody like Gwen may [think it's ready to go live](https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/) because it looks so polished. Before you show it to anyone, tell them what it is: "This is a rough draft to test one message. Nothing behind it works yet."
 
@@ -102,7 +106,7 @@ If you don't answer those questions, the engineers, or the agents they work with
     2: "They might like a better-looking version more, but you'd still only have their opinion.",
     3: "A spec says exactly what to build. Priya is asking whether to build it at all.",
   }}
-  explain="Watching five people use a prototype can tell you if they understand it. To find out if they want it, give them something to act on. You could add a 'Sell gift cards' button to the real app, count who clicks it, and then tell them it isn't built yet."
+  explain="Watching five people use a prototype can tell you if they understand it. To find out if they want it, give them something to act on. You could ask the five to pay for a three-month trial, or offer to run gift cards for them by hand for a few weeks. If most of them say no, you've found that out before anybody builds it."
 />
 
 <Check
@@ -110,18 +114,18 @@ If you don't answer those questions, the engineers, or the agents they work with
   objective="p3.choose"
   question="A salon's clients will soon be able to choose their stylist, and senior stylists cost more. You want to know if clients notice the higher price before they book. Which prototype do you ask the agent for?"
   options={[
-    "A polished copy of the whole booking page, so nothing looks odd and distracts them",
+    "A plain page with grey boxes, showing only the stylists and their prices",
     "A written description of the page, for clients to read and comment on",
-    "A plain page with believable stylists and prices, and the exact wording you plan to use",
+    "A page that looks like the real one, with made-up stylists and prices",
     "A working version connected to a copy of the salon's client records",
   ]}
   answer={2}
   why={{
-    0: "If it looks finished, people tend to comment on the looks or assume it's ready. You'd also spend time on parts you aren't testing.",
+    0: "With almost nothing else on the page, the price is hard to miss. Clients could notice it here and still miss it on the real page.",
     1: "If the description mentions the higher price, you've already pointed it out to them.",
     3: "That's a lot of work, and it puts real people's details into something you're about to throw away.",
   }}
-  explain="Your question is whether people notice the price, so the prices, the wording and the choice of stylists have to be believable. Everything else can be plain."
+  explain="Whether people notice a price depends on how big it is, where it is and what's around it, so all of that has to look real. The stylists and prices can be made up. Tell people it's a draft before they start, but don't mention the price."
 />
 
 </Step>
@@ -130,9 +134,9 @@ If you don't answer those questions, the engineers, or the agents they work with
 
 <Callout title="What to remember" kind="key">
 - When somebody asks for a prototype, first ask **what they want to find out**.
-- A prototype tells you if people **understand** something. To learn if they **want** it, watch what they do. To learn if it **can be done**, ask an engineer.
+- A prototype tells you if people **understand** something. To learn if they **want** it, ask them to commit to something. To learn which idea is **better**, make more than one. To learn if it **can be done**, ask an engineer.
 - If you already know the answer, **just make the change**.
-- Keep the prototype plain, and make only **the part you're testing** realistic.
+- Make realistic **whatever could change the answer**, and keep the rest plain.
 - The rules and unusual cases still have to be **written down**.
 </Callout>
 

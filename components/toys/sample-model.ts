@@ -1,10 +1,10 @@
-/** "Which ten do you read?" (P2.4). 25 routed items a week, two of them wrong: one risky, one that looks ordinary. */
+/** "Which ten do you read?" (P2.4). 25 routed items a day, two of them wrong: one risky, one that looks ordinary. */
 export type Mix = "random" | "risky" | "mixed";
 export type Item = { kind: "risky" | "unsure" | "plain"; wrong: boolean; read: boolean };
-export const WEEKS = 10;
+export const DAYS = 10;
 export const READ = 10;
 
-/** Small seeded generator, so a week looks the same on the server, in the browser and in tests. */
+/** Small seeded generator, so a day looks the same on the server, in the browser and in tests. */
 function rng(seed: number) {
   let s = (seed * 2654435761) >>> 0;
   return () => {
@@ -24,7 +24,7 @@ function shuffle<T>(xs: T[], next: () => number) {
   return a;
 }
 
-export function week(n: number, mix: Mix): Item[] {
+export function day(n: number, mix: Mix): Item[] {
   const next = rng(n);
   const items = shuffle(
     Array.from({ length: 25 }, (_, i): Item => ({ kind: i < 5 ? "risky" : i < 10 ? "unsure" : "plain", wrong: i === 0 || i === 10, read: false })),
@@ -42,6 +42,6 @@ export const found = (items: Item[]) => ({
   plain: items.some((x) => x.wrong && x.read && x.kind === "plain"),
 });
 
-export const log = (mix: Mix, weeks: number) => Array.from({ length: weeks }, (_, i) => found(week(i + 1, mix)));
+export const log = (mix: Mix, days: number) => Array.from({ length: days }, (_, i) => found(day(i + 1, mix)));
 
-export const sampleSolved = (l: ReturnType<typeof log>) => l.length === WEEKS && l.every((w) => w.risky) && l.some((w) => w.plain);
+export const sampleSolved = (l: ReturnType<typeof log>) => l.length === DAYS && l.every((d) => d.risky) && l.some((d) => d.plain);

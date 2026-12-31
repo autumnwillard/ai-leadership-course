@@ -40,7 +40,7 @@
 .ans-case { min-height: 4.5rem; margin: 1rem 0; font-size: 1.0625rem; }
 .ans-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
 .ans-tools legend { grid-column: 1 / -1; }
-@media (min-width: 40rem) { .ans-tools { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 40rem) { .ans-tools { grid-template-columns: repeat(4, 1fr); } }
 .ans-tools label { --t: var(--azure); --tg: rgb(90 162 255 / 0.4); position: relative; display: flex; align-items: center; gap: 0.625rem; min-height: 3.5rem; padding: 0.5rem 0.75rem; border: 1px solid var(--edge); line-height: 1.25; cursor: pointer; }
 .ans-tools label:hover { background: var(--sel-fill); }
 .ans-tools input { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
@@ -65,7 +65,9 @@
 .ans-say { display: grid; justify-items: start; align-content: start; gap: 0.75rem; margin-top: 0.875rem; }
 .ans-link:is(.is-ok, .is-bad) + .ans-say { min-height: 8rem; }
 .ans-next { min-height: 2.75rem; padding: 0.5rem 1rem; border: 1px solid var(--cyan); color: var(--cyan); font-weight: 700; cursor: pointer; }
-.ans-next:hover { background: var(--sel-fill); }
+.ans-try { margin-top: 0.75rem; }
+.ans-next:disabled { border-color: var(--edge); color: var(--dim); cursor: default; }
+.ans-next:not(:disabled):hover { background: var(--sel-fill); }
 
 /* Pin it down */
 .pin-rows { display: grid; gap: 0 1.5rem; }

@@ -1,6 +1,6 @@
 # P5 module quiz. Format: see lib/content.ts (QuizMeta) and the notes in U1's quiz.yaml.
 title: "Developing AI features quiz"
-intro: "Twelve situations about AI in a product your customers use: what it may do, how good it is, what it costs and when to launch. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
+intro: "Fifteen situations about AI in a product your customers use: what it may do, how good it is, what it costs, when to launch and whether it was worth it. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
 pass: 0.8
 questions:
   - id: p5.q.grocery-actions
@@ -29,13 +29,13 @@ questions:
     scenario: "Your company makes software for a group of 12 dental offices. You're adding an AI assistant that looks up appointments for receptionists. A receptionist is only allowed to see the schedule of the office they work in. An engineer has built a first version, and its lookup tool can open the schedules of all 12 offices."
     prompt: "What do you ask for, so that no receptionist sees another office's patients?"
     options:
-      - text: "Tell the assistant in its instructions to check which office the person works in"
+      - text: "Tell the assistant to check which office the person works in"
         why: "It would usually do that. But it can still open every schedule, so one confusing request could show a receptionist the wrong patients."
-      - text: "Have the assistant ask people to confirm their office before each lookup"
+      - text: "Have it ask people to confirm their office before each lookup"
         why: "Somebody can type the wrong office, by accident or on purpose, and the tool would still open it."
-      - text: "Record every lookup, and have a manager read the list each week"
+      - text: "Record every lookup, and have a manager read the list weekly"
         why: "The manager would find out up to a week after somebody had seen the wrong patients' details."
-      - text: "Have the tool open only what the signed-in person may see"
+      - text: "Have the tool open only what the signed-in person is allowed to see"
         correct: true
         why: "Now the software decides, using the access each receptionist already has. The assistant can't show a schedule that the tool won't open."
     explain: "When an AI feature works for somebody, it shouldn't be able to reach more than that person can. The weekly list is still useful for spotting other problems, and clear instructions will save some failed lookups. But neither of them stops every mistake."
@@ -148,27 +148,27 @@ questions:
   - id: p5.q.homework-helper
     objective: p5.cost
     type: single
-    scenario: "You manage a math app for students. You want to add an AI helper without raising the price, and you have $3.00 a month left from each student to pay for it. In your trial, a typical student had 10 conversations a month and asked five questions in each. The first question in a conversation costs 3 cents to answer. The AI has to be sent the whole conversation every time, so each follow-up costs 2 cents more than the question before it. An engineer says, \"That's 50 questions at 3 cents each, so we're fine.\""
+    scenario: "You manage a math app for students. You want to add an AI helper without raising the price, and you have $3.00 a month left from each student to pay for it. You invited students to try it, and 200 signed up. A typical one had 10 conversations a month and asked five questions in each. The first question in a conversation costs 3 cents to answer. The AI has to be sent the whole conversation every time, so each follow-up costs 2 cents more than the question before it. An engineer says, \"That's 50 questions at 3 cents each, so we can afford it.\""
     prompt: "What do you tell the engineer?"
     options:
-      - text: "We can afford it, because a typical student costs $1.50"
+      - text: "Yes, easily. A typical student in the trial cost $1.50, which is half of what we have"
         why: "That's 50 questions at 3 cents. Only the first question in each conversation is that cheap."
-      - text: "We can just afford it, because a typical student costs $2.50"
+      - text: "Yes, but only just. A typical student in the trial cost $2.50, so we'd have 50 cents left"
         why: "That's 50 questions at 5 cents, which is what the second question costs. The third, fourth and fifth cost more."
-      - text: "We can't afford it, because a typical student costs $3.50"
+      - text: "Not on these numbers. If every student used it like the trial group, we'd be 50 cents short each"
         correct: true
-        why: "One conversation costs 3 + 5 + 7 + 9 + 11 cents, which is 35 cents. Ten of them cost $3.50, and you have $3.00."
-      - text: "We can't come close, because a typical student costs $5.50"
-        why: "That's 50 questions at 11 cents, which is what the fifth question costs. The earlier ones are cheaper."
-    explain: "The engineer's 3 cents is right for a first question, and it's less than half of the 7 cents that a question costs on average here. You're 50 cents short for each typical student, and some will use it more than that. It's worth testing whether a cheaper model does well enough on some of the questions before you announce anything."
+        why: "One conversation costs 3 + 5 + 7 + 9 + 11 cents, which is 35 cents. Ten of them cost $3.50, and you have $3.00. It also says whose use you measured."
+      - text: "No, never. The trial shows that each of our students will cost $3.50, so we should drop the idea"
+        why: "The $3.50 is right for a typical student in the trial. But they chose to sign up, so they may be keener than the rest, and you don't know yet what everyone else would cost."
+    explain: "Before you decide, find out how much other students would use it. You could switch it on for a few classes that didn't ask for it, and look at the heaviest users as well as the typical one. It's also worth testing whether a cheaper model does well enough on some of the questions, because that would bring down the $3.50."
 
   - id: p5.q.coaching-clubs
     objective: p5.cost
     type: single
-    scenario: "You're a product manager for an app that tennis clubs pay for every month. It has an AI feature with two jobs. It writes short lists of exercises for a lesson, and long training plans for a season. Your busiest clubs use it a lot. For each of them, the lists cost you $30 a month and the plans cost $20. That's $50, and you have $40 left from each club to pay for AI. A cheaper AI model would halve the cost of either job. In your tests it did just as well on the lists, but its season plans had too many mistakes for a coach to use."
+    scenario: "You're a product manager for an app that tennis clubs pay for every month. It has an AI feature with two jobs, and both use the strongest AI model you can buy. It writes short lists of exercises for a lesson, and long training plans for a season. Your busiest clubs use it a lot. For each of them, the lists cost you $30 a month and the plans cost $20. That's $50, and you have $40 left from each club to pay for AI. A cheaper model would halve the cost of either job. In your tests it did just as well on the lists, but its season plans had too many mistakes for a coach to use."
     prompt: "What do you do about the busiest clubs?"
     options:
-      - text: "Use the cheaper model for the lists, and the current one for the plans"
+      - text: "Use the cheaper model for the lists, and the strongest for the plans"
         correct: true
         why: "The lists drop to $15 and the plans stay at $20. That's $35, which is less than the $40 you have, and the coaches get the same quality."
       - text: "Use the cheaper model for both jobs, since that saves the most money"
@@ -182,18 +182,18 @@ questions:
   - id: p5.q.bank-assistant
     objective: p5.launch
     type: single
-    scenario: "You're a product manager at a bank, and some customers have been trying out an AI assistant in the app. Before the trial, your team agreed on what each type of question needs before you launch it: at least 90% of answers pass, and none does harm that can't be undone. Questions about a charge on the account passed 47 of 50, and the bad answers did no harm. Questions about stopping a payment passed 37 of 40. In one of the 3 bad answers, the assistant said a payment had been stopped when it hadn't, and the customer couldn't get the money back. Questions about planning a budget passed 16 of 20, with no harm done. Your engineers can send any type of question to a person before the assistant sees it."
-    prompt: "What do you launch?"
+    scenario: "You're a product manager at a bank, and some customers have been trying out an AI assistant in the app. Before the trial, your team agreed on what each type of question needs before you launch it: at least 90% of answers pass, and none does harm that can't be undone. Questions about a charge on the account passed 47 of 50, and the bad answers did no harm. Questions about stopping a payment passed 37 of 40. In one of the 3 bad answers, the assistant said a payment had been stopped when it hadn't, and the customer couldn't get the money back. Questions about planning a budget passed 16 of 20, with no harm done. Your engineers can send any type of question to a person before the assistant sees it. Compliance, the team that makes sure the bank follows the rules, hasn't seen the results yet."
+    prompt: "What do you plan to launch?"
     options:
-      - text: "All three types, because 100 of the 110 answers passed, and that's 91%"
-        why: "The 90% was for each type. The total hides that budget questions passed only 80% of the time, and that one answer cost a customer money."
-      - text: "Charges and stopping payments, because both of them passed more than 90%"
+      - text: "All three types to 10% of customers once Compliance agrees, because 91% of the answers passed"
+        why: "That's 100 of the 110 answers, but the 90% was for each type. The total hides that budget questions passed only 80% of the time, and that one answer cost a customer money."
+      - text: "Charges and stopping payments to 10% of customers, because both of them passed more than 90%"
         why: "Stopping payments passed 92.5%, but one of the bad answers lost a customer's money for good. You agreed that this type of harm rules it out."
-      - text: "Nothing yet, because two of the three types didn't meet the standard"
+      - text: "Nothing yet, because two of the three types didn't meet the standard you agreed on"
         why: "Customers would wait for help with charges, which did meet it. You can keep the other types away from the assistant."
-      - text: "Questions about charges, and send the other two types to a person"
+      - text: "Charges to 10% of customers once Compliance agrees, with a person answering the other two types"
         correct: true
-        why: "Charges passed 94% with no harm done, so they meet both parts of the standard. The other two types each fail one part."
+        why: "Charges passed 94% with no harm done, so they meet both parts of your standard, and the other two types each fail one part. But 50 answers are too few to go straight to everyone, and a wrong answer about a charge could make a customer miss the deadline to dispute it."
     explain: "A high pass rate tells you how often an answer is wrong, and you also need to know how bad the wrong ones are. Before you launch, test the part that sorts the questions. If it mistakes a question about stopping a payment for one about a charge, the assistant will answer it after all."
 
   - id: p5.q.news-summaries
@@ -211,3 +211,61 @@ questions:
       - text: "If the summaries aren't good enough anymore, we'll talk about it at the monthly meeting"
         why: "Worst. People will disagree about what 'good enough' means, false summaries could stay up for weeks, and the rule only promises a talk."
     explain: "Start from the worst thing that could happen, and ask if you'd accept it a second time. If you wouldn't, one case is enough to switch the feature off. Have Ines try the switch before launch to make sure that it works. Only your first and last places are scored."
+
+  - id: p5.q.library-chat
+    objective: p5.worth
+    lesson: 07-six-weeks-later
+    type: single
+    scenario: "A city has 20 libraries. In March, ten of them, picked at random, got an AI assistant on their website that answers questions about opening hours, borrowing and events. The goal was fewer phone calls, because staff spend hours on them. By May, calls to those ten had fallen from 2,000 a month to 1,500. In the same weeks, calls to the other ten fell from 2,000 to 1,600. The head of the libraries wants to announce that the assistant cut calls by a quarter."
+    prompt: "What do you say the assistant did?"
+    options:
+      - text: "It cut calls by a quarter, because they fell from 2,000 to 1,500"
+        why: "Calls fell by a fifth in libraries without it. Something else, such as the time of year, explains most of that drop."
+      - text: "It did nothing, because calls fell in all 20 of the libraries"
+        why: "They fell further in the ten that have it, from the same starting point. That gap is what the assistant may have added."
+      - text: "It may have saved about 100 calls a month in those ten libraries"
+        correct: true
+        why: "Without it, you'd expect about 1,600 calls, as in the other ten. They had 1,500, so the difference is about 100."
+      - text: "Nobody can tell until all 20 of the libraries have had it for a while"
+        why: "Then you'd have nothing left to compare with. The ten without it are the reason you can answer now."
+    explain: "The libraries without the assistant show what would have happened anyway. The next question is whether 100 calls a month is worth what the assistant costs. It's also worth looking at each library, because one with lots of events might account for most of the difference."
+
+  - id: p5.q.care-home-notes
+    objective: p5.worth
+    lesson: 07-six-weeks-later
+    type: single
+    scenario: "Your company makes software for care homes. Two months ago, half the homes, picked at random, got an AI feature that writes up a carer's spoken notes. You'd agreed that it should cut the time spent on notes by a quarter, and that you'd decide today. In small homes, the time fell by a third compared with small homes that don't have it. In large homes it didn't change, because their carers already use forms with checkboxes. The average is a drop of 6%. Small and large homes cost you the same amount each."
+    prompt: "What do you recommend?"
+    options:
+      - text: "Take it out everywhere, because 6% is far below the quarter you agreed on"
+        why: "It missed the goal overall, and you should say so. But small homes would lose something that saves their carers a third of the time."
+      - text: "Keep it in small homes, give large ones notice, and set a day to check again"
+        correct: true
+        why: "You pay where it helps and stop where it doesn't. The day gives you a chance to see if other small homes get the same result."
+      - text: "Keep it everywhere for now, and decide when you have more months of data"
+        why: "You have an answer for large homes, and a good reason for it. Without a day to decide, you'd just go on paying."
+      - text: "Keep it everywhere, and judge it by how many carers say that they enjoy using it"
+        why: "Carers may well enjoy it. You'd be swapping the goal for one it can pass, and large homes would save no time."
+    explain: "The average mixed homes that it helps with homes that didn't need it. The reason matters as much as the number here: large homes already had a quick way to write notes, so there's no sign that waiting would change anything."
+
+  - id: p5.q.parking-goodbye
+    objective: p5.worth
+    lesson: 07-six-weeks-later
+    type: multi
+    scenario: "You look after a parking app. Its AI feature suggests where to park, and you've decided to take it out. It didn't get drivers parked any faster than drivers who don't have it. But about 300 people use it every day, and some of them have a disability and use it to find spaces near an entrance."
+    prompt: "What belongs in your plan for taking it out? Select all that apply."
+    options:
+      - text: "Talk to some of the 300 about what they use it for"
+        correct: true
+        why: "They may rely on something your numbers didn't measure, like finding a space near an entrance."
+      - text: "Tell everybody who uses it when it's going, and why"
+        correct: true
+        why: "People can make other plans if they know in time. If it just disappears, they'll think that the app is broken."
+      - text: "Hide the button, and see how many people complain"
+        why: "Many of them won't complain. They'll be stuck in a parking lot, and you won't hear about it."
+      - text: "Show accessible spaces on the ordinary map first"
+        correct: true
+        why: "It gives the people who need it most another way to do the same thing, before the old way goes."
+      - text: "Leave it running for the 300, with nobody looking after it"
+        why: "It would slowly get worse as parking lots change, and these drivers would be the ones sent to the wrong place."
+    explain: "Removing something can be the right decision and still hurt people if it's done badly. If the talks show that drivers with a disability depend on it, you could also keep it for them, with a goal of its own."

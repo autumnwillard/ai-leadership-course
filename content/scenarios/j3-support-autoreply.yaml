@@ -32,19 +32,19 @@ start: pitch
 nodes:
   pitch:
     title: "The pitch"
-    from: "Dana · Engineering manager, Support Tools"
+    from: "Marcus · Engineering manager"
     situation: |
-      Dana's team has been working on this for two weeks. You saw the demo, and it went well.
+      Marcus's team has been working on this for two weeks. You saw the demo, and it went well.
       The agent read a ticket, looked up the answer in Larkspur's help pages and wrote a
       friendly, correct reply.
 
-      Dana would like your yes by Friday, so the team can turn it on before the busy holiday weeks.
+      Marcus would like your yes by Friday, so the team can turn it on before the busy holiday weeks.
     objective: j3.ask
     artifacts:
       - kind: email
         title: "Proposal: AI auto-replies for support"
         meta:
-          From: "Dana Okafor"
+          From: "Marcus Okafor"
           To: "You"
           Subject: "Proposal: AI auto-replies for support"
         body: |
@@ -87,7 +87,7 @@ nodes:
         rationale: >-
           This gets you what you need to decide. Results for each type of ticket matter here, because
           an agent that's very good at how-to questions can still be bad at refunds. It takes
-          another week and Dana's team is a little frustrated, but that's a small price for finding
+          another week and Marcus's team is a little frustrated, but that's a small price for finding
           the mistakes before customers do.
       - id: frontier
         text: "Approve it, but with the most capable and expensive model, so the replies are as good as possible."
@@ -111,12 +111,12 @@ nodes:
 
   evidence:
     title: "The numbers come back"
-    from: "Dana · Engineering manager, Support Tools"
+    from: "Marcus · Engineering manager"
     situation: |
-      A week later, Dana's team has run the agent on 200 real tickets from September. Two support
+      A week later, Marcus's team has run the agent on 200 real tickets from September. Two support
       leads graded every reply as good enough to send, needing edits, or wrong.
 
-      Dana writes: "72% were good enough to send. Our target was 70%, so we beat it. Can we turn it on?"
+      Marcus writes: "72% were good enough to send. Our target was 70%, so we beat it. Can we turn it on?"
     objective: j3.scope
     artifacts:
       - kind: dashboard
@@ -157,7 +157,7 @@ nodes:
         effects: { trust: -15 }
         rationale: >-
           How-to replies are already good enough to use as drafts that a person checks. If those have to
-          wait for billing and sync bugs, the support team gets no help while Dana's team spends
+          wait for billing and sync bugs, the support team gets no help while Marcus's team spends
           months on the hardest tickets.
 
   launched:
@@ -167,7 +167,7 @@ nodes:
       The agent now replies to every ticket by itself, and nobody checks the replies first. That's
       called auto-send. Customers get a first reply in under two minutes.
 
-      Then Sam forwards you a complaint and says there are "a few more like this." Dana wants to
+      Then Sam forwards you a complaint and says there are "a few more like this." Marcus wants to
       fix it by adding one line to the agent's instructions.
     artifacts:
       - kind: email
@@ -182,7 +182,7 @@ nodes:
 
           We've already told our board. Which one is true?
       - kind: diff
-        title: "Dana's proposed fix · agent instructions"
+        title: "Marcus's proposed fix · agent instructions"
         body: |2
             You are Larkspur's support assistant. Answer using the help center.
           + Never promise refunds, credits or discounts.
@@ -199,7 +199,7 @@ nodes:
           catches the next mistake before a customer sees it. Testing on past tickets tells you
           which types the agent is ready for, before you add them.
       - id: patch
-        text: "Add Dana's line and keep auto-send on."
+        text: "Add Marcus's line and keep auto-send on."
         to: incident
         grade: poor
         effects: { trust: 5, risk: 20 }
@@ -219,15 +219,15 @@ nodes:
 
   pilot:
     title: "Approve with conditions"
-    from: "Dana · Engineering manager, Support Tools"
+    from: "Marcus · Engineering manager"
     situation: |
       You've agreed to a trial, or pilot. The agent writes drafts for how-to tickets, and a support rep
-      checks every one before it goes out. Dana wants to start on Monday, and asks what you'd
+      checks every one before it goes out. Marcus wants to start on Monday, and asks what you'd
       like written down in the approval.
     objective: j3.ask
     choices:
       - id: conditions
-        text: "Dana is in charge. Each week, count how many drafts get sent unchanged, edited or thrown away. Pause if more than 30% are thrown away, or if any reply shows another customer's data. Only send tickets to the AI company we've approved."
+        text: "Marcus is in charge. Each week, count how many drafts get sent unchanged, edited or thrown away. Pause if more than 30% are thrown away, or if any reply shows another customer's data. Only send tickets to the AI company we've approved."
         to: running
         grade: good
         expert: true
@@ -257,9 +257,9 @@ nodes:
 
   running:
     title: "Four weeks into the pilot"
-    from: "Dana · Engineering manager, Support Tools"
+    from: "Marcus · Engineering manager"
     situation: |
-      The weekly numbers have been steady for a month. Dana writes: "This is working. Let's turn on
+      The weekly numbers have been steady for a month. Marcus writes: "This is working. Let's turn on
       auto-send for billing next, so replies go out without anyone checking them. Those are the
       tickets the support reps hate most."
     objective: j3.scope
@@ -294,7 +294,7 @@ nodes:
         rationale: >-
           You're giving more people the part you know works, and testing the next part before you
           use it. Billing drafts may be good enough later. Sending them without a check would need
-          much better results, because nobody would catch the mistakes. Dana also knows exactly what
+          much better results, because nobody would catch the mistakes. Marcus also knows exactly what
           it would take to get a yes.
       - id: stop-pilot
         text: "End the pilot. Saving five minutes a ticket isn't worth the money."
@@ -324,7 +324,7 @@ nodes:
     title: "Three months later"
     situation: |
       The support team is no better off. Customers still wait about nine hours for a first reply, and
-      Dana's team has moved on to something else. Two support reps have started pasting tickets into
+      Marcus's team has moved on to something else. Two support reps have started pasting tickets into
       their own chat assistants to draft replies, and nobody has approved that.
     ending:
       rating: mixed
@@ -340,12 +340,12 @@ nodes:
       Every support rep now gets AI drafts for how-to tickets. Those tickets take about half as long as
       they used to, and customers are just as happy. The billing test gave mixed results, so the agent
       only drafts replies for three simple kinds of billing ticket, and a person checks those too.
-      Dana's team is now writing a proposal for sync bugs, and it already includes a plan for testing it.
+      Marcus's team is now writing a proposal for sync bugs, and it already includes a plan for testing it.
     ending:
       rating: good
       demonstrates: [j3.ask, j3.scope]
       debrief: >-
         You used the agent where the results were good, and you agreed on who was in charge, what to measure
         and when to stop. That got the support team help sooner than a flat no would have, and it was safer than
-        saying yes to everything. Dana's team also learned what you need to see, so their next
+        saying yes to everything. Marcus's team also learned what you need to see, so their next
         proposal came with a test plan.

@@ -27,9 +27,11 @@ export function TrustToy() {
 
   const said = !over
     ? ""
-    : c.caught
+    : c.caught.length === MISTAKES.length
       ? `You caught all three mistakes before they got out. Checking took ${hrs(c.looking)}.`
-      : `${info.hit} That happened three times, and putting it right took ${hrs(c.cleanup)}.${c.looking ? ` Reading a sample took ${hrs(c.looking)}, and it helped you find the mistakes sooner.` : ""}`;
+      : c.caught.length
+        ? `The script stopped the two kinds of mistake it was written for. The third was a new kind, so the script let it through. ${info.hit} Reading what the script couldn’t judge took ${hrs(c.looking)}, and putting this mistake right took ${hrs(c.cleanup)}.`
+        : `${info.hit} That happened three times, and putting it right took ${hrs(c.cleanup)}.${c.looking ? ` Reading a sample took ${hrs(c.looking)}, and it helped you find the mistakes sooner.` : ""}`;
 
   return (
     <Toy
@@ -39,7 +41,7 @@ export function TrustToy() {
           An agent does each of these jobs 50 times and gets it wrong three times. Checking its work takes you time, and so does putting right a mistake you didn’t catch. <b>For each job, find the setting that takes the fewest hours in total.</b>
         </>
       }
-      note="The hours and mistakes are made up."
+      note="The hours and mistakes are made up, and they leave out the time it takes to write the script."
     >
       <Segments
         label="The job"
@@ -65,8 +67,9 @@ export function TrustToy() {
       <div className="toy-runs" aria-hidden>
         {Array.from({ length: RUNS }, (_, i) => {
           const miss = MISTAKES.includes(i + 1);
-          const cls = i >= day ? "" : !miss ? "is-ok" : c.caught ? "is-caught" : "is-bad";
-          return <i key={i} className={cls}>{i < day && miss ? (c.caught ? "✓" : "!") : ""}</i>;
+          const caught = c.caught.includes(i + 1);
+          const cls = i >= day ? "" : !miss ? "is-ok" : caught ? "is-caught" : "is-bad";
+          return <i key={i} className={cls}>{i < day && miss ? (caught ? "✓" : "!") : ""}</i>;
         })}
       </div>
       <p className="toy-key" aria-hidden><span>✓ mistake caught</span><span>! mistake got out</span></p>
@@ -83,7 +86,7 @@ export function TrustToy() {
         })}
       </dl>
       {solved === TASKS.length && over && (
-        <p className="toy-win">All three. The agent made the same number of mistakes in every job. How closely to check depended on how long a mistake took to put right.</p>
+        <p className="toy-win">All three. The agent made the same number of mistakes in every job. How closely to check depended on how long a mistake took to put right, and the script only stopped the kinds of mistake it was written for.</p>
       )}
     </Toy>
   );

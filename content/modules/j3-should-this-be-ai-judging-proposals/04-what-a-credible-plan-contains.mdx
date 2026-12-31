@@ -8,11 +8,11 @@ In this lesson you'll review a proposal to use AI, ask for what's missing from i
 
 You work at Larkspur, a made-up company that sells a scheduling app to businesses. You decide which projects its support-tools team goes ahead with. Customers send the support team about 3,900 requests a month, called tickets, and they usually wait around nine hours for a first reply.
 
-Dana manages the engineers who build tools for the support team. They've made an AI <Term id="agent">agent</Term> that reads a ticket, writes a reply and sends it. In a demo, it answered 9 out of 10 tickets correctly. Dana would like to turn it on for every customer in three weeks, and wants your yes by Friday.
+Marcus, the engineering manager, leads the engineers who build tools for the support team. They've made an AI <Term id="agent">agent</Term> that reads a ticket, writes a reply and sends it. In a demo, it answered 9 out of 10 tickets correctly. Marcus would like to turn it on for every customer in three weeks, and wants your yes by Friday.
 
 If it works, customers get help in minutes. If it doesn't, they get wrong answers with Larkspur's name on them, and nobody at the company has read them first. The demo shows that the agent can answer some tickets. It doesn't tell you how it will do on thousands of real ones, every month.
 
-So before you answer Dana, you need to know what to ask.
+So before you answer Marcus, you need to know what to ask.
 
 </Step>
 
@@ -20,7 +20,7 @@ So before you answer Dana, you need to know what to ask.
 
 ## Five things to ask for
 
-These five questions work for most AI proposals. We'll use Dana's as the example.
+These five questions work for most AI proposals. We'll use Marcus's as the example.
 
 1. **How do things work today?** You need numbers to compare with, such as how many tickets there are, how long they take and how often the reply is wrong. This is called a baseline.
 2. **How does it do on real cases, for each type of case?** Ask the team to run it on a few hundred past tickets, and have the people who normally answer them grade the replies. Ten tickets the team chose for a demo aren't enough. Ask for separate results for each type, such as how-to questions, refunds and bugs, because it can be good at one and bad at another.
@@ -67,9 +67,9 @@ You don't have to send a proposal back if the only thing missing is who's in cha
 
 <Step>
 
-## Review Dana's proposal
+## Review Marcus's proposal
 
-Now it's your turn. Read what Dana sent you and compare it with the five questions. Each decision you make changes what happens next. You can play it again afterwards and try a different answer.
+Now it's your turn. Read what Marcus sent you and compare it with the five questions. Each decision you make changes what happens next. You can play it again afterwards and try a different answer.
 
 <Scenario id="j3-support-autoreply" />
 
@@ -79,13 +79,13 @@ Now it's your turn. Read what Dana sent you and compare it with the five questio
 
 ## Why the average wasn't enough
 
-If you asked Dana for more evidence, you've seen these results. If you didn't, here's what the team would have found. They ran the agent on 200 past tickets, and two people from the support team graded every reply.
+If you asked Marcus for more evidence, you've seen these results. If you didn't, here's what the team would have found. They ran the agent on 200 past tickets, and two people from the support team graded every reply.
 
 <ByType />
 
 Overall, 72% of the replies were good enough to send. The team was aiming for 70%, so it looks like a yes. But nearly half of the tickets were how-to questions, and the agent was very good at those. They pulled the average up and [hid the rest](https://developers.google.com/machine-learning/crash-course/fairness/evaluating-for-bias). About one in seven billing replies was wrong, and four of those promised refunds that customers weren't entitled to.
 
-So the answer to Dana is a yes for part of it. The agent can write drafts for how-to tickets, and somebody on the support team reads each one before it's sent. Dana is in charge, checks every week how many drafts get thrown away, and stops if it's too many. Billing can be next, once it does well on past billing tickets.
+So the answer to Marcus is a yes for part of it. The agent can write drafts for how-to tickets, and somebody on the support team reads each one before it's sent. Marcus is in charge, checks every week how many drafts get thrown away, and stops if it's too many. Billing can be next, once it does well on past billing tickets.
 
 </Step>
 

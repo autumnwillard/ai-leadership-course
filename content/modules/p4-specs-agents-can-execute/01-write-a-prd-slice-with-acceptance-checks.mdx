@@ -151,7 +151,7 @@ Read this after you've run the extra cases.
 - <Trap /> **Examples that only cover the easy cases.** If all your examples were simple ones, they'd all pass and you'd learn very little. The failures usually come from exact limits, like exactly 24 hours, or from two rules applying at once.
 - **There are 16 extra cases,** and you can work out every one from the support notes.
 - **The weekend the clocks go back.** From 9:30 on Saturday to 9:00 on Sunday is 24.5 hours that weekend, because an hour is repeated. So the client may move it.
-- **Whether the agent opened the hidden file.** `CLAUDE.md` tells it not to, but an instruction can't stop it. Look through what it did to make sure.
+- **Whether the agent saw the extra cases.** The folder's settings stop Claude's file tools from opening `hidden-cases.json`. They [don't cover a script that opens the file](https://code.claude.com/docs/en/permissions#what-read-and-edit-rules-cover), and `check.mjs` is one, so `CLAUDE.md` tells the agent to stay away from it too. Look through the commands it ran to make sure.
 </LookFor>
 
 </AgentLab>

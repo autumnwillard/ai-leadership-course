@@ -67,8 +67,8 @@ async function expectSteps(page: Page) {
   expect(total).toBeGreaterThanOrEqual(4);
 }
 
-test("the product track has 17 lessons", () => {
-  expect(LESSONS).toHaveLength(17);
+test("the product track has 20 lessons", () => {
+  expect(LESSONS).toHaveLength(20);
 });
 
 for (const key of LESSONS) {
@@ -77,7 +77,7 @@ for (const key of LESSONS) {
     const res = await page.goto(`/m/${key}`);
     await page.waitForLoadState("networkidle"); // hydrated, so the first click counts
     expect(res?.status()).toBe(200);
-    await expect(page.getByText("Not written yet")).toHaveCount(0);
+    await expect(page.getByText("Coming later")).toHaveCount(0);
     await expectSteps(page);
 
     const setup = page.getByRole("region", { name: /Setup · shell/ });
@@ -86,7 +86,8 @@ for (const key of LESSONS) {
 
     const predict = page.locator("fieldset", { has: page.getByRole("button", { name: "Lock in prediction" }) });
     const nPredicts = await predict.count();
-    expect(nPredicts).toBeGreaterThanOrEqual(1);
+    // P1.4 and P3.4 start with a decision to make in the toy, so they have no prediction.
+    expect(nPredicts).toBeGreaterThanOrEqual(/04-(is-it-good-enough|choose-what-to-build)$/.test(key) ? 0 : 1);
     for (let i = 0; i < nPredicts; i++) {
       const p = predict.first(); // locked predictions drop out of the locator
       await p.locator("label").first().click();

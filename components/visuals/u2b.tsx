@@ -320,12 +320,12 @@ function Node({ x, y, icon, tone, a, b }: { x: number; y: number; icon: HoloIcon
 
 export function FolderLoop() {
   return (
-    <HoloFigure title="When you fix the same thing twice, add it to the folder" caption="If you've only fixed it once, leave it in the log. If a rule stops helping, delete it.">
+    <HoloFigure title="When you fix the same thing twice, add something to the folder" caption="Add a check if a script could catch it, and a rule or a skill if it couldn't. If you've only fixed it once, leave it in the log.">
       <svg
         className="hz-u2b-mid"
         viewBox="0 0 340 372"
         role="img"
-        aria-label="A loop around your agent-setup folder. Do a real task, log what you fixed, and when you've made the same fix twice, add a rule or a skill to the folder. The next task starts with it."
+        aria-label="A loop around your agent-setup folder. Do a real task, log what you fixed, and when you've made the same fix twice, add a check to the folder, or a rule if a script couldn't catch it. The next task starts with it."
       >
         <Projector cx={170} cy={218} rx={56} beam={62} />
         <g data-tone="cyan" className="hz-float amb"><HoloGlyph name="folder" x={170} y={176} size={66} /></g>
@@ -343,7 +343,7 @@ export function FolderLoop() {
         <Node x={170} y={32} icon="agent" tone="violet" a="Do a" b="real task" />
         <Node x={288} y={150} icon="note" tone="azure" a="Log what" b="you fixed" />
         <Node x={170} y={300} icon="loop" tone="amber" a="Same fix" b="twice?" />
-        <Node x={52} y={150} icon="book" tone="teal" a="Add a rule" b="or a skill" />
+        <Node x={52} y={150} icon="book" tone="teal" a="Add a check" b="or a rule" />
       </svg>
     </HoloFigure>
   );

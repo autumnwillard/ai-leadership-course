@@ -4,6 +4,8 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
+import { lessonToRevisit } from "./quiz";
+import { lessonTime, type Time } from "./time";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
@@ -38,8 +40,11 @@ const LessonGoal = z.object({
 
 const LessonMeta = z.object({
   slug: z.string(),
+  /** Off the core path: labelled "Go deeper", and never needed to finish the module (lib/path.ts). */
+  deeper: z.boolean().default(false),
   title: z.string(),
   summary: z.string(),
+  /** The whole lesson, lab included. */
   minutes: z.number().int().positive(),
   objectives: z.array(z.string()).default([]),
   /** What the learner can do afterwards. Shown at the top of the lesson and again at the end. */
@@ -47,13 +52,14 @@ const LessonMeta = z.object({
   /** Fact ids from facts.yaml, and what each one backs up. Listed at the end of the lesson. */
   sources: z.array(z.object({ fact: z.string(), for: z.string() })).default([]),
   lab: LabMeta.optional(),
-});
+}).refine((l) => (l.lab?.minutes ?? 0) <= l.minutes, "`minutes` covers the whole lesson, so it can't be less than its lab's");
 
 const ModuleMeta = z.object({
   id: z.string(),
   code: z.string(),
   title: z.string(),
   block: z.enum(["use", "judge", "lead", "engineering", "product", "capstone"]),
+  /** Planned hours, for the outline. The app adds up the lessons that are written instead (lib/time.ts). */
   hours: z.number().positive(),
   summary: z.string(),
   objectives: z.array(z.object({ id: z.string(), text: z.string() })).default([]),
@@ -98,6 +104,11 @@ const QuizBase = {
   id: z.string().regex(/^[a-z0-9][a-z0-9.-]*$/, "use lowercase letters, digits, dots and dashes"),
   /** The module objective this question assesses. Required in a module quiz. */
   objective: z.string().optional(),
+  /**
+   * Slug of the lesson it's about: where a miss sends you back to, and who is asked it (lib/path.ts).
+   * Needed only when several lessons teach the objective.
+   */
+  lesson: z.string().optional(),
   /** Diagnostic only, and required there: the module ids this question helps place you in. */
   informs: z.array(z.string()).min(1).optional(),
   /** Optional situation shown above the question. */
@@ -151,11 +162,12 @@ const CardsMeta = z.object({
 
 export type ReviewCardContent = z.infer<typeof CardsMeta>["cards"][number] & { moduleId: string };
 
-export type QuizQuestion = z.infer<typeof QuizQuestion>;
+/** `revisit` is added by `getQuiz`: the lesson that teaches the question. */
+export type QuizQuestion = z.infer<typeof QuizQuestion> & { revisit?: { href: string; title: string } };
 /** A diagnostic question: like a quiz question, but `informs` replaces `objective`. */
 export type DiagnosticQuestion = QuizQuestion & { informs: string[] };
 export type Diagnostic = Omit<Quiz, "questions"> & { questions: DiagnosticQuestion[] };
-export type Quiz = z.infer<typeof QuizMeta>;
+export type Quiz = Omit<z.infer<typeof QuizMeta>, "questions"> & { questions: QuizQuestion[] };
 export type LabMeta = z.infer<typeof LabMeta>;
 export type LessonMeta = z.infer<typeof LessonMeta>;
 export type ModuleMeta = z.infer<typeof ModuleMeta>;
@@ -206,6 +218,35 @@ export async function getAllLessons() {
   );
 }
 
+export type OutlineLesson = {
+  /** "<module>/<slug>" */
+  key: string;
+  /** "U2.3" */
+  code: string;
+  href: string;
+  module: ModuleMeta;
+  lesson: LessonMeta;
+  /** False while the lesson is only planned. */
+  written: boolean;
+  /** Off the core path. */
+  deeper: boolean;
+  time: Time;
+};
+
+/** Every lesson in course order, with what pages need to name it, link to it and count it. */
+export async function getOutline(): Promise<OutlineLesson[]> {
+  return (await getAllLessons()).map(({ module, lesson }) => ({
+    key: lessonKey(module.id, lesson.slug),
+    code: `${module.code}.${module.lessons.indexOf(lesson) + 1}`,
+    href: `/m/${module.id}/${lesson.slug}`,
+    module,
+    lesson,
+    written: isLessonWritten(module.id, lesson.slug),
+    deeper: lesson.deeper,
+    time: lessonTime(lesson),
+  }));
+}
+
 export async function getAllLabs() {
   return (await getAllLessons()).flatMap(({ module, lesson }) =>
     lesson.lab ? [{ module, lesson, lab: lesson.lab }] : [],
@@ -226,10 +267,13 @@ export async function getQuiz(moduleId: string): Promise<Quiz | undefined> {
     if (!q.objective || !objectives.has(q.objective)) {
       throw new Error(`content/${rel}: question "${q.id}" uses unknown objective "${q.objective}"`);
     }
+    if (q.lesson && !mod.lessons.some((l) => l.slug === q.lesson && l.objectives.includes(q.objective!))) {
+      throw new Error(`content/${rel}: question "${q.id}" names lesson "${q.lesson}", which doesn't teach "${q.objective}"`);
+    }
     if (seen.has(q.id)) throw new Error(`content/${rel}: duplicate question id "${q.id}"`);
     seen.add(q.id);
   }
-  return quiz;
+  return { ...quiz, questions: quiz.questions.map((q) => ({ ...q, revisit: lessonToRevisit(q, mod) })) };
 }
 
 /** Where the U0 diagnostic lives: its questions file and the lesson that runs it. */
@@ -265,6 +309,21 @@ export async function getQuizModuleIds() {
   const ids = course.blocks.flatMap((b) => b.modules);
   const quizzes = await Promise.all(ids.map((id) => getQuiz(id)));
   return ids.filter((_, i) => quizzes[i]);
+}
+
+/** Every module as the diagnostic needs it: its name, and whether it has lessons and a quiz to suggest. */
+export async function getDiagnosticModules() {
+  const [course, quizzes] = await Promise.all([getCourse(), getQuizModuleIds()]);
+  return course.blocks
+    .flatMap((b) => b.modules)
+    .map((id) => course.moduleMap[id])
+    .map((m) => ({
+      id: m.id,
+      code: m.code,
+      title: m.title,
+      written: m.lessons.some((l) => isLessonWritten(m.id, l.slug)),
+      quiz: quizzes.includes(m.id),
+    }));
 }
 
 /** Every review card in the course, from `content/modules/<id>/cards.yaml`, validated. */

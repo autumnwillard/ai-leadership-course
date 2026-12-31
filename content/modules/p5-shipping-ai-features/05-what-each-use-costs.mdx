@@ -7,7 +7,7 @@ import { GrowingTurns, HeavyFew } from "@/components/visuals/p5";
 
 In this lesson you'll work out what an AI feature costs each time somebody uses it, find the customers you'd lose money on, and choose what to do about them.
 
-Here's the example. You're a product manager at <Term id="larkspur">Larkspur</Term>, a made-up company that sells a scheduling app to clinics and salons. Customers pay $12 a month for each person who uses it. That's called a seat, so a salon with five staff pays $60 a month, however much they use the app.
+Here's the example. You're a product manager at <Term id="larkspur">Larkspur</Term>, a made-up company that sells a scheduling app to clinics and salons. Most of its customers are small, and they pay $12 a month for each person who uses it. That's called a seat, so a salon with five staff pays $60 a month, however much they use the app.
 
 Your team is building an AI help assistant. A customer types a question, like "How do I add a second reminder?", and the assistant answers it from the articles in Larkspur's help center. You plan to include it in the price. But Larkspur has to pay the company that runs the AI model for every answer, so the more a customer asks, the more that customer costs you.
 
@@ -70,13 +70,13 @@ So when an engineer gives you a cost, ask what's in it: follow-up questions, sec
 
 ## Which customers would you lose money on?
 
-Now let's look at a whole month. Raj estimates what would happen if all of Larkspur's 200 customers had the assistant, based on how much the people trying it out have used it. In the figure, an account is one customer, such as a clinic, with all its seats.
+Now let's look at a whole month. Raj estimates what would happen if all of Larkspur's 2,000 customers had the assistant, based on how much the people trying it out have used it. In the figure, an account is one customer, such as a clinic, with all its seats.
 
 <HeavyFew />
 
-The AI bill is $2,940 for the month. Spread over every seat, that's $2.45 each. Larkspur has $8 left from each seat after its other costs, so on average there's plenty of room.
+The AI bill is $29,400 for the month. Spread over every seat, that's $2.45 each. Larkspur has $8 left from each seat after its other costs, so on average there's plenty of room.
 
-But look at the 10 heavy accounts. Each of their people asks 150 questions a month, and their conversations are long, so each question costs ten cents. That's $15 a seat, when you only have $8. You'd lose $35 a month on each of those accounts, and the average doesn't show it.
+But look at the 100 heavy accounts. Each of their people asks 150 questions a month, and their conversations are long, so each question costs ten cents. That's $15 a seat, when you only have $8. You'd lose $35 a month on each of those accounts, and the average doesn't show it.
 
 Before you do anything about a customer like that, read some of their conversations. They may love the assistant. Or they may be stuck, and asking the same thing five different ways because the answer is confusing. In that case, fix the answer. It helps the customer and it lowers the bill.
 
@@ -86,7 +86,7 @@ Before you do anything about a customer like that, read some of their conversati
 
 ## Make the heaviest account pay its way
 
-Here's one of those 10 accounts. You can change two things: which AI model answers, and a cap, which is the most questions each person can ask in a month.
+Here's one of those 100 accounts. You can change two things: which AI model answers, and a cap, which is the most questions each person can ask in a month.
 
 <CostToy />
 
@@ -100,16 +100,16 @@ If you do set a cap, decide what happens when somebody reaches it. At the least,
 
 ## What else could you do?
 
-You don't have to use a cap and a cheaper model. Here are the other choices, for the same 10 accounts:
+You don't have to use a cap and a cheaper model. Here are the other choices, for the same 100 accounts:
 
-- **Accept the loss.** All 10 together lose you $350 a month, and the other 190 bring in much more than that. This is reasonable while there are only a few heavy accounts, so check every month that it stays that way.
+- **Accept the loss.** All 100 together lose you $3,500 a month, or $42,000 a year. The other 1,900 leave you about $70,000 a month after all their costs, so Larkspur can carry that loss. It would grow if more customers became heavy users, so check it every month.
 - **Charge for extra questions.** Say 60 are included and each one after that costs $0.15. If a heavy account keeps asking, you'd make $32.50 on it instead of losing $35. But customers dislike surprise bills, and somebody has to build the billing.
 - **Charge for each problem solved.** Customers only pay when the assistant helped. The two of you have to agree on what counts as solved, and that's hard to pin down for help questions. Intercom's assistant, for example, [counts a question as solved](https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-outcomes) if the customer leaves without asking for more help. Somebody who gave up would look the same.
 - **Don't launch it,** or don't give it to everyone. It costs nothing, and nobody gets the benefit.
 
 You'll find plenty of advice online about pricing AI features. Much of it comes from companies that sell billing tools, so start from your own numbers.
 
-Now you can answer Dev. Yes, Larkspur can afford to include it: about $2,940 a month, or $2.45 a seat. Ten heavy accounts would lose $350 a month between them. A cheaper model for simple how-to questions and a cap of 120 questions a person would fix that, as long as the cheaper model's answers are good enough.
+Now you can answer Dev. Yes, Larkspur can afford to include it: about $29,400 a month, or $2.45 a seat. The 100 heavy accounts would lose $3,500 a month between them. A cheaper model for simple how-to questions and a cap of 120 questions a person would fix that, as long as the cheaper model's answers are good enough.
 
 This lesson was about what a product costs to run. What your own team spends on AI tools is a separate bill.
 

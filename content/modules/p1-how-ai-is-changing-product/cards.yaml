@@ -37,7 +37,7 @@ cards:
     lesson: 02-who-builds-now
     objective: p1.build
     prompt: "You're an engineering manager at a company that makes software for dentists. From Monday, your boss wants all nine product managers to use AI agents to make small changes to the code themselves. You've already agreed which kinds of change they can make. One of your engineers, Yusuf, will review them, on top of reviewing the team's own work. What else do you want settled before Monday?"
-    answer: "First, how many of these changes Yusuf will review each week. Nine people could easily send more than he has time for, and the team's own reviews would fall behind. Second, for each change, which engineer has agreed to fix it if it breaks later, because a product manager may not understand the code. Third, an automatic check of every change for passwords and access keys, because an agent can put one in the code and a tired reviewer can miss it. I'd also give the agents access only to what they need."
+    answer: "First, how many of these changes Yusuf will review each week. Nine people could easily send more than Yusuf has time for, and the team's own reviews would fall behind. Second, for each change, which engineer has agreed to fix it if it breaks later, because a product manager may not understand the code. Third, an automatic check of every change for passwords and access keys, because an agent can put one in the code and a tired reviewer can miss it. I'd also give the agents access only to what they need."
     rubric:
       - "Sets a limit on how many changes get reviewed each week."
       - "Has a named engineer agree to look after each change before it goes in."
@@ -63,3 +63,24 @@ cards:
       - "Says who it was, when, and that it was one small team's first drafts."
       - "Includes what Achterberg says now about the time spent checking."
       - "Tells the managers to measure their own teams before they plan staffing around it."
+
+  # 04 · Choose what's worth building
+  - id: p1.c.zoo-app
+    lesson: 04-choose-what-to-build
+    objective: p1.choose
+    prompt: "You're the product manager for a zoo's app. You have six weeks of engineering time before the summer. Last summer the map sent visitors to paths that were closed, and hundreds of them complained. Fixing it takes four weeks. The head of marketing has a demo of a talking lion that answers children's questions. An AI agent built it in a day, and it's charming. The engineers say it needs five weeks before families can use it safely. The head of marketing says, \"It's nearly done, so why not do both?\" What do you decide, and what do you say?"
+    answer: "I'd fix the map. The two together need nine weeks and we have six, so saying yes to the lion means the map sends people to closed paths for another summer. The demo took a day, but somebody still has to decide what the lion can say to a child, test it and look after it. I could spend one of the two weeks that are left finding out if families want it, for example by showing it to 40 children at the entrance. Before that, I'd write down what we'd have to see to build it in the fall."
+    rubric:
+      - "Says that building the lion would push out the map, since there isn't time for both."
+      - "Explains why a one-day demo isn't nearly finished."
+      - "Suggests a small trial, or says what would make the lion worth building later."
+
+  - id: p1.c.half-built-calendar
+    lesson: 04-choose-what-to-build
+    objective: p1.choose
+    prompt: "You manage a team that makes software for schools. For seven weeks they've been building a shared calendar for teachers, and it needs three more. This week the region that runs most of your schools announced that every teacher will get a different calendar in the fall, for free, and will have to use it. One of your engineers says, \"We can't throw away seven weeks. Let's at least finish it.\" How do you decide, and what do you tell the team?"
+    answer: "I'd ask whether we'd start this today, for the three weeks it still needs. We wouldn't, because most teachers couldn't use it after the summer. The seven weeks are gone whether we finish or not. So I'd tell the team that we're stopping, that the region's announcement is the reason, and that it was a sensible thing to build before we knew. I'd ask them to spend an hour writing down what we learned about how teachers plan. Then I'd tell them what we're doing next, and tell the schools that were waiting."
+    rubric:
+      - "Decides from the three weeks left and who would use it, and not from the seven weeks spent."
+      - "Tells the team clearly that it's stopping, and what changed."
+      - "Keeps what was learned, says what comes next, or tells the schools that were waiting."

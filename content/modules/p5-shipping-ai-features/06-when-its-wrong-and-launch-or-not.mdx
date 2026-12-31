@@ -41,21 +41,25 @@ Here are the results, with the 130 answers sorted by type:
 
 The third type needs explaining. For some questions, the right answer depends on which Larkspur plan the customer pays for, or which calendar they've connected.
 
+The likely range is there because the team only saw a few answers of each type. If the assistant went on to suggest thousands of setting changes, the share that were right could turn out to be anywhere from about 70% to 97%, and it could still have got 18 of these first 20 right. The more answers you read, the narrower the range gets. It comes from a standard calculation, and an analyst or an agent can do it for you.
+
 <Check
   id="p5-6.check-launch"
   objective="p5.launch"
-  question="Raj, an engineer, says the team can send some types of question to the assistant and the rest to a person. What would you tell Gwen on Friday?"
+  question="Raj, an engineer, says the team can choose which types of question go to the assistant, and which customers get it. What would you tell Gwen on Friday?"
   options={[
     "Launch all of it. 86% is close to 90%, and most answers are fine",
-    "Launch it for the two types that passed, and hold back the rest",
-    "Hold all of it back until every type passes",
+    "Launch the two types that reached 90% to every customer, and hold back the other two types",
+    "Launch how-to answers in stages, try setting suggestions on a small group, and hold back the rest",
+    "Hold all of it back until every type passes, and have Support answer those questions until then",
   ]}
-  answer={1}
+  answer={2}
   why={{
     0: "The standard was 90% for each type. Two types are well below it, and three of their answers could have done real harm.",
-    2: "You'd have to do this if you couldn't keep risky questions away from the assistant. But Raj says you can, so there's no need to hold back the parts that work.",
+    1: "You're right to hold back the other two. But 20 answers are too few to be sure about setting suggestions. As many as 3 in 10 could turn out to be wrong, and every customer would get them.",
+    3: "You'd have to do this if you couldn't keep risky questions away from the assistant. But Raj says you can, so there's no need to hold back the parts that work.",
   }}
-  explain="Two types met the standard you set before you saw any results, so customers can have help with those now. The other two fell well short, and three of their answers could have done harm that can't be undone."
+  explain="How-to answers passed 57 of 60, so you can start giving them to customers, a few at a time in case the real rate is lower. Setting suggestions look good too, but nobody has seen enough of them yet. The other two types fell well short, and three of their answers could have done harm that can't be undone."
 />
 
 These results are worth more than your own team's tests, because real customers ask things you wouldn't think of. Teresa Torres, a product discovery coach, built an AI that gives feedback on customer interviews. It did well on Torres's own interviews, which were in the format it expected, but it [needed interviews by real students to test it properly](https://www.producttalk.org/ai-evals/). (Torres sells courses and partners with a company that makes product discovery tools.)
@@ -64,9 +68,14 @@ These results are worth more than your own team's tests, because real customers 
 
 <Step>
 
-## Launch only the parts that passed
+## Launch in steps
 
-So the assistant will answer how-to questions and suggest setting changes. If someone asks about anything else, they'll get a link to the help article and a way to reach a person, until the assistant does well enough on those questions too.
+So this is the plan for the two types that did well:
+
+- **How-to answers go out in stages.** Give them to 200 of Larkspur's 2,000 customers first, then to half, then to everyone. Before each step, check that at least 90% still pass and that none were severe failures.
+- **Setting suggestions go to a small group.** Somebody on the team reads every one until there are about 100. That's enough to give a much narrower range than 20 did. If at least 90% of them pass, with no severe failures, they can go out in stages too.
+
+If someone asks about anything else, they'll get a link to the help article and a way to reach a person, until the assistant does well enough on those questions too.
 
 For that to work, something has to look at each question first and decide which type it is. That part is called a router.
 
@@ -86,7 +95,7 @@ Jordan may ask you to lower the standard to 85%, because then the 86% passes and
 
 ## Decide what it does when it can't answer
 
-Even on the two types that passed, some answers will be wrong, and customers will ask things the help center doesn't cover. Decide now what the assistant does then.
+Even on the two types you're launching, some answers will be wrong, and customers will ask things the help center doesn't cover. Decide now what the assistant does then.
 
 <DecisionFlow
   title="What should the assistant do with this question?"
@@ -167,13 +176,13 @@ If customers can give an answer a thumbs down, use those to find bad answers. Bu
     "Launch both. 92% is above the 90% they agreed on",
     "Launch both, and ask customers to report wrong dates",
     "Hold both back until cancellation notices reach 90%",
-    "Launch reminders, and hold back cancellation notices",
+    "Launch reminders in stages, and hold back cancellation notices",
   ]}
   answer={3}
   why={{
     0: "The 90% was for each type. Cancellation notices only passed 73% of the time, and all the reminders hide that.",
     1: "By the time a customer reports it, the client has already read the wrong date.",
-    2: "Reminders passed, so there's no reason to make customers wait for them.",
+    2: "Reminders did well on 60 messages, so there's no reason to make every customer wait for them.",
   }}
   explain="Most of the messages they tested were reminders, so the overall figure mostly tells you about reminders. Look at each type, and at what the worst failures would do. A client with the wrong date could miss an appointment."
 />
@@ -203,21 +212,25 @@ If customers can give an answer a thumbs down, use those to find bad answers. Bu
 
 ## Put it all on one page
 
-You can use this template for an AI feature of your own. It brings together what you'd need to show someone like Gwen: what the feature is for, how you tested it, what it costs and when you'd switch it off.
+You can use this template for an AI feature of your own. It brings together what you'd need to show someone like Gwen: what the feature is for, what it should change, how you tested it, what it costs and when you'd switch it off.
 
-Two lines may need explaining. "Autonomy level" means how much the feature may do without asking. "Eval" means your test: the questions you tried, your rules for a good answer, and the results. If an AI marks the answers for you, "grader's missed failures" is the number of bad answers it passed by mistake.
+A feature can give good answers and still not be worth having. So before launch, write down what it should change, such as "how-to questions sent to Support fall by a fifth within three months". Then write down when you'd remove it, such as "if they've fallen by less than a tenth by then". That's a different decision from switching it off, which you do the same day because something went wrong.
+
+Two other lines may need explaining. "Autonomy level" means how much the feature may do without asking. "Eval" means your test: the questions you tried, your rules for a good answer, and the results. If an AI marks the answers for you, "grader's missed failures" is the number of bad answers it passed by mistake.
 
 <Prompt
   label="AI feature one-pager"
   text={`AI FEATURE ONE-PAGER: [name]
 
 User problem: [who, what they're trying to do, evidence they need it]
+What should change, by how much, by when: [one number customers or the company would notice, where it is today, the target, the date]
 Autonomy level: [each action: suggest / draft / act with undo / act and report; how the limit is enforced]
 Pass/fail checks: [list; mark each "code" or "judgment"; who settles disputes]
 Eval results: [cases, date, pass rate by type, severe failures, grader's missed failures]
 Failure design: [source shown, "I don't know", undo, handoff to a person]
 Cost ceiling: [cost per use, per-account limit, what the user sees at the limit]
 Rollback trigger: [condition, action, how fast]
+When we'd remove it: [the result, by the date above, that would mean it isn't worth keeping]
 Owner: [one name]
 
 Attached: eval cases, criteria, latest results
@@ -230,7 +243,8 @@ Ask Legal: [AI disclosure and content marking]`}
 
 <Callout title="What to remember" kind="key">
 - Look at the results for **each type of question,** and at the worst answers. One overall score can hide them.
-- You can **launch the parts that passed** and hold back the rest.
+- **A few good answers aren't proof.** Launch in stages, and keep a type to a small group until you've read about 100.
+- You can **launch some types** and hold back the rest.
 - Decide **what it does when it can't answer:** say so, and offer a person.
 - Before launch, write down **what would make you switch it off,** and who does it.
 </Callout>

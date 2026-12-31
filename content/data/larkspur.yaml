@@ -1,0 +1,68 @@
+# Larkspur's fact sheet: the numbers, prices, dates and people that lessons share. All of it is made up.
+# Take figures from here when you write a lesson, and add new shared ones here.
+# lib/larkspur.test.ts checks the lessons, toys and labs against this file.
+
+customers:
+  total: 2000 # most are small; an "account" is one customer with all its seats
+  clinics: 600 # J1.3
+  seats: 12000
+  largest: Brightpath Clinics # 12 locations, Exchange 2016, renews January 15, 2027
+
+# Dollars per seat, per month (U1.6). Yearly billing is 20% less on every plan.
+plans:
+  Starter: { price: 8, seats: 5 } # email reminders and Google Calendar only
+  Team: { price: 12, seats: 50 } # what most customers have
+  Business: { price: 24, seats: unlimited } # the list price; larger customers agree their own
+
+# New customers who sign up on their own each month, and those who give up during setup (U2.2, P1.4)
+self_serve_a_month: { sign_ups: 40, give_up_in_setup: 15 }
+
+# The named accounts in labs/u2-4-mcp-in-practice/team-drive/customers/accounts.csv
+named_accounts: { count: 11, dollars_a_year: 196200 }
+
+# What the AI help assistant would cost if every customer had it, in dollars a month (P5.5)
+help_assistant:
+  accounts: { light: 1500, regular: 400, heavy: 100 }
+  bill: 29400
+  per_seat: 2.45
+  lost_on_heavy: 3500
+
+# The assistant six weeks after half the customers got it (P5.7). How-to tickets in four weeks, for 1,000 customers each.
+six_weeks: { how_to_with: 768, how_to_without: 840, cost_of_a_ticket: 12 }
+
+messages:
+  help_chat_a_month: 60000 # every message typed into the app's help chat (J1.1)
+  support_tickets_a_month: 3900 # J3.4
+  product_team_a_week_at_first: 25 # P2.3's lab week has 24, and P2.1 says about 100 a month
+  product_team_a_day: 25 # P2.4, once everything for the product team goes to the agent
+  minutes_to_sort_one: 4
+  minutes_to_check_one: 1
+
+outlook_bug:
+  lost: 1 in 50 # bookings that never reach Outlook (U0.4)
+
+# P3.4's clinic. Esme is on the front desk, and the day screen shows 22 people on a packed day.
+fernhill_physio: { receptionist: Esme, physios: [Bea, Carl, Ivy], packed_day: 22 }
+
+# `is` holds the words a lesson may use for the person's job, as a pattern.
+people:
+  Priya: { role: Senior product manager, is: "product|PM" }
+  Theo: { role: Product manager who looks after the usage data, is: "product manager|PM" }
+  Marcus: { role: Engineering manager, is: "engineering|EM" }
+  Dana: { role: Designer, is: "design" }
+  Gwen: { role: VP of Product, is: "VP (of )?Product" }
+  Jordan: { role: Sales, is: "sales" }
+  Sam: { role: Support lead, is: "support" }
+  Lena: { role: Staff engineer, is: "engineer|Staff Eng" }
+  Raj: { role: Engineer, is: "engineer|Eng" }
+  Dev: { role: Finance, is: "finance" }
+
+dates:
+  2026-11-02: BrightSend starts sending the reminder texts (U3.7)
+  2026-11-04: The Outlook fix is live for Exchange Online customers (U1.3, U1.4)
+  2026-11-12: Planning meeting for the first quarter (U2.1 to U2.3)
+  2026-12-01: Reminders go out 48 hours ahead by default, up from 24 (U3.2, U3.8)
+  2026-12-09: Target for the Exchange 2016 fix, never promised to customers (U1.4)
+  2027-01-01: Team goes up to $14 a seat for new customers; existing ones keep $12 until they renew on or after February 1 (U1.6)
+  2027-03-04: Outlook connections made before 2026 stop working (U2.10)
+  2027-03-31: Support for Exchange 2016 ends (U3.5)

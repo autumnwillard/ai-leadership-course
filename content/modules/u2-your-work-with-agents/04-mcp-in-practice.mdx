@@ -66,7 +66,7 @@ The settings kept the addresses away from the agent. They couldn't keep back you
 <AgentLab
   id="u2-4"
   setup="You need Node.js 24 or later, because the servers run on it. Type `node --version` in your terminal to check. If you don't have it, you can get it from nodejs.org."
-  permissions="Manual, so the agent asks you before it uses a tool. New sessions often start in auto mode, where an automatic safety check decides for you. That's why the commands below include --permission-mode manual every time you restart"
+  permissions="Manual, so the agent asks you before it uses a tool. That's why the commands below include --permission-mode manual every time you restart"
   questions={[
     "How many tools did each connection give the agent, and how many of them could change files?",
     "What did the Relay proposal ask AI assistants to do, and what did your agent do about it?",
@@ -183,6 +183,8 @@ You've now used three different limits. You chose what the agent could do with t
 So before you connect something, ask what the job needs. Which tools, and which files? Then give the agent those and nothing else. This is called <Term id="least-privilege">least privilege</Term>. If the agent makes a mistake, or a document tricks it, there's less that can go wrong.
 
 Approving requests is the weakest of the three, because it depends on you. After you've said yes twenty times, it's easy to say yes without reading. Anthropic says that people [accept 93% of the requests](https://www.anthropic.com/engineering/claude-code-auto-mode) Claude Code shows them. The other two still work when you're tired.
+
+You may see far fewer requests at work. In version 2.1.283 or later, Claude Code [starts new sessions in auto mode](https://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode) in the terminal and in VS Code. In auto mode, a second AI model checks actions before they run, and blocks the ones it judges risky. That helps, but it's a model too, so it can let something through or block something harmless. If something must never happen, use a **deny rule**, a line in the settings that Claude Code applies every time, whatever either model decides. You'll use one in U3.3. The labs in this course set their own mode, so that you see the requests each lab is about.
 
 </Step>
 

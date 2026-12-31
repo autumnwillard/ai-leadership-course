@@ -2,8 +2,8 @@ id: p5-shipping-ai-features
 code: P5
 title: "Developing AI features"
 block: product
-hours: 1.75
-summary: "The decisions you make when your own product uses AI: what it may do without asking, what a good answer looks like, what to fix first, what it costs, and whether to launch it."
+hours: 2
+summary: "The decisions you make when your own product uses AI: what it may do without asking, what a good answer looks like, what to fix first, what it costs, whether to launch it, and whether it was worth it."
 artifact: "a one-page plan for an AI feature, with your test results attached"
 objectives:
   - id: p5.autonomy
@@ -18,6 +18,8 @@ objectives:
     text: "Work out what an AI feature costs each time it's used, find the customers you'd lose money on, and choose what to do."
   - id: p5.launch
     text: "Plan for wrong answers, decide what's ready to launch, and agree what would make you switch it off."
+  - id: p5.worth
+    text: "Decide whether to keep, change or take out an AI feature, from what it changed for each group of customers."
 lessons:
   - slug: 01-how-much-autonomy
     title: "Decide what an AI feature may do without asking"
@@ -71,12 +73,16 @@ lessons:
       - text: "Decide whether a grader's score is a good reason to trust it, and what to test next."
         practice: "Mark eight answers, then check the grader"
     sources:
+      - fact: deny-rule-file-coverage
+        for: "What the lab's settings block, and what they don't"
       - fact: husain-shankar-check-the-grader
         for: "Counting the failures a grader catches, and testing on unseen answers"
       - fact: husain-shankar-100-labels
         for: "How many marked answers you need to trust a grader"
       - fact: anthropic-calibrate-graders
         for: "Checking AI graders against people's marks"
+      - fact: shopify-grading-defines-quality
+        for: "Product managers defining quality by grading conversations"
     minutes: 28
     objectives: [p5.eval]
     lab:
@@ -129,3 +135,15 @@ lessons:
         for: "Why few complaints doesn't mean all is well"
     minutes: 15
     objectives: [p5.launch]
+  - slug: 07-six-weeks-later
+    title: "Decide if an AI feature was worth it"
+    summary: "Six weeks after launch, find out what an AI assistant changed and for whom, then keep it, change it or take it out."
+    goals:
+      - text: "Find out what an AI feature really changed, by comparing customers who have it with customers who don't."
+        practice: "Look into it, then tell Gwen"
+      - text: "Decide for each group of customers whether to keep a feature, change it or take it out, with a number and a day to check again."
+        practice: "Look into it, then tell Gwen"
+      - text: "Write a three-sentence recommendation that your boss could act on."
+        practice: "Write to Gwen"
+    minutes: 18
+    objectives: [p5.worth]

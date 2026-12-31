@@ -2,8 +2,8 @@ id: p1-how-ai-is-changing-product
 code: P1
 title: "How AI is changing product management"
 block: product
-hours: 0.75
-summary: "Which parts of the job AI speeds up, who builds things now, and how to tell whose advice to trust."
+hours: 1
+summary: "Which parts of the job AI speeds up, who builds things now, whose advice to trust, and how to choose what to build."
 objectives:
   - id: p1.shift
     text: "Tell which parts of product work AI speeds up and what then holds the team back, and change how you spend your week."
@@ -11,6 +11,8 @@ objectives:
     text: "Decide which changes a PM can ship with an agent, and how each kind should be checked."
   - id: p1.sources
     text: "Decide how far to trust advice about AI, from the evidence, its date and what the author sells."
+  - id: p1.choose
+    text: "Choose what to build, what to try first and what to turn down, and stop something half built when it's no longer worth finishing."
 lessons:
   - slug: 01-what-got-cheap-what-got-scarce
     title: "What AI speeds up, and what it doesn't"
@@ -31,7 +33,7 @@ lessons:
     title: "Which changes can a PM ship?"
     summary: "Another PM's agent has changed your product's code. Decide what can go in, and who has to check it."
     goals:
-      - text: "Decide whether a PM can ship a change or an engineer should build it, from what a mistake would cost."
+      - text: "Decide whether a PM can ship a change or it needs approval, tests and an engineer first, from what a mistake would cost."
         practice: "Sort five more changes"
       - text: "Split a change that mixes safe and risky parts, so the safe part doesn't have to wait."
         practice: "Sort five more changes"
@@ -73,3 +75,20 @@ lessons:
         for: "Where Husain works"
     minutes: 15
     objectives: [p1.sources]
+  - slug: 04-choose-what-to-build
+    title: "Choose what's worth building"
+    summary: "You have four good ideas and time for about half of them. Plan three months of work, and change the plan as you learn."
+    goals:
+      - text: "Give out a team's limited time between things to build, things to try first and things to turn down, and say what each choice costs."
+        practice: "Plan three months of work"
+      - text: "Decide whether to finish something half built, from what it still needs and who it would still help."
+        practice: "Stop something that's half built"
+      - text: "Tell somebody no in a few sentences, with the real reason and what would change your answer."
+        practice: "Tell Jordan no"
+    sources:
+      - fact: crisan-prioritizing-is-an-art
+        for: "Why a score can't choose for you"
+      - fact: lee-courage-as-a-service
+        for: "Telling a team to throw work away"
+    minutes: 20
+    objectives: [p1.choose]
