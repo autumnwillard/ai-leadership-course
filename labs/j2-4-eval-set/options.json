@@ -1,0 +1,7 @@
+{
+  "runs": 2,
+  "options": [
+    { "name": "Fast tier", "model": "haiku" },
+    { "name": "Workhorse tier", "model": "sonnet" }
+  ]
+}

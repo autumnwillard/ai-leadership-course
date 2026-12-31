@@ -1,0 +1,226 @@
+import { OwnSetToy } from "@/components/toys/ownset-toy";
+import { SameToolFourTimes } from "@/components/visuals/j2";
+
+<Step>
+
+## A new tool comes out, and your boss asks if you should switch
+
+In this lesson you'll learn to put together a small test from your own work, so that you can compare two AI tools or models in about half an hour. You keep the test, and run it again whenever somebody asks if you should change.
+
+You're an engineering manager at <Term id="larkspur">Larkspur</Term>, a made-up company that sells a scheduling app to clinics and salons. Your team uses an AI tool every day. It writes tests, which are small programs that check the code. It also sums up long discussions and drafts messages to customers.
+
+This morning, Gwen, the VP of Product, sent you an announcement. A new tool has come out that's faster than yours and costs half as much. Gwen wants to know if your team should switch.
+
+It's a fair question, and right now you can't answer it. The announcement has test scores in it, but those come from other people's tasks. You could try the new tool for ten minutes, but then your answer would depend on what you happened to type. If you get it wrong, your whole team has to work with the result. So you need to try both tools on a few tasks that your team really does.
+
+</Step>
+
+<Step>
+
+## Pick five tasks and test two tools
+
+Which tasks you choose decides what you'll find out. Try it here with five.
+
+<OwnSetToy />
+
+</Step>
+
+<Step>
+
+## What belongs in your set
+
+Three kinds of work made the difference:
+
+- **Work you do most.** Your team writes tests 60 times a month, so a tool that's a little worse at them costs a lot of time.
+- **Work where a mistake costs most.** You tell customers about an outage only twice a month, but one wrong message reaches all of them.
+- **Work that your tool gets wrong today.** If your set has only things that already go well, a new tool can look worse or the same, but never better.
+
+The riddle has nothing to do with your work, so it doesn't matter who solves it. Rebuilding the calendar was too hard for both tools, so it couldn't help you choose between them.
+
+For your real set, choose eight to ten tasks from the last month, with some of each kind. Copy what you gave the AI at the time, including the messy parts. A set of tasks that you can run again like this is called an <Term id="eval">eval</Term>. This one is small, and it's for choosing the tools you work with. If you need one for an AI feature that customers use, start with [P5.2](/m/p5-shipping-ai-features/02-defining-good).
+
+</Step>
+
+<Step>
+
+## Write down what a good answer contains
+
+Do this before you run anything. AI answers are usually well written, so once you've read one, it's easy to decide that it's what you wanted.
+
+Take the outage message. This is what you'd give the tool:
+
+> The app stopped working at 1:10 this afternoon. Customers can't open their calendar. Text reminders to their clients are still going out. We've found the cause, but we don't know when it will be fixed. We'll write again at 3:00. Write a message to our customers, in under 80 words.
+
+<WriteThenCompare
+  prompt="Write three to five things that a good message must contain or must not do. Somebody else should be able to tick each one yes or no."
+  rows={6}
+  checklist={[
+    "Each point can be answered with yes or no by somebody who wasn't there.",
+    "It covers what customers need to know, including that reminders still go out.",
+    "It has at least one thing the message must not do, such as promise a time.",
+    "It has no words like \"clear\" or \"professional\" that two people could judge differently.",
+  ]}
+>
+
+> - Says that customers can't open their calendar right now.
+> - Says that text reminders are still going out.
+> - Says that the next message comes at 3:00.
+> - Doesn't say or suggest when it will be fixed.
+> - Is under 80 words.
+
+A message that says "we expect to be back soon" sounds helpful. If you hadn't written down the fourth point first, you might have let it through.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+## Compare them fairly
+
+**Take out private details.** Everything in your set goes to the companies behind both tools, and you'll use it for years. Swap real names, customers and numbers for made-up ones, and check that you're allowed to use the new tool at all.
+
+**Hide which tool wrote what.** If you know that an answer comes from the exciting new tool, or from the one you're used to, it changes how you read it. Ask a colleague to paste the answers into one document without names, or use a small program like the one in the lab.
+
+**Run every task at least twice.** The same tool can get a task right today and wrong tomorrow. Anthropic, the company that makes Claude, [runs each of its own tests several times](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) for that reason.
+
+<SameToolFourTimes />
+
+So don't read much into a small difference. Suppose two tools are equally good, and each gets a task right 8 times out of 10. Give both of them ten tasks, and their scores will still differ by two or more about 4 times in 10. (That's a standard calculation.) A difference of one proves very little.
+
+**Write down three more things for each tool:** what it cost, how long you waited, and how many minutes you'd need to correct its answers.
+
+</Step>
+
+<Step>
+
+## Decide, and say what you'd give up
+
+You can switch, stay, or use each tool for some of the work. If the totals are close, look at the tasks that one tool got wrong every time, and ask what such a mistake would cost you. Then look at the price and the time.
+
+<Check
+  id="j2-4.check-travel"
+  objective="j2.evalset"
+  question="You manage the writers at a travel company. You gave two tools eight of your own tasks, twice each. Today's tool passed 13 of 16, and the new one 14 of 16. The new one costs half as much, and its answers took just as long to correct. Both of its failures were on the same task: it got the visa rules wrong both times. Today's tool got them right. What do you do?"
+  options={[
+    "Move everything to the new tool, since it passed more and it's cheaper",
+    "Use the new tool, but keep today's one for anything about visas",
+    "Stay with today's tool, since 13 and 14 are nearly the same",
+    "Add more tasks until one tool is clearly ahead of the other",
+  ]}
+  answer={1}
+  why={{
+    0: "The totals are about equal. But a traveler who reads the wrong visa rules could be turned away at the airport.",
+    2: "The scores are nearly the same, but the price isn't. You'd pay double for a lot of work that the new tool does as well.",
+    3: "The total isn't what's holding you back. You already know that it's cheaper, and which work it gets wrong.",
+  }}
+  explain="You'd pay less for most of the work, and travelers would still get the right visa rules. What you give up is having one tool for everything, so the writers have to know which one to use."
+/>
+
+When you tell your boss, say what you'd do, which tasks made you decide, and what gets worse. "It costs half as much, but it's worse at messages to customers, so we'd keep the old one for those" is something that they can agree or disagree with.
+
+</Step>
+
+<Step>
+
+## Build your set and run it
+
+You'll do the whole thing now with two sizes of model, also called <Term id="model-tier">tiers</Term>: a fast, cheap one and the everyday "workhorse" one. You can use your own tasks, or six that we made up. If you can't run the lab, you've already practiced each part, and you can go on to "When to run it again".
+
+<AgentLab
+  id="j2-4"
+  goal="Run a few tasks on two model tiers, judge the answers without knowing which is which, and write down what you'd do."
+  setup="When Claude opens, also open a second terminal in the same folder, `~/starboard-labs/j2-4-eval-set`. You'll run the test there. It needs Node, which you also need for this course."
+  permissions="accept edits. Claude writes your task files into the lab folder"
+  privacy="Leave out real names, customer data, passwords and anything your company wouldn't let you paste into Claude. If you're not sure, use the made-up tasks."
+  questions={[
+    "Which option would you use for which work, and which task decided it?",
+    "Did an answer fail that you'd have accepted without your list? What was wrong with it?",
+    "Which point on your lists was hard to answer with yes or no?",
+  ]}
+>
+
+**1. Choose your tasks.** To use ours, look through the six files in `starter/` and go to step 2. To use your own, start with three or four, and add more after the lesson. Paste this into Claude for each one:
+
+<Prompt
+  label="Prompt: add a task"
+  text={`Help me add one of my own tasks to this test. Ask me one question at a time: what the work was, exactly what I gave the AI (or would give it), and what a good answer must contain. Don't suggest anything for that list until I've given you mine. Then tell me which points two people could disagree about, and what private details you would swap. When I agree, save it in tasks/ in the format of tasks/_template.md.`}
+/>
+
+Ask for short answers in your tasks, such as "under 100 words", because you'll have to read them all. Open each file before you go on, and check that nothing private is left.
+
+**2. Run it.** In your second terminal, use the first line for our tasks or the second for yours:
+
+<Prompt label="Your terminal" text={`node eval.mjs run starter`} />
+
+<Prompt label="Your terminal" text={`node eval.mjs run`} />
+
+This starts a new Claude Code session for every answer. Each option does every task twice, so our six tasks give you 24 answers. They count toward your Claude plan or bill. The sessions can't open files, so they never see your lists.
+
+**3. Judge the answers.** Open `judge.md`. The answers to each task are in a random order, with no names. After each one, write `pass` if it has everything on your list and `fail` if it doesn't, and then the minutes you'd need to correct it. Don't ask Claude to help. The folder's settings stop its file tools from opening the answers, but [not a script that does](https://code.claude.com/docs/en/permissions#what-read-and-edit-rules-cover).
+
+**4. Find out which was which.** Save the file and run this:
+
+<Prompt label="Your terminal" text={`node eval.mjs reveal`} />
+
+You'll get a page in `results/` with the totals, the time, the cost and each task. The cost is an estimate from list prices. On a monthly plan, it [isn't what you pay](https://code.claude.com/docs/en/costs).
+
+**5. Write your decision** in the four lines at the end of that page.
+
+<LookFor>
+- **Tasks that one option never passed.** They tell you more than the totals.
+- **Tasks where one of two answers passed.** You'd have to check that kind of work every time.
+- **Points you couldn't decide on.** Reword them before you run the test again.
+- **Tasks that everybody passed.** That's a good result for the cheaper option.
+</LookFor>
+
+**Keep the folder.** Move it to where you keep your work, because **Start over** deletes your tasks and results. To compare other models, change the names in `options.json`. The `/model` command in Claude Code lists the ones you can use. For a tool from another company, paste your tasks in by hand, and ask a colleague to hide the names.
+
+</AgentLab>
+
+When we ran the six made-up tasks for this course in December 2026, the fast tier passed 8 of 12 answers and the workhorse tier 11 of 12. The fast one cost less than a tenth as much. Both did the price, the summary and the customer's question without a mistake. Finding exact quotes was hard: the fast tier failed both times, and the other one failed once. That was a single round, and we had an AI mark the answers from the lists, without the names. So it isn't advice about which to use, and yours will come out differently.
+
+</Step>
+
+<Step>
+
+## When to run it again
+
+Run your set when you have a decision to make: a new tool comes out, a price changes, or work that used to go well starts to go wrong. Run both options each time, because last year's score came from an older version and perhaps from different tasks.
+
+Look at the tasks themselves about twice a year. Take one out when your team no longer does that work. Take one out, too, when every tool passes it every time, because then [it can warn you if something gets worse, but it can't show you what's better](https://www.anthropic.com/research/demystifying-evals-for-ai-agents). Replace it with something that went wrong lately.
+
+<Check
+  id="j2-4.check-old-set"
+  objective="j2.evalset"
+  question="You run a team at an insurance company, and your set of ten tasks is a year old. The last three times, every tool you tried passed all ten. But this month, your team had to rewrite several AI drafts of letters that turn down a claim. A new tool has just come out. What do you do with the set?"
+  options={[
+    "Use it as it is, so that you can compare the scores with last year's",
+    "Throw it away, and write ten new tasks that are as hard as possible",
+    "Add two of the letters, and take out a few that everybody passes",
+    "Skip the test this time, since every tool passes all your tasks",
+  ]}
+  answer={2}
+  why={{
+    0: "The new tool will probably pass all ten as well. You'd learn nothing about the letters, which is where you need help.",
+    1: "You'd lose the everyday work that a new tool could be worse at. And if every tool fails, you can't choose between them.",
+    3: "They pass the tasks in the set. Your team is still rewriting letters, and a new tool might be better at those.",
+  }}
+  explain="Your set needs work that goes wrong today, and these letters matter to the people who get them. Keep some of the easy tasks, so that you'd notice if a new tool got worse at everyday work."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- Keep **eight to ten tasks from your own work**: what you do most, what costs most when it's wrong, and what AI gets wrong today.
+- **Write down what a good answer contains** before you run anything.
+- **Hide the names and run each task twice.** A difference of one task in ten proves very little.
+- Count **the time you spend correcting,** as well as the price.
+- You can switch, stay or **use both**. Say what you'd give up.
+</Callout>
+
+**Try it this week:** find three things you gave to AI last month, including one that went wrong. For each, write down three things that a good answer had to contain. That's the start of your set.
+
+</Step>
