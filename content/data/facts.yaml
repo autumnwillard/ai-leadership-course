@@ -368,13 +368,13 @@
   tags: [u0, j2]
 
 - id: wharton-workflow-redesign-roi
-  claim: 'Wharton, a US business school, found that 67% of departments that had finished redesigning how they work got a strongly positive return on their AI spending. Among departments that hadn''t, it was 19%.'
+  claim: 'Wharton, a US business school, found that 67% of leaders whose departments had finished redesigning how they work reported a strongly positive return on their AI spending. Among leaders whose departments hadn''t, it was 19%.'
   source: https://knowledge.wharton.upenn.edu/special-report/2026-ai-adoption-report/
   sourceTitle: 'Wharton, 2026 AI Adoption Report'
   date: "2026-10-13"
-  checked: "2026-11-05"
+  checked: "2026-12-30"
   confidence: primary
-  notes: 'Wharton''s wording is departments that "achieve all three transformation components", which the research summarized as "workflows redesigned". Same report - 58% with a chief AI officer vs 8% without; 50% on one standardized platform vs 9% still experimenting; 35% tracking a growth metric vs 13% tracking efficiency only.'
+  notes: 'Leaders judged their own departments, so it''s an association. Wharton''s wording is departments that "achieve all three transformation components", which the research summarized as "workflows redesigned". Same report - 58% with a chief AI officer vs 8% without; 50% on one standardized platform vs 9% still experimenting; 35% tracking a growth metric vs 13% tracking efficiency only.'
   tags: [j4, l1]
 
 - id: wharton-agent-autonomy
@@ -406,13 +406,13 @@
   tags: [j2, j4, e1]
 
 - id: microsoft-social-adoption
-  claim: 'In the same Microsoft study, engineers whose skip-level peers had more than 25% Copilot CLI use had 216% higher odds of trying it, and a direct manager''s use raised the odds by 82%.'
+  claim: 'In the same Microsoft study, engineers had 216% higher odds of trying Copilot CLI when more than a quarter of the people who share their manager''s manager had used it. When their own manager used it, the odds were 82% higher for trying it and 22% higher for sticking with it.'
   source: https://arxiv.org/html/2607.01418
   sourceTitle: '"Adoption and Impact of Command-Line AI Coding Agents" (Microsoft)'
   date: "2026-07-01"
-  checked: "2026-11-05"
+  checked: "2026-12-30"
   confidence: primary
-  notes: 'Junior engineers (IC2–IC3) were slightly less likely to try it (−13% and −14% odds vs IC4). The authors say retention "is substantially behavioral".'
+  notes: 'An association: the authors can''t separate peer influence from similar people working together, and say a manager''s use could reflect directives. Junior engineers (IC2–IC3) were slightly less likely to try it (−13% and −14% odds vs IC4). The authors say retention "is substantially behavioral".'
   tags: [l1, e1]
 
 - id: metr-2025-slowdown
@@ -437,12 +437,12 @@
 
 - id: dora-j-curve
   claim: 'DORA''s 2026 report on what AI coding tools pay back says most organizations should expect a temporary drop in productivity before the gains. People need time to learn the tools, somebody has to check the code AI writes, and later steps in the process have to change too.'
-  source: https://www.infoq.com/news/2026/05/dora-roi-ai-assisted-dev-report/
-  sourceTitle: 'InfoQ, "DORA ROI of AI-assisted Software Development report"'
+  source: https://services.google.com/fh/files/misc/dora-roi-of-ai-assisted-software-development-2026.pdf
+  sourceTitle: 'DORA (Google Cloud), "ROI of AI-assisted Software Development"'
   date: "2026-05-11"
-  checked: "2026-11-05"
-  confidence: press
-  notes: 'Pre-window (May 2026). The research claim that DORA says AI value "runs through code review" is not supported; review appears only as a cost. Primary PDF at services.google.com was not read. The report calls the dip a "J-curve" and the cost of reviewing AI code the "verification tax".'
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Pre-window (May 2026). The research claim that DORA says AI value "runs through code review" is not supported; review appears only as a cost. The report itself (v. 2026.1) was read on 2026-12-30. It says the depth and length of the dip "remain unpredictable". The date is InfoQ''s article about it. The report calls the dip a "J-curve" and the cost of reviewing AI code the "verification tax".'
   tags: [j4, e3]
 
 - id: orosz-ai-spend-per-dev
@@ -814,7 +814,7 @@
   source: https://artificialintelligenceact.eu/article/113/
   sourceTitle: 'EU AI Act Article 113 as amended (AI Act Explorer)'
   date: "2026-07-27"
-  checked: "2026-11-05"
+  checked: "2026-12-30"
   confidence: primary
   notes: 'AI Act dates as changed by the Digital Omnibus. The first group is Annex III systems, the second is Annex I.'
   tags: [u0, j5, p5]
@@ -853,14 +853,24 @@
   tags: [j5, e3]
 
 - id: colorado-ai-law-replaced
-  claim: 'Colorado''s narrower law on automated decision-making technology (SB 26-189) takes effect January 1, 2027, its rules follow on January 14, and the Attorney General has announced a three-month grace period before enforcement.'
-  source: https://www.privacyworld.blog/2026/12/decisions-decisions-colorado-issues-admt-act-rules/
-  sourceTitle: 'Privacy World, "Decisions, Decisions: Colorado Issues ADMT Act Rules"'
-  date: "2026-12-22"
-  checked: "2026-12-24"
-  confidence: secondary
-  notes: 'Law-firm summary; statute and rules not read directly. It replaced the 2024 Colorado AI Act.'
+  claim: 'Colorado''s law on automated decision-making technology (SB 26-189) covers decisions about jobs and pay, among others, from January 1, 2027. When the technology played a real part in turning somebody down, they can ask for a person to review it, as far as that''s commercially reasonable.'
+  source: https://leg.colorado.gov/bills/sb26-189
+  sourceTitle: 'Colorado General Assembly, "SB26-189 Automated Decision-Making Technology"'
+  date: "2026-05-14"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Bill page and signed act read. It replaced the 2024 Colorado AI Act. The act says a reviewer needs the authority to change the decision, looks at the evidence and doesn''t default to the output. Law-firm summaries (Ogletree, Privacy World) say the rules take effect January 14, 2027, and that the Attorney General announced a three-month pause in enforcement on December 11; neither was read at the source, and there is a pending court case. Check enforcement again before stating it in a lesson.'
   eventDate: "2027-01-01"
+  tags: [j5]
+
+- id: eu-high-risk-employment
+  claim: 'The EU AI Act lists AI made to filter job applications, evaluate candidates, or monitor and evaluate how people perform at work among its high-risk uses.'
+  source: https://artificialintelligenceact.eu/annex/3/
+  sourceTitle: 'EU AI Act Annex III (AI Act Explorer)'
+  date: "2026-07-27"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Point 4, employment. The dates are in eu-high-risk-delay. Article 6 has exceptions, so Legal has to say whether a tool counts.'
   tags: [j5]
 
 # ---------------------------------------------------------------------------

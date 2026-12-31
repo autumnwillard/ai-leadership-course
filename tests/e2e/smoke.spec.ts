@@ -26,6 +26,7 @@ const PAGES = [
   "/m/e3-review-quality-and-security/quiz",
   "/m/j4-cost-and-impact/quiz",
   "/m/j5-risk-and-governance/quiz",
+  "/m/l1-leading-adoption/quiz",
   "/m/u2-your-work-with-agents",
   "/m/j2-tools-vendors-and-hype",
   "/m/j2-tools-vendors-and-hype/quiz",

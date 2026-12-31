@@ -1,0 +1,22 @@
+# L1 review cards. Format: see lib/content.ts (CardsMeta); authoring notes in README.md.
+cards:
+  # 01 · Help 40 people start using AI at work
+  - id: l1.c.leaderboard
+    lesson: 01-adoption-is-social-and-the-rollout-shape
+    objective: l1.rollout
+    prompt: "You manage one of six teams at a publishing company. At a managers' meeting, somebody suggests a monthly prize for the team that uses AI most. \"It's fun, and it'll get people moving,\" they say. Everybody seems to like the idea. What do you say, and what do you suggest instead?"
+    answer: "It would get people moving, and the number would go up in the first month. But we'd be rewarding how much people use it, so some would use it for nothing much, or for jobs where it shouldn't be used. People might also stop helping other teams. I'd suggest that each of us tries it on one of our own jobs this week and tells our team how it went. Then we could give ten minutes of the monthly meeting to somebody who shows a real piece of work, including what went wrong."
+    rubric:
+      - "Agrees that it would work at first, and says what it would lead to later."
+      - "Suggests that managers go first, on their own work."
+      - "Suggests a way for people to see each other's real work."
+
+  - id: l1.c.slow-start
+    lesson: 01-adoption-is-social-and-the-rollout-shape
+    objective: l1.rollout
+    prompt: "You manage the team that plans events for a city. Next month, four of your ten people will start using AI to write event plans. Your boss expects plans to come out faster from the first week, and has already promised two extra festivals. What do you tell your boss before you start?"
+    answer: "I'd say that it will probably be slower at first. People have to learn it, and somebody has to check every plan, because a mistake could mean no first aid at a festival. I can't say how long that will last. So I'd ask to move one of the two festivals, or to take something else off those four people. I'd also suggest a date, about two months from now, when we look at whether plans are better or quicker, and decide whether to go on."
+    rubric:
+      - "Says before it starts that it may be slower at first, and why."
+      - "Asks for something to move, to make room."
+      - "Agrees on when to look at it again, and what should be better by then."

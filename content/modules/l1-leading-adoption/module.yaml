@@ -3,7 +3,7 @@ code: L1
 title: "Leading adoption"
 block: lead
 hours: 1.75
-summary: "Help a team get real results from AI. The lesson that's ready shows how to find the step that holds everything up."
+summary: "Help a team get real results from AI. The lessons that are ready show how to get people started, and how to find the step that holds everything up."
 objectives:
   - id: l1.rollout
     text: "Plan adoption around people who show each other, not a mandate."
@@ -17,9 +17,24 @@ objectives:
     text: "Hire for judgment, and keep people able to judge work they no longer do by hand."
 lessons:
   - slug: 01-adoption-is-social-and-the-rollout-shape
-    title: "Adoption is social, and the rollout shape"
-    summary: "Peer effects, why mandates fail, pilot → champions → visible wins → norms."
-    minutes: 15
+    title: "Help 40 people start using AI at work"
+    summary: "Plan the first eight weeks: who to help first, what to ask managers to do, and why a rule or a leaderboard backfires."
+    minutes: 14
+    objectives: [l1.rollout]
+    goals:
+      - text: "Choose who to help first and what to ask managers to do, so that people use AI for real work."
+        practice: "Plan eight weeks with 40 people"
+      - text: "Tell your director what to do about a slow first month."
+        practice: "Leave time for a slower first month"
+      - text: "Write a first message that asks for volunteers and lets people say no."
+        practice: "Write the first message to all 40 people"
+    sources:
+      - fact: microsoft-social-adoption
+        for: "Engineers were likelier to try a tool when people around them, or their manager, used it"
+      - fact: dora-j-curve
+        for: "Why work often gets slower before it gets faster"
+      - fact: wharton-workflow-redesign-roi
+        for: "Departments that changed how they work say AI pays off more often"
   - slug: 02-where-it-gets-stuck
     title: "Find the step that's holding your team up"
     summary: "See why faster drafts don't always reach customers sooner, look at what four companies changed, and find where your own team's work waits."

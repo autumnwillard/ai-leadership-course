@@ -20,3 +20,24 @@ cards:
       - "Puts each one in the right group: anywhere, the approved tool, and ask first."
       - "Gives a reason that would help with a fourth document."
       - "Says to take out what the job doesn't need."
+
+  # 05 · Write an AI policy that fits on one page
+  - id: j5.c.no-ai-ban
+    lesson: 05-a-one-page-ai-policy
+    objective: j5.policy
+    prompt: "You've just started managing a team at a housing charity. The AI policy is one sentence: \"Staff must not use AI.\" In your first week, you notice that three people use it to draft letters to tenants, on their own phones. They ask you not to tell anyone. What do you do about the policy?"
+    answer: "I'd thank them for being honest, and ask them not to put tenants' details in until we've sorted this out. The ban hasn't stopped anybody. It has only moved the work onto their own phones, where we can't help if something goes wrong. I'd ask whoever owns the policy to replace it with a line people can follow: which tool they can use, on which account, what must never go in, and that the sender checks each letter and answers for it. It needs one named person to ask, and what to do when that person isn't there."
+    rubric:
+      - "Sees that the ban has hidden the problem, and deals with tenants' details right away."
+      - "Replaces it with what people can do, including the tool or account."
+      - "Names one person to ask, or says what to do when you aren't sure."
+
+  - id: j5.c.scholarships
+    lesson: 05-a-one-page-ai-policy
+    objective: j5.duty
+    prompt: "You help run a college's scholarship program. There are 600 applications and three readers. A colleague suggests that AI scores each essay, and that the readers only look at the top 60. \"A person still makes the final choice,\" they say. How do you answer?"
+    answer: "It would save a lot of time, but nobody would ever look at the 540 it left out, so the AI would be making most of the decisions. If it marks down people who write in a second language, for example, we wouldn't see it. This changes people's lives, so before we try it, I'd ask Legal whether we can use AI here at all, and for what. Meanwhile, we could find more readers, or make the application shorter. If Legal agrees to something, one named person should answer for the result, and somebody should read the evidence for everyone who's turned down."
+    rubric:
+      - "Points out that nobody sees the people the AI left out."
+      - "Asks Legal before it's tried on real applicants."
+      - "Has a named person decide from the evidence, or suggests a way to manage without the scores."
