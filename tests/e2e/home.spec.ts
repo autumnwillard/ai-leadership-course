@@ -545,17 +545,23 @@ test("the keyboard walks the lessons, bringing each one to the front", async ({ 
 });
 
 test("an unwritten lesson says so and offers nothing to open", async ({ page }) => {
+  test.skip(LESSONS.every((l) => l.written), "Every lesson is written.");
   await openReady(page);
   await explore(page).focus();
   await page.keyboard.press("Enter");
-  // The course ends with a capstone that isn't written yet; Previous wraps round from the first lesson.
-  const prev = card(page).getByRole("button", { name: "Previous lesson" });
-  for (let i = 0; i < 6; i++) await prev.click();
-  await expect(card(page).locator(".hc-pos")).toHaveText(new RegExp(`^Lesson ${LESSONS.length}/ of ${LESSONS.length}$`));
+  // Step back from wherever the card opened, past the first lesson and round to the last, until a lesson isn't written.
+  const pos = card(page).locator(".hc-pos");
+  const position = (i: number) => new RegExp(`^Lesson ${i + 1}/ of ${LESSONS.length}$`);
+  let i = Number((await pos.textContent())!.match(/\d+/)![0]) - 1;
+  do {
+    i = (i - 1 + LESSONS.length) % LESSONS.length;
+    await card(page).getByRole("button", { name: "Previous lesson" }).click();
+    await expect(pos).toHaveText(position(i));
+  } while (LESSONS[i].written);
   await expect(card(page)).toContainText("Coming later");
   await expect(card(page)).toContainText("nothing to open yet");
   await expect(card(page).locator(".btn")).toHaveCount(0);
-  await expect(card(page).getByRole("link", { name: "See the module" })).toHaveAttribute("href", "/m/capstones");
+  await expect(card(page).getByRole("link", { name: "See the module" })).toHaveAttribute("href", `/m/${LESSONS[i].module}`);
   await shot(page, "card-1280-unwritten");
 });
 

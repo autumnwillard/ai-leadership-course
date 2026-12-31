@@ -186,7 +186,7 @@ Two different uses of AI, kept apart on purpose: P2 is AI in the team's *own pro
 1. 🧪 [T] **Agent-run workflow.** Brief → plan → parallel → verify → audit. Graded on your audit and setup files, not the code.
 2. **The PR flood.** Agent output is overwhelming code review.
 3. **The "mostly fine" feature.** It scores 91% and costs three times the plan → spend a day at an evidence desk, back up what you found, then give the team ten days of work and see the next month.
-4. **From problem to spec.** Interviews, a prototype and a spec for one problem, with a stop-or-go decision at each step.
+4. **From problem to spec.** A physio calls in sick and twelve patients have to know → six days to listen, try something out and write a spec, or to stop, then watch one real morning with what the agent built.
 
 **Then vs. now:** re-run the U0 diagnostic *and* your J2 eval set, and compare.
 
