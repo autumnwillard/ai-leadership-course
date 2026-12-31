@@ -100,7 +100,7 @@
 2. **Permissions and sandboxing you should demand.** Modes, least privilege, MCP and skill approval.
 3. **Data, ownership and shadow AI.** What goes into which tool, and who owns what comes out → the paste incident (branching).
 4. **Regulation.** EU AI Act dates, US state laws, provider vs. deployer → flag the high-risk features.
-5. **A one-page AI policy.** An owner per row, including who answers for a biased or wrong decision, stress-tested against 8 incidents.
+5. **Write an AI policy that fits on one page.** An owner for every line → fix a vague draft and run it through eight weeks of incidents, then copy a template and write your two hardest lines.
 
 *Artifact: the one-page team AI policy.*
 

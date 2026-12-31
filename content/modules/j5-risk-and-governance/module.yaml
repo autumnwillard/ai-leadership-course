@@ -3,7 +3,7 @@ code: J5
 title: "Risk and governance"
 block: judge
 hours: 1.0
-summary: ""
+summary: "Decide what AI may do at work, and who answers for it. The lesson on a one-page AI policy gives you a page to copy, and a way to find out whether it works."
 artifact: "the one-page team AI policy"
 objectives:
   - id: j5.inject
@@ -39,6 +39,21 @@ lessons:
     summary: "EU AI Act dates, US state laws, provider vs. deployer → flag the high-risk features."
     minutes: 10
   - slug: 05-a-one-page-ai-policy
-    title: "A one-page AI policy"
-    summary: "An owner per row, including who answers for a biased or wrong decision, stress-tested against 8 incidents."
-    minutes: 10
+    title: "Write an AI policy that fits on one page"
+    summary: "Fix a vague draft, see whether it helps when something goes wrong, and leave with a page you can copy for your own team."
+    minutes: 14
+    objectives: [j5.policy, j5.duty]
+    goals:
+      - text: "Test a policy on ordinary things that go wrong, and fix the lines that don't help."
+        practice: "Test your page on eight ordinary weeks"
+      - text: "Say who has to decide, and when to ask Legal, before AI is used to judge people."
+        practice: "Decisions about people need a person, and usually Legal"
+      - text: "Write a rule that says what's allowed, who decides and what to do when that person can't be reached."
+        practice: "Copy the page and write your two hardest lines"
+    sources:
+      - fact: eu-high-risk-employment
+        for: "AI for hiring and judging performance is on the EU's high-risk list"
+      - fact: eu-high-risk-delay
+        for: "When the EU's duties for those uses start"
+      - fact: colorado-ai-law-replaced
+        for: "What Colorado's law on automated decisions covers"
