@@ -38,9 +38,20 @@ lessons:
       whereWhy: "Claude Code starts the agents in a practice folder, and you run a few small scripts there to check their work."
       folder: cap-1-valley-guide
   - slug: 02-the-pr-flood
-    title: "The PR flood"
-    summary: "Agent output is overwhelming code review."
+    title: "Three times the code changes, and everybody's waiting"
+    summary: "Agents tripled a company's code changes, and its customers get hardly more. Find out why from papers that seem to disagree, then plan six months and see how they go."
+    goals:
+      - text: "Work out why finished work is piling up, from evidence that seems to disagree."
+        practice: "Find out why everybody is waiting"
+      - text: "Plan six months for teams that use agents, and decide whether to go on when the numbers get worse first."
+        practice: "Find out why everybody is waiting"
+      - text: "Write a recommendation that says what will get worse, and what would make you change the plan."
+        practice: "Write to Odile"
     minutes: 25
+    objectives: [cap.judge]
+    sources:
+      - fact: agents-review-wait-2026
+        for: "Changes wait longer to be read and get more comments, also where AI tools help with the reading"
   - slug: 03-the-mostly-fine-feature
     title: "The \"mostly fine\" feature"
     summary: "An AI feature scores 91% and costs three times the plan. Find out what's wrong from the evidence, then decide what to keep, fix or switch off."
