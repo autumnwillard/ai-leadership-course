@@ -681,18 +681,6 @@ terms:
     related: [least-privilege, sandbox, prompt-injection]
     lessons: [e3-review-quality-and-security/04-agent-security-controls]
 
-  - id: shadow-ai
-    term: Shadow AI
-    aliases: [unsanctioned AI]
-    category: risk
-    short: People using AI tools the organization hasn't approved, often pasting work data into personal accounts.
-    long: >-
-      It usually means the approved tools are missing or worse, not that people are reckless.
-      The effective response is a sanctioned tool that is good enough plus a clear rule about which data goes where, not a ban.
-      Banning AI tends to push usage out of sight rather than stop it.
-    related: [data-retention, ai-policy]
-    lessons: [j5-risk-and-governance/03-data-and-shadow-ai]
-
   - id: data-retention
     term: Data retention (AI vendors)
     aliases: [training on your data, zero data retention, data terms]
@@ -702,32 +690,8 @@ terms:
       Terms differ a lot between consumer plans, business plans and API access, and they change over time.
       Before approving a tool, confirm retention, training use, and where data is processed in the contract, not the marketing page.
       "Enterprise" in a product name doesn't by itself mean your data isn't kept or used.
-    related: [shadow-ai, ai-policy, provider-vs-deployer]
-    lessons: [j5-risk-and-governance/03-data-and-shadow-ai, e1-piloting-coding-agents/03-making-the-call]
-
-  - id: provider-vs-deployer
-    term: Provider vs. deployer
-    aliases: [provider, deployer]
-    category: risk
-    short: EU AI Act roles. A provider develops an AI system or puts it on the market; a deployer uses one in its own operations.
-    long: >-
-      The role decides which obligations apply, and most companies building on vendor models are deployers, providers, or both for different systems.
-      Shipping an AI feature under your own name can make you a provider of that system, with heavier duties.
-      Buying from a big vendor doesn't move all compliance to the vendor; deployers have their own obligations.
-    related: [high-risk-ai-system, ai-policy]
-    lessons: [j5-risk-and-governance/04-regulation]
-
-  - id: high-risk-ai-system
-    term: High-risk AI system
-    aliases: [high-risk use case, EU AI Act high-risk]
-    category: risk
-    short: Under the EU AI Act, AI used in areas like hiring, credit, education or essential services, which carries the heaviest obligations.
-    long: >-
-      Whether a feature is high-risk depends on what it is used for, not on which model it uses.
-      Flag these early in planning: obligations include risk management, documentation, human oversight and logging.
-      A small feature in a high-risk area, like ranking job applicants, can be high-risk even if the AI part is minor.
-    related: [provider-vs-deployer, human-in-the-loop, ai-policy]
-    lessons: [j5-risk-and-governance/04-regulation]
+    related: []
+    lessons: [u2-your-work-with-agents/01-research-and-synthesis, e1-piloting-coding-agents/03-making-the-call]
 
   - id: human-in-the-loop
     term: Human in the loop
@@ -740,18 +704,6 @@ terms:
       Adding a human doesn't fix a system that is wrong too often; it just moves the cost onto the reviewer.
     related: [autonomy-spectrum, review-lanes, guardrails]
     lessons: [j3-should-this-be-ai-judging-proposals/01-ai-not-ai-ai-human, p5-shipping-ai-features/01-how-much-autonomy]
-
-  - id: ai-policy
-    term: AI policy (team)
-    aliases: [acceptable use policy, AI usage policy]
-    category: risk
-    short: A short, owned set of rules for which AI tools a team may use, with which data, for what, and who decides exceptions.
-    long: >-
-      A useful policy fits on one page, names an owner for each rule, and is tested against real incidents.
-      It should make the safe path the easy path, or people will route around it.
-      A long policy nobody reads protects no one; specificity and ownership matter more than coverage.
-    related: [shadow-ai, data-retention, least-privilege]
-    lessons: [j5-risk-and-governance/05-a-one-page-ai-policy]
 
   # ---------------------------------------------------------------- cost
   - id: cost-per-task

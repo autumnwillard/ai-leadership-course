@@ -12,7 +12,7 @@ const GROUPS = [
 ];
 const EVERYBODY = [{ name: "Everybody", all: 100, offered: 40 }];
 
-/** One number for everybody, then the same patients split by age (J5.4). */
+/** One number for everybody, then the same patients split by age (P5.3). */
 export function AgeGap() {
   const [by, setBy] = useState<"all" | "age">("all");
   return (

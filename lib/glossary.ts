@@ -12,7 +12,7 @@ export const CATEGORIES = {
   context: "Context",
   models: "Models",
   evaluation: "Evaluation and review",
-  risk: "Risk and governance",
+  risk: "Risk and limits",
   cost: "Cost and performance",
   team: "Teams and adoption",
 } as const;

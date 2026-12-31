@@ -64,7 +64,6 @@ people:
   Wes: { role: Engineer who joined in October 2026, is: "engineer|Eng" }
   Nina: { role: Product analyst, is: "analyst" }
   Mina: { role: "Junior engineer, a year into their first job", is: "engineer|first job" } # L1.5
-  Amara: { role: Larkspur's only lawyer, is: "lawyer|legal" } # J5.4
   Dev: { role: Finance, is: "finance" }
 
 dates:

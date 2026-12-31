@@ -10,6 +10,8 @@
 >
 > **2026-12-30:** six lessons folded into their neighbors or dropped, after three outside reviews: old J2.1 and J2.2 into the sales call, J3.2 dropped, J4.4 into J4.1, E1.1 into the bake-off, and U2.10 into U2.9. Later lessons in those modules moved up.
 >
+> Later the same day, at the owner's request: private data, regulation and the one-page policy cut from J5, because they read like compliance training. What not to paste is now a short section in U2.1, unfairness between groups is in P5.3, and J5 has a new lesson on work that nobody understands.
+>
 > **Order:** Use → Judge → Lead, then the two role tracks, then capstones. Nothing is locked.
 >
 > **Lessons:** 10–15 min each, 20–35 with a lab, situation first. Each has one to three goals, shown at the top and again at the end. In the Use block, the hands-on mechanics *are* the skill. Each module ends with a short scenario quiz (mastery at 80%). Where there's an artifact, it is something you keep and use (a setup folder, a skill, a repo diff, an eval set, or a policy), not a memo written for the course.
@@ -18,7 +20,7 @@
 >
 > ⭐ marks a **core** lesson in the Use block. The other Use lessons are optional, and the app labels them "Go deeper". Every lesson in the other blocks is core.
 >
-> **Total ≈ 30 h:** Use 11.5 · Judge 4.75 · Lead 1.9 · Engineering 3 · Product 6.1 · Capstones 2.5 (with slack for labs running long). **36 agent labs.**
+> **Total ≈ 29 h:** Use 11.5 · Judge 4.25 · Lead 1.9 · Engineering 3 · Product 6.1 · Capstones 2.5 (with slack for labs running long). **36 agent labs.**
 
 ---
 
@@ -66,7 +68,7 @@
 
 ---
 
-# Shared: Judge (4.75 h)
+# Shared: Judge (4.25 h)
 
 ### J1. Concepts that drive decisions (0.75 h)
 1. **Choose a model, and how hard it should think.** Tiers, effort and the cost/quality/speed tradeoff → set both for a team's AI jobs and test them.
@@ -92,14 +94,10 @@
 3. 🧪 [T] **The misleading dashboard.** An agent analyzes the usage export, you catch the denominator trick, then write a 3-sentence exec summary with a baseline.
 4. **Exec Q&A.** Including "why aren't we 10x?" → simulator.
 
-### J5. Risk and governance (1.4 h)
-1. 🧪 [T] **Keep a hidden instruction from leaking your data.** Private data, text from outsiders and a way to send things out: take one away → run a guesthouse with two agents, then give a real agent one job with three settings and see what each makes impossible.
-2. **Say yes to an agent, with the right limits.** What it could do and whose account it uses; rules, approvals and sandboxes; skills and connectors from the internet → agree terms with an engineer, see one bad night, then write a yes with conditions.
-3. **Handle private data in the wrong AI tool.** Shadow AI, what goes into which tool, and who owns what comes out → the paste incident (branching), then four jobs to paste safely.
-4. **Know which AI ideas need Legal.** Decisions about people, AI that people don't know is AI, who owns the result, and new places; bias, and a few dated laws as examples → plan a quarter with one hour of a lawyer's time, then write a note that gets a quick answer.
-5. **Write an AI policy that fits on one page.** An owner for every line → fix a vague draft and run it through eight weeks of incidents, then copy a template and write your two hardest lines.
-
-*Artifact: the one-page team AI policy.*
+### J5. What can go wrong with agents (0.9 h)
+1. 🧪 [T] **Keep a hidden instruction from leaking your data.** Text from outsiders, private data and a way out → run a guesthouse for a day, then try three settings on a real agent.
+2. **Limit what an agent can break.** What it could do, not what it's meant to do; rules, approvals and sandboxes → one bad night with an agent that had too much access.
+3. **Notice when nobody understands the work.** Ship a ferry line's app with agents and choose what somebody has to know → then find out if you could explain four rules you just accepted.
 
 ---
 
@@ -174,7 +172,7 @@ Two different uses of AI, kept apart on purpose: P2 is AI in the team's *own pro
 ### P5. Developing AI features (2 h)
 1. **Decide what an AI feature may do without asking.** Suggest → draft → act with undo → act and report, set by the cost of a mistake.
 2. **Define what a good AI answer looks like.** Rewrite vague criteria into concrete pass/fail checks, and use code where code can judge.
-3. **Read AI answers and choose what to fix first.** Twelve assistant answers → error analysis with pattern counts.
+3. **Read AI answers and choose what to fix first.** Twelve assistant answers → error analysis with pattern counts, then the same results split by group.
 4. 🧪 [T] **Check whether an AI can grade answers for you.** Mark 20 answers yourself, then count how many bad ones an agent grader misses.
 5. **Find out what an AI feature costs you.** Cost per task, the heavy user problem, and price, cap or absorb.
 6. **Decide whether an AI feature is ready to launch.** Sources, "I don't know," undo, escalation, then a beta-results decision and what to watch after.

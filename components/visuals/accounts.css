@@ -1,4 +1,4 @@
-/* Figure for J5.3 (docs/VISUALS.md). */
+/* Figure for U2.1 (docs/VISUALS.md). */
 .hz-accounts-top { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-bottom: 0.875rem; font-weight: 700; color: var(--fg); }
 .hz-accounts svg.hz-i { width: 2.25rem; height: 2.25rem; }
 .hz-accounts b { display: block; margin: 0.25rem 0 0.5rem; font-size: 1.0625rem; }

@@ -7,7 +7,7 @@ questions:
     objective: j2.vendor
     lesson: 03-the-vendor-call
     type: single
-    scenario: "You run the website of a chain of hotels. A vendor's AI translates your pages, and it did well when you tried it on 50 of your own, including the difficult ones. It costs $2 a page this year, and you'd translate about 1,000 pages a month. Your translators cost you about $4 a page. Your legal team has approved how the vendor handles data. The contract is for one year, and the seller says that the price is \"a special rate for new customers\"."
+    scenario: "You run the website of a chain of hotels. A vendor's AI translates your pages, and it did well when you tried it on 50 of your own, including the difficult ones. It costs $2 a page this year, and you'd translate about 1,000 pages a month. Your translators cost you about $4 a page. You're happy with how the vendor handles your data. The contract is for one year, and the seller says that the price is \"a special rate for new customers\"."
     prompt: "What do you ask before you sign?"
     options:
       - text: "\"Can you take another 10% off if we sign the contract this week?\""
@@ -53,9 +53,9 @@ questions:
         why: "You may be right. But they've just told you something awkward, and this makes them less likely to do it again."
       - text: "Carry on, since the people make the notes better and the test went well"
         why: "The notes may be good. But strangers would hear your patients' visits, and nobody at your company has agreed to that."
-      - text: "Ask who those people are and what they can hear, and take it to your legal team"
+      - text: "Ask who those people are, what they can hear, and whether names can be cut out"
         correct: true
-        why: "The checking may be fine, or even a good thing. Whether strangers may hear patients' visits is for your legal or privacy team to decide."
+        why: "The checking may be fine, or even a good thing. But you need to know who hears patients' visits, and how much they hear, before you can decide whether to buy."
     explain: "People behind an AI product aren't a reason to say no. They change what you need to ask: who sees the data, and how long the work takes when they're busy."
 
   - id: j2.q.forty-percent

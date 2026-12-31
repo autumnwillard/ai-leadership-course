@@ -21,16 +21,16 @@ cards:
       - "Asks what the agent could give away if it missed one."
       - "Suggests a limit on what it can open or send, and not only a better instruction."
 
-  # 02 · Say yes to an agent, with the right limits
+  # 02 · Limit what an agent can break
   - id: j5.c.course-dates
     lesson: 02-permissions-and-sandboxing-you-should-demand
     objective: j5.access
-    prompt: "You manage an evening school. Tariq, who runs the timetable, wants an agent to move classes when a teacher is ill and to text the students. It would use Tariq's login, which can also change grades. \"It'll only ever touch the timetable,\" Tariq says. \"I've written that in its instructions.\" What do you ask, and what do you agree to?"
-    answer: "I'd ask what else that login can do, what happens if the agent moves the wrong class, and how I'd stop it if Tariq were away. Then I'd say yes, with a few limits. It gets its own login that can only change the timetable, so it can't touch grades whatever its instructions say. It writes the texts, and Tariq or I send them, because we can't take back a message that sends 30 people home. The school system keeps a list of its changes, and two of us know how to turn it off. After a month, we'll see if it can send the texts itself."
+    prompt: "You plan the timetable at an evening school. You'd like an agent to move classes when a teacher is ill, and to text the students. It would use your login, which can also change grades. You've written in its instructions that it must only touch the timetable. What could go wrong, and what would you change before you leave it alone?"
+    answer: "It could change grades, because the login allows it and an instruction doesn't stop it. It could also move the wrong class and send 30 people home. So I'd give it a login of its own that can only change the timetable. It can write the texts, but I'd read and send them, because I can't take back a text. It can move classes without asking me, since that's easy to undo as long as the school system keeps a list of its changes. And a colleague and I would both try turning it off once, in case it goes wrong on my day off."
     rubric:
-      - "Notices that an instruction doesn't stop it from changing grades, and asks for a login that does."
-      - "Keeps a person on the texts, and doesn't ask for approval on everything."
-      - "Says yes, with a way to stop it and a time to look at it again."
+      - "Notices that an instruction doesn't stop it from changing grades, and gives it a login that does."
+      - "Keeps a person on the texts, and doesn't ask for a yes to everything."
+      - "Has a way to stop it and to undo what it did."
 
   - id: j5.c.which-limit
     lesson: 02-permissions-and-sandboxing-you-should-demand
@@ -42,65 +42,23 @@ cards:
       - "Approval: depends on a person's attention, so ask how many there are."
       - "Sandbox: ask what's inside it, and what still runs outside."
 
-  # 03 · Handle private data in the wrong AI tool
-  - id: j5.c.vet-records
-    lesson: 03-data-and-shadow-ai
-    objective: j5.data
-    prompt: "You manage the front office of a group of vets. At 5 pm, a receptionist tells you they used a free AI app this morning to write 60 reminder letters. They pasted in the owners' names, addresses and unpaid bills. They ask if they should delete the chat. What do you say, and what do you do before you go home?"
-    answer: "Thank you for telling me today. Please stop using that chat, and don't delete it yet. What kind of details did you paste, which app was it, and does anybody else have a copy? I'd write that down, then call whoever handles privacy for the group this evening with what we know and what we don't. They decide whether the owners have to be told. Tomorrow I'd ask why the app was easier than our own system, and fix that."
+  # 03 · Notice when nobody understands the work
+  - id: j5.c.catering-prices
+    lesson: 03-work-nobody-understands
+    objective: j5.grasp
+    prompt: "You run a catering company with four people. In two months, agents have built you a price calculator that customers use, a page of photos, a script that sorts your receipts, and a plan for opening a second kitchen that you'll show the bank. Everything works, and none of you could say how any of it does its job. A friend says you should all go through every bit of it. What do you do instead?"
+    answer: "I'd learn two of them. The price calculator decides what customers pay, and we might not notice if it's wrong. So one of us finds out what it does with unusual orders, and tells the rest. The bank will ask me why I believe the plan, so I need to be able to defend its main reasons without opening it. I'd leave the other two alone. I can see it if the photos are wrong, and I can run the receipts again and compare the total."
     rubric:
-      - "Thanks them, and asks what went where without blaming them."
-      - "Keeps the chat until Privacy has said what to do with it."
-      - "Tells Privacy the same day, and leaves the decision about telling owners to them."
+      - "Picks the calculator, because a mistake there costs people money and could go unnoticed."
+      - "Picks the plan, because somebody will ask why."
+      - "Leaves the photos and receipts alone, because they're easy to check or do again."
 
-  - id: j5.c.three-groups
-    lesson: 03-data-and-shadow-ai
-    objective: j5.data
-    prompt: "A new colleague at your cleaning company asks which of these they can put into AI: the price list from your website, next month's staff rota with first names on it, and a letter from an employee about a health problem. The company has one approved AI tool. What do you tell them, and why?"
-    answer: "The price list can go anywhere, because it's already public. The rota is everyday work, so it can go in the approved tool, and I'd take the names out if the job doesn't need them. The letter doesn't go in anywhere unless HR says yes, because it's private and it's about somebody's health. If a file has a bit of everything in it, treat it like the most private thing in there, or take that part out."
+  - id: j5.c.new-rota
+    lesson: 03-work-nobody-understands
+    objective: j5.grasp
+    prompt: "Femi, on your team at a hospital, had an agent write the rules that decide who works which night shift. You've read them, and they look fair. All the tests pass, and Femi wants to switch it on tomorrow. How do you find out, in about fifteen minutes, whether the two of you really understand it?"
+    answer: "Looking fair as I read it only tells me that I agree. I'd put the rules away and ask Femi to tell me in two sentences how it chooses somebody, and why it's done that way. Then we'd have the agent ask us about unusual cases, such as two people calling in sick on the same night. We'd say what we think happens before it tells us, and then run that case to see. If we get one wrong, we've found something to learn or to decide before tomorrow."
     rubric:
-      - "Puts each one in the right group: anywhere, the approved tool, and ask first."
-      - "Gives a reason that would help with a fourth document."
-      - "Says to take out what the job doesn't need."
-
-  # 04 · Know which AI ideas need Legal
-  - id: j5.c.bus-company
-    lesson: 04-regulation
-    objective: j5.duty
-    prompt: "You plan the work for a city's bus app. Three AI ideas are on the list for next month. One finds spelling mistakes in the timetables. One answers passengers in the app as \"Bella, your travel friend\". One reads requests for refunds, and turns down the ones that look dishonest. Your lawyer is busy, and can look at one thing this week. What do you do with each idea, and why?"
-    answer: "The spelling one can start, because it doesn't decide anything about anybody. I'd change Bella, so that it says it's an AI in the first message and people can reach a person. I don't need the lawyer for that. The refunds go to the lawyer before anybody builds them, because the AI would be calling people dishonest and keeping their money. I'd say what it looks at, who it affects, and what a person checks. I'd also ask if it could approve the easy ones, and leave every no to a person."
-    rubric:
-      - "Starts the spelling idea without asking."
-      - "Fixes Bella by telling people clearly that it's an AI."
-      - "Takes the refunds to Legal, because they decide something about a person."
-
-  - id: j5.c.insurance-claims
-    lesson: 04-regulation
-    objective: j5.duty
-    prompt: "You're an engineering manager at an insurance company. An AI chooses which claims get a slow extra check. You compare the results, and people who aren't writing in their first language get the check twice as often. A colleague says: \"It can't be bias. We never told it what language anybody speaks.\" What do you say, and what do you do?"
-    answer: "It doesn't need to be told. It reads what people write, so short or unusual sentences could be standing in for language, and nobody had to mean it. A gap like that isn't proof, because there could be another reason. But people are waiting longer for their money, so I wouldn't leave it running while we argue. I'd go back to choosing the claims the way we did before, and tell Legal today what we compared and what we found. Then we'd look for what causes the gap, take it out, and compare the groups again before we turn it back on."
-    rubric:
-      - "Explains that something else can stand in for a detail that the AI never sees."
-      - "Treats the gap as a reason to stop and look, and not as proof."
-      - "Tells Legal what was compared, and compares again after a fix."
-
-  # 05 · Write an AI policy that fits on one page
-  - id: j5.c.no-ai-ban
-    lesson: 05-a-one-page-ai-policy
-    objective: j5.policy
-    prompt: "You've just started managing a team at a housing charity. The AI policy is one sentence: \"Staff must not use AI.\" In your first week, you notice that three people use it to draft letters to tenants, on their own phones. They ask you not to tell anyone. What do you do about the policy?"
-    answer: "I'd thank them for being honest, and ask them not to put tenants' details in until we've sorted this out. The ban hasn't stopped anybody. It has only moved the work onto their own phones, where we can't help if something goes wrong. I'd ask whoever owns the policy to replace it with a line people can follow: which tool they can use, on which account, what must never go in, and that the sender checks each letter and answers for it. It needs one named person to ask, and what to do when that person isn't there."
-    rubric:
-      - "Sees that the ban has hidden the problem, and deals with tenants' details right away."
-      - "Replaces it with what people can do, including the tool or account."
-      - "Names one person to ask, or says what to do when you aren't sure."
-
-  - id: j5.c.scholarships
-    lesson: 05-a-one-page-ai-policy
-    objective: j5.duty
-    prompt: "You help run a college's scholarship program. There are 600 applications and three readers. A colleague suggests that AI scores each essay, and that the readers only look at the top 60. \"A person still makes the final choice,\" they say. How do you answer?"
-    answer: "It would save a lot of time, but nobody would ever look at the 540 it left out, so the AI would be making most of the decisions. If it marks down people who write in a second language, for example, we wouldn't see it. This changes people's lives, so before we try it, I'd ask Legal whether we can use AI here at all, and for what. Meanwhile, we could find more readers, or make the application shorter. If Legal agrees to something, one named person should answer for the result, and somebody should read the evidence for everyone who's turned down."
-    rubric:
-      - "Points out that nobody sees the people the AI left out."
-      - "Asks Legal before it's tried on real applicants."
-      - "Has a named person decide from the evidence, or suggests a way to manage without the scores."
+      - "Explains it without looking, and doesn't count reading it again as proof."
+      - "Tries an unusual case, and guesses before seeing the answer."
+      - "Checks the answer by running it, and doesn't only take the agent's word."

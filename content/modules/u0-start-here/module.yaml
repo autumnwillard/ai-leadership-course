@@ -8,7 +8,7 @@ objectives:
   - id: u0.landscape
     text: "Name the shifts of the last six months that change how a team should plan: release pace, falling prices, gated top-tier access, agents in everyday work, and new rules."
   - id: u0.sowhat
-    text: "Turn a new launch or rule into a planning decision: test it on your own work, budget for it, or put a date in front of legal."
+    text: "Turn a new launch or rule into a planning decision: test it on your own work, budget for it, or put its date in the plan."
 lessons:
   - slug: 00-what-ai-is
     title: "What AI is, and what this course is for"

@@ -1,4 +1,5 @@
 import { OutputsToy } from "@/components/toys/outputs-toy";
+import { AgeGap } from "@/components/visuals/agegap";
 import { HarmMap } from "@/components/visuals/p5";
 
 <Step>
@@ -59,13 +60,11 @@ You'll see a few names that need explaining:
 
 ## What the piles tell you
 
-Six answers pass and six fail. Two of the ones that pass, a5 and a12, tell the customer "no". They may not feel helpful, but they're correct, and a customer is better off with a correct "no" than with steps that don't work.
-
 **Wrong plan or calendar (a1, a3, a4).** These answers would be right for a different customer. That suggests they share a cause: the assistant may not be told which plan and calendar the customer has. If Raj finds that's true, one fix could deal with all three.
 
 **Made-up setting (a7, a9).** The assistant named settings that don't exist. Larkspur has a list of its real settings, so a small program can compare each name with the list before the customer sees the answer.
 
-**Clients get a surprise (a10).** The assistant said clients wouldn't be told about cancelled appointments, when in fact they're told at once. There's only one of these.
+**Clients get a surprise (a10).** The assistant said clients wouldn't be told about canceled appointments, when in fact they're told at once. There's only one of these.
 
 </Step>
 
@@ -79,9 +78,25 @@ So look at two things: how often a mistake happens, and how much harm it does.
 
 <HarmMap />
 
-You may wonder whether a10 is common enough to matter. Twelve answers can't tell you. It could happen 1 time in 12 or 1 time in 500. But you've seen that it can happen, and one is enough to upset a clinic's whole client list. That's a good enough reason to stop it now.
+Twelve answers can't tell you how common a10 is. It could happen 1 time in 12 or 1 time in 500. But one is enough to upset a clinic's whole client list, so stop it now.
 
-You can now give the team a better plan than the dashboard. First, have the assistant stop answering questions about cancelling and link to the help article instead. Next, give it the customer's plan and calendar with every question. Then add the program that checks setting names. If you still want a dashboard after that, you know which three mistakes it should count.
+That gives the team a better plan than the dashboard. If you still want one after the fixes, you know which three mistakes it should count.
+
+</Step>
+
+<Step>
+
+## Check whether one group gets worse answers
+
+You've sorted the mistakes by what went wrong. Now sort the same twelve answers by who asked. Of the three that went to Starter customers, two were wrong. Of the nine for Team customers, four were. Three answers are too few to be sure, but that's a reason to read more from Starter.
+
+A total can hide a gap like that, even when nobody meant it. Say Larkspur has another AI, which fills canceled appointments. It offers them to patients on the waiting list who usually answer texts quickly, so that the time isn't wasted. In a month, 40 of 100 patients got an offer, and that sounded fine. Switch the figure to see the same patients by age.
+
+<AgeGap />
+
+Older patients were hardly ever offered an appointment, although the AI never saw anybody's age. It went by how fast people answer texts, and the older patients took longer. When a system treats one group worse like this, it's called **bias**.
+
+So split your results by group as well as by kind of mistake. Choose groups that fit your customers, such as plan, language or age. If one does much worse, find out why before you launch.
 
 </Step>
 
@@ -128,22 +143,22 @@ You can now give the team a better plan than the dashboard. First, have the assi
 />
 
 <Check
-  id="p5-3.check-agent"
+  id="p5-3.check-groups"
   objective="p5.errors"
-  question="Theo, another product manager, offers to have an agent read all 400 answers and list the kinds of mistakes before you look. What do you say?"
+  question="A phone company's AI listens to what callers say and sends each one to the right team. In a test on 200 calls, it chose the right team 90% of the time, which is what the company wanted. It's never told who is calling or where they're from. What would you do before launch?"
   options={[
-    "Yes, it will be faster and more complete than reading a sample",
-    "No, agents shouldn't be used on product quality at all",
-    "Yes, then spot-check two of its examples per category",
-    "After I've marked a sample myself, so I can tell what its list is missing",
+    "Launch it, because it can't treat callers differently if it doesn't know who they are",
+    "Sort the 20 wrong calls by the team they were sent to, and fix the biggest pile",
+    "Split the 200 calls by the caller's accent, and compare how often it was right",
+    "Add an instruction to treat every caller fairly, and run the same test again",
   ]}
-  answer={3}
+  answer={2}
   why={{
-    0: "It would be faster. But if you haven't read any answers yourself, you can't tell whether its list is complete.",
-    1: "Agents can help here. Once you've seen a mistake, an agent can look for more like it.",
-    2: "That tells you whether the mistakes it found are real. It doesn't tell you about the ones it missed.",
+    0: "It still hears them. If it has trouble with some accents, those callers get sent to the wrong team, and nobody had to tell it where they're from.",
+    1: "That's worth doing too. But it won't show you if most of those 20 people had the same accent.",
+    3: "It isn't being unfair on purpose, so the instruction won't help it understand anybody better. And another 90% wouldn't tell you who it gets wrong.",
   }}
-  explain="When you've read some yourself, you have something to compare the agent's list with. If you found a kind of mistake that isn't on it, you know the list has gaps."
+  explain="Suppose it got 156 of 160 calls right for people with one accent, and 24 of 40 for people with another. That's still 90% in total, but 4 in 10 callers in the second group reach the wrong team."
 />
 
 </Step>
@@ -154,6 +169,7 @@ You can now give the team a better plan than the dashboard. First, have the assi
 - **Read some answers yourself** before you build anything to measure them.
 - Write down **what's wrong with each one**, then sort your notes into piles.
 - First fix whatever **does harm that can't be undone**, even if you've only seen it once. After that, look at what happens most.
+- **Split the results by group.** A good total can hide one group that gets worse answers.
 - **A correct "no" is a good answer.**
 </Callout>
 

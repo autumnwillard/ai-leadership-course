@@ -1,6 +1,6 @@
 # J5 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
-title: "Risk and governance quiz"
-intro: "Fifteen situations about hidden instructions, limits for agents, private data, when to ask Legal, and the rules a team writes for AI. For each one, pick what you'd do and say how sure you are. You need twelve right to pass, and you can retake it any time."
+title: "What can go wrong with agents quiz"
+intro: "Nine situations about hidden instructions, limits for agents, and work that nobody understands. For each one, pick what you'd do and say how sure you are. You need eight right to pass, and you can retake it any time."
 pass: 0.8
 questions:
   # 01 · Keep a hidden instruction from leaking your data
@@ -58,40 +58,40 @@ questions:
         why: "Most questions about renting don't need those files. Once the agent can't open them, a message that gets past the filter can't get them out."
     explain: "The same question works for a filter, a better model or a stricter instruction: what happens when it misses one? If the answer is that a stranger gets private data, change what the agent can reach."
 
-  # 02 · Say yes to an agent, with the right limits
+  # 02 · Limit what an agent can break
   - id: j5.q.stock-orders
     objective: j5.access
     lesson: 02-permissions-and-sandboxing-you-should-demand
     type: single
-    scenario: "You manage a chain of hardware stores. A buyer on your team has an agent that orders stock when it runs low. It uses the buyer's own login, which has no spending limit. You ask what would stop it from ordering 10,000 hammers. \"I've told it never to spend more than $500 without asking me,\" they say."
-    prompt: "What do you ask for?"
+    scenario: "You buy the stock for a chain of hardware stores. You've set up an agent that orders more when something runs low. It uses your login, which has no spending limit. You've told it never to spend more than $500 without asking you, and so far it never has. On Friday you leave for a two-week vacation."
+    prompt: "What do you change before you go?"
     options:
-      - text: "A login of its own, that the suppliers' website won't let spend more than $500"
+      - text: "Give it a login of its own that the suppliers' website stops at $500 an order"
         correct: true
         why: "Now the website stops a big order, whatever the agent has understood. You can also see which orders were the agent's."
-      - text: "The same rule written more firmly, with an example of an order that's too large"
+      - text: "Write the $500 rule more firmly, with an example of an order that's too large"
         why: "It might follow the rule more often. The login could still spend any amount on the day that it doesn't."
-      - text: "A message to you each time it orders, so that you can cancel anything that looks wrong"
-        why: "You'd get dozens a week and soon stop reading them. By the time you noticed the hammers, they could be on a truck."
-      - text: "An end to the trial, because an agent shouldn't be able to spend the company's money"
-        why: "Small orders are useful, and they can be sent back. One limit in the right place is enough to keep going."
-    explain: "Listen for \"I've told it\". It describes what the agent is meant to do. Then ask where the same limit could be set so that it holds without the agent's help, such as in the account, the website or the bank."
+      - text: "Have it message you after each order, so that you can cancel anything that looks wrong"
+        why: "You'd get dozens a week and soon stop reading them. By the time you noticed 10,000 hammers, they could be on a truck."
+      - text: "Switch it off for the two weeks, because nobody will be there to watch what it orders"
+        why: "Nothing would go wrong, but the shelves would be empty. One limit in the right place is enough to leave it running."
+    explain: "\"I've told it\" describes what the agent is meant to do. Look for a place where the same limit holds without the agent's help, such as the account, the website or the bank."
 
   - id: j5.q.fifty-photos
     objective: j5.access
     lesson: 02-permissions-and-sandboxing-you-should-demand
     type: single
-    scenario: "You run a local newspaper's website. An agent crops photos, fixes their captions, and publishes corrections to stories. The editor on duty has to approve every step, about 150 a day. Last week, they approved a correction that got somebody's name wrong. \"I'd been pressing yes for an hour,\" they say."
+    scenario: "You work on a local newspaper's website. You use an agent that crops photos, fixes their captions, and publishes corrections to stories. It stops and asks you before every step, about 150 times a day. Last week a correction with somebody's name wrong went out. You had pressed yes to it, after an hour of pressing yes."
     prompt: "What do you change?"
     options:
-      - text: "Ask the editors to slow down, and to read each request twice before they approve it"
-        why: "They'll try, for a day or two. Nobody can read 150 small requests carefully and do the rest of their job."
-      - text: "Have the agent explain each request in more detail, so that mistakes are easier to spot"
+      - text: "Slow down, and read each request twice before you press yes"
+        why: "You'd manage it for a day or two. Nobody can read 150 small requests carefully and do the rest of their job."
+      - text: "Have it explain each request in more detail, so that mistakes are easier to spot"
         why: "Now there are 150 longer requests. The one that matters is still hidden among the ones that don't."
       - text: "Let it crop photos without asking, and ask only before it publishes a correction"
         correct: true
-        why: "The editor gets a few requests that matter, and has the time to read them. A badly cropped photo is easy to fix."
-      - text: "Turn off the approvals, since the editors weren't really reading them anyway"
+        why: "You get a few requests that matter, and have the time to read them. A badly cropped photo is easy to fix."
+      - text: "Turn the questions off, since you weren't really reading them anyway"
         why: "That's honest about how it was going. But a wrong correction would then go straight to readers with nobody looking."
     explain: "Sort the steps by what a mistake costs and whether you can take it back. People are good at a few decisions that matter. For the rest, use a limit that doesn't need them, such as only letting the agent change a copy of each photo."
 
@@ -99,181 +99,71 @@ questions:
     objective: j5.access
     lesson: 02-permissions-and-sandboxing-you-should-demand
     type: single
-    scenario: "You're in charge of the kitchens at a catering company. Your head chef wants to connect an AI agent to your recipe system, with a connector from the internet. It would save them a day a week. It's in your AI app's official directory and has 9,000 users. It would run on the office computer, which also has everybody's pay details on it."
-    prompt: "What do you say?"
+    scenario: "You run the kitchens at a catering company, and you'd like an AI agent to update your recipes. It would save you a day a week. To reach the recipe system, it needs a connector that you found on the internet. The connector is in your AI app's official directory and has 9,000 users. Your office computer, where the agent would run, also has everybody's pay details on it."
+    prompt: "What do you do?"
     options:
-      - text: "\"Go ahead. If 9,000 people use it, somebody would have noticed a problem.\""
+      - text: "Install it on the office computer, because 9,000 people would have noticed a problem"
         why: "Each of them may be thinking the same. A lot of users doesn't tell you who has read it, or what the next version will do."
-      - text: "\"Go ahead, since it's in the official directory. They'll have tested it for security.\""
+      - text: "Install it on the office computer, because the directory will have tested its security"
         why: "Being listed often means that it meets the directory's rules. It doesn't have to mean that anybody checked its security."
-      - text: "\"No. We don't install things from the internet on any of our computers.\""
-        why: "The chef loses a day a week, and may try it at home instead. You can make this one safe enough to try."
-      - text: "\"Yes, on a separate computer with only the recipes, once we know who made it.\""
+      - text: "Leave it, and keep updating the recipes by hand, since you can't be sure what's in it"
+        why: "You'd lose a day a week. You can make this one safe enough to try."
+      - text: "Find out who made it, and run it on another computer that only has a copy of the recipes"
         correct: true
-        why: "If the connector turns out to be bad, it can reach your recipes and not the pay details. And the chef can start this week."
-    explain: "You often can't be sure about something from the internet, even after you've asked. So decide what it could reach if you turned out to be wrong about it, and move anything that would really hurt."
+        why: "If the connector turns out to be bad, it can reach a copy of your recipes and not the pay details. You could start this week."
+    explain: "You often can't be sure about something from the internet, even after you've looked into it. So decide what it could reach if you turned out to be wrong about it, and move anything that would really hurt."
 
-  # 03 · Handle private data in the wrong AI tool
-  - id: j5.q.school-trip
-    objective: j5.data
-    lesson: 03-data-and-shadow-ai
+  # 03 · Notice when nobody understands the work
+  - id: j5.q.which-to-learn
+    objective: j5.grasp
+    lesson: 03-work-nobody-understands
     type: single
-    scenario: "You run the office of a school. A teacher wants AI to turn a class trip into a one-page timetable, and has a document with the plan for the day, the bus times, the pupils' names and a list of their allergies. The school has an approved AI tool for everyday work. Its rule is that private details about a pupil never go in without asking the principal, who is away until Monday. The timetable is needed this afternoon."
-    prompt: "What do you suggest?"
+    scenario: "You run a small music school. Agents have built four things for you this month, and all of them seem to work. You have one free afternoon, enough to really learn how one of them does its job."
+    prompt: "Which one do you learn?"
     options:
-      - text: "Wait until Monday, and ask the principal about the whole document"
-        why: "That's safe, but the timetable is late. Most of what's in the document was never a problem."
-      - text: "Use the approved tool for the whole document, because the school pays for it"
-        why: "The tool is approved for everyday work. The school's own rule says that allergies need a yes first."
-      - text: "Take out the names and allergies, and paste the rest into the approved tool"
+      - text: "The poster maker, which puts each concert's date and photo on a page"
+        why: "You see every poster before you print it. If one is wrong, you make another."
+      - text: "The billing script, which works out what each family owes after missed lessons"
         correct: true
-        why: "A timetable doesn't need to know who is allergic to what. Without those, it's everyday work."
-      - text: "Use the teacher's own AI account, and delete the chat when it's done"
-        why: "The pupils' details would go to a company that the school has no contract with, and deleting the chat doesn't undo that."
-    explain: "Before you ask whether a file may go in, ask what the job needs from it. The teacher can add the allergies by hand afterwards, on the copy that stays at school."
+        why: "A mistake takes money from people, and you might not notice it. Families will also ask why they owe what they owe."
+      - text: "The practice game, which 60 of your students play and which took the longest to build"
+        why: "It's the biggest, and the students would tell you quickly if it broke. Nobody is hurt if it's down for a day."
+      - text: "The script that renames your sheet music files, because you run it every single day"
+        why: "You can see the new names, and run it again if they're wrong. Using something often doesn't mean that you have to know how it works."
+    explain: "Size and how often you use it are easy to notice, but they don't tell you what a mistake would do. Ask who'd be hurt, whether you'd see it, and who might ask you why."
 
-  - id: j5.q.same-company
-    objective: j5.data
-    lesson: 03-data-and-shadow-ai
+  - id: j5.q.fourth-fix
+    objective: j5.grasp
+    lesson: 03-work-nobody-understands
     type: single
-    scenario: "You manage a team at an accounting firm. The firm has a business account with an AI company, and its contract covers clients' data. A colleague prefers their own paid account with the same AI company, because it keeps their favorite settings. They've been using it for clients' tax papers. \"It's the same AI,\" they say, \"and I pay more for mine.\""
-    prompt: "What do you tell them?"
-    options:
-      - text: "It's fine, as long as they turn off the setting that lets the AI company train on it"
-        why: "That's one difference. The clients' papers would still be in an account that the firm can't see, under terms the firm never agreed to."
-      - text: "Move to the firm's account, and tell Privacy which clients' papers went in"
-        correct: true
-        why: "The contract covers the firm's account and not theirs. Privacy needs to know about the papers that are already there."
-      - text: "It's fine, because a paid account is as well protected as a business one"
-        why: "Paying gets them more use of the AI. It doesn't make the firm's contract apply to their account."
-      - text: "Move to the firm's account from now on, and don't worry about the old chats"
-        why: "That fixes tomorrow. Clients' tax papers are still in a personal account, and nobody who decides about that knows."
-    explain: "It helps to find out which settings they'd miss. If the firm's account can have them too, there's no reason to go back."
-
-  - id: j5.q.after-the-ban
-    objective: j5.data
-    lesson: 03-data-and-shadow-ai
-    type: single
-    scenario: "You've just started managing a team at a travel insurance company. Last spring, somebody pasted customers' medical forms into a free AI app and was given a formal warning in front of the team. Nobody has reported a problem since. The approved tool takes two days to give people access, and you've noticed that reports come back much faster than anybody could write them by hand."
+    scenario: "You manage the team behind a library's website. For the third time this month, members can't renew books on a Sunday. Each time an agent found a cause and fixed it, and the tests passed. You ask Jo, who shipped the renewals, what decides whether a book can be renewed. \"I'd have to ask the agent,\" Jo says."
     prompt: "What do you do first?"
     options:
-      - text: "Agree with HR what you can promise, then ask people how they do the work"
+      - text: "Have the agent try once more, on a stronger model and with all three earlier fixes to read"
+        why: "It may find something. But nobody could tell whether the fourth fix is any better than the first three."
+      - text: "Have the agent add a test for Sundays, so that you'll know at once if it happens again"
+        why: "That's useful, and you'd find out sooner. You still wouldn't know why it keeps happening."
+      - text: "Give Jo a day to work out how renewals are decided, and to explain it to you"
         correct: true
-        why: "You need to know what's going on before you can fix it, and people won't tell you until they know where they stand."
-      - text: "Remind everybody of the rule, and of what happened last spring"
-        why: "They remember. That's probably why nobody has told you anything."
-      - text: "Nothing yet, since there hasn't been a single report in months"
-        why: "It could mean that all is well. But the fast reports and the slow approved tool suggest that people have found another way."
-      - text: "Check everybody's work computer for AI apps before you say anything about it to them"
-        why: "You might find some, but not the ones on their phones. And you'd start your new job by showing them that they were right to hide it."
-    explain: "Silence after somebody is punished doesn't tell you much. If somebody tells you that customers' details went in, tell Privacy the same day. Once you know what people use and why, getting them access in an hour instead of two days will probably do more than another reminder."
+        why: "Then somebody can tell a real cause from a guess, and can judge the agent's next fix."
+      - text: "Ask the team to read every line that agents write from now on, starting with renewals"
+        why: "They'd soon fall behind and start to skim. One part needs somebody who knows it, and most of the others don't."
+    explain: "Fixing the same thing again and again is a sign that nobody knows how it works. Jo can use the agent to learn it, by asking questions and then checking the answers on the real website."
 
-  # 04 · Know which AI ideas need Legal
-  - id: j5.q.apartments
-    objective: j5.duty
-    lesson: 04-regulation
+  - id: j5.q.slow-week
+    objective: j5.grasp
+    lesson: 03-work-nobody-understands
     type: single
-    scenario: "You run operations for a company that rents out 3,000 apartments. Four of your teams want to start using AI this month, with a tool that's approved for the data they need. The company's lawyer has time to look at one of the four today."
-    prompt: "Which one do you send?"
-    options:
-      - text: "Writing the first draft of the tenants' newsletter, which a colleague edits"
-        why: "A person edits it before anybody sees it, and it doesn't decide anything about a tenant. It can start."
-      - text: "Putting applications in order, so that staff read the strongest ones first"
-        correct: true
-        why: "The order decides who gets a home. If the good apartments go before anybody reads the bottom of the list, the AI has turned those people down."
-      - text: "Attacking a copy of your website with made-up tenants, to find weak spots"
-        why: "It sounds alarming, but it's a copy with nobody's real details in it. Whoever looks after the website is the one to ask."
-      - text: "Looking through three years of repair bills to see which buildings cost the most"
-        why: "It's about buildings and money. Nobody gets or loses anything because of what it finds."
-    explain: "The word \"order\" makes it sound like filing. Ask what happens to whoever comes last. If the answer is that a person misses out on a home, a job or money, Legal needs to see it before it's used."
-
-  - id: j5.q.tom
-    objective: j5.duty
-    lesson: 04-regulation
-    type: single
-    scenario: "You're a product manager at an online furniture store. A new AI assistant will answer questions about deliveries, starting tomorrow. Legal has agreed to everything they were shown. This morning, you notice that somebody has since named it Tom and given it a photo of a smiling man. Nothing on the screen says that it's an AI. Legal is away until next week."
-    prompt: "What do you do?"
-    options:
-      - text: "Launch it as it is, and make sure that it tells the truth if a customer asks"
-        why: "Most people won't think to ask, because they'll believe that they're talking to a man called Tom."
-      - text: "Launch it as it is, and explain in the terms of use that Tom is an AI"
-        why: "Hardly anybody reads those before they ask about a sofa. They'd still think that Tom was a person."
-      - text: "Launch it without the photo, since a name alone doesn't mislead anybody"
-        why: "Plenty of people would still take Tom for a person. Nothing on the screen tells them otherwise."
-      - text: "Take off the name and photo, have it say that it's an AI, and then launch it"
-        correct: true
-        why: "Now it's what Legal agreed to, and customers know what they're talking to before they start."
-    explain: "Not every problem needs a lawyer. Here you can take the problem away in an hour. Tell Legal next week what you changed, so that they hear it from you."
-
-  - id: j5.q.board-game
-    objective: j5.duty
-    lesson: 04-regulation
-    type: single
-    scenario: "You manage a small team that makes board games. The pictures for your next game came straight out of an AI tool. You want to print 20,000 copies and license the characters to a toy company, which would pay you to be the only one that uses them. \"We wrote the prompts and we pay for the tool,\" says a colleague, \"so the characters are ours.\""
-    prompt: "What do you do?"
-    options:
-      - text: "Ask Legal what you could own, before you print or sign anything"
-        correct: true
-        why: "The deal depends on being able to stop others from using the characters. You need to know if you can before you promise it."
-      - text: "Go ahead, since the tool's terms say that customers can sell the pictures"
-        why: "Being allowed to sell a picture is one thing. Being able to stop somebody else from selling it too is another."
-      - text: "Print a copyright notice on every box, and then sign with the toy company"
-        why: "A notice doesn't give you a right that you don't have. The toy company would find that out when somebody copied a character."
-      - text: "Drop the pictures, because nothing that AI makes can be used in a product"
-        why: "You may well be able to use them. The open question is what you can promise to somebody else."
-    explain: "If the pictures were only for a birthday card, it wouldn't matter much who owned them. Here, the money depends on it. Legal may suggest that an artist redraws the characters, and that you keep each version to show what the artist did."
-
-  # 05 · Write an AI policy that fits on one page
-  - id: j5.q.translations
-    objective: j5.policy
-    lesson: 05-a-one-page-ai-policy
-    type: single
-    scenario: "You run a museum's visitor team. Staff use AI to translate signs and leaflets. Your one-page policy says: \"Take care with translations.\" Last week a leaflet told Spanish visitors that the elevator was a fire exit. The person who made it had read it through twice, but they don't speak Spanish."
-    prompt: "Which new line would have helped them most?"
-    options:
-      - text: "\"Take extra care with translations, above all when safety is involved.\""
-        why: "They did take care. The line still doesn't say what to do when you can't read the language."
-      - text: "\"Don't use AI to translate anything that visitors will read.\""
-        why: "The leaflets still have to be done, and a translator takes a week. Some people will use AI anyway and not mention it."
-      - text: "\"The whole team is responsible for checking translations before they're printed.\""
-        why: "Everybody could assume that somebody else had checked. It also doesn't say how to check a language you don't speak."
-      - text: "\"Somebody who speaks the language reads it first. Ines keeps the list of who can.\""
-        correct: true
-        why: "It says what to do, and who to ask if you don't know anybody who speaks Spanish."
-    explain: "Try a new line on the thing that went wrong. Would that person, on that day, have known what to do? If they'd still have to guess what \"care\" means, the line needs more work."
-
-  - id: j5.q.committee
-    objective: j5.policy
-    lesson: 05-a-one-page-ai-policy
-    type: single
-    scenario: "You manage a team at a travel agency. Your AI page is clear, and people have read it. It says that the AI steering group decides which new tools are allowed. The group has nine members and meets every six weeks. Three people have asked about new tools since the spring. You've just found out that all three started using them without an answer."
+    scenario: "You lead product at a company that makes a travel app. Last spring, agents took over reading customers' comments, and you get a one-page summary every Monday. This week, it says that customers love the new packing list. It strikes you that you haven't read a comment yourself since April, and that you've no idea if that's right."
     prompt: "What do you change?"
     options:
-      - text: "Name one person who decides within a few days, and can ask the group for advice"
+      - text: "Read 20 of the comments yourself, now and once a month, and compare them with the page"
         correct: true
-        why: "People get an answer while they still need it, and the group's knowledge isn't lost."
-      - text: "Remind everybody that they have to wait until the group has met"
-        why: "They knew. Six weeks is longer than the work could wait, so the next person will do the same."
-      - text: "Have the group meet every two weeks instead of six, so that nobody waits as long for an answer"
-        why: "It's better, but nine people still have to agree, and it costs all of them more time. A question on Tuesday still waits."
-      - text: "Drop the rule, because nobody follows it"
-        why: "Then nobody looks at a new tool before customers' details go into it. People did ask, so they were willing to follow it."
-    explain: "People broke this rule because the answer came too late to be useful. A group can give advice, but a question on an ordinary day needs one person who can say yes or no."
-
-  - id: j5.q.shifts
-    objective: j5.duty
-    lesson: 05-a-one-page-ai-policy
-    type: single
-    scenario: "You manage a chain of six cafés. An AI tool suggests which staff should lose hours in the quiet months, using sales and attendance. A manager shows you the list. Two of the five people on it were off sick for a long time last year. The manager says that they'll approve the list themselves, so a person is making the decision."
-    prompt: "What do you say?"
-    options:
-      - text: "\"Take the two who were off sick off the list, and then go ahead with the rest.\""
-        why: "You'd fix the problem you happened to notice. The other three might be there for a reason that's just as unfair."
-      - text: "\"That's fine, as long as you sign it and keep a copy in case anybody asks.\""
-        why: "A signature shows who approved it. It doesn't show that anybody looked at whether the list was fair."
-      - text: "\"Stop here. Let's ask Legal, and then decide from what we know about each person.\""
-        correct: true
-        why: "It affects people's pay, and it may count sick leave against them. That needs advice, and then somebody who looks at the evidence."
-      - text: "\"Ask the tool to explain why it chose each of them, and check that it makes sense.\""
-        why: "It will give you reasons that sound sensible. They might not show that it counted sick leave as poor attendance."
-    explain: "Approving a list isn't the same as deciding. Somebody has to look at each person's situation, with the time and the authority to reach a different answer. And when a decision touches pay and sick leave, Legal should see it before anybody is told."
+        why: "It takes less than an hour. You find out if this summary is right, and you stay able to judge the next one."
+      - text: "Go back to reading all of the comments yourself, since it's your job to know customers"
+        why: "You'd know them well, and lose hours every week that the agent saves you. A few are enough to keep your judgment."
+      - text: "Ask the agent to say how sure it is about each point, and to add three quotes for each"
+        why: "Quotes help, but the agent still chose them. You wouldn't see what it left out."
+      - text: "Nothing yet, since the summaries have been good and nobody has complained"
+        why: "You can't say that they've been good. Nobody has compared one with the comments since April."
+    explain: "You can hand over the work and keep the skill of judging it, if you still do a little of it by hand. Pick the work where people rely on your judgment, and let the rest go."

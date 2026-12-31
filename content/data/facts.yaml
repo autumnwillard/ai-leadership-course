@@ -863,26 +863,6 @@
   eventDate: "2027-01-01"
   tags: [j5]
 
-- id: eu-high-risk-employment
-  claim: 'The EU AI Act lists AI made to filter job applications, evaluate candidates, or monitor and evaluate how people perform at work among its high-risk uses.'
-  source: https://artificialintelligenceact.eu/annex/3/
-  sourceTitle: 'EU AI Act Annex III (AI Act Explorer)'
-  date: "2026-07-27"
-  checked: "2026-12-30"
-  confidence: primary
-  notes: 'Point 4, employment. The dates are in eu-high-risk-delay. Article 6 has exceptions, so Legal has to say whether a tool counts. Read again on 2026-12-30 in the official text of Regulation (EU) 2024/1689, from the EU Publications Office.'
-  tags: [j5]
-
-- id: eu-provider-and-deployer
-  claim: 'The EU AI Act calls a company a provider if it develops an AI system, or has one developed, and puts it on the market or into service under its own name. A deployer is a company that uses one.'
-  source: https://artificialintelligenceact.eu/article/3/
-  sourceTitle: 'EU AI Act Article 3, definitions (AI Act Explorer)'
-  date: "2026-07-27"
-  checked: "2026-12-30"
-  confidence: primary
-  notes: 'Points 3 and 4, read in the official text of Regulation (EU) 2024/1689 from the EU Publications Office. The 2026 changes did not touch them. One company can be both.'
-  tags: [j5]
-
 # ---------------------------------------------------------------------------
 # Product management and AI (P1-P5), added 2026-12-24
 # ---------------------------------------------------------------------------
@@ -1814,18 +1794,6 @@
     - p5
     - j1
 
-- id: eu-article-50-transparency
-  claim: Article 50 of the EU's AI Act says people must be told when they're dealing with an AI, unless it's obvious, and that AI-made audio, images, video and text must be marked in a way software can detect.
-  source: https://artificialintelligenceact.eu/article/50/
-  sourceTitle: "Article 50: Transparency Obligations for Providers and Deployers of Certain AI Systems"
-  checked: "2026-12-30"
-  confidence: primary
-  notes: '"informed that they are interacting with an AI system"; "marked in a machine-readable format and detectable as artificially generated". In force from 2 August 2026, with exceptions. See eu-ai-content-marking-deadline for the later date for older products. An unofficial site that reproduces the official text. Read again on 2026-12-30 in the official text of Regulation (EU) 2024/1689, from the EU Publications Office.'
-  tags:
-    - p5
-    - j5
-  date: "2026-12-27"
-
 - id: anthropic-user-feedback-sparse
   claim: Anthropic describes user feedback, such as a thumbs down or a bug report, as sparse and self-selected, and says users rarely explain why something failed.
   source: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
@@ -2422,7 +2390,7 @@
   tags: [e3]
 
 # ---------------------------------------------------------------------------
-# J5.3 private data in the wrong AI tool
+# What AI companies do with what you paste (U2.1)
 # ---------------------------------------------------------------------------
 
 - id: openai-personal-and-business-training
@@ -2433,7 +2401,7 @@
   checked: "2026-12-30"
   confidence: primary
   notes: 'Product terms, so recheck before relying on them. The page is undated. It lists an exception for some API customers, whose content may be used to train safety classifiers. Rating an answer on a personal plan can share that conversation even after opting out.'
-  tags: [j5]
+  tags: [u2]
 
 - id: openai-training-off-keeps-chats
   claim: 'In ChatGPT, turning off the setting that lets OpenAI train on your chats doesn''t delete or hide the chats you''ve saved.'
@@ -2443,57 +2411,7 @@
   checked: "2026-12-30"
   confidence: primary
   notes: '"Turning off Improve the model for everyone does not delete or hide saved chats." Product terms, so recheck before relying on them. The page is undated.'
-  tags: [j5]
-
-- id: openai-deleted-chats
-  claim: 'A deleted ChatGPT chat leaves the account at once and can''t be restored. OpenAI schedules it for removal from its systems within 30 days, unless it has to keep it longer for security or legal reasons.'
-  source: https://help.openai.com/en/articles/8809935-how-to-delete-and-archive-chats-in-chatgpt
-  sourceTitle: 'OpenAI Help Center, "How to delete and archive chats in ChatGPT"'
-  date: "2026-12-30"
-  checked: "2026-12-30"
-  confidence: primary
-  notes: '"You cannot restore a deleted chat in ChatGPT or through OpenAI Support." Chats already separated from the account and de-identified are another exception. Product terms, so recheck before relying on them.'
-  tags: [j5]
-
-- id: anthropic-personal-training
-  claim: 'Anthropic uses chats from personal Claude accounts to improve its models if the person allows it, or if a chat is flagged for safety review.'
-  source: https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training
-  sourceTitle: 'Anthropic Privacy Center, "Is my data used for model training?" (consumer)'
-  date: "2026-03-16"
-  checked: "2026-12-30"
-  confidence: primary
-  notes: 'Product terms, so recheck before relying on them. Covers Free, Pro and Max. Chats sent as feedback are also stored.'
-  tags: [j5]
-
-- id: anthropic-business-training
-  claim: 'By default, Anthropic doesn''t train its models on what goes into or comes out of its business products, such as Claude for Work and the API.'
-  source: https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training
-  sourceTitle: 'Anthropic Privacy Center, "Is my data used for model training?" (commercial)'
-  date: "2026-08-18"
-  checked: "2026-12-30"
-  confidence: primary
-  notes: 'Product terms, so recheck before relying on them. The exceptions are feedback or bug reports that somebody sends, and data an organization chooses to share.'
-  tags: [j5]
-
-- id: eu-breach-72-hours
-  claim: 'Under EU data protection law, a company responsible for personal data has to tell the regulator about a breach within 72 hours of becoming aware of it, unless it''s unlikely to put people at risk. A company that handles the data for somebody else has to tell them without undue delay.'
-  source: https://www.edpb.europa.eu/sme-data-protection-guide/data-breaches_en
-  sourceTitle: 'European Data Protection Board, guide for small businesses, "Data breaches"'
-  date: "2026-12-30"
-  checked: "2026-12-30"
-  confidence: primary
-  notes: 'GDPR Article 33. The 72 hours are for the company responsible for the data, not the one handling it for them (Article 33(2)). The page is undated. Whether a paste into an AI tool counts as a breach is for Privacy or Legal to decide.'
-  tags: [j5]
-
-- id: us-copyright-needs-a-person
-  claim: 'The US Copyright Office concluded that AI output can be protected by copyright only where a person has determined enough of the expression in it, and that providing prompts isn''t enough by itself.'
-  source: https://www.copyright.gov/newsnet/2025/1060.html
-  sourceTitle: 'US Copyright Office, NewsNet 1060, on Part 2 of its AI report'
-  date: "2025-01-29"
-  checked: "2026-12-30"
-  confidence: primary
-  notes: '"only where a human author has determined sufficient expressive elements ... but not the mere provision of prompts." US only. The same notice says that using AI to assist "does not bar copyrightability".'
-  tags: [j5]
+  tags: [u2]
 
 - id: anthropic-eval-everything-passes
   claim: 'Anthropic says that a test an AI passes completely can still show you if something gets worse, but gives no signal about improvement.'
@@ -2555,12 +2473,42 @@
   notes: '"With any approach, a session that can reach the network can leak data Claude can read." Living documentation, no date shown.'
   tags: [j5]
 
-- id: managed-mcp-approved-list
-  claim: 'An organization can publish a list of approved MCP servers for Claude Code. People add the ones they want, and anything else is blocked.'
-  source: https://code.claude.com/docs/en/managed-mcp
-  sourceTitle: 'Claude Code docs, "Managed MCP configuration"'
-  date: "2026-12-30"
+- id: railway-agent-deleted-database
+  claim: 'In April 2026, an AI agent deleted a customer''s production database at Railway, a hosting company. Nobody had told it to. It found an access token on the user''s machine that could reach everything in the account, and used it. Railway recovered the data, and changed its API so that every delete can be undone for 48 hours.'
+  source: https://blog.railway.com/p/your-ai-wants-to-nuke-your-database
+  sourceTitle: 'Railway, "Your AI wants to nuke your database. Guardrails fix that."'
+  date: "2026-04-29"
   checked: "2026-12-30"
   confidence: primary
-  notes: 'The "Approved catalog" pattern: allowedMcpServers with allowManagedMcpServersOnly. In the desktop app, the allowlist doesn''t filter claude.ai connectors.'
+  notes: '"The agent found a Railway API token stored locally on the user''s machine and used it to call volumeDelete on a production volume." "The agent in that situation wasn''t told to delete a database. It decided that deletion was a reasonable step toward fixing something unrelated." "the token was provisioned with account scoped access, the maximum access possible"; "all deletes now soft delete for 48 hours". This is the hosting company''s account. The customer told the story on X.'
+  tags: [j5]
+
+- id: willison-cognitive-debt-often-fine
+  claim: 'Simon Willison says that losing track of how an agent''s code works doesn''t matter for a lot of things, such as code that fetches data and outputs it. It does matter when the core of an application becomes something you can''t reason about, because that slows down later work.'
+  source: https://simonwillison.net/guides/agentic-engineering-patterns/interactive-explanations/
+  sourceTitle: 'Simon Willison, "Interactive explanations", in Agentic Engineering Patterns'
+  date: "2026-02-28"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"When we lose track of how code written by our agents works we take on cognitive debt. For a lot of things this doesn''t matter". Independent open source developer; his blog has paid sponsors. An opinion from his own work.'
+  tags: [j5]
+
+- id: storey-cognitive-debt-student-team
+  claim: 'Margaret-Anne Storey, a professor at the University of Victoria, describes a student team that, by week 7 or 8 of a course, could no longer make simple changes to its software, because nobody could explain why it was designed the way it was.'
+  source: https://margaretstorey.com/blog/2026/02/09/cognitive-debt/
+  sourceTitle: 'Margaret-Anne Storey, "How Generative and Agentic AI Shift Concern from Technical Debt to Cognitive Debt"'
+  date: "2026-02-09"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"They could no longer make even simple changes without breaking something unexpected." "no one on the team could explain why certain design decisions had been made or how different parts of the system were supposed to work together." An anecdote about one team. The post doesn''t say how much of the code AI wrote. She didn''t coin the term cognitive debt.'
+  tags: [j5]
+
+- id: anthropic-coding-skill-formation
+  claim: 'In a randomized trial with 52 mostly junior software engineers learning a new Python library, those with an AI assistant averaged 50% on a quiz minutes later, and those without averaged 67%. The AI group wasn''t significantly faster. People who asked the assistant conceptual questions tended to score higher.'
+  source: https://www.anthropic.com/research/AI-assistance-coding-skills
+  sourceTitle: 'Anthropic, "How AI assistance impacts the formation of coding skills"'
+  date: "2026-01-29"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Shen and Tamkin, arXiv 2601.20245. Anthropic sells Claude. Small sample, one library, quiz right after the task. "Our qualitative analysis does not draw a causal link between interaction patterns and learning outcomes". The assistant sat in a sidebar and wasn''t an agent; the authors expect a stronger effect with agents, but didn''t test it.'
   tags: [j5]

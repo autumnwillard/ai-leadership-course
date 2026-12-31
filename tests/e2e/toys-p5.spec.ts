@@ -74,5 +74,17 @@ for (const width of [1280, 390]) {
       await t.getByRole("button", { name: "Start over" }).press("Enter");
       await expect(t.getByRole("heading", { name: "Answer 1 of 12" })).toBeVisible();
     });
+
+    test("one number for everybody, then the same patients by age", async ({ page }) => {
+      await page.goto(`${M}/03-read-the-outputs`);
+      await page.waitForLoadState("networkidle"); // hydrated, so the first key press counts
+      const f = page.getByRole("figure", { name: /can hide a gap/ });
+      await expect(f.getByRole("status")).toContainText("40 of 100");
+      await f.getByRole("radio", { name: "Everybody together" }).focus();
+      await page.keyboard.press("ArrowRight");
+      await expect(f.getByRole("status")).toContainText("6 of 40 were offered a slot, or 15%");
+      if (SHOTS) await f.screenshot({ path: `${SHOTS}/agegap-${width}.png`, style: ".lsn-bar,.topbar,nextjs-portal{display:none!important}" });
+      await finish(page);
+    });
   });
 }

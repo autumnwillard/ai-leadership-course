@@ -40,6 +40,10 @@ lessons:
         for: "How often an AI summary of interviews got quotes wrong"
       - fact: anthropic-reduce-hallucinations
         for: "Asking for word-for-word quotes and checking each one"
+      - fact: openai-personal-and-business-training
+        for: "What OpenAI may do with personal and business accounts"
+      - fact: openai-training-off-keeps-chats
+        for: "Turning training off doesn't delete your chats"
     objectives: [u2.research]
     lab:
       id: u2-1

@@ -8,7 +8,7 @@ In this lesson you'll write a short plan in April 2026, then watch what really h
 
 You're a product manager, so you decide what your team builds. Your company makes an app that small shops use to run their online orders, and some of those shops are in the EU. You want to add an AI assistant that answers shoppers' emails, like "Where's my order?"
 
-The engineers are busy with another project and can't start until January. But they need your plan now, so it has to still be right eight months later. If part of it goes out of date and nobody notices, the team could spend January building on a model they can't get, or launch something that legal then stops.
+The engineers are busy with another project and can't start until January. But they need your plan now, so it has to still be right eight months later. If part of it goes out of date and nobody notices, the team could spend January building on a model they can't get, or launch replies that break a new rule.
 
 The plan has five lines about AI. Pick what each one should say. Some choices take days of your team's time to get ready, and they can only spare 12.
 
@@ -20,7 +20,7 @@ The plan has five lines about AI. Pick what each one should say. Some choices ta
 
 ## What to tell your boss
 
-It's now late December, and your boss asks whether the plan still holds. The lines that broke were mostly bets on one lab, one price or one answer from legal staying the same. The ones that held expected things to change, and said what you'd do about it. So you can tell your boss that the assistant goes ahead in January, and what you'll do when something changes again.
+It's now late December, and your boss asks whether the plan still holds. The lines that broke were mostly bets on one lab, one price or one set of rules staying the same. The ones that held expected things to change, and said what you'd do about it. So you can tell your boss that the assistant goes ahead in January, and what you'll do when something changes again.
 
 Here's what's behind each line, for when you write a plan of your own:
 
@@ -28,7 +28,7 @@ Here's what's behind each line, for when you write a plan of your own:
 - **Budget:** you pay by the <Term id="tokens">token</Term>, a small chunk of text. So if emails get longer or more of them come in, your bill can go up even when the price goes down.
 - **Access:** paying isn't always enough. Anthropic offers the less restricted version of its top model [only to organizations that have been verified](https://platform.claude.com/docs/en/models/fable-5-2/overview), and in September OpenAI [cancelled a model after safety testing](https://aljazeera.com/economy/2026/9/29/openai-scraps-release-of-latest-ai-model-over-safety-concerns).
 - **Review:** if agents help your engineers write more changes, somebody has to check more changes. Agree who will do that.
-- **Rules:** ask legal whether the EU rule about marking AI-made content applies to your replies. Also decide what the assistant can do by itself. It might look up an order, but need a person's approval to give a refund.
+- **Rules:** look up what the EU rule about marking AI-made content asks for, and look again just before you build, because the law changed this year. Also decide what the assistant can do by itself. It might look up an order, but need a person's approval to give a refund.
 
 </Step>
 
@@ -110,13 +110,13 @@ Most links go to the company, regulator or study itself. The ones marked **Press
     "Budget: prices we looked up this week, and a limit on what we can spend each month",
     "Model: Vendor X's top model, which we'll sign up for in launch week",
     "Review: two engineers set aside a morning a week to check what the agents write",
-    "Rules: legal reads the plan this month, before we start building",
+    "Rules: we read the current ones this month, and again before we build",
   ]}
   answer={1}
   why={{
     0: "This one is fine. They've used today's prices, and the limit protects them if the feature gets used more than they expect.",
     2: "This one is fine. If agents write more changes, somebody has to check them, and this team has set aside the time.",
-    3: "This one is fine. If legal finds a problem now, they can still change the plan.",
+    3: "This one is fine. If a rule has changed by the second look, they can still change the plan.",
   }}
   explain="They may not be able to get that model when they need it. This year one top model was suspended soon after launch, and another was cancelled before customers could use it. They can fix the line by signing up now, and by naming a second model that also passes their own test."
 />
@@ -151,7 +151,7 @@ Most links go to the company, regulator or study itself. The ones marked **Press
     1: "That's when the high-risk rules start for uses like hiring, education and credit. The rule about marking content comes earlier.",
     3: "The EU did delay its rules for high-risk uses, but the marking rule for products like this one started on December 2, 2026.",
   }}
-  explain="Products that were on the EU market before August 2, 2026 got until December 2, 2026. This one has been available since the spring, so that's its date. If nobody has checked it yet, talk to legal now, because this lesson isn't legal advice. Module J5, later in the course, covers the other dates."
+  explain="Products that were on the EU market before August 2, 2026 got until December 2, 2026. This one has been available since the spring, so that's its date. If nobody has checked whether the text and pictures are marked, do that first. The list above has the dates for the other rules."
 />
 
 </Step>
@@ -163,7 +163,7 @@ Most links go to the company, regulator or study itself. The ones marked **Press
 - **Test models on your own work** before you choose one or switch.
 - **Check prices every month.** They go down, and temporary offers run out.
 - **Plan time for checking** what agents produce.
-- **Talk to legal, and decide what the AI is allowed to do,** before you build.
+- **Look up the rules when you plan and again before you build,** and decide what the AI is allowed to do.
 </Callout>
 
 **Try it this week:** find a plan your team wrote earlier this year and look for the same five lines: model, budget, access, review, and rules and safety. Mark any that are out of date or missing, and pick one to fix first.

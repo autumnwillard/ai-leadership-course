@@ -156,7 +156,7 @@ test.describe("glossary page", () => {
     await page.goto("/glossary");
     await page.getByRole("button", { name: "By category" }).click();
     await expect(page.getByRole("button", { name: "By category" })).toHaveAttribute("aria-pressed", "true");
-    await expect(page.getByRole("heading", { level: 2, name: "Risk and governance" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "Risk and limits" })).toBeVisible();
 
     const entry = page.locator("article#prompt-injection");
     await entry.getByRole("link", { name: "Lethal trifecta" }).click();
