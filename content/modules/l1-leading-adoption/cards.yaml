@@ -42,10 +42,6 @@ cards:
       - "Shortens the setup, instead of adding a louder line about frames."
       - "Checks the shorter version on real or known reports before every museum gets it."
 
-      - "Goes back to the useful habit before the meeting ends."
-      - "Turns it into one written thing in a place the guides will use, with an owner."
-      - "Has a way to keep the next meeting off the subject of tools."
-
   # 04 · Decide when agents should run other agents
   - id: l1.c.all-agree
     lesson: 04-agents-that-run-agents
