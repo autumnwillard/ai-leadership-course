@@ -2652,3 +2652,23 @@
   confidence: primary
   notes: '"many harnessed loops running at once, fed by a queue of work and drained through a review gate into production". "you can only hand a loop as much autonomy as you can cheaply and reliably verify, and not one inch more". The biography at addyosmani.com/bio says that, as of 2026, Osmani works at Anthropic on Claude Code, which Anthropic sells.'
   tags: [l1]
+
+- id: metr-2026-left-out
+  claim: 'In METR''s second experiment on AI and developer speed, 30% to 50% of the developers said they had left out some tasks because they didn''t want to do them without AI. METR said the results were unreliable and that it was changing the design.'
+  source: https://metr.org/blog/2026-02-24-uplift-update/
+  sourceTitle: 'METR, "We are Changing our Developer Productivity Experiment Design"'
+  date: "2026-02-24"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"30% to 50% of developers told us that they were choosing not to submit some tasks because they did not want to do them without AI." A developer: "I avoid issues like AI can finish things in just 2 hours, but I have to spend 20 hours." Developers proposed the tasks, and each was then randomly assigned to AI allowed or disallowed. Pay was $50 an hour, down from $150, which METR says also contributed. METR calls itself a nonprofit.'
+  tags: [e1]
+
+- id: microsoft-two-agents-compared
+  claim: 'In a Microsoft study of early 2026, engineers had 24.9% more code changes accepted in weeks when they used GitHub Copilot CLI than in their own weeks without a tool, and 11.4% more in weeks when they used Claude Code.'
+  source: https://arxiv.org/html/2607.01418
+  sourceTitle: '"Adoption and Impact of Command-Line AI Coding Agents" (Microsoft)'
+  date: "2026-07-01"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Section 5.2.2: any use, +24.9% [+23.0%, +26.8%] and +11.4% [+9.4%, +13.6%]. Engineers who used both were excluded. An observational comparison, without random assignment. "heavier-use weeks may carry a lighter task mix". "Merged PRs are an imperfect proxy for throughput and reward small, frequent PRs". "Microsoft sells AI tools, encourages their use, and owns GitHub, the maker of Copilot CLI." The survey "does not explain why" one came out ahead.'
+  tags: [e1]

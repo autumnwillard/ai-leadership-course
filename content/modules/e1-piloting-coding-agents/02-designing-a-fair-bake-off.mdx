@@ -1,0 +1,186 @@
+import { ApartToy } from "@/components/toys/apart-toy";
+import { TrialToy } from "@/components/toys/trial-toy";
+
+<Step>
+
+## Design a test you can believe
+
+In this lesson you'll plan a three-week test of two coding agents, and find out how easily a test like that picks the wrong one. Then you'll take somebody else's result apart, and plan a test for another team.
+
+You manage eight engineers at a made-up company whose software sells ski passes and opens the gates at the lifts. You can pay for one coding <Term id="agent">agent</Term> for the whole team, and it's down to two, called Heron and Magpie. Whichever you choose, your engineers will work with it every day for a year. If you choose the worse one, they'll spend that year repairing its work.
+
+Robin, your strongest engineer, already uses Magpie at home and loves it. Robin offers to run the test. Everybody picks the agent they like, tries it on some small fixes for three weeks, and counts how many they finish. It costs you almost nothing, so run it first and see what it tells you.
+
+<TrialToy />
+
+</Step>
+
+<Step>
+
+## What made the wrong agent win
+
+Magpie won Robin's test by a lot, in every one of the ten tries. So a big lead doesn't tell you that a test was fair, and neither does getting the same answer again. Four things pushed the result the same way each time:
+
+- **The jobs were all small.** Magpie really is better at small fixes. But most of your team's work is bigger changes, where it's much worse.
+- **Robin used Magpie.** A strong engineer gets good work out of either agent.
+- **Magpie had been set up already.** Robin's copy knew how your code works. Give each agent the same day of setup, with the same notes about your code.
+- **You counted too early.** Many of Magpie's jobs looked finished and came back a few days later. Count what still works after a week, and count a repair against the agent that did the job.
+
+If you give each agent to half the team, nothing pushes the result one way, but the answer still changes from one try to the next. That's luck. You can reduce it by having everybody swap halfway, so that each person's habits count for both agents. Or you can give both agents the same jobs, which is surer and takes far more of your team's time.
+
+The card also said that Magpie is better at small fixes. So look at each kind of work as well as the total, and ask if it would be worth paying for both.
+
+</Step>
+
+<Step>
+
+## Put in the work your team really does
+
+Your test should have the same kinds of work in it as an ordinary three weeks, but an agent shouldn't do all of it alone. Before you start, decide how each kind of job gets done, and do it the same way with both agents.
+
+<DecisionFlow
+  title="How much of a job to give the agent"
+  steps={[
+    {
+      ask: "Would a mistake do harm before anybody noticed it?",
+      hint: "Gates that don't open, cards that are charged twice",
+      yes: { title: "Keep it by hand for now", text: "Leave it out of the test.", icon: "lock" },
+    },
+    {
+      ask: "Will somebody have to make decisions along the way?",
+      hint: "A new kind of pass, a bug that nobody can explain",
+      yes: { title: "Do it together", text: "An engineer works with the agent and steers it. This is called pairing.", icon: "people" },
+    },
+    {
+      ask: "Does the same small job come back all the time?",
+      hint: "Updating prices each Monday, from a list",
+      yes: { title: "Let it start by itself", text: "A script checks each result, and somebody looks at a few. This is called automating.", icon: "loop" },
+    },
+  ]}
+  otherwise={{ title: "Let the agent do it alone", text: "An engineer describes the job and reads the result. This is called delegating.", icon: "agent", tone: "teal" }}
+/>
+
+Then take the jobs in the order they arrive, and settle which agent gets each one before anybody has read it closely. Otherwise people will choose, often without noticing.
+
+That happened to METR, a nonprofit research group that tests AI. It paid developers to do some of their tasks with AI and some without, decided at random. But the developers chose which tasks to put in, and [30% to 50% of them said that they had left some out](https://metr.org/blog/2026-02-24-uplift-update/) because they didn't want to do those without AI. One explained: "I avoid issues like AI can finish things in just 2 hours, but I have to spend 20 hours." METR decided that its results couldn't show how much AI really helped, and that it had to change the experiment.
+
+So be careful if you compare an agent with what your team does today. The jobs where it would have helped most may be the ones that people keep out of the test.
+
+<Check
+  id="e1-1.check-mode"
+  objective="e1.mode"
+  question="You manage the engineers at a company that makes an app for parking garages. You're testing two agents. A garage in Lyon says that its sign sometimes shows free spaces when it's full. Nobody knows why, and it can't be made to happen on purpose. How should this job be done in the test?"
+  options={[
+    "Give it to an agent alone, because a wrong number on a sign can't hurt anybody",
+    "Leave it out, because a bug that nobody can explain won't tell you which agent is better",
+    "Have an engineer work on it with whichever agent is next, and decide together what to look at",
+    "Have the agent look into it by itself every night, until the sign has been right for a week",
+  ]}
+  answer={2}
+  why={{
+    0: "Little can go wrong, but nobody can say yet what a fix would look like. The agent would probably guess, and nobody could tell if it was right.",
+    1: "Bugs like this are part of your normal work. If you leave out everything that's hard, you'll choose the agent that's best at easy jobs.",
+    3: "This suits a job that's the same each time and easy to check. Here, somebody has to choose what to try next.",
+  }}
+  explain="Somebody has to make decisions along the way, such as which garage to ask and what to record. An engineer can do that while the agent searches the records and tries things out. The job goes to whichever agent is next in line, and not to the one you think would be good at it."
+/>
+
+</Step>
+
+<Step>
+
+## Take a winning result apart
+
+Sometimes the test is over before you hear about it. A friend manages six engineers at another company, and three of them used each agent. These were two other agents, Kite and Wren. Kite won: 80% of its jobs held, which means that they still worked a week later, against 60% for Wren. Kite costs twice as much. Your friend is about to sign, and asks what you think.
+
+<ApartToy />
+
+You can do this with any result. Ask who did the most for the winner, and which jobs were the easiest. Take each of those out, and see if there's still a winner.
+
+It also helps with results from much bigger companies. Microsoft compared two agents that its engineers used in early 2026. In weeks when they used Copilot CLI, [they got 24.9% more code changes accepted](https://arxiv.org/html/2607.01418) than in their own weeks without it. With Claude Code, it was 11.4%. That looks like a clear winner. But the study left out everybody who used both, and the authors say that people may have used an agent more in weeks when their work was lighter. They also point out that Microsoft owns the maker of Copilot CLI. The result could still be right, but it can't replace a test with your own work.
+
+</Step>
+
+<Step>
+
+## When you can't see a difference
+
+Even after a fair test, the honest answer may be "we can't see a difference". That's still useful, because it means that you can choose on something else: the price, which one your engineers would rather use, or how easily you could change your mind next year.
+
+Say it carefully, though. "We can't see a difference" doesn't mean that there isn't one. A test with 30 jobs for each agent can show you a big difference, and it will usually miss a small one. If a small one matters to you, you need more jobs.
+
+This only works if you agreed beforehand how far ahead an agent has to be, as you did in the first test, where it was four jobs. If you wait until you've seen the numbers, a lead of two will look convincing to anybody who already has a favorite.
+
+<Check
+  id="e1-1.check-close"
+  objective="e1.pilot"
+  question="Your team tested two agents for three weeks, and everybody swapped halfway. You'd agreed to choose one if it was at least 5 jobs ahead. Of 35 jobs each, 27 of the first agent's still work and 25 of the second's. The second costs a third less, and most of your engineers prefer it. What do you do?"
+  options={[
+    "Choose the first one, because it's ahead and the test was fair",
+    "Choose the second one, and say that the test didn't separate them",
+    "Run the test for three more weeks, so that one of them can win",
+    "Choose the second one, and say that it did better in the test",
+  ]}
+  answer={1}
+  why={{
+    0: "Two jobs is well within luck, and you'd agreed on five. You'd pay more for a lead that could turn around next time.",
+    2: "Three more weeks could still end close. You have good reasons to choose already.",
+    3: "It's the right choice with the wrong reason. When somebody looks at the numbers, they'll see that it was two jobs behind.",
+  }}
+  explain="A fair test that ends close has still told you something: neither agent is so much better that it should decide for you. So the price and what people prefer can decide, as long as you say that this is how you chose."
+/>
+
+</Step>
+
+<Step>
+
+## Plan a test for another team
+
+Now you manage six engineers at a company that makes the ticket app and the audio guide for museums. They don't use agents yet. You have three weeks to find out if one agent is worth paying for, compared with how the team works today. There's always more waiting than the six of them can do. Here's what they finish now.
+
+| Job | How many | What you know about it |
+|---|---|---|
+| Fix a typo or a broken link | 12 a week | You can see at once if it's right. |
+| Build something new, like tickets for school groups | 3 a week | Every museum wants it a little different. |
+| Load the new exhibition dates from a list | One every Monday | It's always the same, and a script can compare it with the list. |
+| Change how refunds are paid | About one a week | Last spring, a mistake here went unnoticed for a month. |
+
+<WriteThenCompare
+  prompt="How should each kind of job be done when the agent is used? Then say who works with it and when, what you'll count, and which result would make you pay for it or say no."
+  rows={9}
+  checklist={[
+    "Gives each of the four jobs a way of working, and keeps the refunds by hand.",
+    "Doesn't let people choose which jobs they do with the agent.",
+    "Has everybody work both with and without the agent.",
+    "Counts jobs that still work some time later, and compares the same kinds of job.",
+    "Names a number for yes, and says what happens if it's close.",
+  ]}
+>
+
+> The agent fixes typos alone, and an engineer reads each fix. New features are done together. The Monday dates run by themselves, and a script compares them with the list. Refunds stay by hand, and I leave them out of the count.
+>
+> Three engineers start with the agent and three without it. They swap after a week and a half. Everybody takes the next job from the top of the list, whatever it is. The agent gets a day of setup first.
+>
+> I'll count jobs that still work a week later, typos and features separately. We get far more typos, so in one total they'd hide everything else.
+>
+> I'll pay for it if the team finishes at least three more lasting features with it than without it, or at least ten more typo fixes with no fewer features. If fewer features last, I'll say no. If it's in between, I'll ask the six of them if they want to keep it, and look at the price. I might miss a small benefit that way.
+
+With only about nine features in three weeks, this test will only show you a big difference. That's worth saying before you start.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- **A big lead can come from a bad test.** Easy jobs, a fan with a favorite and a head start all push the same way, every time.
+- Use **the work your team really does**. Decide first what the agent does alone, what it does with an engineer and what stays by hand.
+- Have **everybody use both** and swap halfway, or give both agents the same jobs if you can afford it.
+- Count **what still works a week later**.
+- Agree beforehand **how far ahead is enough**. If it's closer than that, choose on price or on what people like.
+</Callout>
+
+**Try it this week:** list the last 20 jobs that your team finished, and mark each one alone, together, by itself or by hand. If you ever test an agent, that's the mix that your test needs.
+
+</Step>

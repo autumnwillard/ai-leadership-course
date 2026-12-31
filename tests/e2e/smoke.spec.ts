@@ -35,7 +35,9 @@ const PAGES = [
   "/m/j5-risk-and-governance/01-inject-your-own-agent",
   "/m/j5-risk-and-governance/02-permissions-and-sandboxing-you-should-demand",
   "/m/j5-risk-and-governance/03-work-nobody-understands",
-  "/m/e1-piloting-coding-agents", // nothing written yet
+  "/m/e1-piloting-coding-agents",
+  "/m/e1-piloting-coding-agents/quiz",
+  "/m/e1-piloting-coding-agents/02-designing-a-fair-bake-off",
   "/m/j2-tools-vendors-and-hype/04-your-personal-eval-set",
   "/m/l1-leading-adoption/01-where-ai-should-change-the-work",
   "/m/l1-leading-adoption/03-share-a-good-setup",
