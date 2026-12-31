@@ -20,7 +20,7 @@ function message(r: Rough, n: number) {
   return `${n} of 3. Without a label, somebody thinks this plain page is the real one.`;
 }
 
-/** P3.1: make a prototype rough in the right places, and watch what testers talk about. */
+/** P3.2: make a prototype rough in the right places, and watch what testers talk about. */
 export function RoughToy() {
   const [r, setR] = useState<Rough>({ words: "vague", rest: "finished", label: "off" });
   const said = comments(r);

@@ -1,4 +1,4 @@
-# Scenario: the escaped prototype (P3.3). Format: lib/scenarios.ts.
+# Scenario: the escaped prototype (P3.4). Format: lib/scenarios.ts.
 # Fictional company and people; all details are part of the story.
 id: p3-prototype-escaped
 title: "Sales showed your prototype to a customer"

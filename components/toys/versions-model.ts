@@ -1,4 +1,4 @@
-// "Which version would you take further?" (P3.4). Three working versions of a clinic's day screen.
+// "Which version would you take further?" (P3.5). Three working versions of a clinic's day screen.
 // The screens in versions-screens.tsx are drawn from this data, so what you see is what goes wrong on Monday.
 
 export type VersionId = "timeline" | "list" | "next";

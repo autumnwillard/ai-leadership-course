@@ -1,4 +1,4 @@
-# Lab P3.2: Build a prototype and test it on a colleague
+# Lab P3.3: Build a prototype and test it on a colleague
 
 This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
 

@@ -1,0 +1,71 @@
+/* "Thirty minutes from six people" and "When would you find out?" (P3.1). HUD tokens only. */
+.toy .plots-h { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.3; scroll-margin: 7rem 0 24rem; }
+.plots-h:focus { outline: none; }
+.plots-h[data-tone="teal"] { color: var(--teal); }
+.plots-h[data-tone="red"] { color: var(--red); }
+
+.plots-meter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; margin: 0.5rem 0 0.75rem; }
+.plots-meter div { display: flex; gap: 0.25rem; }
+.plots-meter i { width: 1.75rem; height: 0.75rem; border: 1px solid var(--flt); }
+.plots-meter i[data-on] { border-color: var(--cyan); background: var(--cyan); }
+.plots-meter[data-over] p { color: var(--red); }
+.plots-meter[data-over] i { border-color: var(--red); background: var(--red); }
+.plots-items { display: grid; gap: 0.375rem; }
+.plots-items label { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) auto; gap: 0 0.75rem; min-height: 2.75rem; padding: 0.5rem 0.75rem; border: 1px solid var(--edge); cursor: pointer; }
+.plots-items label:hover { background: var(--sel-fill); }
+.plots-items label:has(input:checked) { border-color: var(--cyan); background: var(--sel-fill); box-shadow: inset 0 0 0 1px var(--cyan); }
+.plots-items label[data-off] { border-style: dashed; border-color: var(--flt); color: var(--dim); cursor: default; }
+.plots-items input { width: 1.125rem; height: 1.125rem; margin-top: 0.1875rem; accent-color: var(--cyan); }
+.plots-items small { display: block; font-size: 0.9375rem; color: var(--dim); }
+.plots-items em { font-family: var(--font-mono); font-style: normal; font-size: 0.9375rem; white-space: nowrap; }
+
+.plots-cards { display: grid; gap: 0.625rem; margin-top: 0.75rem; }
+@media (min-width: 44rem) { .plots-cards { grid-template-columns: 1fr 1fr; } }
+.plots-cards li { --m: var(--azure); display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 0.875rem; padding: 0.75rem; border: 1px solid var(--line); background: var(--plate); }
+.plots-cards [data-mood="found"], .plots-cards [data-mood="sorted"] { --m: var(--teal); }
+.plots-cards [data-mood="apart"], .plots-cards [data-mood="looks"] { --m: var(--amber); }
+.plots-cards [data-mood="unread"] { --m: var(--flt); }
+.plots-cards svg { width: 4rem; fill: none; stroke: var(--m); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.plots-cards .is-cloud { fill: var(--void); }
+.plots-cards [data-mood="unread"] .is-cloud { stroke-dasharray: 4 5; }
+.plots-cards .is-pic { transform: translate(3px, 3px) scale(0.875); }
+.plots-cards .is-fill { fill: var(--m); }
+.plots-cards h5, .plots-sub { font-weight: 700; }
+.plots-cards h5 small { font-size: 0.875rem; font-weight: 400; color: var(--dim); }
+.plots-mood { margin-bottom: 0.25rem; font-size: 0.875rem; font-weight: 700; color: var(--ink); }
+.plots-mood::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.4375rem; background: var(--m); }
+
+.plots-weeks { margin-top: 0.75rem; }
+.plots-strip { display: flex; gap: 0.1875rem; align-items: center; }
+.plots-strip i { flex: 0 1 2.75rem; height: 2rem; }
+.plots-strip b { flex: none; width: 3px; height: 3rem; background: var(--ink); }
+.plots-weeks [data-k="review"] { --k: var(--cyan); }
+.plots-weeks [data-k="build"] { --k: var(--azure); }
+.plots-weeks [data-k="redo"] { --k: var(--red); }
+.plots-weeks [data-k="line"] { --k: var(--ink); }
+.plots-strip i { background: var(--k); }
+.plots-strip i[data-k="redo"] { background: repeating-linear-gradient(45deg, var(--red) 0 5px, transparent 5px 9px); border: 1px solid var(--red); }
+.plots-weeks p { display: flex; flex-wrap: wrap; gap: 0.125rem 1rem; margin-top: 0.375rem; font-size: 0.9375rem; }
+.plots-weeks p span::before { content: ""; display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.375rem; background: var(--k); }
+.plots-weeks p [data-k="line"]::before { width: 3px; vertical-align: -1px; }
+.plots-end { margin-top: 0.875rem; }
+.plots-sub { margin-top: 1rem; }
+.plots-late { display: grid; gap: 0.5rem; margin-top: 0.5rem; }
+.plots-late li { padding-left: 0.75rem; border-left: 3px solid var(--red); }
+.plots-late span { color: var(--dim); }
+
+.plans { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
+.plans ol { display: grid; gap: 0.1875rem; margin-top: 0.5rem; }
+.plans li { display: flex; align-items: center; gap: 0.75rem; min-height: calc(var(--n) * 2.25rem); padding: 0.25rem 0.75rem; border: 1px solid var(--flt); line-height: 1.2; color: var(--dim); }
+.plans li small { margin-left: auto; font-size: 0.875rem; }
+.plans li[data-past] { border-color: var(--azure); background: var(--sel-fill); color: var(--ink); }
+.plans li[data-now] { border: 2px solid var(--amber); }
+.plans li[data-now]::before { content: "!"; font-weight: 700; color: var(--amber); }
+.plans p { margin-top: 0.375rem; }
+.plans p b { color: var(--amber); }
+@media (min-width: 40rem) {
+  .plans ol { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .plans li { grid-column: var(--from) / span var(--n); display: block; min-height: 5.25rem; padding: 0.375rem 0.125rem; font-size: 0.875rem; text-align: center; }
+  .plans li small { display: none; }
+  .plans li[data-now]::before { display: block; }
+}

@@ -1,4 +1,4 @@
-/* "Try an order page on your neighbor" (P3.2): a drawn phone page, with what the tester says pinned beside each part. */
+/* "Try an order page on your neighbor" (P3.3): a drawn phone page, with what the tester says pinned beside each part. */
 .tester-h { margin: 0 0 0.625rem; }
 .tester-h:focus { outline: none; }
 .tester-root .btn { min-height: 2.75rem; }

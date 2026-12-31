@@ -2,10 +2,12 @@ id: p3-prototyping-to-learn
 code: P3
 title: "Prototyping to learn"
 block: product
-hours: 1.35
-summary: "Use a quick prototype to answer one question. Then throw it away, find out what it would take to turn it into something customers can use, and decide whether the design is good enough."
+hours: 1.7
+summary: "Get people to agree on a plan by letting them try something, and use a quick prototype to answer one question. Then throw it away, find out what it would take to turn it into something customers can use, and decide whether the design is good enough."
 artifact: "five decisions about one of your own prototypes, such as who can open it and when it gets deleted"
 objectives:
+  - id: p3.plan
+    text: "Agree on a plan with something people can try and one page of notes, and settle only the next part."
   - id: p3.choose
     text: "Work out what somebody wants to learn from a prototype, and pick the quickest way to find out."
   - id: p3.build
@@ -15,6 +17,21 @@ objectives:
   - id: p3.judge
     text: "Decide if a working screen is good enough for customers, and say what has to change first."
 lessons:
+  - slug: 00-plan-with-a-prototype
+    title: "Plan with a prototype instead of a long document"
+    summary: "Six people have to agree, and three of them haven't opened your 14 pages. Choose what they look at instead, and find out what's wrong with the plan before anybody builds it."
+    goals:
+      - text: "Choose what to show people before they agree to a plan, so that they find what's wrong with it before it's built."
+        practice: "Get six people to agree on the same thing"
+      - text: "Cut a long requirements document down to something people can try and one page of notes."
+        practice: "Cut a long document down"
+      - text: "Agree on the next part of a plan, and set a date to decide about the rest."
+        practice: "Plan the next part, and leave the rest open"
+    sources:
+      - fact: uber-prototype-then-document
+        for: "How Uber's product managers use prototypes with requirements documents, and when they start with the document"
+    minutes: 20
+    objectives: [p3.plan]
   - slug: 01-prototype-or-write
     title: "Decide if you need a prototype"
     summary: "Work out what somebody wants to know when they ask for a prototype, and pick the quickest way to find out."

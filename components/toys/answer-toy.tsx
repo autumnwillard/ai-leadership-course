@@ -9,7 +9,7 @@ import "./p34.css";
 
 const ICON: Record<Tool, HoloIconName> = { proto: "eye", several: "copies", feel: "person", commit: "money", spec: "note", spike: "code", change: "tools", hand: "people" };
 
-/** P3.1: eight situations. Pick a way to find out, try it, and see whether it answers the question you have. Only the first try counts. */
+/** P3.2: eight situations. Pick a way to find out, try it, and see whether it answers the question you have. Only the first try counts. */
 const PAR = 6;
 export function AnswerToy() {
   const [at, setAt] = useState(0);

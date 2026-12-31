@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-// "Which version would you take further?" (P3.4): look, lose with the demo favorite, then win with two versions, by keyboard.
+// "Which version would you take further?" (P3.5): look, lose with the demo favorite, then win with two versions, by keyboard.
 const SHOTS = process.env.SHOT_DIR;
 test.describe.configure({ timeout: 120_000 });
 

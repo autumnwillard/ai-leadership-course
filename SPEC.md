@@ -39,7 +39,7 @@ An interactive, local-first course on AI for product managers and engineering ma
 | **Judge** | J1 Concepts · J2 Tools, vendors and hype · J3 Should this be AI? · J4 Cost and impact · J5 What can go wrong with agents | 4.65 | Decisions, with one real lab per module (personal eval set, dashboard analysis, prompt-injection sandbox). |
 | **Lead** | L1 Put AI to work at a larger scale | 2.1 | Where AI should change the work, bottlenecks, shared setups, agents that run agents, AI factories, stages, and what the team looks like. |
 | **Engineering** | E1 Piloting coding agents · E2 Team workflows · E3 Review, quality and security | 3.9 | Pilots, repo-as-interface, compiling review comments into rules, review lanes. |
-| **Product** | P1 How AI is changing product management · P2 AI in your product process · P3 Prototyping · P4 Specs agents can execute · P5 Developing AI features | 6.1 | The changing role, internal processes, prototypes, executable specs, autonomy, evals with an agent grader, cost per use. |
+| **Product** | P1 How AI is changing product management · P2 AI in your product process · P3 Prototyping · P4 Specs agents can execute · P5 Developing AI features | 6.45 | The changing role, internal processes, planning with prototypes, executable specs, autonomy, evals with an agent grader, cost per use. |
 | **Capstones** | Pick 2 of 4 | 2.5 | Any two complete the course. Includes an agent-run workflow capstone, graded on the audit and setup files rather than the code. |
 
 ### 3.2 Course order

@@ -6,7 +6,7 @@ import "./p34.css";
 
 const cap = (rem: number) => ({ maxWidth: `${rem}rem` });
 
-/** P3.1: the prototype lights one route. The forks off it are what writing is for. */
+/** P3.2: the prototype lights one route. The forks off it are what writing is for. */
 export function OnePath() {
   const stops = [
     { x: 58, icon: "note", name: "Pick a visit", a: "Third move of", b: "this booking?" },
@@ -41,7 +41,7 @@ export function OnePath() {
   );
 }
 
-/** P3.2: two appointments, both "tomorrow", either side of the 24-hour line. */
+/** P3.3: two appointments, both "tomorrow", either side of the 24-hour line. */
 export function DayLine() {
   return (
     <HoloFigure title="Both are tomorrow, but only one needs approval">
@@ -74,7 +74,7 @@ export function DayLine() {
   );
 }
 
-/** P3.2: what one colleague's result weighs. */
+/** P3.3: what one colleague's result weighs. */
 export function TestScale() {
   const cube = (x: number, y: number, s: number) => {
     const d = s * 0.28;
@@ -115,7 +115,7 @@ export function TestScale() {
   );
 }
 
-/** P3.3: the way a prototype gets out, and the way it should. */
+/** P3.4: the way a prototype gets out, and the way it should. */
 export function EscapeRoute() {
   const steps: { label: string; text: ReactNode }[] = [
     { label: "You make a rough page", text: "It’s only meant to test one question. The data is made up, and nothing you do on it is saved." },

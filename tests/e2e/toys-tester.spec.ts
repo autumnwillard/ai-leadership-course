@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-// "Try an order page on your neighbor" (P3.2): lose, retry and win with the keyboard, on a phone and a desktop, then run axe.
+// "Try an order page on your neighbor" (P3.3): lose, retry and win with the keyboard, on a phone and a desktop, then run axe.
 const SHOTS = process.env.SHOT_DIR;
 test.describe.configure({ timeout: 90_000 });
 

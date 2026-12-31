@@ -51,7 +51,7 @@ team_ai_bill: { october: 4000, november: 8000, finished_october: 44, finished_no
 outlook_bug:
   lost: 1 in 50 # bookings that never reach Outlook (U0.4)
 
-# P3.4's clinic. Esme is on the front desk, and the day screen shows 22 people on a packed day.
+# P3.5's clinic. Esme is on the front desk, and the day screen shows 22 people on a packed day.
 fernhill_physio: { receptionist: Esme, physios: [Bea, Carl, Ivy], packed_day: 22 }
 
 # A morning when a physio is off sick, at a clinic called Quarry Lane Physio, where Rita runs the front desk (CAP.4).
