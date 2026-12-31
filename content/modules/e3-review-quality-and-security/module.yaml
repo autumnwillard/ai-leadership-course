@@ -16,9 +16,32 @@ objectives:
     text: "Limit what an agent can reach, and learn from an incident without blaming a person."
 lessons:
   - slug: 01-when-pr-volume-triples
-    title: "When PR volume triples"
-    summary: "Where the queue moves: review, then tests, then merging. What an AI reviewer catches and misses → bottleneck simulator."
-    minutes: 10
+    title: "Keep up when code changes triple"
+    summary: "Find where your team's code changes are waiting: to be read, to be tested or to be put together. Then decide what to fix, what an AI reviewer can take over, and whether to make fewer changes."
+    minutes: 20
+    objectives: [e3.flow]
+    goals:
+      - text: "Work out where your team's code changes are waiting, from what happened to a few of them."
+        practice: "Find out where the changes are waiting"
+      - text: "Find the comment that matters among many from an AI reviewer, and say what it can't know."
+        practice: "Answer an AI reviewer's comments"
+      - text: "Make the case for starting fewer changes, including what you'd give up."
+        practice: "Make the case for fewer changes"
+    sources:
+      - fact: anthropic-ci-strain
+        for: "When changes are read faster, the tests feel it next"
+      - fact: anthropic-merge-volume-may-sep
+        for: "Changes that go in during a test can conflict"
+      - fact: github-merge-queue
+        for: "What a merge queue does"
+      - fact: ai-review-unresolved-comments
+        for: "Why some of an AI reviewer's comments don't lead to a fix"
+      - fact: coderabbit-comments-rejected
+        for: "How often engineers turn down an AI reviewer's comments"
+      - fact: agents-prs-vs-issues-2026
+        for: "More pull requests, and a smaller rise in finished tasks"
+      - fact: google-small-changes
+        for: "How large a change should be"
   - slug: 02-compile-a-review-comment
     title: "Turn a repeated review comment into a check"
     summary: "Decide which of your team's repeated review comments a script could catch, test the check before you turn it on, and tell the team about it."

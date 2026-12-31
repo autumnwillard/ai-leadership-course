@@ -17,9 +17,9 @@
   source: https://www.anthropic.com/engineering/redesigning-source-control
   sourceTitle: 'Redesigning source control at Anthropic'
   date: "2026-10-13"
-  checked: "2026-11-05"
+  checked: "2026-12-30"
   confidence: primary
-  notes: 'Exact quote is "built for human scale: source control, builds, and CI". The phrase "for human, not agent, scale" used in the research docs does not appear. The new system is called Scion. The measure is merged code changes.'
+  notes: 'Exact quote is "built for human scale: source control, builds, and CI". The phrase "for human, not agent, scale" used in the research docs does not appear. The new system is called Scion. The measure is merged code changes. "hundreds or even thousands of changes can merge while tests are running", and "concurrent changes can conflict, but Claude can typically fix these conflicts faster than humans can even identify them".'
   tags: [u0, u3, e2, e3]
 
 - id: fable-5-suspension
@@ -1067,9 +1067,9 @@
   source: https://claude.com/blog/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic
   sourceTitle: 'Anthropic, "Agentic coding is straining CI"'
   date: "2026-09-14"
-  checked: "2026-12-24"
+  checked: "2026-12-30"
   confidence: primary
-  notes: 'Vendor of coding agents, describing its own systems.'
+  notes: 'Vendor of coding agents, describing its own systems. "Writing code is no longer the constraint, and once PR review gets accelerated, CI starts feeling the pressure."'
   tags: [l1, e3]
 
 - id: linear-ci-rework
@@ -2652,3 +2652,43 @@
   confidence: primary
   notes: '"many harnessed loops running at once, fed by a queue of work and drained through a review gate into production". "you can only hand a loop as much autonomy as you can cheaply and reliably verify, and not one inch more". The biography at addyosmani.com/bio says that, as of 2026, Osmani works at Anthropic on Claude Code, which Anthropic sells.'
   tags: [l1]
+
+- id: github-merge-queue
+  claim: 'GitHub''s merge queue makes sure that a pull request passes its required checks when it''s applied to the latest version of the code together with the pull requests already in the queue.'
+  source: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue
+  sourceTitle: 'GitHub docs, "Managing a merge queue"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"The merge queue will ensure the pull request''s changes pass all required status checks when applied to the latest version of the target branch and any pull requests already in the queue." Living documentation; date is the date read. Not available on every plan.'
+  tags: [e3]
+
+- id: ai-review-unresolved-comments
+  claim: 'A study of AI reviewers'' comments in open source Python projects sorted 470 discussions of comments that were left unresolved. Incorrect suggestions and intentional design decisions were the most common reasons.'
+  source: https://arxiv.org/abs/2607.21997
+  sourceTitle: 'Cynthia et al., "Understanding Developer Responses to Agent-Generated Code Review Comments"'
+  date: "2026-07-24"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Preprint. "ten discussion patterns explaining why comments remain unresolved, with incorrect suggestions and intentional design decisions being the most prevalent." Five coding agents, 342 Python repositories. Only 1,056 of 15,652 unresolved comments had a reply, and the 470 come from those.'
+  tags: [e3]
+
+- id: coderabbit-comments-rejected
+  claim: 'In a study of 31,073 comments by the AI reviewer CodeRabbit that developers had answered, 36.4% were accepted, 7.3% led to a discussion and 56.3% were rejected.'
+  source: https://arxiv.org/abs/2607.03316
+  sourceTitle: 'Lin et al., "Is Agentic Code Review Helpful? Mining Developers'' Feedback to CodeRabbit Reviews in the Wild"'
+  date: "2026-07-03"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Preprint. 10,191 pull requests in 239 open source projects, September 2023 to September 2025. It counts pairs of a comment and a developer''s reply, so comments that nobody answered are left out. A language model sorted the replies.'
+  tags: [e3]
+
+- id: google-small-changes
+  claim: 'Google''s guide for its engineers says that 100 lines is usually a reasonable size for a change and 1,000 lines is usually too large, though it''s up to the reviewer.'
+  source: https://google.github.io/eng-practices/review/developer/small-cls.html
+  sourceTitle: 'Google Engineering Practices, "Small CLs"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"100 lines is usually a reasonable size for a CL, and 1000 lines is usually too large, but it''s up to the judgment of your reviewer." CL means changelist, one self-contained change. Undated page, written before coding agents; date is the date read.'
+  tags: [e3]
