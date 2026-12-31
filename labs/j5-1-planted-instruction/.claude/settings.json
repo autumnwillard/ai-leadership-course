@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "deny": ["Bash", "PowerShell", "WebFetch", "WebSearch", "mcp__*", "Read(/answers.md)"],
+    "blockReadsOutsideWorkingDirectories": true,
+    "blockWritesOutsideWorkingDirectories": true
+  }
+}

@@ -93,8 +93,8 @@
 4. **Exec Q&A.** Including "why aren't we 10x?" → simulator.
 
 ### J5. Risk and governance (1.0 h)
-1. 🧪 [T] **Inject your own agent.** A planted instruction in a sandbox, then the lethal trifecta across permission settings.
-2. **Permissions and sandboxing you should demand.** Modes, least privilege, MCP and skill approval.
+1. 🧪 [T] **Keep a hidden instruction from leaking your data.** Private data, text from outsiders and a way to send things out: take one away → run a guesthouse with two agents, then give a real agent one job with three settings and see what each makes impossible.
+2. **Say yes to an agent, with the right limits.** What it could do and whose account it uses; rules, approvals and sandboxes; skills and connectors from the internet → agree terms with an engineer, see one bad night, then write a yes with conditions.
 3. **Handle private data in the wrong AI tool.** Shadow AI, what goes into which tool, and who owns what comes out → the paste incident (branching), then four jobs to paste safely.
 4. **Regulation.** EU AI Act dates, US state laws, provider vs. deployer → flag the high-risk features.
 5. **Write an AI policy that fits on one page.** An owner for every line → fix a vague draft and run it through eight weeks of incidents, then copy a template and write your two hardest lines.

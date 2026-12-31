@@ -1,5 +1,47 @@
 # J5 review cards. Format: see lib/content.ts (CardsMeta); authoring notes in README.md.
 cards:
+  # 01 · Keep a hidden instruction from leaking your data
+  - id: j5.c.repairs
+    lesson: 01-inject-your-own-agent
+    objective: j5.inject
+    prompt: "You look after 80 apartments. Tenants email you when something breaks. You'd like an AI agent to read those emails, look up the apartment in your files, and book a plumber or an electrician by email. The files also have each tenant's alarm code and bank details. Anybody could write to that address and hide an instruction for AI in the message. How would you set this up?"
+    answer: "One agent with all of that could be tricked into emailing an alarm code to a stranger. I'd split the job. The first agent reads the tenants' emails and fills in a short form: the apartment number, and the kind of repair from a list. It can't open the files. The second one never sees the emails. It gets the form, looks up the address and writes to the plumber. I'd also move the alarm codes and bank details out of the files that it can open, because it doesn't need them. If a request doesn't fit the form, it comes to me."
+    rubric:
+      - "Sees that one agent would have private files, outsiders' emails and a way to send."
+      - "Takes one away, or splits the job and passes on only a few fixed facts."
+      - "The repairs still get booked without somebody doing all of it by hand."
+
+  - id: j5.c.never-tricked
+    lesson: 01-inject-your-own-agent
+    objective: j5.inject
+    prompt: "A friend runs an online shop. Their AI agent reads customers' emails, looks up orders and addresses, and answers by itself. You tell them that somebody could hide an instruction in an email and get another customer's address. They say: \"It's been running for six months, and it's never fallen for anything. I've also told it to ignore that sort of thing.\" What do you tell them, and what do you suggest?"
+    answer: "Six good months and a clear instruction both help, but they don't tell you about the next email. The companies that make these models say themselves that they can't promise it will notice every time. So ask what would happen if it missed one. Right now, somebody would get a customer's address. I'd have the shop's software send each answer only to the email address that's on the order, or have the agent write the answers and send them yourself. It'll take a little longer, but then one missed trick can't give away your customers' details."
+    rubric:
+      - "Says that a good record doesn't show what could happen."
+      - "Asks what the agent could give away if it missed one."
+      - "Suggests a limit on what it can open or send, and not only a better instruction."
+
+  # 02 · Say yes to an agent, with the right limits
+  - id: j5.c.course-dates
+    lesson: 02-permissions-and-sandboxing-you-should-demand
+    objective: j5.access
+    prompt: "You manage an evening school. Tariq, who runs the timetable, wants an agent to move classes when a teacher is ill and to text the students. It would use Tariq's login, which can also change grades. \"It'll only ever touch the timetable,\" Tariq says. \"I've written that in its instructions.\" What do you ask, and what do you agree to?"
+    answer: "I'd ask what else that login can do, what happens if the agent moves the wrong class, and how I'd stop it if Tariq were away. Then I'd say yes, with a few limits. It gets its own login that can only change the timetable, so it can't touch grades whatever its instructions say. It writes the texts, and Tariq or I send them, because we can't take back a message that sends 30 people home. The school system keeps a list of its changes, and two of us know how to turn it off. After a month, we'll see if it can send the texts itself."
+    rubric:
+      - "Notices that an instruction doesn't stop it from changing grades, and asks for a login that does."
+      - "Keeps a person on the texts, and doesn't ask for approval on everything."
+      - "Says yes, with a way to stop it and a time to look at it again."
+
+  - id: j5.c.which-limit
+    lesson: 02-permissions-and-sandboxing-you-should-demand
+    objective: j5.access
+    prompt: "A colleague is setting up an agent that tidies old files on your charity's computers. They say it's safe for three reasons: it has a rule against deleting anything in the donors' folder, it asks before each deletion, and it runs in a sandbox. What does each of those protect you from, and what would you ask about each one?"
+    answer: "The rule holds every time, but only for that folder. I'd ask which other files we'd miss, and add those. Asking first depends on somebody reading each question. I'd ask how many there are in a day, and if it's more than a few, I'd have it move files to an archive and let it do that without asking. The sandbox keeps it away from whatever isn't inside. So I'd ask what is inside, whether it can reach the internet, and whether everything the agent does runs in there or only some of it."
+    rubric:
+      - "Rule: holds every time, but only for what's listed."
+      - "Approval: depends on a person's attention, so ask how many there are."
+      - "Sandbox: ask what's inside it, and what still runs outside."
+
   # 03 · Handle private data in the wrong AI tool
   - id: j5.c.vet-records
     lesson: 03-data-and-shadow-ai
