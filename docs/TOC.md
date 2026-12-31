@@ -49,7 +49,7 @@
 *Artifact: your personal agent setup: a folder with a `CLAUDE.md`, one skill, one MCP connection, and a started "what AI did / what I fixed" log.*
 
 ### U3. Scaling yourself (4 h)
-1. **Decide how closely to check an agent.** The trust ladder: fifty runs, three jobs, one price per mistake → local → checked → longer → parallel → unattended. Trust first, then parallel.
+1. **Decide how closely to check an agent.** The trust ladder: fifty runs, three jobs, one price per mistake → watched → checked → filtered by a script → sampled. How many agents to run is a separate question (U3.2).
 2. 🧪 [T] **Run two agents at the same time.** Separate checkouts, a clash git can't see, and the bottleneck moving to your review.
 3. 🧪 [T] **Stop an agent from breaking a rule.** A hook that holds even when you ask to break the rule, which rules need one, then what prompts, `CLAUDE.md`, skills, hooks, MCP and subagents are each for.
 4. 🧪 [T] **Let an agent work while you're away.** A bounded unattended run (goal, finish condition, permissions, escape hatch), then a morning audit.

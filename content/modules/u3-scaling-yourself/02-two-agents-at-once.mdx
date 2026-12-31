@@ -67,7 +67,7 @@ You don't have to make the copies yourself. This command tells Claude Code to ma
 
 <Prompt label="Example" text={`claude --worktree reminders`} />
 
-[The copy goes in `.claude/worktrees/reminders`](https://code.claude.com/docs/en/worktrees), on a branch called `worktree-reminders`.
+[The copy goes in `.claude/worktrees/reminders`](https://code.claude.com/docs/en/worktrees), on a branch called `worktree-reminders`. A worktree only separates the files, so agents that also run your product may need separate settings, databases or computers too. An engineer can tell you.
 
 This only works in a folder that git is already keeping track of, called a repository or "repo", with at least one commit in it. The lab has a script that sets that up for you.
 
@@ -201,6 +201,8 @@ If you did the lab, look at the times you wrote down. Suppose you'd started a th
 
 So start with two. Add a third when you've properly read everything the first two made and you're sitting there waiting. If you catch yourself skimming, run fewer.
 
+To go further than that, reduce what you need to read. Have a script check the links, and compare the prices and dates with a list you trust. Let work go through when a mistake would do little harm and is easy to fix. Then spend your time on what could do real harm.
+
 <Callout title="These aren't subagents" kind="note">
 You may have seen an agent start another agent, to look something up for example. That's called a <Term id="subagent">subagent</Term>, and it reports back to the agent that started it. In this lesson you started both agents yourself, so both of them report to you. U3.6 is about when a subagent is worth using.
 </Callout>
@@ -255,15 +257,15 @@ You may have seen an agent start another agent, to look something up for example
     "Add a fifth agent to review the other four, and stop reading",
     "Ask the agents for shorter summaries, and approve those",
     "Work longer hours until you've caught up",
-    "Run fewer at once, and read the work properly",
+    "Run fewer for now, and cut down on what needs reading",
   ]}
   answer={3}
   why={{
-    0: "Another agent can help you find mistakes, but it will miss some. Somebody who knows the product still has to look.",
+    0: "Another agent can help you find mistakes, but it will miss some. If you stop reading, nobody who knows the product will see those.",
     1: "Then you'd be approving the summary. If the agent made a mistake it didn't notice, the summary won't mention it.",
     2: "Four agents will fill up your list again tomorrow.",
   }}
-  explain="Four agents are making more than you can read. Go back to the two you only glanced at, and then run as many as you can keep up with."
+  explain="Four agents are making more than you can read. Go back to the two you only glanced at, and run fewer until you can keep up. To run more later, have a script check the links and facts, let low-risk work through, and read what could do harm."
 />
 
 </Step>
@@ -274,7 +276,7 @@ You may have seen an agent start another agent, to look something up for example
 - Give each agent **its own copy** of the folder with `claude --worktree <name>`.
 - Run two jobs together only if **neither one uses something the other is changing**.
 - Git warns you when two agents change the same lines. It **can't tell you that two articles disagree**, so read them together.
-- Run as many agents as **you can read the work of**. Start with two.
+- **Start with two agents.** To run more, reduce what needs reading: let a script check what it can, and read what could do harm.
 </Callout>
 
 **Try it this week:** choose two of your own jobs that don't depend on each other and give them to two agents at once. Write down when you started, when both agents finished, and when you finished checking.

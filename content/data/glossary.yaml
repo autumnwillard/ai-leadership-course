@@ -180,7 +180,7 @@ terms:
     category: agents
     short: An agent run that nobody watches while it works. It needs a bounded goal, a finish condition, limited permissions and an escape hatch.
     long: >-
-      Unattended runs are the top of the trust ladder: valuable for long, well-checked work, risky for anything ambiguous.
+      Unattended runs are valuable for long, well-checked work and risky for anything ambiguous.
       The useful habit is a written contract before the run and an audit after it, covering what it did, what it touched and what it spent.
       "It ran all night without errors" says nothing about whether it did the right thing.
     related: [headless-run, trust-ladder, least-privilege, budget-cap]
@@ -831,11 +831,11 @@ terms:
     term: Trust ladder
     aliases: []
     category: team
-    short: "Expanding what you delegate in steps as evidence builds: local and watched, then checked, longer, parallel, and finally unattended."
+    short: "Checking an agent less closely as evidence builds: approve each step, read each result, let a script stop known mistakes, then read a sample."
     long: >-
-      Each rung needs evidence from the one below, like a record of good checked runs before going parallel.
+      Each rung needs evidence from the one below, like a record of good runs before you stop reading every result.
       It gives teams a shared language for how much autonomy a workflow has earned, instead of arguing in the abstract.
-      Skipping rungs is how most agent horror stories start; trust first, then parallel.
+      The ladder is only about supervision. How many agents you run at once is a separate question, and it helps to trust one before you add more.
     related: [autonomy-spectrum, parallel-agents, unattended-run]
     lessons: [u3-scaling-yourself/01-the-trust-ladder, e1-piloting-coding-agents/02-designing-a-fair-bake-off]
 
