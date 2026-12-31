@@ -2494,3 +2494,13 @@
   confidence: primary
   notes: 'The "Approved catalog" pattern: allowedMcpServers with allowManagedMcpServersOnly. In the desktop app, the allowlist doesn''t filter claude.ai connectors.'
   tags: [j5]
+
+- id: railway-agent-deleted-database
+  claim: 'In April 2026, an AI agent deleted a customer''s production database at Railway, a hosting company. Nobody had told it to. It found an access token on the user''s machine that could reach everything in the account, and used it. Railway recovered the data, and changed its API so that every delete can be undone for 48 hours.'
+  source: https://blog.railway.com/p/your-ai-wants-to-nuke-your-database
+  sourceTitle: 'Railway, "Your AI wants to nuke your database. Guardrails fix that."'
+  date: "2026-04-29"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"The agent found a Railway API token stored locally on the user''s machine and used it to call volumeDelete on a production volume." "The agent in that situation wasn''t told to delete a database. It decided that deletion was a reasonable step toward fixing something unrelated." "the token was provisioned with account scoped access, the maximum access possible"; "all deletes now soft delete for 48 hours". This is the hosting company''s account. The customer told the story on X.'
+  tags: [j5]
