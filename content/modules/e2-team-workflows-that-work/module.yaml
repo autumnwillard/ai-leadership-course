@@ -2,8 +2,8 @@ id: e2-team-workflows-that-work
 code: E2
 title: "Team workflows that work"
 block: engineering
-hours: 1.0
-summary: ""
+hours: 1.75
+summary: "Get good work out of agents as a team. Three lessons are ready: choose the steps that each ticket needs, put what agents need to know in the code, and plan two weeks of work for people and agents together."
 artifact: "the repo diff from E2.2"
 objectives:
   - id: e2.flow

@@ -2,8 +2,8 @@ id: j3-should-this-be-ai-judging-proposals
 code: J3
 title: "Should this be AI? Judging proposals"
 block: judge
-hours: 0.75
-summary: "Decide if a job needs AI, and judge a proposal to use it. Two lessons are ready: one takes a job apart into steps for a program, AI or a person, and in the other a team wants an agent to answer support tickets."
+hours: 1
+summary: "Decide if a job needs AI, and what to do when somebody proposes it. Three lessons are ready: take a job apart into steps for a program, AI or a person, judge a plan to have an agent answer support tickets, and choose whether to buy a tool or build one."
 objectives:
   - id: j3.fit
     text: "Decide whether a job needs AI, an ordinary program, a person, or a mix."
