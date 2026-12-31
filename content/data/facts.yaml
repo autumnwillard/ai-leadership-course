@@ -2652,3 +2652,33 @@
   confidence: primary
   notes: '"many harnessed loops running at once, fed by a queue of work and drained through a review gate into production". "you can only hand a loop as much autonomy as you can cheaply and reliably verify, and not one inch more". The biography at addyosmani.com/bio says that, as of 2026, Osmani works at Anthropic on Claude Code, which Anthropic sells.'
   tags: [l1]
+
+- id: google-ml-rule-one
+  claim: 'Rule #1 of Google''s "Rules of Machine Learning", written by Martin Zinkevich, is "Don''t be afraid to launch a product without machine learning."'
+  source: https://developers.google.com/machine-learning/guides/rules-of-ml
+  sourceTitle: 'Martin Zinkevich, Google, "Rules of Machine Learning"'
+  date: "2025-08-25"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"If you think that machine learning will give you a 100% boost, then a heuristic will get you 50% of the way there." The date is when the page was last updated. The advice is older than today''s language models, and is about ranking and prediction.'
+  tags: [j3]
+
+- id: stripe-blueprints
+  claim: 'Stripe runs its coding agents from workflows called blueprints, which mix steps done by an agent with steps that only run code, such as checking the format and pushing the change. It says this saves tokens and gives the agent less opportunity to get things wrong.'
+  source: https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2
+  sourceTitle: 'Stripe, "Minions: Stripe''s one-shot, end-to-end coding agents, Part 2"'
+  date: "2026-02-19"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'Self-reported, with no measurement. "those particular nodes don’t invoke an LLM at all—they just run code". "saves tokens (and CI costs) at scale and gives the agent a little less opportunity to get things wrong".'
+  tags: [j3, l1]
+
+- id: anthropic-skills-code-reliability
+  claim: 'Anthropic, writing about programs that ship inside agent skills, says that some operations suit ordinary code better than a language model, because many applications need "the deterministic reliability that only code can provide".'
+  source: https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills
+  sourceTitle: 'Anthropic, "Equipping agents for the real world with Agent Skills"'
+  date: "2025-10-16"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"sorting a list via token generation is far more expensive than simply running a sorting algorithm. Beyond efficiency concerns, many applications require the deterministic reliability that only code can provide." Anthropic sells the AI models it is writing about.'
+  tags: [j3, u2]

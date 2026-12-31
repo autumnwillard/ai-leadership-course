@@ -1,0 +1,18 @@
+/* "Price one order twenty times" (J3.1): AI's answers next to a program's. HUD tokens only. */
+.twenty-list { padding: 0.625rem 0.75rem; border-left: 2px solid var(--cyan); background: var(--plate); }
+.twenty-cols { display: grid; gap: 0.75rem; margin-top: 0.875rem; }
+@media (min-width: 48rem) { .twenty-cols { grid-template-columns: 1fr 1fr; } }
+.twenty-cols section { display: flex; flex-direction: column; min-width: 0; padding: 0.75rem; border: 1px solid var(--t); background: var(--plate); line-height: 1.4; }
+.twenty-cols [data-by="ai"] { --t: var(--violet); }
+.twenty-cols [data-by="program"] { --t: var(--azure); }
+.twenty-rules { display: grid; gap: 0.5rem; margin-top: 0.5rem; counter-reset: rule; }
+.twenty-rules li { display: grid; gap: 0.25rem; padding-left: 1.5rem; position: relative; counter-increment: rule; }
+.twenty-rules li::before { content: counter(rule); position: absolute; left: 0; font-weight: 700; color: var(--t); }
+.twenty-rules li[data-fixed] { color: var(--teal); }
+.twenty-rules button { justify-self: start; min-height: 2.75rem; padding: 0.25rem 0.75rem; border: 1px solid var(--edge); font-size: 0.9375rem; color: var(--ink); cursor: pointer; }
+.twenty-rules button:hover { background: var(--sel-fill); }
+.twenty-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.25rem; margin-top: auto; padding-top: 0.75rem; }
+.twenty-grid li { padding: 0.125rem 0; border: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.8125rem; text-align: center; color: var(--teal); }
+.twenty-grid li[data-bad] { border: 2px solid var(--red); font-weight: 700; color: var(--red); text-decoration: underline; text-underline-offset: 2px; }
+.twenty-n { margin-top: 0.5rem; color: var(--red); }
+.twenty-n[data-ok="true"] { color: var(--teal); }
