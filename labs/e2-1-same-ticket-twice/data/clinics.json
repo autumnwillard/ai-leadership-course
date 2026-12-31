@@ -1,0 +1,5 @@
+[
+  { "id": "fernhill", "name": "Fernhill Physio", "hoursBefore": 12 },
+  { "id": "northside", "name": "Northside Dental", "hoursBefore": 48 },
+  { "id": "quayside", "name": "Quayside Podiatry", "hoursBefore": 6 }
+]

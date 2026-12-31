@@ -1,0 +1,22 @@
+# E2 review cards. Format: see lib/content.ts (CardsMeta).
+cards:
+  # 01 · Give an agent the same ticket twice
+  - id: e2.c.which-steps
+    lesson: 01-same-ticket-twice
+    objective: e2.flow
+    prompt: "You manage engineers at a company that makes an app for music schools. An agent misread a ticket last week, and some parents were billed twice. A senior engineer now wants a written description, an approved plan and a full demonstration for every ticket, including spelling mistakes. What do you agree to for every ticket, what do you keep for some, and how does the team tell which?"
+    answer: "Every ticket gets two things: the agent works in its own copy of the project, and somebody looks at proof that it did what we wanted. Both are cheap, and nobody can tell from a ticket whether the agent will slip. The other two depend on the ticket. If two of us could read it differently, we write down what we want and how we'll know. If the cause is unknown or somebody still has to choose, we read a plan before anything is built. If we did all of it for spelling mistakes, people would soon approve plans without reading them, and then we'd miss the one about billing."
+    rubric:
+      - "Puts the separate copy and the proof on every ticket."
+      - "Ties the description and the plan to something in the ticket, such as two meanings or an open choice."
+      - "Says what it costs to do everything every time."
+
+  - id: e2.c.passed-and-wrong
+    lesson: 01-same-ticket-twice
+    objective: e2.flow
+    prompt: "You run a team that makes an app for a theater. The ticket said \"Stop selling seats too close to the start.\" An agent built it and all the tests passed. Now sales stop three hours before every show, and the theater wanted ten minutes. An engineer says: \"We need better tests.\" What do you say, and what would the ticket have looked like?"
+    answer: "The tests were fine. The agent picked three hours and tested for three hours, so more tests would only have agreed with it. What was missing is something only the theater knew. The ticket should have said what we want, which is that people can buy a seat until they'd miss the beginning, and how we'd know: for a show at 7:30, you can buy at 7:19 and you can't at 7:21. If nobody knew the number yet, we could have asked the agent for a plan that lists its choices, and taken that one to the theater before it was built."
+    rubric:
+      - "Explains that the agent's tests check the agent's own choice."
+      - "Gives an example with a time or number that a wrong version would fail."
+      - "Says how the open choice could have been noticed before building."

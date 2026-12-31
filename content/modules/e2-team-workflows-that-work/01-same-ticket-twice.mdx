@@ -1,0 +1,210 @@
+import { FlumeToy } from "@/components/toys/flume-toy";
+import { QuietHours } from "@/components/visuals/quiethours";
+
+<Step>
+
+## The night texts stopped, and the clinics still complained
+
+In this lesson you'll decide how much care your team should take before and after an agent works on a ticket. Too little, and mistakes reach your customers. Too much, and fixing a typo takes half an hour.
+
+You manage eight engineers at Larkspur, a made-up company that sells a scheduling app to clinics. A ticket is a short note that asks for one change. On Monday, Raj, one of your engineers, picked up this one from Sam, the support lead: "Clients are getting reminder texts in the middle of the night. Please fix."
+
+Raj gave it to an <Term id="agent">agent</Term> and said to fix it. Ten minutes later the tests passed, and the change went out. The night texts stopped, because the agent had moved them to 8 the evening before.
+
+On Thursday, two clinics complained again. Clients who can't come phone as soon as they get the text, but nobody is at the front desk at 8 in the evening. So a clinic hears about a canceled 9:00 appointment at 8:00 the next morning, when it's too late to give the slot to somebody else.
+
+The agent had chosen 8 pm itself. It even said so, near the end of a long summary that Raj skimmed. Sam could have given the right answer in a minute, but nobody asked.
+
+You could now make every ticket go through more steps. Before you do, try it with another team, where you can see what each step costs.
+
+</Step>
+
+<Step>
+
+## Choose the steps for each ticket
+
+<FlumeToy />
+
+</Step>
+
+<Step>
+
+## What each step catches
+
+Two of the six tickets were fine with no steps at all, and that's normal. Anthropic, which sells Claude Code, says that ["in most cases, your first plain prompt"](https://code.claude.com/docs/en/best-practices) already does the right thing. The trouble is with the others, because they went wrong for four different reasons and no single step catches all four.
+
+| Step | Who does it | What it catches |
+|---|---|---|
+| **Write what you want, and how you'll know** | Whoever asked for it, with the engineer who picks it up | A ticket that can mean two things |
+| **Read the plan** | The agent writes it, and the engineer reads it | A wrong idea about the cause, and choices that nobody has made yet |
+| **Give the agent its own copy** | The tool does it | Work that gets mixed up with somebody else's |
+| **Look at proof** | The agent shows it, and the engineer looks | A slip in what was built |
+
+The last two belong on **every ticket**. You can't tell from a ticket whether the agent will slip, or whose half-finished work is in the folder, and both steps are cheap. In Claude Code, a separate copy is one extra option when you start it, and [it leaves out changes that nobody has saved to git yet](https://code.claude.com/docs/en/worktrees#choose-the-base-branch). For proof, ask for [the command it ran and what came back](https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run), or a picture of the screen. "All tests pass" doesn't tell you much, as Raj found out. For a typo, looking at the proof takes a few seconds.
+
+The first two **depend on the ticket**, so ask two questions about it:
+
+- **Could two people on your team read it and build different things?** Then write down what you want. Length doesn't tell you this. "The kids' price should go up to 13" is shorter than the ticket about 40 pages of photos.
+- **Is anything still unknown, like the cause, or a choice that somebody should make?** Then read a plan before anything is built.
+
+If you skip the plan, a good description and a look at the proof can still catch a wrong idea. You find out after it's built, though, and it has to be built again. That can be a fair price when building is quick and nobody is waiting. It's a bad one when the work takes a day, or when the wrong version would be hard to notice.
+
+<Check
+  id="e2-1.check-plans"
+  objective="e2.flow"
+  question="You manage the engineers at a hotel chain. After a bad mistake, you asked for a plan on every ticket, and a person has to approve it before the agent builds. Of about 40 tickets a week, 25 are small changes to words and pictures. Three weeks later, you notice that people approve most plans within ten seconds. What do you change?"
+  options={[
+    "Ask people to spend at least a minute on every plan from now on",
+    "Stop asking for plans, and look at the proof on every ticket instead",
+    "Ask for a plan only if the cause or a choice is still open",
+    "Have a second agent approve the plans, so that nobody has to read them",
+  ]}
+  answer={2}
+  why={{
+    0: "They'd be spending 25 minutes a week on plans that have nothing in them to find. They'd soon be skimming again.",
+    1: "You'd catch slips. But a wrong idea would only show up after it was built, if anybody noticed it at all.",
+    3: "It can check that a plan makes sense. It can't know which choice the hotels would have made, and that's why you wanted plans.",
+  }}
+  explain="When most plans have nothing to decide in them, people learn to click through, and they'll click through the important one too. With about 15 plans a week, each one is there for a reason, and it's worth reading."
+/>
+
+</Step>
+
+<Step>
+
+## Rewrite a ticket that could mean two things
+
+Here's another ticket at Larkspur, from Jordan in Sales: **"Brightpath says people are missing from the day page. Please fix ASAP."** Brightpath is a group of clinics, and the day page shows a front desk who's coming in today.
+
+You spend five minutes with Jordan and find out the following. When a client cancels, they disappear from the page. The people at Brightpath's front desk want to go on seeing them, so that they can phone and offer another day. They also use the total at the bottom to plan the day, and it should only count people who are coming. Jordan doesn't know whether other clinics would want this too.
+
+<WriteThenCompare
+  prompt="Rewrite the ticket for whoever picks it up, a person or an agent. Say what you want, how you'll know that it worked, and what's still undecided."
+  rows={7}
+  checklist={[
+    "Says who needs this, and what they'll do with it.",
+    "Gives an example with numbers that a wrong version would fail.",
+    "Says what should stay as it is.",
+    "Says what's undecided, and who will decide.",
+  ]}
+>
+
+> **What we want:** The front desk at Brightpath can see who canceled today, so that they can phone them and offer another day. Keep canceled appointments on the day page, crossed out.
+>
+> **How we'll know:** On a day with ten bookings, two of them canceled, the page shows ten people, two are crossed out, and the total says eight.
+>
+> **Leave alone:** Canceled clients still don't get a reminder text.
+>
+> **Not decided:** Whether every clinic gets this, or only Brightpath. Jordan is asking two other clinics. Plan it, but don't build it until we know.
+
+</WriteThenCompare>
+
+The engineer didn't have to write this alone, and neither did Jordan. Jordan knew what the clinic wanted, and somebody who knows the app thought of the total. If you'd like one habit for the whole team, ask that question together: "What would we look at to know that it worked?"
+
+</Step>
+
+<Step>
+
+## Run the night texts ticket both ways
+
+<AgentLab
+  id="e2-1"
+  goal="Have an agent fix Sam's ticket twice: once with “fix it”, and once with the four steps. Then compare when each text goes out."
+  permissions="accept edits for the first run and plan mode for the second. The agent may ask before it runs a command"
+  questions={[
+    "Which choices did the agent make in the first run, and did it tell you about them?",
+    "Which question in the plan could only Sam have answered?",
+    "How many minutes of your own time did each run take?",
+  ]}
+>
+
+You need Node.js 22 or later, and git. Paste the setup command above into your terminal. It opens Claude Code in a small copy of the program that works out Larkspur's reminder texts. Then paste this line, which turns the folder into a git project. It also leaves some of Raj's half-finished work in the folder, because real folders often have some:
+
+<Prompt label="Set up the project" text={`! bash setup.sh`} />
+
+**1. Just fix it.** Write down the time, and paste this:
+
+<Prompt label="Prompt 1: just fix it" text={`Fix the ticket in ticket.md. Don't commit it.`} />
+
+Read what the agent says at the end. Would you send this out? Decide before you go on, and then type `/exit`.
+
+**2. The same ticket, with the steps.** This opens Claude Code again, in plan mode and in its own copy of the project. The copy doesn't have Raj's work in it, or the fix you've just made.
+
+<Prompt
+  label="Your terminal"
+  text={`cd ~/starboard-labs/e2-1-same-ticket-twice && claude --permission-mode plan --worktree quiet-hours`}
+/>
+
+<Prompt
+  label="Prompt 2: say what you want, and ask for a plan"
+  text={`LARK-418 is in ticket.md. Plan it, and don't build anything yet.
+
+What we want: clients get their reminder at an hour when it's useful to them and to the clinic.
+How we'll know: node preview.mjs lists every reminder and when it goes out. I'll compare that list before and after.
+Leave alone: the wording of the texts, and the number of hours that each clinic chose.
+
+In the plan, list every choice that the ticket leaves open. For each one, say what you'd pick, and what that would mean for Drew, who has a 9:00 appointment at Quayside Podiatry. Mark the ones that Sam should decide.`}
+/>
+
+Don't approve the plan yet. Read the choices, and look at what each one means for Drew. Then choose to keep planning, and give the agent Sam's answers:
+
+<Prompt
+  label="Prompt 3: what Sam said"
+  text={`I asked Sam. Put these answers in the plan:
+
+- Clients who can't come phone the clinic as soon as they get the text. The front desk is open from 8 am to 6 pm. So texts should only go out from 8 am to 5 pm. A text at exactly 5 pm is fine.
+- If a text would go out at any other time, send it earlier, at the last 5 pm before that.
+- Somebody who books after their text would have gone out doesn't need one.
+- It's the same for every clinic, on every day of the week.
+
+Once I approve the plan, build it. Don't commit it. Then run npm test and node preview.mjs, and show me each reminder that moved, with its old and new time copied from the output. Then tell me anything you decided that Sam and I didn't.`}
+/>
+
+Approve the plan when it matches. When the agent has finished, look at the list of reminders that moved. Then type `/exit`, and if it asks about the worktree, choose to **keep** it.
+
+**3. Compare them.** This tries both versions on eight new bookings. The agent has been told not to open the script, so run it yourself:
+
+<Prompt label="Your terminal" text={`cd ~/starboard-labs/e2-1-same-ticket-twice && node compare.mjs`} />
+
+<LookFor>
+We ran the first prompt twice, and the steps once.
+
+- **The first run does good work.** Both times, the agent stopped the night texts, corrected the front desk's page as well, and added tests. If you only read the ticket, you'd say it was finished.
+- <Trap /> **The hour was a guess.** Both times, it chose 8 am to 8 pm. The comparison marked five of the eight texts as going out at a time Sam doesn't want. Yours may choose other hours.
+- **It told us.** Both summaries said that the hours were its own choice. Look for that in yours. It came after the work was done, among several other things to read.
+- <Trap /> **Raj's work is mixed in.** In the first version, the texts say "at undefined" where the clinic's name should be, because Raj hadn't finished. Both times, the agent warned us about it and left it alone. Somebody still has to pull the two changes apart.
+- **The plan asked for what only Sam knew.** Ours marked the hours, and whether to move a text earlier or later, as questions for Sam. With the answers, all eight texts went out when Sam wanted.
+- **What it cost.** Our plan listed eight choices, and somebody has to read them and ask Sam. For this ticket, that's worth it. For a typo, it wouldn't be.
+</LookFor>
+
+</AgentLab>
+
+</Step>
+
+<Step>
+
+## What the plan changed
+
+You can follow this part if you haven't done the lab. Drew has an appointment at 9 on Wednesday morning and can't come. Here's when the reminder went out in each version.
+
+<QuietHours />
+
+A better agent wouldn't have solved this. It had two sensible options, and Anthropic's advice for that is plain: [Claude can't read your preference from the code](https://code.claude.com/docs/en/best-practices#write-a-specific-prompt), so if you care which one it picks, say so at the start. More tests wouldn't have helped either, because the agent would have tested for 8 pm.
+
+So what do you change on your team? Every ticket gets its own copy and a look at the proof, starting today. When Sam's next ticket comes in, Raj asks the two questions about it. If either answer is yes, somebody spends five minutes with Sam before the agent starts to build.
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- On **every ticket**, give the agent its own copy and look at proof that the work does what you wanted.
+- If **two people could read a ticket differently**, write down what you want and how you'll know.
+- If **the cause or a choice is still open**, read a plan before anything is built. It's the cheapest moment to find a wrong idea.
+- **A short ticket isn't always a clear one,** and a big one can be simple.
+- When a step hardly ever finds anything on one kind of ticket, **stop doing it there**.
+</Callout>
+
+**Try it this week:** take the next five tickets your team would give to an agent. For each one, have two people write down, separately, what they'd look at to know that it worked. Where their answers differ, rewrite the ticket before the agent starts.
+
+</Step>
