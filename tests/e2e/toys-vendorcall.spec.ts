@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-// "Thirty minutes with Wren" (J2.3): two calls that go badly and two that don't, by keyboard, on a phone and a desktop, then axe.
+// "Thirty minutes with Wren" (J2.1): two calls that go badly and two that don't, by keyboard, on a phone and a desktop, then axe.
 const SHOTS = process.env.SHOT_DIR;
 test.describe.configure({ timeout: 90_000 });
 

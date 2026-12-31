@@ -2,7 +2,7 @@ id: j4-cost-and-impact
 code: J4
 title: "Cost and impact"
 block: judge
-hours: 1.0
+hours: 0.75
 summary: "Explain what AI costs your team and what you get for it. Two lessons are ready: one takes a doubled bill apart so you can tell Finance what to cut, and one helps you choose a number that shows if AI is helping your team."
 objectives:
   - id: j4.cost
@@ -65,10 +65,6 @@ lessons:
       title: "The misleading dashboard"
       minutes: 10
       where: terminal
-  - slug: 04-budgets-caps-and-tier-defaults
-    title: "Budgets, caps and tier defaults"
-    summary: "→ cost calculator."
-    minutes: 10
   - slug: 05-exec-q-a
     title: "Exec Q&A"
     summary: "Including \"why aren't we 10x?\" → simulator."

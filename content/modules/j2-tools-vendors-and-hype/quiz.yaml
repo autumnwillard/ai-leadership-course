@@ -1,5 +1,4 @@
 # J2 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
-# Only J2.3 is written so far, so every question is about that lesson.
 title: "Tools, vendors and hype quiz"
 intro: "Three situations about buying an AI product. For each one, pick what you'd do and say how sure you are. You need all but one right to pass, and you can retake it any time."
 pass: 0.66

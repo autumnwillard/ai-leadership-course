@@ -2,7 +2,7 @@ import { createClient } from "@libsql/client";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-// The scenario simulator (J3.4) played by keyboard to two endings, resumed after a reload,
+// The scenario simulator (J3.3) played by keyboard to two endings, resumed after a reload,
 // plus render checks for <Trap>, <Compare> and code in AgentLab `setup`.
 // Lesson progress for the lessons touched here is reset before and after, so the order
 // of spec files (shared test DB) doesn't matter.

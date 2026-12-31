@@ -33,7 +33,7 @@ const PAGES = [
   "/m/j4-cost-and-impact",
   "/m/j5-risk-and-governance",
   "/m/e1-piloting-coding-agents", // nothing written yet
-  "/m/j2-tools-vendors-and-hype/01-reading-claims",
+  "/m/j2-tools-vendors-and-hype/05-tool-sprawl",
   "/glossary",
   "/review",
   "/settings",

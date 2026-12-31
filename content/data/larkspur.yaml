@@ -32,13 +32,13 @@ six_weeks: { how_to_with: 768, how_to_without: 840, cost_of_a_ticket: 12 }
 
 messages:
   help_chat_a_month: 60000 # every message typed into the app's help chat (J1.1)
-  support_tickets_a_month: 3900 # J3.4
+  support_tickets_a_month: 3900 # J3.3
   product_team_a_week_at_first: 25 # P2.3's lab week has 24, and P2.1 says about 100 a month
   product_team_a_day: 25 # P2.4, once everything for the product team goes to the agent
   minutes_to_sort_one: 4
   minutes_to_check_one: 1
 
-# Moving new customers' old appointment books into Larkspur by hand (J2.3)
+# Moving new customers' old appointment books into Larkspur by hand (J2.1)
 old_books: { a_month: 60, spreadsheets: 42, paper_diaries: 18, dollars_each_by_hand: 30 }
 
 # What one engineering team of 14 spends on its own AI tools (J4.1)

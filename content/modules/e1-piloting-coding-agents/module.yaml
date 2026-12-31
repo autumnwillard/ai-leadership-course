@@ -2,7 +2,7 @@ id: e1-piloting-coding-agents
 code: E1
 title: "Piloting coding agents"
 block: engineering
-hours: 1.0
+hours: 0.75
 summary: ""
 artifact: "a one-page pilot plan"
 objectives:
@@ -13,13 +13,9 @@ objectives:
   - id: e1.cost
     text: "See a budget problem coming before the pilot spreads."
 lessons:
-  - slug: 01-pair-delegate-automate
-    title: "Pair, delegate, automate"
-    summary: "Harness vs. model → mode matcher."
-    minutes: 15
   - slug: 02-designing-a-fair-bake-off
     title: "Designing a fair bake-off"
-    summary: "Trust before parallelism as a pilot rule; feedback flags bias."
+    summary: "Which jobs to pair on, delegate or automate, then a fair comparison: trust before parallelism, and feedback that flags bias."
     minutes: 15
   - slug: 03-making-the-call
     title: "Making the call"
