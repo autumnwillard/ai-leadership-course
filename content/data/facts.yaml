@@ -2425,6 +2425,26 @@
   notes: 'Product terms, so recheck before relying on them. The page is undated. It lists an exception for some API customers, whose content may be used to train safety classifiers. Rating an answer on a personal plan can share that conversation even after opting out.'
   tags: [j5]
 
+- id: openai-training-off-keeps-chats
+  claim: 'In ChatGPT, turning off the setting that lets OpenAI train on your chats doesn''t delete or hide the chats you''ve saved.'
+  source: https://help.openai.com/en/articles/7730893-data-controls-faq
+  sourceTitle: 'OpenAI Help Center, "Data Controls FAQ"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"Turning off Improve the model for everyone does not delete or hide saved chats." Product terms, so recheck before relying on them. The page is undated.'
+  tags: [j5]
+
+- id: openai-deleted-chats
+  claim: 'A deleted ChatGPT chat leaves the account at once and can''t be restored. OpenAI schedules it for removal from its systems within 30 days, unless it has to keep it longer for security or legal reasons.'
+  source: https://help.openai.com/en/articles/8809935-how-to-delete-and-archive-chats-in-chatgpt
+  sourceTitle: 'OpenAI Help Center, "How to delete and archive chats in ChatGPT"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"You cannot restore a deleted chat in ChatGPT or through OpenAI Support." Chats already separated from the account and de-identified are another exception. Product terms, so recheck before relying on them.'
+  tags: [j5]
+
 - id: anthropic-personal-training
   claim: 'Anthropic uses chats from personal Claude accounts to improve its models if the person allows it, or if a chat is flagged for safety review.'
   source: https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training
@@ -2446,13 +2466,13 @@
   tags: [j5]
 
 - id: eu-breach-72-hours
-  claim: 'Under EU data protection law, a company responsible for personal data has to tell the regulator about a breach within 72 hours of becoming aware of it, unless it''s unlikely to put people at risk.'
+  claim: 'Under EU data protection law, a company responsible for personal data has to tell the regulator about a breach within 72 hours of becoming aware of it, unless it''s unlikely to put people at risk. A company that handles the data for somebody else has to tell them without undue delay.'
   source: https://www.edpb.europa.eu/sme-data-protection-guide/data-breaches_en
   sourceTitle: 'European Data Protection Board, guide for small businesses, "Data breaches"'
   date: "2026-12-30"
   checked: "2026-12-30"
   confidence: primary
-  notes: 'GDPR Article 33. A company that handles data for somebody else has to tell that customer without undue delay. The page is undated. Whether a paste into an AI tool counts as a breach is for Privacy or Legal to decide.'
+  notes: 'GDPR Article 33. The 72 hours are for the company responsible for the data, not the one handling it for them (Article 33(2)). The page is undated. Whether a paste into an AI tool counts as a breach is for Privacy or Legal to decide.'
   tags: [j5]
 
 - id: us-copyright-needs-a-person

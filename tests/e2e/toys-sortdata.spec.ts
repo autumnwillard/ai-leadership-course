@@ -50,7 +50,7 @@ for (const width of [1280, 390]) {
     await expect(s.getByRole("heading", { name: "Good news in the team chat" })).toBeFocused();
     await decide(/Call Nina now/, "What Nina tells you");
     await decide(/Send your notes to Privacy now/, "Why was the wrong tool the easy one?");
-    await decide(/Get the approved tool to accept large files/, "\"So nothing happens to Nina?\"");
+    await decide(/get the tool to accept large files/, "\"So nothing happens to Nina?\"");
     await decide(/Thank Lena/, "A month later");
     await expect(s.getByText("Good ending")).toBeVisible();
     if (SHOTS) await s.screenshot({ path: `${SHOTS}/paste-${width}-good.png` });
@@ -77,11 +77,12 @@ for (const width of [1280, 390]) {
     await clean(page);
     await press(/^Ask Privacy or HR first/);
     await expect(status).toContainText("too late");
+    await press(/^One line for each appointment/);
     await press(/^Patients' names/);
     await press(/^Notes on why/);
     await expect(status).toBeEmpty();
     await press(/^The approved tool/);
-    await expect(status).toContainText("it never needed a name");
+    await expect(status).toContainText("It only needed totals");
 
     await press("Next job");
     await press(/^Line 40/);

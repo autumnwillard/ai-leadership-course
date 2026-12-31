@@ -33,7 +33,7 @@ lessons:
   - slug: 03-data-and-shadow-ai
     title: "Handle private data in the wrong AI tool"
     summary: "Somebody good on your team pasted a customer's patient list into a personal AI account. Decide what to do, then make the safe way the easy one."
-    minutes: 14
+    minutes: 15
     objectives: [j5.data]
     goals:
       - text: "Get the facts in the first hour, and tell the people who decide what happens next."
@@ -44,9 +44,13 @@ lessons:
         practice: "Write to your team the next morning"
     sources:
       - fact: eu-breach-72-hours
-        for: "The EU deadline for telling a regulator"
+        for: "Who has to tell whom about a breach in the EU, and how soon"
       - fact: openai-personal-and-business-training
         for: "When OpenAI trains on what you type"
+      - fact: openai-training-off-keeps-chats
+        for: "What turning training off does to saved chats"
+      - fact: openai-deleted-chats
+        for: "What happens to a chat you delete"
       - fact: anthropic-personal-training
         for: "When Anthropic trains on chats from personal accounts"
       - fact: anthropic-business-training

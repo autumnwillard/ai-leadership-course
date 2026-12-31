@@ -5,7 +5,7 @@ cards:
     lesson: 03-data-and-shadow-ai
     objective: j5.data
     prompt: "You manage the front office of a group of vets. At 5 pm, a receptionist tells you they used a free AI app this morning to write 60 reminder letters. They pasted in the owners' names, addresses and unpaid bills. They ask if they should delete the chat. What do you say, and what do you do before you go home?"
-    answer: "Thank you for telling me today. Please don't delete it yet. Can you show me what you pasted, and tell me which app it was and whether anybody else has it? I'd write that down, then call whoever handles privacy for the group this evening with what we know and what we don't. They decide whether the owners have to be told. Tomorrow I'd ask why the app was easier than our own system, and fix that."
+    answer: "Thank you for telling me today. Please stop using that chat, and don't delete it yet. What kind of details did you paste, which app was it, and does anybody else have a copy? I'd write that down, then call whoever handles privacy for the group this evening with what we know and what we don't. They decide whether the owners have to be told. Tomorrow I'd ask why the app was easier than our own system, and fix that."
     rubric:
       - "Thanks them, and asks what went where without blaming them."
       - "Keeps the chat until Privacy has said what to do with it."

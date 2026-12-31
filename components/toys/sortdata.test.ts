@@ -7,7 +7,7 @@ const byId = (id: string) => JOBS.find((j) => j.id === id)!;
 
 test("each job is done only by leaving out what it doesn't need and picking a place that allows the rest", () => {
   expect(wins(byId("article"))).toEqual(["approved -", "any -margin", "approved -margin"]);
-  expect(wins(byId("export"))).toEqual(["approved -names,notes"]);
+  expect(wins(byId("export"))).toEqual(["approved -rows,names,notes"]);
   expect(wins(byId("log"))).toEqual(["approved -password"]);
   expect(wins(byId("review"))).toEqual(["ask -", "ask -pay"]);
 });

@@ -35,7 +35,7 @@ export const RULES: Rule[] = [
     what: "Somebody in Support pastes a customer's complaint, with names and phone numbers, into a free AI tool.",
     ways: [
       { id: "vague", text: "Be careful with customer data.", fail: "They thought they had been careful, because the customer had asked for a quick answer. You found out by accident, two weeks later." },
-      { id: "clear", text: "Customers' details go only into tools on our approved list. If some end up anywhere else, tell the owner the same day. You won't be in trouble for telling us.", ok: "They noticed, and told the owner within the hour. The details were deleted from the tool, and Legal knew the same day." },
+      { id: "clear", text: "Customers' details go only into tools on our approved list for them. If some end up anywhere else, tell the owner the same day, and don't delete anything until they say so. You won't be in trouble for telling us.", ok: "They noticed, and told the owner within the hour. Legal knew the same day, and said when to delete the details from the tool." },
       { id: "ban", text: "Never put customer data into any AI tool.", fail: "Support writes to customers all day, so people kept doing it and stopped mentioning it. This one came out when the customer asked." },
     ],
     out: "The page didn't mention customers' details, so it didn't occur to anybody to ask.",
