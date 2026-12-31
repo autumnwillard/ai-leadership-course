@@ -130,6 +130,7 @@ Now open `update-w45-before.md` and `update-w45-after.md` and compare them. If t
 It's tempting to put everything in `CLAUDE.md`. But the agent reads the whole file every time, whatever the job is, and [Anthropic says](https://code.claude.com/docs/en/memory) it follows a long file less well. They suggest keeping it under 200 lines. A few habits help with that:
 
 - **Wait until you've [corrected something twice](https://code.claude.com/docs/en/memory#when-to-add-to-claude-md).** The first time might be a one-off.
+- **Then ask whether a script could catch it.** A script can find "next Friday" or a customer's name in an update every time, so have the agent write one and run it on each draft. If a script couldn't judge it, such as whether the update explains the numbers well, write the rule down.
 - **Write rules you could check.** You can look at an update and see whether it "reports the failure rate next to last week's". You can't do that with "be accurate".
 - **Leave out what the agent can see for itself,** such as which files are in the folder.
 
@@ -203,6 +204,6 @@ The agent will usually follow what's in the file, but [nothing forces it to](htt
 - If it must never go wrong, **add a check that can stop it**.
 </Callout>
 
-**Try it this week:** when you catch yourself typing a correction for the second time, add it to `CLAUDE.md`. Then start a new session and see if the agent follows it.
+**Try it this week:** when you catch yourself typing a correction for the second time, ask whether a script could catch it. If it could, have the agent write one and run it on the next draft. If it couldn't, add the rule to `CLAUDE.md`, start a new session and see if the agent follows it.
 
 </Step>
