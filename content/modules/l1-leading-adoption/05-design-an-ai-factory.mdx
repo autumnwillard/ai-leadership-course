@@ -1,0 +1,173 @@
+import { DriftToy } from "@/components/toys/drift-toy";
+import { FactoryToy } from "@/components/toys/factory-toy";
+import { Lamps } from "@/components/visuals/factory";
+
+<Step>
+
+## Build a line that agents run
+
+In this lesson you'll build an AI factory: a line where requests go in at one end, <Term id="agent">agents</Term> do the work, and finished changes come out for customers. You'll decide what checks the work on the way, and where a person still has to.
+
+You lead a product team at Larkspur, a made-up company that sells a scheduling app to clinics. Clinics send you about 100 requests a month. Most are small, like a button with a confusing name, and your team gets to about 20 of them. The other 80 wait, and some clinics have been asking since spring.
+
+You have $2,000 a month to try something else. Agents will pick up each request, change the app and pass it down the line. You decide what stands on the line after them. If you put nothing there, their mistakes go straight to clinics, and a mistake in how bookings work means that a patient doesn't turn up. If you read everything yourself, you'll be the reason that requests still wait.
+
+Run the line once as it is, and see what gets out. Then change it.
+
+<FactoryToy />
+
+</Step>
+
+<Step>
+
+## Decide where a person is worth the wait
+
+You probably found that no single station fixes the line. These are the choices that made the difference, and they work for other lines too:
+
+- **Sort first.** Until you sorted the requests, a new button name got the same treatment as a change to bookings. Once each kind had its own line, you could spend your hours on the kind that hurts.
+- **Put the cheap checks before the expensive one.** If tests stop a broken change, you don't spend two hours finding out that it's broken.
+- **Watch what you can undo.** For wording, it was fine to let a mistake out and put it back the same day. For bookings that was too late, because the patient had already missed the visit.
+- **Decide early or read late.** Agreeing with the clinic first took an hour, and reading the finished work took two. Deciding early gets more done, but then nobody has read what was built. [J5.3](/m/j5-risk-and-governance/03-work-nobody-understands) is about what that can cost you.
+
+The toy left out one thing: work that keeps failing. There, a second try always worked. A real agent can go around the same mistake all night, and you pay for each try. So give the line a limit. After two failed tries, the request goes to a person, along with what the agent tried.
+
+People who build software call this a software factory. [Addy Osmani](https://addyosmani.com/blog/software-factories/), an engineer who now works on Claude Code at Anthropic, describes it as many agents working at once, "fed by a queue of work and drained through a review gate". What happens after release goes back into the queue as new requests. The article gives a rule for how far to let it run by itself: only as far as you can "cheaply and reliably verify".
+
+</Step>
+
+<Step>
+
+## Can you turn the lights off?
+
+A factory with only machines in it can run in the dark, because machines don't need to see. So when no person reads what the agents make, people call it a dark factory. Whether that works for software is a real argument, and it isn't settled.
+
+<Lamps />
+
+StrongDM's rules include "Code must not be reviewed by humans". Its team also found out how agents get past a check. When the tests were narrow, the agent wrote code that passed them and did nothing useful. So the team [wrote its own descriptions of what a customer should be able to do](https://factory.strongdm.ai), and often kept them where the agent's code isn't stored. That's worth copying even if you read everything: **the agent that does the work shouldn't be able to change the check.** The post doesn't say how well the finished software held up.
+
+Dex Horthy, who ran a company called HumanLayer, [tried it for a few months in 2025](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/wsff.md). The tests weren't the problem. Now and then something broke that the agents couldn't fix, and somebody had to dig into code that nobody had read for months. The third time, they decided to write it again from scratch. Horthy's view is that agents make code harder to change over time, and that today's tests of AI don't measure it. "I can't prove this," the post says. "You can't prove it either."
+
+Notice what each of them sells. StrongDM sells security software and recommends the tools that its factory uses. HumanLayer sold a tool that helps people plan and check agents' work, and in November it [joined a company called Factory](https://www.humanlayer.dev/blog/humanlayer-joins-factory), which sells agents that write software. PostHog, in the middle of the picture, sells tools that show how people use a product. It says that agents do better when they have that information.
+
+You don't have to choose a side for your whole team. In your line, wording could run in the dark while the light stayed on for bookings.
+
+</Step>
+
+<Step>
+
+## Notice when the work gets worse
+
+Suppose your line has run well for a season, and you've stopped looking at it closely. Then something around it changes. Maybe clinics start to ask for different things, or a system that the app depends on is updated. The line keeps going, and its checks still look for last season's mistakes.
+
+<DriftToy />
+
+"Tests passed" and "Changes shipped" are the numbers that a factory gives you for free, and both of them looked good while the work got worse. The useful ones came from outside the line: a person who read a few pieces, or customers who used them. Reading five a week is cheap, as long as you choose them at random. If you choose the ones that look odd, you'll miss the mistakes that look fine.
+
+Decide now what you'll do when a gauge moves. For example: "If I'd send back two of the five, that kind of work stops until we know why." It's easier to stop a line when you agreed on it earlier.
+
+</Step>
+
+<Step>
+
+## Know when not to build one
+
+A factory takes weeks to set up, and somebody has to look after it. It's worth that when three things are true:
+
+1. **There's plenty of similar work.** If each request is different, you'd build a new line every time.
+2. **You can tell quickly if a piece is good.** If only an expert can tell, after a long read, then the expert is the whole factory.
+3. **Somebody understands the result.** They can say what it should do, and they'd know where to look if it went wrong.
+
+When one of these is missing, a person working with one agent is usually better.
+
+<Check
+  id="l1-5.check-build"
+  objective="l1.factory"
+  question="You run operations for a chain of 200 hotels, and you can pay for one factory. Which work do you give it?"
+  options={[
+    "Planning what to do with the 6 hotels that lose money, since each plan is worth the most",
+    "Answering the 90 guests a week who were hurt or had something stolen, since they need a fast reply",
+    "Correcting 400 listings a week on travel sites, where the right details are in your own records",
+    "Writing 300 posts a week for the hotels' own pages, since nobody has time to write them now",
+  ]}
+  answer={2}
+  why={{
+    0: "Six plans that have little in common don't need a line. Do these with your best people, and give each of them an agent.",
+    1: "There's enough of it, but a careless answer can make things worse and can't be taken back. A person should decide on every one.",
+    3: "An agent could write them. But you'd have no quick way to tell a good post from a dull one, so you'd ship 300 guesses a week.",
+  }}
+  explain="The listings are all alike, a script can compare each one with your records, and a wrong one can be corrected the same day. That's why a person would only have to see the few where the records themselves look wrong."
+/>
+
+<Check
+  id="l1-5.check-pile"
+  objective="l1.factory"
+  question="A museum's agents write descriptions of 30,000 objects for its website. One curator reads each one before it goes live, and 2,000 are waiting. Most objects are ordinary, like coins and spoons. About 1 in 20 are human remains or were taken in a war, and a wrong word about those causes real hurt. What do you change first?"
+  options={[
+    "Have a second agent read them all in place of the curator, and publish whatever it approves",
+    "Send only the sensitive objects to the curator, plus a few random ordinary ones every week",
+    "Hire two more curators for a year, so that every description is still read before it goes live",
+    "Turn off half of the agents until the curator has caught up with the 2,000 that are waiting",
+  ]}
+  answer={1}
+  why={{
+    0: "It would clear the pile. It would also publish the sensitive ones with nobody deciding on the words.",
+    2: "It's safe, and you'd pay three experts to read mostly about spoons. When the year ends, the pile starts again.",
+    3: "The pile would stop growing, but the curator would still spend 19 hours in 20 on objects that hardly need them.",
+  }}
+  explain="A wrong date on a spoon can be corrected when somebody notices. The curator's time matters for the objects where a mistake hurts people. Reading a few ordinary ones each week shows whether the rest are still fine, and whether the sorting puts any sensitive ones in the wrong place."
+/>
+
+</Step>
+
+<Step>
+
+## Design one on paper
+
+You can design a line before you choose any tools. Answer six questions, and if you can't answer one, that's what to work on first.
+
+<WriteThenCompare
+  prompt="Think of a kind of work that your team gets every week. In a sentence each: what goes in, what the agents do, what checks it, where a person decides, what happens when it fails, and how you'd notice it getting worse."
+  rows={8}
+  checklist={[
+    "Says what doesn't go in, as well as what does.",
+    "Has a check that the agent can't change, and that takes minutes or less.",
+    "Gives a person the part where a mistake would cost the most, and says when they step in.",
+    "Has a limit on how many times the line tries again.",
+    "Names one thing to look at every week that doesn't come from the line itself.",
+  ]}
+>
+
+> **Reports that clinics ask us for, about 30 a week**
+>
+> **Goes in:** requests for a count or a list from the clinic's own bookings. Anything that asks us for advice stays out.
+>
+> **Agents do:** find the bookings, build the report and write two lines on what it includes.
+>
+> **Checks:** a script adds up the report and compares it with the total in the app. The agents can't edit that script.
+>
+> **A person decides:** Nina, our analyst, reads any report with patients' names in it before it's sent, and the first one of any new kind.
+>
+> **When it fails:** after two tries it goes to Nina, with both attempts.
+>
+> **How we'd notice:** every Friday, Nina builds one report by hand and compares. We also count the clinics that ask for the same report twice.
+
+</WriteThenCompare>
+
+Start with one kind of work, and let a person read all of it for the first few weeks. What they send back tells you which checks you need. When they've stopped finding anything, you can start to let that kind through without them.
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- In an AI factory, agents take work from **a queue to the customer**, and what happens after release becomes new work.
+- **Sort by what a mistake would cost.** Let the cheap kind run by itself, and put people where it hurts.
+- Use checks that are **quick and that the agent can't change**, and put them before the person.
+- After **two failed tries**, the work goes to a person.
+- **Read a few finished pieces every week.** Passing tests won't tell you that the work got worse.
+- Don't build one for work that's **rare, hard to judge, or that nobody understands**.
+</Callout>
+
+**Try it this week:** take the last 20 requests your team finished, and sort them by what a mistake would have cost. If there's a big pile where the answer is "we'd fix it the same day", write down how you'd check one of those in under a minute.
+
+</Step>

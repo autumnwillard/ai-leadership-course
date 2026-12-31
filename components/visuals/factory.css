@@ -1,0 +1,19 @@
+/* L1.5's lamps: how much of the agents' work people still read. */
+.hz-lamps { display: grid; gap: 1.5rem; }
+@media (min-width: 40rem) { .hz-lamps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } }
+.hz-lamps svg { display: block; width: 100%; max-width: 11rem; margin: 0 auto 0.75rem; }
+.hz-lamps p { font-size: 0.9375rem; line-height: 1.45; }
+.hz-lamps p b { display: block; font-size: 1.0625rem; color: var(--ink); }
+.hz-lamps p span { font-weight: 700; color: var(--cyan); }
+.hz-lamps p + p { margin-top: 0.375rem; }
+.hz-lamps a { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
+.hz-lamps .is-lamp { fill: var(--hull); stroke: var(--azure); stroke-width: 1.5; }
+.hz-lamps .is-floor { fill: none; stroke: var(--flt); stroke-width: 1.5; }
+.hz-lamps .is-beam { fill: none; stroke: var(--flt); stroke-width: 1; stroke-dasharray: 2 4; }
+.hz-lamps [data-light="1"] .is-beam { fill: var(--cyan); fill-opacity: 0.14; stroke: none; }
+.hz-lamps [data-light="1"] .is-lamp, .hz-lamps [data-light="2"] .is-lamp { fill: var(--cyan); stroke: var(--cyan); }
+.hz-lamps [data-light="1"] .is-lamp { fill-opacity: 0.4; }
+.hz-lamps [data-light="1"] .is-floor { stroke: var(--azure); }
+.hz-lamps [data-light="2"] .is-beam { fill: var(--cyan); fill-opacity: 0.38; stroke: none; }
+.hz-lamps [data-light="2"] .is-floor { stroke: var(--ink); }
+.hz-lamps [data-light="2"] .is-lamp { filter: drop-shadow(0 0 6px var(--cyan)); }
