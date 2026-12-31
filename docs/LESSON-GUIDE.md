@@ -111,7 +111,8 @@ Larkspur is the made-up scheduling company, introduced in U0.4. Keep it thin.
 - The **problem** builds over time (the Outlook sync bug). The characters don't need backstories.
 - **Every detail affects a decision.** If it's only there for colour, cut it.
 - **Every lesson makes sense alone.** Say who someone is the first time they appear: "Gwen, the VP of Product".
-- **Use the main five:** Priya (product manager), Marcus (engineering manager), Gwen (VP of Product), Jordan (Sales), Sam (Support).
+- **Use the main six:** Priya (product manager), Marcus (engineering manager), Dana (designer), Gwen (VP of Product), Jordan (Sales), Sam (Support).
+- **Take its numbers, prices, dates and people from** [`content/data/larkspur.yaml`](../content/data/larkspur.yaml), and add new ones there. `lib/larkspur.test.ts` checks the ones that could drift.
 
 ## Why
 
