@@ -1,6 +1,6 @@
 # E2 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
 title: "Team workflows that work quiz"
-intro: "Nine situations about getting good work out of agents as a team. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
+intro: "Twelve situations about getting good work out of agents as a team. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
 pass: 0.8
 questions:
   # 01 · Give an agent the same ticket twice

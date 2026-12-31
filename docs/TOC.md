@@ -22,7 +22,7 @@
 >
 > ⭐ marks a **core** lesson in the Use block. The other Use lessons are optional, and the app labels them "Go deeper". Every lesson in the other blocks is core.
 >
-> **Total ≈ 31 h:** Use 11.5 · Judge 4.75 · Lead 2.1 · Engineering 4.2 · Product 6.1 · Capstones 2.5 (with slack for labs running long). **34 agent labs.**
+> **Total ≈ 31 h:** Use 11.5 · Judge 4.75 · Lead 2.1 · Engineering 4.65 · Product 6.1 · Capstones 2.5 (with slack for labs running long). **34 agent labs.**
 
 ---
 
@@ -114,7 +114,7 @@
 
 ---
 
-# Engineering track (4.2 h)
+# Engineering track (4.65 h)
 
 ### E1. Piloting coding agents (0.75 h)
 1. **Run a fair test of two coding agents.** Design a three-week test, then turn over a card with the truth: easy jobs, a fan and counting too early pick the wrong agent by a lot. Which jobs to delegate, pair on, automate or keep by hand, and what to do when there's no difference to see.
@@ -123,7 +123,7 @@
 
 *Artifact: a one-page pilot plan.*
 
-### E2. Team workflows that work (1.75 h)
+### E2. Team workflows that work (2.2 h)
 1. 🧪 [T] **Give an agent the same ticket twice.** "Just fix it" against four short steps: say what you want, read the plan, give the agent its own copy, look at the proof. Choose which steps every ticket gets and which only some need, then try both on one vague ticket.
 2. 🧪 [T] **Put what agents need to know in the code.** Decide what to lock, what one command should check and what to write down, in which order. Watch a new agent work to find what's missing, then give one the same job four times and add a piece after each.
 3. **Plan two weeks of work for people and agents.** What goes first, what can run side by side and how much people can read → a two-week board with clashes, waits and a surprise, then two questions that turn a vague request into a job.
@@ -131,7 +131,7 @@
 
 *Artifact: the repo diff from E2.2.*
 
-### E3. Review, quality and security (1.25 h)
+### E3. Review, quality and security (1.7 h)
 1. **Keep up when code changes triple.** Where the wait moves: reading, then tests, then merging. What an AI reviewer catches and misses, and the case for fewer changes → four weeks of one team's changes, then ten comments from an AI reviewer.
 2. 🧪 [T] **Turn a repeated review comment into a check.** Decide which repeated comments a script could catch, and which to make impossible or leave to a person. Test the check on good and bad changes, run it on everybody's, and tell the team.
 3. **Decide which code changes a person has to read.** Write rules that send each change to a person, an AI reviewer or the automatic checks, try them on last month's changes, and find out what slips through.
