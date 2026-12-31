@@ -114,11 +114,22 @@ Try it with a fifth job. When a client emails a clinic to ask for an appointment
 | **B:** middle, medium effort | 94 | 4 seconds | $180 |
 | **C:** small, high effort | 81 | 2 seconds | $36 |
 
-Which one would you choose? Write Gwen two or three sentences that say what Larkspur saves and what it gives up. Work out how many more suggestions would be wrong in a month, and how long they'd take to fix. Then compare yours with this one:
+Which one would you choose? Work out how many more suggestions would be wrong in a month, and how long they'd take to fix. Then tell Gwen.
+
+<WriteThenCompare
+  prompt="Write Gwen two or three sentences that say which setting you'd choose, what Larkspur saves and what it gives up."
+  checklist={[
+    "Names one setting, and says what it saves in a month.",
+    "Says how many more suggestions would be wrong in a month, and how long they'd take to fix.",
+    "Says what happens to the wrong ones, or what you'd check before you switch.",
+  ]}
+>
 
 > I'd move this job to setting B. It saves $720 a month, and receptionists get each suggestion eight seconds sooner. In our test, 3 more suggestions in 100 were wrong. That would be about 150 more a month, or five hours of receptionists' time, and they'd catch them before the client sees anything. I'd like to run 200 more emails first, because three is a small difference.
 
 Setting C looks cheaper still. But 16 more wrong in every 100 is 800 a month, and at two minutes each, that's nearly 27 hours of fixing to save another $144. So count what the mistakes cost you, as well as what the AI costs.
+
+</WriteThenCompare>
 
 In this example, every wrong time takes about as long to fix as any other. Often some mistakes are much worse than others, so read the wrong answers as well as counting them.
 

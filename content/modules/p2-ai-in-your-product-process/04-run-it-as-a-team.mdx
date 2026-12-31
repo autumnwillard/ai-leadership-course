@@ -67,7 +67,7 @@ Run the same test when anything changes, even if nothing seems wrong. That could
 
 ## Write a plan you and Sam can agree on
 
-Now put it on one page. Copy these five questions into a note and answer them for the agent that sorts Larkspur's messages. Write each answer so that somebody who joined last week could follow it.
+Now put it on one page. Answer these five questions for the agent that sorts Larkspur's messages. Write each answer so that somebody who joined last week could follow it.
 
 1. Who checks the agent's work, and who does it when they're away?
 2. What do they read each week?
@@ -75,13 +75,17 @@ Now put it on one page. Copy these five questions into a note and answer them fo
 4. Who sorts the messages while it's off?
 5. When do you test the agent again, and with what?
 
-When you've finished, read your answers as if you were Sam. Would you know whether checking is your job?
-
-</Step>
-
-<Step>
-
-## One way to fill it in
+<WriteThenCompare
+  prompt="Write the plan. When you've finished, read it as if you were Sam. Would you know whether checking is your job?"
+  rows={9}
+  checklist={[
+    "Names one person who checks, and somebody for when they're away.",
+    "Says how many messages they read, with the risky ones first.",
+    "Says exactly what makes them switch the agent off, with a number or a clear event.",
+    "Says who sorts the messages while it's off.",
+    "Says when to test it again, and which messages to use.",
+  ]}
+>
 
 Yours can be different. Check that every answer has a name, a number or a clear event in it, because "the team will keep an eye on it" is how you got here.
 
@@ -94,6 +98,8 @@ Yours can be different. Check that every answer has a name, a number or a clear 
 | When do we test again? | Before switching it back on, and after any change to the rules, the model or where messages come from. Use the set of messages we've sorted by hand |
 
 Would this have helped with Tidewater Yoga? You'd have read their message within about a week, because it was about leaving. They cancelled about three weeks after they wrote, so Sam's team would have had around two weeks to call them. They might still have left, but you'd have had a chance to help.
+
+</WriteThenCompare>
 
 <Callout title="Be careful who gets the number" kind="note">
 "One wrong out of ten" is there to help you decide whether to stop. If it becomes a target in somebody's report, there's pressure to make it look good, and the easy way is to read ten simple messages. Writing down how you choose the ten makes that harder to do.

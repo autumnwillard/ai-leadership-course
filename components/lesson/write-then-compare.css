@@ -1,0 +1,48 @@
+/* WriteThenCompare: the lesson check card's frame with the review card's text box and answer. HUD tokens only. */
+.wtc { position: relative; min-width: 0; margin: 2rem 0; padding: 1.125rem 1.25rem 1.25rem; border: 1px solid var(--edge); background: var(--hull); color: var(--ink); }
+.wtc-h {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-hud);
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.wtc-q { margin: 0 0 1rem; font-weight: 600; font-size: 1.0625rem; line-height: 1.5; }
+.wtc-l { display: block; font-size: 0.9375rem; font-weight: 700; color: var(--fg); }
+.wtc-l span { font-weight: 400; color: var(--dim); }
+.wtc textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--edge);
+  background: var(--plate);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+.wtc textarea:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-color: var(--cyan); }
+.wtc-empty { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-size: 0.9375rem; line-height: 1.45; color: var(--amber); }
+.wtc-empty:not(:empty) { margin-top: 0.625rem; }
+.wtc-empty svg { flex: none; width: 1rem; height: 1rem; }
+.wtc-acts { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+
+.wtc-ans { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 1.0625rem; }
+.wtc-ans > h3 { margin: 0 0 0.5rem; font-size: var(--text-label); }
+.wtc-ans fieldset { min-width: 0; margin: 1.25rem 0 0; padding: 0; border: 0; }
+.wtc-ans legend, .wtc-ans h4 { margin: 0; padding: 0; font-family: var(--font-sans); font-size: 0.9375rem; font-weight: 700; color: var(--fg); }
+.wtc-ans h4 { margin-top: 1.25rem; }
+.wtc-ans fieldset label { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.4375rem 0; font-size: 1rem; line-height: 1.5; cursor: pointer; }
+.wtc-ans fieldset input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0.125rem 0 0; accent-color: var(--cyan); cursor: pointer; }
+.wtc-ans fieldset input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.wtc-ans ul:where(.not-prose *) { margin: 0.25rem 0 0; padding-left: 1.25rem; list-style: square; font-size: 1rem; }
+.wtc-ans li:where(.not-prose *)::marker { color: var(--cyan); }
+.wtc-count { margin: 0.5rem 0 0; font-size: 0.9375rem; color: var(--dim); }
+
+@media (max-width: 560px) {
+  .wtc { padding: 0.875rem 0.875rem 1rem; }
+}

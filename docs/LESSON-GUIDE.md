@@ -10,6 +10,7 @@ Read this before writing or rebuilding a lesson. For the writing, the models are
    - **Later:** the second half has something to do as well, and it isn't another quiz question. It can be small, like a switch that changes a figure.
    - **Different from its neighbors:** check which toys the lessons on either side use. We already have plenty where you sort things into groups and press run.
    - **Answers stay hidden:** if you ask the reader to work something out, don't put your answer in plain view under the question.
+   - **Writing:** when the skill is writing something (a plan, a reply to a boss), use `<WriteThenCompare prompt="…" checklist={["…"]}>`, with your model answer in Markdown between the tags. It stays hidden until the reader compares or chooses to skip. Keep the checklist to three to five things you could tick for any good answer, whatever its wording. Nothing they write is saved.
 3. **Give it a goal.** "Can you ship 30 by 5 pm?" beats "Move the sliders." The learner should only be able to win by using the idea.
 4. **Vary it.** One lesson can be a single big toy, another a mystery, another a story with choices. Don't give every lesson a predict, a table, three checks and a takeaway box.
 5. **Keep only the checks that earn their place.** Two is plenty after a good toy. Cut any check the toy already covers.
