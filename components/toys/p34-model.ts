@@ -1,6 +1,6 @@
-/** The toys in P3.1 and P4.1. All situations and comments are made up. */
+/** The toys in P3.2 and P4.1. All situations and comments are made up. */
 
-/* --- "How rough should it be?" (P3.1): three choices about a prototype, three testers. */
+/* --- "How rough should it be?" (P3.2): three choices about a prototype, three testers. */
 export type Rough = { words: "vague" | "real"; rest: "finished" | "grey"; label: "off" | "on" };
 export type Said = { text: string; about: "question" | "looks" | "launch" | "lost" };
 
@@ -25,7 +25,7 @@ export function comments({ words, rest, label }: Rough): Said[] {
   ];
 }
 
-/* --- "What would answer it?" (P3.1): eight situations, eight ways to find out. */
+/* --- "What would answer it?" (P3.2): eight situations, eight ways to find out. */
 export type Tool = "proto" | "several" | "feel" | "commit" | "spec" | "spike" | "change" | "hand";
 export const TOOLS: { id: Tool; label: string; gives: string }[] = [
   { id: "proto", label: "Clickable prototype", gives: "Whether people understand a page" },

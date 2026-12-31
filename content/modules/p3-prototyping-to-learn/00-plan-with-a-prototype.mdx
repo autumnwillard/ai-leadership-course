@@ -1,0 +1,142 @@
+import { PlotsToy, SurpriseToy } from "@/components/toys/plots-toy";
+
+<Step>
+
+## Get six people to agree on the same thing
+
+You're a product manager (PM) for a made-up charity that looks after 40 community gardens. People rent a small plot and grow vegetables on it. In summer they go on vacation, nobody waters the plot, and they come home to dead plants. Many of them then give up. You'd like the charity's app to help them find somebody to water while they're away.
+
+Six people have to agree before Kofi, the engineer, builds it. So you did what you've always done, and wrote down what the app should do, for whom and why. That's called a requirements document, and you may know it as a BRD or a PRD. An <Term id="agent">agent</Term> helped you, so it only took a morning. It came to 14 pages.
+
+A week later, three of the six haven't opened it. The other three say it's fine. But when you ask them what they think you're building, Kofi describes a calendar, Hana, who runs the charity, describes helpers who get paid, and Bruno, who leads the volunteers, describes sprinklers.
+
+It made sense to start with a document when it took weeks to build anything that people could try. Now an agent can make a rough page that you can click through, called a **prototype**, in about the time it takes to write the document. So you can choose what people look at first.
+
+<PlotsToy />
+
+</Step>
+
+<Step>
+
+## What a prototype tells people, and what it can't
+
+You may not have tried every choice, so here's what each one does in the review:
+
+- **A page to try gives everybody the same picture.** People who read a description fill in the rest themselves, and they don't notice that they've done it. When Faye tries a page, they get stuck in the same place that a gardener would.
+- **Two pages are better than one.** With a single page, Wren only changes a word. With two that work in different ways, Wren can say what's wrong with both of them, and has an idea that's better than either.
+- **The notes say what no page can show.** That's why you're doing it, what you've already ruled out, and the rules. Without them, Otis can't tell you that a gate code is missing, because there's nothing on the page about gates.
+- **Making it look finished does harm.** It takes no extra time, but people talk about the colors, and Hana announces it.
+
+Uber's product managers tell a similar story. One of them said that [two hours of prototyping unblocked four weeks of discussion](https://www.uber.com/us/en/blog/ai-prototyping). That's one person's account, and Uber doesn't say how often it goes that well. Uber still writes requirements documents too. Its teams agree on the problem first, make an early prototype, and then write a sharper document, because a prototype doesn't show why you chose a direction or what you gave up for it.
+
+So the document doesn't go away. It gets shorter, and most of it comes later, when people have tried something and you know more.
+
+**Start with writing when there's little to see or try,** such as a change to how refunds are calculated. Do the same when a mistake would be serious or hard to take back. A page that you can click through would make a decision like that look easier than it is.
+
+</Step>
+
+<Step>
+
+## Plan the next part, and leave the rest open
+
+If you can try an idea in a day, you don't have to settle everything before anybody starts. You can agree on the first part, see what happens, and then decide about the rest. That changes when you find out that you were wrong.
+
+<SurpriseToy />
+
+The three problems come out in different ways. People trying a page will show you what's confusing. Only real use shows you what people forget, or stop doing after a week. And only an engineer can find out if the hard part can be built, because a prototype just pretends that it works.
+
+The second plan has a price as well. You can't tell Hana in week 1 exactly what everybody will have in week 8. What you can give Hana is a date when you'll know, and what you'll decide then: "After one garden has used it for a week, we'll decide if the other 39 get it, and I'll tell you on the 14th."
+
+<Check
+  id="p3-0.check-next-part"
+  objective="p3.plan"
+  question="You run the website of a small chain of swimming pools. Yesterday, eight swimmers tried two rough versions of a page for booking a lane, and seven of them managed with the second one. Your boss is delighted, and wants a plan with dates for everything on the wish list: lane booking, swimming lessons, birthday parties and gift cards. What do you suggest?"
+  options={[
+    "Give dates for all four, since the page has now been tested and it works",
+    "Build lane booking for one pool, and set a date to decide on what's next",
+    "Test pages for the other three first, and then give dates for all four",
+    "Write the requirements for all four, so that the dates are based on something",
+  ]}
+  answer={1}
+  why={{
+    0: "The swimmers showed you that they can follow one page. You don't know yet if they'll use it every week, or anything about the other three.",
+    2: "The pages would show you if people understand them. You'd still be giving dates for a year of work, and nobody has used any of it.",
+    3: "You'd describe parties and gift cards in detail before you've learned anything from the first part, and then rewrite it.",
+  }}
+  explain="You know enough to build one part, for one pool. A few weeks of real bookings will tell you things that change the other three. Your boss still gets a date, and it's the day you'll decide what comes next, with bookings to look at."
+/>
+
+</Step>
+
+<Step>
+
+## Cut a long document down
+
+Now try it with a different document. You work for a made-up bakery with three shops. Customers will soon be able to order a birthday cake online. Here's a short version of the document that you'd normally send around:
+
+1. Customers choose a cake, a size and the words on top, and see the price change as they do.
+2. They choose the shop and the day to pick it up.
+3. One in ten cakes ordered by phone has a mistake in the name.
+4. The market for celebration cakes is growing, and customers expect a modern, delightful experience.
+5. Orders close 48 hours ahead, and a week ahead for wedding cakes.
+6. We tried delivery last spring. Four cakes in 30 arrived broken.
+7. Only the shop on Elm Street has a kitchen for nut-free cakes.
+
+<WriteThenCompare
+  prompt="Say in a sentence or two what people will try in the prototype. Then write the short note that goes with it."
+  rows={8}
+  checklist={[
+    "Lets people try the choices, the price and the words on top, instead of describing them.",
+    "Says why you're doing it: the mistakes in names.",
+    "Says that you've ruled out delivery, and the reason.",
+    "Gives both rules that the pages could get wrong: the days, and where nut-free cakes are made.",
+    "Leaves out the line about the market.",
+  ]}
+>
+
+> **The prototype:** you order a cake with a name on it, watch the price change, and choose a shop and a day. I've made two versions. In one you type the name at the end, and in the other you see it on the cake as you type.
+>
+> **Why:** one in ten cakes we take by phone has a mistake in the name. I want customers to spell it themselves.
+>
+> **Ruled out:** delivery. We tried it last spring, and four in 30 arrived broken.
+>
+> **What the pages don't show yet:** orders close 48 hours ahead, or a week for wedding cakes. Only Elm Street can make nut-free cakes. Tell me if I've got either of those wrong, or if there's a rule that I've missed.
+
+The two versions differ in the part you're least sure about, which is how to stop the mistakes. The last sentence matters as well, because it asks people to look for what isn't there.
+
+</WriteThenCompare>
+
+<Check
+  id="p3-0.check-first-look"
+  objective="p3.plan"
+  question="You work for a city's bus company. When a bus is canceled, some passengers can get their money back, and the rules for who gets how much are about to change. The people from Finance, from the call center and from the drivers' side have to agree on them. An agent offers to make a clickable page where passengers ask for their money. What do you bring to the first meeting?"
+  options={[
+    "The clickable page, because everybody will picture the same thing",
+    "Two different clickable pages, so that people have something to compare",
+    "The new rules on one page, worked through for five passengers",
+    "A full requirements document, because money is involved",
+  ]}
+  answer={2}
+  why={{
+    0: "They'd all picture the same page. But the question is who gets how much, and the page would only show an amount.",
+    1: "Two pages help when you're unsure how something should work for the person using it. Here, both would hide the same rules.",
+    3: "It would have the rules in it, somewhere. Most people won't get that far, and nobody has agreed on the rules yet.",
+  }}
+  explain="Look for what people could disagree about. Here it's the rules, and you can't see those on a page with a button. Five examples, such as somebody with a monthly pass whose bus was 20 minutes late, let everybody say if the amount is right. The page can come after that."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- An agent can make a document or a prototype quickly. What's short is **the time people have to look at it**.
+- Let people **try something**, and they'll all picture the same thing. Show **two versions**, so they can say more than "nice".
+- Add **one page of notes**: why you're doing it, what you've ruled out, and the rules that nobody can see.
+- Keep it **rough**. If it looks finished, people talk about the colors, or think it's out.
+- Agree on **the next part**, and set a date to decide about the rest.
+</Callout>
+
+**Try it this week:** take a document that you're about to send around. Ask an agent for two rough pages that show the main idea in different ways, and cut the document down to one page of what they don't show. Then ask one person to try them before they read anything.
+
+</Step>

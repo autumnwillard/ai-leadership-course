@@ -1,4 +1,4 @@
-/** "Try an order page on your neighbor" (P3.2). What Nadia does is worked out from what's on the page and what you tell her. */
+/** "Try an order page on your neighbor" (P3.3). What Nadia does is worked out from what's on the page and what you tell her. */
 export type PartId = "discount" | "cake" | "icing" | "day" | "pickup" | "shops" | "order";
 export type SayId = "task" | "hint" | "look";
 export const PARTS: { id: PartId; name: string; /** You never asked for it. */ extra?: true }[] = [

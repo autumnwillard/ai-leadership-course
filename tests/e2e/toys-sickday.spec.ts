@@ -54,7 +54,7 @@ for (const width of [1280, 390]) {
     await top("A Tuesday in March, at Quarry Lane Physio");
     await expect(status).toHaveText("It's worse than what they had");
     await expect(t).toContainText("You didn't know about this, so the agent gave nobody a head start.");
-    await expect(t.getByRole("link", { name: "P3.3" })).toBeVisible();
+    await expect(t.getByRole("link", { name: "P3.4" })).toBeVisible();
     await shot("bad");
     await press("Change the spec");
     await press("Stop the project here");

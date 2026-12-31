@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
-// Plays the toys in U2.2, L1.2, P2.4, P3.1 and P4.1 to the end with the keyboard, on a desktop and a phone, then runs axe.
+// Plays the toys in U2.2, L1.2, P2.4, P3.2 and P4.1 to the end with the keyboard, on a desktop and a phone, then runs axe.
 test.describe.configure({ timeout: 90_000 });
 
 const press = (t: Locator, role: "radio" | "checkbox" | "button", name: string | RegExp) =>

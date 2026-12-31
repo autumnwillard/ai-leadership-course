@@ -1,8 +1,42 @@
 # P3 module quiz. Format: see lib/content.ts (QuizMeta) and the notes in U1's quiz.yaml.
 title: "Prototyping to learn quiz"
-intro: "Nine situations about when to build a prototype, how to test one, what to do when a customer thinks it's real, and how to tell if a design is good enough. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
+intro: "Eleven situations about how to plan with something people can try, when to build a prototype, how to test one, what to do when a customer thinks it's real, and how to tell if a design is good enough. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
 pass: 0.8
 questions:
+  - id: p3.q.choir-tour
+    objective: p3.plan
+    type: single
+    scenario: "You work for a company that plans tours for choirs. You'd like singers to choose their own hotel roommates in the app. You wrote nine pages about it. The four people who have to agree all said yes. Then the tour leader mentions how nice it'll be to assign the rooms, and the hotel manager says they're looking forward to a list by email."
+    prompt: "What do you do before anybody builds it?"
+    options:
+      - text: "Ask all four to read the document again, and to confirm each section in writing"
+        why: "They've read it, and each of them filled in the gaps in their own way. Reading it again won't show them that."
+      - text: "Add drawings of the screens to the document, and send the new version around"
+        why: "Drawings would help a little. But they'd still have to imagine what happens when they do something, and that's where they differ."
+      - text: "Let them try two rough pages, with a short note on what the pages leave out"
+        correct: true
+        why: "They'll see the same thing, so they'll notice where it differs from what they had in mind. The note covers what they can't see, such as who tells the hotel."
+      - text: "Start building, since everybody agreed, and show them the first real version"
+        why: "They agreed to different things. You'd find out after it's been built, when it takes much longer to change."
+    explain: "When people agree to a description, they agree to what they picture. If they can try something, the differences come out in a few minutes. Two versions give them something to compare, so you'll hear more than \"nice\"."
+
+  - id: p3.q.vet-reminders
+    objective: p3.plan
+    type: single
+    scenario: "You run the website for a group of animal hospitals. Ten pet owners tried a rough page that reminds them about their pet's shots, and they understood it. You don't know if they'd act on a reminder that arrives months later. The head of the group wants to know what all 25 hospitals will have by next December."
+    prompt: "What do you promise?"
+    options:
+      - text: "Reminders in all 25 hospitals by December, because the test went well"
+        why: "The test showed that people understand the page. If they ignore the reminders, you've promised 25 hospitals something that doesn't work."
+      - text: "Reminders in two hospitals by March, and a decision about the rest in May"
+        correct: true
+        why: "By May you'll have seen if owners come in after a reminder. The head of the group gets two dates they can count on."
+      - text: "Nothing yet, because you can't know in January what happens in December"
+        why: "You can't promise December, but you know enough to promise the next step. The head of the group still has to plan."
+      - text: "A full plan for the year in May, once you've tested more pages with owners"
+        why: "Another page won't show you what people do when a reminder arrives in three months. For that, some of them have to get one."
+    explain: "Agree on the next part, and say when you'll decide about the rest and what you'll look at. A test of a page can't tell you what people will do months later, so the first part has to be real."
+
   - id: p3.q.ferry-questions
     objective: p3.choose
     type: multi

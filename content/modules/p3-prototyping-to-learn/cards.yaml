@@ -1,6 +1,27 @@
 # P3 review cards. Format: see lib/content.ts (CardsMeta) and the notes in U1's cards.yaml.
 # Two per lesson. Ids are stable: renaming one starts its schedule over.
 cards:
+  # 00 · Plan with a prototype instead of a long document
+  - id: p3.c.orchestra-notes
+    lesson: 00-plan-with-a-prototype
+    objective: p3.plan
+    prompt: "You work for a youth orchestra that lends instruments to 300 children. You want families to be able to swap an instrument for a bigger size in the app. An agent has made a rough page, and five people have to agree before it's built. A colleague says, \"The page says it all. Just send them the link.\" What do you put in the short note that goes with the page, and why?"
+    answer: "I'd say why we're doing it: children wait seven weeks for the right size, and some of them stop playing. I'd say what we've ruled out, which is sending instruments by mail, because they get damaged. And I'd list the rules that the page doesn't show, such as who checks an instrument before the next child gets it. Then I'd ask which rules I've missed. People can only react to what they see, so nobody would point out that the check is missing."
+    rubric:
+      - "Says why it's being done, with something specific."
+      - "Says what's been ruled out, and the reason."
+      - "Lists rules that can't be seen on the page, and asks what's missing."
+
+  - id: p3.c.farm-stand-polish
+    lesson: 00-plan-with-a-prototype
+    objective: p3.plan
+    prompt: "You help 20 farms that sell vegetables by the road. You have one rough page where customers reserve a box, and you'll show it to six farmers tomorrow. You have an hour left. An agent could make the page look finished, with photos and a logo, or it could make a second rough page that works in another way. Which do you choose, and what do you expect from the farmers in each case?"
+    answer: "The second rough page. If the first one looks finished, they'll talk about the photos, and somebody may tell customers that it's ready. If they only see one version, they'll probably say it's nice and suggest a different word. When they compare two, such as reserving a day ahead or paying at the stand, they can say what wouldn't work on their own farm. They may even think of a third way."
+    rubric:
+      - "Chooses a second version over a better-looking one."
+      - "Says that a finished look gets comments about looks, or makes people think it's out."
+      - "Says that comparing two helps people see what's wrong with each."
+
   # 01 · Decide if you need a prototype
   - id: p3.c.family-pass
     lesson: 01-prototype-or-write

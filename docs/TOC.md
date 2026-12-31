@@ -16,6 +16,8 @@
 >
 > **2026-12-31:** five lessons that were never written are gone, at the owner's request, because they repeated others or read like corporate training: E1.2 (making the call), E1.3 (the blown budget), J3.2 (when your team proposes X), E3.4 (agent security controls) and E3.5 (postmortem). Any two capstones now complete the course.
 >
+> Later the same day, at the owner's request: a new P3.1 on planning with a prototype. The other P3 lessons moved up.
+>
 > **Order:** Use → Judge → Lead, then the two role tracks, then capstones. Nothing is locked.
 >
 > **Lessons:** 10–15 min each, 20–35 with a lab, situation first. Each has one to three goals, shown at the top and again at the end. In the Use block, the hands-on mechanics *are* the skill. Each module ends with a short scenario quiz (mastery at 80%). Where there's an artifact, it is something you keep and use (a setup folder, a skill, a repo diff, an eval set, or a policy), not a memo written for the course.
@@ -24,7 +26,7 @@
 >
 > ⭐ marks a **core** lesson in the Use block. The other Use lessons are optional, and the app labels them "Go deeper". Every lesson in the other blocks is core.
 >
-> **Total ≈ 30 h:** Use 11.5 · Judge 4.65 · Lead 2.1 · Engineering 3.9 · Product 6.1 · Capstones 2.5 (with slack for labs running long). **34 agent labs.**
+> **Total ≈ 30 h:** Use 11.5 · Judge 4.65 · Lead 2.1 · Engineering 3.9 · Product 6.45 · Capstones 2.5 (with slack for labs running long). **34 agent labs.**
 
 ---
 
@@ -139,7 +141,7 @@
 
 ---
 
-# Product track (6.1 h)
+# Product track (6.45 h)
 
 Two different uses of AI, kept apart on purpose: P2 is AI in the team's *own process*, and P5 is AI in the *product customers use*.
 
@@ -157,11 +159,12 @@ Two different uses of AI, kept apart on purpose: P2 is AI in the team's *own pro
 
 *Artifact: a working intake loop (a skill, routing rules and a weekly audit).*
 
-### P3. Prototyping to learn (1.35 h)
-1. **Decide if you need a prototype.** Start from the question → decision drill.
-2. 🧪 [T/C] **Build a prototype and test it on a colleague.** A 20-minute prototype that answers one question, plus the reflection. Not graded on code.
-3. **When a customer thinks your prototype is real.** Sales promised it to a customer → branching scenario, then five decisions about a prototype in front of you.
-4. **Decide if a design is good enough.** Three working versions of one screen → look at the bad days, pick one, choose what to fix first, and write feedback a designer can use.
+### P3. Prototyping to learn (1.7 h)
+1. **Plan with a prototype instead of a long document.** An agent makes either one in a day, so people's time to look is what's short → choose what six people see in 30 minutes, hold one or two reviews and find out what they'd have told you. Then two ways to plan the same eight weeks, and a long document cut down to one page of notes.
+2. **Decide if you need a prototype.** Start from the question → decision drill.
+3. 🧪 [T/C] **Build a prototype and test it on a colleague.** A 20-minute prototype that answers one question, plus the reflection. Not graded on code.
+4. **When a customer thinks your prototype is real.** Sales promised it to a customer → branching scenario, then five decisions about a prototype in front of you.
+5. **Decide if a design is good enough.** Three working versions of one screen → look at the bad days, pick one, choose what to fix first, and write feedback a designer can use.
 
 ### P4. Specs agents can execute (0.5 h)
 1. 🧪 [T] **Write rules an agent can build from.** Let an agent build it, then fix the spec, not the output.

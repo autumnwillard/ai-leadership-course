@@ -1,4 +1,4 @@
-/* "Which version would you take further?" (P3.4): three small working screens. HUD tokens only. */
+/* "Which version would you take further?" (P3.5): three small working screens. HUD tokens only. */
 .versions { display: grid; gap: 0.875rem; }
 .versions > * { min-width: 0; }
 .versions [data-tone="teal"] { --t: var(--teal); }

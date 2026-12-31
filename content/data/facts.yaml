@@ -2992,3 +2992,13 @@
   confidence: primary
   notes: '"Start smaller than you think. You don''t need many skills on day one, or even this whole plugin. Prompt plainly, watch where agents fail, and add a skill or a check when the same failure shows up twice." Also: "The same goes for adopting someone else''s skill. Check that it makes the agent better on your work before you keep it." Cursor sells coding agents. Date is the page''s latest commit when checked.'
   tags: [e2]
+
+- id: uber-prototype-then-document
+  claim: 'In April 2026, two product managers at Uber wrote that their teams often make AI prototypes before the requirements document is finished, and that the prototype goes with the document and does not replace it. A product manager on the Merchant team described the effect as two hours of prototyping unblocking four weeks of discussion.'
+  source: https://www.uber.com/us/en/blog/ai-prototyping
+  sourceTitle: 'Uber, "AI Prototyping Is Changing How We Build Products at Uber"'
+  date: "2026-04-15"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'Self-reported stories from product managers, with no measured results. Order they describe: "problem framing → early prototyping → a sharper, more informed PRD → final designs." Prototypes "show what an idea might look like or how it might work, not why a direction was chosen". PRD-first cases include strategic problems with little interface, high-risk areas, complex dependencies and mobile-first products. The alt text of Figure 4 lists prototype seduction, skipping the "why" and anchoring bias as pitfalls. Read through a page-reading tool, because the site refuses plain downloads.'
+  tags: [p3]

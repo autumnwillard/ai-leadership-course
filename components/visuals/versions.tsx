@@ -9,7 +9,7 @@ const PARTS: { icon: HoloIconName; name: string; text: string; tone: Tone }[] = 
   { icon: "warning", name: "What it leads to", text: "so Carl goes home, and the patient has nobody to see.", tone: "amber" },
 ];
 
-/** P3.4: one sentence of feedback, in its four parts. */
+/** P3.5: one sentence of feedback, in its four parts. */
 export function FeedbackParts() {
   return (
     <HoloFigure title="Useful feedback has four parts, and together they make a sentence">

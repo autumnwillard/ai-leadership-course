@@ -210,8 +210,8 @@ export function stop(c: Case): End {
 
 export const LESSONS: Record<Lesson, { name: string; href: string; for: string }> = {
   discovery: { name: "P2.2", href: "/m/p2-ai-in-your-product-process/02-discovery-without-fake-customers", for: "finding out what really happened" },
-  test: { name: "P3.1", href: "/m/p3-prototyping-to-learn/01-prototype-or-write", for: "trying something out in a way that can change your mind" },
-  escape: { name: "P3.3", href: "/m/p3-prototyping-to-learn/03-the-prototype-escaped", for: "a customer who thinks a demo is a product" },
+  test: { name: "P3.2", href: "/m/p3-prototyping-to-learn/01-prototype-or-write", for: "trying something out in a way that can change your mind" },
+  escape: { name: "P3.4", href: "/m/p3-prototyping-to-learn/03-the-prototype-escaped", for: "a customer who thinks a demo is a product" },
   spec: { name: "P4.1", href: "/m/p4-specs-agents-can-execute/01-write-a-prd-slice-with-acceptance-checks", for: "rules that an agent can't misread" },
   stop: { name: "P1.4", href: "/m/p1-how-ai-is-changing-product/04-choose-what-to-build", for: "stopping for a reason you can explain" },
 };
