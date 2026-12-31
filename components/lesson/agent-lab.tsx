@@ -35,6 +35,7 @@ export async function AgentLab({
   setup,
   permissions = "Manual (the agent asks before editing files or running commands)",
   questions = DEFAULT_QUESTIONS,
+  privacy = "Use only the fictional data in this lab, never real customer data.",
   children,
 }: {
   id: string;
@@ -45,6 +46,8 @@ export async function AgentLab({
   /** Recommended permission mode for terminal labs. */
   permissions?: string;
   questions?: string[];
+  /** What to keep out of the lab, when the learner brings their own material. */
+  privacy?: string;
   children: ReactNode;
 }) {
   const [labs, { tiers }] = await Promise.all([getAllLabs(), getTiers()]);
@@ -108,7 +111,7 @@ export async function AgentLab({
           <p className="flex items-start gap-2 text-ui text-dim">
             <ShieldCheck aria-hidden className="mt-0.5 size-4 shrink-0" />
             <span>
-              Use only the fictional data in this lab, never real customer data.
+              {privacy}
               {lab.where !== "chat" && <> Permission mode: {permissions}.{cmds && " The setup command starts in the right mode."}</>}
             </span>
           </p>

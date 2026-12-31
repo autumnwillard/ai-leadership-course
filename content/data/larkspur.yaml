@@ -55,6 +55,7 @@ people:
   Sam: { role: Support lead, is: "support" }
   Lena: { role: Staff engineer, is: "engineer|Staff Eng" }
   Raj: { role: Engineer, is: "engineer|Eng" }
+  Mina: { role: "Junior engineer, a year into their first job", is: "engineer|first job" } # L1.5
   Dev: { role: Finance, is: "finance" }
 
 dates:

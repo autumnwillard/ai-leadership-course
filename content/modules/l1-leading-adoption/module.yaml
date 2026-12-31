@@ -3,7 +3,7 @@ code: L1
 title: "Leading adoption"
 block: lead
 hours: 1.75
-summary: "Help a team get real results from AI. The lessons that are ready show how to find the step that holds everything up, and how to learn from each other's real work."
+summary: "Help a team get real results from AI. The lessons that are ready show how to find the step that holds everything up, how to learn from each other's real work, and how to talk to people who doubt AI, worry about it or overdo it."
 objectives:
   - id: l1.rollout
     text: "Plan adoption around people who show each other, not a mandate."
@@ -68,14 +68,26 @@ lessons:
       minutes: 15
       where: terminal
   - slug: 05-hard-conversations
-    title: "Hard conversations"
-    summary: "Role-play the skeptic, the anxious junior and the over-enthusiast in chat (scripted in-app version also available)."
-    minutes: 15
+    title: "Talk to people who doubt AI, fear it or overdo it"
+    summary: "Practice three honest conversations: with a skeptic who's partly right, a junior who's worried about their job, and somebody who sends work they haven't read."
+    minutes: 28
+    objectives: [l1.talk]
+    goals:
+      - text: "Get somebody to tell you what's behind their worry or enthusiasm before you answer it."
+        practice: "Have three conversations"
+      - text: "Agree on one small thing to try, with a date, without promising what you can't be sure of."
+        practice: "Have three conversations"
+      - text: "Start a hard conversation with two sentences you'd really say."
+        practice: "Write your first two sentences"
+    sources:
+      - fact: wharton-headcount
+        for: "Staff cuts in departments that say AI is paying off"
     lab:
       id: l1-4
-      title: "Hard conversations"
+      title: "Practice a hard conversation"
       minutes: 15
       where: chat
+      whereWhy: "You only need to talk. There are no files."
   - slug: 06-hiring-roles-and-staying-sharp
     title: "Hiring, roles and staying sharp"
     summary: "Interviews for an AI-allowed world, how juniors learn, and keeping people able to judge work they no longer do by hand."

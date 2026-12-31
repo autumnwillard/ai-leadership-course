@@ -20,3 +20,24 @@ cards:
       - "Goes back to the useful habit before the meeting ends."
       - "Turns it into one written thing in a place the guides will use, with an owner."
       - "Has a way to keep the next meeting off the subject of tools."
+
+  # 05 · Talk to people who doubt AI, fear it or overdo it
+  - id: l1.c.afraid-to-fall-behind
+    lesson: 05-hard-conversations
+    objective: l1.talk
+    prompt: "You manage a small accounting team. Noor, who's in their first year, has an agent prepare nearly all of their accounts now. The work is fast and looks right. In a one-to-one, Noor says, \"I suppose you won't need people like me for much longer.\" What do you say first, and what might you change about their work?"
+    answer: "I'd ask first: \"What's made you think that?\" Then I'd be honest that I don't know what the job will look like in a few years, say what I do know about our team, and tell them when we'll talk again. If it turns out that Noor can't explain the accounts the agent prepares, I'd change the work. For example, they could do one set a week by hand, or explain one of the agent's to me every Friday for a month. That way they learn to judge the work, and not only pass it on."
+    rubric:
+      - "Asks a question before answering."
+      - "Doesn't promise that the job is safe, and says what they do and don't know."
+      - "Gives Noor work that builds judgment, with a date to look at how it's going."
+
+  - id: l1.c.right-about-one-thing
+    lesson: 05-hard-conversations
+    objective: l1.talk
+    prompt: "You run the customer service team of a furniture store. Olek has worked there for eleven years and tells you, in front of two others, that the AI replies are \"an embarrassment\". You know that customers' ratings have gone up since you started using them. How do you handle the next conversation with Olek?"
+    answer: "I'd talk to Olek alone, and I wouldn't start with the ratings. I'd ask to see the replies that bothered them most. If there's a pattern, such as replies about damaged furniture that sound cold, then they've found something the average rating hides. I'd ask Olek to write down what a good reply to those has to do, give them time for it, and try it for two weeks. If we don't find a pattern, I'd say that honestly as well, and agree on what we'd look at next."
+    rubric:
+      - "Asks to see examples before mentioning the ratings."
+      - "Accepts that Olek can be right about part of it, even though the ratings are up."
+      - "Gives Olek a real part in the standard, with time and a date."

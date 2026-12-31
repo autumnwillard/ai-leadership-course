@@ -1,7 +1,7 @@
 # L1 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
-# So far it covers L1.3.
+# So far it covers L1.3 and L1.5.
 title: "Leading adoption quiz"
-intro: "Three situations about helping a team learn from each other. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
+intro: "Six situations about helping a team learn from each other, and about talking to people who doubt AI, worry about it or overdo it. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
 pass: 0.8
 questions:
   - id: l1.q.quiet-second
@@ -57,3 +57,57 @@ questions:
       - text: "Write down all nine tips that came up, and put them on the team's shared drive"
         why: "It feels thorough. But nobody can start nine habits at once, and few will open the list while they're writing a page."
     explain: "One small thing in the right place does more than a long record of the meeting. Next time, you can ask if anybody used it, and drop it if they didn't."
+
+  - id: l1.q.partly-right
+    objective: l1.talk
+    lesson: 05-hard-conversations
+    type: single
+    scenario: "You manage a hospital's appointment letters. Bo, who has written them for fifteen years, says the letters that AI drafts are \"dangerous\". You look at 50 of them together. 46 are fine. Four told patients to eat before a test that needs an empty stomach."
+    prompt: "What do you do next?"
+    options:
+      - text: "Tell Bo that 46 out of 50 is better than you'd expected, and carry on as you are"
+        why: "It's true about the 46. But the four could hurt people, and Bo would learn that bringing you evidence changes nothing."
+      - text: "Stop using AI for all of the letters, because Bo has shown that it isn't safe"
+        why: "The mistakes are all of one kind. You'd lose the help with the other letters, where Bo found nothing wrong."
+      - text: "Ask Bo to read every letter from now on, since they know what to look for"
+        why: "Bo would soon have a pile of ordinary letters to read, and would be more likely to miss a dangerous one."
+      - text: "Have Bo write the rule for letters about tests, and give them time to do it"
+        correct: true
+        why: "It deals with the letters that can do harm, and the person who found the problem decides what \"safe\" means."
+    explain: "People who doubt AI are often right about one part of the work. Find out which part, fix that with them, and set a date to look at whether it's working."
+
+  - id: l1.q.what-you-can-say
+    objective: l1.talk
+    lesson: 05-hard-conversations
+    type: single
+    scenario: "You manage a claims team at an insurance company. Kit, who joined last year, asks, \"Will I still have a job here next summer?\" You haven't heard of any plans to cut jobs. You do know that next year's budget is decided in March, and nobody has told you what's in it."
+    prompt: "What do you say?"
+    options:
+      - text: "\"You're one of our best people, so you've got nothing to worry about.\""
+        why: "Kit will feel better today. If the budget is bad, they'll remember that you said this without knowing."
+      - text: "\"I haven't heard of any cuts. The budget's decided in March, and I don't know what's in it. What made you ask?\""
+        correct: true
+        why: "Kit hears what you know, what you don't, and when there'll be more to say. The question may also bring out what's behind this."
+      - text: "\"I can't talk about that. If there's anything to announce, HR will send a message to everybody at the same time.\""
+        why: "It sounds as if you know something bad. You do have things you can say, and Kit will probably guess at worse ones."
+      - text: "\"Nobody can predict that. The best thing you can do is get really good with AI, because that's what companies want.\""
+        why: "It gives Kit homework in place of an answer. You also can't be sure that it would protect them."
+    explain: "Being honest doesn't mean saying that you know nothing. Say which part you know and which part you don't, give a date when you'll talk again, and keep to it even if there's no news."
+
+  - id: l1.q.unread
+    objective: l1.talk
+    lesson: 05-hard-conversations
+    type: single
+    scenario: "You manage a team that plans bus routes. Ada sends the others about ten AI-written reports a week, and yesterday a colleague lost a morning because of one with a wrong street in it. You ask Ada what they're hoping for, and they say, \"You told us that you wanted to see more AI in our work. I thought you'd be pleased.\""
+    prompt: "What do you agree on?"
+    options:
+      - text: "Ada stops sending reports until they've been on a course about writing with AI"
+        why: "Ada did what they thought you wanted. A course doesn't correct that, and it feels like a punishment."
+      - text: "Ada keeps sending them, and marks each one \"written by AI, may contain mistakes\""
+        why: "Everybody else would still have to find the mistakes. The label only warns them that nobody has looked."
+      - text: "You say what you meant, and everybody reads a report before sending it"
+        correct: true
+        why: "It corrects the message that started this. Whoever sends a report has then checked it before it costs somebody a morning."
+      - text: "Another colleague reads all of Ada's reports first and passes on the good ones"
+        why: "The reading would move to somebody who didn't ask for the reports, and Ada wouldn't learn which ones are good."
+    explain: "When somebody overdoes it, look at what they were told or rewarded for. If you asked for more AI and never said what for, fixing that is your part of the agreement."

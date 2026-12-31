@@ -113,7 +113,7 @@
 2. **Find the step that's holding your team up.** Sharing, setup, environments, review, tests: what Shopify, Figma, Stripe and Anthropic hit, and what they changed → review simulator, then find your team's stuck step.
 3. **Learn from each other's real AI work.** A half-hour meeting where one person shows a real session, mistakes included → host one, then write the invitation.
 4. 🧪 [T] **Ship the shared asset.** Turn one person's good setup into the team's: what to share, how people join, who prunes it. Includes Figma's PM OS.
-5. 🧪 [C] **Hard conversations.** Role-play the skeptic, the anxious junior and the over-enthusiast in chat (scripted in-app version also available).
+5. 🧪 [C] **Talk to people who doubt AI, fear it or overdo it.** Three conversations where trust decides what you're told → practice your own in chat.
 6. **Hiring, roles and staying sharp.** Interviews for an AI-allowed world, how juniors learn, and keeping people able to judge work they no longer do by hand.
 7. **Staying current.** A short feed, with re-running your eval set as the habit.
 

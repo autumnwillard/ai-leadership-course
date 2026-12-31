@@ -28,9 +28,10 @@ const TOYS = [
   "u3-scaling-yourself/10-change-a-shared-tool",
   "l1-leading-adoption/02-where-it-gets-stuck",
   "l1-leading-adoption/03-show-your-session",
+  "l1-leading-adoption/05-hard-conversations",
 ];
 // Short lessons have one check.
-const SHORT = ["l1-leading-adoption/03-show-your-session"];
+const SHORT = ["l1-leading-adoption/03-show-your-session", "l1-leading-adoption/05-hard-conversations"];
 const SHOTS = process.env.SHOT_DIR;
 
 // Other specs share the test DB, so leave no progress behind.
@@ -71,8 +72,8 @@ async function expectSteps(page: Page) {
   expect(total).toBeGreaterThanOrEqual(4);
 }
 
-test("U3 has 11 lessons and L1 has 2 so far", () => {
-  expect(LESSONS).toHaveLength(13);
+test("U3 has 11 lessons and L1 has 3 so far", () => {
+  expect(LESSONS).toHaveLength(14);
 });
 
 for (const key of LESSONS) {

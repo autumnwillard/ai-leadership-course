@@ -13,6 +13,7 @@ const EXERCISES = [
   { path: "/m/p3-prototyping-to-learn/04-is-it-good-enough", hidden: "Carl could go home while a patient", points: 4 },
   { path: "/m/u3-scaling-yourself/01-the-trust-ladder", hidden: "So you could tell Jordan", points: 3 },
   { path: "/m/l1-leading-adoption/03-show-your-session", hidden: "including the wrong number they nearly used", points: 4 },
+  { path: "/m/l1-leading-adoption/05-hard-conversations", hidden: "I moved on too fast", points: 4 },
 ];
 
 async function expectNoAxeViolations(page: Page) {
