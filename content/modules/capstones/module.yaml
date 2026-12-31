@@ -13,14 +13,30 @@ objectives:
     text: "Take a problem from discovery to a prototype to a spec an agent can build."
 lessons:
   - slug: 01-agent-run-workflow
-    title: "Agent-run workflow"
-    summary: "Brief → plan → parallel → verify → audit. Graded on your audit and setup files, not the code."
-    minutes: 25
+    title: "Run a job with several agents, and check it"
+    summary: "Three agents have finished, and all of them say that everything is fine. Split the work, write the brief, decide what each one has to show you, and find what the reports left out."
+    goals:
+      - text: "Decide which parts of a job can run side by side, and which part has to show where its answers came from."
+        practice: "Get eight kinds of animal moved"
+      - text: "Choose what to check yourself when every agent says it's done and you can't read it all."
+        practice: "Get eight kinds of animal moved"
+      - text: "Write a brief that tells several agents what only you know, what to do when something is unclear, and what to hand back."
+        practice: "Write the brief for a guidebook"
+    sources:
+      - fact: subagents-for-independent-work
+        for: "Which work to give to several agents at the same time"
+      - fact: subagent-starts-fresh
+        for: "Why a new checker hasn't heard how the work was done"
+    minutes: 60
+    objectives: [cap.run]
     lab:
       id: cap-1
-      title: "Agent-run workflow"
-      minutes: 25
+      mode: acceptEdits
+      title: "Get a guidebook ready for the printer"
+      minutes: 35
       where: terminal
+      whereWhy: "Claude Code starts the agents in a practice folder, and you run a few small scripts there to check their work."
+      folder: cap-1-valley-guide
   - slug: 02-the-pr-flood
     title: "The PR flood"
     summary: "Agent output is overwhelming code review."

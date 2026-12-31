@@ -183,7 +183,7 @@ Two different uses of AI, kept apart on purpose: P2 is AI in the team's *own pro
 ---
 
 # Capstones (pick 2, ~2.5 h)
-1. 🧪 [T] **Agent-run workflow.** Brief → plan → parallel → verify → audit. Graded on your audit and setup files, not the code.
+1. 🧪 [T] **Run a job with several agents, and check it.** Three agents say that everything is fine → plan an afternoon, decide who waits for whom and who shows proof, then follow the riskiest things through every part. Write a brief, and get a guidebook ready for the printer with real agents.
 2. **The PR flood.** Agent output is overwhelming code review.
 3. **The "mostly fine" feature.** It scores 91% and costs three times the plan → spend a day at an evidence desk, back up what you found, then give the team ten days of work and see the next month.
 4. **From problem to spec.** Interviews, a prototype and a spec for one problem, with a stop-or-go decision at each step.

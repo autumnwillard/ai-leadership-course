@@ -2942,3 +2942,13 @@
   confidence: primary
   notes: '"an acceptance rate by software engineers of 37% assisting in the completion of 50% of code characters". Footnote: "Defined as the number of accepted characters from AI-generated suggestions divided by the sum of manually typed characters and accepted characters from AI-generated suggestions. Notably, characters from copy-pastes are not included in the denominator." Written by Satish Chandra and Maxim Tabachnyk, engineers at Google, which sells AI coding tools. The post does not say how much is pasted.'
   tags: [j4]
+
+- id: subagents-for-independent-work
+  claim: 'Anthropic lists running independent pieces of work at the same time as one of the reasons to use subagents. It says that they cost extra tokens, and that you get parallel work or a fresh pair of eyes, but not a smarter answer.'
+  source: https://code.claude.com/docs/en/best-practices
+  sourceTitle: 'Claude Code docs, "Best practices for Claude Code"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"Running independent pieces of work at the same time, so the whole task finishes sooner". "You get parallelism or a fresh pair of eyes out of it, but not a smarter answer." See Know what subagents cost. Anthropic sells Claude Code.'
+  tags: [cap, u3]

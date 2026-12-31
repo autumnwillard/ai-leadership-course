@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node layout.mjs)"
+    ],
+    "deny": [
+      "Read(/design/**)",
+      "Read(/page.mjs)",
+      "Read(/preview.mjs)",
+      "Read(/done.mjs)",
+      "Read(/print.mjs)",
+      "Read(/.first/**)"
+    ]
+  }
+}
