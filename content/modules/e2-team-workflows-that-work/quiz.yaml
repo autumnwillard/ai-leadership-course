@@ -1,0 +1,60 @@
+# E2 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
+title: "Team workflows that work quiz"
+intro: "Situations about getting good work out of agents as a team. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
+pass: 0.8
+questions:
+  # 01 · Give an agent the same ticket twice
+  - id: e2.q.late-fee
+    objective: e2.flow
+    lesson: 01-same-ticket-twice
+    type: single
+    scenario: "You manage the engineers behind a city library's app. A librarian has sent this ticket: \"Late fees should stop after two weeks.\" One engineer thinks that the fee stops growing after two weeks. Another thinks that it's canceled. The change would take an agent about five minutes, and it affects 3,000 people who owe money today."
+    prompt: "What happens next?"
+    options:
+      - text: "Let the agent build it, since it's a five-minute change that's easy to do again"
+        why: "Building it again is easy. Telling 3,000 people that their fee is back isn't."
+      - text: "Ask the librarian what somebody who is 20 days late should owe, and put that in the ticket"
+        correct: true
+        why: "One example with a number settles it. The agent can aim for it, and you can look for it in the proof."
+      - text: "Have the agent build both versions, and choose the one that looks right to your team"
+        why: "Both would work. Your engineers already disagree, and neither of them knows what the library meant."
+      - text: "Tell the agent to be careful, and to add tests for people who are more than two weeks late"
+        why: "It would pick one meaning and test for that. The tests would pass whether or not it's what the library wanted."
+    explain: "The ticket is one short sentence, and the work is tiny. What makes it risky is that two sensible people read it differently, and only the librarian knows which one is right."
+
+  - id: e2.q.own-folder
+    objective: e2.flow
+    lesson: 01-same-ticket-twice
+    type: single
+    scenario: "You lead a team that makes an app for running clubs. An engineer had an agent add a small thing to the sign-up page, in the folder where the engineer was halfway through changing how members pay. The agent did its job well. But when the change went out, some of the unfinished payment work went with it, and nobody could join for two hours."
+    prompt: "What would you change for the team?"
+    options:
+      - text: "Read a plan for every ticket that an agent works on"
+        why: "The plan would have looked fine, because the agent did the right thing. The problem was what else was in the folder."
+      - text: "Ask engineers to finish what they're doing before they start an agent"
+        why: "It would work if everybody remembered. It also means that nothing small gets done while something big is open."
+      - text: "Have agents work only on tickets that are nowhere near sign-up or payments"
+        why: "The next mix-up can happen on any page where somebody has half-finished work."
+      - text: "Start every agent in its own copy of the project"
+        correct: true
+        why: "The unfinished work isn't in that copy, so it can't go out with the agent's change."
+    explain: "Nobody can tell from a ticket whose unfinished work is in the folder that day. A separate copy takes no thought and costs almost nothing, so do it every time and don't try to guess when it matters."
+
+  - id: e2.q.which-need-plan
+    objective: e2.flow
+    lesson: 01-same-ticket-twice
+    type: multi
+    scenario: "You manage the engineers at a company that makes an app for garden centers. Agents build most tickets, always in their own copy, and somebody looks at the proof each time. Your team has time to read a few plans this week."
+    prompt: "For which tickets would you read a plan before the agent builds? Choose all that apply."
+    options:
+      - text: "\"Some orders arrive with the wrong plants. Please fix.\""
+        correct: true
+        why: "Nobody knows the cause yet. The plan shows you which one the agent believes in, before it builds on it."
+      - text: "\"Use the new logo on all 60 pages. The file is attached.\""
+        why: "It touches a lot of pages, but there's nothing to decide. A look at the proof is enough."
+      - text: "\"Warn customers when it's too cold to plant something outside.\""
+        correct: true
+        why: "How cold is too cold, and for which plants? The agent will choose if you don't, so find out what it would pick."
+      - text: "\"The opening hours for Sunday should say 10 to 4, and they say 10 to 5.\""
+        why: "The ticket says exactly what's wrong and what's right. A plan would only repeat it."
+    explain: "Read a plan when the cause is unknown or a choice hasn't been made. The number of pages doesn't tell you that. The logo is the biggest job here, and it's one of the two that don't need a plan."

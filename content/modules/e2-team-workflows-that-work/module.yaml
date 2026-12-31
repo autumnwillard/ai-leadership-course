@@ -14,14 +14,32 @@ objectives:
     text: "Choose which backlog items suit agents, and which can run in parallel."
 lessons:
   - slug: 01-same-ticket-twice
-    title: "Same ticket, twice"
-    summary: "\"Just fix it\" vs. spec → plan → isolate → verify, on the demo codebase."
-    minutes: 15
+    title: "Give an agent the same ticket twice"
+    summary: "See what happens when a team tells an agent to \"just fix it\", and what four short steps would have caught. Then decide which tickets need all four, and which would only be slowed down."
+    minutes: 32
+    objectives: [e2.flow]
+    goals:
+      - text: "Decide which steps every ticket gets before an agent's work goes out, and which only some tickets need."
+        practice: "Choose the steps for each ticket"
+      - text: "Rewrite an unclear ticket so that it says what you want, how you'll know it worked, and what's still undecided."
+        practice: "Rewrite a ticket that could mean two things"
+    sources:
+      - fact: plain-prompt-often-enough
+        for: "A plain request is often enough"
+      - fact: say-which-approach-you-want
+        for: "An agent can't tell from the code which of two good options you'd prefer"
+      - fact: worktree-only-tracked-files
+        for: "A separate copy leaves out work that hasn't been saved to git"
+      - fact: ask-for-evidence
+        for: "Asking an agent for proof, and why \"all tests pass\" isn't much"
     lab:
       id: e2-1
-      title: "Same ticket, twice"
+      title: "Give an agent the same ticket twice"
       minutes: 15
       where: terminal
+      whereWhy: "The agent changes a small program and runs it, and the second time it works in a separate copy of the folder."
+      folder: e2-1-same-ticket-twice
+      mode: acceptEdits
   - slug: 02-the-repo-is-the-interface
     title: "The repo is the interface"
     summary: "Commit an `AGENTS.md`, a `/verify` skill and a hook, and give agents an environment they can't break. Includes Stripe's devboxes."

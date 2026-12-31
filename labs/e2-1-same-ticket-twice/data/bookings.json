@@ -1,0 +1,8 @@
+[
+  { "id": "b-01", "clinicId": "fernhill", "client": "Ana", "phone": "555-0101", "start": "2026-12-09T15:00", "bookedAt": "2026-11-30T11:20" },
+  { "id": "b-02", "clinicId": "fernhill", "client": "Bo", "phone": "555-0102", "start": "2026-12-09T20:30", "bookedAt": "2026-12-01T09:05" },
+  { "id": "b-03", "clinicId": "northside", "client": "Cleo", "phone": "555-0103", "start": "2026-12-10T11:00", "bookedAt": "2026-11-26T16:40" },
+  { "id": "b-04", "clinicId": "quayside", "client": "Drew", "phone": "555-0104", "start": "2026-12-09T09:00", "bookedAt": "2026-12-02T14:15" },
+  { "id": "b-05", "clinicId": "quayside", "client": "Eli", "phone": "555-0105", "start": "2026-12-09T16:30", "bookedAt": "2026-12-07T10:00" },
+  { "id": "b-06", "clinicId": "fernhill", "client": "Fay", "phone": "555-0106", "start": "2026-12-10T11:00", "bookedAt": "2026-12-09T21:10" }
+]

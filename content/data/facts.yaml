@@ -2832,3 +2832,33 @@
   confidence: primary
   notes: 'Section 5.2.2: any use, +24.9% [+23.0%, +26.8%] and +11.4% [+9.4%, +13.6%]. Engineers who used both were excluded. An observational comparison, without random assignment. "heavier-use weeks may carry a lighter task mix". "Merged PRs are an imperfect proxy for throughput and reward small, frequent PRs". "Microsoft sells AI tools, encourages their use, and owns GitHub, the maker of Copilot CLI." The survey "does not explain why" one came out ahead.'
   tags: [e1]
+
+- id: plain-prompt-often-enough
+  claim: 'Anthropic says that in most cases a plain first request to Claude Code already does the right thing, and that extra setup pays off when the project has knowledge that Claude can''t see from the code.'
+  source: https://code.claude.com/docs/en/best-practices
+  sourceTitle: 'Claude Code docs, "Best practices"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"in most cases, your first plain prompt in a fresh session already does the right thing, without any setup on your part." The page is undated. Anthropic sells Claude Code.'
+  tags: [e2]
+
+- id: say-which-approach-you-want
+  claim: 'Anthropic says that Claude can''t read your preference between two reasonable approaches from the code, so if you care which one it picks, say so at the start.'
+  source: https://code.claude.com/docs/en/best-practices#write-a-specific-prompt
+  sourceTitle: 'Claude Code docs, "Best practices"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"The same goes for a preference between two reasonable approaches: Claude can''t read that from the code, so if you care which one it picks, say so up front." The page is undated.'
+  tags: [e2]
+
+- id: worktree-only-tracked-files
+  claim: 'A worktree that Claude Code makes is a fresh checkout. It starts from the project''s default branch, or from your latest commit if there is no remote, so changes you haven''t committed aren''t in it.'
+  source: https://code.claude.com/docs/en/worktrees#choose-the-base-branch
+  sourceTitle: 'Claude Code docs, "Run parallel sessions with worktrees"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"so the worktree starts from a clean tree matching the remote"; "If no remote is configured, or origin/HEAD isn''t cached locally and can''t be fetched, the worktree falls back to your current local HEAD." Tried in lab E2.1: an uncommitted edit in the main folder was not in the worktree.'
+  tags: [e2]

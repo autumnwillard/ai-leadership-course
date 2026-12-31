@@ -1,0 +1,61 @@
+/* "Send the tickets down" (E2.1): two water slides with steps across them, and a pool of visitors at the bottom. HUD tokens only. */
+.flume { display: grid; gap: 1.25rem; }
+.flume > div { min-width: 0; }
+@media (min-width: 48rem) { .flume { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } }
+
+.flume-scene { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line); background: linear-gradient(var(--plate), var(--void)); scroll-margin: 5rem 0 6rem; }
+.flume-slide { min-width: 0; padding: 0.625rem 0.5rem 0; }
+.flume-slide + .flume-slide { border-left: 1px solid var(--line); }
+.flume-slide h4 { font-size: 0.9375rem; }
+.flume-top { display: flex; flex-wrap: wrap; align-content: flex-end; gap: 0.25rem; height: 4rem; padding-bottom: 0.375rem; border-bottom: 2px solid var(--azure); }
+
+.flume-run { position: relative; display: grid; gap: 0.375rem; padding: 0.625rem 0 0.75rem 2.5rem; }
+.flume-tube { position: absolute; inset: 0 auto 0 0.125rem; width: 2rem; border: solid var(--azure); border-width: 0 2px; background: repeating-linear-gradient(180deg, transparent 0 10px, rgb(80 160 255 / 0.09) 10px 12px); }
+.flume-run button { position: relative; min-height: 4rem; padding: 0.25rem 0.375rem; border: 1px dashed var(--edge); background: none; color: var(--dim); font-size: 0.8125rem; line-height: 1.25; text-align: left; cursor: pointer; }
+.flume-run button small { display: block; font-size: 0.8125rem; }
+/* The arm that comes down across the slide. */
+.flume-run button::before { content: ""; position: absolute; right: calc(100% + 1px); top: 50%; width: 2.25rem; height: 4px; background: var(--edge); transform-origin: right; transform: rotate(68deg) scaleX(0.55); transition: transform var(--dur-slow) var(--ease-hud), background-color var(--dur-slow) var(--ease-hud); }
+.flume-run button:hover { background: var(--sel-fill); color: var(--ink); }
+.flume-run button[aria-pressed="true"] { border: 1px solid var(--cyan); background: var(--sel-fill); color: var(--ink); }
+.flume-run button[aria-pressed="true"]::before { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); transform: none; }
+.flume-run button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; z-index: 2; }
+.flume-build { padding: 0.375rem; border-left: 3px solid var(--violet); font-size: 0.8125rem; line-height: 1.25; color: var(--ink); }
+
+.flume-ring { position: relative; display: inline-grid; flex: none; place-items: center; width: 1.625rem; height: 1.625rem; border: 3px solid var(--cyan); border-radius: 50%; background: var(--void); color: var(--ink); font-size: 0.8125rem; font-weight: 700; line-height: 1; }
+.flume-ring[data-moving] { position: absolute; left: 50%; z-index: 1; transform: translate(-50%, -50%); }
+.flume-ring i { position: absolute; right: -0.4375rem; top: -0.5rem; display: grid; place-items: center; width: 1rem; height: 1rem; border-radius: 50%; background: var(--r); color: var(--on-cyan); font-style: normal; font-size: 0.6875rem; }
+.flume-ring[data-state] { border-color: var(--r); }
+.flume-ring[data-state="ok"] { --r: var(--teal); }
+.flume-ring[data-state="back"] { --r: var(--amber); border-style: dashed; }
+.flume-ring[data-state="wrong"] { --r: var(--red); border-style: double; }
+
+.flume-pool { position: relative; grid-column: 1 / -1; min-height: 4.25rem; padding: 0.75rem 0.625rem 0.5rem; background: rgb(60 150 230 / 0.12); }
+.flume-pool svg { position: absolute; inset: -0.375rem 0 auto; width: 100%; height: 0.75rem; fill: none; stroke: var(--cyan); stroke-width: 2; }
+.flume-pool > span { font-size: 0.8125rem; color: var(--dim); }
+.flume-pool > div { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.375rem; }
+
+.flume-go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.875rem; margin-top: 0.875rem; }
+.flume-go p { flex: 1 1 9rem; font-size: 0.9375rem; line-height: 1.35; }
+.flume-go p b { color: var(--cyan); }
+.flume-end { --t: var(--teal); margin-top: 0.875rem; padding: 0.875rem; border: 1px solid var(--t); background: var(--void); }
+.flume-end[data-tone="amber"] { --t: var(--amber); }
+.flume-end[data-tone="red"] { --t: var(--red); }
+.toy .flume-end h4 { font-family: var(--font-display); font-size: 1.125rem; color: var(--t); }
+.flume-end dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin: 0.625rem 0; }
+.flume-end dl > div { display: grid; align-content: space-between; }
+.flume-end dt { font-size: 0.8125rem; line-height: 1.25; color: var(--dim); }
+.flume-end dd { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; }
+.flume-end [data-ok="true"] dd { color: var(--teal); }
+.flume-end [data-ok="false"] dd { color: var(--red); }
+
+.flume-tickets { display: grid; }
+.flume-tickets li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0.625rem; padding: 0.75rem 0; border-bottom: 1px solid var(--line); line-height: 1.4; }
+.flume-tickets .seg { margin-top: 0.5rem; }
+.flume-tickets .flume-came { margin-top: 0.375rem; padding-left: 0.625rem; border-left: 3px solid var(--teal); font-size: 0.9375rem; }
+.flume-tickets .flume-came b { color: var(--teal); }
+.flume-tickets [data-how="back"] .flume-came { border-color: var(--amber); }
+.flume-tickets [data-how="back"] .flume-came b { color: var(--amber); }
+.flume-tickets [data-how="wrong"] .flume-came { border-color: var(--red); }
+.flume-tickets [data-how="wrong"] .flume-came b { color: var(--red); }
+.flume-came small { font-size: 0.875rem; color: var(--dim); white-space: nowrap; }
+.flume-next { display: grid; justify-items: start; gap: 0.375rem; margin-top: 0.875rem; font-size: 0.9375rem; color: var(--dim); }
