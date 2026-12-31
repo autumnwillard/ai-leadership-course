@@ -1,4 +1,4 @@
-/** "Two years with what you chose" (J3.4). Three needs, three ways to meet each one, and what they cost after the first month. */
+/** "Two years with what you chose" (J3.3). Three needs, three ways to meet each one, and what they cost after the first month. */
 export type NeedId = "rota" | "routes" | "notes";
 export type Way = "buy" | "join" | "build";
 export type Ways = Record<NeedId, Way>;

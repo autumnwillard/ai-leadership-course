@@ -70,7 +70,7 @@ test("a brand-new learner gets a Start command, the first lesson and empty instr
   await expect(item(page, "Review")).toContainText("Unlocks as you finish lessons");
   await expect(page.locator("#deck")).toContainText("No sessions yet this week");
   // The brain: a text alternative naming the current lesson, and a canvas once the renderer loads.
-  await expect(page.getByRole("img", { name: new RegExp(`brain: ${LESSONS.length} lessons, ${WRITTEN.length} of them written so far, 0 done\\. Current lesson U0\\.1 `) })).toBeVisible();
+  await expect(page.getByRole("img", { name: new RegExp(`brain: ${LESSONS.length} lessons, ${WRITTEN.length < LESSONS.length ? `${WRITTEN.length} of them written so far, ` : ""}0 done\\. Current lesson U0\\.1 `) })).toBeVisible();
   await expect(brain(page).locator("canvas")).toHaveCount(1, NAV);
   await expect(brain(page)).toHaveAttribute("data-ready", "");
   await expect(brain(page).locator("canvas")).toHaveAttribute("aria-hidden", "true");
@@ -297,7 +297,7 @@ test("finishing a module shows the module-complete state", async ({ page }) => {
   await expect(readout(page).getByRole("heading", { name: "Module complete" })).toBeVisible();
   await expect(readout(page).getByRole("link", { name: /Next: U1\.1/ })).toBeVisible();
   await expect(item(page, "Missions")).toContainText(`2/${CORE.length} core lessons · 2 deeper`);
-  await expect(page.getByRole("img", { name: new RegExp(`written so far, 4 done\\. Current lesson U1\\.1 `) })).toBeVisible();
+  await expect(page.getByRole("img", { name: new RegExp(`4 done\\. Current lesson U1\\.1 `) })).toBeVisible();
 });
 
 /** Mid-course: U0 and U1.1 done (U1.1's cards come due), U1.2 in progress. */

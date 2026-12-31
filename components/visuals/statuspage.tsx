@@ -7,7 +7,7 @@ const PARTS = [
   { hours: 587, name: "Making it safe to rely on", text: "Sign-in, moving 26,000 subscribers, testing, fixing bugs", tone: "amber" },
 ];
 
-/** J3.4: where the hours went when Fivetran built its own status page. */
+/** J3.3: where the hours went when Fivetran built its own status page. */
 export function StatusPageHours() {
   return (
     <HoloFigure title="The first version took about one hour in six" caption="Fivetran's own estimates, in hours of work. They leave out management, testing and design time that wasn't tracked.">

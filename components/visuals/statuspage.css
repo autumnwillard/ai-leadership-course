@@ -1,4 +1,4 @@
-/* J3.4's figure: hours spent on Fivetran's status page (docs/VISUALS.md). */
+/* J3.3's figure: hours spent on Fivetran's status page (docs/VISUALS.md). */
 .hz-sp { display: grid; gap: 1rem; }
 .hz-sp-bar { display: block; border-bottom: 1px solid var(--line); }
 .hz-sp-bar i { display: block; height: 1.5rem; border: 1.5px solid var(--t); background: color-mix(in oklab, var(--t) 28%, transparent); box-shadow: 0 0 10px color-mix(in oklab, var(--t) 35%, transparent); }

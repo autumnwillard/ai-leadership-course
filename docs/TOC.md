@@ -14,6 +14,8 @@
 >
 > And after that, also with the owner's agreement: the same change across Judge and Lead. L1 is now about planning AI at a larger scale, with new lessons on agents that run other agents and on AI factories. The lessons on starting a rollout, hard conversations, hiring and staying current are gone, along with tool sprawl (J2), executive Q&A (J4) and the "10x" memo capstone.
 >
+> **2026-12-31:** five lessons that were never written are gone, at the owner's request, because they repeated others or read like corporate training: E1.2 (making the call), E1.3 (the blown budget), J3.2 (when your team proposes X), E3.4 (agent security controls) and E3.5 (postmortem). Any two capstones now complete the course.
+>
 > **Order:** Use → Judge → Lead, then the two role tracks, then capstones. Nothing is locked.
 >
 > **Lessons:** 10–15 min each, 20–35 with a lab, situation first. Each has one to three goals, shown at the top and again at the end. In the Use block, the hands-on mechanics *are* the skill. Each module ends with a short scenario quiz (mastery at 80%). Where there's an artifact, it is something you keep and use (a setup folder, a skill, a repo diff, an eval set, or a policy), not a memo written for the course.
@@ -22,7 +24,7 @@
 >
 > ⭐ marks a **core** lesson in the Use block. The other Use lessons are optional, and the app labels them "Go deeper". Every lesson in the other blocks is core.
 >
-> **Total ≈ 31 h:** Use 11.5 · Judge 4.75 · Lead 2.1 · Engineering 4.65 · Product 6.1 · Capstones 2.5 (with slack for labs running long). **34 agent labs.**
+> **Total ≈ 30 h:** Use 11.5 · Judge 4.65 · Lead 2.1 · Engineering 3.9 · Product 6.1 · Capstones 2.5 (with slack for labs running long). **34 agent labs.**
 
 ---
 
@@ -70,7 +72,7 @@
 
 ---
 
-# Shared: Judge (4.75 h)
+# Shared: Judge (4.65 h)
 
 ### J1. Concepts that drive decisions (0.75 h)
 1. **Choose a model, and how hard it should think.** Tiers, effort and the cost/quality/speed tradeoff → set both for a team's AI jobs and test them.
@@ -83,11 +85,10 @@
 
 *Artifact: your eval set, kept and re-run.*
 
-### J3. Should this be AI? Judging proposals (1 h)
+### J3. Should this be AI? Judging proposals (0.9 h)
 1. **Decide if a job needs AI at all.** A program when the rule can be written down, AI for messy words, a person when somebody must stand behind it → take a cheese maker's ordering job apart, then have AI write a program once instead of asking it every time.
-2. **When your team proposes X.** The levers as Ask cards (fine-tune, RAG, "an agent that takes actions," "the best model").
-3. **Decide whether to approve an AI proposal.** Review one proposal: ask for what's missing, then approve the part the results support.
-4. **Decide whether to build it, put it together or buy it.** Agents made the first version cheap, and looking after it still takes people → live for two years with the tools you chose, use a quick version for a week before you buy, then answer a colleague who built one in a weekend.
+2. **Decide whether to approve an AI proposal.** Review one proposal: ask for what's missing, then approve the part the results support.
+3. **Decide whether to build it, put it together or buy it.** Agents made the first version cheap, and looking after it still takes people → live for two years with the tools you chose, use a quick version for a week before you buy, then answer a colleague who built one in a weekend.
 
 ### J4. Cost and impact (1 h)
 1. **Explain why your AI bill went up.** Cost per finished piece of work, with people's time → take a doubled bill apart, choose what to change, set limits that stop accidents, and answer Finance.
@@ -114,12 +115,10 @@
 
 ---
 
-# Engineering track (4.65 h)
+# Engineering track (3.9 h)
 
-### E1. Piloting coding agents (0.75 h)
+### E1. Piloting coding agents (0.35 h)
 1. **Run a fair test of two coding agents.** Design a three-week test, then turn over a card with the truth: easy jobs, a fan and counting too early pick the wrong agent by a lot. Which jobs to delegate, pair on, automate or keep by hand, and what to do when there's no difference to see.
-2. **Making the call.** Admin controls, data terms, seats vs. usage → scorecard decision.
-3. **Case: the budget blown in 4 months.** → branching scenario.
 
 *Artifact: a one-page pilot plan.*
 
@@ -131,12 +130,10 @@
 
 *Artifact: the repo diff from E2.2.*
 
-### E3. Review, quality and security (1.7 h)
+### E3. Review, quality and security (1.35 h)
 1. **Keep up when code changes triple.** Where the wait moves: reading, then tests, then merging. What an AI reviewer catches and misses, and the case for fewer changes → four weeks of one team's changes, then ten comments from an AI reviewer.
 2. 🧪 [T] **Turn a repeated review comment into a check.** Decide which repeated comments a script could catch, and which to make impossible or leave to a person. Test the check on good and bad changes, run it on everybody's, and tell the team.
 3. **Decide which code changes a person has to read.** Write rules that send each change to a person, an AI reviewer or the automatic checks, try them on last month's changes, and find out what slips through.
-4. **Agent security controls.** Sandboxing, least privilege, secrets → the "can it access prod?" and "can it run overnight or auto-merge?" Ask cards.
-5. **Postmortem.** An agent-caused incident → pick the 3 changes that would have prevented it.
 
 *Artifact: a review-lanes policy.*
 

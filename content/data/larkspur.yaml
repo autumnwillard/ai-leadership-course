@@ -36,7 +36,7 @@ suggested_replies: { customers: 1000, several_locations: 40, texts_a_month: 1000
 
 messages:
   help_chat_a_month: 60000 # every message typed into the app's help chat (J1.1)
-  support_tickets_a_month: 3900 # J3.3
+  support_tickets_a_month: 3900 # J3.2
   product_team_a_week_at_first: 25 # P2.3's lab week has 24, and P2.1 says about 100 a month
   product_team_a_day: 25 # P2.4, once everything for the product team goes to the agent
   minutes_to_sort_one: 4

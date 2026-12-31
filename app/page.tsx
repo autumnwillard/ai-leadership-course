@@ -43,8 +43,13 @@ async function HomeStage() {
           do the same.
         </p>
         <p>
-          The core path is <Num>{m.total}</Num> lessons, about <TotalTime time={m.time} long />. <Num>{m.planned}</Num> more lessons are planned,
-          and marked “Coming later”.
+          The core path is <Num>{m.total}</Num> lessons, about <TotalTime time={m.time} long />.
+          {m.planned > 0 && (
+            <>
+              {" "}
+              <Num>{m.planned}</Num> more lessons are planned, and marked “Coming later”.
+            </>
+          )}
         </p>
       </div>
       <div className="home-stage">
