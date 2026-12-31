@@ -47,8 +47,7 @@
 6. 🧪 [T] **Find out if a skill is helping, and fix it.** Descriptions that trigger, what to leave out, testing against no skill, and vetting other people's.
 7. 🧪 [T] **Set up a folder for your own work.** Your rules, a skill and a connection in one folder, scored on evidence, and a log that shows what to add next.
 8. 🧪 [T] **Keep your CLAUDE.md short.** One question for every line, what to delete, reword or move to a skill, and the same job run before and after.
-9. **Share a CLAUDE.md with your team.** Team rules and personal ones, which file reaches whom, and how a team agrees on changes.
-10. 🧪 [T] **Find rules that contradict each other.** All the files are read together and none wins: spot the clash, fix it, and run the job again.
+9. 🧪 [T] **Share rules with your team, and fix the ones that clash.** Which file reaches whom, what to do when two rules disagree and neither wins, and how a team agrees on changes.
 
 *Artifact: your personal agent setup: a folder with a `CLAUDE.md`, one skill, one MCP connection, and a started "what AI did / what I fixed" log.*
 

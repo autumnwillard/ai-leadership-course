@@ -1,5 +1,4 @@
-/* Figures for U2.10 (docs/VISUALS.md). */
-.hz-clash-scene { max-width: 25rem; }
+/* Figure for U2.9 (docs/VISUALS.md). */
 .hz-clash-kinds { display: grid; gap: 1.5rem; }
 .hz-clash-kinds > li { display: grid; gap: 0.625rem; }
 .hz-clash-kinds .is-name { display: flex; align-items: center; gap: 0.625rem; margin-bottom: 0.5rem; }

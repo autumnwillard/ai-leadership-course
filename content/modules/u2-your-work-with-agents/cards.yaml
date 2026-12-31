@@ -169,7 +169,7 @@ cards:
       - "Repeats the other jobs in new sessions, and compares them with earlier results."
       - "Keeps a copy of the old file, and puts back any line that turns out to matter."
 
-  # 09 · Share a CLAUDE.md with your team
+  # 09 · Share rules with your team, and fix the ones that clash
   - id: u2.c.only-in-your-file
     lesson: 09-share-claude-md
     objective: u2.claude-md
@@ -190,9 +190,8 @@ cards:
       - "Changes the line so that it only covers the cases it's meant for."
       - "Agrees that one person looks after the file, and that others see a change and its reason first."
 
-  # 10 · Find rules that contradict each other
   - id: u2.c.two-answers
-    lesson: 10-conflicting-rules
+    lesson: 09-share-claude-md
     objective: u2.claude-md
     prompt: "You manage a dance studio, and an agent answers questions from students. On Tuesday it told one student they could cancel a class up to 24 hours before. On Thursday it told another it was 48 hours. Nobody has changed the agent's instructions. Your business partner thinks you need a better model. What would you look for first, how would you find it, and how would you know you'd fixed it?"
     answer: "Look for two rules that disagree. The agent reads all of its instruction files together, and if one says 24 hours and another says 48, it may follow either one. Search every file, including my own and any in the folders above, or ask the agent to list the rules it has about canceling and which file each is in. Find out which number is right, and delete the other. Then ask the same question a few times in new sessions, because one right answer could be luck."
@@ -202,7 +201,7 @@ cards:
       - "Finds out which rule is right, removes the other, and tests a few times in new sessions."
 
   - id: u2.c.rule-and-exception
-    lesson: 10-conflicting-rules
+    lesson: 09-share-claude-md
     objective: u2.claude-md
     prompt: "You run guided hikes, and an agent replies to guests. Its instructions say \"Keep replies under 80 words\", because people read them on their phones. They also say \"When a guest asks what to bring, give the whole packing list\", which has 22 items. Some guests get the full list. Others get a short reply with half of it, and last week one of them arrived without a rain jacket. A coworker says to delete the word limit. What do you do?"
     answer: "Keep both rules, because each is right for some replies. They only clash when a guest asks what to bring, since 22 items won't fit in 80 words. So say when each one applies: \"Keep replies under 80 words, unless the guest asks what to bring. Then give the whole packing list.\" If we deleted the limit, all the other replies could get long. Then ask about packing a few times in new sessions, and check that the whole list is there each time."
