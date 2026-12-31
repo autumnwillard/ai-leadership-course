@@ -54,6 +54,10 @@ outlook_bug:
 # P3.4's clinic. Esme is on the front desk, and the day screen shows 22 people on a packed day.
 fernhill_physio: { receptionist: Esme, physios: [Bea, Carl, Ivy], packed_day: 22 }
 
+# A morning when a physio is off sick, at a clinic called Quarry Lane Physio, where Rita runs the front desk (CAP.4).
+# Three out of four customers have about four of these a year. The largest have one most weeks.
+sick_day: { patients: 12, minutes: 75, came_for_nothing: 3, a_year_at_most_clinics: 4 }
+
 # `is` holds the words a lesson may use for the person's job, as a pattern.
 people:
   Priya: { role: Senior product manager, is: "product|PM" }

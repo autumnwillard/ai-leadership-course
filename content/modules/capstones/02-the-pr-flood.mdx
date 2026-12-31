@@ -1,0 +1,143 @@
+import { FloodToy } from "@/components/toys/flood-toy";
+import { ReadsForTen } from "@/components/toys/flood-ten";
+
+<Step>
+
+## Is AI working for us?
+
+In this capstone you'll find out why a company that writes three times as much code has hardly more to show for it. Then you'll plan its next six months and see how they go. Nothing is taught first. It takes about 25 minutes, and you don't need to be able to read code.
+
+You're a product manager at Footlight, a made-up company that sells an app to small theaters. It has three engineering teams of ten people. **Seats** makes the seat map and the booking page, **Money** looks after payments and refunds, and **Door** makes the part that scans tickets on the night.
+
+In October, all 30 engineers got <Term id="agent">agents</Term> that write code for them. When an agent has changed something in the app, the change doesn't go straight to theaters. Another engineer has to read it first, and either accepts it or sends it back. A change that's waiting to be read is called a **pull request**, or PR.
+
+It's now the end of December, and Odile, who runs the company, has heard four things:
+
+- The teams send in 720 changes a month. In September it was 240.
+- A change waits four days, on average, before somebody reads it. It used to be less than one.
+- Eight releases broke something for theaters in December. In September, two did.
+- The agents cost $54,000 in December, and the plan was $36,000.
+
+Everybody has an answer already. Anders, who runs engineering, wants more people to read changes, or an AI that does it. Imre, who looks after the money, wants the same spending limit for everybody. Two of the engineers who do the reading would like to go back to how it was in September.
+
+Odile asks you, because you aren't on any of the three teams. "Is AI working for us? And why is everybody waiting? Tell me tomorrow, and then tell me what to do."
+
+</Step>
+
+<Step>
+
+## Find out why everybody is waiting
+
+<FloodToy />
+
+</Step>
+
+<Step>
+
+## How the papers fit together
+
+If you haven't finished the case yet, stop here, because the rest of the page gives it away.
+
+Most of the papers were right, and they still seemed to disagree. Engineers felt faster, and theaters got hardly more. The team that spent the most had the shortest wait. It only made sense once you looked at the three teams separately.
+
+Door has the same agents, as many readers, and changes that are just as long. But it has a practice theater, a made-up one with a Saturday-night crowd, and its agents try each change there before they send it in. On Seats and Money, the agent says that it works, and the engineer passes it on. So the first person to try it is the reader, six days later. In most cases there's something wrong that anybody would have seen, and the change goes back, gets repaired, and joins the end of the line again.
+
+That's what made the line so long. Try it here:
+
+<ReadsForTen />
+
+On Door, 1 change in 10 comes back, and on the other teams it's 6 in 10. For ten finished changes, that's 11 readings or 25. So of the 720 changes that Anders was proud of, 260 were another try at something that had already been read.
+
+It explains the broken releases as well. People had read all eight of them. But by the third time, a tired reader only looks at what's new.
+
+</Step>
+
+<Step>
+
+## What each quick fix does
+
+All four ideas that people had at the start do something. If you didn't try them, go back to January and run one, because the numbers in February can look very good.
+
+| The idea | What gets better | What doesn't |
+|---|---|---|
+| **More people read** | Theaters get more, and the wait is soon short | Just as many changes come back. More second and third tries get past a reader, so 13 releases a month break something |
+| **An AI reviewer reads everything first** | It finds 4 in 10 of the mistakes, and theaters get more | It reads code and doesn't open the app, so the rest still reach a person, and the line goes on growing |
+| **A limit of $1,200 for everybody** | The bill is on plan | It cuts Door in half, because trying things is what Door spends the money on |
+| **Back to September** | It's quiet, and it costs nothing | Theaters get 43 things a month again, because Door loses everything it had gained |
+
+Something like this seems to happen at real companies too. A [December 2026 paper](https://fion.ac/jellyfish.pdf) looked at several hundred companies that had started to use coding agents. Changes waited 59.9% longer before anybody began to read them, and readers wrote 38.6% more comments on each one. By July, 79.1% of the companies had used AI to help with the reading, and the wait was still there. But only 10.8% of the changes had a comment from one, so the paper doesn't show what relying on it more would do. Other researchers haven't reviewed it yet, and it can't tell you what's wrong on your own teams.
+
+</Step>
+
+<Step>
+
+## Two plans you could defend
+
+In both good plans, somebody or something tries a change before a reader gets it. They differ in who does it, and what you pay for that:
+
+| You could | You get | You give up |
+|---|---|---|
+| **Have engineers try every change themselves** | Results in January, with a bill of $42,000 | Many of the changes they could have started. Theaters get 67 things a month, and it stays about there |
+| **Build practice theaters for Seats and Money, and start less until they're ready** | 92 things a month by June, and less reading for each of them | January and February, when theaters get only 45. The bill also goes up to $69,000 |
+
+You could start with the first and build the second later. Then you'd have something to show sooner, and the two hard months would come in the spring.
+
+If you build, the limit matters as much as the building. Without it, two teams go on sending in changes that nobody has tried, while their readers are busy helping to build. By March, the good new changes are at the back of a very long line.
+
+The hardest moment is probably Odile's call in February. Theaters are getting less than before you started, and the building looks like a mistake. More people reading would have looked like a success on the same day. So agree in December on what you expect February to look like, and what would make you stop. If you only decide when the phone rings, the worse plan can win.
+
+</Step>
+
+<Step>
+
+## Write to Odile
+
+Odile wants something short to forward to Anders, Imre and the board. Use the plan you'd defend.
+
+<WriteThenCompare
+  prompt="Write five or six sentences to Odile: is AI working, why is everybody waiting, what will Seats and Money do, what will it cost, and when will you know?"
+  rows={8}
+  checklist={[
+    "Answers for each team, and says what theaters got, not how many changes were made.",
+    "Gives one reason for the wait, with something from the evidence that shows it.",
+    "Says why Door should keep its budget.",
+    "Says what gets worse, or stays small, because of your plan.",
+    "Names a month and a number that would make you change the plan.",
+  ]}
+>
+
+> AI is working for one team out of three. Door finished 32 things that theaters had asked for in December, up from 14, while Seats and Money went from 29 to 21 between them. Their changes wait six days because most are read two or three times: 6 in 10 are sent back, usually for something you'd notice by trying it once. Door's agents try everything in a practice theater first, so I'd like Seats and Money to build one each, and to have no more than two changes open per engineer. That takes until the end of February, and theaters will get about 45 things a month until then, down from 53. After that the bill will rise to about $69,000, because agents that try things run for longer, so please don't put a limit on Door. If theaters aren't getting 65 things a month by April, or changes still come back as often, we'll stop and have engineers try each change by hand.
+
+If you chose to have engineers do the trying, say that it starts on Monday and costs less, and that 67 things a month is about as far as it goes.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+## Which lessons to go back to
+
+If something in the case surprised you, this is where it was taught.
+
+| If you | Go back to |
+|---|---|
+| counted changes, and not what theaters got | [J4.2, find out if AI is really helping](/m/j4-cost-and-impact/02-metrics-that-resist-gaming) |
+| didn't look at the teams one by one | [J4.3, what a good-looking chart leaves out](/m/j4-cost-and-impact/03-the-misleading-dashboard) |
+| limited the team that spent the most | [J4.1, why your AI bill went up](/m/j4-cost-and-impact/01-why-the-bill-rose-when-prices-fell) |
+| added readers first | [L1.2, the step that's holding your team up](/m/l1-leading-adoption/02-where-it-gets-stuck) |
+| expected the AI reviewer to solve it | [E3.1, when code changes triple](/m/e3-review-quality-and-security/01-when-pr-volume-triples), and [E3.3, which changes a person has to read](/m/e3-review-quality-and-security/03-risk-classified-review-lanes) |
+| didn't ask what happens before a change is sent in | [E2.1, the same ticket twice](/m/e2-team-workflows-that-work/01-same-ticket-twice), and [E2.2, what agents need to know](/m/e2-team-workflows-that-work/02-the-repo-is-the-interface) |
+| let people go on starting changes while you built | [E2.3, plan two weeks for people and agents](/m/e2-team-workflows-that-work/03-task-fit-at-team-scale) |
+
+<Callout title="What to remember" kind="key">
+- Ask what **customers got**, and ask it **for each team**. An average can hide one that's doing well.
+- If one team doesn't have the problem, **find out what it does differently** before you buy anything.
+- When work piles up in front of a reader, ask **how often each piece comes back**.
+- Have the change **tried before anybody reads it**, by the agent or by the person who sends it in.
+- Some good plans **look worse first**. Agree beforehand on how much worse, and for how long.
+</Callout>
+
+**Try it this week:** take ten changes, or ten documents, that a reviewer on your team sent back. For how many would the author have seen the problem by trying it or reading it once more? If it's more than half, start there.
+
+</Step>

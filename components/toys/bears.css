@@ -1,0 +1,54 @@
+/* "Borrow from the famous hospital" (E2.4): habits are blocks that stand on posts, and lean without them. HUD tokens only. */
+.bears-now { padding: 0.75rem 1rem 0.875rem; border: 1px solid var(--edge); border-left: 3px solid var(--cyan); background: var(--plate); min-height: 7rem; }
+.bears-now[data-tone="teal"] { border-color: var(--teal); }
+.bears-now[data-tone="amber"] { border-color: var(--amber); }
+.bears-now[data-tone="red"] { border-color: var(--red); }
+.toy .bears-now h4 { font-family: var(--font-display); font-size: 1.125rem; scroll-margin: 7rem 0 24rem; }
+.bears-now h4:focus { outline: none; }
+.bears-now p + p { margin-top: 0.5rem; }
+
+.bears-line { display: grid; grid-template-columns: 1.3fr 1fr 1.1fr; margin-top: 0.75rem; border: 1px solid var(--line); background: linear-gradient(var(--void), var(--plate)); }
+.bears-line > li { --t: var(--teal); min-width: 0; min-height: 8.75rem; padding: 0.625rem 0.75rem; }
+.bears-line > li + li { border-left: 1px solid var(--line); }
+.bears-line > li[data-tone="amber"] { --t: var(--amber); }
+.bears-line > li[data-tone="azure"] { --t: var(--azure); }
+.bears-line p { line-height: 1.25; font-size: 0.875rem; color: var(--dim); }
+.bears-line p b { display: block; font-family: var(--font-display); font-size: 1.375rem; color: var(--ink); }
+.bears-line div { display: flex; flex-wrap: wrap; gap: 0.1875rem; margin-top: 0.5rem; }
+.bears-line svg { width: 1.375rem; fill: none; stroke: var(--t); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; animation: bears-in var(--dur-slow) var(--ease-hud); }
+.bears-line .is-face { fill: var(--void); }
+@keyframes bears-in { from { opacity: 0; transform: translateX(-6px); } }
+
+.toy .bears-h { margin: 1.25rem 0 0.5rem; }
+.bears-habits { display: grid; gap: 0.625rem; }
+.bears-habits > li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-content: start; gap: 0.5rem 0.875rem; padding: 0.75rem; border: 1px solid var(--line); background: var(--plate); }
+.bears-habits > li[data-mine] { border-color: var(--edge); }
+.bears-habits p { line-height: 1.4; }
+.bears-under, .bears-do { grid-column: 1 / -1; }
+.bears-do { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; }
+.bears-under { padding-top: 0.5rem; border-top: 1px solid var(--line); font-size: 0.9375rem; line-height: 1.4; }
+.bears-under li { padding-left: 0.75rem; border-left: 2px solid var(--amber); }
+.bears-under li[data-have] { border-color: var(--teal); }
+.bears-under li[data-never] { border-color: var(--red); border-left-style: dashed; }
+.bears-under li b { display: block; font-size: 0.875rem; color: var(--amber); }
+.bears-under li[data-have] b { color: var(--teal); }
+.bears-under li[data-never] b { color: var(--red); }
+.bears-under li + li, .bears-under ul + p { margin-top: 0.5rem; }
+.bears-v { font-weight: 600; color: var(--red); }
+.bears-v[data-firm] { color: var(--teal); }
+
+.bears-block { width: 100%; overflow: visible; fill: none; stroke: var(--azure); stroke-width: 2; stroke-linejoin: round; }
+.bears-block .is-ground { stroke: var(--edge); }
+.bears-block .is-top { fill: var(--hull); stroke: var(--cyan); transform-origin: 20% 100%; transform-box: fill-box; transition: transform var(--dur-slow) var(--ease-hud); }
+.bears-block .is-post[data-hid] { opacity: 0; }
+.bears-block .is-cloth { fill: var(--void); stroke: var(--flt); stroke-width: 1.25; }
+.bears-block text { fill: var(--dim); stroke: none; font-size: 22px; font-weight: 700; text-anchor: middle; }
+.bears-block .is-post[data-gone] { stroke: var(--red); stroke-dasharray: 3 3; }
+.bears-block[data-mine] .is-top { stroke: var(--teal); fill: rgb(6 18 31 / 0.9); }
+.bears-block[data-lean] .is-top { stroke: var(--red); transform: rotate(9deg); }
+
+.bears-ground { display: grid; gap: 0.5rem; }
+.bears-ground > li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.625rem 0.75rem; border: 1px dashed var(--edge); }
+.bears-ground > li > div { flex: 1 1 16rem; line-height: 1.4; }
+@media (min-width: 48rem) { .bears-habits { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 47.99rem) { .bears-line > li { padding-inline: 0.5rem; } .bears-line svg { width: 1rem; } }

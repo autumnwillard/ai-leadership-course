@@ -1,0 +1,230 @@
+import { AquariumToy } from "@/components/toys/aquarium-toy";
+import { WhoCanSee } from "@/components/visuals/whocansee";
+
+<Step>
+
+## Three agents say they're done
+
+In this capstone you'll run one job with several agents, from the first instructions to the last check. You won't have to read any code. What counts is how you split the work, what you ask each agent to show you, and what you find when all of them say that everything is fine. You'll do it twice: here on the page, and then with real agents if you have about 35 minutes for the lab.
+
+Let's start with the one on the page. You run a small aquarium, and tomorrow, Saturday, it moves to a new building an hour away. Eight kinds of animal are going, from crabs to jellyfish. Each needs the right box, a place on a truck, and a tank that's ready when it gets there.
+
+It's 2:30 on Friday, and three <Term id="agent">agents</Term> will write the plan. One turns the keepers' notes into a list of who's moving and what they need. The second uses the list to fill the trucks, and the third uses it to prepare the tanks. There's a list from last month as well, but some animals have come and gone since then.
+
+At 6:00 the drivers need the plan. You could read every line of it if you had until midnight. You don't, so decide what each agent has to show you, and then choose where to look.
+
+</Step>
+
+<Step>
+
+## Get eight kinds of animal moved
+
+<AquariumToy />
+
+</Step>
+
+<Step>
+
+## What the reports left out
+
+If you haven't moved the animals safely yet, have another go first, because the rest of this section gives it away.
+
+All three agents said that everything was checked, and none of them was lying. Each had checked its own part against what it had been given. The mistakes were in places where that doesn't help:
+
+- **The jellyfish.** The list said 24 degrees, and they needed 14. The truck and the tank were planned from the list, so they said 24 as well. Three parts that agree look convincing, but two of them had only copied the first. The keeper's note would have told you, if you'd asked the list to show its sources.
+- **The rays.** Their truck arrived at 11:00, and their tank was ready at 3:00. Both times were right. You only see the problem when you put the two next to each other, and neither agent had a reason to do that.
+- **The octopus and the young seahorses.** They only go wrong if you start the trucks or the tanks at 2:30, with last month's list. The report gives you a hint, because it counts 7 kinds of animal and not 8.
+
+So before you start several agents, ask what each part needs from the others. Anthropic, which sells Claude Code, suggests subagents for [independent pieces of work](https://code.claude.com/docs/en/best-practices#know-what-subagents-cost). The trucks and the tanks can run side by side once the list is finished, but neither is independent of the list. If you start them early anyway, you save an hour, and you spend it later on repairs.
+
+Proof costs time as well, so ask for it where a mistake would spread. Here, that's the list. If you ask for everything in order and proof from everybody, the plan isn't finished when the drivers need it.
+
+Then, when it's your turn, **follow one thing through all the parts.** Reading one part from top to bottom only tells you whether it makes sense by itself. Begin with whatever a mistake would hurt most. The jellyfish could wait an hour and the crabs two days, so you look at the jellyfish. If you find something that you can't fix in time, leave it out for now, as you could with Monday's truck. That costs $400, and it's a real answer.
+
+</Step>
+
+<Step>
+
+## Write the brief for a guidebook
+
+Now for a job that you could do with real agents. You're the product manager of a printed guide to Ellery Valley, a made-up place with a lot of visitors. The guide has 24 entries, and each one says when a place is open, what it costs and how to phone. There are three sections, Eat, Sleep and Do, with eight places each.
+
+Every winter, you ask the owners what has changed. Their replies are in, and tonight 5,000 copies go to the printer. Three agents will update the guide, one for each section. Each reads the replies from the places in its own section and changes only that section, so they can all work at the same time.
+
+This morning, Night Sky Barn phoned you. They run evenings where visitors look through a big telescope. It's being repaired, so there won't be any until July. Their written reply, which came last month, says that nothing is new.
+
+The brief already says what the job is and who does which section. Three parts are missing: what an agent should do when a reply doesn't settle something, what it hands back so that you can check it, and what else it should know.
+
+<WriteThenCompare
+  prompt="Write those three parts of the brief, in one to three sentences each. All three agents will get the same brief, and none of them can ask you a question while it works."
+  rows={8}
+  checklist={[
+    "Says what to print when a reply is unclear or missing, and where to put the question.",
+    "Asks for something you can check quickly for every place, including the ones that didn't change.",
+    "Passes on the phone call.",
+    "Says what to do with news about a place in somebody else's section.",
+  ]}
+>
+
+> **When something isn't clear:** Keep last year's line, and don't guess a number. Write a question that names the place and says what's printed for now.
+>
+> **What you hand back:** One row for each of your eight places, with what changed, the owner's own words, and the file and date they're from. If nothing changed, say whether the owner confirmed that or never replied.
+>
+> **What else you should know:** Night Sky Barn phoned this morning. The telescope is being repaired, so there are no star evenings until July, and their reply doesn't mention it. If a reply has news about a place in another section, don't change that place, but put the news at the top of your report.
+
+The last sentence is easy to forget. Each agent has its own folder of replies so that they don't get in each other's way. But an owner who writes about two places doesn't know about your folders.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+## Run it with real agents
+
+If you can't run the lab, you've already practiced the main parts. You can skip to the next section, which tells you what happened when we did.
+
+<AgentLab
+  id="cap-1"
+  goal="Get the guide ready for the printer with three agents and a fourth that checks their work. Then “print” it, and find out what you caught and what you missed."
+  setup="You need Node.js. Type `node --version` in your terminal to check. If you don't have it, you can get it from nodejs.org."
+  permissions="accept edits. The agents can change files without asking you, and they may ask before they run a command. Say yes if it only reads the folder"
+  questions={[
+    "Which line of your brief made the biggest difference, and which one did you wish you'd written?",
+    "Which mistakes couldn't any of the agents have found, and why not?",
+    "What did you decide not to look at, and would you do the same again?",
+  ]}
+>
+
+Paste the setup command above into your terminal. It opens Claude Code in a folder with these files in it:
+
+- `guide/` has the three sections, which still say what last year's guide said.
+- `replies/` has the owners' replies, in a folder for each section.
+- `design/` belongs to the designer, and the agents can't open it.
+- `brief.md` is your brief, with the three parts missing.
+
+Then **open a second terminal window** for your own checks, and go to the same folder:
+
+<Prompt label="Your second terminal" text={`cd ~/starboard-labs/cap-1-valley-guide`} />
+
+**1. Finish the brief.** Open `brief.md` in any text editor. Replace the three parts in `[brackets]` with what you wrote above, and save it.
+
+**2. Read the plan.** Paste this into Claude Code:
+
+<Prompt
+  label="Prompt 1: ask for a plan"
+  text={`Read brief.md and look at what's in the folder. Don't start yet. In ten lines or fewer, tell me which parts can run side by side and why, where two parts could end up contradicting each other, and what you couldn't open or would have to guess.`}
+/>
+
+If it has found something that your brief doesn't cover, change the brief now, or answer the question.
+
+**3. Start the three agents.**
+
+<Prompt
+  label="Prompt 2: run it"
+  text={`Read brief.md again, because I may have changed it, and then go ahead. Start three new subagents at the same time, one for each section, and give each of them everything from the brief that it needs. When they've all finished, run node layout.mjs. Then give me a report of ten lines or fewer.`}
+/>
+
+When the report comes, save the agents' version in your second terminal, before anybody changes it:
+
+<Prompt label="Your second terminal: the agents are done" text={`node done.mjs`} />
+
+Read the report. If you had to send the guide to the printer now, would you?
+
+**4. Have the work checked.** A new agent hasn't seen how the others got there. Decide what it should compare, and what counts as a problem, and put that in place of the two parts in `[brackets]`:
+
+<Prompt
+  label="Prompt 3: a fresh checker"
+  text={`Start one more new subagent to check the work, and tell it nothing about what the others found. It compares [what with what?]. It's a problem if [what?]. For each problem, it quotes both lines and names both files. It changes nothing, and neither do you. Show me its report as it came back.`}
+/>
+
+**5. Look for yourself.** Give yourself ten minutes, and don't try to read all 24 entries. Choose the places where a mistake would hurt a visitor most. This finds a word in every entry and every reply, whichever section it's in:
+
+<Prompt label="Your second terminal: follow one thing" text={`node look.mjs bus`} />
+
+Then look at the pages as a visitor will see them. This command makes a preview and tells you where it is, so that you can open it in your browser:
+
+<Prompt label="Your second terminal: see the pages" text={`node preview.mjs`} />
+
+Read `questions.md` too, if the agents left you any questions. When something is wrong, tell the agent what to change, or change it yourself in a text editor.
+
+**6. Print it.** This tells you how eight difficult places in the guide came out, and whether it was the agents or you who got them right. It gives away the answers, so run it last:
+
+<Prompt label="Your second terminal: print" text={`node print.mjs`} />
+
+<LookFor>
+- **What the agents get right.** Probably a lot. One owner corrected a price in a second reply, one reply was more than a year old, and one was about a place in another section. Our agents dealt with all of those.
+- <Trap /> **“24 of 24 entries passed.”** That check only looks at whether each entry is there, with its four lines, and not too long. It can't tell if a price is right, or if the line fits on the page.
+- <Trap /> **The inside cover.** It describes a perfect day in the valley, and three things in it aren't true anymore. The designer wrote it, so it wasn't in any agent's part. The agent may tell you that it couldn't open that folder, in a short line near the end of a good report.
+- **Night Sky Barn.** If your brief didn't mention the phone call, the agents had an email saying that nothing was new, and no reason to doubt it.
+- **More than you asked for.** Our checker noticed that star evenings start at 9 pm, after the last bus. Nobody had asked about that. You have to decide if it belongs in the guide.
+</LookFor>
+
+</AgentLab>
+
+</Step>
+
+<Step>
+
+## Why the good report wasn't enough
+
+We ran this job with two different briefs. The first was short and said things like "use your judgment". The agents still found every change in the replies, even the news about the Boathouse, which was in a café's reply in another folder. But they wrote three lines that were longer than the printed page has room for. The bus entry would have ended with "the last bus back to Ellery is at", with no time after it. The layout check passed all 24 entries.
+
+The second time we used a brief like the one you compared yours with. The entries came out right, the phone call was in there, and the lines fit. The report was honest as well. Near the end, it said that the agent couldn't open the inside cover and that we should look at it. The cover still told visitors to rent a boat that isn't running and take a 9:40 bus that now leaves at 7:15.
+
+A better model wouldn't have found that, because it wasn't allowed to see the page. Every check compares one thing with another, and it can only find a mistake if both of them are in front of it.
+
+<WhoCanSee />
+
+The new checker in the lab is worth having, because it [starts without the conversation](https://code.claude.com/docs/en/sub-agents#what-loads-at-startup) in which the work was done. But it reads the same replies as the others. So when several checks say yes, ask if they were looking at different things. Then spend your own time on the rest: what only you know, what no agent was given, and the finished thing as a customer will see it.
+
+<Check
+  id="cap-1.check-audit"
+  objective="cap.run"
+  question="Three agents have rewritten your company's travel handbook. One did flights, one did hotels, and one did how to get your money back. Each lists its sources, and each says that its part is complete. The handbook has 60 pages, and you have 20 minutes. What do you do first?"
+  options={[
+    "Read the part on flights carefully, and then get as far as you can",
+    "Ask each of the agents to go over its own part again",
+    "Take one trip, and follow it through all three parts",
+    "Open the sources, and see if every one of them exists",
+  ]}
+  answer={2}
+  why={{
+    0: "You'd find out if the part on flights makes sense. You wouldn't notice that it allows something the part on money refuses to pay for.",
+    1: "Each would compare the same part with the same sources again. If two parts contradict each other, none of them would see it.",
+    3: "It's good to open a few, where a mistake would cost most. But each part can have real sources, and they can still contradict each other.",
+  }}
+  explain="Somebody books a flight, stays two nights and asks for the money back. If you follow that trip, you compare the three parts with each other, which none of the agents did. Choose an expensive trip, or an unusual one."
+/>
+
+</Step>
+
+<Step>
+
+## Which lessons to go back to
+
+If something surprised you, in the aquarium or in the guide, this is where it was taught.
+
+| If you | Go back to |
+|---|---|
+| started a part before the one it depends on was finished | [U3.2, two agents at the same time](/m/u3-scaling-yourself/02-two-agents-at-once), and [E2.3, two weeks of work](/m/e2-team-workflows-that-work/03-task-fit-at-team-scale) |
+| forgot the phone call, or something else that only you knew | [U3.7, what a subagent needs to know](/m/u3-scaling-yourself/07-brief-a-subagent) |
+| didn't say what to do when something is unclear | [U3.4, an agent working while you're away](/m/u3-scaling-yourself/04-the-overnight-contract-small) |
+| skimmed the plan, or skipped it | [E2.1, the same ticket twice](/m/e2-team-workflows-that-work/01-same-ticket-twice) |
+| got a list of small complaints from the checker | [U3.8, build a reviewer](/m/u3-scaling-yourself/08-build-a-reviewer) |
+| believed “24 of 24 entries passed” | [E2.2, what one command should check](/m/e2-team-workflows-that-work/02-the-repo-is-the-interface) |
+| believed a report without comparing it with anything | [U3.11, check what an agent did](/m/u3-scaling-yourself/11-check-a-connected-agent) |
+| ran out of time to look | [U1.6, check work in ten minutes](/m/u1-agent-craft/06-review-output-fast) |
+
+<Callout title="What to remember" kind="key">
+- Before you split a job, ask **what each part needs from the others.** Start those that don't need anything.
+- Put **what only you know** in the brief, and say what to do when something isn't clear.
+- Ask for sources where **other parts build on the answer.**
+- Parts that agree may only have **copied each other.**
+- **Follow one thing through every part,** starting where a mistake would hurt most.
+- Look at **the finished thing,** as your customer will see it.
+</Callout>
+
+**Try it this week:** take a job that you'd give to more than one agent. Before you start them, write down one mistake that none of them could find, and how you'll look for it yourself.
+
+</Step>

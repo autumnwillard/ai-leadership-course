@@ -1,0 +1,176 @@
+import { BearsToy } from "@/components/toys/bears-toy";
+import { LidToy } from "@/components/toys/lid-toy";
+
+<Step>
+
+## Somebody else's amazing month
+
+In this lesson you'll look at a team whose results with <Term id="agent">agents</Term> are far ahead of yours, and decide which of their habits would work on your team, which wouldn't, and what you'd have to build first.
+
+You manage eight engineers at Larkspur, a made-up company that sells a scheduling app to clinics. On Friday, Gwen, the VP of Product, sends you a link to a real talk, published in November 2026. In it, an engineer called Lauren Tan says that [they shipped 3,000 changes to their product in the month before](https://www.youtube.com/watch?v=O_zcc6Xl12g), a lot of them in their sleep. On Tan's team, agents put most of their own work into the product without waiting for a person. Under the link, Gwen has written: "Why don't we work like this?"
+
+You could tell your team to start on Monday. But if an agent's mistake reaches a clinic, a patient can miss an appointment. You could also answer that Tan's team is different, and change nothing. Then you'd miss the habits that could help you next week.
+
+So before you answer Gwen, try it somewhere smaller. A famous toy hospital in the city mends 300 bears a day, and it has published how it works. You run a small one on the edge of town, and you'd like to be more like them.
+
+</Step>
+
+<Step>
+
+## Borrow from the famous hospital
+
+<BearsToy />
+
+</Step>
+
+<Step>
+
+## Look underneath a habit before you copy it
+
+All four habits were good ones at the famous hospital. When you moved them, they turned out to be of three kinds:
+
+| Kind | In the toy hospital | What to do with it |
+|---|---|---|
+| **It stands on the floor** | A box for each kind of toy | Copy it. It would help anywhere |
+| **It stands on something you could build** | Helpers who work at night, with nobody to ask | Build that first, and then copy it |
+| **It stands on something you'll never have** | Thirty more helpers, when only 30 toys come in a week | Cut it to size, or leave it |
+
+"Nobody looks over finished toys" was two kinds at once. You could build the pull stand, but you couldn't stop music boxes from coming in. So the part of the habit that fits you is smaller: let the bears go, and keep looking at the odd ones.
+
+The order mattered too. If you took on helpers before the stand worked, their toys piled up until you had time to look at them. If you built the stand before you'd watched anybody, it tugged in the wrong places. Every plan that works does three things in the same order: watch, build the check, then look at fewer toys. After that you have a choice, and it isn't free. More helpers cost you hours of questions, and night work costs you your mornings.
+
+To find out what a habit stands on, ask this about it: **what catches the mistakes, now that they've stopped doing it the old way?** If the talk or the article doesn't say, find out before you copy anything.
+
+<Check
+  id="e2-4.check-hotel"
+  objective="e2.transfer"
+  question="You manage six engineers who make the booking app for a group of hotels. You've read about a company where agents' changes go out with nobody reading them. It has a copy of its whole app that agents can try each change in, and it can take any change back in a minute. You have neither. About half of your changes are to words and pictures, and the rest are to prices and payments. What do you do first?"
+  options={[
+    "Stop reading changes for two weeks, and count how many mistakes reach guests",
+    "Build the copy of the app, and begin with words and pictures once agents can use it",
+    "Leave the idea alone, because hotels take payments and that company doesn't",
+    "Have a second agent read all the changes, so that people don't have to",
+  ]}
+  answer={1}
+  why={{
+    0: "You'd learn something, and guests would pay for it. You also couldn't take a wrong price back quickly.",
+    2: "That's a good reason to keep reading payments. It says nothing about the half of your changes that are words and pictures.",
+    3: "It could find some mistakes by reading. But that company's agents try each change in a real copy, and yours still couldn't.",
+  }}
+  explain="Reading less stands on two things there, and you can build the first. Words and pictures are the part where a mistake is cheap, so they can go first, even if it takes you an hour to put one back. Prices and payments can wait until you've seen how that goes, and they may always need a person."
+/>
+
+</Step>
+
+<Step>
+
+## Read the big number
+
+Now go back to the talk that Gwen sent. Tan works on Grok Bot, an agent product that SpaceXSI sells, and recommends it near the end of the talk. That's a reason to look closely, and it doesn't make the advice wrong.
+
+Tan's own slides say that the [whole team merged 10,926 changes in October](https://www.youtube.com/watch?v=O_zcc6Xl12g), up from 809 in June. About 227 people contributed at least one, so it isn't a team of eight. About half a percent of the changes were taken back.
+
+That does tell you something. If most of the changes were bad, you'd expect more of them to be undone, and an app that gets worse. The slides also compare 15 measurements of the app with May. Ten are better, such as how fast it starts, and five are worse, such as how much memory it uses.
+
+Here's what the count of changes leaves out:
+
+- **How big a change is.** One can be a new feature or a single corrected word.
+- **How many were repairs.** After each release, agents try out the whole app, and each bug they find becomes another change. So a mistake that's repaired this way makes the big number bigger, and it needn't count as taken back.
+- **What it cost.** Tan says that most of the AI they use goes to checking the work, but not how much money that is.
+- **Whether customers needed it.** No count of changes can tell you that.
+
+So it shows that a team can make thousands of changes a month without its app falling apart. It doesn't show that your team would get more done for clinics.
+
+The more useful part of the talk is what's underneath. Tan says that it took them six months to get there, though they think you'd be quicker. Whenever they correct an agent, they try to turn the correction into an automatic check. Agents can also run the app and show what happened. Do that often enough, Tan says, and you can let agents put in most of their own changes. In [an interview in October](https://www.youtube.com/watch?v=MN9dGgmLyso), somebody asked Tan about mistakes that can't be taken back. They said that if the work is very hard to check automatically, "it's very hard to get to that point", and that they don't really have the answer.
+
+| What Tan's team does | What it stands on | At Larkspur |
+|---|---|---|
+| Turns each correction into a check | Nothing special | Start this week ([E3.2](/m/e3-review-quality-and-security/02-compile-a-review-comment)) |
+| Looks at videos and screenshots more than code | Agents that can run the app and record it | Build that, for one part of the app |
+| Lets agents put in most changes themselves | Both of the above, for months | Later, and only where a mistake is easy to undo |
+| Runs a great many agents | All of that, money for checking, and plenty of work to do | Cut it to size, because eight people don't need 11,000 changes |
+
+The last column is our own reading, and so are the money and the work in the last row.
+
+<Check
+  id="e2-4.check-number"
+  objective="e2.transfer"
+  question="You're the head of product at a company that makes software for libraries. A company that sells an AI writing tool says that its own team published 900 help articles last month, and that only four were taken down. Your boss asks if that shows the tool would help your readers. What do you say?"
+  options={[
+    "Yes. Only four in 900 were taken down, so the articles must be good",
+    "No. They sell the tool, so their numbers can't tell us anything",
+    "Not yet. I'd ask how many were corrected, and if readers found what they needed",
+    "Not yet. I'd ask for the same numbers for a whole year, to be sure",
+  ]}
+  answer={2}
+  why={{
+    0: "It shows that few were taken down. A wrong article that nobody noticed would still be there, and so would one that was quietly corrected.",
+    1: "They do show that one team can publish that much with few taken down. It's worth asking the next question.",
+    3: "You'd have twelve numbers of the same kind. They'd still count articles, and not whether anybody was helped.",
+  }}
+  explain="Two numbers are missing: the repairs, and what it did for readers. If the seller can't tell you, try it on twenty of your own articles and watch whether readers still have to ask."
+/>
+
+</Step>
+
+<Step>
+
+## Make the easy way the right way
+
+One idea from Tan stands on the floor, and you can use it with any number of agents. In the October interview, they said that even the best agents "tend to take shortcuts", so much of what they build starts from this question: ["how do I make the easy thing the right thing?"](https://www.youtube.com/watch?v=MN9dGgmLyso) People take shortcuts too, so practice on them first.
+
+<LidToy />
+
+If you only covered the piano, the problem moved to the floor. Shortcuts also spread. Tan tells a [story about Cursor](https://www.youtube.com/watch?v=O_zcc6Xl12g), another app they've worked on. Agents there used timers as a quick fix, and wrote notes in the code about why that was fine. Before long there were timers everywhere, and the app got slow. On Grok Bot, the team has automatic checks, and their messages tell the agent to fix the real problem.
+
+So when your team or its agents keep taking a shortcut, do two things:
+
+1. **Shorten the right way.** Count its steps, and take some out. One command beats a page of instructions.
+2. **Then close the shortcut,** with a message that says what to do instead. If you close it first, people find the next one.
+
+</Step>
+
+<Step>
+
+## Redesign one shortcut
+
+Here's one at Larkspur. The words in the app, like "Your visit is tomorrow", should all come from one shared list, because the Spanish translation is made from it. To add a sentence, you have to edit three files and then run a script. So agents, and engineers in a hurry, type the sentence straight into the screen that needs it. It looks right in English. In the last month, eleven sentences turned up in English on the screens of patients who read Spanish. There's a line in the agents' instructions that says to use the list.
+
+<WriteThenCompare
+  prompt="Why do people and agents take the shortcut? What would you change so that the right way is the easy one, what would you close, and what does it cost you?"
+  rows={7}
+  checklist={[
+    "Says what makes the shortcut easier, and doesn't blame anybody.",
+    "Makes the right way shorter, not only better explained.",
+    "Closes the shortcut after that, and says what somebody sees when they try it.",
+    "Names a cost, or something that the new way doesn't solve.",
+  ]}
+>
+
+> Typing the sentence into the screen is one step, and using the list is four. Nothing goes wrong until a patient sees it, so whoever took the shortcut never finds out. Another line of instructions wouldn't change that.
+>
+> **Shorter:** one command that takes the sentence, adds it to the three files, runs the script, and gives back the name to use on the screen.
+>
+> **Closed:** once that works, a check stops any change that has a sentence typed into a screen. Its message shows the command, with the sentence already filled in.
+>
+> **What it costs:** about two days for an engineer, and somebody has to look after the command. We also have to move the sentences that are there now, or the next agent will copy them. And it doesn't tell us if the Spanish is any good. Somebody who speaks it still has to read it.
+
+</WriteThenCompare>
+
+Now you can answer Gwen: "We can start two of their habits next week: turning corrections into checks, and making the right way the easy one. Letting agents put in their own changes needs something we don't have yet, and I'd like to spend part of January building it. The big number isn't our goal, because clinics don't count our changes." The guide to Tan's own set of agent skills is on your side here. It says to [start smaller than you think](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/09-make-it-yours.md): "You don't need many skills on day one, or even this whole plugin."
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- Before you copy a habit, ask **what catches the mistakes** now that they've stopped doing it the old way.
+- **Copy** what stands on the floor, **build first** what's missing, and **cut to size** what only fits them.
+- **Trust comes before numbers.** Watch one agent work, build the check, and then add more.
+- A count of changes doesn't tell you **how big they were, how many were repairs, what they cost, or whether anybody needed them**.
+- Make the right way **shorter** before you close the shortcut.
+</Callout>
+
+**Try it this week:** take one habit that somebody on your team would like to copy from another company. Write down what it stands on there, and mark what you have, what you could build and what you'll never have. If it all stands on the floor, start tomorrow.
+
+</Step>

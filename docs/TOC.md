@@ -22,7 +22,7 @@
 >
 > ⭐ marks a **core** lesson in the Use block. The other Use lessons are optional, and the app labels them "Go deeper". Every lesson in the other blocks is core.
 >
-> **Total ≈ 31 h:** Use 11.5 · Judge 4.75 · Lead 2.1 · Engineering 4.2 · Product 6.1 · Capstones 2.5 (with slack for labs running long). **34 agent labs.**
+> **Total ≈ 31 h:** Use 11.5 · Judge 4.75 · Lead 2.1 · Engineering 4.65 · Product 6.1 · Capstones 2.5 (with slack for labs running long). **34 agent labs.**
 
 ---
 
@@ -114,7 +114,7 @@
 
 ---
 
-# Engineering track (4.2 h)
+# Engineering track (4.65 h)
 
 ### E1. Piloting coding agents (0.75 h)
 1. **Run a fair test of two coding agents.** Design a three-week test, then turn over a card with the truth: easy jobs, a fan and counting too early pick the wrong agent by a lot. Which jobs to delegate, pair on, automate or keep by hand, and what to do when there's no difference to see.
@@ -123,15 +123,15 @@
 
 *Artifact: a one-page pilot plan.*
 
-### E2. Team workflows that work (1.75 h)
+### E2. Team workflows that work (2.2 h)
 1. 🧪 [T] **Give an agent the same ticket twice.** "Just fix it" against four short steps: say what you want, read the plan, give the agent its own copy, look at the proof. Choose which steps every ticket gets and which only some need, then try both on one vague ticket.
 2. 🧪 [T] **Put what agents need to know in the code.** Decide what to lock, what one command should check and what to write down, in which order. Watch a new agent work to find what's missing, then give one the same job four times and add a piece after each.
 3. **Plan two weeks of work for people and agents.** What goes first, what can run side by side and how much people can read → a two-week board with clashes, waits and a surprise, then two questions that turn a vague request into a job.
-4. **Practices that transfer.** Trust first, then parallel; make the shortcut the correct path. Includes the Lauren Tan / Grok Bot case, with a vendor-voice caveat.
+4. **Copy habits from a team that's ahead of you.** What a habit stands on: copy it, cut it to size, or build something first → a small toy hospital that borrows from a famous one. What thousands of changes a month count and leave out (Lauren Tan on Grok Bot, who sells what included). Then make the easy way the right one.
 
 *Artifact: the repo diff from E2.2.*
 
-### E3. Review, quality and security (1.25 h)
+### E3. Review, quality and security (1.7 h)
 1. **Keep up when code changes triple.** Where the wait moves: reading, then tests, then merging. What an AI reviewer catches and misses, and the case for fewer changes → four weeks of one team's changes, then ten comments from an AI reviewer.
 2. 🧪 [T] **Turn a repeated review comment into a check.** Decide which repeated comments a script could catch, and which to make impossible or leave to a person. Test the check on good and bad changes, run it on everybody's, and tell the team.
 3. **Decide which code changes a person has to read.** Write rules that send each change to a person, an AI reviewer or the automatic checks, try them on last month's changes, and find out what slips through.
@@ -183,10 +183,10 @@ Two different uses of AI, kept apart on purpose: P2 is AI in the team's *own pro
 ---
 
 # Capstones (pick 2, ~2.5 h)
-1. 🧪 [T] **Agent-run workflow.** Brief → plan → parallel → verify → audit. Graded on your audit and setup files, not the code.
-2. **The PR flood.** Agent output is overwhelming code review.
+1. 🧪 [T] **Run a job with several agents, and check it.** Three agents say that everything is fine → plan an afternoon, decide who waits for whom and who shows proof, then follow the riskiest things through every part. Write a brief, and get a guidebook ready for the printer with real agents.
+2. **Three times the code changes, and everybody's waiting.** A company's engineers got agents, and its customers get hardly more → work out why from papers that seem to disagree, back it up, then plan six months and decide whether to go on when the numbers get worse first.
 3. **The "mostly fine" feature.** It scores 91% and costs three times the plan → spend a day at an evidence desk, back up what you found, then give the team ten days of work and see the next month.
-4. **From problem to spec.** Interviews, a prototype and a spec for one problem, with a stop-or-go decision at each step.
+4. **From problem to spec.** A physio calls in sick and twelve patients have to know → six days to listen, try something out and write a spec, or to stop, then watch one real morning with what the agent built.
 
 **Then vs. now:** re-run the U0 diagnostic *and* your J2 eval set, and compare.
 

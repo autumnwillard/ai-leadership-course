@@ -877,6 +877,16 @@
   notes: 'Working paper, not peer reviewed. Press coverage quotes older versions with other numbers. The measures are pull requests opened, issues resolved, and time from review submission to merge.'
   tags: [j4, e3, p1]
 
+- id: agents-review-wait-2026
+  claim: 'After companies adopted coding agents, code changes waited 59.9% longer before anybody began to review them, and got 38.6% more review comments each. By July 2026, 79.1% of the companies had used AI tools in code review, but only 10.8% of the changes had a comment from one. The study by Chen and Stratton hasn''t been peer reviewed.'
+  source: https://fion.ac/jellyfish.pdf
+  sourceTitle: 'Chen and Stratton, job-market paper (December 2026 version)'
+  date: "2026-12-16"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'Working paper, 655 firms. "Backlog" is the time before active review starts. The authors write: "This bottleneck is not eliminated by adoption of AI tools in the review process". The time figures cover changes with at least one comment.'
+  tags: [cap, e3]
+
 - id: cagan-feature-team-pms
   claim: 'Marty Cagan argues that AI leaves "less need for feature team product managers", with discovery defined "much more by product sense and judgement".'
   source: https://www.svpg.com/ai-and-the-future-of-the-product-role/
@@ -2942,3 +2952,43 @@
   confidence: primary
   notes: '"an acceptance rate by software engineers of 37% assisting in the completion of 50% of code characters". Footnote: "Defined as the number of accepted characters from AI-generated suggestions divided by the sum of manually typed characters and accepted characters from AI-generated suggestions. Notably, characters from copy-pastes are not included in the denominator." Written by Satish Chandra and Maxim Tabachnyk, engineers at Google, which sells AI coding tools. The post does not say how much is pasted.'
   tags: [j4]
+
+- id: subagents-for-independent-work
+  claim: 'Anthropic lists running independent pieces of work at the same time as one of the reasons to use subagents. It says that they cost extra tokens, and that you get parallel work or a fresh pair of eyes, but not a smarter answer.'
+  source: https://code.claude.com/docs/en/best-practices
+  sourceTitle: 'Claude Code docs, "Best practices for Claude Code"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"Running independent pieces of work at the same time, so the whole task finishes sooner". "You get parallelism or a fresh pair of eyes out of it, but not a smarter answer." See Know what subagents cost. Anthropic sells Claude Code.'
+  tags: [cap, u3]
+
+- id: lauren-tan-3000-changes
+  claim: 'In a talk published in November 2026, Lauren Tan, who works on Grok Bot at SpaceXSI, said that they shipped 3,000 pull requests to production in the month before, and that it took six months to get there. The slides say that the whole team merged 10,926 in October, up from 809 in June. About 227 people contributed at least one, and about half a percent were reverted.'
+  source: https://www.youtube.com/watch?v=O_zcc6Xl12g
+  sourceTitle: 'Lauren Tan, "All Code Is Slop (Except Mine)", AI Engineer Code Summit (video)'
+  date: "2026-11-14"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'Checked against the video''s automatic captions and two slides (13:36 and 14:44). 0:44 "I shipped 3,000 pull requests to production". 1:43 "it took me six months to get to a point where I could ship thousands of pull requests, a lot of them in my sleep" and "it will take you much less time than I did". 9:12 "every time we correct our agents, it turns into one of these deterministic checks". 9:32 "you can just let agents merge their most of their own pull requests". 12:18 "most of my token usage goes to verification". 14:21 reverts "steady at about half a percent". 16:22 after each release, agents fuzz the app, open a fix PR for each bug and auto-merge it. Slide at 14:44: 15 measurements against May, 10 better and 5 worse (opening a long chat cold, resizing, idle memory, idle CPU, code loaded at startup). Self-reported. The talk recommends Grok Bot at 16:07. It gives no size of a change, no cost and no measure of value to customers. The slide gives their title as Principal Engineer, SpaceX.'
+  tags: [e2]
+
+- id: lauren-tan-easy-thing-right-thing
+  claim: 'In an interview with Matt Pocock in October 2026, Lauren Tan said that even the best agents tend to take shortcuts, and that a lot of the skills they have built are about making the easy thing the right thing. Asked about changes that cannot be undone, they said that it is very hard to get to that point when the work is very hard to verify by program, and that they do not really have the answer.'
+  source: https://www.youtube.com/watch?v=MN9dGgmLyso
+  sourceTitle: 'Matt Pocock, live interview with Lauren Tan (video)'
+  date: "2026-10-03"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'Checked against the video''s automatic captions. About 6:00: "even the frontier ones tend to tend to take shortcuts. They tend to do the easy thing. So a lot of the skills that I''ve built have been around how do I make the easy thing the right thing?" About 56:30: "if you''re working on something that is extremely [...] very hard to verify programmatically then I think yeah you''re definitely in a position where it''s very hard to get to that point", and "it''s a great question that I don''t really have the answer to". Pocock teaches programming and publishes their own agent skills.'
+  tags: [e2]
+
+- id: pstack-start-smaller
+  claim: 'The guide to pstack, Lauren Tan''s set of agent skills, tells readers to start smaller than they think, watch where agents fail, and add a skill or a check when the same failure shows up twice.'
+  source: https://github.com/cursor/plugins/blob/main/pstack/docs/guide/09-make-it-yours.md
+  sourceTitle: 'pstack guide, "Make it yours" (Lauren Tan, in Cursor''s plugin repository)'
+  date: "2026-12-04"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"Start smaller than you think. You don''t need many skills on day one, or even this whole plugin. Prompt plainly, watch where agents fail, and add a skill or a check when the same failure shows up twice." Also: "The same goes for adopting someone else''s skill. Check that it makes the agent better on your work before you keep it." Cursor sells coding agents. Date is the page''s latest commit when checked.'
+  tags: [e2]
