@@ -1,0 +1,133 @@
+import { SortdataToy } from "@/components/toys/sortdata-toy";
+import { TwoAccounts } from "@/components/visuals/accounts";
+
+<Step>
+
+## Somebody good made a mistake
+
+In this lesson, somebody on your team has put a customer's private data into the wrong AI tool. You'll decide what to do in the first hour, find out why it happened, and make it less likely to happen again.
+
+You're a product manager at Larkspur, a made-up company that sells a scheduling app, and you lead a small team. Nina, your product analyst, is one of the best people on it. On Tuesday, Nina had 40 minutes to make a chart for a call with a customer, a group of dental offices. Larkspur has an approved AI tool, but it wouldn't take the file. So Nina pasted the whole file into a personal AI account and had the chart ready by noon.
+
+The file had patients' names in it. When people use AI tools at work that their company hasn't approved, it's called <Term id="shadow-ai">shadow AI</Term>. It's usually somebody trying to do their job well.
+
+</Step>
+
+<Step>
+
+## Decide what to do about Nina's file
+
+You'll make up to five decisions. Some of the wrong ones are what a kind or careful person would do, so read what each one leads to.
+
+<Scenario id="j5-pasted-patient-list" />
+
+</Step>
+
+<Step>
+
+## The first hour, and the weeks after
+
+In the first hour, you need facts. Ask what was pasted, which account it went into, and who else has it. Ask in a way that makes it easy to answer, and don't have anything deleted until Privacy says so.
+
+Then tell Privacy or Legal, even if you don't know everything yet. They decide whether the customer, the patients or a regulator has to be told, and there can be a deadline. In the EU, for example, a company may have to tell the regulator [within 72 hours](https://www.edpb.europa.eu/sme-data-protection-guide/data-breaches_en) of finding out about a breach. Whether that applies to you is a question for them.
+
+After that, ask why the wrong tool was the easy one. Punishing Nina would teach everyone to keep quiet. But if you shrug it off, the people who take the slow, safe way feel foolish, and patients are no safer. So be clear that it was serious, and fix what got in Nina's way.
+
+</Step>
+
+<Step>
+
+## Sort the data before you paste it
+
+People can't look up a policy at 11:40 with a call at noon. They need something short enough to remember, like these three groups:
+
+- **Fine anywhere:** anything already public or made up. That could be a published help article, or a test file full of invented names.
+- **Only in approved tools:** everyday work that isn't public. That could be a draft plan, your code, or a customer's figures with the names taken out.
+- **Nowhere without asking:** private details about a person, such as health, pay or an ID number, and also passwords. Add anything that a contract says you can't share.
+
+A file belongs to the strictest group of anything in it. That's why it helps to take out what the job doesn't need.
+
+<SortdataToy />
+
+Taking out the names isn't always enough. If a dental office had one patient on Tuesday morning, the time alone could tell you who it was. When you're not sure, ask.
+
+</Step>
+
+<Step>
+
+## Why the account matters
+
+Nina knew that the AI company was well known, and thought that made it safe. But the same company can have different rules for different accounts.
+
+<TwoAccounts />
+
+These are the rules at two large AI companies on December 30, 2026:
+
+- **OpenAI** says it [may use what you type to train its models](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance) if you have a personal account, including a paid one, unless you turn that off. For business accounts, it doesn't by default.
+- **Anthropic** says it uses chats from personal accounts to improve its models [if you allow it](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training), or if a chat is flagged for a safety review. For business accounts, it [doesn't by default](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training).
+
+Terms like these change, so have somebody check your own contract and settings. And turning training off doesn't solve everything. The data has still gone to a company that your customer never agreed to.
+
+### Who owns what comes out?
+
+This is a different question, and people often ask it at the same time. An AI company's terms may say that the output is yours, but that's only between you and them. In the US, the Copyright Office says that AI output is protected [only where a person has decided enough of what's in it](https://www.copyright.gov/newsnet/2025/1060.html), and that writing prompts isn't enough by itself. Other countries have their own rules, and output can also be too close to somebody else's work. So ask Legal before you rely on owning something, such as a logo or a book.
+
+<Check
+  id="j5-3.check-first"
+  objective="j5.data"
+  question="You manage a team at a housing charity. At 4 pm, a colleague tells you they pasted 30 tenants' letters into a free AI app this morning to sort them by topic. Some letters mention illness and debt. Your colleague is upset, and offers to delete it all. What do you do first?"
+  options={[
+    "Let them delete it, then write down what they remember about the letters",
+    "Thank them, note what went where, and call whoever handles privacy today",
+    "Write to the 30 tenants this evening, so that they hear it from you first",
+    "Tell the whole team today that the app is banned, without saying why",
+  ]}
+  answer={1}
+  why={{
+    0: "The chat is the best record of what was in there. The person who handles privacy may want it before it goes.",
+    2: "They may well need to be told. But you don't yet know what to tell them, and it isn't your decision alone.",
+    3: "People will guess why, and your colleague will wish they'd said nothing. The letters are still in the app.",
+  }}
+  explain="Your colleague told you the same day, and that's what gives you a chance to fix it. Once the charity's privacy person has the facts, find out why the free app was the easiest way to sort letters."
+/>
+
+</Step>
+
+<Step>
+
+## Write to your team the next morning
+
+It's Wednesday at 9. Privacy has the facts, and is deciding what to tell the customer. Your team has seen the chat, so they know that something happened. Three of them have used personal accounts too.
+
+<WriteThenCompare
+  prompt="Write to your team in five to eight sentences. They should know what to do today, and be willing to tell you if they've done the same thing."
+  checklist={[
+    "Says what happened and that it's serious, without blaming a person.",
+    "Asks people to say what they've pasted, and says what happens when they do.",
+    "Says what may go where, in words people can remember.",
+    "Gives a quick, safe way to get urgent work done today.",
+    "Says what you'll fix, and by when.",
+  ]}
+>
+
+> Yesterday a customer's patient list went into a personal AI account. That's serious, because those patients never agreed to it, and Privacy is dealing with it now. I also know why it happened: our approved tool refused the file, and nobody answered when we asked for help in October. I should have chased that. If you've put customer data into a personal account, please tell me by Friday, and don't delete anything first. I've agreed with HR that nobody will be disciplined for telling us about something from before today. From now on, public or made-up things can go anywhere, everyday work goes in the approved tool, and nothing with people's private details or passwords goes in without asking. If you're stuck and it's urgent, call me and I'll answer within the hour. I'll tell you on Friday when the tool will take large files.
+
+</WriteThenCompare>
+
+Only promise what you can keep. Talk to HR before you say that nobody will be disciplined, and to Privacy before you say what happened. If Nina is happy to be named, that's up to Nina.
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- First **ask what went where**, and don't accuse anyone. Keep the record.
+- **Tell Privacy or Legal within the hour,** even with gaps. They decide who else has to know.
+- **Find out why** the wrong tool was easier, and fix that.
+- Sort data into **fine anywhere, approved tools only, and ask first.** Take out what the job doesn't need.
+- **A personal account isn't a company account,** even if it's the same AI and you pay for it.
+</Callout>
+
+**Try it this week:** ask two people on your team what they'd do with a customer's file, a call in 40 minutes and an approved tool that won't open it. If they don't have a good answer, find out who can give them one.
+
+</Step>

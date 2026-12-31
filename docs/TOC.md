@@ -98,7 +98,7 @@
 ### J5. Risk and governance (1.0 h)
 1. 🧪 [T] **Inject your own agent.** A planted instruction in a sandbox, then the lethal trifecta across permission settings.
 2. **Permissions and sandboxing you should demand.** Modes, least privilege, MCP and skill approval.
-3. **Data, ownership and shadow AI.** What goes into which tool, and who owns what comes out → the paste incident (branching).
+3. **Handle private data in the wrong AI tool.** Shadow AI, what goes into which tool, and who owns what comes out → the paste incident (branching), then four jobs to paste safely.
 4. **Regulation.** EU AI Act dates, US state laws, provider vs. deployer → flag the high-risk features.
 5. **A one-page AI policy.** An owner per row, including who answers for a biased or wrong decision, stress-tested against 8 incidents.
 

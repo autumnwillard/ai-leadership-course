@@ -2390,3 +2390,57 @@
   confidence: primary
   notes: '"After enabling required status checks, all required status checks must pass before collaborators can merge changes into the protected branch." By default, people with admin permission can get around it. The page is undated.'
   tags: [e3]
+
+# ---------------------------------------------------------------------------
+# J5.3 private data in the wrong AI tool
+# ---------------------------------------------------------------------------
+
+- id: openai-personal-and-business-training
+  claim: 'OpenAI may use what people type into personal ChatGPT accounts (Free, Plus and Pro) to train its models unless they turn that off. By default, it doesn''t do that with business accounts or its API.'
+  source: https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance
+  sourceTitle: 'OpenAI Help Center, "How your data is used to improve model performance"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Product terms, so recheck before relying on them. The page is undated. It lists an exception for some API customers, whose content may be used to train safety classifiers. Rating an answer on a personal plan can share that conversation even after opting out.'
+  tags: [j5]
+
+- id: anthropic-personal-training
+  claim: 'Anthropic uses chats from personal Claude accounts to improve its models if the person allows it, or if a chat is flagged for safety review.'
+  source: https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training
+  sourceTitle: 'Anthropic Privacy Center, "Is my data used for model training?" (consumer)'
+  date: "2026-03-16"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Product terms, so recheck before relying on them. Covers Free, Pro and Max. Chats sent as feedback are also stored.'
+  tags: [j5]
+
+- id: anthropic-business-training
+  claim: 'By default, Anthropic doesn''t train its models on what goes into or comes out of its business products, such as Claude for Work and the API.'
+  source: https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training
+  sourceTitle: 'Anthropic Privacy Center, "Is my data used for model training?" (commercial)'
+  date: "2026-08-18"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Product terms, so recheck before relying on them. The exceptions are feedback or bug reports that somebody sends, and data an organization chooses to share.'
+  tags: [j5]
+
+- id: eu-breach-72-hours
+  claim: 'Under EU data protection law, a company responsible for personal data has to tell the regulator about a breach within 72 hours of becoming aware of it, unless it''s unlikely to put people at risk.'
+  source: https://www.edpb.europa.eu/sme-data-protection-guide/data-breaches_en
+  sourceTitle: 'European Data Protection Board, guide for small businesses, "Data breaches"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'GDPR Article 33. A company that handles data for somebody else has to tell that customer without undue delay. The page is undated. Whether a paste into an AI tool counts as a breach is for Privacy or Legal to decide.'
+  tags: [j5]
+
+- id: us-copyright-needs-a-person
+  claim: 'The US Copyright Office concluded that AI output can be protected by copyright only where a person has determined enough of the expression in it, and that providing prompts isn''t enough by itself.'
+  source: https://www.copyright.gov/newsnet/2025/1060.html
+  sourceTitle: 'US Copyright Office, NewsNet 1060, on Part 2 of its AI report'
+  date: "2025-01-29"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"only where a human author has determined sufficient expressive elements ... but not the mere provision of prompts." US only.'
+  tags: [j5]
