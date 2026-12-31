@@ -58,40 +58,40 @@ questions:
         why: "Most questions about renting don't need those files. Once the agent can't open them, a message that gets past the filter can't get them out."
     explain: "The same question works for a filter, a better model or a stricter instruction: what happens when it misses one? If the answer is that a stranger gets private data, change what the agent can reach."
 
-  # 02 · Say yes to an agent, with the right limits
+  # 02 · Limit what an agent can break
   - id: j5.q.stock-orders
     objective: j5.access
     lesson: 02-permissions-and-sandboxing-you-should-demand
     type: single
-    scenario: "You manage a chain of hardware stores. A buyer on your team has an agent that orders stock when it runs low. It uses the buyer's own login, which has no spending limit. You ask what would stop it from ordering 10,000 hammers. \"I've told it never to spend more than $500 without asking me,\" they say."
-    prompt: "What do you ask for?"
+    scenario: "You buy the stock for a chain of hardware stores. You've set up an agent that orders more when something runs low. It uses your login, which has no spending limit. You've told it never to spend more than $500 without asking you, and so far it never has. On Friday you leave for a two-week vacation."
+    prompt: "What do you change before you go?"
     options:
-      - text: "A login of its own, that the suppliers' website won't let spend more than $500"
+      - text: "Give it a login of its own that the suppliers' website stops at $500 an order"
         correct: true
         why: "Now the website stops a big order, whatever the agent has understood. You can also see which orders were the agent's."
-      - text: "The same rule written more firmly, with an example of an order that's too large"
+      - text: "Write the $500 rule more firmly, with an example of an order that's too large"
         why: "It might follow the rule more often. The login could still spend any amount on the day that it doesn't."
-      - text: "A message to you each time it orders, so that you can cancel anything that looks wrong"
-        why: "You'd get dozens a week and soon stop reading them. By the time you noticed the hammers, they could be on a truck."
-      - text: "An end to the trial, because an agent shouldn't be able to spend the company's money"
-        why: "Small orders are useful, and they can be sent back. One limit in the right place is enough to keep going."
-    explain: "Listen for \"I've told it\". It describes what the agent is meant to do. Then ask where the same limit could be set so that it holds without the agent's help, such as in the account, the website or the bank."
+      - text: "Have it message you after each order, so that you can cancel anything that looks wrong"
+        why: "You'd get dozens a week and soon stop reading them. By the time you noticed 10,000 hammers, they could be on a truck."
+      - text: "Switch it off for the two weeks, because nobody will be there to watch what it orders"
+        why: "Nothing would go wrong, but the shelves would be empty. One limit in the right place is enough to leave it running."
+    explain: "\"I've told it\" describes what the agent is meant to do. Look for a place where the same limit holds without the agent's help, such as the account, the website or the bank."
 
   - id: j5.q.fifty-photos
     objective: j5.access
     lesson: 02-permissions-and-sandboxing-you-should-demand
     type: single
-    scenario: "You run a local newspaper's website. An agent crops photos, fixes their captions, and publishes corrections to stories. The editor on duty has to approve every step, about 150 a day. Last week, they approved a correction that got somebody's name wrong. \"I'd been pressing yes for an hour,\" they say."
+    scenario: "You work on a local newspaper's website. You use an agent that crops photos, fixes their captions, and publishes corrections to stories. It stops and asks you before every step, about 150 times a day. Last week a correction with somebody's name wrong went out. You had pressed yes to it, after an hour of pressing yes."
     prompt: "What do you change?"
     options:
-      - text: "Ask the editors to slow down, and to read each request twice before they approve it"
-        why: "They'll try, for a day or two. Nobody can read 150 small requests carefully and do the rest of their job."
-      - text: "Have the agent explain each request in more detail, so that mistakes are easier to spot"
+      - text: "Slow down, and read each request twice before you press yes"
+        why: "You'd manage it for a day or two. Nobody can read 150 small requests carefully and do the rest of their job."
+      - text: "Have it explain each request in more detail, so that mistakes are easier to spot"
         why: "Now there are 150 longer requests. The one that matters is still hidden among the ones that don't."
       - text: "Let it crop photos without asking, and ask only before it publishes a correction"
         correct: true
-        why: "The editor gets a few requests that matter, and has the time to read them. A badly cropped photo is easy to fix."
-      - text: "Turn off the approvals, since the editors weren't really reading them anyway"
+        why: "You get a few requests that matter, and have the time to read them. A badly cropped photo is easy to fix."
+      - text: "Turn the questions off, since you weren't really reading them anyway"
         why: "That's honest about how it was going. But a wrong correction would then go straight to readers with nobody looking."
     explain: "Sort the steps by what a mistake costs and whether you can take it back. People are good at a few decisions that matter. For the rest, use a limit that doesn't need them, such as only letting the agent change a copy of each photo."
 
@@ -99,17 +99,16 @@ questions:
     objective: j5.access
     lesson: 02-permissions-and-sandboxing-you-should-demand
     type: single
-    scenario: "You're in charge of the kitchens at a catering company. Your head chef wants to connect an AI agent to your recipe system, with a connector from the internet. It would save them a day a week. It's in your AI app's official directory and has 9,000 users. It would run on the office computer, which also has everybody's pay details on it."
-    prompt: "What do you say?"
+    scenario: "You run the kitchens at a catering company, and you'd like an AI agent to update your recipes. It would save you a day a week. To reach the recipe system, it needs a connector that you found on the internet. The connector is in your AI app's official directory and has 9,000 users. Your office computer, where the agent would run, also has everybody's pay details on it."
+    prompt: "What do you do?"
     options:
-      - text: "\"Go ahead. If 9,000 people use it, somebody would have noticed a problem.\""
+      - text: "Install it on the office computer, because 9,000 people would have noticed a problem"
         why: "Each of them may be thinking the same. A lot of users doesn't tell you who has read it, or what the next version will do."
-      - text: "\"Go ahead, since it's in the official directory. They'll have tested it for security.\""
+      - text: "Install it on the office computer, because the directory will have tested its security"
         why: "Being listed often means that it meets the directory's rules. It doesn't have to mean that anybody checked its security."
-      - text: "\"No. We don't install things from the internet on any of our computers.\""
-        why: "The chef loses a day a week, and may try it at home instead. You can make this one safe enough to try."
-      - text: "\"Yes, on a separate computer with only the recipes, once we know who made it.\""
+      - text: "Leave it, and keep updating the recipes by hand, since you can't be sure what's in it"
+        why: "You'd lose a day a week. You can make this one safe enough to try."
+      - text: "Find out who made it, and run it on another computer that only has a copy of the recipes"
         correct: true
-        why: "If the connector turns out to be bad, it can reach your recipes and not the pay details. And the chef can start this week."
-    explain: "You often can't be sure about something from the internet, even after you've asked. So decide what it could reach if you turned out to be wrong about it, and move anything that would really hurt."
-
+        why: "If the connector turns out to be bad, it can reach a copy of your recipes and not the pay details. You could start this week."
+    explain: "You often can't be sure about something from the internet, even after you've looked into it. So decide what it could reach if you turned out to be wrong about it, and move anything that would really hurt."

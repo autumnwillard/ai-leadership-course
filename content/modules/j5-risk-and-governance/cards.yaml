@@ -21,16 +21,16 @@ cards:
       - "Asks what the agent could give away if it missed one."
       - "Suggests a limit on what it can open or send, and not only a better instruction."
 
-  # 02 · Say yes to an agent, with the right limits
+  # 02 · Limit what an agent can break
   - id: j5.c.course-dates
     lesson: 02-permissions-and-sandboxing-you-should-demand
     objective: j5.access
-    prompt: "You manage an evening school. Tariq, who runs the timetable, wants an agent to move classes when a teacher is ill and to text the students. It would use Tariq's login, which can also change grades. \"It'll only ever touch the timetable,\" Tariq says. \"I've written that in its instructions.\" What do you ask, and what do you agree to?"
-    answer: "I'd ask what else that login can do, what happens if the agent moves the wrong class, and how I'd stop it if Tariq were away. Then I'd say yes, with a few limits. It gets its own login that can only change the timetable, so it can't touch grades whatever its instructions say. It writes the texts, and Tariq or I send them, because we can't take back a message that sends 30 people home. The school system keeps a list of its changes, and two of us know how to turn it off. After a month, we'll see if it can send the texts itself."
+    prompt: "You plan the timetable at an evening school. You'd like an agent to move classes when a teacher is ill, and to text the students. It would use your login, which can also change grades. You've written in its instructions that it must only touch the timetable. What could go wrong, and what would you change before you leave it alone?"
+    answer: "It could change grades, because the login allows it and an instruction doesn't stop it. It could also move the wrong class and send 30 people home. So I'd give it a login of its own that can only change the timetable. It can write the texts, but I'd read and send them, because I can't take back a text. It can move classes without asking me, since that's easy to undo as long as the school system keeps a list of its changes. And a colleague and I would both try turning it off once, in case it goes wrong on my day off."
     rubric:
-      - "Notices that an instruction doesn't stop it from changing grades, and asks for a login that does."
-      - "Keeps a person on the texts, and doesn't ask for approval on everything."
-      - "Says yes, with a way to stop it and a time to look at it again."
+      - "Notices that an instruction doesn't stop it from changing grades, and gives it a login that does."
+      - "Keeps a person on the texts, and doesn't ask for a yes to everything."
+      - "Has a way to stop it and to undo what it did."
 
   - id: j5.c.which-limit
     lesson: 02-permissions-and-sandboxing-you-should-demand

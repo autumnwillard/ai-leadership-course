@@ -8,7 +8,7 @@ objectives:
   - id: j5.inject
     text: "Recognize when an agent has private data, untrusted input and a way to send things out, and remove one."
   - id: j5.access
-    text: "Ask for the permissions, sandboxing and approvals a workflow needs."
+    text: "Find out what an agent could break, and limit that before you leave it alone."
 lessons:
   - slug: 01-inject-your-own-agent
     title: "Keep a hidden instruction from leaking your data"
@@ -39,24 +39,24 @@ lessons:
       whereWhy: "The settings that limit the agent are in a script that starts Claude Code, and you check the files it leaves behind."
       folder: j5-1-planted-instruction
   - slug: 02-permissions-and-sandboxing-you-should-demand
-    title: "Say yes to an agent, with the right limits"
-    summary: "Somebody on your team wants an agent to work in a shared system at night. Ask what it could do, agree on a few limits, and let the work go ahead."
-    minutes: 18
+    title: "Limit what an agent can break"
+    summary: "An agent with too much access has a very bad night. Rewind, change what it can reach, and run the same night again."
+    minutes: 14
     objectives: [j5.access]
     goals:
-      - text: "Ask what an agent could do, and agree on limits that let the work go ahead."
-        practice: "Go through the request with Wes"
+      - text: "Find out what an agent could break, and limit that without stopping its work."
+        practice: "Run a bad night, then rewind and run it again"
       - text: "Tell a rule, an approval and a sandbox apart, and say what gets past each one."
-        practice: "Know what kind of limit you're getting"
-      - text: "Write a reply that says yes with conditions."
-        practice: "Write the reply that says yes, with conditions"
+        practice: "Three kinds of limit, and what gets past each"
+      - text: "Write down the worst that one of your own agents could do, and the limit you'd add first."
+        practice: "Choose one limit for an agent of your own"
     sources:
+      - fact: railway-agent-deleted-database
+        for: "The agent that deleted a company's database with a token it found"
       - fact: mcp-directory-not-audited
         for: "Being listed in Anthropic's directory doesn't mean that a connector's security was checked"
       - fact: skills-security-audit
         for: "Why to read every file in a skill first"
-      - fact: managed-mcp-approved-list
-        for: "How a company can allow only the connections it has approved"
       - fact: permission-rules-enforced-by-app
         for: "Why a permission rule is stronger than an instruction"
       - fact: claude-code-approval-fatigue

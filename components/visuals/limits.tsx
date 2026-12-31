@@ -21,7 +21,7 @@ const LIMITS: { tone: Tone; name: string; what: string; past: string; art: React
   {
     tone: "amber",
     name: "An approval prompt",
-    what: "The app stops and asks a person. That suits a few big decisions, such as sending something to customers.",
+    what: "The app stops and asks a person. That suits a few steps that you can't take back, such as emailing customers.",
     past: "Whatever the person says yes to, when it's the fiftieth question of the day and the first 49 were fine.",
     art: (
       <>
