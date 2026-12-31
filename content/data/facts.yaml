@@ -2320,3 +2320,23 @@
   confidence: primary
   notes: '"A PRD used to define what "good" looks like. Now, we use this tool so PMs can define quality by grading conversations over and over." and "We have two different PMs rate the same conversation to ensure alignment on subjective goals." About Sidekick, Shopify''s assistant. The marks are then used to build an automated judge. Shopify sells Sidekick, and Product School sells courses.'
   tags: [p5]
+
+- id: crisan-prioritizing-is-an-art
+  claim: 'Loredana Crisan, chief design officer at Figma, was asked in July 2026 how they decide which feedback gets addressed, and called prioritizing an art that people pretend is a science.'
+  source: https://www.itsnicethat.com/features/in-house-figma-loredana-crisan-creative-industry-080726
+  sourceTitle: 'Interview with Loredana Crisan (It''s Nice That)'
+  date: "2026-07-08"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"Prioritisation is always an art that we pretend is a science." Asked: "How do you decide which feedback gets addressed?" They go on to say that sometimes a good idea has to wait "because something else has to come first". Figma sells design software.'
+  tags: [p1]
+
+- id: lee-courage-as-a-service
+  claim: 'Vanessa Lee, VP of Product at Shopify, said in March 2026 that product managers give a team "courage as a service", because they make the hard calls, including throwing away months of work.'
+  source: https://productschool.com/resources/product-podcast/vanessa-lee-shopify-transforming-saas-ai-native
+  sourceTitle: 'Vanessa Lee on The Product Podcast (Product School, transcript)'
+  date: "2026-03-18"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"I believe PMs provide "courage as a service" to the team. They are the people who make the hard calls and say, "You know what? We worked on this for three months, but I don''t think it''s the right thing. We have to change course and throw away that work."" Shopify sells software for online stores, and Product School sells courses.'
+  tags: [p1]
