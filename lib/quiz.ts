@@ -1,4 +1,4 @@
-import type { QuizQuestion } from "./content";
+import type { ModuleMeta, QuizQuestion } from "./content";
 
 /**
  * Quiz grading, shared by the quiz UI and tests. Pure and client-safe.
@@ -25,19 +25,51 @@ export function gradeQuestion(q: QuizQuestion, answer: QuizAnswer): boolean {
   }
 }
 
-/** A deterministic starting order for a ranking question that is never already correct. */
-export function initialRankOrder(id: string, n: number): number[] {
-  let seed = 0;
-  for (const ch of id) seed = (Math.imul(seed, 31) + ch.charCodeAt(0)) >>> 0;
+/**
+ * The numbers 0 to n-1 in an order that depends only on `seed`. The runner seeds it with the run's
+ * id, so every attempt gets a new order and a re-render within one attempt doesn't.
+ */
+export function shuffled(seed: string, n: number): number[] {
+  let state = 2166136261;
+  for (const ch of seed) state = Math.imul(state ^ ch.charCodeAt(0), 16777619);
+  // mulberry32: small, and even enough that each position is equally likely.
+  const random = () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
   const order = Array.from({ length: n }, (_, i) => i);
   for (let i = n - 1; i > 0; i--) {
-    seed = (Math.imul(seed, 1103515245) + 12345) >>> 0;
-    const j = seed % (i + 1);
+    const j = Math.floor(random() * (i + 1));
     [order[i], order[j]] = [order[j], order[i]];
   }
+  return order;
+}
+
+/** A starting order for a ranking question that is never already correct. */
+export function initialRankOrder(seed: string, n: number): number[] {
+  const order = shuffled(seed, n);
   // Reversing a "bad" order always yields one with neither end in place.
   if (order[0] === 0 || order[n - 1] === n - 1) order.reverse();
   return order;
+}
+
+/**
+ * The lesson to go back to after missing a question: the one the question names, or the only one
+ * that teaches its objective. Throws when that's unclear, so the author has to choose.
+ */
+export function lessonToRevisit(q: QuizQuestion, m: ModuleMeta): { href: string; title: string } {
+  const matches = m.lessons.filter((l) => (q.lesson ? l.slug === q.lesson : l.objectives.includes(q.objective ?? "")));
+  if (matches.length !== 1) {
+    throw new Error(
+      q.lesson
+        ? `question "${q.id}" names unknown lesson "${q.lesson}"`
+        : `question "${q.id}" needs a \`lesson\`: ${matches.length} lessons teach "${q.objective}"`,
+    );
+  }
+  const [lesson] = matches;
+  return { href: `/m/${m.id}/${lesson.slug}`, title: `${m.code}.${m.lessons.indexOf(lesson) + 1} ${lesson.title}` };
 }
 
 export type ObjectiveScore = { objective: string; correct: number; total: number };

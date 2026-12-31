@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
-import type { QuizQuestion } from "./content";
-import { gradeQuestion, initialRankOrder, summarizeRun } from "./quiz";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { parse } from "yaml";
+import type { ModuleMeta, QuizQuestion } from "./content";
+import { gradeQuestion, initialRankOrder, lessonToRevisit, shuffled, summarizeRun } from "./quiz";
 
 const base = { objective: "o1", prompt: "?", explain: "." };
 const single: QuizQuestion = {
@@ -43,6 +46,19 @@ describe("gradeQuestion", () => {
   });
 });
 
+describe("shuffled", () => {
+  it("keeps one order for a seed, and gives another attempt another order", () => {
+    expect(shuffled("run-1", 6)).toEqual(shuffled("run-1", 6));
+    expect(new Set(Array.from({ length: 20 }, (_, i) => shuffled(`run-${i}`, 6).join())).size).toBeGreaterThan(15);
+  });
+
+  it("puts each option in each place about equally often", () => {
+    const at = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
+    for (let i = 0; i < 4000; i++) shuffled(`run-${i}-u1.q.no-read`, 4).forEach((option, place) => at[option][place]++);
+    for (const n of at.flat()) expect(Math.abs(n - 1000)).toBeLessThan(150);
+  });
+});
+
 describe("initialRankOrder", () => {
   it("is deterministic, a permutation, and never already correct", () => {
     for (const n of [3, 4, 5, 6]) {
@@ -65,5 +81,41 @@ describe("summarizeRun", () => {
       { objective: "o2", correct: 1, total: 1 },
     ]);
     expect(summarizeRun([single], { s: true }, 0.8).passed).toBe(true);
+  });
+});
+
+describe("lessonToRevisit", () => {
+  const m = {
+    id: "u9-x",
+    code: "U9",
+    lessons: [
+      { slug: "01-a", title: "A", objectives: ["o1"] },
+      { slug: "02-b", title: "B", objectives: ["o2"] },
+      { slug: "03-c", title: "C", objectives: ["o2"] },
+    ],
+  } as unknown as ModuleMeta;
+
+  it("finds the only lesson for the objective, or the one the question names", () => {
+    expect(lessonToRevisit(single, m)).toEqual({ href: "/m/u9-x/01-a", title: "U9.1 A" });
+    expect(lessonToRevisit({ ...rank, lesson: "03-c" }, m).title).toBe("U9.3 C");
+  });
+
+  it("makes the author choose when it can't tell", () => {
+    expect(() => lessonToRevisit(rank, m)).toThrow(/2 lessons teach/);
+    expect(() => lessonToRevisit({ ...rank, lesson: "09-z" }, m)).toThrow(/unknown lesson/);
+  });
+
+  it("leads every quiz question to a lesson that's written and teaches its objective", () => {
+    const root = join(process.cwd(), "content/modules");
+    const read = (...path: string[]) => parse(readFileSync(join(root, ...path), "utf8"));
+    for (const id of readdirSync(root).filter((d) => existsSync(join(root, d, "quiz.yaml")))) {
+      const mod = read(id, "module.yaml") as ModuleMeta;
+      for (const lesson of mod.lessons) lesson.objectives ??= [];
+      for (const q of read(id, "quiz.yaml").questions as QuizQuestion[]) {
+        const slug = lessonToRevisit(q, mod).href.split("/").pop()!;
+        expect(existsSync(join(root, id, `${slug}.mdx`)), q.id).toBe(true);
+        expect(mod.lessons.find((l) => l.slug === slug)!.objectives, q.id).toContain(q.objective);
+      }
+    }
   });
 });

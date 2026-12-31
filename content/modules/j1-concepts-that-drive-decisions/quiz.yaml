@@ -6,19 +6,19 @@ questions:
   - id: j1.q.photo-decades
     objective: j1.dial
     type: single
-    scenario: "You work at a history museum with 300,000 old photos. You want an AI model to mark which decade each one was taken in, so that visitors can search by date. It's fairly easy to judge from the clothes and cars. Nobody is waiting for the results, and a wrong decade can be corrected in seconds. You have 100 photos with known dates to test on."
-    prompt: "Which setting do you test first?"
+    scenario: "You work at a history museum with 3,000 handwritten letters from soldiers. You want an AI model to list the people named in each one, so that families can search for a relative. The handwriting is faded and hard to read. If a name is missed, a family will believe that you have no letter. The job runs once, and nobody is waiting for it. You have 100 letters that an expert has already read, and you decided that 90 of them have to be right. The small model got 58. The middle model got 71, and 74 at its highest effort."
+    prompt: "What do you try next?"
     options:
-      - text: "The strongest model at the highest effort, so you know the best possible result"
-        why: "You'd learn what's possible, but you'd still have to test the cheap settings. For an easy job you'd run 300,000 times, those are the likely winners."
-      - text: "The strongest model at low effort, as a fair compromise between the two"
-        why: "It still charges the strongest model's price for every photo, and nothing about this job suggests that it needs that model."
-      - text: "The smallest model at low effort, moving up only if it falls short"
+      - text: "The middle model again, told firmly that it must never miss a name"
+        why: "It misses names because it can't read the handwriting. Being told that they matter doesn't make the letters any clearer."
+      - text: "The strongest model, tested on the same 100 letters first"
         correct: true
-        why: "The job is easy, runs a huge number of times and has cheap mistakes. If this passes, you're done after one test."
-      - text: "No test at all, because mistakes here are so easy to correct"
-        why: "Each one is quick to fix, but you don't know if there would be a thousand of them or a hundred thousand."
-    explain: "Three things point to starting cheap: the job is easy, it runs very often, and a mistake does little harm. You still decide how many of the 100 must be right before you look at the result."
+        why: "Reading faded handwriting is hard, a missed name matters, and you only pay for 3,000 letters once. More effort barely helped the middle model, so a stronger one is the next thing to test."
+      - text: "The small model at high effort, since it costs the least"
+        why: "It's 32 letters short, and more effort only gained the middle model three. You'd probably spend a test to learn that it still isn't close."
+      - text: "The middle model on all 3,000, with a note that some names are missing"
+        why: "The note is honest, but it can't tell a family whether theirs is one of the names that were missed. You haven't tested everything you could use yet."
+    explain: "People often reach for the strongest model before they've tried anything else. Here you've tried the cheaper settings, and they fell well short on a job where mistakes hurt. If the strongest one passes, you can use it. If it doesn't, a person has to read the letters, perhaps starting from the AI's list."
 
   - id: j1.q.phone-silence
     objective: j1.dial
@@ -31,7 +31,7 @@ questions:
         why: "You have six right answers in 100 to spare. A smaller model or lower effort may give up a few of those and still answer in time."
       - text: "Keep the setting, because 98 right answers matter more than a short wait"
         why: "A right answer doesn't help a caller who has already hung up, and a third of them do."
-      - text: "Raise the effort to the maximum, so that callers get everything in one answer"
+      - text: "Raise the effort to the maximum, so callers get it all in one go"
         why: "Higher effort usually takes longer, so even more callers would hang up before they hear anything."
       - text: "Switch to the smallest model tonight, since it's bound to be the quickest"
         why: "It may be quick enough and still get too many bookings wrong. You'd find that out from guests who arrive without a room."
@@ -59,14 +59,14 @@ questions:
     scenario: "You run the website of a secondhand bookstore. An AI model writes a one-line description for each book, and a person skims it before it goes online. You decided that 45 of 50 test descriptions have to be good enough. The setting you use now got 46. A colleague tried a stronger model that costs five times as much, and it got 47. The mistakes were all small, like a dull sentence."
     prompt: "Your colleague wants to switch. What do you say?"
     options:
-      - text: "Yes, because 47 beats 46 and the website is what customers see"
+      - text: "Yes, because 47 beats 46, and customers will see the difference"
         why: "It's one description in 50. You could get a gap that small by chance, and you'd pay five times as much for it."
       - text: "No, because today's setting is good enough and one more could be luck"
         correct: true
         why: "It already passes the bar you set, the mistakes do little harm, and a person skims each line anyway."
-      - text: "Yes, and raise the bar to 47 so that nobody can go back to the cheaper one"
+      - text: "Yes, and raise the bar to 47, so nobody can go back to the cheaper one"
         why: "That sets the bar to fit the result you just got. Nothing about what customers need has changed."
-      - text: "No, because a stronger model never does better at short pieces of writing"
+      - text: "No, because a stronger model never writes better short texts"
         why: "It might do better at some. You'd find out by testing it, so this isn't a reason to say no."
     explain: "Decide what's good enough before you test, and then pay for that. If the stronger model had fixed a mistake that does real harm, you'd test both on many more books before you chose."
 
@@ -82,7 +82,7 @@ questions:
         why: "Those pages describe deliveries in general. None of them says where this parcel is today."
       - text: "Train it on thousands of your team's past replies"
         why: "Past replies are about other people's parcels. It would learn how your team sounds, and still have to guess."
-      - text: "Let it look up the parcel in your tracking system"
+      - text: "Let it look up the customer's parcel in your tracking system"
         correct: true
         why: "The tracking system knows that the parcel went back to the warehouse, so the AI can say so."
     explain: "The AI knew how long a parcel normally takes and used that to guess. The missing part is about one parcel and can change during the day, so you'll find it in a system. Being able to open or use another system is called giving the AI a tool."
@@ -112,8 +112,8 @@ questions:
     options:
       - text: "Type the new oven's cleaning steps into the instructions"
         why: "It fixes this question for now. The next time a machine or its steps change, somebody has to remember to retype them."
-      - text: "Move to a stronger model, which would notice that the manual is an old one"
-        why: "Nothing it was given says that you've replaced the oven, so a stronger model wouldn't know either."
+      - text: "Have it name the manual it used, so workers can spot an old one"
+        why: "That helps a worker who knows which oven is which and stops to read the name. The old manual would still come up, and somebody in a hurry would follow it."
       - text: "Take old manuals out of the search, and check that it finds the new one"
         correct: true
         why: "The AI followed the page it was given. With the right manual, it can give the right steps, and it'll keep up when you replace that manual."
@@ -165,9 +165,9 @@ questions:
     scenario: "You run an animal hospital. An AI writes up each visit from a recording, and a vet corrects it. Last month it left the dose out of some prescriptions, and the vets kept a list of those visits. Today your colleague Mina says, \"We switched to the new model on Monday, so that's fixed.\" Some vets would like to stop checking the doses."
     prompt: "Which question tests what Mina said?"
     options:
-      - text: "\"Is the new model better than the others we could have picked?\""
+      - text: "\"Is the new model better than the others we looked at?\""
         why: "It could be the best one there is and still leave out doses. You'd hear about its reputation instead of your visits."
-      - text: "\"Has anyone complained about a missing dose since you switched on Monday?\""
+      - text: "\"Has anyone complained about a missing dose since Monday?\""
         why: "It's only been a few days, and the vets are still correcting the notes. No complaints could just mean that a vet fixed them."
       - text: "\"So is it all right if the vets stop checking doses?\""
         why: "Mina believes it's fixed, so you'd get a yes. That moves you on to the decision without finding out if it's true."
