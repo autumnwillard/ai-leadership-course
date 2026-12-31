@@ -11,7 +11,25 @@ Owner: Theo (Data). Last reviewed Oct 1, 2026. These are the definitions we repo
 - **Complete cohorts only:** an account counts only once its day 28 has passed. Never treat a blank as 0.
 - **Cohort:** group by onboarding experience when comparing flows, not by calendar date, because rollouts are rarely clean.
 
-Report the number of accounts behind every rate. With fewer than about 100 accounts per group, a difference of a few points is noise. Say so.
+Report the number of accounts behind every rate, and say so when the groups are too small to show a difference that size. Rough guide, for 80% power at 5% significance:
+
+| Difference | Accounts needed in each group |
+|---|---|
+| 50% to 53% | more than 4,000 |
+| 50% to 60% | about 400 |
+| 40% to 60% | about 100 |
+
+About 40 self-serve accounts sign up a month, so W4R can't show a small effect from one change. Use a measure closer to the change instead, such as calendar connection.
+
+## First-week calendar connection
+
+**Question it answers:** does onboarding get new self-serve customers through the step that matters most?
+
+- **Population:** the same as W4R.
+- **Connected:** at least one calendar connected in days 1–7 after the account was created. Count an account only once its day 7 has passed.
+- **What it doesn't show:** whether customers stay. Report it next to W4R, and watch a few new customers go through setup.
+
+It isn't in the usage export. Ask Theo for it.
 
 ## Weekly active accounts (WAA)
 
