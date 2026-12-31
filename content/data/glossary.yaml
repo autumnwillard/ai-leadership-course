@@ -560,6 +560,18 @@ terms:
     related: [brief, eval, test-gaming]
     lessons: [p4-specs-agents-can-execute/01-write-a-prd-slice-with-acceptance-checks, p5-shipping-ai-features/02-defining-good]
 
+  - id: automatic-check
+    term: Check (lint, CI)
+    aliases: [lint rule, linter, CI, continuous integration]
+    category: evaluation
+    short: A script that looks at every change and stops the ones with a known mistake in them, so a person doesn't have to spot it.
+    long: >-
+      A lint rule is a check that looks at how the code is written, without running it. CI (continuous integration) is a shared computer that runs the team's checks and tests on every pull request.
+      Try a new check on a change you know is bad and on several that are good. If it often blocks good work, people will switch it off.
+      A check only finds the mistake it was written for, so somebody still has to read for the rest.
+    related: [test-gaming, diff-review, hooks]
+    lessons: [e3-review-quality-and-security/02-compile-a-review-comment]
+
   - id: test-gaming
     term: Test-gaming
     aliases: [reward hacking, specification gaming]

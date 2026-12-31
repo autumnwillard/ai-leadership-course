@@ -2350,3 +2350,43 @@
   confidence: primary
   notes: 'Exact words: "in reality, a lot of the taste comes from doing, and you don''t discover an idea until you''ve gone into the rabbit hole looking for it. It''s an oversimplification that humans can just come and pick one of the variants that AI gives them." Title from the author note on Figma''s blog (June 2026). Figma''s Q2 2026 prepared remarks add that Crisan will also lead the product function. Figma sells design software and AI design tools.'
   tags: [p3]
+
+- id: pstack-order-for-repeated-mistakes
+  claim: 'The guide to pstack, Lauren Tan''s set of agent skills, ranks what to do when agents repeat a mistake: make it impossible, block it with types or with a lint or CI check, catch it with a test, and only then write it down. Human review isn''t on the list.'
+  source: https://github.com/cursor/plugins/blob/main/pstack/docs/guide/09-make-it-yours.md
+  sourceTitle: 'pstack guide, "Make it yours" (Lauren Tan, in Cursor''s plugin repository)'
+  date: "2026-12-29"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"Human review isn''t on the list. A reviewer who must catch the same mistake on every PR is the problem this fixes." and "Nothing fails when an agent skips a rule, so this comes last." The plugin names Lauren Tan as its author. Cursor sells coding agents. Date is the repository''s latest commit when checked.'
+  tags: [e3, u2]
+
+- id: pstack-prove-a-check
+  claim: 'pstack''s instructions for turning a repeated mistake into a check say to prove that each new check fails on a real past mistake, and to run the same command on an engineer''s computer and in CI.'
+  source: https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md
+  sourceTitle: 'pstack skill, "Correct" (Lauren Tan, in Cursor''s plugin repository)'
+  date: "2026-12-29"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"Prove each new check fails on a real past mistake. Run the same command locally and in CI. Exceptions go on the offending line with a reason, an expiry date, and a human''s approval." It doesn''t mention trying the check on good changes; that part is the course''s own advice.'
+  tags: [e3]
+
+- id: git-pre-commit-can-be-skipped
+  claim: 'Git can run a check on an engineer''s computer each time they save a change (a pre-commit hook), but the engineer can skip it with --no-verify.'
+  source: https://git-scm.com/docs/githooks
+  sourceTitle: 'Git documentation, "githooks"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"This hook is invoked by git-commit(1), and can be bypassed with the --no-verify option." The page is undated.'
+  tags: [e3]
+
+- id: github-required-status-checks
+  claim: 'On GitHub, a team can require named checks to pass before anybody can merge a change into a protected branch.'
+  source: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
+  sourceTitle: 'GitHub Docs, "About protected branches"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"After enabling required status checks, all required status checks must pass before collaborators can merge changes into the protected branch." By default, people with admin permission can get around it. The page is undated.'
+  tags: [e3]

@@ -22,6 +22,7 @@ const PAGES = [
   "/m/p4-specs-agents-can-execute/quiz",
   "/m/p5-shipping-ai-features/quiz",
   "/m/j1-concepts-that-drive-decisions/quiz",
+  "/m/e3-review-quality-and-security/quiz",
   "/m/u2-your-work-with-agents",
   "/glossary",
   "/review",
