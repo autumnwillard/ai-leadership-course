@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-// "Get the same result every time" (U2.10): lose, retry and win with the keyboard, on a phone and a desktop, then run axe.
+// "Get the same result every time" (U2.9): lose, retry and win with the keyboard, on a phone and a desktop, then run axe.
 const SHOTS = process.env.SHOT_DIR;
 test.describe.configure({ timeout: 90_000 });
 
@@ -15,7 +15,7 @@ async function clean(page: Page) {
 for (const width of [1280, 390]) {
   test(`clash: each pair needs its own fix (${width}px)`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/m/u2-your-work-with-agents/10-conflicting-rules");
+    await page.goto("/m/u2-your-work-with-agents/09-share-claude-md");
     await page.waitForLoadState("networkidle"); // hydrated, so the first key press counts
     if (SHOTS) await page.addStyleTag({ content: ".lsn-bar,.topbar,nextjs-portal{display:none!important}" });
     const t = page.getByRole("region", { name: "Get the same result every time", exact: true });

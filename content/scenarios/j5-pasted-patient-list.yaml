@@ -58,7 +58,7 @@ nodes:
           It's a kind thought. But patients' details are in an account that Larkspur can't see, and
           Theo is about to do the same thing. By Thursday, other things will seem more urgent.
       - id: call
-        text: "Call Nina now. Say you're not looking for someone to blame, then ask what was pasted, where, and who else has it. Ask Nina to leave the chat as it is for now."
+        text: "Call Nina now. Say you're not looking for someone to blame, then ask what was pasted, where, and who else has it. Ask Nina to leave the chat alone for now, and ask Theo to hold off until you've talked."
         to: facts
         grade: good
         expert: true
@@ -70,12 +70,12 @@ nodes:
       - id: delete
         text: "Message Nina privately: \"Great chart. Please delete that chat, though, and use the approved tool next time.\""
         to: questionnaire
-        grade: ok
-        effects: { facts: 5, tell: 5, risk: 10 }
+        grade: poor
+        effects: { facts: -5, tell: 5, risk: 15 }
         rationale: >-
           You were quick, and you didn't embarrass anyone. But you still don't know what was pasted, and
-          deleting a chat doesn't prove that every copy is gone. Nobody who decides about patients' data
-          has heard about it.
+          you've asked Nina to remove the best record of it. The AI company may still have a copy, and
+          nobody who decides about patients' data has heard about it.
 
   facts:
     title: "What Nina tells you"
@@ -106,14 +106,15 @@ nodes:
           them, how soon and what to say. You couldn't answer their first question, which is whether the
           data is gone. Privacy takes over that evening and has to correct two things you said.
       - id: privacy
-        text: "Send your notes to Privacy now, with what you don't know yet. Ask what to do about the chat, and leave it to them whether to tell Summit."
+        text: "Send your notes to Privacy now, with what you don't know yet. Ask what to do about the chat, and leave it to them how and when to tell Summit."
         to: cause
         grade: good
         expert: true
         effects: { facts: 20, risk: -15 }
         rationale: >-
-          There may be a deadline for telling somebody, and it may already have started. Privacy or Legal
-          has to decide that. Your job is to get them the facts early, even with gaps in them.
+          Larkspur probably has to tell Summit, and there may be a deadline that has already started.
+          Privacy or Legal works out what the law and the contract say. Your job is to get them the
+          facts early, even with gaps in them.
       - id: report
         text: "Take until Friday to write a full report first, so that Privacy gets the whole story and not half of it."
         to: late
@@ -210,8 +211,9 @@ nodes:
     title: "Why was the wrong tool the easy one?"
     from: "Nina · Product analyst"
     situation: |
-      Privacy has taken over. They're asking the AI company to delete the data, and they'll decide with Legal
-      what Summit Dental is told. You're not needed for that part.
+      Privacy has taken over. Once they've noted what they need, they'll have whatever is left deleted by
+      the people whose accounts it's in. They'll work out with Legal what Summit Dental is told. You're not
+      needed for that part.
 
       So you ask Nina and the rest of the team why they didn't use the AI tool that Larkspur has approved.
       What do you change first?
@@ -227,22 +229,23 @@ nodes:
     objective: j5.data
     choices:
       - id: block
-        text: "Have IT block every other AI tool on work computers this week, so that it can't happen again."
+        text: "Have IT block every other AI tool on work computers this week, and look at the approved tool next quarter."
         to: hidden
         grade: poor
         effects: { tell: -20, risk: 10 }
         rationale: >-
-          Blocking may have a place once people have something that works. Today it leaves Nina with a
-          customer at noon, a tool that refuses the file, and a phone that isn't blocked.
+          IT and Privacy may well want a block, and it can help. But without something that works, it leaves
+          Nina with a customer at noon, a tool that refuses the file, and a phone that isn't blocked.
       - id: fix
-        text: "Get the approved tool to accept large files, and make an export without names. Until then, name one person who answers urgent requests within the hour."
+        text: "Ask Privacy which customer data the approved tool may hold, and get the tool to accept large files. Make an export with only totals in it. Until then, name one person who answers urgent requests within the hour."
         to: fair
         grade: good
         expert: true
         effects: { tell: 10, risk: -10 }
         rationale: >-
-          You're fixing what stopped three of the six. The export without names helps even more, because most
-          charts never needed the names. It costs an engineer a week, and somebody has to be on call.
+          You're fixing what stopped three of the six. The export with totals helps even more, because most
+          charts never needed a line for each patient. You also ask Privacy, because a tool that can open a
+          file isn't always allowed to have it. It costs an engineer a week, and somebody has to be on call.
       - id: course
         text: "Have everybody take the one-hour data protection course again, and sign that they've read the rules."
         to: repeat
@@ -279,7 +282,7 @@ nodes:
           Lena hears that doing it properly was a waste of an evening. Meaning well matters, but
           the patients on that list had no say in it.
       - id: plain
-        text: "Thank Lena, and say you should have fixed the tool in October. Tell Nina plainly that it was serious. Agree with HR what happens if somebody does it once the safe way works."
+        text: "Thank Lena, and say you should have fixed the tool in October. Tell Nina plainly that it was serious. Agree with HR and Privacy what this time calls for, and what happens if somebody does it once the safe way works."
         to: better
         grade: good
         expert: true
@@ -294,7 +297,7 @@ nodes:
       Privacy told Summit Dental what happened. Summit was angry, and wants a new clause in the contract.
       Nina had a bad few weeks, and Lena still thinks you were too soft.
 
-      But most charts are now made from the export without names. And last Thursday, Theo called you ten
+      But most charts are now made from the export with totals. And last Thursday, Theo called you ten
       minutes after sending a file to the wrong place, and Privacy dealt with it the same day.
     ending:
       rating: good
@@ -320,7 +323,7 @@ nodes:
   optional:
     title: "The rule turns out to be optional"
     situation: |
-      The export without names is ready, and about half the team uses it. The others paste whatever they
+      The export with totals is ready, and about half the team uses it. The others paste whatever they
       have, because nothing happened last time. Lena has stopped staying late to do it properly.
     ending:
       rating: mixed
@@ -331,8 +334,9 @@ nodes:
   late:
     title: "Your report arrives on Friday"
     situation: |
-      Privacy reads your report on Friday evening. It's thorough. But one of the deadlines that applied to
-      Summit's data ran out that afternoon, and now they have to explain the delay as well as the mistake.
+      Privacy reads your report on Friday evening. It's thorough. But Larkspur's contract gave it
+      48 hours to tell Summit about something like this, and that ran out on Thursday. Now they have to
+      explain the delay as well as the mistake.
     ending:
       rating: bad
       debrief: >-

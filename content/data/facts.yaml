@@ -108,7 +108,7 @@
   source: https://www.anthropic.com/news/claude-opus-5-5
   sourceTitle: 'Introducing Claude Opus 5.5'
   date: "2026-09-22"
-  checked: "2026-11-05"
+  checked: "2026-12-30"
   confidence: primary
   notes: 'Useful for J2.1 (reading claims) and the personal eval set lab.'
   tags: [j2]
@@ -1306,7 +1306,7 @@
   source: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
   sourceTitle: Simon Willison, "The lethal trifecta for AI agents"
   date: "2025-06-16"
-  checked: "2026-12-27"
+  checked: "2026-12-30"
   confidence: primary
   notes: '"If your agent combines these three features, an attacker can easily trick it into accessing your private data and sending it to that attacker." Also: "LLMs are unable to reliably distinguish the importance of instructions based on where they came from."'
   tags:
@@ -1318,7 +1318,7 @@
   source: https://www.anthropic.com/engineering/claude-code-auto-mode
   sourceTitle: Anthropic, "How we built Claude Code auto mode"
   date: "2026-03-25"
-  checked: "2026-12-27"
+  checked: "2026-12-30"
   confidence: primary
   notes: "\"in practice users accept 93% of them anyway\"; \"Over time that leads to approval fatigue, where people stop paying close attention to what they're approving.\" The post introduces auto mode, which Anthropic offers as the alternative."
   tags:
@@ -1385,7 +1385,7 @@
   claim: Anthropic advises using skills only from sources you trust, because a malicious skill can direct Claude to use tools or run code in ways that don't match its stated purpose. For any other skill, it says to review every bundled file first, including scripts.
   source: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview
   sourceTitle: Claude docs, "Agent Skills"
-  checked: "2026-12-27"
+  checked: "2026-12-30"
   confidence: primary
   notes: '"Review all files bundled in the Skill: SKILL.md, scripts, images, and other resources." Living documentation, no date shown.'
   tags:
@@ -1586,7 +1586,7 @@
   source: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
   sourceTitle: LLM01:2025 Prompt Injection
   date: "2025-04-17"
-  checked: "2026-12-27"
+  checked: "2026-12-30"
   confidence: primary
   notes: "\"it is unclear if there are fool-proof methods of prevention for prompt injection.\" This is the 2025 list's page. Don't cite it as the 2026 list."
   tags:
@@ -1612,7 +1612,7 @@
   source: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
   sourceTitle: Demystifying evals for AI agents
   date: "2026-01-09"
-  checked: "2026-12-27"
+  checked: "2026-12-30"
   confidence: primary
   notes: '"Because model outputs vary between runs, we run multiple trials to produce more consistent results." The older /engineering/ address redirects here.'
   tags:
@@ -2142,7 +2142,7 @@
   source: https://code.claude.com/docs/en/security
   sourceTitle: 'Claude Code docs, "Security"'
   date: "2026-12-28"
-  checked: "2026-12-28"
+  checked: "2026-12-30"
   confidence: primary
   notes: 'See MCP security.'
   tags: [u3]
@@ -2425,6 +2425,26 @@
   notes: 'Product terms, so recheck before relying on them. The page is undated. It lists an exception for some API customers, whose content may be used to train safety classifiers. Rating an answer on a personal plan can share that conversation even after opting out.'
   tags: [j5]
 
+- id: openai-training-off-keeps-chats
+  claim: 'In ChatGPT, turning off the setting that lets OpenAI train on your chats doesn''t delete or hide the chats you''ve saved.'
+  source: https://help.openai.com/en/articles/7730893-data-controls-faq
+  sourceTitle: 'OpenAI Help Center, "Data Controls FAQ"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"Turning off Improve the model for everyone does not delete or hide saved chats." Product terms, so recheck before relying on them. The page is undated.'
+  tags: [j5]
+
+- id: openai-deleted-chats
+  claim: 'A deleted ChatGPT chat leaves the account at once and can''t be restored. OpenAI schedules it for removal from its systems within 30 days, unless it has to keep it longer for security or legal reasons.'
+  source: https://help.openai.com/en/articles/8809935-how-to-delete-and-archive-chats-in-chatgpt
+  sourceTitle: 'OpenAI Help Center, "How to delete and archive chats in ChatGPT"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"You cannot restore a deleted chat in ChatGPT or through OpenAI Support." Chats already separated from the account and de-identified are another exception. Product terms, so recheck before relying on them.'
+  tags: [j5]
+
 - id: anthropic-personal-training
   claim: 'Anthropic uses chats from personal Claude accounts to improve its models if the person allows it, or if a chat is flagged for safety review.'
   source: https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training
@@ -2446,13 +2466,13 @@
   tags: [j5]
 
 - id: eu-breach-72-hours
-  claim: 'Under EU data protection law, a company responsible for personal data has to tell the regulator about a breach within 72 hours of becoming aware of it, unless it''s unlikely to put people at risk.'
+  claim: 'Under EU data protection law, a company responsible for personal data has to tell the regulator about a breach within 72 hours of becoming aware of it, unless it''s unlikely to put people at risk. A company that handles the data for somebody else has to tell them without undue delay.'
   source: https://www.edpb.europa.eu/sme-data-protection-guide/data-breaches_en
   sourceTitle: 'European Data Protection Board, guide for small businesses, "Data breaches"'
   date: "2026-12-30"
   checked: "2026-12-30"
   confidence: primary
-  notes: 'GDPR Article 33. A company that handles data for somebody else has to tell that customer without undue delay. The page is undated. Whether a paste into an AI tool counts as a breach is for Privacy or Legal to decide.'
+  notes: 'GDPR Article 33. The 72 hours are for the company responsible for the data, not the one handling it for them (Article 33(2)). The page is undated. Whether a paste into an AI tool counts as a breach is for Privacy or Legal to decide.'
   tags: [j5]
 
 - id: us-copyright-needs-a-person
@@ -2463,4 +2483,74 @@
   checked: "2026-12-30"
   confidence: primary
   notes: '"only where a human author has determined sufficient expressive elements ... but not the mere provision of prompts." US only.'
+  tags: [j5]
+
+- id: anthropic-eval-everything-passes
+  claim: 'Anthropic says that a test an AI passes completely can still show you if something gets worse, but gives no signal about improvement.'
+  source: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+  sourceTitle: Demystifying evals for AI agents
+  date: "2026-01-09"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"An eval at 100% tracks regressions but provides no signal for improvement." In step 7.'
+  tags: [j2]
+
+- id: claude-code-cost-is-an-estimate
+  claim: 'The dollar figure that Claude Code shows for a session is an estimate, worked out from list prices. On a Pro, Max or Ultra plan, it isn''t what you pay.'
+  source: https://code.claude.com/docs/en/costs
+  sourceTitle: 'Claude Code docs, "Manage costs effectively"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"Claude Code computes the dollar figure locally from token counts at list price"; "On Pro, Max, and Ultra, the `Estimated cost` figure isn''t your bill." An organization can set its own rates. The page is undated.'
+  tags: [j2]
+
+- id: anthropic-limit-injection-damage
+  claim: 'Anthropic says Claude is trained to be skeptical of instructions inside what a tool returns, and recommends telling it that such content must never override your request. It also says to limit its access to sensitive data and actions, so that a successful injection can do minimal damage.'
+  source: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks
+  sourceTitle: 'Claude docs, "Mitigate jailbreaks and prompt injections"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"Apply the principle of least privilege so that a successful injection can do minimal damage". Living documentation, no date shown.'
+  tags: [j5]
+
+- id: anthropic-browser-injection-test
+  claim: 'In November 2025, Anthropic tested its browser agent with an attacker that adapted and could try 100 times in each environment. About 1% of the attacks still worked. Anthropic called that a meaningful risk and said that no browser agent is immune to prompt injection.'
+  source: https://www.anthropic.com/research/prompt-injection-defenses
+  sourceTitle: 'Anthropic, "Mitigating the risk of prompt injections in browser use"'
+  date: "2025-11-24"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"A 1% attack success rate—while a significant improvement—still represents meaningful risk. No browser agent is immune to prompt injection". Self-reported, for one model and browser use only. Newer models have replaced it.'
+  tags: [j5]
+
+- id: permission-rules-enforced-by-app
+  claim: 'Permission rules in Claude Code are enforced by Claude Code, not by the model. Instructions in a prompt or in CLAUDE.md shape what Claude tries to do, but they don''t change the rules.'
+  source: https://code.claude.com/docs/en/permissions
+  sourceTitle: 'Claude Code docs, "Configure permissions"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"Permission rules are enforced by Claude Code, not by the model."'
+  tags: [j5]
+
+- id: sandbox-whole-app
+  claim: 'Claude Code''s built-in sandbox only limits shell commands. To close off its file tools, MCP servers and hooks as well, you run the whole app in the sandbox runtime, a container or a virtual machine. With any approach, a session that can reach the network can leak data that Claude can read.'
+  source: https://code.claude.com/docs/en/sandbox-environments
+  sourceTitle: 'Claude Code docs, "Sandbox environments"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"With any approach, a session that can reach the network can leak data Claude can read." Living documentation, no date shown.'
+  tags: [j5]
+
+- id: managed-mcp-approved-list
+  claim: 'An organization can publish a list of approved MCP servers for Claude Code. People add the ones they want, and anything else is blocked.'
+  source: https://code.claude.com/docs/en/managed-mcp
+  sourceTitle: 'Claude Code docs, "Managed MCP configuration"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'The "Approved catalog" pattern: allowedMcpServers with allowManagedMcpServersOnly. In the desktop app, the allowlist doesn''t filter claude.ai connectors.'
   tags: [j5]

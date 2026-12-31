@@ -5,7 +5,7 @@ import { HoloGlyph, HoloIcon, type HoloIconName } from "./icons";
 import { HoloSteps } from "./steps";
 import "./u2b.css";
 
-// Figures for U2.5, U2.6, U2.7, J3.4 and L1.2.
+// Figures for U2.5, U2.6, U2.7, J3.3 and L1.2.
 
 /* ---------- U2.5: the parts of a SKILL.md */
 
@@ -349,7 +349,7 @@ export function FolderLoop() {
   );
 }
 
-/* ---------- J3.4: one mark per test ticket. Counts come from the scenario's percentages. */
+/* ---------- J3.3: one mark per test ticket. Counts come from the scenario's percentages. */
 
 const TYPES = [
   { name: "How-to and setup", n: 92, ok: 85, wrong: 1, say: "92% good enough, 1% wrong", go: true },

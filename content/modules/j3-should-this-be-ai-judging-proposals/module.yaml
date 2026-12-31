@@ -2,7 +2,7 @@ id: j3-should-this-be-ai-judging-proposals
 code: J3
 title: "Should this be AI? Judging proposals"
 block: judge
-hours: 1.0
+hours: 0.75
 summary: "Judge a proposal to use AI. In the lesson that's ready, a team wants an agent to answer support tickets, and you decide which part of the plan to approve."
 objectives:
   - id: j3.ask
@@ -13,10 +13,6 @@ lessons:
   - slug: 01-ai-not-ai-ai-human
     title: "AI / not AI / AI + human"
     summary: "→ swipe drill."
-    minutes: 10
-  - slug: 02-the-autonomy-spectrum
-    title: "The autonomy spectrum"
-    summary: "Copilot → agent → autopilot, kept short."
     minutes: 10
   - slug: 03-when-your-team-proposes-x
     title: "When your team proposes X"

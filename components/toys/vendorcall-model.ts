@@ -1,4 +1,4 @@
-/** "Thirty minutes with Wren" (J2.3). A sales call: what you ask, and how, decides what you know when you have to choose. */
+/** "Thirty minutes with Wren" (J2.1). A sales call: what you ask, and how, decides what you know when you have to choose. */
 export const MINUTES = 30;
 
 /** 0: answers by the book. 1: friendly, and selling. 2: talks to you like a colleague. */

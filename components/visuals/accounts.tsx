@@ -10,7 +10,7 @@ const ACCOUNTS: { icon: HoloIconName; name: string; tone: Tone; rows: [string, s
     rows: [
       ["Who agreed to the terms?", "Nina, by signing up"],
       ["Can the AI company learn from it?", "Often yes, depending on a setting"],
-      ["Who can find it or delete it?", "Only Nina"],
+      ["Who can find it or delete it?", "Nina. Larkspur can't"],
     ],
   },
   {
@@ -28,7 +28,7 @@ const ACCOUNTS: { icon: HoloIconName; name: string; tone: Tone; rows: [string, s
 /** J5.3: the same paste into two kinds of account. */
 export function TwoAccounts() {
   return (
-    <HoloFigure title="The same tool can treat the same file differently" caption="A paid personal account is still a personal account.">
+    <HoloFigure title="The same tool can treat the same file differently" caption="A paid personal account is still a personal account. A company account still has to be approved for this kind of data.">
       <div className="hz-accounts">
         <p className="hz-accounts-top" data-tone="cyan">
           <HoloIcon name="note" /> The same patient list

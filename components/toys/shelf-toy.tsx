@@ -1,9 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Button, buttonClass } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { HoloIcon, type HoloIconName } from "@/components/visuals/icons";
-import { agreed, CHANGES, decided, fileNow, JOBS, PLACES, reads, RULES, sorted, START, weekLater, work, wrongIn, type Decision, type Decisions, type PlaceId, type RuleId, type Shelves } from "./shelf-model";
+import { JOBS, PLACES, reads, RULES, sorted, START, work, wrongIn, type PlaceId, type RuleId, type Shelves } from "./shelf-model";
 import { Toy } from "./toy";
 import "@/components/visuals/visuals.css";
 import "./shelf.css";
@@ -11,7 +11,7 @@ import "./shelf.css";
 const ICON: Record<PlaceId, HoloIconName> = { company: "lock", team: "people", mine: "person", here: "folder" };
 const number = (id: RuleId) => RULES.findIndex((r) => r.id === id) + 1;
 
-/** Part 1: five rules, four files, and what each person's agent does with the ones it reads. */
+/** Five rules, four files, and what each person's agent does with the ones it reads. */
 export function ShelfToy() {
   const [shelves, setShelves] = useState<Shelves>(START);
   const [held, setHeld] = useState<RuleId | null>(null);
@@ -131,116 +131,6 @@ export function ShelfToy() {
             </div>
           )}
         </div>
-      </div>
-    </Toy>
-  );
-}
-
-/** Part 2: you look after the project's file, and two teammates want to change it. */
-export function ChangesToy() {
-  const [at, setAt] = useState(0);
-  const [all, setAll] = useState<Decisions>({});
-  const [end, setEnd] = useState(false);
-  const top = useRef<HTMLHeadingElement>(null);
-  const result = useRef<HTMLDivElement>(null);
-  const c = CHANGES[at];
-  const d = all[c.id] ?? {};
-  const win = end && agreed(all);
-  const left = CHANGES.filter((x) => !all[x.id]?.choice).length;
-  const mark = weekLater(all);
-
-  function set(more: Decision) {
-    setAll({ ...all, [c.id]: { ...d, ...more } });
-    setEnd(false);
-  }
-  function open(i: number) {
-    setAt(i);
-    requestAnimationFrame(() => top.current?.focus({ preventScroll: true }));
-  }
-
-  return (
-    <Toy
-      title="Look after the shared file"
-      goal={
-        <>
-          You look after the <code>CLAUDE.md</code> in the recipe folder. Noor writes the recipe emails with you, and Kofi has just joined to write the welcome emails. They&apos;ve suggested four changes. <b>Decide what goes in the file, then see how the next week goes for the three of you.</b>
-        </>
-      }
-      note="The people and what happens to them are made up."
-    >
-      <div className="shelf-two">
-        <div className="shelf-change">
-          <div className="shelf-tabs" role="group" aria-label="The four changes">
-            {CHANGES.map((x, i) => (
-              <button key={x.id} type="button" aria-pressed={i === at} onClick={() => setAt(i)}>
-                <span className="sr-only">Change </span>{i + 1}
-                {all[x.id]?.choice && <> <span aria-hidden>✓</span><span className="sr-only">, decided</span></>}
-              </button>
-            ))}
-          </div>
-          <h4 ref={top} tabIndex={-1}>{c.from} wants to {c.kind === "Add" ? "add a line" : "delete a line"}</h4>
-          <p className="shelf-diff" data-kind={c.kind}><i aria-hidden>{c.kind === "Add" ? "+" : "−"}</i> <span>{c.line}</span></p>
-
-          <div className="shelf-ask">
-            {!d.asked && <button type="button" onClick={() => set({ asked: true })}>Ask {c.from} what went wrong</button>}
-            {!d.shown && <button type="button" onClick={() => set({ shown: true })}>Show it to {c.reply.from}</button>}
-          </div>
-          <div className="shelf-talk" aria-live="polite">
-            {d.asked && <p><b>{c.from}</b> {c.reason}</p>}
-            {d.shown && <p><b>{c.reply.from}</b> {c.reply.text}</p>}
-          </div>
-
-          <fieldset className="shelf-pick">
-            <legend>What do you do?</legend>
-            {c.options.map((o) => (
-              <label key={o.choice}>
-                <input type="radio" name={`shelf-${c.id}`} checked={d.choice === o.choice} onChange={() => set({ choice: o.choice })} />
-                <span>{o.label}</span>
-              </label>
-            ))}
-          </fieldset>
-        </div>
-
-        <div className="shelf-file">
-          <h4><HoloIcon name="note" /> The shared CLAUDE.md</h4>
-          <ul>
-            {fileNow(all).map((l) => (
-              <li key={l.text} data-is={l.is}>
-                {l.is && <b>{l.is === "new" ? "New" : "Deleted"}</b>} {l.is === "gone" ? <del>{l.text}</del> : l.text}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <div className="toy-row">
-        {win ? (
-          <Button size="sm" variant="secondary" onClick={() => { setAll({}); setAt(0); setEnd(false); }}>Start over</Button>
-        ) : at < CHANGES.length - 1 && !decided(all) ? (
-          <button type="button" className={buttonClass("primary", "sm")} disabled={!d.choice} onClick={() => open(at + 1)}>Next change</button>
-        ) : (
-          <button type="button" className={buttonClass("primary", "sm")} disabled={left > 0} onClick={() => { setEnd(true); requestAnimationFrame(() => result.current?.scrollIntoView({ block: "nearest" })); }}>Share the file</button>
-        )}
-        {left > 0 && <p className="toy-hint shelf-left">{left === 1 ? "1 change" : `${left} changes`} left to decide</p>}
-      </div>
-
-      <div role="status" ref={result} className="shelf-out">
-        {end && (
-          <div className="shelf-end" data-tone={win ? "teal" : "amber"}>
-            <HoloIcon name={win ? "flag" : "warning"} />
-            <div>
-              <h5>{win ? "A week later, the file is helping all three of you" : `A week later, ${mark.filter((m) => m.ok).length} of the 4 went well`}</h5>
-              <ol>
-                {mark.map((m, i) => (
-                  <li key={m.id} data-bad={!m.ok || undefined}>
-                    <b>{m.ok ? "✓" : "✕"} Change {i + 1}</b> {m.text} {m.surprise}
-                  </li>
-                ))}
-              </ol>
-              {!win && <p>Go back to a change marked ✕ and decide again.</p>}
-            </div>
-          </div>
-        )}
       </div>
     </Toy>
   );

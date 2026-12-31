@@ -16,7 +16,7 @@ terms:
       For a manager, the important shift is that you delegate a task with a goal rather than asking for a single answer, so the quality of your brief and your review now decides the outcome.
       A common misconception is that "agent" means autonomous or reliable; most useful agents run with a human approving or checking the work.
     related: [agent-loop, harness, tool-use, autonomy-spectrum]
-    lessons: [u0-start-here/00-what-ai-is, u1-agent-craft/01-the-agent-loop-felt, j3-should-this-be-ai-judging-proposals/02-the-autonomy-spectrum]
+    lessons: [u0-start-here/00-what-ai-is, u1-agent-craft/01-the-agent-loop-felt, p5-shipping-ai-features/01-how-much-autonomy]
 
   - id: agent-loop
     term: Agent loop
@@ -40,7 +40,7 @@ terms:
       When comparing coding tools, you are often comparing harnesses more than models.
       A frequent mistake is to blame or credit "the model" for something the harness did, like losing an instruction during compaction.
     related: [agent, agent-loop, permission-mode, compaction]
-    lessons: [e1-piloting-coding-agents/01-pair-delegate-automate]
+    lessons: [e1-piloting-coding-agents/02-designing-a-fair-bake-off]
 
   - id: tool-use
     term: Tool use
@@ -269,7 +269,7 @@ terms:
       For a team, a committed CLAUDE.md is a shared asset that makes everyone's agent start from the same playbook.
       It is context, not enforcement: the model usually follows it, but anything that must always happen belongs in a hook or permission rule.
     related: [agents-md, context-window, hooks, skill]
-    lessons: [u1-agent-craft/03-context-that-persists, l1-leading-adoption/04-ship-the-shared-asset, u2-your-work-with-agents/05-package-it, u2-your-work-with-agents/08-shorten-claude-md, u2-your-work-with-agents/09-share-claude-md, u2-your-work-with-agents/10-conflicting-rules]
+    lessons: [u1-agent-craft/03-context-that-persists, l1-leading-adoption/04-ship-the-shared-asset, u2-your-work-with-agents/05-package-it, u2-your-work-with-agents/08-shorten-claude-md, u2-your-work-with-agents/09-share-claude-md]
 
   - id: agents-md
     term: AGENTS.md
@@ -390,7 +390,7 @@ terms:
       Good teams default to the cheapest tier that passes their eval set and escalate only where it matters.
       "Always use the best model" is a policy, not a fact; for simple, easily checked work a fast tier is often just as good.
     related: [reasoning-effort, cost-per-task, latency, eval]
-    lessons: [j1-concepts-that-drive-decisions/01-tiers-effort-and-the-costqualityspeed-dial, j4-cost-and-impact/04-budgets-caps-and-tier-defaults]
+    lessons: [j1-concepts-that-drive-decisions/01-tiers-effort-and-the-costqualityspeed-dial, j4-cost-and-impact/01-why-the-bill-rose-when-prices-fell]
 
   - id: reasoning-effort
     term: Reasoning effort
@@ -438,7 +438,7 @@ terms:
       It means one good demo run is a sample, not proof, so ask how often something works, not whether it worked once.
       Ambiguous inputs produce more variance, which is usually fixed by a clearer brief rather than a different model.
     related: [agent-loop, eval, brief]
-    lessons: [u1-agent-craft/01-the-agent-loop-felt, j2-tools-vendors-and-hype/01-reading-claims]
+    lessons: [u1-agent-craft/01-the-agent-loop-felt, j2-tools-vendors-and-hype/03-the-vendor-call]
 
   - id: knowledge-cutoff
     term: Knowledge cutoff
@@ -522,7 +522,7 @@ terms:
       They can be saturated, contaminated by training data, or unlike your work, so a small private eval on your own tasks is a better decision tool.
       A few points of difference on a leaderboard rarely predicts a difference your team will notice.
     related: [eval, agent-washing, demo-to-production-gap]
-    lessons: [j2-tools-vendors-and-hype/01-reading-claims]
+    lessons: [j2-tools-vendors-and-hype/03-the-vendor-call]
 
   - id: error-analysis
     term: Error analysis
@@ -764,7 +764,7 @@ terms:
       Cost per task, set against the value or time saved, is the number that supports a budget decision.
       Comparing tools by list price per token misses the biggest drivers: how many tokens a task takes and how often it has to be redone.
     related: [token-pricing, tokens, model-tier, budget-cap]
-    lessons: [j4-cost-and-impact/01-why-the-bill-rose-when-prices-fell, j4-cost-and-impact/04-budgets-caps-and-tier-defaults]
+    lessons: [j4-cost-and-impact/01-why-the-bill-rose-when-prices-fell]
 
   - id: token-pricing
     term: Token pricing
@@ -836,7 +836,7 @@ terms:
       Pair them with tier defaults so the cheap tier is the default and the expensive one is a choice.
       A cap that silently blocks work at month end creates its own costs; decide in advance what happens when it is hit.
     related: [cost-per-task, seat-vs-usage, model-tier, unattended-run]
-    lessons: [j4-cost-and-impact/04-budgets-caps-and-tier-defaults, e1-piloting-coding-agents/04-case-the-budget-blown-in-4-months]
+    lessons: [j4-cost-and-impact/01-why-the-bill-rose-when-prices-fell, e1-piloting-coding-agents/04-case-the-budget-blown-in-4-months]
 
   # ---------------------------------------------------------------- team
   - id: trust-ladder
@@ -861,7 +861,7 @@ terms:
       For product decisions, picking the autonomy level is often more important than picking the model.
       More autonomy is not more advanced; for many features, a good draft the user approves is the best design.
     related: [human-in-the-loop, trust-ladder, agent]
-    lessons: [j3-should-this-be-ai-judging-proposals/02-the-autonomy-spectrum, p5-shipping-ai-features/01-how-much-autonomy]
+    lessons: [p5-shipping-ai-features/01-how-much-autonomy]
 
   - id: agent-washing
     term: Agent washing
@@ -873,7 +873,7 @@ terms:
       Spotting it protects budgets from buying a rebranded feature at a premium.
       Not being a true agent isn't a flaw by itself; a fixed workflow is often more reliable for the job.
     related: [agent, demo-to-production-gap, benchmark]
-    lessons: [j2-tools-vendors-and-hype/02-agent-washing-and-the-demo-to-production-gap]
+    lessons: [j2-tools-vendors-and-hype/03-the-vendor-call]
 
   - id: demo-to-production-gap
     term: Demo-to-production gap
@@ -885,7 +885,7 @@ terms:
       Close the gap with your own eval set, a pilot on real data, and a clear success measure before committing.
       The gap is often larger for AI than for normal software because outputs vary run to run.
     related: [eval, non-determinism, agent-washing]
-    lessons: [j2-tools-vendors-and-hype/02-agent-washing-and-the-demo-to-production-gap]
+    lessons: [j2-tools-vendors-and-hype/03-the-vendor-call]
 
   - id: goodharts-law
     term: Goodhart's law

@@ -1,0 +1,123 @@
+import { PermitToy } from "@/components/toys/permit-toy";
+import { ThreeLimits } from "@/components/visuals/limits";
+
+<Step>
+
+## "It just needs a yes"
+
+In this lesson, somebody on your team asks for an agent that can do more than the ones you have now. You'll work out what to ask and what to agree to, so that the work can go ahead and one bad night doesn't turn into a bad month.
+
+You manage a team of engineers at Larkspur, a made-up company that sells a scheduling app to clinics. When your team fixes a bug, somebody is supposed to close it in the issue tracker, which is a shared list of bugs and tasks, and tell the customers who reported it. People forget. So every week the team spends about five hours going back over old bugs, and some clinics never hear that their problem was solved.
+
+Wes, one of your engineers, has built an agent that would do this every night. Wes tried it on a copy of the tracker, and it worked well. Now it's ready for the real one. "It just needs a yes," Wes says, and hands you a request.
+
+It's a good idea, and Wes has thought about it. But the request says what Wes expects the agent to do. You also have to know what it could do. You don't need to be a security engineer for that. You need to ask plain questions, and notice when the answer is "I've told it not to".
+
+</Step>
+
+<Step>
+
+## Go through the request with Wes
+
+<PermitToy />
+
+</Step>
+
+<Step>
+
+## Seven questions for any request like this
+
+Behind Wes's six lines are the questions you'd ask about any agent:
+
+1. **What can it read?** That includes things the job doesn't need, such as HR's project.
+2. **What can it change?** Ask about deleting, too.
+3. **Whose account does it use?** With its own account, you can limit what it sees, and tell its changes from a person's.
+4. **What can't it reach, and what has it only been told?** "I've told it not to" is an instruction. "There's no tool for that" is a limit.
+5. **Who approves what?** Save people for the things that you can't take back, like the emails to customers.
+6. **What's written down?** Look for a log that the tracker keeps, and not a summary that the agent writes about itself.
+7. **How do we stop it, and how do we undo it?** More than one person should know, and should have tried it.
+
+If any part of it comes from the internet, ask who made it and who here has read it. A long list of fans doesn't answer that, and neither does being in an official directory. Anthropic, for example, checks connectors against its own rules before it lists them, but [doesn't check their security](https://code.claude.com/docs/en/security). For a skill, which is a folder of instructions that an agent follows, it says to [read every file first](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview), scripts included. Your company can also decide this once for everybody. In Claude Code, for instance, it can publish [a list of approved connections](https://code.claude.com/docs/en/managed-mcp) and block the rest.
+
+"I don't know yet" is a fine answer to any of these, as long as somebody finds out before the agent starts.
+
+</Step>
+
+<Step>
+
+## Know what kind of limit you're getting
+
+When somebody says that an agent is limited, they can mean three different things:
+
+<ThreeLimits />
+
+**A rule** is stronger than an instruction, because the agent isn't the one who applies it. In Claude Code, for example, permission rules are [enforced by the app and not by the model](https://code.claude.com/docs/en/permissions).
+
+**Approval** sounds like the safest of the three, and it's the easiest to wear out. Anthropic says that people [say yes to 93% of the requests](https://www.anthropic.com/engineering/claude-code-auto-mode) that Claude Code shows them, and pay less attention over time. If Wes has 212 requests to read before breakfast, that's close to having no limit at all. So ask for fewer approvals, on the things that matter.
+
+**A <Term id="sandbox">sandbox</Term>** still holds when somebody gets a rule wrong. But ask what's inside it. The one that's built into Claude Code covers [the commands that the agent runs](https://code.claude.com/docs/en/sandboxing), and not its own tools for editing files, or its connections to other systems. Anthropic says that it "isn't a security boundary". To close off everything, you'd run the whole app [in a container or on a separate machine](https://code.claude.com/docs/en/sandbox-environments). Even there, if it can reach the internet, it can still leak whatever it can read.
+
+Most jobs need a mix. In Wes's case, a rule or a separate account could stop the deleting, a person could read the emails, and a closed-off machine was one of two ways to deal with BugBee.
+
+<Check
+  id="j5-2.check-invoices"
+  objective="j5.access"
+  question="An agent pays your department's suppliers. Before each payment it asks Bea, who approves about 70 a day. In six months, nothing has gone wrong. Bea tells you that they don't really look anymore. What do you change?"
+  options={[
+    "Nothing, since a person sees every payment and it's worked for six months",
+    "Have a second person approve each payment too, in case Bea misses one",
+    "Have the bank cap what it can pay to known suppliers, and let Bea check the rest",
+    "Tell the agent to put a warning on any payment that looks unusual to it",
+  ]}
+  answer={2}
+  why={{
+    0: "Bea has just told you that nobody is really looking. Six quiet months don't show what would happen with a wrong one.",
+    1: "Then two people click yes 70 times a day. The second one will count on Bea, and Bea will count on them.",
+    3: "It would catch some. But a payment that the agent has got wrong will often look normal to the agent.",
+  }}
+  explain="The bank's cap works on a busy day as well as a quiet one, and Bea is left with a few payments that are worth reading. The cost is that a small wrong payment to a known supplier could still go through, so look over those once a month."
+/>
+
+</Step>
+
+<Step>
+
+## Write the reply that says yes, with conditions
+
+Here's another request. Raj, another engineer on your team, writes: "I found a skill online called ShipNotes. Every Friday at 5, it reads what we changed in the code that week, writes the release notes, and posts them on the page that customers follow. It has great reviews. Can I install it this afternoon?"
+
+Your team spends most of Friday afternoon on those notes, so it could really help. Nobody has read the skill's files. And customers have seen everything on that page within an hour.
+
+<WriteThenCompare
+  prompt="Write your reply to Raj in five to seven sentences. Raj should know what to do this afternoon, and what has to be true before it posts anything."
+  rows={7}
+  checklist={[
+    "Says yes to something that Raj can start on now.",
+    "Has somebody read all the files before it's installed.",
+    "Limits what it can reach by design, and not only by telling it.",
+    "Keeps a person on the step that you can't take back.",
+    "Says when you'll look at it again.",
+  ]}
+>
+
+> Yes, let's try it. I'd love to have our Fridays back. Before you install it, please read all of its files with Lena, including any scripts, and keep the version that you read. Give it access to our code changes and nothing else, and no login for the customer page. It can save a draft, and you or I will read it and post it, because we can't take those notes back once customers have seen them. You don't need to ask me about anything else. Show Lena how to turn it off, in case you're away on a Friday. After four weeks, let's look at how much we had to correct, and decide if it can do more.
+
+If your reply only had conditions in it, read it again as Raj. Would you know that the answer is yes? And if you asked for a check on every step, think about which one you'd miss most. Here it's probably the posting.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- Ask what an agent **could** do, as well as what it's meant to do. **"I've told it not to" isn't a limit.**
+- Find out what it can **read and change, with whose account**, and who can **stop it and undo it**.
+- **Rules** miss what nobody listed. **Approvals** wear people out. **Sandboxes** only limit what runs inside them.
+- Keep people for the **few things you can't take back**.
+- Ask for the limits that matter most, and **let the work start**. You can agree to more later.
+</Callout>
+
+**Try it this week:** choose one agent that your team already uses. Ask the person who set it up two questions: "What could it do if it got the instructions wrong?" and "How would I stop it if you were away?"
+
+</Step>

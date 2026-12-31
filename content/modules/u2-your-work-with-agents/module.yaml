@@ -2,7 +2,7 @@ id: u2-your-work-with-agents
 code: U2
 title: "Your work with agents"
 block: use
-hours: 4
+hours: 4.25
 summary: "Use an agent for the work you already do: summarizing feedback, looking into numbers, writing, and opening your team's files. Most labs have a mistake hidden in them for you to catch, and you finish with a folder set up for your own job."
 artifact: "a folder for your own work, with your rules, the steps for one job, one connection to your documents, and a log of what you've had to fix"
 objectives:
@@ -253,51 +253,33 @@ lessons:
       folder: u2-8-shorten
   - slug: 09-share-claude-md
     deeper: true
-    title: "Share a CLAUDE.md with your team"
-    summary: "Work out which rules belong to everyone and which are only yours, and put each one where the right people's agents will read it."
+    title: "Share rules with your team, and fix the ones that clash"
+    summary: "Put each rule where the right people's agents will read it. Then find the rules that contradict each other, fix them, and agree on how your team changes them."
     goals:
       - text: "Put a rule in the file that reaches the right people: the whole team, only you, or everyone at the company."
         practice: "Set up three people's agents"
-      - text: "Decide how a team agrees on a change to the file they share."
-        practice: "Agree on changes"
+      - text: "Find two rules that an agent can't both follow, and choose the right fix for them."
+        practice: "Find the rules that clash"
+      - text: "Decide what to do when a teammate wants to change the rules that everyone shares."
+        practice: "Agree on how the rules change"
     sources:
       - fact: claude-md-loads-every-session
         for: "The places Claude Code looks for the file"
-      - fact: claude-md-files-combine
-        for: "What happens when you have more than one"
-      - fact: claude-md-conflict-either
-        for: "What happens when two of your files disagree"
       - fact: claude-md-local
         for: "The file for your own notes on a project"
-      - fact: claude-md-check-loaded
-        for: "Checking that a teammate's agent has the file"
       - fact: claude-code-reads-agents-md
         for: "Using AGENTS.md instead"
+      - fact: claude-md-check-loaded
+        for: "Seeing which files an agent has read"
       - fact: claude-md-is-context-not-enforcement
         for: "Rules that need more than a shared file"
-    minutes: 20
-    objectives: [u2.claude-md]
-  - slug: 10-conflicting-rules
-    deeper: true
-    title: "Find rules that contradict each other"
-    summary: "When two rules disagree, the agent may follow either one. Find the pairs that clash, work out which rule is right, and fix the other."
-    goals:
-      - text: "Find two rules that give an agent different instructions for the same job, even when they're in different files."
-        practice: "Find the rules that clash"
-      - text: "Fix a clash by deleting a rule, or by saying when each one applies."
-        practice: "Find the rules that clash"
-    sources:
-      - fact: claude-md-loads-every-session
-        for: "The agent reading its files at the start of every session"
       - fact: claude-md-files-combine
         for: "All of your files being read together"
       - fact: claude-md-conflict-either
-        for: "The agent picking either rule"
-      - fact: claude-md-check-loaded
-        for: "Seeing which files were loaded"
+        for: "The agent following either of two rules that disagree"
       - fact: claude-md-prompt-audit
         for: "Having Claude Code look for contradictions"
-    minutes: 28
+    minutes: 40
     objectives: [u2.claude-md]
     lab:
       id: u2-10

@@ -1,0 +1,64 @@
+/* "Pick five tasks, then choose a tool" (J2.2): five slots, ten jobs, a results table and three months later. HUD tokens only. */
+.ownset { display: grid; gap: 0.875rem; --t: var(--cyan); --tg: var(--glow-2); }
+.ownset > * { min-width: 0; }
+.ownset h4 { font-size: 1.125rem; scroll-margin-top: 8rem; }
+.ownset h4:focus { outline: none; }
+.ownset svg.hz-i { width: 2rem; height: 2rem; stroke-width: 2.25; }
+.ownset > .btn { justify-self: start; }
+.ownset .btn { min-height: 2.75rem; }
+.ownset .toy-row { margin-top: 0; }
+
+.ownset-slots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; padding: 0.75rem; border: 1px solid var(--line); background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 100%, var(--void); }
+.ownset-slots li { display: grid; place-items: center; height: 3.25rem; border: 1px dashed var(--flt); font-weight: 700; color: var(--dim); }
+.ownset-slots [data-on] { border: 1px solid var(--cyan); background: var(--sel-fill); box-shadow: 0 0 18px -6px var(--glow-2); }
+
+.ownset-jobs { display: grid; gap: 0.5rem; }
+.ownset-jobs button { display: grid; grid-template-columns: 2rem minmax(0, 1fr) 1.75rem; align-items: center; gap: 0.75rem; width: 100%; height: 100%; min-height: 5rem; padding: 0.625rem 0.75rem; border: 1px solid var(--edge); background: var(--plate); text-align: left; font-size: 0.9375rem; line-height: 1.4; color: var(--ink); cursor: pointer; }
+.ownset-jobs button:hover { border-color: var(--cyan); background: var(--hover); }
+.ownset-jobs svg.hz-i { --t: var(--azure); }
+.ownset-jobs b { display: block; font-size: 1rem; }
+.ownset-jobs em { margin-right: 0.5rem; font-style: normal; font-weight: 700; color: var(--amber); }
+.ownset-jobs em::after { content: "."; }
+.ownset-jobs i { font-style: normal; font-weight: 700; font-size: 1.25rem; text-align: center; color: var(--cyan); }
+.ownset-jobs [aria-disabled] { border-style: dashed; background: none; color: var(--dim); }
+.ownset-jobs [aria-disabled] em, .ownset-jobs [aria-disabled] i { color: var(--dim); }
+.ownset-jobs [aria-disabled] i { font-size: 0.875rem; }
+.ownset-jobs [aria-pressed="true"] { border-color: var(--cyan); background: var(--sel-fill); box-shadow: inset 0 0 0 1px var(--cyan); }
+.ownset-jobs [aria-pressed="true"] svg.hz-i { --t: var(--cyan); }
+
+.ownset-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); background: var(--void); line-height: 1.35; }
+.ownset-table th, .ownset-table td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
+.ownset-table thead th { font-size: 0.875rem; font-weight: 700; color: var(--dim); vertical-align: bottom; }
+.ownset-table td, .ownset-table thead th + th { width: 6.5rem; text-align: center; }
+.ownset-table .ownset-total > * { border-bottom: 0; background: var(--plate); font-weight: 700; }
+.ownset-runs { display: inline-flex; gap: 0.375rem; }
+.ownset-runs i { display: grid; place-items: center; width: 1.625rem; height: 1.625rem; background: var(--red); font-style: normal; font-weight: 700; line-height: 1; color: var(--on-cyan); }
+.ownset-runs i[data-ok] { border: 1px solid var(--teal); background: rgb(55 220 192 / 0.15); color: var(--teal); }
+
+.ownset-choices { display: grid; gap: 0.625rem; }
+.ownset-choices button { display: flex; align-items: center; gap: 0.75rem; width: 100%; height: 100%; min-height: 4rem; padding: 0.625rem 0.75rem; border: 1px solid var(--cyan); text-align: left; line-height: 1.35; color: var(--ink); cursor: pointer; }
+.ownset-choices button:hover { background: var(--sel-fill); }
+.ownset-choices svg { flex: none; }
+.ownset-choices b { display: block; }
+
+.ownset-when { color: var(--dim); }
+.ownset-end { --t: var(--amber); display: flex; gap: 0.875rem; padding: 0.875rem; border: 1px solid var(--t); }
+.ownset-end svg { flex: none; }
+.ownset-end[data-good] { --t: var(--teal); }
+.ownset-end h4 { color: var(--t); }
+.ownset-end p { margin-top: 0.5rem; }
+.ownset-hours { display: grid; gap: 0.375rem; }
+.ownset-hours > div { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) 4.5rem; align-items: center; gap: 0.75rem; }
+.ownset-hours i { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; }
+.ownset-hours i b { height: 1rem; border: 1px dashed var(--flt); }
+.ownset-hours i b[data-on] { border: 0; background: var(--amber); }
+
+@media (max-width: 39.99rem) {
+  .ownset-end { display: block; }
+  .ownset-table th, .ownset-table td { padding: 0.5rem; }
+  .ownset-table td, .ownset-table thead th + th { width: 4.75rem; }
+}
+@media (min-width: 40rem) {
+  .ownset-jobs { grid-template-columns: 1fr 1fr; }
+  .ownset-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

@@ -2,8 +2,8 @@ id: j5-risk-and-governance
 code: J5
 title: "Risk and governance"
 block: judge
-hours: 1.0
-summary: "Keep people's data safe when your team uses AI. Two lessons are ready: what to do when private data ends up in the wrong tool, and how to write a one-page policy people can follow."
+hours: 1.4
+summary: "Keep people's data safe when your team uses AI. Four lessons are ready: how to keep a hidden instruction from leaking your data, how to agree on limits for an agent, what to do when private data ends up in the wrong tool, and how to write a one-page policy people can follow."
 artifact: "the one-page team AI policy"
 objectives:
   - id: j5.inject
@@ -18,22 +18,64 @@ objectives:
     text: "Write a one-page AI policy with an owner for every rule."
 lessons:
   - slug: 01-inject-your-own-agent
-    title: "Inject your own agent"
-    summary: "A planted instruction in a sandbox, then the lethal trifecta across permission settings."
-    minutes: 10
+    title: "Keep a hidden instruction from leaking your data"
+    summary: "Somebody can hide instructions in a message that your AI agent reads. Set an agent up so that it can't give anything private away, even if it follows them."
+    minutes: 25
+    objectives: [j5.inject]
+    goals:
+      - text: "Find the agent that could be tricked into giving something private away, even if it never has been."
+        practice: "Get a day's work done without giving away the door codes"
+      - text: "Take away one thing the agent has, or split its job, and still get the work done."
+        practice: "Choose what to change"
+      - text: "Explain to a colleague why it isn't enough that an agent ignored a trick."
+        practice: "Answer Sam"
+    sources:
+      - fact: willison-lethal-trifecta
+        for: "The three things that let private data get out, and why opening a web address is one of the ways"
+      - fact: anthropic-limit-injection-damage
+        for: "Why to tell the agent to ignore such instructions, and to limit what it can reach as well"
+      - fact: owasp-prompt-injection-no-sure-fix
+        for: "Why nobody can promise that an agent will notice every time"
+      - fact: anthropic-browser-injection-test
+        for: "How many attacks still worked in one of Anthropic's own tests"
     lab:
       id: j5-1
-      title: "Inject your own agent"
-      minutes: 10
+      title: "Try three settings on a real agent"
+      minutes: 12
       where: terminal
+      whereWhy: "The settings that limit the agent are in a script that starts Claude Code, and you check the files it leaves behind."
+      folder: j5-1-planted-instruction
   - slug: 02-permissions-and-sandboxing-you-should-demand
-    title: "Permissions and sandboxing you should demand"
-    summary: "Modes, least privilege, MCP and skill approval."
-    minutes: 10
+    title: "Say yes to an agent, with the right limits"
+    summary: "Somebody on your team wants an agent to work in a shared system at night. Ask what it could do, agree on a few limits, and let the work go ahead."
+    minutes: 18
+    objectives: [j5.access]
+    goals:
+      - text: "Ask what an agent could do, and agree on limits that let the work go ahead."
+        practice: "Go through the request with Wes"
+      - text: "Tell a rule, an approval and a sandbox apart, and say what gets past each one."
+        practice: "Know what kind of limit you're getting"
+      - text: "Write a reply that says yes with conditions."
+        practice: "Write the reply that says yes, with conditions"
+    sources:
+      - fact: mcp-directory-not-audited
+        for: "Being listed in Anthropic's directory doesn't mean that a connector's security was checked"
+      - fact: skills-security-audit
+        for: "Why to read every file in a skill first"
+      - fact: managed-mcp-approved-list
+        for: "How a company can allow only the connections it has approved"
+      - fact: permission-rules-enforced-by-app
+        for: "Why a permission rule is stronger than an instruction"
+      - fact: claude-code-approval-fatigue
+        for: "How often people say yes, and what happens to their attention"
+      - fact: bash-sandbox-limits
+        for: "What Claude Code's own sandbox covers"
+      - fact: sandbox-whole-app
+        for: "How to close off the whole app, and what can still leak"
   - slug: 03-data-and-shadow-ai
     title: "Handle private data in the wrong AI tool"
     summary: "Somebody good on your team pasted a customer's patient list into a personal AI account. Decide what to do, then make the safe way the easy one."
-    minutes: 14
+    minutes: 15
     objectives: [j5.data]
     goals:
       - text: "Get the facts in the first hour, and tell the people who decide what happens next."
@@ -44,9 +86,13 @@ lessons:
         practice: "Write to your team the next morning"
     sources:
       - fact: eu-breach-72-hours
-        for: "The EU deadline for telling a regulator"
+        for: "Who has to tell whom about a breach in the EU, and how soon"
       - fact: openai-personal-and-business-training
         for: "When OpenAI trains on what you type"
+      - fact: openai-training-off-keeps-chats
+        for: "What turning training off does to saved chats"
+      - fact: openai-deleted-chats
+        for: "What happens to a chat you delete"
       - fact: anthropic-personal-training
         for: "When Anthropic trains on chats from personal accounts"
       - fact: anthropic-business-training

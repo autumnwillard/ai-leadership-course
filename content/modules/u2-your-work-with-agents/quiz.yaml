@@ -203,7 +203,7 @@ questions:
 
   - id: u2.q.old-rule-clash
     objective: u2.claude-md
-    lesson: 10-conflicting-rules
+    lesson: 09-share-claude-md
     type: single
     scenario: "You run a landscaping company, and an agent writes your price quotes. Some of them say the price is good for 30 days, and others say 14. You find the reason in your instruction files. The company's CLAUDE.md says \"Quotes are good for 30 days\", and the one in the quotes folder says \"Quotes are good for 14 days\". You changed it to 14 last spring, when plant prices started moving faster, and nobody updated the company's file. You look after both files."
     prompt: "What's the best fix?"

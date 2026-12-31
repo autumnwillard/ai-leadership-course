@@ -1,4 +1,4 @@
-/* "Thirty minutes with Wren" (J2.3): a video call with a clock, things to say, and your notes. HUD tokens only. */
+/* "Thirty minutes with Wren" (J2.1): a video call with a clock, things to say, and your notes. HUD tokens only. */
 .vendorcall { display: grid; gap: 1rem; --t: var(--cyan); --tg: var(--glow-2); }
 .vendorcall h4 { font-size: 1.125rem; scroll-margin: 8rem 0; }
 .vendorcall h4:focus { outline: none; }
