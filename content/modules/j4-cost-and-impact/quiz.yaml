@@ -59,20 +59,20 @@ questions:
         why: "The bill already includes what you paid. A lower price doesn't tell you what you got for it."
     explain: "Add the bill to the cost of people's time, and divide by the articles you finished. Do the same for March, so that your boss has something to compare it with."
 
-  # 02 · Choose a number that shows if AI is helping your team
+  # 02 · Find out if AI is really helping your team
   - id: j4.q.museum-guides
     objective: j4.metrics
     lesson: 02-metrics-that-resist-gaming
     type: single
-    scenario: "You run the team that writes audio guides for a group of museums. Since the writers started using AI, you've reported how many guides they finish each month, and it has gone from 6 to 14. The museums' director is delighted. But the people at the front desk say that more visitors are handing the headphones back halfway through."
-    prompt: "What do you report next month?"
+    scenario: "You run the team that writes audio guides for a group of museums. Since the writers started using AI, you've counted how many guides they finish each month, and it has gone from 6 to 14. You're about to use AI for the children's guides as well. But the people at the front desk say that more visitors are handing the headphones back halfway through."
+    prompt: "What do you look at before you decide?"
     options:
       - text: "The number of guides, along with how many each writer finished"
         why: "You'd find out who writes the most. You still wouldn't know why visitors stop listening."
       - text: "The number of guides, and the hours writers say that AI saved"
-        why: "Both are about how fast the guides get written. Visitors could go on giving up, and this report would still look good."
-      - text: "Nothing, until somebody finds a number that can't be gamed"
-        why: "There's no such number. Meanwhile the director goes on thinking that everything is fine."
+        why: "Both are about how fast the guides get written. Visitors could go on giving up, and both numbers would still look good."
+      - text: "Nothing more, because numbers can't judge a guide"
+        why: "No number tells you everything, but visitors are already showing you that something is wrong. You'd be making the decision without finding out what."
       - text: "How many visitors listen to the end, compared with last year"
         correct: true
         why: "It's what the guides are for, and last year's figure shows whether it has changed."
@@ -82,7 +82,7 @@ questions:
     objective: j4.metrics
     lesson: 02-metrics-that-resist-gaming
     type: single
-    scenario: "You lead a team that checks insurance claims, and AI now reads each claim first. You've agreed to report how many days a customer waits for a decision. Last quarter it was nine days. You want a second number that would warn you if people start to rush."
+    scenario: "You lead a team that checks insurance claims, and AI now reads each claim first. To find out if that helps, you're counting how many days a customer waits for a decision. Last quarter it was nine days. You want a second number that would warn you if people start to rush."
     prompt: "Which one do you add?"
     options:
       - text: "Decisions that were changed after the customer complained"
@@ -100,12 +100,12 @@ questions:
     objective: j4.metrics
     lesson: 02-metrics-that-resist-gaming
     type: single
-    scenario: "You manage eight people who plan routes for a delivery company. For two months you've sent your boss one figure for the team: how many parcels arrive on the promised day. You also send the number of complaints. You hadn't told the team. Today somebody found the report, and now three people have asked you whether AI is going to replace them."
+    scenario: "You manage eight people who plan routes for a delivery company. AI has suggested the routes for two months. To decide whether to keep it, you've been writing down how many parcels arrive on the promised day, and how many customers complain. You hadn't told the team. Today somebody found your notes, and now three people have asked you whether AI is going to replace them."
     prompt: "What do you do first?"
     options:
-      - text: "Stop sending the report, so that people can calm down"
-        why: "People would still wonder what it was for, and your boss would lose a useful pair of numbers."
-      - text: "Tell the team what the report is for, who reads it and when it ends"
+      - text: "Stop counting, so that people can calm down"
+        why: "People would still wonder what it was for, and you'd lose a useful pair of numbers just before you need them."
+      - text: "Tell the team what you're counting, what it's for and when it ends"
         correct: true
         why: "They're guessing because nobody told them. Also say that you should have done it two months ago."
       - text: "Send each person their own figures, so that nobody feels anything is hidden"

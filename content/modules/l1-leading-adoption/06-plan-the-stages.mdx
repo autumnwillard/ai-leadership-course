@@ -1,0 +1,159 @@
+import { ForkToy } from "@/components/toys/fork-toy";
+import { TrellisToy } from "@/components/toys/trellis-toy";
+
+<Step>
+
+## Spend a year moving the work up
+
+In this lesson you'll plan how a department gets from people using AI on their own to <Term id="agent">agents</Term> that run some of the work. You'll find out what has to be in place before each move, and in what order to build it.
+
+You run the office behind 30 animal shelters. Your 40 people do the work that all the shelters share: they write a web page for every animal, answer emails from families, book vet visits, and choose who can adopt. Everybody got an agent last fall. Some people are now much faster, some tried it once, and no two of them use it the same way.
+
+The shelters are short of people, so every hour you save goes to looking after animals. Your director has visited an office where agents answer all the email, and would like that here by spring. You have a small crew for the year. Each of the four jobs can go through these stages:
+
+1. **On their own.** Each person uses AI in their own way, or not at all.
+2. **Shared setup.** Everybody does the job with the same good setup.
+3. **Agents do parts.** Agents do some of the steps, and a person looks at every result.
+4. **Agents run it.** Agents do the job from start to finish, and a person reads a few results a week.
+
+Between the stages there's something to build: the job **written down**, a **check** that tells a good result from a bad one, and a **way back** when a mistake gets out.
+
+<TrellisToy />
+
+</Step>
+
+<Step>
+
+## What has to be true before each move
+
+If you moved three jobs up in the spring, you had a very good quarter. Then they fell, and you spent part of the summer cleaning up. The stage itself wasn't the mistake. But at each stage, people stop doing something that nobody had noticed they did, so something else has to be there to do it.
+
+- **Before a shared setup, the work has to be understood.** The person who books the vets knows that two clinics don't take cats. While that's only in their head, a setup for everybody will get it wrong.
+- **Before agents do parts of it, you need a check that you trust.** When people write the answers themselves, they notice what's odd. When they only approve them, most answers sound right, and people stop noticing.
+- **Before agents run it, you need a way to undo a mistake.** Nobody sees each result anymore, so you'll find some mistakes after they've gone out.
+- **Before any of these, somebody needs time.** In the toy that was your crew. If nobody has any, leave the work at the stage it's at.
+
+The order isn't only about safety. Each thing you build is made out of the stage before it. In the spring, you couldn't build a check for the emails, because nobody knew yet what agents get wrong there. People found that out by using the shared setup, one correction at a time: that dog has gone home, that shelter is closed on Mondays. If they write their corrections down, you have the list that the check is made from. A year later, when nobody reads every answer, the same check decides what goes out. So a list of corrections is one of the cheapest things you can start now, and [a factory](/m/l1-leading-adoption/05-design-an-ai-factory) can't run without what comes out of it.
+
+There's similar advice for engineers who let agents write code overnight. Lauren Tan wrote pstack, a set of agent skills that Cursor, which sells coding agents, shares on GitHub. Its guide says to let an agent work alone [only after four things are true](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/07-overnight.md). One is that you've done the task by hand or watched an agent do it. Another is that you've turned "repeated failures into tools, skills, or checks". Until then, it says, "a loop you don't trust just produces unchecked work faster".
+
+<Check
+  id="l1-6.check-order"
+  objective="l1.stages"
+  question="You run an agency that translates manuals for kitchen machines. For three months, all 25 translators have used one shared setup, and it works well. They still correct every translation by hand before it goes to the customer. You'd like agents to do the first two steps by themselves by summer. What do you have your crew do now?"
+  options={[
+    "Give agents the first two steps now, and have the translators watch out for anything odd",
+    "Build a way to replace a manual at the customer's within a day, in case one is wrong",
+    "Write up the corrections that keep coming back, and turn those into a check",
+    "Improve the shared setup for another three months, until nobody has to correct anything",
+  ]}
+  answer={2}
+  why={{
+    0: "They'd read text that sounds fine, with nothing to tell them where to look. A wrong temperature sounds as good as the right one.",
+    1: "You'll want that before agents run the whole job. For now, a person still sees every manual before the customer does.",
+    3: "Some corrections will never go away. And while you wait for that, nothing gets built that would let you move.",
+  }}
+  explain="The translators have been collecting what you need for three months, without knowing it. If they often correct units and part numbers, a script can compare those with the original. The translators can then spend their time on what a script can't see."
+/>
+
+</Step>
+
+<Step>
+
+## Know when to stay, and when to step back
+
+Your four jobs didn't move together, and they don't have to. The pet pages could be ready for agents while the vet visits aren't even written down. So don't ask which stage your department is at. Ask it about each kind of work.
+
+**It may be time to move** when people correct little, and what they do correct is small. You also know what you'd do if a bad result got out, and more than one person can explain how the job is done.
+
+**Step back** when the corrections go up, when people quietly start to do the job by hand again, or when something around the work has changed. A check only knows the world that it was made in. In the toy, a new website or a new rule was enough to crack it. Stepping back took none of your crew's time. If you left the job where it was, it fell, and cleaning up did take time.
+
+**Some work should stay where it is.** If you tried to build a check for who adopts, you found that two of your best people disagreed about seven families out of 20. When good people disagree like that, you can't check an agent against the right answer, because there isn't one. A shared list of questions still helps, and an agent can collect the facts. The decision stays with a person, and you don't have to put a later stage in the plan.
+
+<Check
+  id="l1-6.check-back"
+  objective="l1.stages"
+  question="You run a chain of garden centers. Agents write the care labels for new plants, and a person looks at each one. For five months, people corrected 1 label in 100. In May, you started to buy from growers in a second country. Since then it has been 9 in 100, and the labels still pass the check. What do you do?"
+  options={[
+    "Have people write the new growers' labels again, and add what they correct to the check",
+    "Carry on, because a person looks at every label, so the wrong ones will be caught anyway",
+    "Stop using agents for labels, since a check that lets nine mistakes through can't be trusted",
+    "Ask people to look more carefully for a few weeks, and see if the number goes down by itself",
+  ]}
+  answer={0}
+  why={{
+    1: "They've caught nine in 100 that you know of. People who are used to labels being right will miss some, and the check won't help them.",
+    2: "The check still works for the plants that it was made for. You'd give up five good months because of one change.",
+    3: "The growers won't go away, so neither will the mistakes. You'd be asking people to do what the check is for.",
+  }}
+  explain="Something changed around the work, and the check was made before that. You only have to step back where the change is, which is the new growers. What people correct there is what the check is missing, so after a few weeks you can move up again."
+/>
+
+</Step>
+
+<Step>
+
+## Choose a test that could say no
+
+You could draw a chart for the next two years, with a month for each stage. But your plan for the second year depends on what people correct in the first, and you don't know that yet. So plan one step at a time, and give each step a test: something you'll look at on a certain day, which tells you to move or to stay.
+
+That's harder than it sounds, because many tests say yes whatever happens. Say it's January. Your vet visits have a shared setup and a check, and you'd like agents to choose the dates from March on. What will you look at in February to decide?
+
+<ForkToy />
+
+Decide on the test and the limit before you start. In March, everybody will want to move, and eight corrections can begin to look like not very many.
+
+</Step>
+
+<Step>
+
+## Plan the next step
+
+Your director is still waiting to hear when agents will answer all the emails. Here's what you know in January:
+
+- The emails have had a shared setup since October. There are 400 a week.
+- In December, somebody went through 100 answers. People had corrected 22 of them.
+- In 12 of those, the answer was about an animal that had already gone home. In six, the opening hours were old. The other four had nothing in common.
+- A few emails a week come from somebody who has to give up a pet, and is upset.
+
+<WriteThenCompare
+  prompt="Write to your director. Say what the next step is, what you'll build for it, what you'll look at and when, and what you'll do if the answer is no."
+  rows={8}
+  checklist={[
+    "Names one next step, and doesn't promise a date for the last stage.",
+    "Uses the 22 corrections to say what gets built.",
+    "Has a test with a number and a day, which could turn out to be no.",
+    "Says what happens if it is no.",
+    "Says which emails stay with a person.",
+  ]}
+>
+
+> Agents won't answer all the email this spring, and I can't give you a date for it yet. This is the next step.
+>
+> By the end of February, we'll build a check that looks up two things before an answer goes out: is the animal still there, and is the shelter open? Those were 18 of the 22 corrections that people made in December.
+>
+> On March 1, we'll go through 100 answers again. If people corrected five or fewer, agents will start to write the answers, and a person will read each one before it's sent. If it's more than five, we'll stay as we are for another month and work on whatever they corrected most.
+>
+> Emails from people who have to give up a pet stay with us, now and later.
+>
+> When agents have done their part for a few months, I'll know if it makes sense for them to run it, and I'll tell you then what we'd need.
+
+Another number than five can be just as good. What matters is that you chose it in January.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- Plan **each kind of work** by itself. They can be at different stages, and some should never reach the last one.
+- Before you move, build **what will hold it**: the job written down, then a check you trust, then a way back. And give somebody time for it.
+- What people **correct by hand** in one stage becomes **the check** that makes the next one possible.
+- **Step back** when corrections go up or something around the work changes.
+- A plan is **one next step with a test**. Choose the limit before you start, and make sure the test could say no.
+</Callout>
+
+**Try it this week:** choose one job that your team does with AI, and have everybody write down what they correct for five days. At the end of the week, count what came up more than once. That's the first draft of your check.
+
+</Step>

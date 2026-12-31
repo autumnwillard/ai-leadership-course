@@ -30,3 +30,43 @@ cards:
       - "Has the check run on every pull request, so it doesn't depend on who installed it."
       - "Keeps one script for everybody, wherever it runs."
       - "Names one owner for the check."
+
+  - id: e3.c.next-wait
+    lesson: 01-when-pr-volume-triples
+    objective: e3.flow
+    prompt: "You manage engineers at a company that makes software for dentists. Agents have tripled the number of code changes, and most of them wait two days for somebody to read them. You've found money for an AI reviewer, and your boss asks when dentists will get things sooner. What do you say, and what do you look at before and after you turn it on?"
+    answer: "Reading should get faster within a week or two, but I can't promise the rest yet. Once more changes have been read, they'll all arrive at the tests, and then they have to work together in one app. So I'd first follow ten recent changes, to see how long the tests take, how often one fails for no reason, and how often two changes break each other. I'd repair the unreliable tests before or along with the reviewer. After that I'd follow another ten and look for the new longest wait. I'd also check how many of the changes somebody asked for, because we could simply make fewer."
+    rubric:
+      - "Says that the wait will probably move to the tests, and then to putting changes together."
+      - "Looks at a few real changes, before and after."
+      - "Has something ready for the next step, or asks if all the changes are needed."
+
+  - id: e3.c.idle-agents
+    lesson: 01-when-pr-volume-triples
+    objective: e3.flow
+    prompt: "You lead a team that makes an app for bird watchers. Its agents send in 30 changes a day, and your team can read, test and put in about 12. When you suggest starting only 12, an engineer says: \"But the agents are free to run at night. Why not let them, and we'll pick the best ones?\" What do you answer?"
+    answer: "Picking the best ones is the part we don't have time for. Somebody has to read all 30 to choose, and that's the step where everything already waits. While we do that, the changes people asked for wait too. Let's keep a list of ideas and choose from it before an agent starts, because reading one line takes a few seconds. We'll miss some nice surprises that way, and I'm fine with that for now. If we get faster at reading and testing, we can start more."
+    rubric:
+      - "Explains that choosing between finished changes uses the time that's already short."
+      - "Moves the choice to before the work starts, such as picking from a list."
+      - "Admits what's lost, or says when you'd start more again."
+
+  - id: e3.c.small-is-safe
+    lesson: 03-risk-classified-review-lanes
+    objective: e3.lanes
+    prompt: "You manage the engineers at a company that makes software for schools. They can't read every code change anymore, because agents write so many. A senior engineer suggests a simple rule: anything under 25 lines goes out as soon as the automatic tests pass, and a person reads the rest. What do you say, and what would you suggest?"
+    answer: "The size doesn't tell us much. One line in a settings file could let parents see every pupil's grades, and a tool that renames something could change a thousand lines without hurting anybody. I'd start with where a change is. Anything that touches grades, sign-in, payments or saved records goes to a person, however short it is. Renames done by a tool and changes that only add tests can go out when the tests pass. Before we decide, let's run both versions on last month's changes and see where the ones we had to undo would have gone."
+    rubric:
+      - "Gives an example of a short change that does real harm, or a long one that doesn't."
+      - "Suggests rules about the place, and whether a mistake can be undone."
+      - "Tries the rules on past changes whose results are known."
+
+  - id: e3.c.quiet-lane
+    lesson: 03-risk-classified-review-lanes
+    objective: e3.lanes
+    prompt: "You manage the engineers at a company that runs an app for car parks. For three months, an AI reviewer has approved about 60 changes a week that no person has read. Nobody has complained. Your boss asks: \"How do you know that it's still working?\" You realize that you don't. What do you start doing, and what would make you change the rules?"
+    answer: "No complaints only means that nobody has noticed anything. From this week, one engineer reads five of those changes, chosen at random and not because they look odd. We'll also keep a list of every change we had to undo, with the lane it went through. If one of the five shouldn't have gone out, that kind of change goes to a person until we've fixed the rule and tried it on old changes. I'd also look for parts of the app that didn't exist three months ago, because none of our rules mention those."
+    rubric:
+      - "Has a person read a few changes every week, chosen at random."
+      - "Says which result would send a kind of change back to a person."
+      - "Looks for something new that the rules don't cover, or tracks changes that had to be undone."

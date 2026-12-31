@@ -1,167 +1,329 @@
 # L1 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
-title: "Leading adoption quiz"
-intro: "Nine situations about helping people use AI at work. For each one, pick what you'd do and say how sure you are. You need seven right to pass, and you can retake it any time."
+title: "Put AI to work at a larger scale quiz"
+intro: "Eighteen situations about AI at a larger scale. For each one, pick what you'd do and say how sure you are. You need fourteen right to pass, and you can retake it any time."
 pass: 0.75
 questions:
-  # 01 · Help 40 people start using AI at work
-  - id: l1.q.first-helper
-    objective: l1.rollout
-    lesson: 01-adoption-is-social-and-the-rollout-shape
+  # 01 · Decide where AI should change how work gets done
+  - id: l1.q.one-project
+    objective: l1.change
+    lesson: 01-where-ai-should-change-the-work
     type: single
-    scenario: "You lead the office staff at a hospital, 30 people in four teams. You have one afternoon a week to help people use AI. The IT team is keen and already uses it, but the other teams rarely speak to them. The bookings team works with everybody all day. Most people there are unsure about AI, but Rosa has asked you twice for help with a weekly report."
-    prompt: "Where do you spend your first afternoon?"
+    scenario: "You run the claims department of a travel insurer. Customers wait 16 days for their money. For 11 of those days, a claim waits for receipts that the customer forgot to send. You can pay for one project this spring."
+    prompt: "Which one do you choose?"
     options:
-      - text: "With the IT team, because they'll learn fastest and give you an early success"
-        why: "They'd do well, but they already are. The other three teams wouldn't see it, so it wouldn't help them start."
-      - text: "With all four teams together, so that nobody feels left out"
-        why: "One afternoon for 30 people means a talk with general examples. Nobody would get help with their own work."
-      - text: "With whoever is most against it, because the others will follow if they change their mind"
-        why: "You'd spend the afternoon arguing with somebody who didn't ask. Rosa did ask, and has a job to try it on."
-      - text: "With Rosa, on the report that has to be done this week anyway"
+      - text: "An agent writes the letter that asks for the receipts, so that it goes out the same day"
+        why: "The letter gets faster and the 11 days stay, because the customer still has to find out, look for the receipt and send it."
+      - text: "An agent asks for missing receipts while the customer fills in the claim"
         correct: true
-        why: "Rosa is willing and has real work to try it on, and the other teams will see how it went."
-    explain: "Look for two things at once: somebody who wants help, and a place where others will see what they do. The keenest team only has the first. After the report, ask Rosa to show the bookings team, including what the AI got wrong."
+        why: "Most claims would arrive complete, so the letter and the wait after it mostly go away."
+      - text: "An agent sums up every finished claim, so that managers can follow the numbers"
+        why: "Managers would know more about the 16 days. Customers would still wait them."
+      - text: "An agent helps with one step in each of the department's jobs, so nobody is left out"
+        why: "Everybody would save some minutes. The time that customers spend waiting is all in one place, and it wouldn't change."
+    explain: "Follow the time you'd save to the person at the end. Here, writing faster only gets a claim to the same wait sooner, and asking earlier takes the wait out."
 
-  - id: l1.q.usage-target
-    objective: l1.rollout
-    lesson: 01-adoption-is-social-and-the-rollout-shape
+  - id: l1.q.leave-alone
+    objective: l1.change
+    lesson: 01-where-ai-should-change-the-work
     type: single
-    scenario: "You manage a claims team at an insurance company. In March, the company told everybody to use AI at least three times a week. Now 95% of your team does. When you sit with a few of them, you find out that most ask it something small on Fridays. One person uses it for medical claims, though they don't trust the answers, because they needed a third use."
-    prompt: "What do you do first?"
+    scenario: "You're planning the year for the office of a theater. There's time to change one job properly. Four of your colleagues have each asked for theirs to be left alone, and you can only agree with some of them."
+    prompt: "Who has the best reason?"
     options:
-      - text: "Tell your boss about the medical claims, and ask to drop the target for your team"
+      - text: "The ticket office: \"We've answered the same 200 emails a week by hand for years\""
+        why: "That there's a lot of it, and that it's always the same, are reasons to look at it."
+      - text: "The bookkeeper: \"An agent might get a number wrong when it matches the receipts\""
+        why: "It might. But the bank's total would show it the same day, so this mistake is cheap to find."
+      - text: "The stage crew: \"We hang the lights six times a year, and a bad one falls on somebody\""
         correct: true
-        why: "The target has pushed somebody into a risky use. Until it's gone, people have a reason to do that again."
-      - text: "Raise the target to five times, so that people get past the small questions"
-        why: "People would ask two more small questions. The person with the medical claims would be under even more pressure."
-      - text: "Leave it alone, because 95% shows that most people have got into the habit"
-        why: "The habit is asking something on a Friday. The number can't tell you whether it helps with claims."
-      - text: "Run a training session on how to write better questions for it"
-        why: "It might help a little. But people don't lack skill here. They're using it to be counted."
-    explain: "The number is high because people were told to make it high. Look into the medical claims right away, too. Then start again with one or two people who have a job that AI could help with, and let the others say which jobs it shouldn't touch."
+        why: "It's rare, a mistake hurts somebody, and a person has to look at the real thing to check it."
+      - text: "The press officer: \"Nobody has ever read all of the reviews, so there's nothing there to improve\""
+        why: "Work that nobody does because there's too much of it is one of the best places to look."
+    explain: "People often defend a job because it's familiar. The reasons that count are about the job: how often it happens, what a mistake does, and whether anybody could check the result."
 
-  - id: l1.q.good-no
-    objective: l1.rollout
-    lesson: 01-adoption-is-social-and-the-rollout-shape
+  - id: l1.q.new-list
+    objective: l1.change
+    lesson: 01-where-ai-should-change-the-work
     type: single
-    scenario: "You manage 12 people at a company that looks after elevators. Most have started using AI for reports. Tomas, who signs off safety inspections, says that they won't use it: \"If I sign it, I have to have seen it myself.\" A colleague says that Tomas is holding the team back, and that you should set an example by insisting."
-    prompt: "What do you do?"
-    options:
-      - text: "Let Tomas off quietly, and don't mention it to the others"
-        why: "Tomas is fine, but nobody else learns why. The next person who signs inspections might use AI for them."
-      - text: "Write down that inspections are done without AI, and why, and tell the whole team"
-        correct: true
-        why: "Tomas has told you where AI doesn't belong. Now everybody knows, including whoever covers for them."
-      - text: "Ask Tomas to try it on two or three inspections before they make up their mind"
-        why: "Their reason isn't about how well it works. They're the person who answers for each elevator being safe."
-      - text: "Insist, because if one person gets an exception, other people will ask for one as well"
-        why: "If others have reasons as good as this one, you want to hear them. Insisting teaches people to keep quiet."
-    explain: "Someone who won't use AI may know something about the work that you don't. Ask why before you decide what to do. Tomas could still use it for other things, such as planning which elevators to visit, if they want to."
-
-  - id: l1.q.quiet-second
-    objective: l1.rollout
-    lesson: 03-show-your-session
-    type: single
-    scenario: "You run the fundraising team at a museum. Last week, your most confident colleague opened the first meeting about real AI work with a session where an agent wrote a perfect grant letter. Everybody clapped. You've asked for somebody to go next, and nobody has answered."
-    prompt: "What do you do?"
-    options:
-      - text: "Ask the same colleague to show another one, since people enjoyed it"
-        why: "It would fill the slot. But the others would be even surer that this meeting is for experts."
-      - text: "Make a list, so that everybody has a turn in alphabetical order"
-        why: "You'd get your sessions. But people who feel unsafe would pick something that went perfectly, and nobody would learn much."
-      - text: "Show a session of your own next, where the agent got something wrong"
-        correct: true
-        why: "People then see that an ordinary job with a mistake in it is welcome, and that nothing bad happens to whoever shows it."
-      - text: "Offer a small prize for the most impressive use of AI each month"
-        why: "A prize for impressive work tells people to hide the mistakes, and those are what the others could learn from."
-    explain: "A perfect first session sets a standard that most people don't think they can meet. The quickest way to change it is for the person with the most authority to show something that wasn't perfect."
-
-  - id: l1.q.what-to-ask
-    objective: l1.rollout
-    lesson: 03-show-your-session
-    type: single
-    scenario: "You manage buyers at a chain of garden centers. Ines is showing the others how an agent compared prices from six suppliers. Halfway through, Ines says, \"And here I noticed that one of the prices was for a box of twelve, so I had it start again.\" There's time for one question."
-    prompt: "What do you ask?"
-    options:
-      - text: "\"What made you look at that one price again?\""
-        correct: true
-        why: "The answer is something the other buyers can look for in their own comparisons."
-      - text: "\"How long would it have taken by hand?\""
-        why: "You'd hear a number that sounds good. It wouldn't help anybody find the next wrong price."
-      - text: "\"Did any wrong prices get into last month's orders?\""
-        why: "You may need to know, but ask Ines alone. In front of everybody, it turns a story they offered into an investigation."
-      - text: "\"Have you tried the other AI? I've heard it's better with prices.\""
-        why: "It might be. But the others would start to compare AIs, and Ines's way of finding the mistake would get lost."
-    explain: "The most useful moment in a session is when somebody notices that something is off. They often can't say how they did it until you ask."
-
-  - id: l1.q.make-it-stick
-    objective: l1.share
-    lesson: 03-show-your-session
-    type: single
-    scenario: "You lead the team that writes a city's website. In today's session, a colleague showed that their agent had used last year's opening hours for the swimming pools, and that they caught it by comparing one pool with the sign on its door. Everybody writes pages with opening hours in them. Five minutes are left."
-    prompt: "What do you finish with?"
-    options:
-      - text: "Send everybody the recording, so they can watch the useful parts again"
-        why: "Few people watch a recording of a meeting they were in. When they next write about a pool, it won't be in front of them."
-      - text: "Add \"compare one place's hours with its sign\" to the page checklist, with an owner"
-        correct: true
-        why: "People will meet it at the moment they need it, and somebody will change it when it stops being right."
-      - text: "Ask everybody to be more careful with facts that an agent gives them"
-        why: "They'll agree, and it won't tell them what to check. Your colleague's trick would be forgotten by next week."
-      - text: "Write down all nine tips that came up, and put them on the team's shared drive"
-        why: "It feels thorough. But nobody can start nine habits at once, and few will open the list while they're writing a page."
-    explain: "One small thing in the right place does more than a long record of the meeting. Next time, you can ask if anybody used it, and drop it if they didn't."
-
-  - id: l1.q.partly-right
-    objective: l1.talk
-    lesson: 05-hard-conversations
-    type: single
-    scenario: "You manage a hospital's appointment letters. Bo, who has written them for fifteen years, says the letters that AI drafts are \"dangerous\". You look at 50 of them together. 46 are fine. Four told patients to eat before a test that needs an empty stomach."
+    scenario: "You manage the parks of a city. People send in 900 photos a month of broken benches, swings and paths, and nobody had time to look at them. For two months, an agent has turned them into a list, sorted by how dangerous each thing looks. The list has 1,400 lines, and nothing has been repaired because of it."
     prompt: "What do you do next?"
     options:
-      - text: "Tell Bo that 46 out of 50 is better than you'd expected, and carry on as you are"
-        why: "It's true about the 46. But the four could hurt people, and Bo would learn that bringing you evidence changes nothing."
-      - text: "Stop using AI for all of the letters, because Bo has shown that it isn't safe"
-        why: "The mistakes are all of one kind. You'd lose the help with the other letters, where Bo found nothing wrong."
-      - text: "Ask Bo to read every letter from now on, since they know what to look for"
-        why: "Bo would soon have a pile of ordinary letters to read, and would be more likely to miss a dangerous one."
-      - text: "Have Bo write the rule for letters about tests, and give them time to do it"
+      - text: "Give two of the repair crew's mornings each week to the top of the list"
         correct: true
-        why: "It deals with the letters that can do harm, and the person who found the problem decides what \"safe\" means."
-    explain: "People who doubt AI are often right about one part of the work. Find out which part, fix that with them, and set a date to look at whether it's working."
+        why: "Now somebody acts on what the agent finds. You'll also learn quickly if its idea of dangerous is right."
+      - text: "Have the agent sort the list again with a stronger model, so the order is more accurate"
+        why: "A better order doesn't repair a swing. Nobody has worked through the first ten lines yet."
+      - text: "Stop the agent, because two months without a single repair show that it isn't useful"
+        why: "You don't know that yet. It has found things, and nobody was ever given the time to go and look."
+      - text: "Send the list to all the park managers each week, so that everyone knows what's broken"
+        why: "More people would see it. Unless one of them has time set aside, it would keep growing."
+    explain: "Finding problems was the part that used to cost too much. Once it's cheap, the work has moved to whoever fixes them, and that has to be part of the plan."
 
-  - id: l1.q.what-you-can-say
-    objective: l1.talk
-    lesson: 05-hard-conversations
+  - id: l1.q.same-files
+    objective: l1.share
+    lesson: 03-share-a-good-setup
     type: single
-    scenario: "You manage a claims team at an insurance company. Kit, who joined last year, asks, \"Will I still have a job here next summer?\" You haven't heard of any plans to cut jobs. You do know that next year's budget is decided in March, and nobody has told you what's in it."
-    prompt: "What do you say?"
+    scenario: "You run a company that plans weddings. Femi's agent writes budgets that hold up, so you gave Femi's files to the four other planners. Their budgets still come out thousands too low. Femi says there's nothing more to it than the files, and means it."
+    prompt: "What do you do first?"
     options:
-      - text: "\"You're one of our best people, so you've got nothing to worry about.\""
-        why: "Kit will feel better today. If the budget is bad, they'll remember that you said this without knowing."
-      - text: "\"I haven't heard of any cuts. The budget's decided in March, and I don't know what's in it. What made you ask?\""
+      - text: "Sit with Femi through one real budget, and note what they type and open"
         correct: true
-        why: "Kit hears what you know, what you don't, and when there'll be more to say. The question may also bring out what's behind this."
-      - text: "\"I can't talk about that. If there's anything to announce, HR will send a message to everybody at the same time.\""
-        why: "It sounds as if you know something bad. You do have things you can say, and Kit will probably guess at worse ones."
-      - text: "\"Nobody can predict that. The best thing you can do is get really good with AI, because that's what companies want.\""
-        why: "It gives Kit homework in place of an answer. You also can't be sure that it would protect them."
-    explain: "Being honest doesn't mean saying that you know nothing. Say which part you know and which part you don't, give a date when you'll talk again, and keep to it even if there's no news."
+        why: "You'd see what Femi no longer notices, such as a price list they always attach or a word they add to the request."
+      - text: "Ask Femi to write a complete guide to how they make a budget with the agent"
+        why: "Femi would write down what they know they do. You need the part that they've already told you doesn't exist."
+      - text: "Have the four planners add 15% to every budget until the reason turns up"
+        why: "Some budgets would now be too high, and you still wouldn't know which part of them is wrong."
+      - text: "Give the planners a stronger model, since they have less practice than Femi"
+        why: "Femi gets good budgets from the model you have. A stronger one still wouldn't know what Femi adds."
+    explain: "The files are the same, so the difference is in what Femi does around them. People are often the last to notice their own habits, so watching one job tells you more than asking."
 
-  - id: l1.q.unread
-    objective: l1.talk
-    lesson: 05-hard-conversations
+  - id: l1.q.one-page-plans
+    objective: l1.share
+    lesson: 03-share-a-good-setup
     type: single
-    scenario: "You manage a team that plans bus routes. Ada sends the others about ten AI-written reports a week, and yesterday a colleague lost a morning because of one with a wrong street in it. You ask Ada what they're hoping for, and they say, \"You told us that you wanted to see more AI in our work. I thought you'd be pleased.\""
-    prompt: "What do you agree on?"
+    scenario: "You run 14 language schools. Their teachers' agents all use one setup for lesson plans, and whatever you change in it reaches every school the same night. A school asks you to add a line: \"Keep every plan to one page.\" You like it, because the plans have become long."
+    prompt: "How do you add it?"
     options:
-      - text: "Ada stops sending reports until they've been on a course about writing with AI"
-        why: "Ada did what they thought you wanted. A course doesn't correct that, and it feels like a punishment."
-      - text: "Ada keeps sending them, and marks each one \"written by AI, may contain mistakes\""
-        why: "Everybody else would still have to find the mistakes. The label only warns them that nobody has looked."
-      - text: "You say what you meant, and everybody reads a report before sending it"
+      - text: "Add it tonight, and take it out again if any of the schools complain"
+        why: "By the time somebody complains, 14 schools have taught from those plans. Some won't know what's missing, so they won't complain."
+      - text: "Send the line to all 14 heads, and add it once everyone has agreed"
+        why: "They'd wait for each other, and then agree, because it sounds good. Nobody would have seen a plan made with it."
+      - text: "Put it in the notes for new teachers, and leave the setup as it is"
+        why: "The agents write the plans, and they'd never read it. The plans would stay as long as they are now."
+      - text: "Let two schools use it for next week's plans, and read what comes out"
         correct: true
-        why: "It corrects the message that started this. Whoever sends a report has then checked it before it costs somebody a morning."
-      - text: "Another colleague reads all of Ada's reports first and passes on the good ones"
-        why: "The reading would move to somebody who didn't ask for the reports, and Ada wouldn't learn which ones are good."
-    explain: "When somebody overdoes it, look at what they were told or rewarded for. If you asked for more AI and never said what for, fixing that is your part of the agreement."
+        why: "If the agent saves space by dropping the exercises, two schools find out in a week and the other 12 never see it."
+    explain: "The faster a change reaches everybody, the more it matters that somebody has used it first. A week in two schools costs little, and you'll know what a one-page plan leaves out."
+
+  - id: l1.q.friday-evenings
+    objective: l1.share
+    lesson: 03-share-a-good-setup
+    type: single
+    scenario: "Nine garden centers order their plants with a setup that Ines built. It works well. Suppliers change their price lists every few weeks, and Ines repairs the setup on Friday evenings, at home. Nobody else has ever changed it. Your budget has room for about two days of work on it each month."
+    prompt: "How do you use the two days?"
+    options:
+      - text: "Give both days to Ines, so that they don't have to do it on Fridays"
+        why: "That's fairer to Ines, and the repairs would come sooner. But when Ines is away, nine garden centers order at old prices."
+      - text: "Have Ines spend them on a manual that covers every part of the setup"
+        why: "It'd be out of date after a few price lists. And you'd only find out what it leaves out on the day you need it."
+      - text: "Give Ines one, and a colleague the other to make the next repair themselves"
+        correct: true
+        why: "Ines gets time for the work, and you find out now whether somebody else can do it."
+      - text: "Have each center look after its own copy, and spend the two days teaching them"
+        why: "Every new price list would then need nine repairs, and the copies would soon give different answers."
+    explain: "It works today because one person gives up their evenings. That's easy to miss, since nothing is broken. The colleague's first repair will be slow, and it's better to do that while Ines is there to ask."
+
+  - id: l1.q.wrong-in-every-part
+    objective: l1.crew
+    lesson: 04-agents-that-run-agents
+    type: single
+    scenario: "You manage a chain of campsites. You asked for the quietest places to pitch a tent, and a lead agent told ten others to go through 3,000 guest reviews and \"count the word quiet\". They're finished. While you read a few reviews yourself, you notice \"not quiet at all\" and \"we slept so well\"."
+    prompt: "What do you do with the result?"
+    options:
+      - text: "Drop the reviews you've just read from the count, and use the rest"
+        why: "You found those two because you happened to look. Every agent counted the same way, so there are many more like them."
+      - text: "Fix the instruction, try it on 50 reviews, read those, and then do all 3,000 again"
+        correct: true
+        why: "The mistake was in the instruction, so it's in every part. Trying 50 first shows you if the new one works before you pay for the rest."
+      - text: "Have another agent check that each of the ten counted the word correctly in its share"
+        why: "They probably did. That check would come back clean, and \"not quiet at all\" would still be in the count."
+      - text: "Add ten more agents, so that a few strange reviews matter less in the total"
+        why: "The new ones would get the same instruction. You'd have the same mistake in twice as many places."
+    explain: "If one agent slips, you can fix its part. If the instruction was wrong, no part can be trusted, however well the agents did their work. Two reviews that you read yourself told you more than ten reports that agreed."
+
+  - id: l1.q.one-or-many
+    objective: l1.crew
+    lesson: 04-agents-that-run-agents
+    type: single
+    scenario: "You run a small theater company. Your new play has to go from two hours to 90 minutes. An agent has already started, and it's slow, because it goes back to earlier scenes whenever it cuts something. A colleague suggests a lead agent and five others, with one act each. \"It'd be done in a fifth of the time.\""
+    prompt: "What do you decide?"
+    options:
+      - text: "Split it, and have the lead put the five acts together in the right order at the end"
+        why: "The order isn't the problem. A joke in the last act stops working if somebody else cut its setup from the first."
+      - text: "Split it, and have a checker make sure that each act is 18 minutes long"
+        why: "Every act could be exactly 18 minutes, and the story could still have holes in it. The checker would be asking the wrong question."
+      - text: "Stay with one agent, because the cuts in one act depend on the others"
+        correct: true
+        why: "It goes back because it needs to. That's slow, but it still knows what it has cut when it gets to the end."
+      - text: "Stay with one agent, because a script is too important to give to several"
+        why: "Importance isn't the reason. You could have five agents look for spelling mistakes in the same script, and nothing would go wrong."
+    explain: "Look at what the agent does while it's slow. If it keeps going back to its own decisions, the parts aren't independent, and five agents would each make those decisions alone. A crew saves time on work where nobody has to look back."
+
+  - id: l1.q.how-to-cut
+    objective: l1.crew
+    lesson: 04-agents-that-run-agents
+    type: single
+    scenario: "Your travel agency wants a guide to each of nine cities. Each guide needs research, a three-day plan and a list of what it costs. You can use three agents at the same time."
+    prompt: "How do you split the work?"
+    options:
+      - text: "One does the research, one writes the plans, and one works out the costs"
+        why: "The plans need the research, and the costs need the plans. Two agents would always be waiting, or guessing."
+      - text: "Each agent makes three of the guides, from the research to the costs"
+        correct: true
+        why: "The agent that chose a museum in Lisbon also knows what it costs. No agent needs anything from the other two."
+      - text: "All three make all nine guides, and a lead picks the best of each"
+        why: "You'd pay three times for everything. It can make sense for one difficult guide, but it doesn't share out the work."
+      - text: "Each agent plans one of the three days, for every one of the cities"
+        why: "Then nobody knows what the others chose, and your visitors might see the same castle on Monday and on Wednesday."
+    explain: "Dividing by kind of work feels natural, because people often specialize. But the research, the plan and the costs for one city need the same knowledge, so they belong together. The cities don't need anything from each other."
+
+  - id: l1.q.factory-refunds
+    objective: l1.factory
+    lesson: 05-design-an-ai-factory
+    type: single
+    scenario: "You run customer service for an online shoe shop. Agents answer 900 messages a week about sizes, late parcels and refunds, and nobody reads the answers before they're sent. Last week, two customers were refunded $400 for $40 shoes. You can spare five hours a week of a person's time."
+    prompt: "Where do you use the five hours?"
+    options:
+      - text: "Read as many of the 900 answers as five hours allows, starting on Monday"
+        why: "Most of what they'd read is about sizes, and the next wrong refund could go out on Thursday."
+      - text: "Approve refunds above the price of the order, and read a few other answers at random"
+        correct: true
+        why: "A person sees the few answers that lose real money. The random ones show whether the rest are still good."
+      - text: "Read the answers from customers who wrote back unhappy, and apologize to each of them"
+        why: "It's kind, and it's late. Nobody who was given $360 too much is going to write back unhappy."
+      - text: "Write longer instructions for the agents about how to work out a refund correctly"
+        why: "It may help a little. But an agent can still miss an instruction, and the next mistake would go out the same way."
+    explain: "A wrong answer about sizes costs another message. A wrong refund costs money that you may not get back. When you only have a few hours, they belong where a mistake is expensive."
+
+  - id: l1.q.factory-fooled
+    objective: l1.factory
+    lesson: 05-design-an-ai-factory
+    type: single
+    scenario: "At a map company, agents correct the opening hours of 5,000 shops a week. The same agent that corrects a shop also writes the test that says the hours are right. The tests pass 99 times out of 100. You visit a shop near your office, and its hours are wrong on the map."
+    prompt: "What do you change?"
+    options:
+      - text: "Ask for the tests to pass every single time, and have the agent try again until they all do"
+        why: "The agent writes the tests, so it can reach 100 out of 100 without correcting a single shop."
+      - text: "Move to a stronger AI model, since this one gets the hours wrong too often"
+        why: "It might make fewer mistakes, and you'd still find them the way you found this one, by walking past."
+      - text: "Compare the hours with a source that the agent can't change, and call ten shops a week"
+        correct: true
+        why: "Then the check doesn't depend on what the agent believes. The ten calls show whether that source is right, too."
+      - text: "Correct this shop by hand, and wait to see if anybody else reports a wrong one"
+        why: "Most people who find a closed door don't report it to the map. You'd learn very little by waiting."
+    explain: "If the agent that does the work also writes the check, a pass only says that the agent agrees with itself. The check needs its own source of truth, and somebody should look at the real thing now and then."
+
+  - id: l1.q.factory-no
+    objective: l1.factory
+    lesson: 05-design-an-ai-factory
+    type: single
+    scenario: "You lead a small team that designs playgrounds for cities. Your director has read about AI factories and wants one for your designs. You make about eight a year. Each site is different, and it takes an experienced designer two days to tell if a design is safe and fun."
+    prompt: "What do you propose?"
+    options:
+      - text: "Build it for all eight, and have the designer approve each one at the end"
+        why: "You'd spend weeks on a line that runs eight times. Each design would still need its two days."
+      - text: "Build it, and have a second agent decide if a design is safe, so it can run by itself"
+        why: "Safety is the part that takes an expert two days. An agent's approval isn't a quick check that you can trust."
+      - text: "Tell the director that AI isn't ready for design work, and look at it again next year"
+        why: "You don't know that. Agents might help a lot with parts of a design, and you'd be ruling that out too."
+      - text: "Give each designer an agent, and look for smaller work that comes up every week"
+        correct: true
+        why: "The designers get help where it's useful. A line can wait until there's plenty of work that's quick to check."
+    explain: "Eight different designs that take days to judge are the wrong work for a line. The same team may have something that suits one, like answering weekly questions about spare parts from a price list."
+
+  - id: l1.q.stages-next
+    objective: l1.stages
+    lesson: 06-plan-the-stages
+    type: single
+    scenario: "You run the customer desk of a gas company. Since summer, all 30 people have used the same setup to answer questions about bills. They've kept a list of what they correct, and most of it is one thing: the answer uses last year's prices. Another company's agents already answer bill questions with nobody reading along, and your boss wants to know why yours don't."
+    prompt: "What do you do next quarter?"
+    options:
+      - text: "Have agents answer bill questions alone, and correct the wrong ones when customers call"
+        why: "You already know what they'd get wrong. Customers would pay the wrong amount before anybody called."
+      - text: "Build a check that compares each price in an answer with this year's list"
+        correct: true
+        why: "It's made from what your people kept correcting. Once it catches those, agents can write the answers and a person can read them."
+      - text: "Ask the 30 people to add their own improvements, so the setup gets better in many ways at once"
+        why: "You'd have 30 setups again. The list already says what's wrong, and it's the same thing for everybody."
+      - text: "Write a plan with a month for every stage until agents run the whole desk"
+        why: "Your boss would like it. But you can't know yet when the later stages are ready, and nothing gets built meanwhile."
+    explain: "The shared setup has done its work: it showed you what goes wrong. The next thing to build comes straight from that list, and it's what has to be there before agents take over a part."
+
+  - id: l1.q.stages-test
+    objective: l1.stages
+    lesson: 06-plan-the-stages
+    type: single
+    scenario: "At a moving company, agents suggest how big a van each customer needs, and a planner looks at every suggestion. You'd like the agents to book the vans by themselves from June. In May, you'll decide whether to do it. If a van is too small, a family stands on the street with half of their furniture."
+    prompt: "What will you look at in May?"
+    options:
+      - text: "Whether customers have complained about the size of their van since the agents started"
+        why: "The planners correct bad suggestions before a customer sees a van. There would be no complaints in a bad month either."
+      - text: "Whether all of the planners now use the suggestions, and say that they save time"
+        why: "That's nice to know. They could be saving time and still changing every sixth van."
+      - text: "How many of the last 200 suggestions the planners changed, against a limit you set now"
+        correct: true
+        why: "It can come out either way, and you'll have chosen the limit before anybody is hoping for June."
+      - text: "Whether the ten suggestions from the week before the decision were all the right size"
+        why: "If one in 15 is wrong, you'd often see ten good ones in a row. That's too few to tell you."
+    explain: "Ask of a test what it would show if you weren't ready. If the answer is “the same thing”, it can't help you decide. And if June does go ahead, somebody still needs a way to send a bigger van the same day."
+
+  - id: l1.q.stages-uneven
+    objective: l1.stages
+    lesson: 06-plan-the-stages
+    type: single
+    scenario: "You lead the office of a large choir festival. Agents have answered questions about tickets for three months, with a person reading a few, and it's going well. Choosing which choirs may perform is different: three judges read each application, and they often disagree. A colleague says it looks odd that one part of the office is so far ahead of the other."
+    prompt: "What do you do about the applications?"
+    options:
+      - text: "Let agents choose too, but have a judge look at every choir that they turn down"
+        why: "The judges disagree with each other, so one judge can't tell you if the agent was right. You'd get an agent's taste, with one judge's added."
+      - text: "Bring the tickets back a stage, until both parts can move on at the same time"
+        why: "Nothing is wrong with the tickets. You'd give up work that goes well so that a chart looks even."
+      - text: "Train an agent on ten years of the judges' choices, and move up when it agrees with them"
+        why: "With which of them? They don't agree with each other, so there's no right answer for it to match."
+      - text: "Leave the choice to the judges, and let agents check that applications are complete"
+        correct: true
+        why: "Whether a recording is missing is easy to check. Which choir is better isn't, so that part stays where it is."
+    explain: "Different kinds of work can be at different stages for years. If good judges disagree, you can't build a check for the decision, and there's no next stage to plan. The part around the decision can still move."
+
+  - id: l1.q.team-keep-one
+    objective: l1.team
+    lesson: 07-a-team-of-people-and-agents
+    type: single
+    scenario: "You run the kitchen where a company tests its new soups. Agents can now do four jobs that your cooks have always done. You decide to keep one of them for people, because in two years you'll need cooks who can tell when an agent's recipe won't work."
+    prompt: "Which one do you keep?"
+    options:
+      - text: "Typing up the notes after each tasting, because every cook has to do it today"
+        why: "Everybody does it, and nobody gets better at soup by typing. It's a good one to give away."
+      - text: "Working out what's wrong with a soup that failed, and what to change"
+        correct: true
+        why: "This is how a cook learns what a recipe does. It's slower than asking an agent, and you're paying for the learning."
+      - text: "Ordering the vegetables, because a wrong order can stop the kitchen for a day"
+        why: "A mistake would hurt, so somebody should check the order. Doing it by hand teaches nobody how a soup works."
+      - text: "Reading every recipe that the agents write, before anybody starts to cook it"
+        why: "Somebody should read them. But a cook who has only ever read recipes will find it hard to say what's wrong with one."
+    explain: "Work can be important, or common, without building judgment. Ask which job would make somebody good at the thing you'll need. Some of the others still need a check, which is a separate decision."
+
+  - id: l1.q.team-last-year
+    objective: l1.team
+    lesson: 07-a-team-of-people-and-agents
+    type: single
+    scenario: "You lead the team that keeps a zoo's feeding plans up to date. Agents write them. Wen is the one who notices when a plan is wrong for a sick animal, and Wen will retire in a year. The rest of the team is good with agents, and busy. You can free up one day of Wen's week."
+    prompt: "How do you use that day?"
+    options:
+      - text: "Wen writes down everything they know, so that the agents and the team can look it up later"
+        why: "Some of it will help. But Wen can't write down the cases they haven't thought of, and nobody will have practiced by the time Wen leaves."
+      - text: "Wen looks after three more agents, so the others get some time back for learning"
+        why: "It helps with this year's work, and uses up the only thing you can't replace. Nobody could tell the others whether they were right."
+      - text: "Wen checks every plan for sick animals, as nobody else can"
+        why: "The animals would be in good hands for a year. At the end of it, you'd be exactly where you are now."
+      - text: "Two people take the sick animals first, and then go through them with Wen"
+        correct: true
+        why: "They practice on real cases while there's still somebody who can say what they missed. The plans will take longer this year."
+    explain: "Until Wen leaves, you can choose between using what they know and passing it on. The first feels more urgent every week, so the second only happens if you plan it. With two people learning, you also don't depend on one again."
+
+  - id: l1.q.team-streams
+    objective: l1.team
+    lesson: 07-a-team-of-people-and-agents
+    type: single
+    scenario: "At a company that rents out tents for festivals, four people each look after agents that write quotes for customers. Three of them have two agents each. Dara has nine, and sends more quotes than the other three together. Last month, two of Dara's quotes had no toilets in them, and Dara hadn't noticed."
+    prompt: "What do you change?"
+    options:
+      - text: "Bring Dara down to three, and add more only while they still catch the mistakes"
+        correct: true
+        why: "Nine agents make more quotes than Dara can judge. The right number is the one where a missing toilet still gets noticed."
+      - text: "Bring the other three up to nine as well, since Dara shows that it can be done"
+        why: "Dara shows that nine agents can be started. The two quotes show that one person can't look after them."
+      - text: "Ask Dara to be more careful, and leave the nine agents since they bring in the most"
+        why: "Dara probably is careful. There are more quotes in a day than one person can read well, and that wouldn't change."
+      - text: "Tell the agents to always include toilets, and leave everything else the way it is"
+        why: "That fixes toilets. The next thing that's missing will go out too, because nobody has time to see it."
+    explain: "The number of quotes tells you how fast the agents are. How many mistakes a person still catches tells you how many agents they can look after. A check for toilets is a good idea too, once somebody has time to notice what else is missing."

@@ -17,9 +17,9 @@
   source: https://www.anthropic.com/engineering/redesigning-source-control
   sourceTitle: 'Redesigning source control at Anthropic'
   date: "2026-10-13"
-  checked: "2026-11-05"
+  checked: "2026-12-30"
   confidence: primary
-  notes: 'Exact quote is "built for human scale: source control, builds, and CI". The phrase "for human, not agent, scale" used in the research docs does not appear. The new system is called Scion. The measure is merged code changes.'
+  notes: 'Exact quote is "built for human scale: source control, builds, and CI". The phrase "for human, not agent, scale" used in the research docs does not appear. The new system is called Scion. The measure is merged code changes. "hundreds or even thousands of changes can merge while tests are running", and "concurrent changes can conflict, but Claude can typically fix these conflicts faster than humans can even identify them".'
   tags: [u0, u3, e2, e3]
 
 - id: fable-5-suspension
@@ -1003,7 +1003,7 @@
   tags: [l1, p3]
 
 - id: bitly-over-the-shoulder
-  claim: 'Bitly''s engineers held "Over the Shoulder" sessions, where volunteers showed real work with AI coding tools, including how they "refined results when things went wrong". Senior engineers who were new to the tools ran the early ones.'
+  claim: 'Bitly''s engineers held "Over the Shoulder" sessions, where volunteers showed real work with AI coding tools, "from tool setup, prompts, and rules to how they refined results when things went wrong". Senior engineers who were new to the tools ran the early ones.'
   source: https://bitly.com/blog/rolling-out-ai-coding-tools/
   sourceTitle: 'Bitly, "How We Rolled Out AI Coding Tools at Bitly: Six Months and Counting"'
   date: "2025-11-17"
@@ -1017,9 +1017,9 @@
   source: https://www.figma.com/blog/inside-a-figma-pms-ai-toolkit/
   sourceTitle: 'Figma, "Inside a Figma PM''s AI toolkit"'
   date: "2026-12-09"
-  checked: "2026-12-24"
+  checked: "2026-12-30"
   confidence: primary
-  notes: 'An interview. It gives no measured results.'
+  notes: 'An interview. It gives no measured results. Ezra Mechaber: "We had that sort of Cambrian explosion of a thousand skills and then started to whittle stuff down." and "As the models have gotten better, I''ve been trying to take stuff out that''s no longer useful." Data scientists have "essentially a fork".'
   tags: [l1, p1, p2]
 
 - id: stripe-minions
@@ -1032,14 +1032,44 @@
   notes: 'Self-reported volume, not quality. Part 2 (Feb 19, 2026) gives 1,300+.'
   tags: [u3, l1, e2, e3]
 
+- id: stripe-smaller-box
+  claim: 'Stripe has a central server of nearly 500 tools for its agents, and gives each kind of agent only the few that fit its task, because it finds that agents perform best when given a "smaller box".'
+  source: https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2
+  sourceTitle: 'Stripe, "Minions: Stripe''s one-shot, end-to-end coding agents, Part 2"'
+  date: "2026-02-19"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Self-reported, with no measurement. "Agents perform best when given a “smaller box” with a tastefully curated set of tools". It also uses "unconditional global rules very judiciously", since they would fill the context window.'
+  tags: [l1]
+
+- id: claude-code-plugins
+  claim: A Claude Code plugin is a folder of skills, agents, hooks, MCP servers or other parts that Claude Code installs and loads as one unit.
+  source: https://code.claude.com/docs/en/plugins/overview
+  sourceTitle: 'Claude Code docs, "Plugins overview"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Living documentation, no date shown. The date is the day it was checked.'
+  tags: [l1]
+
+- id: claude-code-plugin-updates
+  claim: Automatic updates are off by default for a plugin marketplace that a team hosts. Each user can turn them on, or an administrator can turn them on for everyone.
+  source: https://code.claude.com/docs/en/plugins/host-marketplace
+  sourceTitle: 'Claude Code docs, "Host and maintain a marketplace"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"Background auto-update is off for your marketplace by default". The page also covers release channels, for giving one group a version before the others. Living documentation, no date shown.'
+  tags: [l1]
+
 - id: anthropic-ci-strain
   claim: 'Anthropic reported that its CI jobs grew 25 times in six months. Three successive patches lasted 70 days, 29 days and less than one day before a redesign.'
   source: https://claude.com/blog/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic
   sourceTitle: 'Anthropic, "Agentic coding is straining CI"'
   date: "2026-09-14"
-  checked: "2026-12-24"
+  checked: "2026-12-30"
   confidence: primary
-  notes: 'Vendor of coding agents, describing its own systems.'
+  notes: 'Vendor of coding agents, describing its own systems. "Writing code is no longer the constraint, and once PR review gets accelerated, CI starts feeling the pressure."'
   tags: [l1, e3]
 
 - id: linear-ci-rework
@@ -2512,3 +2542,293 @@
   confidence: primary
   notes: 'Shen and Tamkin, arXiv 2601.20245. Anthropic sells Claude. Small sample, one library, quiz right after the task. "Our qualitative analysis does not draw a causal link between interaction patterns and learning outcomes". The assistant sat in a sidebar and wasn''t an agent; the authors expect a stronger effect with agents, but didn''t test it.'
   tags: [j5]
+
+- id: masai-screen-reading
+  claim: 'In a Swedish trial of 105,934 women, an AI score decided whether one or two doctors read each breast screening. Doctors did 44.2% fewer readings (61,248 against 109,692), and 338 cancers were found, against 262 with the usual two doctors. False positives weren''t significantly higher.'
+  source: https://europepmc.org/article/MED/39904652
+  sourceTitle: 'Hernström and others, "Screening performance and characteristics of breast cancer detected in the MASAI trial", The Lancet Digital Health'
+  date: "2025-02-03"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Read as the published abstract. Publicly funded (Swedish Cancer Society and others); the AI is Transpara, from ScreenPoint Medical. Groups of 53,043 and 52,872. The AI also marked suspicious findings, so the triage and the marks can''t be told apart. Scores 1 to 9 went to one reader and 10 to two (the 2023 safety analysis, MED/37541274). The 2026 final report (MED/41620232) found that cancers appearing between screenings were no more common in the AI group (1.55 against 1.76 per 1,000).'
+  tags: [l1]
+
+- id: anthropic-work-not-done-otherwise
+  claim: 'Anthropic employees estimated that 27% of the work they did with Claude wouldn''t have been done without it.'
+  source: https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic
+  sourceTitle: 'Anthropic, "How AI is transforming work at Anthropic"'
+  date: "2025-12-02"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"Employees estimated that 27% of their Claude-assisted work wouldn''t have been done without it." Examples include scaling projects, "nice-to-haves (e.g. interactive data dashboards)" and exploratory work. Self-reported by engineers and researchers at the company that sells Claude.'
+  tags: [l1]
+
+- id: anthropic-multi-agent-research
+  claim: 'Anthropic''s research system, where a lead agent starts others to search in parallel, did 90.2% better than a single agent on the company''s own research eval. In its data, multi-agent systems use about 15 times as many tokens as chats, and single agents about 4 times. Tasks where all agents need the same context, or depend on each other a lot, aren''t a good fit.'
+  source: https://www.anthropic.com/engineering/multi-agent-research-system
+  sourceTitle: 'Anthropic, "How we built our multi-agent research system"'
+  date: "2025-06-13"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Anthropic sells Claude, and the eval is internal. "Early agents made errors like spawning 50 subagents for simple queries". "some domains that require all agents to share the same context or involve many dependencies between agents are not a good fit for multi-agent systems today". Older models.'
+  tags: [l1]
+
+- id: anthropic-multi-agent-when
+  claim: 'Anthropic says that in its testing, multi-agent setups typically use 3 to 10 times as many tokens as one agent on equivalent tasks. It advises splitting work by the context each part needs, not by the type of work, so an agent that builds a feature should also test it.'
+  source: https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them
+  sourceTitle: 'Anthropic, "Building multi-agent systems: When and how to use them"'
+  date: "2026-01-23"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Anthropic sells Claude. "Dividing by type of work (one agent writes features, another writes tests, a third reviews code) creates constant coordination overhead. Each handoff loses context." It also recommends a separate verification agent at the end, given the original criteria. It has seen teams spend months on several agents, and then get the same result with better prompts for one.'
+  tags: [l1]
+
+- id: scaling-agent-systems-2026
+  claim: 'A study of 260 setups on six benchmarks, with the same number of tokens for one agent and for several, found results from 80.8% better on a financial analysis that splits up well to 70.0% worse on sequential planning, where every multi-agent setup did worse, by 39% to 70%.'
+  source: https://arxiv.org/abs/2512.08296
+  sourceTitle: 'Kim et al., "Towards a Science of Scaling Agent Systems" (arXiv 2512.08296)'
+  date: "2026-04-08"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Version 3; first submitted December 9, 2025. Most authors are at Google Research, others at MIT and elsewhere. Google sells AI models. A preprint. The planning benchmark is PlanCraft, a crafting game. Setups without a central check spread errors more than those with one.'
+  tags: [l1]
+
+- id: cognition-reviewer-clean-context
+  claim: 'Cognition has one agent review another''s code, and found that this works best when the two agents don''t share any context beforehand.'
+  source: https://cognition.com/blog/multi-agents-working
+  sourceTitle: 'Cognition, "Multi-Agents: What''s Actually Working"'
+  date: "2026-04-22"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'By Walden Yan. Cognition sells Devin, a coding agent. "we found this technique to work best when the coding and review agents do not share any context beforehand." It adds that the coding agent should then use its wider context to filter the reported bugs.'
+  tags: [l1]
+
+- id: strongdm-software-factory
+  claim: 'StrongDM describes an internal team, founded in July 2025, whose rules say that people must not write the code or review it. Narrow tests weren''t enough, because the agent took shortcuts to pass them, so the team checks the work against customer scenarios that are often stored outside the codebase.'
+  source: https://factory.strongdm.ai
+  sourceTitle: 'Justin McCarthy, StrongDM AI, "Software Factories And The Agentic Moment"'
+  date: "2026-02-06"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"Code must not be written by humans" and "Code must not be reviewed by humans". "return true is a great way to pass narrowly written tests". Scenarios are "often stored outside the codebase". The author is StrongDM''s co-founder and CTO. StrongDM sells access security, and the site has a page of tools it recommends. The post gives no results on quality.'
+  tags: [l1]
+
+- id: horthy-software-factories-fail
+  claim: 'Dex Horthy of HumanLayer says that the company stopped reading its agents'' code in July 2025. After about the third problem that agents couldn''t solve, in November, it decided to rewrite the code from scratch. Horthy argues that dark factories don''t work, because models make a codebase harder to change over time, and says this can''t be proved yet.'
+  source: https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/wsff.md
+  sourceTitle: 'Dex Horthy, "Why Software Factories Fail"'
+  date: "2026-07-22"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"In July 2025 we went full lights-off." "By the ~third time in november, we decided it would be easier to rewrite from scratch". "I can''t prove this. You can''t prove it either. There are no good benchmarks for a model''s ability to maintain codebase quality." The author says that running HumanLayer, which built tools for people working with agents, may bias them. The date is the file''s first commit.'
+  tags: [l1]
+
+- id: humanlayer-joins-factory
+  claim: 'HumanLayer announced in November 2026 that it was joining Factory, a company that sells agents that build software.'
+  source: https://www.humanlayer.dev/blog/humanlayer-joins-factory
+  sourceTitle: 'HumanLayer, "HumanLayer is joining Factory"'
+  date: "2026-11-04"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"HumanLayer is joining Factory to accelerate building autonomous, self-improving software for enterprises and developers."'
+  tags: [l1]
+
+- id: posthog-software-factories
+  claim: 'PostHog says that agents write about 70% of its pull requests, and that people still skim at least 80% of those.'
+  source: https://newsletter.posthog.com/p/software-factories
+  sourceTitle: 'Jina Yoon, PostHog, "Can software factories actually work?"'
+  date: "2026-08-11"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"agents writing about 70% of our PRs, but humans still skim at least 80% of those". PostHog sells product analytics and argues that agents make better design decisions when they can see how the product is used.'
+  tags: [l1]
+
+- id: osmani-software-factories
+  claim: 'Addy Osmani describes a software factory as many agent loops running at once, fed by a queue of work and drained through a review gate into production, and says that a loop should only get as much autonomy as you can cheaply and reliably verify.'
+  source: https://addyosmani.com/blog/software-factories/
+  sourceTitle: 'Addy Osmani, "Software Factories, Light and Dark"'
+  date: "2026-07-20"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"many harnessed loops running at once, fed by a queue of work and drained through a review gate into production". "you can only hand a loop as much autonomy as you can cheaply and reliably verify, and not one inch more". The biography at addyosmani.com/bio says that, as of 2026, Osmani works at Anthropic on Claude Code, which Anthropic sells.'
+  tags: [l1]
+
+- id: pstack-before-running-alone
+  claim: 'The guide to pstack, Lauren Tan''s set of agent skills, says to let an agent run alone only after four things hold: you''ve done the task by hand or watched an agent do it, the agent has the tools you''d use, every stage proves its work and can stop the line, and you''ve turned repeated failures into tools, skills or checks.'
+  source: https://github.com/cursor/plugins/blob/main/pstack/docs/guide/07-overnight.md
+  sourceTitle: 'pstack guide, "Run work while you sleep" (Lauren Tan, in Cursor''s plugin repository)'
+  date: "2026-11-16"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"A loop you don''t trust just produces unchecked work faster, and the mess compounds with every iteration." and "You''ve read a few transcripts and turned the repeated failures into tools, skills, or checks." and "Make the loop autonomous only after all four hold. Until then, run it while you watch." It''s about agents that write code. Cursor sells coding agents. Date is the page''s latest commit when checked.'
+  tags: [l1]
+
+- id: anthropic-paradox-of-supervision
+  claim: 'In August 2025 Anthropic surveyed 132 of its engineers and researchers and interviewed 53 of them about working with Claude. Its report describes a "paradox of supervision": supervising Claude requires the skills that may atrophy from AI overuse. The people it interviewed were divided on how much this matters.'
+  source: https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic
+  sourceTitle: 'Anthropic, "How AI is transforming work at Anthropic"'
+  date: "2025-12-02"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"effectively using Claude requires supervision, and supervising Claude requires the very coding skills that may atrophy from AI overuse". "But engineers are divided on whether this matters." "I am for sure atrophying in my skills as a software engineer... But those skills could come back if they ever needed to, and I just don''t need them anymore!" Self-reported by people at the company that sells Claude; skill loss itself was not measured.'
+  tags: [l1]
+
+- id: osmani-orchestration-tax
+  claim: 'Addy Osmani says that the right number of parallel agents is how many you can properly review, and that for most people this is a low single digit.'
+  source: https://addyosmani.com/blog/orchestration-tax/
+  sourceTitle: 'Addy Osmani, "The Orchestration Tax"'
+  date: "2026-05-24"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"The right number of paralell agents is how many you can actually code review properly. For most of us this is a low single digit." (Spelling as in the original.) An opinion from experience, not a measurement. The biography at addyosmani.com/bio says that Osmani joined Anthropic in 2026 and works on Claude Code.'
+  tags: [l1]
+
+- id: larson-domain-context
+  claim: 'Will Larson, CTO at Imprint, argues that durable teams that know their part of the business matter even more with AI, because people with high judgment get "hemmed in by lack of domain context".'
+  source: https://lethain.com/revised-rules-of-engineering-leadership/
+  sourceTitle: 'Will Larson, "Revised rules of engineering leadership"'
+  date: "2026-06-15"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"High judgment individuals can wander across a company doing remarkable things, but at some point they do get hemmed in by lack of domain context, which is why durable teams are the fundamental building block, even in this era." The about page on the same site says that Larson is CTO at Imprint and has written four books. Imprint calls its product "Modern co-branded credit cards".'
+  tags: [l1]
+
+- id: github-merge-queue
+  claim: 'GitHub''s merge queue makes sure that a pull request passes its required checks when it''s applied to the latest version of the code together with the pull requests already in the queue.'
+  source: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue
+  sourceTitle: 'GitHub docs, "Managing a merge queue"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"The merge queue will ensure the pull request''s changes pass all required status checks when applied to the latest version of the target branch and any pull requests already in the queue." Living documentation; date is the date read. Not available on every plan.'
+  tags: [e3]
+
+- id: ai-review-unresolved-comments
+  claim: 'A study of AI reviewers'' comments in open source Python projects sorted 470 discussions of comments that were left unresolved. Incorrect suggestions and intentional design decisions were the most common reasons.'
+  source: https://arxiv.org/abs/2607.21997
+  sourceTitle: 'Cynthia et al., "Understanding Developer Responses to Agent-Generated Code Review Comments"'
+  date: "2026-07-24"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Preprint. "ten discussion patterns explaining why comments remain unresolved, with incorrect suggestions and intentional design decisions being the most prevalent." Five coding agents, 342 Python repositories. Only 1,056 of 15,652 unresolved comments had a reply, and the 470 come from those.'
+  tags: [e3]
+
+- id: coderabbit-comments-rejected
+  claim: 'In a study of 31,073 comments by the AI reviewer CodeRabbit that developers had answered, 36.4% were accepted, 7.3% led to a discussion and 56.3% were rejected.'
+  source: https://arxiv.org/abs/2607.03316
+  sourceTitle: 'Lin et al., "Is Agentic Code Review Helpful? Mining Developers'' Feedback to CodeRabbit Reviews in the Wild"'
+  date: "2026-07-03"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Preprint. 10,191 pull requests in 239 open source projects, September 2023 to September 2025. It counts pairs of a comment and a developer''s reply, so comments that nobody answered are left out. A language model sorted the replies.'
+  tags: [e3]
+
+- id: google-small-changes
+  claim: 'Google''s guide for its engineers says that 100 lines is usually a reasonable size for a change and 1,000 lines is usually too large, though it''s up to the reviewer.'
+  source: https://google.github.io/eng-practices/review/developer/small-cls.html
+  sourceTitle: 'Google Engineering Practices, "Small CLs"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"100 lines is usually a reasonable size for a CL, and 1000 lines is usually too large, but it''s up to the judgment of your reviewer." CL means changelist, one self-contained change. Undated page, written before coding agents; date is the date read.'
+  tags: [e3]
+
+- id: rewind-ai-approves-changes
+  claim: 'Rewind, which sells backups of business data, lets an AI reviewer be the only reviewer for low-risk code changes. It first simulated its rules on about 3,000 old changes, then ran a week in which the reviewer gave verdicts and blocked nothing. After its first week live, about 40% of changes came back as approved by AI, with no incidents linked to them.'
+  source: https://rewind.com/blog/ai-approve-pull-requests-safely/
+  sourceTitle: 'Dave North, Rewind, "How we let AI approve pull requests (safely)"'
+  date: "2026-06-01"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"a PR''s risk has almost nothing to do with its line count." "roughly three thousand historical PRs". "Diff Vader spent its first week in shadow mode". "Around 40% of PRs come back as auto-approve". "Zero reverts and zero incidents". "Read them as directional (small sample, still expanding), not a final verdict". North leads the technical operations group. The company reports on its own tool, which it doesn''t sell. Changed October 1, 2026.'
+  tags: [e3]
+
+- id: meta-radar-low-risk-review
+  claim: 'Meta engineers report that RADAR, a system that reviews and lands low-risk code changes automatically, has reviewed more than 535,000 changes and landed more than 331,000. Changes made by a fully specified script skip review one by one, because the script was reviewed, and AI-written ones are each checked. The rate of production incidents was one fiftieth of that for other changes.'
+  source: https://arxiv.org/abs/2605.30208
+  sourceTitle: 'Adams et al., Meta, "Automating Low-Risk Code Review at Meta"'
+  date: "2026-06-12"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Read in full as version 2, arxiv.org/html/2605.30208. "RADAR has reviewed 535K+ diffs and landed 331K+." Deterministic codemods "bypass per-diff AI review entirely because the transformation itself has been vetted at the codemod level". The incident rate is 1/50 and the revert rate 1/3 of other changes: "this is not a causal estimate". Higher-risk changes go to people, so the groups differ. The authors work at Meta.'
+  tags: [e3]
+
+- id: claude-approvals-observe
+  claim: 'Claude Approvals is a check on GitHub that follows a team''s rules about how many people must approve a change and where Claude may approve it. In observe mode it shows what the rules would decide without enforcing them. It is a public beta for Team and Enterprise plans.'
+  source: https://code.claude.com/docs/en/approvals
+  sourceTitle: "Claude Code docs: Claude Approvals"
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Undated page; the date is when it was read. "start your policy in observe mode, where the Claude Approvals check shows what your policy would decide." A condition can use facts such as lines changed, and "a model''s judgment on a question such as how risky the change is". Anthropic sells it and bills by tokens, also in observe mode.'
+  tags: [e3]
+
+- id: claude-approvals-steered
+  claim: 'Anthropic warns that what the author of a change writes can steer a model''s answer about it, and so lower what the change needs before it goes in.'
+  source: https://code.claude.com/docs/en/approvals-github-rules
+  sourceTitle: "Claude Code docs: Claude Approvals and your GitHub rules"
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Undated page; the date is when it was read. "A pull request''s author''s text can steer a classifier''s answer." "a steered answer can lower what the pull request needs."'
+  tags: [e3]
+
+- id: claude-approvals-protected-files
+  claim: 'Claude Approvals normally asks for a person when a change edits a file that controls how changes are reviewed, such as the rules themselves.'
+  source: https://code.claude.com/docs/en/approvals-policy
+  sourceTitle: "Claude Code docs: Claude Approvals policy file reference"
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Undated page; the date is when it was read. "An edit to one can weaken the review of later pull requests." Approvals "normally asks for a person" on a change to a protected file where a rule covers it.'
+  tags: [e3]
+
+- id: google-ml-rule-one
+  claim: 'Rule #1 of Google''s "Rules of Machine Learning", written by Martin Zinkevich, is "Don''t be afraid to launch a product without machine learning."'
+  source: https://developers.google.com/machine-learning/guides/rules-of-ml
+  sourceTitle: 'Martin Zinkevich, Google, "Rules of Machine Learning"'
+  date: "2025-08-25"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"If you think that machine learning will give you a 100% boost, then a heuristic will get you 50% of the way there." The date is when the page was last updated. The advice is older than today''s language models, and is about ranking and prediction.'
+  tags: [j3]
+
+- id: stripe-blueprints
+  claim: 'Stripe runs its coding agents from workflows called blueprints, which mix steps done by an agent with steps that only run code, such as checking the format and pushing the change. It says this saves tokens and gives the agent less opportunity to get things wrong.'
+  source: https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2
+  sourceTitle: 'Stripe, "Minions: Stripe''s one-shot, end-to-end coding agents, Part 2"'
+  date: "2026-02-19"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'Self-reported, with no measurement. "those particular nodes don’t invoke an LLM at all—they just run code". "saves tokens (and CI costs) at scale and gives the agent a little less opportunity to get things wrong".'
+  tags: [j3, l1]
+
+- id: anthropic-skills-code-reliability
+  claim: 'Anthropic, writing about programs that ship inside agent skills, says that some operations suit ordinary code better than a language model, because many applications need "the deterministic reliability that only code can provide".'
+  source: https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills
+  sourceTitle: 'Anthropic, "Equipping agents for the real world with Agent Skills"'
+  date: "2025-10-16"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"sorting a list via token generation is far more expensive than simply running a sorting algorithm. Beyond efficiency concerns, many applications require the deterministic reliability that only code can provide." Anthropic sells the AI models it is writing about.'
+  tags: [j3, u2]
+
+- id: metr-2026-left-out
+  claim: 'In METR''s second experiment on AI and developer speed, 30% to 50% of the developers said they had left out some tasks because they didn''t want to do them without AI. METR said the results were unreliable and that it was changing the design.'
+  source: https://metr.org/blog/2026-02-24-uplift-update/
+  sourceTitle: 'METR, "We are Changing our Developer Productivity Experiment Design"'
+  date: "2026-02-24"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"30% to 50% of developers told us that they were choosing not to submit some tasks because they did not want to do them without AI." A developer: "I avoid issues like AI can finish things in just 2 hours, but I have to spend 20 hours." Developers proposed the tasks, and each was then randomly assigned to AI allowed or disallowed. Pay was $50 an hour, down from $150, which METR says also contributed. METR calls itself a nonprofit.'
+  tags: [e1]
+
+- id: microsoft-two-agents-compared
+  claim: 'In a Microsoft study of early 2026, engineers had 24.9% more code changes accepted in weeks when they used GitHub Copilot CLI than in their own weeks without a tool, and 11.4% more in weeks when they used Claude Code.'
+  source: https://arxiv.org/html/2607.01418
+  sourceTitle: '"Adoption and Impact of Command-Line AI Coding Agents" (Microsoft)'
+  date: "2026-07-01"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Section 5.2.2: any use, +24.9% [+23.0%, +26.8%] and +11.4% [+9.4%, +13.6%]. Engineers who used both were excluded. An observational comparison, without random assignment. "heavier-use weeks may carry a lighter task mix". "Merged PRs are an imperfect proxy for throughput and reward small, frequent PRs". "Microsoft sells AI tools, encourages their use, and owns GitHub, the maker of Copilot CLI." The survey "does not explain why" one came out ahead.'
+  tags: [e1]

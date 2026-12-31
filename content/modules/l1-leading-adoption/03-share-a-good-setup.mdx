@@ -1,0 +1,124 @@
+import { HabitToy } from "@/components/toys/habit-toy";
+import { StrandsToy } from "@/components/toys/strands-toy";
+
+<Step>
+
+## Find out what makes it work
+
+In this lesson you'll take a setup that makes one person very good with <Term id="agent">agents</Term>, and plan how six teams can use it for months without it falling apart.
+
+You lead the six teams that talk to customers at Larkspur, a made-up company that sells a scheduling app to clinics. Before anybody calls a clinic, they need to know how it's doing: which problems it has reported, how much it uses the app, and whether it's happy. Finding that out takes most people an hour, so many of them skip it and call anyway.
+
+Theo, a product manager, gets it in five minutes. Over the past year they've built a setup for their agent, and it writes a one-page brief on any clinic. It has a file of rules, a <Term id="skill">skill</Term> with the steps, connections to the support tickets and the usage data, and a script that checks each number against its source.
+
+You'd like everybody to have this. Last week you gave a copy of the files to Jordan, who works in Sales. Today Theo and Jordan both asked for a brief on the same clinic, and Jordan's was so far off that they nearly tried to sell more seats to a clinic that's about to leave. So you sat next to Theo and watched them do the job once.
+
+<HabitToy />
+
+</Step>
+
+<Step>
+
+## Watch one real job
+
+If you'd asked Theo for a list of what they do, they'd probably have left out the words they type at the end. They've done it so often that they don't notice it. That's why it helps to watch somebody do one real job, from the first request to the moment they use the result. At Bitly, which makes short web links, engineers who already used agents [shared their screens](https://bitly.com/blog/rolling-out-ai-coding-tools/) and showed colleagues everything "from tool setup, prompts, and rules to how they refined results when things went wrong". Bitly calls this one of its most effective tactics, though it didn't measure these sessions separately.
+
+As you watch, sort what you see into three groups:
+
+- **Write it into the setup** if the result is wrong without it, like the words about the last renewal and the list of test logins.
+- **Tell people to do it** if a person has to judge it. Jordan has to read the newest tickets, because the agent's brief didn't show how the clinic felt.
+- **Leave it with that person** if it's only how they like to work. Theo doesn't need explanations of the numbers, but Jordan does. The line about the world-class analyst can stay with Theo too, because it changed nothing.
+
+Now Jordan gets a good brief. But there are 40 more people in six teams, and the setup will have to change as Larkspur does.
+
+</Step>
+
+<Step>
+
+## Keep six teams on one setup
+
+<StrandsToy />
+
+</Step>
+
+<Step>
+
+## Make the good way the easy way
+
+If you sent out copies, it probably looked like the best choice for a month or two. Everybody had the setup on the first day and it cost nothing. But then each team changed its own copy, and when the tickets moved, the same repair had to be made six times. The shared folder had the opposite problem. There was only one version, but people had to remember to go and look for it.
+
+It lasted when the setup came to people by itself, so that using today's version took less effort than using an old one. If you use Claude Code, a skill, a connection and a check can be [packed together as a plugin](https://code.claude.com/docs/en/plugins/overview) that people install once. New versions [don't arrive by themselves at first](https://code.claude.com/docs/en/plugins/host-marketplace#turn-on-auto-update): each person has to turn on updates, or an administrator can do it for everybody. Ask for that on the first day.
+
+A setup that updates itself also delivers mistakes to everybody at once. So let one team use each change for a week, on real work, before the others get it. This is different from asking people to approve it. In the toy, six teams could read "leave out closed tickets" and agree with it, because it sounds sensible. Product only had to use it on one unhappy clinic to see what was wrong.
+
+And somebody has to look after it, with time set aside for that. A second person should know it well enough to change it, because the first one will go on vacation, get busy, or leave. The best way to find out if they do is to let them make the next change by themselves.
+
+<Check
+  id="l1-3.check-shops"
+  objective="l1.share"
+  question="You run 12 bike shops. The manager of one has a setup that turns a mechanic's notes into a clear repair estimate, and customers there say yes more often. Three months ago you put it on the shared drive and wrote to all the shops. Two of them use it, and they like it. The others still type estimates into the till, as they always have. What do you do first?"
+  options={[
+    "Write to all the shops again, and include the results from the two that use it",
+    "Have it fill in the estimate in the till, where the shops already write them",
+    "Ask each manager to report how many estimates they made with it every month",
+    "Give each shop its own copy, so that it can be adjusted to how that shop works",
+  ]}
+  answer={1}
+  why={{
+    0: "Some would try it that week. After that, using it would still mean leaving the till to find a folder on a busy day.",
+    2: "You'd get numbers, and people might run it to have something to report. It would still be the slower way to write an estimate.",
+    3: "They haven't said that it doesn't suit them. And from then on you'd have 12 setups to repair when prices change.",
+  }}
+  explain="The two shops that made the effort like it, so the setup is probably fine and the trouble is getting to it. If the estimate is already there when somebody opens the till, using it is less work than typing. Try it with one shop first."
+/>
+
+</Step>
+
+<Step>
+
+## Decide what goes in, and what comes out
+
+Six teams will keep asking for more. If you say yes to everybody, the setup gets so long that agents start to miss parts of it. If you say no to everybody, as you could in the toy, it's cheap to run, but teams with a real need make a copy and leave. Both can be reasonable for a while. Most of the time you'll want something in between, and one question helps: **who else needs this?**
+
+If most teams do, it goes in the shared setup. If only one does, it goes in that team's own file, next to the shared one. If nobody can say what goes wrong without it, leave it out.
+
+Two companies describe something similar. Stripe, which handles online payments, keeps a central collection of nearly 500 tools that its agents can use. But each kind of agent only gets a few of them, because Stripe finds that agents [do best in what it calls a "smaller box"](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2). At Figma, the design software company, a few product managers built a set of skills that all the others can download. Ezra Mechaber, one of them, says they began with ["a thousand skills and then started to whittle stuff down"](https://www.figma.com/blog/inside-a-figma-pms-ai-toolkit/). They still take things out as AI models get better and no longer need the help. Both are the companies' own accounts, and neither says how much difference it made.
+
+So put a date in the calendar, every two or three months, to take things out. Remove a line, do two or three real jobs that you know the right answer to, and see if anything gets worse. If nothing does, leave it out. [U2.8](/m/u2-your-work-with-agents/08-shorten-claude-md) shows you how to do that with a whole file.
+
+Now try it on a request. You and Theo look after Larkspur's setup, and this arrives from the Marketing team:
+
+> Could you add two things by Friday? We've written 35 lines about the tone of our spring campaign, so that every brief comes out in our style. We'd also like the brief to say if a clinic has agreed to be quoted. (I think Sales and Training asked for that as well.)
+
+<WriteThenCompare
+  prompt="Write your reply to Marketing. Say what happens to each of the two things, and when."
+  rows={6}
+  checklist={[
+    "Gives a separate answer for each of the two things.",
+    "Gives a reason that's about who needs it.",
+    "Tells Marketing what to do with whatever doesn't go in.",
+    "Has somebody use the change before all six teams get it, even if Friday slips.",
+  ]}
+>
+
+> Yes to showing who has agreed to be quoted, because three teams need it. Training will use it next week, and if nothing odd comes up, everybody gets it the Monday after. I know that's later than Friday.
+>
+> The 35 lines are only for your campaign, and the other teams' briefs shouldn't sound like it. Put them in your team's own file. Your agents will read them together with the shared setup, and you can change them whenever you like without asking us. Delete them when the campaign ends.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- **Watch one real job** before you share a setup. Some of what makes it work isn't in the files.
+- Share what the result **depends on**, and leave out what's only one person's taste.
+- Get it to people **without any effort from them**. Copies drift apart, and folders don't get opened.
+- Let **one team use a change** before everybody gets it. Reading it isn't enough.
+- Give **two people time** to look after it, and **take things out** as often as you put them in.
+</Callout>
+
+**Try it this week:** ask the person on your team who gets the most from agents if you can watch them do one real job. Write down everything they type or open that isn't in their files.
+
+</Step>

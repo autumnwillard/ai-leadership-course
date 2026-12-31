@@ -1,0 +1,83 @@
+/* "Run the morning" (L1.4): work goes from the lead through the agents and the checks to you, and mistakes travel along as marks. HUD tokens only. */
+.crew-jobs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.crew-jobs label { position: relative; display: grid; align-content: start; gap: 0.125rem; min-height: 4rem; padding: 0.5rem 0.75rem; border: 1px solid var(--edge); background: var(--void); line-height: 1.3; cursor: pointer; }
+.crew-jobs label:hover { background: var(--sel-fill); }
+.crew-jobs input, .crew-opts input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.crew-jobs label:has(:checked) { border-color: var(--cyan); background: var(--hover); box-shadow: inset 0 0 0 1px var(--cyan); }
+.crew-jobs label:has(:focus-visible), .crew-opts label:has(:focus-visible) { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.crew-jobs small { font-size: 0.875rem; color: var(--dim); }
+.crew-jobs [data-state="ok"] small { color: var(--teal); }
+.crew-jobs [data-state="bad"] small { color: var(--red); }
+@media (max-width: 40rem) { .crew-jobs label { padding: 0.5rem; font-size: 0.9375rem; } }
+
+.crew-money { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.75rem; }
+.crew-money > div { display: flex; flex: 1; height: 0.75rem; border: 1px solid var(--edge); background: var(--void); }
+.crew-money i { border-right: 2px solid var(--hull); background: var(--cyan); transition: width var(--dur-slow) var(--ease-hud); }
+.crew-money span { font-variant-numeric: tabular-nums; }
+.crew-money [data-over] b { color: var(--red); }
+
+.crew-board { display: grid; gap: 1rem 1.25rem; margin-top: 1rem; }
+@media (min-width: 48rem) { .crew-board { grid-template-columns: 17rem minmax(0, 1fr); } }
+.crew-what { line-height: 1.45; }
+.crew-opts { display: grid; gap: 0.25rem; margin-top: 0.875rem; }
+.crew-opts > span { font-weight: 700; }
+.crew-opts label { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 2.75rem; padding: 0.375rem 0.75rem; border: 1px solid var(--line); background: var(--void); line-height: 1.3; cursor: pointer; }
+.crew-opts label:hover { border-color: var(--edge); background: var(--sel-fill); }
+.crew-opts label:has(:checked) { border-color: var(--cyan); background: var(--hover); box-shadow: inset 3px 0 0 var(--cyan); }
+.crew-opts small { font-size: 0.9375rem; font-weight: 700; color: var(--cyan); }
+.crew-moved { margin-top: 0.375rem; font-size: 0.9375rem; line-height: 1.4; color: var(--amber); }
+
+.crew-flow { scroll-margin: 5rem 0; padding: 0.875rem 0.75rem; border: 1px solid var(--line); background: linear-gradient(var(--line-2) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, var(--line-2) 1px, transparent 1px) 0 0 / 24px 100%, var(--void); }
+.crew-top { display: grid; gap: 0.5rem; }
+.crew-who { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); align-items: start; gap: 0.625rem; font-size: 0.9375rem; line-height: 1.4; }
+.crew-who svg.hz-i { width: 1.5rem; height: 1.5rem; --t: var(--cyan); stroke-width: 2.5; }
+.crew-who.is-lead { padding: 0.5rem 0.625rem; border: 1px solid var(--violet); background: var(--hull); }
+.crew-who.is-lead svg.hz-i { --t: var(--violet); }
+.crew-who s { color: var(--dim); }
+.crew-who em { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem; font-style: normal; font-weight: 700; color: var(--red); }
+
+.crew-links { position: relative; height: 1.75rem; }
+.crew-links svg { display: block; width: 100%; height: 100%; }
+.crew-links path { fill: none; stroke: var(--flt); stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+.crew-links [data-part="right"] { stroke: var(--teal); stroke-width: 2; }
+.crew-links [data-part="slip"] { stroke: var(--amber); stroke-width: 2; }
+.crew-links [data-part="copied"], .crew-links [data-part="clash"] { stroke: var(--red); stroke-width: 2; stroke-dasharray: 4 3; }
+
+.crew-mark { display: inline-grid; place-items: center; flex: none; width: 1rem; height: 1rem; border-radius: 50%; background: var(--teal); color: var(--on-cyan); font-style: normal; font-weight: 700; font-size: 0.75rem; line-height: 1; }
+.crew-mark[data-part="copied"] { border-radius: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); width: 1.25rem; height: 1.25rem; background: var(--red); }
+.crew-mark[data-part="clash"] { border-radius: 0; background: var(--red); }
+.crew-mark[data-part="slip"] { background: var(--amber); }
+.crew-mark[data-part="undone"] { border: 1px dashed var(--flt); border-radius: 0; background: none; }
+.crew-links .crew-mark { position: absolute; z-index: 1; translate: -50% -50%; filter: drop-shadow(0 0 4px var(--teal)); }
+.crew-links .crew-mark[data-part="copied"], .crew-links .crew-mark[data-part="clash"] { filter: drop-shadow(0 0 5px var(--red)); }
+
+.crew-gate { padding: 0.3125rem 0.75rem; border: 1px dashed var(--flt); text-align: center; font-size: 0.9375rem; line-height: 1.4; color: var(--dim); }
+.crew-gate[data-state="ready"] { border: 1px solid var(--cyan); background: var(--hover); color: var(--ink); }
+.crew-gate[data-state="pass"] { border: 1px solid var(--teal); background: var(--hull); color: var(--teal); }
+.crew-gate[data-state="stop"] { border: 1px solid var(--amber); background: var(--hull); color: var(--amber); }
+
+.crew-team { display: grid; }
+.crew-team span { display: grid; justify-items: center; }
+.crew-team svg.hz-i { --t: var(--violet); width: 100%; max-width: 2.5rem; height: auto; }
+.crew-flow[data-n="12"] .crew-team svg.hz-i { max-width: 1.75rem; stroke-width: 2.5; }
+.crew-team[data-busy] svg { animation: crew-busy 400ms var(--ease-hud-inout) infinite alternate; }
+@keyframes crew-busy { to { transform: translateY(-3px); } }
+
+.crew-parts { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; }
+.crew-parts i { display: grid; place-items: center; height: 2rem; border: 1px solid var(--flt); font-style: normal; font-weight: 700; }
+.crew-parts [data-part] { color: var(--on-cyan); animation: crew-in var(--dur-reveal) var(--ease-hud); }
+.crew-parts [data-part="right"] { border-color: var(--teal); background: rgb(55 220 192 / 0.14); color: var(--teal); }
+.crew-parts [data-part="copied"], .crew-parts [data-part="clash"] { border-color: var(--red); background: var(--red); }
+.crew-parts [data-part="slip"] { border-color: var(--amber); background: var(--amber); }
+.crew-parts [data-part="undone"] { border-style: dashed; }
+@keyframes crew-in { from { opacity: 0; transform: translateY(-8px); } }
+.crew-key { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; min-height: 1.5rem; margin-top: 0.5rem; font-size: 0.875rem; color: var(--dim); }
+.crew-key span { display: inline-flex; align-items: center; gap: 0.375rem; color: var(--ink); }
+
+.crew-out { display: grid; gap: 0.375rem; margin-top: 0.75rem; padding: 0.75rem 1rem; border: 1px solid var(--red); background: var(--void); }
+.crew-out[data-ok="true"] { border-color: var(--teal); }
+.crew-out .crew-bill { font-size: 0.9375rem; color: var(--dim); }
+.crew-day { margin-top: 0.75rem; padding: 0.875rem 1rem; border: 1px solid var(--amber); background: var(--plate); }
+.crew-day[data-won="true"] { border-color: var(--teal); box-shadow: 0 0 18px -8px var(--teal); }
+.toy .crew-day h4 { font-family: var(--font-display); font-size: 1.125rem; color: var(--amber); }
+.toy .crew-day[data-won="true"] h4 { color: var(--teal); }

@@ -1,7 +1,6 @@
 # E3 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
-# Only E3.2 is written so far, so every question is about that lesson.
 title: "Review, quality and security quiz"
-intro: "Four situations about turning repeated review comments into checks. For each one, pick what you'd do and say how sure you are. You need 75% to pass, and you can retake it any time."
+intro: "Ten situations about keeping up with more code changes than people can read. For each one, pick what you'd do and say how sure you are. You need eight right to pass, and you can retake it any time."
 pass: 0.75
 questions:
   - id: e3.q.form-dates
@@ -76,3 +75,113 @@ questions:
       - text: "Have an agent rewrite it so that it skips the notes and only looks at code"
         why: "The false alarms would stop. But you'd be looking after a check for a mistake that can't happen anymore."
     explain: "A check is worth having while the mistake can still happen. When it can't, the check is one more thing to look after. Its owner should look now and then at what it has stopped, and say when it's time to delete it."
+
+  - id: e3.q.second-try
+    objective: e3.flow
+    lesson: 01-when-pr-volume-triples
+    type: single
+    scenario: "You manage the engineers at a company that makes a parking app. With agents, they send in three times as many changes as last year. You follow ten of them. Each was read within two hours, and then spent most of a day at the tests. Seven of the ten failed a test, and then passed when somebody ran it again without changing anything."
+    prompt: "What do you do first?"
+    options:
+      - text: "Rent twice as many computers, so that second and third tries finish sooner"
+        why: "You'd pay every month to repeat tests that tell you nothing. People would still see a failure and assume that it's a mistake."
+      - text: "Find the tests that fail for no reason, and repair them or take them out"
+        correct: true
+        why: "Then most changes need one try, so the computers have room again. A failure also means something."
+      - text: "Have an AI reviewer read every change before it goes to the tests"
+        why: "Changes are read within two hours already. More of them would reach the tests sooner, and wait there."
+      - text: "Let a change go in when it has failed only one of its tests"
+        why: "One of those failures will be a real mistake some day, and then it goes straight to drivers."
+    explain: "Seven of the ten passed on a second try with nothing changed, so the tests were wrong and not the changes. More computers might still be worth paying for later, once each test runs for a reason."
+
+  - id: e3.q.half-the-comments
+    objective: e3.flow
+    lesson: 01-when-pr-volume-triples
+    type: single
+    scenario: "Three weeks ago, your team at a map company turned on an AI reviewer. It writes about nine comments on each change, mostly about names and layout. Last Tuesday it pointed out that a change would show people their neighbor's saved places. The engineer skipped the comment along with the others, and the change went in."
+    prompt: "What do you change first?"
+    options:
+      - text: "Ask engineers to answer every comment in writing before a change can go in"
+        why: "They'd write \"not needed\" eight times for each change. That's slower, and it doesn't make the ninth comment stand out."
+      - text: "Turn the reviewer off, since the team has stopped listening to it"
+        why: "It found a serious mistake that nobody else saw. The mistake got lost among the comments around it."
+      - text: "Have it report only what would break something for people who use the app"
+        correct: true
+        why: "The comment about saved places would then be one of one or two, and people have a reason to read those."
+      - text: "Add a second AI reviewer that looks for mistakes the first one missed"
+        why: "The first one didn't miss it. Now there would be even more comments to skip."
+    explain: "The reviewer did its part, and the comment was right. People stop reading when most comments don't matter. If the team cares about names and layout, a script can check those without anybody reading a comment."
+
+  - id: e3.q.unwritten
+    objective: e3.flow
+    lesson: 01-when-pr-volume-triples
+    type: multi
+    scenario: "You run a team that makes an app for a chain of cinemas. An AI reviewer now reads each change first, and you want to know which mistakes you still have to look for yourself."
+    prompt: "Which of these would the AI reviewer probably not tell you about? Choose all that apply."
+    options:
+      - text: "A new page works, but the cinemas told you by phone last week that they don't want it."
+        correct: true
+        why: "The code is fine, and the phone call isn't in it. Somebody who knows about the call has to say so."
+      - text: "The app stops working when somebody buys zero tickets."
+        why: "This can be found by reading the change and trying unusual cases, which an AI reviewer is good at."
+      - text: "The seat map loads slowly on purpose, because a faster one sold the same seat twice. Only one engineer remembers."
+        correct: true
+        why: "It might even suggest making it faster. Write the reason next to the code, and it can take that into account."
+      - text: "The price for children is worked out with the price for adults."
+        why: "Both are in the code, so the reviewer can see that the wrong one is used."
+    explain: "It can read everything in the change. It can't read a phone call or somebody's memory. So keep a person for the question of whether you want the change, and write down the reasons that only your team knows."
+
+  - id: e3.q.new-corner
+    objective: e3.lanes
+    lesson: 03-risk-classified-review-lanes
+    type: single
+    scenario: "You manage the engineers at a company that makes an app for pharmacies. A person reads every change to prescriptions, payments and sign-in, and an AI reviewer approves everything else. That has gone well since summer. On Monday your team starts on something new: the app will text patients when their medicine is ready. Agents will write most of it."
+    prompt: "What do you do about the rules?"
+    options:
+      - text: "Leave them, because the AI reviewer has done well since the summer"
+        why: "It did well on work that you already knew. A text that names somebody's medicine to the wrong person can't be taken back, and your rules would let it through."
+      - text: "Send the whole texting feature to a person, before the first change arrives"
+        correct: true
+        why: "No rule mentions texts yet, so they'd go wherever everything else goes. You know that this place is risky, so say so now."
+      - text: "Ask the agents to mark the texting changes that they think are risky"
+        why: "The author of a change would be deciding whether it gets read. An agent that has misunderstood something won't mark it."
+      - text: "Wait for the first few texting changes, and then see which rules they need"
+        why: "Those first few would go out with only an AI reviewer. You'd learn which rule you needed from a patient."
+    explain: "When a list names the dangerous places and lets the rest through, somebody has to add to it whenever the product grows. The start of a new project is a good time to do that. The other way is to send everything that no rule mentions to a person, which costs more hours."
+
+  - id: e3.q.backtest
+    objective: e3.lanes
+    lesson: 03-risk-classified-review-lanes
+    type: single
+    scenario: "You run the engineering team at a company that sells train tickets online. You've written rules that would let half of all changes go out without a person reading them. You have a list of the last 200 changes. Five of them had to be undone, and one of those five sold 80 seats that didn't exist."
+    prompt: "What do you do with the list before you turn the rules on?"
+    options:
+      - text: "See how many of the 200 would skip a person, and work out the hours that your engineers would save"
+        why: "You need that number too. But it would look just as good if all five bad changes went straight out."
+      - text: "Have an AI reviewer read all 200 again, and count the problems that it finds"
+        why: "That tells you something about the reviewer. It doesn't tell you where your rules would have sent anything."
+      - text: "Work out which lane each of the five would have gone to, and what would have stopped it"
+        correct: true
+        why: "You know how these five turned out, so they show you what your rules miss. Start with the one that sold the seats."
+      - text: "Write one new rule for each of the five, so that none of them can happen again"
+        why: "You don't know yet whether the rules you have would stop them. Five narrow rules also won't fit the next mistake, which will be a different one."
+    explain: "Old changes are useful because you know the answers. After that, let the rules run for a week or two on new changes without letting them decide, and compare them with what your engineers chose."
+
+  - id: e3.q.may-approve
+    objective: e3.lanes
+    lesson: 03-risk-classified-review-lanes
+    type: multi
+    scenario: "You manage the engineers at a company whose app lets people book tennis courts. An AI reviewer has been leaving comments on changes for two months, and it's usually right. You want it to approve some kinds of changes with no person involved. You can put back an earlier version of the app in ten minutes."
+    prompt: "Which of these can it approve by itself? Choose all that apply."
+    options:
+      - text: "A change that makes the list of courts load faster"
+        correct: true
+        why: "You can tell from the code whether it still shows the same courts, and you can put the old version back in ten minutes."
+      - text: "A change that refunds people when it rains"
+        why: "Putting the old version back doesn't bring the money back. The reviewer also can't know what you promised about rain."
+      - text: "A change that moves the search box to the top of the screen"
+        correct: true
+        why: "If it looks wrong, people see it at once, and nobody has lost anything."
+      - text: "A one-line change to the rules for what the reviewer can approve"
+        why: "This decides what gets read from now on. A person should choose that, however short the change is."
+    explain: "Ask two things: can you undo it today, and can somebody tell from the code alone that it's right? The refund fails both. The change to the rules looks tiny, but every later change depends on it."

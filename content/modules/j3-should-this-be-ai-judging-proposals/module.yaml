@@ -3,17 +3,36 @@ code: J3
 title: "Should this be AI? Judging proposals"
 block: judge
 hours: 0.75
-summary: "Judge a proposal to use AI. In the lesson that's ready, a team wants an agent to answer support tickets, and you decide which part of the plan to approve."
+summary: "Decide if a job needs AI, and judge a proposal to use it. Two lessons are ready: one takes a job apart into steps for a program, AI or a person, and in the other a team wants an agent to answer support tickets."
 objectives:
+  - id: j3.fit
+    text: "Decide whether a job needs AI, an ordinary program, a person, or a mix."
   - id: j3.ask
     text: "Ask for the evidence a credible AI proposal needs: results on real cases by type, the cost of being wrong, and who catches errors."
   - id: j3.scope
     text: "Approve with conditions or scope a proposal down to where the evidence is strong, instead of a flat yes or no."
 lessons:
   - slug: 01-ai-not-ai-ai-human
-    title: "AI / not AI / AI + human"
-    summary: "→ swipe drill."
-    minutes: 10
+    title: "Decide if a job needs AI at all"
+    summary: "Take a job apart into steps, and give each one to a program, AI or a person. Then see where 100 orders go wrong, and what it costs."
+    minutes: 18
+    objectives: [j3.fit]
+    goals:
+      - text: "Split a job into steps, and choose a program, AI or a person for each one."
+        practice: "Get the cheese out before nine"
+      - text: "Get AI to write a small program once, when the answer has to be the same every time, and find the rule it got wrong."
+        practice: "Let AI write the program"
+      - text: "Decide what each step hands to the next, and where a mistake gets caught."
+        practice: "Take a different job apart"
+    sources:
+      - fact: google-ml-rule-one
+        for: "Why a simple rule can be enough, or a good start"
+      - fact: stripe-blueprints
+        for: "How Stripe mixes agents with steps that only run code"
+      - fact: llm-output-varies
+        for: "The same question can get different answers"
+      - fact: anthropic-skills-code-reliability
+        for: "Why some jobs need a program, even inside an agent"
   - slug: 03-when-your-team-proposes-x
     title: "When your team proposes X"
     summary: "The levers as Ask cards (fine-tune, RAG, \"an agent that takes actions,\" \"the best model\")."

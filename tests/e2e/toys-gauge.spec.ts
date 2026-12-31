@@ -52,14 +52,14 @@ for (const width of [1280, 390]) {
     await expect(t.getByRole("radio", { name: /^Pull requests/ })).toBeChecked();
     await pick(/^Days from a clinic/);
     await pick(/^Fixes that clinics report again/);
-    await pick(/^Send your director one figure/);
+    await pick(/^Keep one figure for the team to yourself/);
     await press("Let the quarter go by");
     await expect(status).toContainText("nobody knew what they were for");
 
     await press("Change what you measure");
-    await pick(/^Send one figure, and explain/);
+    await pick(/^Keep one figure for the team, and explain/);
     await press("Let the quarter go by");
-    await expect(status).toContainText("You could defend this one.");
+    await expect(status).toContainText("You could decide from this one.");
     await expect(status).toContainText("It still misses the hardest work.");
     await expect(status).toContainText("1 of the 4 pairs");
     await shot("good");

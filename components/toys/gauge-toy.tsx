@@ -86,7 +86,7 @@ export function GaugeToy() {
       title="Pick the number, then let a quarter go by"
       goal={
         <>
-          <b>Can you pick numbers that only look good when clinics are better off?</b> Choose one from each list, and see what four sensible people do about it.
+          <b>Can you pick numbers that only look good when clinics are better off?</b> Those are the ones you can decide from. Choose one from each list, and see what four sensible people do about it.
         </>
       }
       note="The people and all the figures are made up. A real team's reactions are harder to predict."
@@ -108,9 +108,9 @@ export function GaugeToy() {
             ))}
           </ul>
           <div className="gauge-picks">
-            <Pick n={1} legend="The number to report" value={pick.main} onPick={(main) => setPick({ ...pick, main })} options={MAINS.map((m) => ({ id: m.id, name: m.name, note: last(m) }))} />
+            <Pick n={1} legend="The number to watch" value={pick.main} onPick={(main) => setPick({ ...pick, main })} options={MAINS.map((m) => ({ id: m.id, name: m.name, note: last(m) }))} />
             <Pick n={2} legend="A second number beside it" value={pick.partner} onPick={(partner) => setPick({ ...pick, partner })} options={PARTNERS.map((p) => ({ id: p.id, name: p.name, note: p.id !== "none" && last(p) }))} />
-            <Pick n={3} legend="Who sees what" value={pick.told} onPick={(told) => setPick({ ...pick, told })} options={TELLS.map((t) => ({ id: t.id, name: t.name, note: t.hint }))} />
+            <Pick n={3} legend="What the team hears about it" value={pick.told} onPick={(told) => setPick({ ...pick, told })} options={TELLS.map((t) => ({ id: t.id, name: t.name, note: t.hint }))} />
           </div>
           <Button onClick={() => show(true)} disabled={!setup}>
             Let the quarter go by
@@ -136,8 +136,8 @@ function After({ setup, head, found, back }: { setup: Setup; head: React.RefObje
         The end of March
       </h4>
       <div className="gauge-two">
-        <section aria-label="What the report says" className="gauge-panel" data-tone="cyan">
-          <h5>What the report says</h5>
+        <section aria-label="What your numbers say" className="gauge-panel" data-tone="cyan">
+          <h5>What your numbers say</h5>
           <p className="gauge-what">{main.name}</p>
           <Dial at={at(r.main)} was={main.before === null ? null : at(main.before)} />
           <p className="gauge-read">

@@ -1,0 +1,20 @@
+/* "Hang two gauges on the wall" (L1.5). HUD tokens only. */
+.drift { display: grid; gap: 0.5rem; }
+.drift > li { padding: 0.625rem 0.875rem; border: 1px solid var(--line); background: var(--plate); transition: border-color var(--dur-base) var(--ease-hud); }
+.drift > li[data-on] { border-color: var(--cyan); }
+.drift label { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); align-items: center; gap: 0.75rem; min-height: 2.75rem; line-height: 1.35; cursor: pointer; }
+.drift label:has(:disabled) { cursor: not-allowed; }
+.drift input { width: 1.25rem; height: 1.25rem; accent-color: var(--cyan); }
+.drift small { display: block; font-size: 0.9375rem; color: var(--dim); }
+.drift-dial { display: grid; grid-template-columns: minmax(0, 15rem) auto; align-items: end; gap: 0.75rem; margin-top: 0.375rem; }
+.drift-dial p { font-size: 0.875rem; color: var(--dim); white-space: nowrap; }
+.drift-dial p b { font-family: var(--font-display); font-size: 1.25rem; color: var(--ink); }
+.drift-bars { display: block; width: 100%; }
+.drift-bars rect { fill: var(--azure); }
+.drift li[data-on] .drift-bars rect { fill: var(--cyan); }
+.drift .drift-bars rect[data-late] { fill: var(--amber); }
+.drift-bars .is-base { stroke: var(--edge); }
+.drift-bars .is-mark { fill: var(--amber); }
+.drift-after { margin-top: 0.375rem; line-height: 1.4; }
+.drift-after span { color: var(--dim); }
+.drift li[data-seen] .drift-after b { color: var(--amber); }

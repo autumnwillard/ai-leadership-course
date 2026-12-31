@@ -12,8 +12,13 @@ const EXERCISES = [
   { path: "/m/p2-ai-in-your-product-process/04-run-it-as-a-team", hidden: "They practice once a month", points: 5 },
   { path: "/m/p3-prototyping-to-learn/04-is-it-good-enough", hidden: "Carl could go home while a patient", points: 4 },
   { path: "/m/u3-scaling-yourself/01-the-trust-ladder", hidden: "So you could tell Jordan", points: 3 },
-  { path: "/m/l1-leading-adoption/03-show-your-session", hidden: "including the wrong number they nearly used", points: 4 },
-  { path: "/m/l1-leading-adoption/05-hard-conversations", hidden: "I moved on too fast", points: 4 },
+  { path: "/m/l1-leading-adoption/01-where-ai-should-change-the-work", hidden: "ask all four hotels at once", points: 5 },
+  { path: "/m/l1-leading-adoption/03-share-a-good-setup", hidden: "Yes to showing who has agreed", points: 4 },
+  { path: "/m/l1-leading-adoption/04-agents-that-run-agents", hidden: "Use at most six agents", points: 5 },
+  { path: "/m/l1-leading-adoption/05-design-an-ai-factory", hidden: "Nina builds one report by hand", points: 5 },
+  { path: "/m/l1-leading-adoption/06-plan-the-stages", hidden: "is the animal still there", points: 5 },
+  { path: "/m/l1-leading-adoption/07-a-team-of-people-and-agents", hidden: "We can teach them how to work with agents", points: 5 },
+  { path: "/m/e1-piloting-coding-agents/02-designing-a-fair-bake-off", hidden: "Three engineers start with the agent", points: 5 },
 ];
 
 async function expectNoAxeViolations(page: Page) {

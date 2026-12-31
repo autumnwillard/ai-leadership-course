@@ -1,0 +1,56 @@
+/* "Keep six teams on one setup" (L1.3): six lines that stay together, drift apart or stop. HUD tokens only. */
+.strands-levers { display: grid; gap: 0.75rem; }
+.strands-levers fieldset { min-width: 0; padding: 0.625rem 0.75rem 0.375rem; border: 1px solid var(--line); background: var(--plate); }
+.strands-levers legend { float: left; width: 100%; font-weight: 700; color: var(--cyan); }
+.strands-levers label { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); align-items: center; gap: 0.625rem; clear: both; min-height: 2.75rem; padding: 0.25rem 0; line-height: 1.3; cursor: pointer; }
+.strands-levers label:has(input:checked) { font-weight: 700; }
+.strands-levers input { width: 1.125rem; height: 1.125rem; accent-color: var(--cyan); }
+.strands-levers small { display: inline-block; font-size: 0.875rem; font-weight: 400; color: var(--amber); }
+.strands-levers label span { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.75rem; }
+@media (min-width: 40rem) { .strands-levers { grid-template-columns: 1fr 1fr; } .strands-levers label { min-height: 2.25rem; } }
+
+.strands-stage { display: grid; gap: 1rem; margin-top: 1rem; }
+@media (min-width: 60rem) { .strands-stage { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; } }
+.strands-pic { min-width: 0; padding: 0.625rem 0.5rem; border: 1px solid var(--line); background: var(--void); }
+.strands-art { display: block; width: 100%; max-width: 32rem; margin: 0 auto; }
+.strands-art text { font-family: var(--font-sans); font-size: 16px; fill: var(--fg); }
+.strands-art .is-team[data-out] { fill: var(--dim); }
+.strands-art .is-month { fill: var(--dim); }
+.strands-art .is-month[data-now] { fill: var(--cyan); font-weight: 700; }
+.strands-art .is-grid { stroke: var(--line-2); stroke-width: 1; }
+.strands-art .is-ahead { fill: none; stroke: var(--flt); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 0.5 7; }
+.strands-art .is-ribbon { fill: var(--cyan); opacity: 0.09; }
+.strands-seg path { fill: none; stroke-width: 2.5; stroke-linecap: round; }
+.strands-seg[data-mode="shared"] > path { stroke: var(--cyan); }
+.strands-seg[data-mode="own"] > path { stroke: var(--amber); stroke-dasharray: 7 5; }
+.strands-seg[data-mode="old"] > path { stroke: var(--dim); stroke-dasharray: 1.5 5; }
+.strands-seg[data-mode="last"] > path { stroke: var(--red); stroke-dasharray: 3 5; }
+.strands-seg[data-mode="last"] > .is-end { stroke-dasharray: none; }
+.strands-seg:has(path[pathLength]) > path { stroke-dasharray: 1; animation: strands-draw 600ms var(--ease-hud) backwards; }
+@keyframes strands-draw { from { stroke-dashoffset: 1; } }
+.strands-seg .is-wrong rect { fill: var(--red); transform-box: fill-box; transform-origin: center; }
+.strands-art .is-wrong text { font-size: 16px; font-weight: 700; fill: var(--on-cyan); }
+
+.strands-key { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: 0.5rem; font-size: 0.875rem; color: var(--dim); }
+.strands-key li { display: flex; align-items: center; gap: 0.5rem; }
+.strands-key i { width: 1.5rem; border-top: 2.5px solid var(--cyan); }
+.strands-key i[data-mode="own"] { border-top: 2.5px dashed var(--amber); }
+.strands-key i[data-mode="old"] { border-top: 2.5px dotted var(--dim); }
+.strands-key i[data-mode="wrong"] { width: 0.875rem; height: 0.875rem; border: 0; background: var(--red); }
+
+.strands-side { min-width: 0; --t: var(--ink); }
+.strands-side[data-tone="teal"] { --t: var(--teal); }
+.strands-side[data-tone="red"] { --t: var(--red); }
+.toy .strands-side h4 { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.3; color: var(--t); scroll-margin: 7rem 0 18rem; }
+.strands-side h4:focus { outline: none; }
+.strands-side dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0.5rem; margin: 0.5rem 0 0.75rem; }
+.strands-side dt { font-size: 0.875rem; color: var(--dim); }
+.strands-side dd { font-family: var(--font-display); font-size: 1.375rem; font-weight: 700; line-height: 1.2; }
+.strands-side [data-bad] dd { color: var(--red); }
+.strands-end { margin-bottom: 0.75rem; }
+.strands-last { margin-bottom: 0.375rem; font-size: 0.875rem; color: var(--dim); }
+.strands-news { display: grid; gap: 0.625rem; }
+.strands-news li { padding: 0.125rem 0 0.125rem 0.75rem; border-left: 3px solid var(--azure); }
+.strands-news [data-tone="teal"] { border-color: var(--teal); }
+.strands-news [data-tone="amber"] { border-color: var(--amber); }
+.strands-news [data-tone="red"] { border-color: var(--red); }

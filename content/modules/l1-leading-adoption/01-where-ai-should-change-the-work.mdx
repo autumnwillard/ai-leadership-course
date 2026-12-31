@@ -1,0 +1,154 @@
+import { RedrawToy } from "@/components/toys/redraw-toy";
+import { FewerReadings } from "@/components/visuals/redraw";
+
+<Step>
+
+## Redraw a department's work
+
+So far in this course, you've mostly decided how to use AI in your own work, or whether to say yes to somebody else's idea. This module is about planning it for a whole department, where you can't change everything at once and somebody has to choose. In this lesson you'll look at all the work a department does, pick the few places where AI should change it, and decide what to leave alone.
+
+You've just taken over the service department of a company that rents violins, cellos and trumpets to schools. When an instrument breaks, the pupil who plays it has nothing to practice on until your team has fixed it. That takes 12 days on average, and today 120 pupils are waiting.
+
+Everybody has an idea about where AI should help. The managing director wants it to write the board report. A supplier has shown you an agent that answers the phone. Your team would be happy if it did anything at all with the invoices.
+
+You can pay a small crew for five months to build whatever you choose. In one month, they can add AI to one step of a job. In two or three, they can change how the whole job gets done. That's too little time for everything, so where do you send them?
+
+<RedrawToy />
+
+If you got there on the first try, change the plan and look for the other good one. It costs you something different.
+
+</Step>
+
+<Step>
+
+## A faster step, or different work
+
+Your crew could do two kinds of things. When you gave a job one month, the steps stayed as they were and an agent did one of them. That's **adding AI to a step**. When you gave repairs three months, the email to the school disappeared, because an agent asked for the missing details while the school was still filling in the form. That's **changing the work**.
+
+Here's a real example, from hospitals in Sweden. When women there are screened for breast cancer, two doctors normally look at each set of X-rays. The easy way to use AI would be to give both doctors a tool that points at suspicious spots. A trial with more than 105,000 women went further. The AI gave every screening a score for risk, and that score decided how many doctors had to look.
+
+<FewerReadings />
+
+[The doctors did 44% fewer readings](https://europepmc.org/article/MED/39904652). They also found more cancers, 338 against 262 in the other group, without significantly more false alarms. The tool pointed at suspicious spots too, so we can't say how much each part helped. But the time came from a reading that no longer had to happen.
+
+Adding AI to a step is often the right choice. In the toy, one month on the invoices gave your team 20 hours a week, and the other two months would only have added four. It just doesn't do much for a pupil who's waiting for a cello.
+
+</Step>
+
+<Step>
+
+## Five questions to ask about each job
+
+To choose, make a list of the work that comes round again and again, and ask the same five questions about each job. If you've done [P2.1](/m/p2-ai-in-your-product-process/01-pick-the-process), you've met the first three as a way to pick a safe first job. The last two matter more when you plan for a department.
+
+1. **How much of it is there?** There were 70 repairs a week and one board report a month. Three months of a crew's time can pay for itself on the first, and hardly ever on the second.
+2. **Can somebody check the result cheaply?** A technician could check a suggested fault in a minute, from a photo. To check a damage charge, somebody had to work through the whole case again.
+3. **What does a mistake cost?** A wrong guess about a repair meant that the wrong part came. A wrong charge lost a school.
+4. **Where does the time you save go?** The agent read the repair form in seconds, and then an email waited four days for an answer. If the work only gets to the next queue sooner, no customer will notice. The [next lesson](/m/l1-leading-adoption/02-where-it-gets-stuck) shows you how to find those waits.
+5. **What would you do if it were nearly free?** Nobody looked at the photos, because it would have taken four people. So the job wasn't on anybody's list, and nobody asked for it.
+
+The fourth question can also show you work that would go away by itself. Schools called because an instrument wasn't back. When fewer pupils were waiting, fewer schools called, and you hadn't touched the phones.
+
+<Check
+  id="l1-1.check-queue"
+  objective="l1.change"
+  question="You run the permits office of a city. Drawing up a permit takes a clerk two hours, and there are 60 a week. After that, each one waits about three weeks for the fire inspector, who visits every site. You can pay for one project. Which one would get people their permits sooner?"
+  options={[
+    "An agent draws up each permit in minutes, and a clerk reads it before it goes on",
+    "Applicants send photos, and the inspector only visits the sites where they show a problem",
+    "An agent answers applicants who ask when their permit will be ready, day and night",
+    "Every step gets a little help from an agent, so that all the staff save some time",
+  ]}
+  answer={1}
+  why={{
+    0: "It saves the clerks a lot of hours. But the permits would reach the inspector's queue two hours sooner, and then wait three weeks.",
+    2: "People would hear “not yet” faster. They're asking because of the three weeks, and those stay.",
+    3: "Each person would notice it, and the applicants wouldn't. Nearly all of their wait is for a visit, and there would still be a visit to every site.",
+  }}
+  explain="The three weeks come from visiting every site, so that's the work to change. You'd still have to find out how often photos miss a real danger, for example by visiting some of the sites that looked fine. If they miss too much, the visits should stay."
+/>
+
+</Step>
+
+<Step>
+
+## Look for the work that nobody does
+
+The fifth question is the easiest one to skip, because a list of a department's jobs doesn't include the ones it gave up on. At Anthropic, which sells Claude, employees estimated that [27% of the work they did with it wouldn't have been done otherwise](https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic). That's their own guess, about their own product, and some of it was only nice to have. But it's a lot of work that nobody would've thought to put on a list.
+
+Three places to look for it:
+
+- **Things you collect and never read,** like the drivers' photos, or the box at the end of a survey.
+- **Things you check a few of,** because checking them all would take too long.
+- **Things you only do for your biggest customers,** such as a call before a problem gets worse.
+
+Then ask who would act on the result. With one month, your agent did look at the photos, and its list got longer every week because nobody had time for it. The new job only worked once a technician and a driver had a part in it.
+
+</Step>
+
+<Step>
+
+## Choose a few, and leave the rest alone
+
+It's tempting to give every team something. But a change costs more than the crew that builds it. People have to learn the new way while they still do their jobs. In software teams, researchers at Google Cloud, which sells AI, say to [expect "a productivity dip"](https://services.google.com/fh/files/misc/dora-roi-of-ai-assisted-software-development-2026.pdf) at first, and that nobody can predict how deep it will be or how long it will last. If you start six changes, you get six dips.
+
+There's also a sign that finishing matters. Wharton, a US business school, asked leaders what they get back from AI. Where the department had finished changing how it works, [67% reported a strongly positive return, and where it hadn't, 19% did](https://knowledge.wharton.upenn.edu/special-report/2026-ai-adoption-report/). Those leaders were judging their own departments, and departments that were doing well may simply have found it easier to finish.
+
+So most jobs on your list should get one step of help, or nothing. "Nothing" is a decision too, and you should be able to say why. These are good reasons:
+
+- **It's rare.** You'd spend longer building it than you'd ever save.
+- **Only a person can judge it,** and a mistake hurts somebody. AI can still collect the facts.
+- **It will shrink by itself** when you fix something else, like the phone calls.
+
+</Step>
+
+<Step>
+
+## Plan it for a different department
+
+Now you're in charge of planning at a company that runs walking vacations. Guests walk from hotel to hotel, with a guide. You have 12 people, and again there's time for one real change and perhaps one small one. Here's the work.
+
+| Job | How much | What you know about it |
+|---|---|---|
+| Answer guests' questions before a trip | 300 a week | The answers are in the trip notes. They reply the same day. |
+| Find a new room when a hotel cancels | 40 a week | Somebody emails four hotels, one after the other. Guests wait two days to hear where they'll sleep. |
+| Decide if a path is safe after a storm | 2 a week | A guide goes and looks. |
+| Write next year's brochure | Once a year | It takes three weeks, and the printer prints it in October. |
+| Read the notes that guides write each evening | 500 a week | Nobody does. A guide complained about the same broken bridge five times. |
+
+<WriteThenCompare
+  prompt="Which job would you change, and how would the steps be different? Which one or two would you leave alone, and why?"
+  rows={7}
+  checklist={[
+    "Names one job to change, and at least one step that would disappear or be new.",
+    "Says what a guest would notice.",
+    "Says who checks the result, or what happens when it's wrong.",
+    "Leaves at least one job alone, with a reason that fits that job.",
+    "Says what you give up by choosing this one.",
+  ]}
+>
+
+> I'd change how we find a new room. An agent would ask all four hotels at once, and then send the guest the rooms that are free, so the guest chooses and nobody passes messages back and forth. One of us approves each booking, which takes a minute because the price and the address are right there. Guests would hear the same day.
+>
+> I'd leave the paths alone. There are two a week, a mistake could hurt somebody, and you can't see a loose rock from the office. I'd leave the brochure too, because it would only wait for the printer.
+>
+> What I give up is the guides' notes. For now, I'd ask the guides to call us about anything dangerous. I'd start on the notes next.
+
+Starting with the guides' notes is just as good an answer, if you also say who fixes the bridge. Then the guests whose hotel cancels go on waiting two days.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- **Adding AI to a step** saves some time. **Changing the work** means that steps disappear, or that you do something you never could before.
+- Ask of each job: **how much** there is, how cheaply you can **check** it, what **a mistake costs**, **where the saved time goes**, and what you'd do **if it were nearly free**.
+- Choose **one or two** changes and finish them. Say why you're leaving the others alone.
+- A new job needs **somebody to act on the result**, or you've only made a longer list.
+</Callout>
+
+**Try it this week:** write down ten things your department does again and again, and two that it gave up on. Mark the one where a customer waits longest, and ask the people who do it which step they'd take out.
+
+</Step>

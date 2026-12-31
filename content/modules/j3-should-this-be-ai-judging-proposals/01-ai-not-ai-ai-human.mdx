@@ -1,0 +1,168 @@
+import { ChainToy } from "@/components/toys/chain-toy";
+import { TwentyToy } from "@/components/toys/twenty-toy";
+import { ThreeWorkers } from "@/components/visuals/workers";
+
+<Step>
+
+## Get the cheese out before nine
+
+In this lesson you'll take a job apart into small steps, and decide for each step whether it needs AI, an ordinary program or a person. That comes before the question of which AI to use, and for some steps the answer is none.
+
+You run the office of a small cheese maker. About 200 cafés and restaurants order from you, and on a normal night 100 orders come in. Some customers fill in the order form on your website. Most of them just write a message, like "same as last week but no blue".
+
+Your colleague Ilse starts at 7:30 and turns all of that into a list for the van, with prices. The van leaves at nine. In December there's too much for one person, so some orders miss the van, and a café has no cheese for the weekend.
+
+A supplier would like to sell you a machine where AI does the whole job: it reads each order, adds it up, and answers the customer. In the demo, it did ten orders in ten seconds and they all looked right. Before you say yes, you've asked to try it on last night's orders, and to change who does each step.
+
+<ChainToy />
+
+</Step>
+
+<Step>
+
+## See what each one is good at
+
+With AI everywhere, all 100 customers got an answer and Ilse had nothing to do. But six totals were wrong, and nothing about them looked different from the other 94. With only programs, everything that came out was right, and most customers were told to use the form. With Ilse everywhere, the van left without most of the cheese.
+
+So "should this be AI?" is hard to answer for a whole job, and much easier for one step.
+
+<ThreeWorkers />
+
+Try the program first. Google has published 43 rules about machine learning, the technology that today's AI is built on, and the first one is ["Don't be afraid to launch a product without machine learning."](https://developers.google.com/machine-learning/guides/rules-of-ml) A simple rule may be all you need, and if it isn't, you'll know what AI has to beat.
+
+</Step>
+
+<Step>
+
+## Decide where the joins go
+
+Both good mornings were a mix: AI read the messages, a program did the sums, and Ilse dealt with the odd ones. What was left to decide is how an order gets from one to the next. Three things help there:
+
+- **Have AI hand over something that can be checked.** You can't check "the AI understood the message". You can check a list that says 12 goat logs, because a program knows that this café usually buys 2.
+- **Check right after the step that can go wrong,** and with something different. When AI misread an order, the AI that looked for odd messages didn't notice, because the message was ordinary. A program that only knew the numbers did.
+- **Choose what goes to the person.** Ilse was the best at every step, and there still wasn't time to use them everywhere.
+
+Neither spotter caught everything. The program let a goodbye go by after 19 years, and the AI let 40 goat logs go to a café with one fridge. You could use both, but then Ilse would get 19 orders, and at five minutes each that's more than the 90 minutes they have. So you'd choose the mistakes you can live with, or find Ilse more time.
+
+Software companies build their agents this way too. At Stripe, which handles payments for other companies, agents change the code. In its setup, [some steps are done by an agent, and others "don't invoke an LLM at all—they just run code"](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2). (LLM is short for large language model, the kind of AI that reads and writes.) An agent writes the code, and a program checks its format and sends it off. Stripe says that this saves money and gives the agent less opportunity to get things wrong, but it doesn't give numbers.
+
+<Check
+  id="j3-1.check-library"
+  objective="j3.fit"
+  question="A town library has 3,000 membership cards that people filled in by hand. AI reads each card and types the name and the date of birth. A program then sets the yearly fee, which is free for anybody under 18. Last week, a nine-year-old got a bill, because AI had read 2017 as 1917. What do you change first?"
+  options={[
+    "Have AI set the fee as well, since it can see the whole card and not only the date",
+    "Have a librarian compare all 3,000 typed cards with the paper ones before the bills go out",
+    "Have the program stop dates that are unlikely, and show those cards to a librarian",
+    "Have AI read each card again, and tell it to be careful with the years this time",
+  ]}
+  answer={2}
+  why={{
+    0: "The program had the fee right for the date it was given. Now you'd have a second step that can slip, and the date would still be wrong.",
+    1: "It would catch this one. But a librarian who compares 3,000 cards will start to miss things too, and nearly all of the cards are fine.",
+    3: "That may help with some of them. You still wouldn't know which ones it got wrong, so the next bill would tell you.",
+  }}
+  explain="A date of birth is easy to check once it's typed: very few members are over 100. So put a rule right after the reading, and let a person look at the few cards it stops. It won't catch 2011 read as 2017, so look at a few ordinary cards as well."
+/>
+
+</Step>
+
+<Step>
+
+## Let AI write the program
+
+Adding up is a job for a program, but maybe nobody in your office can write one. AI can. So you could ask AI for every total, or ask it once for a small program that does them all. Try both ways on one order.
+
+<TwentyToy />
+
+At first, the program looked much worse. It was wrong every time, and AI was wrong only twice. But a program is wrong in the same way each time, so you could find the rule and fix it, and it stays right until the price list changes. AI's mistakes turned up somewhere else in each round. Asking it to be careful made them rarer, but you'd still have to check every total.
+
+Anthropic, which makes Claude, says that [the same question can get different answers](https://platform.claude.com/docs/en/about-claude/glossary), even at the setting where they vary least. It also gives its agents ready-made programs to run, because many jobs need ["the deterministic reliability that only code can provide"](https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills). "Deterministic" means that the same input always gives the same result. (Anthropic sells AI, so it has no reason to talk it down.)
+
+You don't have to read any code to do this. Ask for the rules and the tests as well:
+
+<Prompt
+  label="Prompt: write it once"
+  text={`I do this job many times, and the result has to be the same every time. Don't do it for me. Write a small program that does it.
+Then give me its rules in plain words, so that I can compare them with ours.
+Test it on the examples I give you, where I already know the right answer. Add a few cases that are exactly on a limit, and show me what it did with those.
+If part of the job can't be written as a rule, tell me which part, and leave it out.`}
+/>
+
+</Step>
+
+<Step>
+
+## Know when to leave it to people
+
+When a café closed for good, AI could write a moving letter. The words were fine, and it still went wrong, because the letter only meant something if it came from Ilse. Some steps are like that, however good AI gets.
+
+<Check
+  id="j3-1.check-music"
+  objective="j3.fit"
+  question="A charity gives free music lessons to three children every year. About 60 apply, and each sends a letter. They have to live in the county and be under 16. Families often ask why their child wasn't chosen. The director would like help, and asks you how to set it up. What do you suggest?"
+  options={[
+    "A program checks the age and address, and three people read all the letters that are left",
+    "AI scores all 60 letters from 1 to 10, and the director approves the three highest scores",
+    "AI checks the age and address and picks the ten best letters, and three people choose from those",
+    "A program picks three children at random from the 60, so that every family gets the same chance",
+  ]}
+  answer={0}
+  why={{
+    1: "The director would be signing a list. When a family asks why, all they'd have is a score that nobody can explain.",
+    2: "Age and address are simple rules, so they don't need AI. And 50 children would be turned down by something that can't answer their families.",
+    3: "It's fair in one way, and easy to explain. But some of those 60 don't live in the county, and the charity asked for letters because it wants to read them.",
+  }}
+  explain="Sixty letters once a year is an afternoon's reading. Choosing between them is the part where the charity decides what it cares about, and somebody has to be able to tell a family why. The rules about age and address are the same for everybody, so a program can do that part."
+/>
+
+</Step>
+
+<Step>
+
+## Take a different job apart
+
+You're in charge of lost property for a railway. Every day, about 300 people report something, in their own words: "I left my blue umbrella on the 8:15, the one with the duck handle". Station staff hand in about 200 things, and type a few words about each one. Today, four people read the reports and walk along the shelves. It takes 11 days until somebody hears back.
+
+A supplier offers an AI agent that does all of it: it matches each report with a thing on the shelf, tells the owner, and has it sent out.
+
+<WriteThenCompare
+  prompt="Split the job into four to six steps. Say who does each one (a program, AI or a person), and what it hands to the next. Mark the place where you'd catch a wrong match."
+  rows={9}
+  checklist={[
+    "Has at least one step for a program, and says what its rule is.",
+    "Uses AI where people's own words have to be understood.",
+    "Says what's handed over in at least one place, in a form that somebody could check.",
+    "Catches a wrong match before the thing is sent out.",
+    "Keeps a person for a few cases, and says which ones.",
+  ]}
+>
+
+> 1. **A program** asks for the date and the line on a form, and leaves one box for the person's own words. It hands over a complete report.
+> 2. **A program** finds everything that was handed in on that line, from that day on. That leaves maybe ten things out of thousands.
+> 3. **AI** compares the description with those ten. It hands over the best match, and the words that made it think so: "blue umbrella, duck handle".
+> 4. **The owner** gets a photo and says yes or no. That's where I'd catch a wrong match, because nobody knows the umbrella better.
+> 5. **A person** deals with passports, keys, medicine and anything worth a lot, and asks for proof before it goes out. They also get the reports where two people say yes to the same thing.
+>
+> I'd give up some speed. Someone who doesn't remember the date or the line would have to wait for a person.
+
+You may have split it differently. If AI does most of your steps, look for one where you could write the rule down.
+
+</WriteThenCompare>
+
+You can do the same with any proposal to use AI: ask to see the steps, and which of them need it. [Later in this module](/m/j3-should-this-be-ai-judging-proposals/04-what-a-credible-plan-contains) you'll look at the results it should show you.
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- Ask about **each step**, and not about the whole job. Most good answers are a mix.
+- **A program** when you can write the rule down. **AI** when people say it in a hundred ways and something can catch a mistake. **A person** when it's rare, or somebody has to stand behind it.
+- Look hard at **the joins**. Have AI hand over something you can check, and check it right there.
+- If the answer has to be the same every time, **have AI write the program once**. Test it exactly on the limits.
+</Callout>
+
+**Try it this week:** take one job that your team gives to AI, or wants to. Write down its steps, and mark every one where you could write the rule on a sticky note. Ask AI to write a program for one of those.
+
+</Step>

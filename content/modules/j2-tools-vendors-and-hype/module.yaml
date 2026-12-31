@@ -2,7 +2,7 @@ id: j2-tools-vendors-and-hype
 code: J2
 title: "Tools, vendors and hype"
 block: judge
-hours: 1.1
+hours: 1
 summary: "Decide which AI products are worth paying for, and when to change. Two lessons are ready: a sales call, where you find out if a product would work on your own cases, and a small test of your own that tells you whether to switch tools."
 artifact: "your eval set, kept and re-run"
 objectives:
@@ -12,8 +12,6 @@ objectives:
     text: "Push a vendor from a demo to evidence on cases like yours."
   - id: j2.evalset
     text: "Keep a small set of your own tasks and use it to decide whether to switch tools."
-  - id: j2.sprawl
-    text: "Approve, combine or refuse tool requests for reasons you can explain."
 lessons:
   - slug: 03-the-vendor-call
     title: "Get past the demo on a sales call"
@@ -60,7 +58,3 @@ lessons:
       tierWhy: "The script compares the fast tier with the workhorse tier. Any model can help you write the tasks."
       folder: j2-4-eval-set
       mode: acceptEdits
-  - slug: 05-tool-sprawl
-    title: "Tool sprawl"
-    summary: "Approve, consolidate or deny five team requests."
-    minutes: 10

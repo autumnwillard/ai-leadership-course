@@ -1,0 +1,7 @@
+/* E3.1: the signs of each kind of wait. */
+.hz-doors .hz-card { display: grid; grid-template-rows: auto 1fr auto; gap: 0.75rem; }
+.hz-doors h4 { display: flex; align-items: center; gap: 0.625rem; font-size: 1.0625rem; }
+.hz-doors ul { display: grid; align-content: start; gap: 0.5rem; }
+.hz-doors li { padding-left: 0.75rem; border-left: 2px solid var(--t); }
+.hz-doors p { padding-top: 0.625rem; border-top: 1px solid var(--line); }
+.hz-doors p b { display: block; font-size: 0.875rem; }

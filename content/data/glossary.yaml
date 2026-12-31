@@ -76,7 +76,7 @@ terms:
       Skills are how a repeated correction or a team process becomes something everyone's agent follows the same way.
       A skill is guidance, not enforcement: if something must always happen, use a hook or a permission rule instead.
     related: [claude-md, hooks, slash-command, shared-team-asset]
-    lessons: [u2-your-work-with-agents/05-package-it, u2-your-work-with-agents/06-make-a-skill-good, l1-leading-adoption/04-ship-the-shared-asset]
+    lessons: [u2-your-work-with-agents/05-package-it, u2-your-work-with-agents/06-make-a-skill-good]
 
   - id: hooks
     term: Hooks
@@ -269,7 +269,7 @@ terms:
       For a team, a committed CLAUDE.md is a shared asset that makes everyone's agent start from the same playbook.
       It is context, not enforcement: the model usually follows it, but anything that must always happen belongs in a hook or permission rule.
     related: [agents-md, context-window, hooks, skill]
-    lessons: [u1-agent-craft/03-context-that-persists, l1-leading-adoption/04-ship-the-shared-asset, u2-your-work-with-agents/05-package-it, u2-your-work-with-agents/08-shorten-claude-md, u2-your-work-with-agents/09-share-claude-md]
+    lessons: [u1-agent-craft/03-context-that-persists, u2-your-work-with-agents/05-package-it, u2-your-work-with-agents/08-shorten-claude-md, u2-your-work-with-agents/09-share-claude-md]
 
   - id: agents-md
     term: AGENTS.md
@@ -426,7 +426,7 @@ terms:
       Ask for specific criticism, give the model a role with permission to disagree, or ask it to argue the other side.
       When a model agrees with you after you pushed back, that agreement is not evidence you were right.
     related: [hallucination, llm-as-judge]
-    lessons: [u2-your-work-with-agents/03-writing, l1-leading-adoption/05-hard-conversations]
+    lessons: [u2-your-work-with-agents/03-writing]
 
   - id: non-determinism
     term: Non-determinism
@@ -873,7 +873,7 @@ terms:
       It needs an owner and review like code, since it shapes every teammate's agent.
       More rules aren't better; a short, maintained file beats a long one nobody updates.
     related: [claude-md, skill, hooks, agents-md]
-    lessons: [l1-leading-adoption/04-ship-the-shared-asset, e2-team-workflows-that-work/02-the-repo-is-the-interface, u2-your-work-with-agents/09-share-claude-md]
+    lessons: [e2-team-workflows-that-work/02-the-repo-is-the-interface, u2-your-work-with-agents/09-share-claude-md, l1-leading-adoption/03-share-a-good-setup]
 
   - id: session-review
     term: Session review
@@ -885,7 +885,7 @@ terms:
       It also normalizes talking about failures, which is where most of the learning is.
       It isn't a performance review; if people feel judged, they will only show their best sessions.
     related: [shared-team-asset, trust-ladder]
-    lessons: [l1-leading-adoption/03-show-your-session]
+    lessons: [l1-leading-adoption/03-share-a-good-setup]
 
   - id: larkspur
     term: Larkspur

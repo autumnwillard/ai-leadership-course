@@ -20,23 +20,23 @@ cards:
       - "Names at least two reasons for using more, such as more people, bigger jobs or repeated tries."
       - "Says how you'd find out if it was worth it: finished work, with people's time, next to an earlier month."
 
-  # 02 · Choose a number that shows if AI is helping your team
+  # 02 · Find out if AI is really helping your team
   - id: j4.c.lesson-plans
     lesson: 02-metrics-that-resist-gaming
     objective: j4.metrics
-    prompt: "You lead the team that writes lesson plans at a company that sells them to schools. Your boss wants to report how many plans each writer makes with AI every week. Teachers already tell you when a plan has a mistake in it, and you know how many schools used each plan last year. What do you say to your boss?"
-    answer: "If we count plans, we'll get more plans, and they may be short or full of mistakes. Let's report how many of our new plans teachers use, compared with last year, and how many mistakes they report. I'd show both for the whole team, because a table of writers would make people pick easy subjects and stop checking each other's work. It won't tell us how much is due to AI, so I'll also ask a few teachers what has changed."
+    prompt: "You lead the team that writes lesson plans at a company that sells them to schools. They've used AI for history plans since the summer, and next month you'll decide whether to use it for science too. A colleague suggests counting how many plans each writer makes with AI every week. Teachers already tell you when a plan has a mistake in it, and you know how many schools used each plan last year. What do you count, and what would make you decide against using AI for science?"
+    answer: "If I count plans, I'll get more plans, and they may be short or full of mistakes. I'd look at how many schools use our new history plans, compared with last year, and how many mistakes teachers report. I'd do that for the whole team, because a table of writers would make people pick easy topics and stop checking each other's work. If teachers report more mistakes than last year, or schools don't use the plans any more than before, I won't use AI for science yet. The numbers won't prove that AI made the difference, so I'll also ask a few teachers what has changed."
     rubric:
       - "Offers something teachers would notice, compared with last year."
       - "Adds a second number that gets worse if the writers rush."
-      - "Reports on the team, and says what the numbers can't show."
+      - "Looks at the whole team, and says which result would mean not using AI for science."
 
   - id: j4.c.everyone-uses-it
     lesson: 02-metrics-that-resist-gaming
     objective: j4.metrics
-    prompt: "You manage a team at a travel agency. In June you set a goal that everybody should use the AI assistant every day. By August everybody did, and you told the owner that AI was working. Now a colleague tells you that most people ask it one question each morning and then work the way they always have. What went wrong, and what would you do now?"
-    answer: "I counted whether people opened the assistant, so they opened it. That was a sensible thing for them to do, and I shouldn't blame anyone. I'd tell the owner that the figure only shows that people use it. Then I'd drop the goal, ask the team where the assistant helps and where it doesn't, and pick something customers notice, like how long they wait for a quote. I'd look up what that was before June, and add a second number, such as quotes we had to correct."
+    prompt: "You manage a team at a travel agency. In June you set a goal that everybody should use the AI assistant every day. By August everybody did, so you decided that AI was working and planned to use it for group bookings too. Now a colleague tells you that most people ask it one question each morning and then work the way they always have. What went wrong, and what would you do now?"
+    answer: "I counted whether people opened the assistant, so they opened it. That was a sensible thing for them to do, and I shouldn't blame anyone. The figure only shows that people use it, so I'd put off the decision about group bookings. Then I'd drop the goal, ask the team where the assistant helps and where it doesn't, and pick something customers notice, like how long they wait for a quote. I'd look up what that was before June, and add a second number, such as quotes we had to correct."
     rubric:
       - "Sees that the goal caused the behavior, and doesn't blame the team."
-      - "Corrects what the owner was told."
+      - "Puts off the decision, because the figure can't support it."
       - "Picks something customers notice, with a value from before June and a second number."

@@ -1,64 +1,122 @@
 # L1 review cards. Format: see lib/content.ts (CardsMeta); authoring notes in README.md.
 cards:
-  # 01 · Help 40 people start using AI at work
-  - id: l1.c.leaderboard
-    lesson: 01-adoption-is-social-and-the-rollout-shape
-    objective: l1.rollout
-    prompt: "You manage one of six teams at a publishing company. At a managers' meeting, somebody suggests a monthly prize for the team that uses AI most. \"It's fun, and it'll get people moving,\" they say. Everybody seems to like the idea. What do you say, and what do you suggest instead?"
-    answer: "It would get people moving, and the number would go up in the first month. But we'd be rewarding how much people use it, so some would use it for nothing much, or for jobs where it shouldn't be used. People might also stop helping other teams. I'd suggest that each of us tries it on one of our own jobs this week and tells our team how it went. Then we could give ten minutes of the monthly meeting to somebody who shows a real piece of work, including what went wrong."
+  # 01 · Decide where AI should change how work gets done
+  - id: l1.c.faster-same
+    lesson: 01-where-ai-should-change-the-work
+    objective: l1.change
+    prompt: "You run the repairs office for 3,000 rented apartments. Last year you gave an agent one step in each of your five jobs. Your staff say that they save an hour a day. Tenants still wait nine days for a plumber, as they did before. Your boss asks what went wrong, and what you'd do this year. What do you say?"
+    answer: "Nothing broke, but we made steps faster that weren't the ones tenants wait for. The hour went into other work in the office. This year I'd choose one job, the plumbing repairs, and follow the nine days to see where a request just sits. If it waits while we ask the tenant what's wrong and then send somebody to look, I'd have an agent ask for photos when the tenant reports it, and a plumber confirm the fault from them, so that the first visit goes away. I'd leave the other four jobs as they are until that's finished."
     rubric:
-      - "Agrees that it would work at first, and says what it would lead to later."
-      - "Suggests that managers go first, on their own work."
-      - "Suggests a way for people to see each other's real work."
+      - "Says that the saved time didn't reach the tenants, because the wait was somewhere else."
+      - "Chooses one job, and names a step that would disappear or be new."
+      - "Says what will be left alone for now."
 
-  - id: l1.c.slow-start
-    lesson: 01-adoption-is-social-and-the-rollout-shape
-    objective: l1.rollout
-    prompt: "You manage the team that plans events for a city. Next month, four of your ten people will start using AI to write event plans. Your boss expects plans to come out faster from the first week, and has already promised two extra festivals. What do you tell your boss before you start?"
-    answer: "I'd say that it will probably be slower at first. People have to learn it, and somebody has to check every plan, because a mistake could mean no first aid at a festival. I can't say how long that will last. So I'd ask to move one of the two festivals, or to take something else off those four people. I'd also suggest a date, about two months from now, when we look at whether plans are better or quicker, and decide whether to go on."
+  - id: l1.c.never-done
+    lesson: 01-where-ai-should-change-the-work
+    objective: l1.change
+    prompt: "You lead the customer team at a company that delivers groceries. You've listed the ten jobs your team does every week, and you're about to choose where AI should change the work. A colleague says that the list is missing the most interesting part. What could they mean, how would you find it, and what do you need to settle before you start on it?"
+    answer: "The list only has work we already do. What's missing is work we gave up on because it cost too much, such as reading every comment customers leave about a delivery, or calling somebody after a second late order. I'd look for things we collect and never read, things we only check a few of, and things we only do for our biggest customers. Before I start, I'd settle who acts on what the agent finds and how much of their week it gets, and how they can tell quickly if it's wrong. Without that, we'd only have a longer list."
     rubric:
-      - "Says before it starts that it may be slower at first, and why."
-      - "Asks for something to move, to make room."
-      - "Agrees on when to look at it again, and what should be better by then."
+      - "Names work that isn't done today because it takes too long."
+      - "Says where to look, such as things that are collected and never read."
+      - "Settles who will act on the result, or who checks it, before starting."
 
-  # 03 · Learn from each other's real AI work
-  - id: l1.c.first-session
-    lesson: 03-show-your-session
-    objective: l1.rollout
-    prompt: "You manage a team of recruiters. They've all had training on AI, and hardly anybody uses it. You've asked Femi to show the others how an agent helped them compare applications. It worked in the end, but at first it had ignored everybody whose file was a photo. Femi is nervous about showing that part. How do you prepare, and how do you open the meeting?"
-    answer: "The day before, I'd go through it with Femi, take out the applicants' names and details or use a made-up copy, and agree on what we'll show. I'd tell Femi that the ignored photos are the most useful part, and promise that it won't come up in a review. I'd open the meeting with a mistake of my own that an agent made and I nearly missed. Then I'd ask Femi how they noticed that people were missing, so the others know what to look for."
-    rubric:
-      - "Takes out the applicants' private details beforehand."
-      - "Opens with a mistake of their own, or makes it safe for Femi in another believable way."
-      - "Plans to ask how Femi noticed the problem."
-
-  - id: l1.c.half-hour-gone
-    lesson: 03-show-your-session
+  - id: l1.c.seven-copies
+    lesson: 03-share-a-good-setup
     objective: l1.share
-    prompt: "You run a team of tour guides who use an agent to write their scripts. For the third time, your half-hour session has turned into a debate about which AI writes best. Today, one guide did mention that they always ask the agent where each date comes from, and that it had caught two mistakes. Nobody picked up on it. What do you do before everybody leaves, and what do you change next time?"
-    answer: "I'd stop the debate and go back to what that guide said: ask how it works, and have them show us once. Then we'd write one line into the instructions for our scripts, \"say where each date comes from\", and I'd ask somebody to look after it. Next time, I'd say at the start that we'll talk about the work, and that questions about which AI is best can wait for another day. At the end I'd ask if anybody had used the new line."
+    prompt: "You run seven libraries. In January you sent each one a copy of a setup that helps an agent answer readers' emails. It's June, and every library has changed its copy. Two give the wrong opening hours, and one has added a very good way to handle lost books. You want all seven on one version again, and you want it to stay that way. What do you do?"
+    answer: "I'd put the seven copies side by side and ask of each difference who else needs it. The lost books go into the shared version for everybody. What only one library needs goes into that library's own file. Then I'd make the shared version arrive by itself, so that nobody has to fetch it, and start with one library for a week before the other six. Two people would look after it, with some time set aside, so that the next change of opening hours is made once."
     rubric:
-      - "Goes back to the useful habit before the meeting ends."
-      - "Turns it into one written thing in a place the guides will use, with an owner."
-      - "Has a way to keep the next meeting off the subject of tools."
+      - "Keeps the good change for everybody, and keeps local things local, instead of just replacing all the copies."
+      - "Makes the shared version reach the libraries without any effort from them."
+      - "Names somebody to look after it, or has one library try it first."
 
-  # 05 · Talk to people who doubt AI, fear it or overdo it
-  - id: l1.c.afraid-to-fall-behind
-    lesson: 05-hard-conversations
-    objective: l1.talk
-    prompt: "You manage a small accounting team. Noor, who's in their first year, has an agent prepare nearly all of their accounts now. The work is fast and looks right. In a one-to-one, Noor says, \"I suppose you won't need people like me for much longer.\" What do you say first, and what might you change about their work?"
-    answer: "I'd ask first: \"What's made you think that?\" Then I'd be honest that I don't know what the job will look like in a few years, say what I do know about our team, and tell them when we'll talk again. If it turns out that Noor can't explain the accounts the agent prepares, I'd change the work. For example, they could do one set a week by hand, or explain one of the agent's to me every Friday for a month. That way they learn to judge the work, and not only pass it on."
+  - id: l1.c.long-setup
+    lesson: 03-share-a-good-setup
+    objective: l1.share
+    prompt: "You look after the setup that agents use to write condition reports in five museums. In a year it has grown from 40 lines to 190, one sensible request at a time. Lately the reports sometimes leave out the frame, although there's a line about frames. A sixth museum has just asked you to add 20 lines about textiles, which only that museum has. What do you do about the request, and about the 190 lines?"
+    answer: "The 20 lines go into the sixth museum's own file, because nobody else has textiles. The other museums' agents shouldn't have to read them. Then I'd make the shared setup shorter, because the line about frames is probably getting lost among the others. For each part, I'd ask what goes wrong without it. I'd take some out, write a few reports I already know the right answer to, and put a part back only if something got worse. One museum would use the short version for a week before the rest. And I'd do it again in two or three months."
     rubric:
-      - "Asks a question before answering."
-      - "Doesn't promise that the job is safe, and says what they do and don't know."
-      - "Gives Noor work that builds judgment, with a date to look at how it's going."
+      - "Keeps the textile lines with the one museum that needs them."
+      - "Shortens the setup, instead of adding a louder line about frames."
+      - "Checks the shorter version on real or known reports before every museum gets it."
 
-  - id: l1.c.right-about-one-thing
-    lesson: 05-hard-conversations
-    objective: l1.talk
-    prompt: "You run the customer service team of a furniture store. Olek has worked there for eleven years and tells you, in front of two others, that the AI replies are \"an embarrassment\". You know that customers' ratings have gone up since you started using them. How do you handle the next conversation with Olek?"
-    answer: "I'd talk to Olek alone, and I wouldn't start with the ratings. I'd ask to see the replies that bothered them most. If there's a pattern, such as replies about damaged furniture that sound cold, then they've found something the average rating hides. I'd ask Olek to write down what a good reply to those has to do, give them time for it, and try it for two weeks. If we don't find a pattern, I'd say that honestly as well, and agree on what we'd look at next."
+  - id: l1.c.all-agree
+    lesson: 04-agents-that-run-agents
+    objective: l1.crew
+    prompt: "You look after a city's playgrounds. You asked which of the 200 playgrounds need repairs. A lead agent split up the inspectors' reports among eight others, and a last agent checked their work. All of them say that only three playgrounds need repairs. Your colleague says, \"Nine agents agree, so that's settled.\" What do you say, and what do you check before you believe it?"
+    answer: "All nine worked from what the lead told them, so if the lead got it wrong, they'd all be wrong in the same way. I'd read the lead's instructions next to what I asked. Maybe it told them to look for the word \"broken\", and the inspectors write \"worn\" or \"loose\". Then I'd take two playgrounds that I know need repairs, and see if they're among the three. I'd also ask what the last agent compared the work with. If it was the instructions, I'd have a new one go back to a few of the reports."
     rubric:
-      - "Asks to see examples before mentioning the ratings."
-      - "Accepts that Olek can be right about part of it, even though the ratings are up."
-      - "Gives Olek a real part in the standard, with time and a date."
+      - "Says that agents with the same instructions can all make the same mistake."
+      - "Compares the lead's instructions with the original request, or tries a case where the answer is known."
+      - "Has the check go back to the reports, and not only to the instructions."
+
+  - id: l1.c.worth-a-crew
+    lesson: 04-agents-that-run-agents
+    objective: l1.crew
+    prompt: "You run a catering company with two jobs for this week. For the first, 150 suppliers' price lists have to be searched for anything with nuts in it. For the second, you need a menu for a wedding, where every dish has to suit the budget, the season and the other dishes. A friend offers to set up a lead agent with ten others for both. Which job would you give to a crew, what would you do before all ten start, and what would you do with the other job?"
+    answer: "I'd give the price lists to the crew. There's a lot to read, and no list depends on another. Before all ten start, I'd have one agent do a single list that I've read myself, and compare the two, because if \"nuts\" leaves out almond paste, every agent would miss it. At the end, I'd have a new agent go back to some of the lists. The menu stays with one agent. Each dish changes what's left of the budget and what goes with it, so several agents would each plan dishes that don't fit together."
+    rubric:
+      - "Gives the price lists to the crew, because the lists don't depend on each other."
+      - "Has one part done first, and compares it with the original."
+      - "Keeps the menu with one agent, because each choice affects the others."
+
+  - id: l1.c.factory-recipes
+    lesson: 05-design-an-ai-factory
+    objective: l1.factory
+    prompt: "You run a recipe website. Every week, readers send about 200 corrections: spelling, a missing step, a wrong oven temperature, or an allergy warning that isn't there. You'd like agents to make the changes and publish them. You have one editor, for six hours a week. How would you set up the line? Say what goes to the editor, what checks the rest, and what happens when a change keeps failing."
+    answer: "I'd have an agent sort the corrections first. Spelling and missing steps would go out after a quick check that nothing else in the recipe changed, because we can put those back the same day. Oven temperatures would be compared with the original recipe. Anything about allergies would go to the editor before it's published, because somebody could get ill and we can't undo that. If a change fails twice, it goes to the editor with both attempts. I'd also have the editor read five of the published changes each week, chosen at random."
+    rubric:
+      - "Sorts by what a mistake would cost, and sends allergy changes to the editor before they're published."
+      - "Lets the harmless kind go out after a quick check, without the editor."
+      - "Says when a failing change stops going around and goes to a person."
+
+  - id: l1.c.factory-green
+    lesson: 05-design-an-ai-factory
+    objective: l1.factory
+    prompt: "You manage a line where agents turn suppliers' files into product pages for a furniture shop. It has run for six months. A colleague shows you the weekly numbers: 99% of pages pass their checks, and you publish twice as many as in the spring. They suggest that you stop reading the ten pages you look at each Friday, since the checks always pass. What do you say?"
+    answer: "I'd keep the Friday reading. The checks look for the mistakes we knew about six months ago. If a supplier changes its files, the pages could be wrong and still pass. The number of pages only says how busy the line is. Reading ten random pages is how we'd find out early, and it costs an hour or two. I'd also start counting returns where the customer says that the page was wrong. If I ever wanted to send back two or three of the ten, I'd stop pages from that supplier until we knew why."
+    rubric:
+      - "Explains that checks can keep passing while the work gets worse, because they look for known mistakes."
+      - "Keeps a small random sample, or something else that doesn't come from the line itself."
+      - "Says what would make them stop the line or look closer."
+
+  - id: l1.c.stages-order
+    lesson: 06-plan-the-stages
+    objective: l1.stages
+    prompt: "You manage the office of a chain of 80 swimming pools. People there answer parents' questions about lessons, and each of them uses AI in their own way. The owner wants agents to answer everything by themselves within a year. Which things would you build before you get there, in what order, and why that order?"
+    answer: "First, I'd have the people who answer best write down how they do it, because a setup for everybody is only as good as that. Then everybody would use one shared setup, and write down what they correct. After a few months, I'd turn the corrections that keep coming back into a check, for example that the times match the timetable. I couldn't build that earlier, because I wouldn't know what goes wrong. Then agents could write the answers while a person reads each one. Before agents send answers alone, I'd want a quick way to find and correct everybody who got a wrong one. If any of that isn't there yet, we'd wait, even if the year is over."
+    rubric:
+      - "Starts with how the work is done, then a shared setup, before agents do any of it alone."
+      - "Says that the check is made from what people corrected, so it can't come first."
+      - "Has a way to undo mistakes before nobody reads every answer."
+
+  - id: l1.c.stages-back
+    lesson: 06-plan-the-stages
+    objective: l1.stages
+    prompt: "At a company that rents out party tents, agents have written the price quotes for six months, and a person approves each one. People used to change about 2 in 100. In April, you added heated tents and wooden floors. Now they change 11 in 100, and two colleagues have gone back to writing quotes themselves. The plan says that agents start to send quotes alone in May. What do you do?"
+    answer: "I wouldn't start in May. The numbers went up after we added the heated tents and the floors, so the check was probably made for quotes without them. I'd look at what people changed to make sure. Then people would write the quotes with the new products again, and agents would carry on with the ordinary ones, as long as those are still at about 2 in 100. We'd add the new prices and rules to the check. I'd also ask the two colleagues what they noticed. Then I'd count again after a month, and agents would only send quotes alone if it's 2 in 100 or fewer for both kinds."
+    rubric:
+      - "Doesn't move on in May, and connects the corrections with what changed in April."
+      - "Steps back at least for the new products, and updates the check with what people correct."
+      - "Names a number or a sign that would let the work move up again."
+
+  - id: l1.c.team-busy-year
+    lesson: 07-a-team-of-people-and-agents
+    objective: l1.team
+    prompt: "You lead seven people who value antiques for an auction house, from photos and letters that owners send in. Since the spring, agents write the first valuation, and the team has done three times as many as last year. The two people who can spot a fake are both over 60, and the three newest have never valued anything without an agent. Your boss calls it the best year ever and wants to change nothing. What worries you, and what would you change?"
+    answer: "The number is real, but it doesn't show who'll be able to spot a fake in three years. The three newest only read what the agents wrote, so they aren't learning it. I'd keep some valuations for them to do before they see the agent's, and I'd have them do the doubtful pieces together with one of the two experts. The experts would do less of the ordinary work, so we'd value fewer things this year. I'd tell my boss how many fewer, and that we can only do this while those two are still here."
+    rubric:
+      - "Says that this year's number hides that nobody new is learning to judge."
+      - "Has the newer people try it themselves, and work on the difficult pieces beside an expert."
+      - "Says what it costs now, instead of promising both."
+
+  - id: l1.c.team-next-person
+    lesson: 07-a-team-of-people-and-agents
+    objective: l1.team
+    prompt: "Your team plans the timetable for a city's buses, and agents work out most of it. You can bring in one person. Everybody on the team is very good with agents. Only Marisol has ever driven a bus or talked to passengers, and Marisol will move to another city next year. The two people you're considering are an engineer who has run 20 agents at once, and a bus driver who has never used one. How do you decide, and what would you do in the first months?"
+    answer: "I'd look at what will be missing next year, and not at what we do most of today. Without Marisol, nobody would know what a timetable is like for a driver or a passenger, and nobody could say when an agent's plan won't work on the road. So I'd choose the driver, if they're curious and like to ask why. Everybody else can teach them the agents. In the first months, they'd work beside Marisol on the odd cases, such as a parade or a closed bridge. We'd be slower for a while, and the engineer would have been useful sooner."
+    rubric:
+      - "Starts from what the team will be missing after Marisol leaves."
+      - "Uses the time that's left with Marisol to pass on what they know."
+      - "Names what they give up with this choice."
