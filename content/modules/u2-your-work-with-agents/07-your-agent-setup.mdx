@@ -31,7 +31,7 @@ Each of these has a fix you can keep in a folder:
     "Ten popular skills that other people wrote",
     "An empty folder, because the agent will learn how you work",
   ]}
-  explain="Start with what you've already needed. The agent has to read a long CLAUDE.md every time, and it follows a long file less well. Other people's skills describe how they work, which may not suit you. And in an empty folder, the agent starts without anything you've told it before. It may save some notes as you correct it, but you don't choose what it keeps. You can always add a rule later, when you find yourself making the same correction twice."
+  explain="Start with what you've already needed. The agent has to read a long CLAUDE.md every time, and it follows a long file less well. Other people's skills describe how they work, which may not suit you. And in an empty folder, the agent starts without anything you've told it before. It may save some notes as you correct it, but you don't choose what it keeps. You can always add more later, when you find yourself making the same correction twice."
 />
 
 </Step>
@@ -57,7 +57,7 @@ The note above says to use only made-up data. In this lab the rules and the jobs
 
 **1. Copy the template.** Paste the setup command above into your terminal. It opens Claude Code in the lab folder, which has a template called `my-agent-setup/`. Your own folder should live somewhere else, so type `/exit` to leave Claude Code. Then, in the same terminal, run `cp -R my-agent-setup ~/agent-setup` to make a copy in your home folder, and `cd ~/agent-setup` to go there.
 
-**2. Write your rules.** Open `CLAUDE.md` in the new folder. Say what your job is and who reads your work. Then replace the example rules with corrections you've had to make at least twice. If you wrote rules in U1.3 that you'd use at work, bring those. Delete any example you haven't needed yourself.
+**2. Write your rules.** Open `CLAUDE.md` in the new folder. Say what your job is and who reads your work. Then replace the example rules with corrections you've had to make at least twice, and that a script couldn't catch. If you wrote rules in U1.3 that you'd use at work, bring those. Delete any example you haven't needed yourself.
 
 **3. Add one skill.** The best choice is one for a job from your own week. If you don't have one, you can borrow the customer summary skill you made in U2.5. (A summary like that is also called a digest.) To copy it, run `mkdir -p .claude/skills`, then `cp -R ~/starboard-labs/u2-5-package-it/.claude/skills/feedback-digest .claude/skills/`.
 
@@ -74,7 +74,7 @@ This saves the connection in a file called `.mcp.json` in your folder. The next 
 
 **6. Score it yourself.** The template includes `rubric.md`, which describes what earns 0, 1 or 2 points for each part. This is what earns 2:
 
-**Rules:** Each one is a correction you've made at least twice, and you could look at a piece of work and tell whether it was followed. The agent couldn't have found it out for itself.
+**Rules:** Each one is a correction you've made at least twice. You could look at a piece of work and tell whether it was followed. The agent couldn't have found it out for itself.
 
 **Skill:** Its description says what it does and when to use it, and its `name` matches its folder. It includes a way to check the result. You've run it in a new session, on something it hadn't seen before.
 
@@ -123,9 +123,11 @@ Go back to the Friday summary at Larkspur. The folder now has the counting rule,
 | Notes from a customer call | Added that the customer is away next week |
 | Update for the VP of Product | Took out a code name again |
 
-You removed code names twice, in two different jobs. So it's worth a line in `CLAUDE.md`, where it applies to everything: "Describe a project by what it does. Don't use its code name."
+You removed code names twice, so don't rely on noticing the third one yourself. First ask whether a script could catch it. This one could, because your company has a list of its code names. So ask the agent: "Write a script that searches a draft for the code names in `code-names.txt` and shows me any it finds. Add a line to `CLAUDE.md` that says to run it on every draft." The agent might forget to run it, but you can run it yourself in a second.
 
-If you'd fixed the same thing twice in the *same* kind of job, you'd add it to the skill for that job. And the customer being away only matters this week, so it stays in the log.
+If a script couldn't catch it, write the rule down. "Count customers, not messages" is one of those, because somebody has to work out which messages came from the same customer. A rule for everything you do goes in `CLAUDE.md`, and a rule for one kind of job goes in the skill for that job.
+
+The customer being away only matters this week, so it stays in the log.
 
 Now try it with a different log.
 
@@ -145,7 +147,7 @@ Now try it with a different log.
     2: "Twice is enough. If you wait, you'll make the same correction in the next outage report.",
     3: "You've done that once, for one candidate. If it keeps coming up, you can write it down then.",
   }}
-  explain="You made the same correction twice, and it only matters for one kind of job, so it belongs in the steps for that job. The short note was for one candidate. Leave it in the log, where you'll notice if it happens again."
+  explain="You made the same correction twice, and it only matters for one kind of job, so it belongs in the steps for that job. A script could check that there's a number, but not that it's the right one. The short note was for one candidate. Leave it in the log, where you'll notice if it happens again."
 />
 
 </Step>
@@ -179,7 +181,7 @@ Now try it with a different log.
 - Keep your **rules, skills and connections in one folder**, so that the agent has them every time you start it there.
 - Start with a few things **you've already needed**. [Anthropic's guide](https://code.claude.com/docs/en/features-overview) suggests adding to your setup in the same way.
 - Give a connection **only the access the job needs**.
-- **Write down what you fix.** When you've fixed the same thing twice, add it to `CLAUDE.md` if it applies to everything, or to a skill if it's about one kind of job.
+- **Write down what you fix.** When you've fixed the same thing twice, have the agent **add a check** if a script could catch it. If it couldn't, write the rule in `CLAUDE.md`, or in a skill if it's about one kind of job.
 </Callout>
 
 You now have a folder you can use for real work. As you add to its `CLAUDE.md`, the next three lessons help you keep it short, share it with your team, and fix rules that contradict each other.

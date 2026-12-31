@@ -65,7 +65,7 @@ for (const width of [1280, 390]) {
     test("trust: each job has its own best setting", async ({ page }) => {
       await page.goto("/m/u3-scaling-yourself/01-the-trust-ladder");
       const t = toy(page, "Fifty runs");
-      for (const [job, setting] of [["Team digest", /read a sample/], ["Ticket sorting", /read a sample/], ["Customer emails", /Check each result/]] as const) {
+      for (const [job, setting] of [["Team digest", /read a sample/], ["Ticket sorting", /script stop known mistakes/], ["Customer emails", /Check each result/]] as const) {
         await t.getByRole("radio", { name: job }).check({ force: true });
         await t.getByRole("radio", { name: setting }).check();
         await t.getByRole("button", { name: "Run it 50 times" }).press("Enter");

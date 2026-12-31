@@ -56,12 +56,12 @@
 
 - id: mythos-gated-access
   claim: 'Claude Mythos is the less restricted twin of Anthropic''s top Fable model. It''s offered only to organizations that have been verified, through programs such as the Cyber Verification Program, so paying for an account isn''t enough to get it.'
-  source: https://platform.claude.com/docs/en/models/fable-5-1/overview
-  sourceTitle: 'Claude Fable 5.1 model overview (Claude docs)'
-  date: "2026-09-01"
-  checked: "2026-12-24"
+  source: https://platform.claude.com/docs/en/models/fable-5-2/overview
+  sourceTitle: 'Claude Fable 5.2 model overview (Claude docs)'
+  date: "2026-11-09"
+  checked: "2026-12-30"
   confidence: primary
-  notes: 'Launched this way with 5.1 on 2026-09-01; the split was kept in 5.2 (2026-11-09).'
+  notes: 'The 5.2 page: "only to organizations verified through Anthropic''s verification programs". Launched this way with 5.1 on 2026-09-01; the split was kept in 5.2 (2026-11-09).'
   tags: [u0, j2, j5]
 
 - id: gpt-6-astra-release
@@ -650,13 +650,13 @@
   tags: [u1, u3, j5]
 
 - id: auto-mode-classifier
-  claim: 'In auto mode, a separate classifier model reviews actions before they run and blocks ones that go beyond your request or look driven by hostile content; Anthropic says it reduces prompts but "does not guarantee safety."'
+  claim: 'New Claude Code sessions in a terminal or VS Code start in auto mode from version 2.1.283. In auto mode, a separate classifier model reviews actions before they run and blocks ones that go beyond your request or look driven by hostile content; Anthropic says it reduces prompts but "does not guarantee safety."'
   source: https://code.claude.com/docs/en/permission-modes
   sourceTitle: 'Claude Code docs, "Permission modes"'
-  date: "2026-11-05"
-  checked: "2026-11-05"
+  date: "2026-12-30"
+  checked: "2026-12-30"
   confidence: primary
-  notes: 'Auto mode pauses and returns to prompting after 3 consecutive or 20 total blocks. Blocked by default includes curl | bash, force push and production deploys.'
+  notes: '"A classifier model reviews actions before they run and blocks the ones it judges risky." Auto mode pauses and returns to prompting after 3 consecutive or 20 total blocks. Blocked by default includes curl | bash, force push and production deploys.'
   tags: [u3, j5]
 
 - id: checkpoints-rewind
@@ -2166,6 +2166,26 @@
   confidence: primary
   notes: 'Tried in v2.1.356 with two denied tools: they were missing from the list Claude gave. The ask setting makes Claude Code ask every time.'
   tags: [u3]
+
+- id: deny-rule-file-coverage
+  claim: 'A Read or Edit deny rule in Claude Code''s settings covers the built-in file tools and the file commands it recognizes, such as cat and sed. It doesn''t cover a script that opens the file itself. Deny rules apply even in a folder you haven''t trusted yet.'
+  source: https://code.claude.com/docs/en/permissions
+  sourceTitle: 'Claude Code docs, "Configure permissions"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Tried in v2.1.356, in copies of labs P4.1, P5.4, U3.3 and U3.11: Read, cat and sed were refused, and a Node script still changed the file. A Read rule also blocks Edit and Write on the same path.'
+  tags: [u3, p4, p5]
+
+- id: bash-sandbox-limits
+  claim: 'Claude Code can run the agent''s shell commands in a sandbox that stops them from writing outside the folder you started in. It''s off until you turn it on, and Anthropic says it "isn''t a security boundary".'
+  source: https://code.claude.com/docs/en/sandboxing
+  sourceTitle: 'Claude Code docs, "Bash sandboxing overview"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Commands can also write to a temporary folder. The sandbox doesn''t cover the built-in Read, Edit and Write tools, hooks or local MCP servers.'
+  tags: [u3, j5]
 
 - id: mcp-org-tool-controls
   claim: 'An organization can set a tool from a claude.ai connector to ask, so that every call needs approval, or to blocked, so that Claude never sees it.'

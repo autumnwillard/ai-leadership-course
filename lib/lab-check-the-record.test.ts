@@ -61,7 +61,7 @@ it("logs each move, and the team goes from 19 to 28 to 29", async () => {
 it("turns off deleting, and only lets the reading tools run without asking", async () => {
   const { permissions } = JSON.parse(readFileSync(path.join(dir, ".claude/settings.json"), "utf8"));
   const tools = (await server.ask("tools/list")).tools.map((t) => `mcp__tracker__${t.name}`);
-  for (const rule of [...permissions.allow, ...permissions.deny]) expect(tools).toContain(rule);
-  expect(permissions.deny).toEqual(["mcp__tracker__delete_issue"]);
+  for (const rule of [...permissions.allow, ...permissions.deny].filter((r: string) => r.startsWith("mcp__"))) expect(tools).toContain(rule);
+  expect(permissions.deny).toEqual(["mcp__tracker__delete_issue", "Read(/tracker/**)", "Read(/view.mjs)", "Read(/weekend.mjs)"]);
   expect(permissions.allow).not.toContain("mcp__tracker__update_issue");
 });

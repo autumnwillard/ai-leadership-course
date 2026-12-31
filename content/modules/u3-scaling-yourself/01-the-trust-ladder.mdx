@@ -26,6 +26,8 @@ The agent made three mistakes in every job, so it wasn't better at one than anot
 
 When a digest had a wrong number in it, you posted a correction. That was quick, so it wasn't worth reading all 50. When an email had the wrong date in it, 40 clinics had already read it, and it took hours to sort out. Reading every email before it went out took less time than that.
 
+The script did best on the tickets. It stopped the two kinds of mistake it was written for, and let the third through because nobody had seen that kind before. With the emails, that one mistake cost more than reading them all. When you find a new kind of mistake, you can add it to the script, so it gets better as you go.
+
 <PriceOfMistake />
 
 Now look at when the mistakes happened: on **runs 9, 23 and 41**. After three good runs, you wouldn't have seen any of them. You wouldn't have after eight, either.
@@ -44,11 +46,13 @@ You can do the same with an agent: give it a little more room, see how that goes
 
 <TrustLadder />
 
-Your digest is on rung 2, because the agent writes it alone and you read each one. Jordan wants to move it to rung 5, and skip the part about somebody reading a sample.
+Your digest is on rung 2, because the agent writes it alone and you read each one. Jordan wants to move it to rung 4, and skip the part about reading some of the results.
 
 Many people seem to do this without a ladder in front of them. When Anthropic [looked at how people use Claude Code](https://www.anthropic.com/research/measuring-agent-autonomy), new users let it work without approving each step in about 20% of sessions. Among experienced users it was over 40%.
 
-Each job has its own place on the ladder, even when the same agent does them all. You could let it sort tickets on rung 5 and still read every customer email on rung 2. Some jobs should stay on a low rung for good, because a mistake would always be hard to undo.
+Each job has its own place on the ladder, even when the same agent does them all. You could let it sort tickets on rung 4 and still read every customer email on rung 2. Some jobs should stay on a low rung for good, because a mistake would always be hard to undo.
+
+The ladder is only about how closely you check. How many agents you run at once is a separate question. One agent with firm limits can be safer to leave alone than five that you're trying to watch. U3.2 is about that.
 
 Of course, unlike a driver, an agent can change overnight. You might switch it to a new model, or somebody might edit the instructions it follows. The good runs you've seen came from the old version, so go down a rung and read more of its work for a while. If it's still doing well, move it back up.
 

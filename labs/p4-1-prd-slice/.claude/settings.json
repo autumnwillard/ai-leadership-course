@@ -1,0 +1,5 @@
+{
+  "permissions": {
+    "deny": ["Read(/hidden-cases.json)"]
+  }
+}

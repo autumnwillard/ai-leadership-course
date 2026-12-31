@@ -79,17 +79,21 @@ lessons:
         for: "Why a rule in CLAUDE.md can be broken"
       - fact: hooks-protect-files-gap
         for: "Blocking edits to a folder, and the way round it"
+      - fact: deny-rule-file-coverage
+        for: "What a deny rule covers, and what gets past it"
+      - fact: bash-sandbox-limits
+        for: "What a sandbox does, and its limits"
       - fact: hooks-run-with-your-permissions
         for: "Why you should read a hook before you use it"
       - fact: claude-code-which-feature
         for: "Which fix to use for which problem"
-    minutes: 23
+    minutes: 25
     objectives: [u3.setup]
     lab:
       id: u3-3
       mode: acceptEdits
       title: "Stop an agent from breaking a rule"
-      minutes: 10
+      minutes: 12
       where: terminal
       whereWhy: "Hooks are a Claude Code feature that runs on your machine, before the agent's action goes through."
       folder: u3-3-hooks
@@ -106,6 +110,8 @@ lessons:
     sources:
       - fact: dontask-mode
         for: "Refusing anything that would need your permission"
+      - fact: deny-rule-file-coverage
+        for: "Which files a rule for reading covers"
       - fact: cli-run-limits
         for: "Limiting the steps and the spending"
       - fact: agents-overrate-own-work
@@ -299,6 +305,8 @@ lessons:
         for: "Seeing whether a connection is working"
       - fact: mcp-deny-rule-hides-tool
         for: "Turning off deleting in the lab"
+      - fact: deny-rule-file-coverage
+        for: "What the lab's settings block, and what they don't"
     minutes: 28
     objectives: [u3.connect]
     lab:

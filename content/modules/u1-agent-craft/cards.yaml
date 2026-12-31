@@ -70,7 +70,7 @@ cards:
     lesson: 03-context-that-persists
     objective: u1.context
     prompt: "Every Friday, in a new session, an agent drafts your team's update on a bug that makes some calendar bookings fail. For the third week in a row, you've had to tell it \"report the share of bookings that failed, not only the number\". How do you stop having to say it?"
-    answer: "Add that line to CLAUDE.md in the project folder. A new session doesn't include the corrections you typed last week, but Claude Code reads CLAUDE.md at the start of every session there. When you've corrected the same thing twice, it's time to write it down."
+    answer: "Add that line to CLAUDE.md in the project folder. A new session doesn't include the corrections you typed last week, but Claude Code reads CLAUDE.md at the start of every session there. I've had to say it more than twice, and a script would have trouble telling whether the update explains the number well, so it's time to write it down."
     rubric:
       - "Knows that a correction typed in one session isn't there in the next."
       - "Puts the rule in CLAUDE.md, worded so you can tell if it was followed."

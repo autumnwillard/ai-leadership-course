@@ -40,11 +40,15 @@ describe("notes toy", () => {
 describe("trust toy", () => {
   test("the best setting depends on the task", () => {
     expect(cheapest("digest")).toBe("sampled");
-    expect(cheapest("tickets")).toBe("sampled");
+    expect(cheapest("tickets")).toBe("filtered");
     expect(cheapest("emails")).toBe("checked");
   });
   test("not looking always costs more than a sample", () => {
     for (const t of ["digest", "tickets", "emails"] as const) expect(cost(t, "alone").total).toBeGreaterThan(cost(t, "sampled").total);
+  });
+  test("the script stops known mistakes and lets a new kind through", () => {
+    expect(cost("emails", "filtered").caught).toEqual([9, 23]);
+    expect(cost("emails", "filtered").cleanup).toBeGreaterThan(0);
   });
 });
 

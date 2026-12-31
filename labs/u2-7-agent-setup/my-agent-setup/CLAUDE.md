@@ -4,8 +4,8 @@
 Your personal CLAUDE.md. Claude Code loads it at the start of every session in this folder.
 To use it in every project instead, copy the rules to ~/.claude/CLAUDE.md.
 
-Add a line only when you've corrected the same thing twice. One line per rule,
-concrete enough to check. Delete these comments and the examples you don't use.
+Corrected the same thing twice? If a script could catch it, have the agent write one
+instead. If it couldn't, add a line here. One line per rule, concrete enough to check. Delete these comments and the examples you don't use.
 Keep it under about 50 lines. Long procedures go in a skill, not here.
 -->
 

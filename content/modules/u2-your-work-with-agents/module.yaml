@@ -113,6 +113,8 @@ lessons:
         for: "The three things that let private data get out"
       - fact: claude-code-approval-fatigue
         for: "How often people say yes to requests"
+      - fact: auto-mode-classifier
+        for: "How auto mode decides, and that it can be wrong"
       - fact: mcp-trust-and-injection
         for: "Trusting a server, and running without anyone to ask"
       - fact: mcp-add-and-scopes
