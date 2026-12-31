@@ -63,3 +63,24 @@ cards:
       - "Has engineering decide whether to keep or rewrite the code, and names an owner."
       - "Asks for a security review and tests, and says what could go wrong without them."
       - "Includes a plan for helping customers when it breaks."
+
+  # 04 · Decide if a design is good enough
+  - id: p3.c.parking-app
+    lesson: 04-is-it-good-enough
+    objective: p3.judge
+    prompt: "You work on an app that people use to pay for parking. An agent made two working versions of the payment screen. One has a big map and looks great in the office. The other is a plain form. Your colleagues have only tried them indoors, with a parking spot that exists and a card that works. Your manager says, \"They both work, so pick the nicer one.\" What do you look at before you choose, and how do you decide what gets fixed first?"
+    answer: "I'd try both the way a driver would: outdoors on a phone, in a hurry, with a card that gets refused and with no signal. I'd also check that somebody who can't see the map can still pay. For each problem, I'd ask what it leads to. If a driver thinks they've paid and they haven't, they'll get a fine, so I'd fix that before anything that's only slow or ugly. Then I'd pick the version that can be made safe in the time we have, and write down what we're leaving for later."
+    rubric:
+      - "Tries both versions in real conditions, including when something fails."
+      - "Fixes what would hurt a driver first, such as thinking they've paid when they haven't."
+      - "Picks one, and says what weakness is left for later."
+
+  - id: p3.c.choir-signup
+    lesson: 04-is-it-good-enough
+    objective: p3.judge
+    prompt: "You organize a large community choir. A friend who designs websites made a page where singers say which rehearsals they'll miss. On your phone, you ticked the dates you'd be there, because the heading \"I can't come\" had scrolled off the top. Two other singers did the same, so you nearly canceled a rehearsal that most people were coming to. Your first draft to your friend says, \"The page is confusing, can you redo it?\" What would you write instead?"
+    answer: "\"Three of us filled this in on our phones and ticked the dates we could come, when the page wanted the dates we couldn't. By the time you reach the dates, the heading 'I can't come' has scrolled off the top. I nearly canceled a rehearsal because of it. Could you find a way to make it clear what a tick means, right where people are ticking? The list of dates is fine as it is.\" That tells my friend what happened and why it matters, and leaves the design to them."
+    rubric:
+      - "Says who had the problem and when: singers filling it in on a phone."
+      - "Says what they did and what it led to, so that my friend can see it for themselves."
+      - "Describes the problem before any fix, and leaves room for my friend's own idea."

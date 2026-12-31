@@ -10,6 +10,7 @@ test.describe.configure({ timeout: 180_000 });
 const EXERCISES = [
   { path: "/m/j1-concepts-that-drive-decisions/01-tiers-effort-and-the-costqualityspeed-dial", hidden: "I'd move this job to setting B", points: 3 },
   { path: "/m/p2-ai-in-your-product-process/04-run-it-as-a-team", hidden: "They practice once a month", points: 5 },
+  { path: "/m/p3-prototyping-to-learn/04-is-it-good-enough", hidden: "Carl could go home while a patient", points: 4 },
   { path: "/m/u3-scaling-yourself/01-the-trust-ladder", hidden: "So you could tell Jordan", points: 3 },
 ];
 

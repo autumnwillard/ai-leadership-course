@@ -168,6 +168,7 @@ Two different uses of AI, kept apart on purpose: P2 is AI in the team's *own pro
 1. **Decide if you need a prototype.** Start from the question → decision drill.
 2. 🧪 [T/C] **Build a prototype and test it on a colleague.** A 20-minute prototype that answers one question, plus the reflection. Not graded on code.
 3. **When a customer thinks your prototype is real.** Sales promised it to a customer → branching scenario, ending with a prototype-to-production policy.
+4. **Decide if a design is good enough.** Three working versions of one screen → look at the bad days, pick one, choose what to fix first, and write feedback a designer can use.
 
 ### P4. Specs agents can execute (0.5 h)
 1. 🧪 [T] **Write rules an agent can build from.** Let an agent build it, then fix the spec, not the output.
