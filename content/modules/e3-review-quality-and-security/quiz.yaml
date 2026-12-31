@@ -1,7 +1,6 @@
 # E3 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
-# Only E3.2 is written so far, so every question is about that lesson.
 title: "Review, quality and security quiz"
-intro: "Four situations about turning repeated review comments into checks. For each one, pick what you'd do and say how sure you are. You need 75% to pass, and you can retake it any time."
+intro: "Seven situations about code review: what to turn into a check, and what a person has to read. For each one, pick what you'd do and say how sure you are. You need 75% to pass, and you can retake it any time."
 pass: 0.75
 questions:
   - id: e3.q.form-dates
@@ -76,3 +75,59 @@ questions:
       - text: "Have an agent rewrite it so that it skips the notes and only looks at code"
         why: "The false alarms would stop. But you'd be looking after a check for a mistake that can't happen anymore."
     explain: "A check is worth having while the mistake can still happen. When it can't, the check is one more thing to look after. Its owner should look now and then at what it has stopped, and say when it's time to delete it."
+
+  # 03 · Decide which code changes a person has to read
+  - id: e3.q.new-corner
+    objective: e3.lanes
+    lesson: 03-risk-classified-review-lanes
+    type: single
+    scenario: "You manage the engineers at a company that makes an app for pharmacies. A person reads every change to prescriptions, payments and sign-in, and an AI reviewer approves everything else. That has gone well since summer. On Monday your team starts on something new: the app will text patients when their medicine is ready. Agents will write most of it."
+    prompt: "What do you do about the rules?"
+    options:
+      - text: "Leave them, because the AI reviewer has done well since the summer"
+        why: "It did well on work that you already knew. A text that names somebody's medicine to the wrong person can't be taken back, and your rules would let it through."
+      - text: "Send the whole texting feature to a person, before the first change arrives"
+        correct: true
+        why: "No rule mentions texts yet, so they'd go wherever everything else goes. You know that this place is risky, so say so now."
+      - text: "Ask the agents to mark the texting changes that they think are risky"
+        why: "The author of a change would be deciding whether it gets read. An agent that has misunderstood something won't mark it."
+      - text: "Wait for the first few texting changes, and then see which rules they need"
+        why: "Those first few would go out with only an AI reviewer. You'd learn which rule you needed from a patient."
+    explain: "When a list names the dangerous places and lets the rest through, somebody has to add to it whenever the product grows. The start of a new project is a good time to do that. The other way is to send everything that no rule mentions to a person, which costs more hours."
+
+  - id: e3.q.backtest
+    objective: e3.lanes
+    lesson: 03-risk-classified-review-lanes
+    type: single
+    scenario: "You run the engineering team at a company that sells train tickets online. You've written rules that would let half of all changes go out without a person reading them. You have a list of the last 200 changes. Five of them had to be undone, and one of those five sold 80 seats that didn't exist."
+    prompt: "What do you do with the list before you turn the rules on?"
+    options:
+      - text: "See how many of the 200 would skip a person, and work out the hours that your engineers would save"
+        why: "You need that number too. But it would look just as good if all five bad changes went straight out."
+      - text: "Have an AI reviewer read all 200 again, and count the problems that it finds"
+        why: "That tells you something about the reviewer. It doesn't tell you where your rules would have sent anything."
+      - text: "Work out which lane each of the five would have gone to, and what would have stopped it"
+        correct: true
+        why: "You know how these five turned out, so they show you what your rules miss. Start with the one that sold the seats."
+      - text: "Write one new rule for each of the five, so that none of them can happen again"
+        why: "You don't know yet whether the rules you have would stop them. Five narrow rules also won't fit the next mistake, which will be a different one."
+    explain: "Old changes are useful because you know the answers. After that, let the rules run for a week or two on new changes without letting them decide, and compare them with what your engineers chose."
+
+  - id: e3.q.may-approve
+    objective: e3.lanes
+    lesson: 03-risk-classified-review-lanes
+    type: multi
+    scenario: "You manage the engineers at a company whose app lets people book tennis courts. An AI reviewer has been leaving comments on changes for two months, and it's usually right. You want it to approve some kinds of changes with no person involved. You can put back an earlier version of the app in ten minutes."
+    prompt: "Which of these can it approve by itself? Choose all that apply."
+    options:
+      - text: "A change that makes the list of courts load faster"
+        correct: true
+        why: "You can tell from the code whether it still shows the same courts, and you can put the old version back in ten minutes."
+      - text: "A change that refunds people when it rains"
+        why: "Putting the old version back doesn't bring the money back. The reviewer also can't know what you promised about rain."
+      - text: "A change that moves the search box to the top of the screen"
+        correct: true
+        why: "If it looks wrong, people see it at once, and nobody has lost anything."
+      - text: "A one-line change to the rules for what the reviewer can approve"
+        why: "This decides what gets read from now on. A person should choose that, however short the change is."
+    explain: "Ask two things: can you undo it today, and can somebody tell from the code alone that it's right? The refund fails both. The change to the rules looks tiny, but every later change depends on it."

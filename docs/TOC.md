@@ -134,7 +134,7 @@
 ### E3. Review, quality and security (1.25 h)
 1. **When PR volume triples.** Where the queue moves: review, then tests, then merging. What an AI reviewer catches and misses → bottleneck simulator.
 2. 🧪 [T] **Turn a repeated review comment into a check.** Decide which repeated comments a script could catch, and which to make impossible or leave to a person. Test the check on good and bad changes, run it on everybody's, and tell the team.
-3. **Risk-classified review lanes.** Which changes a person must read, and which an AI reviewer can clear → design lanes for a fictional codebase.
+3. **Decide which code changes a person has to read.** Write rules that send each change to a person, an AI reviewer or the automatic checks, try them on last month's changes, and find out what slips through.
 4. **Agent security controls.** Sandboxing, least privilege, secrets → the "can it access prod?" and "can it run overnight or auto-merge?" Ask cards.
 5. **Postmortem.** An agent-caused incident → pick the 3 changes that would have prevented it.
 

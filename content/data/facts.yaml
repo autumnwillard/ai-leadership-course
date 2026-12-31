@@ -2652,3 +2652,53 @@
   confidence: primary
   notes: '"many harnessed loops running at once, fed by a queue of work and drained through a review gate into production". "you can only hand a loop as much autonomy as you can cheaply and reliably verify, and not one inch more". The biography at addyosmani.com/bio says that, as of 2026, Osmani works at Anthropic on Claude Code, which Anthropic sells.'
   tags: [l1]
+
+- id: rewind-ai-approves-changes
+  claim: 'Rewind, which sells backups of business data, lets an AI reviewer be the only reviewer for low-risk code changes. It first simulated its rules on about 3,000 old changes, then ran a week in which the reviewer gave verdicts and blocked nothing. After its first week live, about 40% of changes came back as approved by AI, with no incidents linked to them.'
+  source: https://rewind.com/blog/ai-approve-pull-requests-safely/
+  sourceTitle: 'Dave North, Rewind, "How we let AI approve pull requests (safely)"'
+  date: "2026-06-01"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"a PR''s risk has almost nothing to do with its line count." "roughly three thousand historical PRs". "Diff Vader spent its first week in shadow mode". "Around 40% of PRs come back as auto-approve". "Zero reverts and zero incidents". "Read them as directional (small sample, still expanding), not a final verdict". North leads the technical operations group. The company reports on its own tool, which it doesn''t sell. Changed October 1, 2026.'
+  tags: [e3]
+
+- id: meta-radar-low-risk-review
+  claim: 'Meta engineers report that RADAR, a system that reviews and lands low-risk code changes automatically, has reviewed more than 535,000 changes and landed more than 331,000. Changes made by a fully specified script skip review one by one, because the script was reviewed, and AI-written ones are each checked. The rate of production incidents was one fiftieth of that for other changes.'
+  source: https://arxiv.org/abs/2605.30208
+  sourceTitle: 'Adams et al., Meta, "Automating Low-Risk Code Review at Meta"'
+  date: "2026-06-12"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Read in full as version 2, arxiv.org/html/2605.30208. "RADAR has reviewed 535K+ diffs and landed 331K+." Deterministic codemods "bypass per-diff AI review entirely because the transformation itself has been vetted at the codemod level". The incident rate is 1/50 and the revert rate 1/3 of other changes: "this is not a causal estimate". Higher-risk changes go to people, so the groups differ. The authors work at Meta.'
+  tags: [e3]
+
+- id: claude-approvals-observe
+  claim: 'Claude Approvals is a check on GitHub that follows a team''s rules about how many people must approve a change and where Claude may approve it. In observe mode it shows what the rules would decide without enforcing them. It is a public beta for Team and Enterprise plans.'
+  source: https://code.claude.com/docs/en/approvals
+  sourceTitle: "Claude Code docs: Claude Approvals"
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Undated page; the date is when it was read. "start your policy in observe mode, where the Claude Approvals check shows what your policy would decide." A condition can use facts such as lines changed, and "a model''s judgment on a question such as how risky the change is". Anthropic sells it and bills by tokens, also in observe mode.'
+  tags: [e3]
+
+- id: claude-approvals-steered
+  claim: 'Anthropic warns that what the author of a change writes can steer a model''s answer about it, and so lower what the change needs before it goes in.'
+  source: https://code.claude.com/docs/en/approvals-github-rules
+  sourceTitle: "Claude Code docs: Claude Approvals and your GitHub rules"
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Undated page; the date is when it was read. "A pull request''s author''s text can steer a classifier''s answer." "a steered answer can lower what the pull request needs."'
+  tags: [e3]
+
+- id: claude-approvals-protected-files
+  claim: 'Claude Approvals normally asks for a person when a change edits a file that controls how changes are reviewed, such as the rules themselves.'
+  source: https://code.claude.com/docs/en/approvals-policy
+  sourceTitle: "Claude Code docs: Claude Approvals policy file reference"
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Undated page; the date is when it was read. "An edit to one can weaken the review of later pull requests." Approvals "normally asks for a person" on a change to a protected file where a rule covers it.'
+  tags: [e3]

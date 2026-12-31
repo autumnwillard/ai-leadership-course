@@ -1,0 +1,159 @@
+import { OverlapToy } from "@/components/toys/overlap-toy";
+import { ParcelsToy } from "@/components/toys/parcels-toy";
+
+<Step>
+
+## Write the rules, then run them
+
+In this lesson you'll write the rules that decide which code changes a person has to read, before anybody has looked at them. You'll try your rules on a month of past changes, where you already know what went wrong, and then find out what they miss.
+
+You manage the engineers at a made-up company that runs parcel lockers in apartment buildings. A courier puts a parcel in a locker, and your app sends the resident a code that opens the door. <Term id="agent">Agents</Term> write most of the code now. Last month they made 40 changes, and your engineers read all of them. That took 46 hours. Toward the end people were reading in a hurry, and two bad changes got past them. One turned off sign-in for a night, and it was only two lines long. The other deleted the records of parcels that were still in the lockers.
+
+You can spare 30 hours next month, so some changes will have to go out without a person. You can't choose them one at a time, because to choose, somebody would have to read them. You need rules that work from the outside of a change: which files it touches, what kind of change it is, how big it is, and what its author says about it.
+
+There are three places a rule can send a change. People call them lanes. In the first, it goes out as soon as the automatic tests pass. In the second, a separate agent reads it first, and can send it back. In the third, one of your engineers reads it.
+
+<ParcelsToy />
+
+</Step>
+
+<Step>
+
+## What a rule can see
+
+A rule about size feels natural, and it's wrong in both directions. The change that turned off sign-in was two lines long. The one that called every "box" a "locker" was 900 lines, and it couldn't hurt anybody. Rewind, a company that sells backups of other companies' data, built its own system like this one. Dave North, who leads its technical operations, writes that a change's risk ["has almost nothing to do with its line count"](https://rewind.com/blog/ai-approve-pull-requests-safely/).
+
+The place a change touches tells you more, because you know what can go wrong there. So does the kind of change, if a script can confirm it. "A tool renamed something and changed nothing else" is a fact you can check. "This is low risk" is only an opinion.
+
+You probably also found out that rules get in each other's way. Letting every change of wording through saves hours, until one of them is the price on the pay page. That's why the stricter rule should win.
+
+And your rules only know about the past. Nobody had a rule about cameras, because there weren't any. What happened to that change depended on the line that's easiest to forget, "everything else". If that goes to a person, new things get read, and you pay for it in hours. If it goes to an AI reviewer, you have to think of each new danger yourself.
+
+<DecisionFlow
+  title="Ask about the danger first, and send whatever is left to a person"
+  steps={[
+    {
+      ask: "Does it touch a place where a mistake can't be taken back?",
+      hint: "Payments, sign-in, door codes, saved records, settings, or these rules",
+      yes: { title: "A person reads it", text: "However small it is, and whatever kind it is.", icon: "person", tone: "amber" },
+    },
+    {
+      ask: "Can a script confirm that it's harmless?",
+      hint: "A rename done by a tool, or only tests added",
+      yes: { title: "Checks only", text: "It goes out when the tests pass.", icon: "check", tone: "teal" },
+    },
+    {
+      ask: "Is it ordinary work that you could undo today?",
+      hint: "A new button, or a page that loads faster",
+      yes: { title: "An AI reviewer reads it", text: "It can approve the change or send it back.", icon: "agent" },
+    },
+  ]}
+  otherwise={{ title: "A person reads it", text: "It's new, or nobody can say what it is.", icon: "person", tone: "amber" }}
+/>
+
+</Step>
+
+<Step>
+
+## What an AI reviewer can approve
+
+An AI reviewer is good at finding code that doesn't do what it's meant to do. In the toy, it noticed that the links for resetting a password never stopped working. It missed the refunds that were paid twice, because nothing in the change said that the front desk sends refunds too. It can't tell you that the code does the wrong thing if nobody has written down what the right thing is.
+
+So let it approve a change by itself only when both of these are true: the change can be undone the same day, and somebody who has never met your team could tell from the code whether it's right. Everywhere else it can still read the change first and leave comments, and then a person approves it.
+
+There are two more limits, whatever the change is:
+
+- **The agent that wrote the change doesn't choose its lane.** In the toy, "low risk" was on the harmless changes, and also on the cameras. An agent usually isn't lying when it says that. It's judging its own work, from the same misunderstanding that caused the mistake. So a rule can use "the author isn't sure" to be stricter, but never "the author is sure" to be less strict.
+- **A change to the rules always goes to a person.** Otherwise an agent that keeps getting stuck could fix that by editing the rules.
+
+Claude Approvals, which Anthropic sells, lets you write rules like these, and a rule can also ask a model how risky a change is. Its documentation warns that [the author's text "can steer"](https://code.claude.com/docs/en/approvals-github-rules) the model's answer. It also [asks for a person](https://code.claude.com/docs/en/approvals-policy) when a change edits the rules, in most cases.
+
+<Check
+  id="e3-3.check-hospital"
+  objective="e3.lanes"
+  question="You manage the engineers behind a hospital's website. An AI reviewer has read alongside your team for a month, and it's been right each time. Now you'll let it approve one kind of change by itself. Which one?"
+  options={[
+    "Changes to visiting hours, since each one is a single line",
+    "Changes to who can open test results, since it has never missed one so far",
+    "Changes to how the list of doctors is sorted and filtered on the page",
+    "Any change that its author has marked as low risk, up to 50 lines",
+  ]}
+  answer={2}
+  why={{
+    0: "The code would be fine whether it says 2 pm or 4 pm. Only somebody at the hospital knows which one is right.",
+    1: "A month without a miss doesn't tell you much about a rare mistake. This one would show somebody's results to a stranger, and you can't undo that.",
+    3: "Then whoever writes the change decides if it gets read. An agent that misunderstood the job will still call it low risk.",
+  }}
+  explain="If the list sorts wrongly, you can see that from the code or the page, and put it back in minutes. The other three need something the reviewer doesn't have: a fact from the hospital, a way to undo it, or an opinion that isn't the author's."
+/>
+
+</Step>
+
+<Step>
+
+## Two changes that are fine until they meet
+
+Every rule so far looks at one change at a time, and so does whoever reads it. Agents often make several changes on the same day, and they don't know about each other. Here are two that would have passed in any lane.
+
+<OverlapToy />
+
+Reading each one more carefully wouldn't have helped. The mistake wasn't in either of them. What helps is a test of what you want to stay true, such as "a code never opens a locker with somebody else's parcel in it", and running it on all the changes together, just before they go out. You can also add a rule: when two waiting changes touch the same part of the app, one person reads both.
+
+</Step>
+
+<Step>
+
+## Try your rules before you turn them on
+
+In the toy, you could run your rules on a month where you knew the answers. You can do that at work too. Take the last month or two of changes, and mark the ones that you had to undo or that caused trouble. Then look at which lane each of them would have gone to. An agent can write the script that does this in an afternoon.
+
+Rewind did it with [about 3,000 old changes](https://rewind.com/blog/ai-approve-pull-requests-safely/) before it built the tool. Then its reviewer spent a week giving its opinion on every new change without being able to approve one, and engineers compared that with what people had decided. Claude Approvals has [the same kind of trial](https://code.claude.com/docs/en/approvals), called observe mode. After its first week for real, Rewind reported that about 40% of changes were approved by AI and that none had caused an incident. That's a small sample, as it says itself.
+
+At Meta, engineers [describe a system](https://arxiv.org/abs/2605.30208) that has read more than 535,000 changes and let 331,000 of them out. When a script made the change, like your rename, people review the script once and not every change it makes. Each change that an AI wrote gets looked at separately. Meta says the changes that went through this system caused incidents one fiftieth as often as the others. But it only took the low-risk ones, so that doesn't show that AI reads better than people do.
+
+</Step>
+
+<Step>
+
+## Keep reading some of the lane that nobody reads
+
+Once a lane skips people, nobody finds out when it starts to go wrong. So choose a few of its changes at random every week and have somebody read them. Suppose 1 in 20 of the changes in that lane is bad. If you read five a week, you have about a 1 in 4 chance of finding a bad one in the first week, and about 2 in 3 within a month. That's slow, so it won't replace your rules. But it tells you whether "harmless" is still true.
+
+When you find a bad one, ask what a rule could have seen. If there's an answer, change the rules, and run the new ones on the old changes again. If there isn't, that kind of change belongs with a person.
+
+<WriteThenCompare
+  prompt="Write your plan for the lockers company, or for your own team. What will somebody read every week in the lanes that skip people, what would make you send a kind of change back to a person, and who can change the rules?"
+  rows={7}
+  checklist={[
+    "Says how many changes somebody reads each week, and that they're chosen at random.",
+    "Names a result that sends a kind of change back to a person, without a discussion first.",
+    "Says who can change the rules, and it isn't an agent.",
+    "Says when you'll look for new parts of the app that no rule mentions.",
+  ]}
+>
+
+> **Every Friday,** one engineer reads five changes that no person read that week. A script picks them at random. It takes about an hour, and it comes out of our 30.
+>
+> **If one of the five should never have gone out,** that kind of change goes to a person from Monday. It can go back once we've changed the rule and tried it on the last two months.
+>
+> **The rules are in a file,** and any change to that file needs me or Kim, our most senior engineer. An agent can suggest one.
+>
+> **Whenever we start something new,** like the cameras, it goes to a person for the first month. Then we decide whether it needs a rule of its own.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- A rule can see **where** a change is, **what kind** it is and **how big** it is. The place tells you the most, and the size tells you the least.
+- When two rules fit, **the stricter one wins**. Decide on purpose where **everything else** goes.
+- Let an AI reviewer approve what you can **undo today** and what can be judged **from the code alone**.
+- The agent that wrote a change **never picks its lane**, and changes to the rules go to a person.
+- Try your rules on **last month's changes** first. Then keep reading **a few at random** in the lane that skips people.
+</Callout>
+
+**Try it this week:** list your team's last 40 changes, and mark the ones you had to undo or fix in a hurry. For each of those, write down what you could have known from the outside. If the same place comes up twice, you have your first rule.
+
+</Step>
