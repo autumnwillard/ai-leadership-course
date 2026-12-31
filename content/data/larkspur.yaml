@@ -38,6 +38,9 @@ messages:
   minutes_to_sort_one: 4
   minutes_to_check_one: 1
 
+# Moving new customers' old appointment books into Larkspur by hand (J2.3)
+old_books: { a_month: 60, spreadsheets: 42, paper_diaries: 18, dollars_each_by_hand: 30 }
+
 outlook_bug:
   lost: 1 in 50 # bookings that never reach Outlook (U0.4)
 

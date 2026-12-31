@@ -75,7 +75,7 @@
 ### J2. Tools, vendors and hype (1.25 h)
 1. **Reading claims.** Benchmarks, demos, and the real range of productivity evidence → claim triage.
 2. **Agent washing and the demo-to-production gap.** → red-flag hunt in a vendor demo.
-3. **The vendor call.** → role-play: push back on a pitch.
+3. **Get past the demo on a sales call.** Ask for evidence on cases like yours → a 30-minute call, then sign, try it or say no, and write the terms of a trial.
 4. 🧪 [T] **Your personal eval set.** 8–10 of your real tasks, run on two tiers or tools and compared. This is your launch-day answer to "should we switch?"
 5. **Tool sprawl.** Approve, consolidate or deny five team requests.
 

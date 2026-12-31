@@ -1,0 +1,139 @@
+import { VendorCallToy } from "@/components/toys/vendorcall-toy";
+
+<Step>
+
+## A great demo, and a boss who's ready to sign
+
+In this lesson you'll have a sales call with a company that wants to sell you an AI product. You'll find out whether it would work for you, and then decide whether to sign, try it first or say no.
+
+You're a product manager at <Term id="larkspur">Larkspur</Term>, a made-up company that sells a scheduling app to clinics and salons. When a new customer joins, somebody has to copy all their future appointments from their old appointment book into Larkspur. Two people on your team do that by hand. They get about 60 books a month, and each one takes about an hour, which costs Larkspur $30. New customers wait five days for it, and they can't use the app properly until it's done.
+
+Last week, a company called Bookferry showed you and Gwen, the VP of Product, an AI that does the job. They gave it an old appointment book, and two minutes later every appointment was in the right place. Gwen loved it and wants to sign this week.
+
+You liked it too. But your 60 books aren't all like the one in the demo. Some are spreadsheets, and others are photos of a paper diary with things crossed out. If an appointment ends up at the wrong time, a client arrives and nobody is expecting them. So you've asked for one more call before Gwen signs.
+
+</Step>
+
+<Step>
+
+## Have the call, then decide
+
+You're talking to Wren, who works in sales at Bookferry. Wren believes in the product and has a target to reach this month. They won't lie to you, but they won't bring up the weak spots unless you ask.
+
+<VendorCallToy />
+
+</Step>
+
+<Step>
+
+## What makes a seller tell you more?
+
+"Is our data safe?" and "Where do our clients' names go?" are about the same worry. But the first can be answered with a yes, so that's what you get. The second can only be answered with a place, a person or a number. If Wren doesn't know, they have to go and find out, and that's useful too.
+
+How you ask matters as much. Wren has the same bad news to give you either way, and they're more likely to give it to somebody who's trying to solve a problem with them. "So the demo was misleading?" may be a fair thing to think. But it gives Wren something to defend, and you use up minutes on it. If you've said something like that, it's fine to say sorry, explain what you're worried about, and carry on.
+
+There are six things worth finding out about almost any AI product you might buy:
+
+1. **Does it work on cases like yours?** Ask them to run about 50 of your own, including some that went wrong. Take out private details first.
+2. **What do people do behind the scenes?** People checking the AI's work can be a good thing. You need to know because it affects how fast it is, and who sees your data.
+3. **What happens to your data?** Ask where it goes, who sees it, how long they keep it, and whether they use it to improve their product. Your legal or privacy team has to approve the answer.
+4. **What will it cost?** Ask for the price at the amount you'd use, and the price when you renew.
+5. **Who notices a mistake, and who fixes it?**
+6. **How do you stop?** Ask how much notice you have to give, and what you get back.
+
+A seller may also show you test scores or quotes from happy customers. They tell you that it worked for somebody, so ask what those customers used it on, and then ask for the same thing on your own cases.
+
+<DecisionFlow
+  title="What you've found out points to what to do next"
+  steps={[
+    {
+      ask: "Even if it works, would it cost more than it's worth to you?",
+      hint: "By hand it's $30 a book. Next year it's $35.",
+      yes: { title: "Say no, and show the numbers", text: "Or ask for a price that would change your mind.", icon: "door", tone: "azure" },
+    },
+    {
+      ask: "Is there still something you can only learn by using it?",
+      hint: "Whether 60 real books a month come back on time.",
+      yes: { title: "Pay for a small trial", text: "Agree in writing on what counts as a pass.", icon: "search" },
+    },
+  ]}
+  otherwise={{ title: "Sign for the part that works", text: "Put the price, the data rules and how you leave in the contract.", icon: "note", tone: "teal" }}
+/>
+
+A good answer may still disappoint somebody. Gwen wanted this running before January, and a trial takes six weeks. You can tell them what you're waiting for and which day you'll know, and that's easier to accept than "I'm not sure about it".
+
+</Step>
+
+<Step>
+
+## Write down what counts as a pass
+
+Suppose you chose the trial. You and Wren have agreed on six weeks for $1,500, starting on Monday. In your 50 old books, it got 34 of 35 spreadsheets right, but only 6 of 15 paper diaries.
+
+If you don't agree now on what counts as a pass, everyone will decide at the end, when Gwen is hoping for a yes and Wren needs one. So send an email today.
+
+<WriteThenCompare
+  prompt="Write the email to Wren that sets the terms of the trial. Five or six sentences are enough. Choose your own pass marks, and make sure that somebody who wasn't on the call could tell whether it passed."
+  rows={8}
+  checklist={[
+    "Says which books will be tried, including the difficult ones.",
+    "Gives a number that counts as a pass, and says what makes a book right.",
+    "Says who checks the results.",
+    "Says what happens to clients' names during the trial and afterward.",
+    "Says what happens on the last day if it passes, and if it doesn't.",
+  ]}
+>
+
+> Hi Wren,
+>
+> Thanks for being so open on the call. Here's what I'd like us to agree on before Monday.
+>
+> For six weeks we'll send you every new book, spreadsheets and paper diaries, in the order they arrive. A book is right if every appointment has the correct client, day and time, and two people on my team will check them all. Spreadsheets pass if at least 95 in 100 are right and they come back within two working days. Paper diaries pass if at least 90 in 100 are right, and we'll count them separately.
+>
+> Please delete our books within 30 days of the trial ending, and don't use them to improve your product. Our legal team will send the wording, and we can't start until both sides have agreed to it.
+>
+> If either kind passes, we'll talk about a contract for that kind, with the second-year price written in. If neither does, we stop, and we owe nothing beyond the $1,500. Does that work for you?
+
+Your pass marks can be different. What matters is that you chose them from what a mistake costs you, before you saw the results. Counting the two kinds of book separately matters as well, because lots of easy spreadsheets could hide the diaries that went wrong.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+## Try it with another seller
+
+<Check
+  id="j2-3.check-recipes"
+  objective="j2.vendor"
+  question="You manage the engineers at a company that delivers groceries. A vendor's AI answers customers' calls about missing items. In the demo it handled three calls perfectly. You have time for one more question. Which do you ask?"
+  options={[
+    "“Which other grocery companies are using it, and are they happy with it?”",
+    "“Could it answer 50 of our recorded calls, including ones that ended badly?”",
+    "“How do we know that you didn't choose three easy calls for the demo?”",
+    "“How does your AI compare with the others in independent tests?”",
+  ]}
+  answer={1}
+  why={{
+    0: "The seller will name the happy ones. Their customers may also call about simpler things than yours do.",
+    2: "They probably did choose easy calls, as most people would. You'd get an awkward moment and still not know how it handles yours.",
+    3: "A good score would tell you that it did well on somebody else's test. Your callers may ask for very different things.",
+  }}
+  explain="It gives the seller something they can do, and you'll both see the result. Take out private details first, and check that you're allowed to share the recordings. Choose the calls yourself, so that you get the difficult ones too."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- Ask questions that can only be answered with **a number, a place or a person.**
+- Ask to run it on **about 50 of your own cases,** including some that went wrong.
+- Find out **who does the work, where your data goes, the renewal price, who fixes mistakes and how you leave.**
+- If you try it, agree in writing on **what counts as a pass** before you start.
+</Callout>
+
+**Try it this week:** choose one AI product that your team pays for or is thinking about. See which of the six questions you can answer today, and email the vendor about one that you can't.
+
+</Step>

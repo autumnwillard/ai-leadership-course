@@ -25,7 +25,9 @@ const PAGES = [
   "/m/j1-concepts-that-drive-decisions/quiz",
   "/m/e3-review-quality-and-security/quiz",
   "/m/u2-your-work-with-agents",
-  "/m/j2-tools-vendors-and-hype", // nothing written yet
+  "/m/j2-tools-vendors-and-hype",
+  "/m/j2-tools-vendors-and-hype/quiz",
+  "/m/j5-risk-and-governance", // nothing written yet
   "/m/j2-tools-vendors-and-hype/01-reading-claims",
   "/glossary",
   "/review",
