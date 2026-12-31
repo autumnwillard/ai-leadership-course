@@ -31,7 +31,6 @@ cards:
       - "Keeps one script for everybody, wherever it runs."
       - "Names one owner for the check."
 
-  # 01 · Keep up when code changes triple
   - id: e3.c.next-wait
     lesson: 01-when-pr-volume-triples
     objective: e3.flow
@@ -51,3 +50,23 @@ cards:
       - "Explains that choosing between finished changes uses the time that's already short."
       - "Moves the choice to before the work starts, such as picking from a list."
       - "Admits what's lost, or says when you'd start more again."
+
+  - id: e3.c.small-is-safe
+    lesson: 03-risk-classified-review-lanes
+    objective: e3.lanes
+    prompt: "You manage the engineers at a company that makes software for schools. They can't read every code change anymore, because agents write so many. A senior engineer suggests a simple rule: anything under 25 lines goes out as soon as the automatic tests pass, and a person reads the rest. What do you say, and what would you suggest?"
+    answer: "The size doesn't tell us much. One line in a settings file could let parents see every pupil's grades, and a tool that renames something could change a thousand lines without hurting anybody. I'd start with where a change is. Anything that touches grades, sign-in, payments or saved records goes to a person, however short it is. Renames done by a tool and changes that only add tests can go out when the tests pass. Before we decide, let's run both versions on last month's changes and see where the ones we had to undo would have gone."
+    rubric:
+      - "Gives an example of a short change that does real harm, or a long one that doesn't."
+      - "Suggests rules about the place, and whether a mistake can be undone."
+      - "Tries the rules on past changes whose results are known."
+
+  - id: e3.c.quiet-lane
+    lesson: 03-risk-classified-review-lanes
+    objective: e3.lanes
+    prompt: "You manage the engineers at a company that runs an app for car parks. For three months, an AI reviewer has approved about 60 changes a week that no person has read. Nobody has complained. Your boss asks: \"How do you know that it's still working?\" You realize that you don't. What do you start doing, and what would make you change the rules?"
+    answer: "No complaints only means that nobody has noticed anything. From this week, one engineer reads five of those changes, chosen at random and not because they look odd. We'll also keep a list of every change we had to undo, with the lane it went through. If one of the five shouldn't have gone out, that kind of change goes to a person until we've fixed the rule and tried it on old changes. I'd also look for parts of the app that didn't exist three months ago, because none of our rules mention those."
+    rubric:
+      - "Has a person read a few changes every week, chosen at random."
+      - "Says which result would send a kind of change back to a person."
+      - "Looks for something new that the rules don't cover, or tracks changes that had to be undone."

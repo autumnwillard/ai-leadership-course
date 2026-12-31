@@ -76,9 +76,28 @@ lessons:
       folder: e3-2-log-check
       mode: acceptEdits
   - slug: 03-risk-classified-review-lanes
-    title: "Risk-classified review lanes"
-    summary: "Which changes a person must read, and which an AI reviewer can clear → design lanes for a fictional codebase."
-    minutes: 10
+    title: "Decide which code changes a person has to read"
+    summary: "Write rules that send each change to a person, an AI reviewer or the automatic checks. Try them on last month's changes, and see what they miss next month."
+    minutes: 25
+    objectives: [e3.lanes]
+    goals:
+      - text: "Write rules that decide which code changes a person has to read, and try them on last month's changes first."
+        practice: "Write the rules, then run them"
+      - text: "Say which changes an AI reviewer can approve by itself, and which it can't."
+        practice: "What an AI reviewer can approve"
+      - text: "Plan how you'll notice when the changes that nobody reads start to go wrong."
+        practice: "Keep reading some of the lane that nobody reads"
+    sources:
+      - fact: rewind-ai-approves-changes
+        for: "Risk isn't size, trying the rules on 3,000 old changes, and the first week's results"
+      - fact: meta-radar-low-risk-review
+        for: "How Meta lets low-risk changes out without a person, and what its numbers do and don't show"
+      - fact: claude-approvals-observe
+        for: "Seeing what your rules would decide before they count"
+      - fact: claude-approvals-steered
+        for: "What an author writes can change a model's opinion of the risk"
+      - fact: claude-approvals-protected-files
+        for: "A change to the rules themselves needs a person"
   - slug: 04-agent-security-controls
     title: "Agent security controls"
     summary: "Sandboxing, least privilege, secrets → the \"can it access prod?\" and \"can it run overnight or auto-merge?\" Ask cards."
