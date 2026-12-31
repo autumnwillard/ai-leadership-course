@@ -1,0 +1,59 @@
+# L1 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
+# So far it covers L1.3.
+title: "Leading adoption quiz"
+intro: "Three situations about helping a team learn from each other. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
+pass: 0.8
+questions:
+  - id: l1.q.quiet-second
+    objective: l1.rollout
+    lesson: 03-show-your-session
+    type: single
+    scenario: "You run the fundraising team at a museum. Last week, your most confident colleague opened the first meeting about real AI work with a session where an agent wrote a perfect grant letter. Everybody clapped. You've asked for somebody to go next, and nobody has answered."
+    prompt: "What do you do?"
+    options:
+      - text: "Ask the same colleague to show another one, since people enjoyed it"
+        why: "It would fill the slot. But the others would be even surer that this meeting is for experts."
+      - text: "Make a list, so that everybody has a turn in alphabetical order"
+        why: "You'd get your sessions. But people who feel unsafe would pick something that went perfectly, and nobody would learn much."
+      - text: "Show a session of your own next, where the agent got something wrong"
+        correct: true
+        why: "People then see that an ordinary job with a mistake in it is welcome, and that nothing bad happens to whoever shows it."
+      - text: "Offer a small prize for the most impressive use of AI each month"
+        why: "A prize for impressive work tells people to hide the mistakes, and those are what the others could learn from."
+    explain: "A perfect first session sets a standard that most people don't think they can meet. The quickest way to change it is for the person with the most authority to show something that wasn't perfect."
+
+  - id: l1.q.what-to-ask
+    objective: l1.rollout
+    lesson: 03-show-your-session
+    type: single
+    scenario: "You manage buyers at a chain of garden centers. Ines is showing the others how an agent compared prices from six suppliers. Halfway through, Ines says, \"And here I noticed that one of the prices was for a box of twelve, so I had it start again.\" There's time for one question."
+    prompt: "What do you ask?"
+    options:
+      - text: "\"What made you look at that one price again?\""
+        correct: true
+        why: "The answer is something the other buyers can look for in their own comparisons."
+      - text: "\"How long would it have taken by hand?\""
+        why: "You'd hear a number that sounds good. It wouldn't help anybody find the next wrong price."
+      - text: "\"Did any wrong prices get into last month's orders?\""
+        why: "You may need to know, but ask Ines alone. In front of everybody, it turns a story they offered into an investigation."
+      - text: "\"Have you tried the other AI? I've heard it's better with prices.\""
+        why: "It might be. But the others would start to compare AIs, and Ines's way of finding the mistake would get lost."
+    explain: "The most useful moment in a session is when somebody notices that something is off. They often can't say how they did it until you ask."
+
+  - id: l1.q.make-it-stick
+    objective: l1.share
+    lesson: 03-show-your-session
+    type: single
+    scenario: "You lead the team that writes a city's website. In today's session, a colleague showed that their agent had used last year's opening hours for the swimming pools, and that they caught it by comparing one pool with the sign on its door. Everybody writes pages with opening hours in them. Five minutes are left."
+    prompt: "What do you finish with?"
+    options:
+      - text: "Send everybody the recording, so they can watch the useful parts again"
+        why: "Few people watch a recording of a meeting they were in. When they next write about a pool, it won't be in front of them."
+      - text: "Add \"compare one place's hours with its sign\" to the page checklist, with an owner"
+        correct: true
+        why: "People will meet it at the moment they need it, and somebody will change it when it stops being right."
+      - text: "Ask everybody to be more careful with facts that an agent gives them"
+        why: "They'll agree, and it won't tell them what to check. Your colleague's trick would be forgotten by next week."
+      - text: "Write down all nine tips that came up, and put them on the team's shared drive"
+        why: "It feels thorough. But nobody can start nine habits at once, and few will open the list while they're writing a page."
+    explain: "One small thing in the right place does more than a long record of the meeting. Next time, you can ask if anybody used it, and drop it if they didn't."

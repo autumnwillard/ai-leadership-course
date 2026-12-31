@@ -3,7 +3,7 @@ code: L1
 title: "Leading adoption"
 block: lead
 hours: 1.75
-summary: "Help a team get real results from AI. The lesson that's ready shows how to find the step that holds everything up."
+summary: "Help a team get real results from AI. The lessons that are ready show how to find the step that holds everything up, and how to learn from each other's real work."
 objectives:
   - id: l1.rollout
     text: "Plan adoption around people who show each other, not a mandate."
@@ -44,9 +44,20 @@ lessons:
       - fact: anthropic-ci-strain
         for: "Testing that couldn't keep up at Anthropic"
   - slug: 03-show-your-session
-    title: "Show your session"
-    summary: "Upskilling by reviewing real agent sessions together, not with slide decks."
-    minutes: 15
+    title: "Learn from each other's real AI work"
+    summary: "Run a half-hour meeting where one person shows a session with an agent, mistakes included, and the team leaves with one habit to keep."
+    minutes: 14
+    objectives: [l1.rollout, l1.share]
+    goals:
+      - text: "Host a meeting about somebody's work with an agent, so that the team learns one habit and the person is glad they shared."
+        practice: "Host the first session"
+      - text: "Choose a session that's worth showing, and decide what to leave out."
+        practice: "Choose a session, and what to leave out"
+      - text: "Write an invitation that makes it safe to show a mistake."
+        practice: "Plan the first meeting"
+    sources:
+      - fact: bitly-over-the-shoulder
+        for: "How Bitly's engineers showed each other real work with AI"
   - slug: 04-ship-the-shared-asset
     title: "Ship the shared asset"
     summary: "Turn one person's good setup into the team's: what to share, how people join, who prunes it. Includes Figma's PM OS."

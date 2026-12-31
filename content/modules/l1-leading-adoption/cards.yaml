@@ -1,0 +1,22 @@
+# L1 review cards. Format: see lib/content.ts (CardsMeta); authoring notes in README.md.
+cards:
+  # 03 · Learn from each other's real AI work
+  - id: l1.c.first-session
+    lesson: 03-show-your-session
+    objective: l1.rollout
+    prompt: "You manage a team of recruiters. They've all had training on AI, and hardly anybody uses it. You've asked Femi to show the others how an agent helped them compare applications. It worked in the end, but at first it had ignored everybody whose file was a photo. Femi is nervous about showing that part. How do you prepare, and how do you open the meeting?"
+    answer: "The day before, I'd go through it with Femi, take out the applicants' names and details or use a made-up copy, and agree on what we'll show. I'd tell Femi that the ignored photos are the most useful part, and promise that it won't come up in a review. I'd open the meeting with a mistake of my own that an agent made and I nearly missed. Then I'd ask Femi how they noticed that people were missing, so the others know what to look for."
+    rubric:
+      - "Takes out the applicants' private details beforehand."
+      - "Opens with a mistake of their own, or makes it safe for Femi in another believable way."
+      - "Plans to ask how Femi noticed the problem."
+
+  - id: l1.c.half-hour-gone
+    lesson: 03-show-your-session
+    objective: l1.share
+    prompt: "You run a team of tour guides who use an agent to write their scripts. For the third time, your half-hour session has turned into a debate about which AI writes best. Today, one guide did mention that they always ask the agent where each date comes from, and that it had caught two mistakes. Nobody picked up on it. What do you do before everybody leaves, and what do you change next time?"
+    answer: "I'd stop the debate and go back to what that guide said: ask how it works, and have them show us once. Then we'd write one line into the instructions for our scripts, \"say where each date comes from\", and I'd ask somebody to look after it. Next time, I'd say at the start that we'll talk about the work, and that questions about which AI is best can wait for another day. At the end I'd ask if anybody had used the new line."
+    rubric:
+      - "Goes back to the useful habit before the meeting ends."
+      - "Turns it into one written thing in a place the guides will use, with an owner."
+      - "Has a way to keep the next meeting off the subject of tools."

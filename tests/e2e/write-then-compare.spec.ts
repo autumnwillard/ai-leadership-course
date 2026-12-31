@@ -12,6 +12,7 @@ const EXERCISES = [
   { path: "/m/p2-ai-in-your-product-process/04-run-it-as-a-team", hidden: "They practice once a month", points: 5 },
   { path: "/m/p3-prototyping-to-learn/04-is-it-good-enough", hidden: "Carl could go home while a patient", points: 4 },
   { path: "/m/u3-scaling-yourself/01-the-trust-ladder", hidden: "So you could tell Jordan", points: 3 },
+  { path: "/m/l1-leading-adoption/03-show-your-session", hidden: "including the wrong number they nearly used", points: 4 },
 ];
 
 async function expectNoAxeViolations(page: Page) {
@@ -24,7 +25,7 @@ async function expectNoAxeViolations(page: Page) {
 }
 
 for (const [i, { path, hidden, points }] of EXERCISES.entries()) {
-  test(`${path.split("/")[2]}: write, compare and tick, by keyboard`, async ({ page }) => {
+  test(`${path.split("/").slice(2).join("/")}: write, compare and tick, by keyboard`, async ({ page }) => {
     await page.goto(path);
     const block = page.locator(".wtc");
     const box = block.getByRole("textbox", { name: "Your answer (not saved)" });
@@ -60,7 +61,7 @@ for (const [i, { path, hidden, points }] of EXERCISES.entries()) {
     await expect(page.getByText(hidden)).toHaveCount(0);
   });
 
-  test(`${path.split("/")[2]}: skip the writing on a phone`, async ({ page }) => {
+  test(`${path.split("/").slice(2).join("/")}: skip the writing on a phone`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(path);
     const block = page.locator(".wtc");
