@@ -63,6 +63,27 @@ cards:
       - "Gives a reason that would help with a fourth document."
       - "Says to take out what the job doesn't need."
 
+  # 04 · Know which AI ideas need Legal
+  - id: j5.c.bus-company
+    lesson: 04-regulation
+    objective: j5.duty
+    prompt: "You plan the work for a city's bus app. Three AI ideas are on the list for next month. One finds spelling mistakes in the timetables. One answers passengers in the app as \"Bella, your travel friend\". One reads requests for refunds, and turns down the ones that look dishonest. Your lawyer is busy, and can look at one thing this week. What do you do with each idea, and why?"
+    answer: "The spelling one can start, because it doesn't decide anything about anybody. I'd change Bella, so that it says it's an AI in the first message and people can reach a person. I don't need the lawyer for that. The refunds go to the lawyer before anybody builds them, because the AI would be calling people dishonest and keeping their money. I'd say what it looks at, who it affects, and what a person checks. I'd also ask if it could approve the easy ones, and leave every no to a person."
+    rubric:
+      - "Starts the spelling idea without asking."
+      - "Fixes Bella by telling people clearly that it's an AI."
+      - "Takes the refunds to Legal, because they decide something about a person."
+
+  - id: j5.c.insurance-claims
+    lesson: 04-regulation
+    objective: j5.duty
+    prompt: "You're an engineering manager at an insurance company. An AI chooses which claims get a slow extra check. You compare the results, and people who aren't writing in their first language get the check twice as often. A colleague says: \"It can't be bias. We never told it what language anybody speaks.\" What do you say, and what do you do?"
+    answer: "It doesn't need to be told. It reads what people write, so short or unusual sentences could be standing in for language, and nobody had to mean it. A gap like that isn't proof, because there could be another reason. But people are waiting longer for their money, so I wouldn't leave it running while we argue. I'd go back to choosing the claims the way we did before, and tell Legal today what we compared and what we found. Then we'd look for what causes the gap, take it out, and compare the groups again before we turn it back on."
+    rubric:
+      - "Explains that something else can stand in for a detail that the AI never sees."
+      - "Treats the gap as a reason to stop and look, and not as proof."
+      - "Tells Legal what was compared, and compares again after a fix."
+
   # 05 · Write an AI policy that fits on one page
   - id: j5.c.no-ai-ban
     lesson: 05-a-one-page-ai-policy

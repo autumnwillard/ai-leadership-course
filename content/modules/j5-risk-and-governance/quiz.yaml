@@ -1,6 +1,6 @@
 # J5 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
 title: "Risk and governance quiz"
-intro: "Twelve situations about hidden instructions, limits for agents, private data and the rules a team writes for AI. For each one, pick what you'd do and say how sure you are. You need ten right to pass, and you can retake it any time."
+intro: "Fifteen situations about hidden instructions, limits for agents, private data, when to ask Legal, and the rules a team writes for AI. For each one, pick what you'd do and say how sure you are. You need twelve right to pass, and you can retake it any time."
 pass: 0.8
 questions:
   # 01 · Keep a hidden instruction from leaking your data
@@ -167,6 +167,61 @@ questions:
       - text: "Check everybody's work computer for AI apps before you say anything about it to them"
         why: "You might find some, but not the ones on their phones. And you'd start your new job by showing them that they were right to hide it."
     explain: "Silence after somebody is punished doesn't tell you much. If somebody tells you that customers' details went in, tell Privacy the same day. Once you know what people use and why, getting them access in an hour instead of two days will probably do more than another reminder."
+
+  # 04 · Know which AI ideas need Legal
+  - id: j5.q.apartments
+    objective: j5.duty
+    lesson: 04-regulation
+    type: single
+    scenario: "You run operations for a company that rents out 3,000 apartments. Four of your teams want to start using AI this month, with a tool that's approved for the data they need. The company's lawyer has time to look at one of the four today."
+    prompt: "Which one do you send?"
+    options:
+      - text: "Writing the first draft of the tenants' newsletter, which a colleague edits"
+        why: "A person edits it before anybody sees it, and it doesn't decide anything about a tenant. It can start."
+      - text: "Putting applications in order, so that staff read the strongest ones first"
+        correct: true
+        why: "The order decides who gets a home. If the good apartments go before anybody reads the bottom of the list, the AI has turned those people down."
+      - text: "Attacking a copy of your website with made-up tenants, to find weak spots"
+        why: "It sounds alarming, but it's a copy with nobody's real details in it. Whoever looks after the website is the one to ask."
+      - text: "Looking through three years of repair bills to see which buildings cost the most"
+        why: "It's about buildings and money. Nobody gets or loses anything because of what it finds."
+    explain: "The word \"order\" makes it sound like filing. Ask what happens to whoever comes last. If the answer is that a person misses out on a home, a job or money, Legal needs to see it before it's used."
+
+  - id: j5.q.tom
+    objective: j5.duty
+    lesson: 04-regulation
+    type: single
+    scenario: "You're a product manager at an online furniture store. A new AI assistant will answer questions about deliveries, starting tomorrow. Legal has agreed to everything they were shown. This morning, you notice that somebody has since named it Tom and given it a photo of a smiling man. Nothing on the screen says that it's an AI. Legal is away until next week."
+    prompt: "What do you do?"
+    options:
+      - text: "Launch it as it is, and make sure that it tells the truth if a customer asks"
+        why: "Most people won't think to ask, because they'll believe that they're talking to a man called Tom."
+      - text: "Launch it as it is, and explain in the terms of use that Tom is an AI"
+        why: "Hardly anybody reads those before they ask about a sofa. They'd still think that Tom was a person."
+      - text: "Launch it without the photo, since a name alone doesn't mislead anybody"
+        why: "Plenty of people would still take Tom for a person. Nothing on the screen tells them otherwise."
+      - text: "Take off the name and photo, have it say that it's an AI, and then launch it"
+        correct: true
+        why: "Now it's what Legal agreed to, and customers know what they're talking to before they start."
+    explain: "Not every problem needs a lawyer. Here you can take the problem away in an hour. Tell Legal next week what you changed, so that they hear it from you."
+
+  - id: j5.q.board-game
+    objective: j5.duty
+    lesson: 04-regulation
+    type: single
+    scenario: "You manage a small team that makes board games. The pictures for your next game came straight out of an AI tool. You want to print 20,000 copies and license the characters to a toy company, which would pay you to be the only one that uses them. \"We wrote the prompts and we pay for the tool,\" says a colleague, \"so the characters are ours.\""
+    prompt: "What do you do?"
+    options:
+      - text: "Ask Legal what you could own, before you print or sign anything"
+        correct: true
+        why: "The deal depends on being able to stop others from using the characters. You need to know if you can before you promise it."
+      - text: "Go ahead, since the tool's terms say that customers can sell the pictures"
+        why: "Being allowed to sell a picture is one thing. Being able to stop somebody else from selling it too is another."
+      - text: "Print a copyright notice on every box, and then sign with the toy company"
+        why: "A notice doesn't give you a right that you don't have. The toy company would find that out when somebody copied a character."
+      - text: "Drop the pictures, because nothing that AI makes can be used in a product"
+        why: "You may well be able to use them. The open question is what you can promise to somebody else."
+    explain: "If the pictures were only for a birthday card, it wouldn't matter much who owned them. Here, the money depends on it. Legal may suggest that an artist redraws the characters, and that you keep each version to show what the artist did."
 
   # 05 · Write an AI policy that fits on one page
   - id: j5.q.translations

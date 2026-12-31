@@ -3,7 +3,7 @@ code: J5
 title: "Risk and governance"
 block: judge
 hours: 1.4
-summary: "Keep people's data safe when your team uses AI. Four lessons are ready: how to keep a hidden instruction from leaking your data, how to agree on limits for an agent, what to do when private data ends up in the wrong tool, and how to write a one-page policy people can follow."
+summary: "Use AI at work without giving away private data or treating people unfairly. You'll limit what an agent can do, deal with data that ended up in the wrong tool, spot the ideas that need Legal, and write a one-page policy people can follow."
 artifact: "the one-page team AI policy"
 objectives:
   - id: j5.inject
@@ -100,9 +100,30 @@ lessons:
       - fact: us-copyright-needs-a-person
         for: "When AI output is protected by copyright in the US"
   - slug: 04-regulation
-    title: "Regulation"
-    summary: "EU AI Act dates, US state laws, provider vs. deployer → flag the high-risk features."
-    minutes: 10
+    title: "Know which AI ideas need Legal"
+    summary: "Go through a quarter's AI ideas before anybody builds them. Ask a lawyer about the few that need it, change some, and let the rest start."
+    minutes: 13
+    objectives: [j5.duty]
+    goals:
+      - text: "Decide which AI ideas to ask Legal about, which to change and which can just start."
+        practice: "Choose what to ask a lawyer about"
+      - text: "Find out whether an AI treats one group of people worse, even if nobody meant it to."
+        practice: "Look for unfairness that nobody meant"
+      - text: "Write a note to Legal that has everything they need for a quick answer."
+        practice: "Write a note that gets a quick answer"
+    sources:
+      - fact: eu-article-50-transparency
+        for: "When people in the EU have to be told that they're dealing with an AI"
+      - fact: eu-high-risk-employment
+        for: "AI for hiring and judging people's work is on the EU's high-risk list"
+      - fact: eu-high-risk-delay
+        for: "When the EU's duties for those uses start"
+      - fact: eu-provider-and-deployer
+        for: "What the EU means by the company that makes an AI tool and the one that uses it"
+      - fact: colorado-ai-law-replaced
+        for: "What Colorado's law on automated decisions covers, and from when"
+      - fact: us-copyright-needs-a-person
+        for: "Using AI to help doesn't take away US copyright in what a person made"
   - slug: 05-a-one-page-ai-policy
     title: "Write an AI policy that fits on one page"
     summary: "Fix a vague draft, see whether it helps when something goes wrong, and leave with a page you can copy for your own team."

@@ -804,9 +804,9 @@
   source: https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/
   sourceTitle: 'Regulation (EU) 2026/1744 text (AI Act Explorer)'
   date: "2026-07-27"
-  checked: "2026-11-05"
+  checked: "2026-12-30"
   confidence: primary
-  notes: 'Regulation text read via the AI Act Explorer mirror; EUR-Lex returned an empty page to automated fetch. Publication date confirmed by Cuatrecasas. Formally Regulation (EU) 2026/1744.'
+  notes: 'Regulation text read via the AI Act Explorer mirror; EUR-Lex returned an empty page to automated fetch. Publication date confirmed by Cuatrecasas. Formally Regulation (EU) 2026/1744. Read again on 2026-12-30 in the official text of Regulation (EU) 2026/1744, from the EU Publications Office.'
   tags: [u0, j5]
 
 - id: eu-high-risk-delay
@@ -816,7 +816,7 @@
   date: "2026-07-27"
   checked: "2026-12-30"
   confidence: primary
-  notes: 'AI Act dates as changed by the Digital Omnibus. The first group is Annex III systems, the second is Annex I.'
+  notes: 'AI Act dates as changed by the Digital Omnibus. The first group is Annex III systems, the second is Annex I. Read again on 2026-12-30 in the official text of Regulation (EU) 2026/1744, from the EU Publications Office. The Commission''s AI Act page gives the same first date.'
   tags: [u0, j5, p5]
 
 - id: eu-gpai-and-transparency
@@ -825,9 +825,9 @@
   sourceTitle: 'EU AI Act Article 113 (AI Act Explorer)'
   date: "2026-07-27"
   eventDate: "2026-08-02"
-  checked: "2026-11-05"
+  checked: "2026-12-30"
   confidence: primary
-  notes: 'Corrects the research docs, which put GPAI obligations on the Aug 2026 schedule. Commission fining powers for GPAI start Aug 2, 2026. The transparency duties are in Article 50.'
+  notes: 'Corrects the research docs, which put GPAI obligations on the Aug 2026 schedule. Commission fining powers for GPAI start Aug 2, 2026. The transparency duties are in Article 50. Read again on 2026-12-30 in the official text of Regulation (EU) 2026/1744, from the EU Publications Office.'
   tags: [j5]
 
 - id: eu-ai-content-marking-deadline
@@ -836,9 +836,9 @@
   sourceTitle: 'Regulation (EU) 2026/1744 text (AI Act Explorer)'
   date: "2026-07-27"
   eventDate: "2026-12-02"
-  checked: "2026-11-05"
+  checked: "2026-12-30"
   confidence: primary
-  notes: 'Art. 111(4) and Art. 113(a) as amended. Deadline has passed; no later change to it was found on 2026-12-24, but the text was not reread. Scope of the new Art. 5 bans was taken from law-firm summaries. The marking duty is Article 50(2); the bans come from the Digital Omnibus.'
+  notes: 'Art. 111(4) and Art. 113(a) as amended. Deadline has passed. The marking duty is Article 50(2); the bans come from the Digital Omnibus. Read again on 2026-12-30 in the official text of Regulation (EU) 2026/1744, from the EU Publications Office. That covers the new Art. 5 bans as well.'
   tags: [u0, j5, p5]
 
 - id: owasp-llm-top10-2026
@@ -853,13 +853,13 @@
   tags: [j5, e3]
 
 - id: colorado-ai-law-replaced
-  claim: 'Colorado''s law on automated decision-making technology (SB 26-189) covers decisions about jobs and pay, among others, from January 1, 2027. When the technology played a real part in turning somebody down, they can ask for a person to review it, as far as that''s commercially reasonable.'
+  claim: 'Colorado''s law on automated decision-making technology (SB 26-189) covers decisions about education, jobs and pay, housing, lending, insurance, health care and public services, from January 1, 2027. When the technology played a real part in turning somebody down, they can ask for a person to review it, as far as that''s commercially reasonable.'
   source: https://leg.colorado.gov/bills/sb26-189
   sourceTitle: 'Colorado General Assembly, "SB26-189 Automated Decision-Making Technology"'
   date: "2026-05-14"
   checked: "2026-12-30"
   confidence: primary
-  notes: 'Bill page and signed act read. It replaced the 2024 Colorado AI Act. The act says a reviewer needs the authority to change the decision, looks at the evidence and doesn''t default to the output. Law-firm summaries (Ogletree, Privacy World) say the rules take effect January 14, 2027, and that the Attorney General announced a three-month pause in enforcement on December 11; neither was read at the source, and there is a pending court case. Check enforcement again before stating it in a lesson.'
+  notes: 'Bill page and signed act read. It replaced the 2024 Colorado AI Act. The act says a reviewer needs the authority to change the decision, looks at the evidence and doesn''t default to the output. Law-firm summaries (Ogletree, Privacy World) say the rules take effect January 14, 2027, and that the Attorney General announced a three-month pause in enforcement on December 11; neither was read at the source, and there is a pending court case. Check enforcement again before stating it in a lesson. The Attorney General''s page (coag.gov/ai) says the final rules were filed with the Secretary of State on December 9, 2026, and doesn''t mention a pause.'
   eventDate: "2027-01-01"
   tags: [j5]
 
@@ -870,7 +870,17 @@
   date: "2026-07-27"
   checked: "2026-12-30"
   confidence: primary
-  notes: 'Point 4, employment. The dates are in eu-high-risk-delay. Article 6 has exceptions, so Legal has to say whether a tool counts.'
+  notes: 'Point 4, employment. The dates are in eu-high-risk-delay. Article 6 has exceptions, so Legal has to say whether a tool counts. Read again on 2026-12-30 in the official text of Regulation (EU) 2024/1689, from the EU Publications Office.'
+  tags: [j5]
+
+- id: eu-provider-and-deployer
+  claim: 'The EU AI Act calls a company a provider if it develops an AI system, or has one developed, and puts it on the market or into service under its own name. A deployer is a company that uses one.'
+  source: https://artificialintelligenceact.eu/article/3/
+  sourceTitle: 'EU AI Act Article 3, definitions (AI Act Explorer)'
+  date: "2026-07-27"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Points 3 and 4, read in the official text of Regulation (EU) 2024/1689 from the EU Publications Office. The 2026 changes did not touch them. One company can be both.'
   tags: [j5]
 
 # ---------------------------------------------------------------------------
@@ -1808,9 +1818,9 @@
   claim: Article 50 of the EU's AI Act says people must be told when they're dealing with an AI, unless it's obvious, and that AI-made audio, images, video and text must be marked in a way software can detect.
   source: https://artificialintelligenceact.eu/article/50/
   sourceTitle: "Article 50: Transparency Obligations for Providers and Deployers of Certain AI Systems"
-  checked: "2026-12-27"
-  confidence: press
-  notes: '"informed that they are interacting with an AI system"; "marked in a machine-readable format and detectable as artificially generated". In force from 2 August 2026, with exceptions. See eu-ai-content-marking-deadline for the later date for older products. An unofficial site that reproduces the official text.'
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"informed that they are interacting with an AI system"; "marked in a machine-readable format and detectable as artificially generated". In force from 2 August 2026, with exceptions. See eu-ai-content-marking-deadline for the later date for older products. An unofficial site that reproduces the official text. Read again on 2026-12-30 in the official text of Regulation (EU) 2024/1689, from the EU Publications Office.'
   tags:
     - p5
     - j5
@@ -2482,7 +2492,7 @@
   date: "2025-01-29"
   checked: "2026-12-30"
   confidence: primary
-  notes: '"only where a human author has determined sufficient expressive elements ... but not the mere provision of prompts." US only.'
+  notes: '"only where a human author has determined sufficient expressive elements ... but not the mere provision of prompts." US only. The same notice says that using AI to assist "does not bar copyrightability".'
   tags: [j5]
 
 - id: anthropic-eval-everything-passes
