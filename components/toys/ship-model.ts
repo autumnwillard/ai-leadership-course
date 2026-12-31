@@ -1,9 +1,9 @@
 /** "Get five changes to Friday" (P1.2). Time is in quarter hours, so everything stays a whole number. */
 export type Lane = 1 | 2 | 3;
-export type PartId = "typo" | "filter" | "notes" | "move" | "color" | "link" | "fee";
+export type PartId = "typo" | "filter" | "notes" | "move" | "color" | "link" | "trial";
 /**
  * undone: customers saw it, and somebody took it back. stuck: no flag, so nobody can switch it off.
- * lasting: taking it back doesn't undo the harm. held: an engineer will build it. waits: held for no good reason.
+ * lasting: taking it back doesn't undo the harm. held: it gets approval, tests and a staged release. waits: held for no good reason.
  */
 export type State = "undone" | "stuck" | "lasting" | "held" | "waits";
 export type Outcome = { state: State; text: string };
@@ -28,7 +28,7 @@ export const PARTS: Record<PartId, Part> = {
     then: {
       1: { state: "stuck", text: "The filter hides any appointment booked that morning, and nobody had tried it. There's no flag, so clinics miss patients until engineers release a fix on Thursday." },
       2: { state: "undone", text: "The filter hides any appointment booked that morning. A receptionist reports it, somebody switches the flag off, and the full list is back in minutes." },
-      3: { state: "held", text: "It waits for an engineer to build it. That's safe, but it could have gone out this week behind a flag." },
+      3: { state: "held", text: "It waits for an approval and tests that it doesn't need. That's safe, but it could have gone out this week behind a flag." },
     },
   },
   notes: {
@@ -37,7 +37,7 @@ export const PARTS: Record<PartId, Part> = {
     then: {
       1: { state: "lasting", text: "Receptionists can open every note, even the ones doctors marked private. You can change the code back, but some of those notes have already been read." },
       2: { state: "lasting", text: "Receptionists can open every note, even the ones doctors marked private. Somebody switches it off, but some of those notes have already been read." },
-      3: { state: "held", text: "An engineer will build it. It may be a tiny change, but it decides who can see private information." },
+      3: { state: "held", text: "Whoever is responsible for patient privacy decides first, and then an engineer builds it. It may be a tiny change, but it decides who can see health records." },
     },
   },
   move: {
@@ -46,7 +46,7 @@ export const PARTS: Record<PartId, Part> = {
     then: {
       1: { state: "stuck", text: "On a phone, the button now covers the first appointment of the day. There's no flag, so clinics have to work around it until engineers release a fix on Thursday." },
       2: { state: "undone", text: "On a phone, the button now covers the first appointment of the day. Somebody switches the flag off, and the old screen is back in minutes." },
-      3: { state: "held", text: "It waits for an engineer to build it. That's safe, but it could have gone out this week behind a flag." },
+      3: { state: "held", text: "It waits for an approval and tests that it doesn't need. That's safe, but it could have gone out this week behind a flag." },
     },
   },
   color: {
@@ -55,7 +55,7 @@ export const PARTS: Record<PartId, Part> = {
     then: {
       1: { state: "undone", text: "The new color is hard to read, so somebody changes it back." },
       2: { state: "undone", text: "The new color is hard to read, so somebody switches it off. One flag could have covered the move and the color together." },
-      3: { state: "held", text: "It waits for an engineer to build it. That's safe, but it's a lot of care for a color." },
+      3: { state: "held", text: "It waits for an approval and tests that it doesn't need. That's safe, but it's a lot of care for a color." },
     },
   },
   link: {
@@ -67,18 +67,18 @@ export const PARTS: Record<PartId, Part> = {
       3: { state: "waits", text: "Customers keep clicking a broken link all week. The fix only needed a quick read." },
     },
   },
-  fee: {
-    name: "Raise the late-cancellation fee from $20 to $25",
+  trial: {
+    name: "Shorten Larkspur's free trial from 30 days to 14",
     lane: 3,
     then: {
-      1: { state: "lasting", text: "Patients who canceled in good time are charged $25 too. Changing the code back stops new charges, but those people have already paid." },
-      2: { state: "lasting", text: "Patients who canceled in good time are charged $25 too. Switching the flag off stops new charges, but those people have already paid." },
-      3: { state: "held", text: "An engineer will build it, because a mistake here takes money from people." },
+      1: { state: "lasting", text: "Clinics that were promised 30 days are charged on day 15. Changing the code back stops new charges, but those clinics have already paid." },
+      2: { state: "lasting", text: "Clinics that were promised 30 days are charged on day 15. Switching the flag off stops new charges, but those clinics have already paid." },
+      3: { state: "held", text: "Finance has to approve it. Then an engineer tests it on clinics that are already in a trial, and it goes to a few new clinics first. A mistake here takes money from people." },
     },
   },
 };
 
-export const PRS: PartId[][] = [["typo"], ["filter"], ["notes"], ["move", "color"], ["link", "fee"]];
+export const PRS: PartId[][] = [["typo"], ["filter"], ["notes"], ["move", "color"], ["link", "trial"]];
 /** One thing to review: a pull request, or half of one that was cut in two. */
 export type Unit = { id: string; parts: PartId[] };
 export type Lanes = Record<string, Lane | undefined>;
@@ -90,8 +90,8 @@ export const allUnits = (cuts: number[]) => PRS.flatMap((pr, i) => unitsOf(pr, c
 const WORST: State[] = ["lasting", "stuck", "waits", "held", "undone"];
 /** The riskiest part decides what happens to the whole pull request. */
 export function outcome(u: Unit, lane: Lane): Outcome {
-  if (u.id === "link+fee" && lane === 3)
-    return { state: "waits", text: "The fee should wait for an engineer. But the link is in the same pull request, so customers keep clicking a broken link all week." };
+  if (u.id === "link+trial" && lane === 3)
+    return { state: "waits", text: "The shorter trial should wait for approval and tests. But the link is in the same pull request, so customers keep clicking a broken link all week." };
   return u.parts.map((p) => PARTS[p].then[lane]).sort((a, b) => WORST.indexOf(a.state) - WORST.indexOf(b.state))[0];
 }
 

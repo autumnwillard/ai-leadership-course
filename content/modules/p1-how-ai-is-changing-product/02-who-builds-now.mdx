@@ -48,7 +48,9 @@ You don't want to have this argument again for every pull request. So agree with
 
 <ReviewLanes />
 
-The **flag** in lane 2 is a switch that turns a feature off without releasing new code. The change goes in behind it, so you can take the change away in a moment.
+The **flag** in lane 2 is a switch that turns a feature off without releasing new code. The change goes in behind it, so you can take the change away in a moment. Lane 2 also needs a designer, because an engineer reading the code may not notice that a button now covers something on a phone. At Larkspur that's Dana.
+
+In lane 3, what makes a change safer is the approval, the tests and starting with a few customers. If the PM's agent changed one number and the change is right, it's no safer for an engineer to type the same number again. The exception is data with laws about it, such as health records. For that, have an engineer build it unless your company has agreed something else.
 
 Two rules help when a change doesn't fit neatly:
 
@@ -61,11 +63,11 @@ Two rules help when a change doesn't fit neatly:
 
 ## Sort five more changes
 
-Before you answer Theo, try the lanes on some other changes. Word has got around, and on Monday five other PMs each send you a pull request that their agent made. Lena has 8 hours this week for changes from PMs. A lane 3 change won't go out this week, because an engineer has to build it, but Lena still has to plan it.
+Before you answer Theo, try the lanes on some other changes. Larkspur has four PMs, and all of you use agents now. On Monday there are five more pull requests from the four of you, and you've offered to sort them. Lena has 8 hours this week for changes from PMs. A lane 3 change won't go out this week, because it needs approval and tests first, but Lena still has to plan those.
 
 <ShipToy />
 
-The last pull request is the one to remember. The billing page isn't risky in itself. What matters is what each change does there, so the link can go out while the fee waits. The button is different: both parts change how the screen looks, and one flag can switch them both off, so there's no need to cut it.
+The last pull request is the one to remember. The billing page isn't risky in itself. What matters is what each change does there, so the link can go out while the shorter trial waits for Finance to approve it. The button is different: both parts change how the screen looks, and one flag can switch them both off, so there's no need to cut it.
 
 </Step>
 
@@ -73,7 +75,7 @@ The last pull request is the one to remember. The billing page isn't risky in it
 
 ## Answer Theo
 
-Theo's pull request has the same problem as the one with the help link and the fee. The new wording is lane 1. The reminder sends messages to customers, so it's lane 3. Together they're all lane 3, and the wording would have to wait for no good reason. So ask Theo to split the pull request in two. Lena can read the wording today, and Theo can write up why people want a reminder and attach the agent's version as an example.
+Theo's pull request has the same problem as the one with the help link and the free trial. The new wording is lane 1. The reminder sends messages to customers, so it's lane 3. Together they're all lane 3, and the wording would have to wait for no good reason. So ask Theo to split the pull request in two. Lena can read the wording today. The reminder waits until you and Marcus have agreed that Larkspur should send these texts, and an engineer has tested it on real cases, such as an appointment that's been canceled. That engineer can use the agent's 30 lines or rewrite them.
 
 <SplitTheBundle />
 
@@ -128,20 +130,20 @@ Get a yes to both before you invite more PMs to do this. The same goes for agent
 <Check
   id="p1-2.check-lane"
   objective="p1.build"
-  question="A PM's agent rewrites the email people get when they cancel. In the same pull request, it changes how many hours' notice they must give to avoid a fee. Which lane is it?"
+  question="A PM's agent rewrites the email that clinics get when they cancel their Larkspur plan. In the same pull request, it changes how many days they have to ask for a refund. Which lane is it?"
   options={[
     "Lane 1. Both are one-line edits to words and settings",
     "Lane 2, as long as it's behind a flag",
-    "Lane 1, with a note to Finance about the fee",
-    "Lane 3, unless you split the email from the fee",
+    "Lane 1, with a note to Finance about the refunds",
+    "Lane 3, unless you split the email from the refunds",
   ]}
   answer={3}
   why={{
-    0: "The number of hours is a setting, but changing it changes who has to pay. Look at what the setting does.",
-    1: "You could switch it off, but the people who were charged by mistake would still have been charged.",
-    2: "It's good to tell Finance. An engineer still needs to build and look after the fee change.",
+    0: "The number of days is a setting, but changing it changes who gets their money back. Look at what the setting does.",
+    1: "You could switch it off, but some clinics would already have been refused a refund they were owed.",
+    2: "Telling Finance isn't enough. Refund terms are theirs to decide, so they have to approve the change before it goes in.",
   }}
-  explain="The new notice period decides who gets charged, so it's lane 3, and the riskiest part decides the lane for the whole pull request. If you split it, the email can go through lane 1 on its own."
+  explain="The number of days decides who gets their money back, so it's lane 3, and the riskiest part decides the lane for the whole pull request. Finance approves it, and an engineer tests it on real cancellations. If you split it, the email can go through lane 1 on its own."
 />
 
 <Check
@@ -187,7 +189,7 @@ Get a yes to both before you invite more PMs to do this. The same goes for agent
 <Step>
 
 <Callout title="What to remember" kind="key">
-- Sort a change by **what a mistake would cost**. A PM can ship words, and small screen changes that can be switched off. Engineers build anything you can't undo.
+- Sort a change by **what a mistake would cost**. A PM can ship words, and small screen changes that can be switched off. Anything you can't undo needs approval, tests, a few customers first and an engineer who's responsible for it.
 - **The riskiest part decides the lane**, so split a pull request that mixes safe and risky changes.
 - Before it goes in, name **the engineer who'll look after it**.
 - Agree **how many changes engineers will review** each week.

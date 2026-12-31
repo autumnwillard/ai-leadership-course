@@ -31,7 +31,7 @@ lessons:
     title: "Which changes can a PM ship?"
     summary: "Another PM's agent has changed your product's code. Decide what can go in, and who has to check it."
     goals:
-      - text: "Decide whether a PM can ship a change or an engineer should build it, from what a mistake would cost."
+      - text: "Decide whether a PM can ship a change or it needs approval, tests and an engineer first, from what a mistake would cost."
         practice: "Sort five more changes"
       - text: "Split a change that mixes safe and risky parts, so the safe part doesn't have to wait."
         practice: "Sort five more changes"
