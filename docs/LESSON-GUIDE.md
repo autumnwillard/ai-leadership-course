@@ -2,6 +2,14 @@
 
 Read this before writing or rebuilding a lesson. For the writing, the models are U0.1, U1.1 and P1.1. For the toys, they're U1.3, U3.1 and L1.2.
 
+## What belongs in the course
+
+This is for people who use AI and lead teams that do. It isn't corporate training.
+
+- **If a lesson needs a note about asking a lawyer, or another expert, its topic is too far from the course.** Cut it, or keep the one part a reader can use without that note.
+- **Risk means what goes wrong with agents:** too much access, hidden instructions, setups that nobody checked, confident wrong answers, and work that nobody understands. It doesn't mean compliance, incident reports or policies.
+- **Lead is for thinking and planning at a larger scale:** where AI should change how work gets done, in what order, and what a team needs for that. It isn't for meeting formats or announcements.
+
 ## The shape
 
 1. **Say what we're doing, then do it.** Open with what the reader will do or learn and why it's useful, in a sentence or two. Then get to something they can touch. The explanation comes after, and refers back to what just happened.

@@ -863,26 +863,6 @@
   eventDate: "2027-01-01"
   tags: [j5]
 
-- id: eu-high-risk-employment
-  claim: 'The EU AI Act lists AI made to filter job applications, evaluate candidates, or monitor and evaluate how people perform at work among its high-risk uses.'
-  source: https://artificialintelligenceact.eu/annex/3/
-  sourceTitle: 'EU AI Act Annex III (AI Act Explorer)'
-  date: "2026-07-27"
-  checked: "2026-12-30"
-  confidence: primary
-  notes: 'Point 4, employment. The dates are in eu-high-risk-delay. Article 6 has exceptions, so Legal has to say whether a tool counts. Read again on 2026-12-30 in the official text of Regulation (EU) 2024/1689, from the EU Publications Office.'
-  tags: [j5]
-
-- id: eu-provider-and-deployer
-  claim: 'The EU AI Act calls a company a provider if it develops an AI system, or has one developed, and puts it on the market or into service under its own name. A deployer is a company that uses one.'
-  source: https://artificialintelligenceact.eu/article/3/
-  sourceTitle: 'EU AI Act Article 3, definitions (AI Act Explorer)'
-  date: "2026-07-27"
-  checked: "2026-12-30"
-  confidence: primary
-  notes: 'Points 3 and 4, read in the official text of Regulation (EU) 2024/1689 from the EU Publications Office. The 2026 changes did not touch them. One company can be both.'
-  tags: [j5]
-
 # ---------------------------------------------------------------------------
 # Product management and AI (P1-P5), added 2026-12-24
 # ---------------------------------------------------------------------------
@@ -2422,7 +2402,7 @@
   tags: [e3]
 
 # ---------------------------------------------------------------------------
-# J5.3 private data in the wrong AI tool
+# What AI companies do with what you paste (U2.1)
 # ---------------------------------------------------------------------------
 
 - id: openai-personal-and-business-training
@@ -2473,26 +2453,6 @@
   checked: "2026-12-30"
   confidence: primary
   notes: 'Product terms, so recheck before relying on them. The exceptions are feedback or bug reports that somebody sends, and data an organization chooses to share.'
-  tags: [j5]
-
-- id: eu-breach-72-hours
-  claim: 'Under EU data protection law, a company responsible for personal data has to tell the regulator about a breach within 72 hours of becoming aware of it, unless it''s unlikely to put people at risk. A company that handles the data for somebody else has to tell them without undue delay.'
-  source: https://www.edpb.europa.eu/sme-data-protection-guide/data-breaches_en
-  sourceTitle: 'European Data Protection Board, guide for small businesses, "Data breaches"'
-  date: "2026-12-30"
-  checked: "2026-12-30"
-  confidence: primary
-  notes: 'GDPR Article 33. The 72 hours are for the company responsible for the data, not the one handling it for them (Article 33(2)). The page is undated. Whether a paste into an AI tool counts as a breach is for Privacy or Legal to decide.'
-  tags: [j5]
-
-- id: us-copyright-needs-a-person
-  claim: 'The US Copyright Office concluded that AI output can be protected by copyright only where a person has determined enough of the expression in it, and that providing prompts isn''t enough by itself.'
-  source: https://www.copyright.gov/newsnet/2025/1060.html
-  sourceTitle: 'US Copyright Office, NewsNet 1060, on Part 2 of its AI report'
-  date: "2025-01-29"
-  checked: "2026-12-30"
-  confidence: primary
-  notes: '"only where a human author has determined sufficient expressive elements ... but not the mere provision of prompts." US only. The same notice says that using AI to assist "does not bar copyrightability".'
   tags: [j5]
 
 - id: anthropic-eval-everything-passes

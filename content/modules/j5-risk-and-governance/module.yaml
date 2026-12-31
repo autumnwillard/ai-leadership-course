@@ -1,21 +1,14 @@
 id: j5-risk-and-governance
 code: J5
-title: "Risk and governance"
+title: "What can go wrong with agents"
 block: judge
-hours: 1.4
-summary: "Use AI at work without giving away private data or treating people unfairly. You'll limit what an agent can do, deal with data that ended up in the wrong tool, spot the ideas that need Legal, and write a one-page policy people can follow."
-artifact: "the one-page team AI policy"
+hours: 1.0
+summary: "Give agents real work without nasty surprises. You'll keep a hidden instruction from leaking your data, and limit what an agent can break when it gets something wrong."
 objectives:
   - id: j5.inject
     text: "Recognize when an agent has private data, untrusted input and a way to send things out, and remove one."
   - id: j5.access
     text: "Ask for the permissions, sandboxing and approvals a workflow needs."
-  - id: j5.data
-    text: "Decide which data can go in which tool, and respond when it goes wrong."
-  - id: j5.duty
-    text: "Spot when bias, copyright or regulation means a named person or Legal has to be involved."
-  - id: j5.policy
-    text: "Write a one-page AI policy with an owner for every rule."
 lessons:
   - slug: 01-inject-your-own-agent
     title: "Keep a hidden instruction from leaking your data"
@@ -72,74 +65,3 @@ lessons:
         for: "What Claude Code's own sandbox covers"
       - fact: sandbox-whole-app
         for: "How to close off the whole app, and what can still leak"
-  - slug: 03-data-and-shadow-ai
-    title: "Handle private data in the wrong AI tool"
-    summary: "Somebody good on your team pasted a customer's patient list into a personal AI account. Decide what to do, then make the safe way the easy one."
-    minutes: 15
-    objectives: [j5.data]
-    goals:
-      - text: "Get the facts in the first hour, and tell the people who decide what happens next."
-        practice: "Decide what to do about Nina's file"
-      - text: "Decide whether something can go into any AI tool, only an approved one, or nowhere without asking."
-        practice: "Sort the data before you paste it"
-      - text: "Write to your team so that they know what to do, and will tell you about the next mistake."
-        practice: "Write to your team the next morning"
-    sources:
-      - fact: eu-breach-72-hours
-        for: "Who has to tell whom about a breach in the EU, and how soon"
-      - fact: openai-personal-and-business-training
-        for: "When OpenAI trains on what you type"
-      - fact: openai-training-off-keeps-chats
-        for: "What turning training off does to saved chats"
-      - fact: openai-deleted-chats
-        for: "What happens to a chat you delete"
-      - fact: anthropic-personal-training
-        for: "When Anthropic trains on chats from personal accounts"
-      - fact: anthropic-business-training
-        for: "What Anthropic does with business accounts"
-      - fact: us-copyright-needs-a-person
-        for: "When AI output is protected by copyright in the US"
-  - slug: 04-regulation
-    title: "Know which AI ideas need Legal"
-    summary: "Go through a quarter's AI ideas before anybody builds them. Ask a lawyer about the few that need it, change some, and let the rest start."
-    minutes: 13
-    objectives: [j5.duty]
-    goals:
-      - text: "Decide which AI ideas to ask Legal about, which to change and which can just start."
-        practice: "Choose what to ask a lawyer about"
-      - text: "Find out whether an AI treats one group of people worse, even if nobody meant it to."
-        practice: "Look for unfairness that nobody meant"
-      - text: "Write a note to Legal that has everything they need for a quick answer."
-        practice: "Write a note that gets a quick answer"
-    sources:
-      - fact: eu-article-50-transparency
-        for: "When people in the EU have to be told that they're dealing with an AI"
-      - fact: eu-high-risk-employment
-        for: "AI for hiring and judging people's work is on the EU's high-risk list"
-      - fact: eu-high-risk-delay
-        for: "When the EU's duties for those uses start"
-      - fact: eu-provider-and-deployer
-        for: "What the EU means by the company that makes an AI tool and the one that uses it"
-      - fact: colorado-ai-law-replaced
-        for: "What Colorado's law on automated decisions covers, and from when"
-      - fact: us-copyright-needs-a-person
-        for: "Using AI to help doesn't take away US copyright in what a person made"
-  - slug: 05-a-one-page-ai-policy
-    title: "Write an AI policy that fits on one page"
-    summary: "Fix a vague draft, see whether it helps when something goes wrong, and leave with a page you can copy for your own team."
-    minutes: 14
-    objectives: [j5.policy, j5.duty]
-    goals:
-      - text: "Test a policy on ordinary things that go wrong, and fix the lines that don't help."
-        practice: "Test your page on eight ordinary weeks"
-      - text: "Say who has to decide, and when to ask Legal, before AI is used to judge people."
-        practice: "Decisions about people need a person, and usually Legal"
-      - text: "Write a rule that says what's allowed, who decides and what to do when that person can't be reached."
-        practice: "Copy the page and write your two hardest lines"
-    sources:
-      - fact: eu-high-risk-employment
-        for: "AI for hiring and judging performance is on the EU's high-risk list"
-      - fact: eu-high-risk-delay
-        for: "When the EU's duties for those uses start"
-      - fact: colorado-ai-law-replaced
-        for: "What Colorado's law on automated decisions covers"
