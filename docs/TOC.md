@@ -173,13 +173,14 @@ Two different uses of AI, kept apart on purpose: P2 is AI in the team's *own pro
 ### P4. Specs agents can execute (0.5 h)
 1. 🧪 [T] **Write rules an agent can build from.** Let an agent build it, then fix the spec, not the output.
 
-### P5. Developing AI features (1.75 h)
+### P5. Developing AI features (2 h)
 1. **Decide what an AI feature may do without asking.** Suggest → draft → act with undo → act and report, set by the cost of a mistake.
 2. **Define what a good AI answer looks like.** Rewrite vague criteria into concrete pass/fail checks, and use code where code can judge.
 3. **Read AI answers and choose what to fix first.** Twelve assistant answers → error analysis with pattern counts.
 4. 🧪 [T] **Check whether an AI can grade answers for you.** Mark 20 answers yourself, then count how many bad ones an agent grader misses.
 5. **Find out what an AI feature costs you.** Cost per task, the heavy user problem, and price, cap or absorb.
 6. **Decide whether an AI feature is ready to launch.** Sources, "I don't know," undo, escalation, then a beta-results decision and what to watch after.
+7. **Decide if an AI feature was worth it.** Six weeks after launch: a fair comparison, a flat average that hides one group, then keep, change or take out, with a number and a day to check again.
 
 *Artifact: an AI feature one-pager with the eval attached.*
 

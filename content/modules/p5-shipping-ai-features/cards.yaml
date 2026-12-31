@@ -126,3 +126,24 @@ cards:
       - "Writes a rule that says exactly what has to happen, what gets switched off, how soon, and which person does it."
       - "Tries the switch before Monday."
       - "Reads real answers in the first week, because few complaints doesn't mean it's fine."
+
+  # 07 · Decide if an AI feature was worth it
+  - id: p5.c.language-partner
+    lesson: 07-six-weeks-later
+    objective: p5.worth
+    prompt: "You're a product manager for a language-learning app. In June you added an AI partner that people can practice talking to, and everybody got it on the same day. The goal was that more people would still be learning after three months. A colleague shows you two numbers. People have had two million conversations with it. And 60% of the people who used it are still learning, against 35% of those who never tried it. \"It's a huge success,\" they say. What do these numbers tell you, and what could you do to find out if it's worth keeping?"
+    answer: "Two million conversations tell me that people use it, and nothing about whether they stay because of it. The 60% and 35% aren't a fair comparison, because the people who try a new feature are often the keenest, and they'd have stayed anyway. Everybody got it on the same day, so I have nobody to compare them with. I could turn it off for a small share of new learners, picked at random, and count how many in each group are still learning after three months. I'd write down now how big the difference has to be for us to keep it."
+    rubric:
+      - "Says that a lot of use doesn't show that it helped."
+      - "Explains that people who chose to try it may have been keener from the start."
+      - "Compares groups picked at random, with a goal written down before the results."
+
+  - id: p5.c.hotel-concierge
+    lesson: 07-six-weeks-later
+    objective: p5.worth
+    prompt: "You run the app for a chain of hotels. Three months ago, half the hotels, picked at random, got an AI concierge that answers guests' questions. You'd agreed that it should cut calls to the front desk by 20%, or you'd take it out. Compared with the other hotels, calls are down 4%. In airport hotels they're down 25%, because guests arrive late and ask the same few things. In the rest, nothing has changed. The marketing director says, \"Guests rate it 4.6 out of 5, so let's judge it by that.\" What do you recommend, and what do you say about the rating?"
+    answer: "I'd keep it in the airport hotels and take it out of the rest. I'd say openly that it missed the 20% we agreed on for all hotels. I wouldn't switch to the rating, because we chose calls before we saw any results, and only the guests who felt like rating it did. Next I'd give it to the airport hotels that don't have it yet. If their calls aren't down by 20% in two months, we'd take it out there too. In the other hotels, I'd tell the front desk and guests before it goes, and make sure that the answers are easy to find somewhere else."
+    rubric:
+      - "Decides separately for airport hotels and the rest, and admits that it missed the goal overall."
+      - "Keeps to calls as the measure, and explains why not to switch to the rating now."
+      - "Sets a number and a date for the next check, and plans how to take it out elsewhere."

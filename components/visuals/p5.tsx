@@ -379,3 +379,29 @@ export function RouterSplit() {
     </HoloFigure>
   );
 }
+
+/* ---------- P5.7 */
+
+const FELL: { n: number; who: string; tone: Tone; gap?: { n: number; why: string } }[] = [
+  { n: 900, who: "Before launch, in either half", tone: "azure" },
+  { n: 840, who: "Now, without the assistant", tone: "azure", gap: { n: 60, why: "fewer anyway" } },
+  { n: 768, who: "Now, with the assistant", tone: "cyan", gap: { n: 72, why: "fewer because of the assistant" } },
+];
+
+/** How-to tickets from 1,000 customers: some of the fall would have happened without the assistant. The scale starts at 600. */
+export function FellAnyway() {
+  const at = (n: number) => `${((n - 600) / 300) * 100}%`;
+  return (
+    <HoloFigure title="Of the 132 tickets that went away, 60 would have gone anyway" caption="How-to tickets from 1,000 customers in four weeks. To make the differences easier to see, the bars start at 600. Invented numbers.">
+      <ul className="hz-p5-fell">
+        {FELL.map((f) => (
+          <li key={f.n} data-tone={f.tone}>
+            <p><b>{f.n}</b> {f.who}</p>
+            <div aria-hidden="true"><i style={{ width: at(f.n) }} />{f.gap && <s style={{ left: at(f.n), width: `${(f.gap.n / 300) * 100}%` }} />}</div>
+            {f.gap && <p className="hz-p5-gap" data-tone={f.tone === "cyan" ? "teal" : "amber"}><b>{f.gap.n}</b> {f.gap.why}</p>}
+          </li>
+        ))}
+      </ul>
+    </HoloFigure>
+  );
+}
