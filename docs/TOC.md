@@ -22,7 +22,7 @@
 >
 > ⭐ marks a **core** lesson in the Use block. The other Use lessons are optional, and the app labels them "Go deeper". Every lesson in the other blocks is core.
 >
-> **Total ≈ 29 h:** Use 11.5 · Judge 4.25 · Lead 1.75 · Engineering 3 · Product 6.1 · Capstones 2.5 (with slack for labs running long). **34 agent labs.**
+> **Total ≈ 29 h:** Use 11.5 · Judge 4.25 · Lead 2.1 · Engineering 3 · Product 6.1 · Capstones 2.5 (with slack for labs running long). **34 agent labs.**
 
 ---
 
@@ -77,7 +77,7 @@
 2. **Work out why an AI gets it wrong, and fix it.** The four levers: context, RAG, tools, fine-tuning → look at what the AI was given, then pick the fix.
 3. **Ask the question that tests a vague claim.** Sit in on a design review, spot the hand-wavy claims and pick the best follow-up questions.
 
-### J2. Tools, vendors and hype (1.1 h)
+### J2. Tools, vendors and hype (1 h)
 1. **Get past the demo on a sales call.** What a benchmark, a demo or the word "agent" tells you, then ask for evidence on cases like yours → a 30-minute call, then sign, try it or say no, and write the terms of a trial.
 2. 🧪 [T] **Decide whether to switch AI tools, using your own work.** A personal eval set of 8–10 real tasks → pick five that would show a difference, write what a good answer contains, then run two tiers and judge the answers blind.
 
@@ -101,9 +101,9 @@
 
 ---
 
-# Shared: Lead (1.75 h)
+# Shared: Lead (2.1 h)
 
-### L1. Put AI to work at a larger scale (1.75 h)
+### L1. Put AI to work at a larger scale (2.1 h)
 1. **Decide where AI should change how work gets done.** Adding AI to a step, or changing the work itself → spend five months of a crew on an instrument rental company's jobs, then plan it for a second department, with reasons for what you leave alone.
 2. **Find the step that's holding your team up.** Sharing, setup, environments, review, tests: what Shopify, Figma, Stripe and Anthropic hit, and what they changed → review simulator, then find your team's stuck step.
 3. **Turn one good setup into the team's.** Watch one job to find what isn't in the files, then choose how it reaches six teams, who looks after it, who tries a change first and what goes in → six months of a shared setup, then answer a request to add to it.

@@ -2,8 +2,8 @@ id: e3-review-quality-and-security
 code: E3
 title: "Review, quality and security"
 block: engineering
-hours: 1.25
-summary: "Keep up with more code changes than people can read. The first lesson shows how to turn a review comment you keep repeating into an automatic check."
+hours: 1.7
+summary: "Keep up with more code changes than people can read. Find out where the changes are waiting, turn a repeated review comment into an automatic check, and decide which changes a person has to read."
 artifact: "a review-lanes policy"
 objectives:
   - id: e3.flow

@@ -2,7 +2,7 @@ id: l1-leading-adoption
 code: L1
 title: "Put AI to work at a larger scale"
 block: lead
-hours: 1.75
+hours: 2.1
 summary: "Think beyond one person and one agent: decide where AI should change how work gets done, find what holds it up, and plan systems where agents do much of the work."
 objectives:
   - id: l1.change

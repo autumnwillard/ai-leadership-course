@@ -3,7 +3,7 @@ code: E1
 title: "Piloting coding agents"
 block: engineering
 hours: 0.75
-summary: ""
+summary: "Find out which coding agent is better for your own team. The first lesson shows how easily a test picks the wrong one, and how to plan one you can believe."
 artifact: "a one-page pilot plan"
 objectives:
   - id: e1.mode
