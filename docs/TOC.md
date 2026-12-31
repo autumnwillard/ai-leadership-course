@@ -154,6 +154,7 @@ Two different uses of AI, kept apart on purpose: P2 is AI in the team's *own pro
 1. **What AI speeds up, and what it doesn't.** Output is up and outcomes aren't keeping pace → rework one week of a PM's calendar.
 2. **Which changes can a PM ship?** Another PM's agent has changed your product's code → decide what can go in, and who has to check it.
 3. **Decide whose AI advice to trust.** Compare what four well-known sources say about AI → choose who your team should follow.
+4. **Choose what's worth building.** Four good ideas and time for about half of them → plan a quarter, stop something half built, and tell Sales no.
 
 ### P2. AI in your product process (1.25 h)
 1. **Choose which job to hand to AI first.** Sort eight of a product team's regular jobs by how much AI should do, and pick a safe one to start with.

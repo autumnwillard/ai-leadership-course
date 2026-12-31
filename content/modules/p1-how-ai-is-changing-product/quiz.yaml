@@ -1,6 +1,6 @@
 # P1 module quiz. Format: see lib/content.ts (QuizMeta) and the notes in U1's quiz.yaml.
 title: "How AI is changing product management quiz"
-intro: "Six situations about where AI saves time, which changes a PM can ship and whose advice to trust. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
+intro: "Nine situations about where AI saves time, which changes a PM can ship, whose advice to trust and what to build. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
 pass: 0.8
 questions:
   - id: p1.q.board-games
@@ -106,3 +106,61 @@ questions:
       - text: "\"Let's leave Haddad out of this. Someone who changes their mind isn't a safe guide on translation.\""
         why: "Changing their mind in public shows that Haddad keeps checking their own advice. That's a reason to listen."
     explain: "When people repeat advice, the conditions are often the first thing to go. Here the missing one matters a lot, because a mistake in how to take a medicine could hurt somebody. Add a link to the talk as well, so that others can check what was said."
+
+  - id: p1.q.theater-seats
+    objective: p1.choose
+    lesson: 04-choose-what-to-build
+    type: single
+    scenario: "You look after the ticket app for a theater. You have one engineer, and five weeks until the new season goes on sale. On some phones the payment page freezes, and about 1 in 10 people give up there. Fixing that takes four weeks. This morning the theater's director shows you a demo that an AI agent built in an afternoon. It lets people see the view from any seat, and everyone in the room loves it. Making it ready for customers would take three weeks. The director asks if it can be in the app when tickets go on sale."
+    prompt: "What do you say?"
+    options:
+      - text: "\"Yes. It's mostly built already, so we'll fit it in around the payment work.\""
+        why: "The two jobs need seven weeks and you have five. The afternoon paid for a demo, and the three weeks are still to come."
+      - text: "\"Let me score both ideas for value and effort, and we'll do whichever one wins.\""
+        why: "You'd be choosing the scores yourself, so they can't settle it. You already know enough to say which one matters more."
+      - text: "\"Only if we leave the payment page as it is, and I'd rather fix that first.\""
+        correct: true
+        why: "The director can see what the seat view would cost. It's easier to accept a no when you know what the time is for."
+      - text: "\"Let's do half of each before the sale, and finish them both afterward.\""
+        why: "On the day tickets go on sale, the page would still freeze and nobody could use the seat view."
+    explain: "The question was about the seat view, but the decision is about both. Putting them side by side lets the director argue with your choice if they know something you don't. Offer a date when you'll look at the seat view again, such as the week after the sale opens."
+
+  - id: p1.q.driver-routes
+    objective: p1.choose
+    lesson: 04-choose-what-to-build
+    type: single
+    scenario: "Your team makes an app for volunteers who drive meals to people's homes. You're trying out a new page that plans their route, with 100 drivers for four weeks. Before you started, you wrote: \"If fewer than 30 of them use it in week four, we'll stop.\" It's now the end of week two. 24 drivers used it this week, up from 15 last week. One driver, who has been there for years, has written to your boss to say the page is useless. Your boss asks if you should drop it."
+    prompt: "What do you do?"
+    options:
+      - text: "Stop now, because 24 is below the number you wrote down"
+        why: "The number was for week four. More drivers are using it each week, and it could still get there."
+      - text: "Finish the four weeks, then compare week four with your number"
+        correct: true
+        why: "Nothing has happened that you didn't plan for. In two weeks you'll have the result you agreed to decide on."
+      - text: "Lower the number to 20, since the page is clearly catching on"
+        why: "If you change the number after seeing results, it can't tell you anything. You'd be deciding by how you feel about the page."
+      - text: "Build the full version now, because use went up by more than half"
+        why: "It's a good sign, from two weeks. You'd spend the time before you know if drivers keep using it."
+    explain: "A number you wrote down beforehand protects you both ways. It stops you from carrying on with something that isn't working, and from dropping something because of one loud complaint. Do call the driver, because they may have found a problem that others will hit too."
+
+  - id: p1.q.stop-message
+    objective: p1.choose
+    lesson: 04-choose-what-to-build
+    type: multi
+    scenario: "You're a product manager at a company that makes an app for pet sitters. For six weeks, three people have been building a way to pay sitters in cash. Last week the law changed where most of your sitters work, and nearly all of them now have to be paid by card. You've decided to stop the project. Tomorrow you'll tell the three people who built it."
+    prompt: "Which of these should you say? Select all that apply."
+    options:
+      - text: "What has changed since they started"
+        correct: true
+        why: "They can see that the new law ended the project, and that it wasn't the quality of their work."
+      - text: "That you're only pausing it, so that nobody feels too bad"
+        why: "They'd keep some time free for work that isn't coming back. When they find out, they'll believe you less next time."
+      - text: "What they'll be working on next"
+        correct: true
+        why: "Otherwise they go home wondering whether they still have a job to do. It also shows what the stopped work makes room for."
+      - text: "That you should all have known better than to start"
+        why: "Nobody knew about the law six weeks ago. If people get blamed for starting things, they'll hide it when something should stop."
+      - text: "Which parts of the work you want to keep, and who will write them up"
+        correct: true
+        why: "Some of what they learned about how sitters get paid will be useful for card payments too."
+    explain: "Stopping was your decision, so tell them yourself and leave time for questions. Then tell the sitters who were waiting for it. If you keep it quiet, some of them will go on planning for something that will never arrive."

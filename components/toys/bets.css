@@ -1,0 +1,69 @@
+/* "Plan the first quarter" (P1.4): twelve weeks to spend on four ideas, and news each month. HUD tokens only. */
+.bets-top, .bets-key, .bets-news, .bets-end, .bets-fates, .bets-ideas { --t: var(--cyan); --tg: rgb(95 230 255 / 0.4); }
+.toy .bets-h { margin-top: 1.25rem; scroll-margin-top: 12.5rem; font-family: var(--font-display); font-size: 1.125rem; }
+.bets-h:focus { outline: none; }
+
+/* The weeks stay in view while you choose. */
+.bets-top { position: sticky; top: 5.75rem; z-index: 2; padding-block: 0.375rem; background: var(--hull); }
+.bets-top[data-over] { position: static; }
+.bets-q { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.bets-q li > b { display: block; margin-bottom: 0.25rem; font-family: var(--font-display); font-size: 0.9375rem; color: var(--dim); }
+.bets-q li[data-now] > b { color: var(--cyan); }
+.bets-q div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.1875rem; padding: 0.1875rem; border: 1px solid var(--line); background: var(--void); }
+.bets-q li[data-now] div { border-color: var(--cyan); box-shadow: 0 0 16px -6px var(--glow); }
+.bets-q i, .bets-key i { display: grid; place-items: center; border: 1px dashed var(--flt); }
+.bets-q i { height: 2.75rem; }
+.bets-q svg.hz-i { width: min(1.5rem, 90%); height: 1.5rem; stroke-width: 2.5; filter: none; }
+.bets-q [data-kind], .bets-key [data-kind] { border: 1px solid var(--cyan); background: rgb(95 230 255 / 0.22); }
+.bets-q [data-kind] { animation: bets-in var(--dur-slow) var(--ease-hud); }
+.bets-q [data-kind="build"] { grid-column: span 3; }
+.bets-q [data-kind="small"], .bets-key [data-kind="small"] { --t: var(--teal); border-color: var(--teal); background: none; }
+.bets-q [data-unused], .bets-key [data-unused] { --t: var(--amber); border-color: var(--amber); background: repeating-linear-gradient(135deg, rgb(255 182 72 / 0.28) 0 4px, transparent 4px 9px); }
+@keyframes bets-in { from { opacity: 0; transform: translateY(-10px); } }
+.bets-key { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.375rem; margin-top: 0.5rem; font-size: 0.875rem; color: var(--dim); }
+.bets-key i { width: 0.875rem; height: 0.875rem; }
+.bets-key i:not(:first-child) { margin-left: 0.625rem; }
+
+.bets-news [data-tone="teal"], .bets-end[data-tone="teal"], .bets-fates [data-tone="teal"] { --t: var(--teal); --tg: rgb(55 220 192 / 0.4); }
+.bets-news [data-tone="amber"], .bets-end[data-tone="amber"], .bets-fates [data-tone="amber"] { --t: var(--amber); --tg: rgb(255 182 72 / 0.4); }
+.bets-news [data-tone="red"], .bets-end[data-tone="red"], .bets-fates [data-tone="red"] { --t: var(--red); --tg: rgb(255 133 149 / 0.4); }
+.bets-news [data-tone="off"], .bets-fates [data-tone="off"] { --t: var(--dim); --tg: transparent; }
+
+.bets-news ul { display: grid; gap: 0.5rem; margin-top: 0.5rem; }
+.bets-news li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0.75rem; align-items: center; padding: 0.625rem 0.75rem; border: 1px solid var(--line); border-left: 3px solid var(--t); background: var(--plate); line-height: 1.45; animation: bets-in var(--dur-slow) var(--ease-hud); }
+.bets-news svg.hz-i, .bets-fates svg.hz-i, .bets-ideas svg.hz-i { width: 1.75rem; height: 1.75rem; stroke-width: 2.25; }
+.bets-wait { margin-top: 0.625rem; padding: 0.625rem 0.75rem; border: 1px dashed var(--flt); font-size: 0.9375rem; line-height: 1.45; }
+.bets-wait b { color: var(--amber); }
+
+.bets-ideas { display: grid; gap: 0.625rem; margin-top: 0.625rem; }
+.bets-ideas > li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); align-content: start; align-items: center; gap: 0.5rem 0.75rem; padding: 0.75rem; border: 1px solid var(--edge); background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 100%, var(--void); }
+.bets-ideas > li[data-on] { border-color: var(--cyan); box-shadow: inset 0 0 0 1px var(--cyan); }
+.bets-ideas > li[data-done] { --t: var(--teal); --tg: transparent; border-color: var(--teal); }
+.bets-ideas h5 { font-weight: 700; line-height: 1.3; }
+.bets-ideas h5 small { display: block; font-weight: 400; font-size: 0.875rem; color: var(--cyan); }
+.bets-ideas li > p, .bets-ideas button { grid-column: 1 / -1; }
+.bets-ideas p { font-size: 0.9375rem; line-height: 1.45; }
+.bets-ideas .bets-need { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.875rem; color: var(--dim); }
+.bets-need span { display: flex; gap: 0.1875rem; }
+.bets-need i { width: 1.75rem; height: 0.625rem; border: 1px solid var(--flt); }
+.bets-need i[data-on] { border-color: var(--t); background: var(--t); }
+.bets-ideas button { scroll-margin-top: 12.5rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem; align-items: center; min-height: 2.75rem; padding: 0.375rem 0.75rem; border: 1px solid var(--edge); background: var(--hull); font-size: 0.9375rem; line-height: 1.35; text-align: left; cursor: pointer; }
+.bets-ideas button b { color: var(--cyan); white-space: nowrap; }
+.bets-ideas button:hover { border-color: var(--cyan); background: var(--sel-fill); }
+.bets-ideas button[aria-pressed="true"] { border-color: var(--cyan); background: var(--cyan); color: var(--on-cyan); font-weight: 700; }
+.bets-ideas button[aria-pressed="true"] b { color: inherit; }
+.bets-ideas button:disabled { border-color: var(--line); background: none; color: var(--dim); cursor: default; }
+.bets-ideas button:disabled b { color: inherit; }
+
+.bets-end { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0.75rem; margin-top: 0.5rem; padding: 0.875rem; border: 1px solid var(--t); box-shadow: inset 0 0 22px -8px var(--tg); }
+.bets-end svg.hz-i { width: 2.25rem; height: 2.25rem; }
+.bets-end b { display: block; font-size: 1.0625rem; color: var(--t); }
+.bets-fates { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+.bets-fates li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0.75rem; padding: 0.625rem 0.75rem; border: 1px solid var(--line); border-left: 3px solid var(--t); background: var(--plate); }
+.bets-fates p span { display: block; font-weight: 600; line-height: 1.3; }
+.bets-fates p b { font-size: 0.9375rem; color: var(--t); }
+.bets-fates small { display: block; font-size: 0.9375rem; line-height: 1.45; }
+
+@media (min-width: 40rem) {
+  .bets-ideas, .bets-fates { grid-template-columns: 1fr 1fr; }
+}
