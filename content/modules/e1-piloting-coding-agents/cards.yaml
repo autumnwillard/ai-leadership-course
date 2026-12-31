@@ -1,0 +1,22 @@
+# E1 review cards. Format: see lib/content.ts (CardsMeta); authoring notes in README.md.
+cards:
+  # 01 · Run a fair test of two coding agents
+  - id: e1.c.farm-test
+    lesson: 02-designing-a-fair-bake-off
+    objective: e1.pilot
+    prompt: "You manage six engineers at a company that makes an app for farmers. You want to choose between two coding agents. Luca, who has used one of them for months, has offered to try both on ten small jobs this week and tell you which is quicker. How would you change that, and what would it cost you?"
+    answer: "Luca knows one of the agents well, so it would probably win whether or not it's better. I'd have all six use both, half starting with each one, and swap halfway through three weeks. Each agent gets the same day of setup. They'd work on whatever comes in, big jobs too, in the order it arrives. I'd count the jobs that still work a week later, because quick work can come back. And I'd write down now how far ahead one has to be. It costs me some work while people learn a second agent, and I get my answer in four weeks and not one."
+    rubric:
+      - "Has everybody use both agents, or gives both the same jobs, and sets both up equally."
+      - "Uses the team's normal mix of work, and counts what lasts and not what felt quick."
+      - "Decides the winning lead beforehand, and says what the fairer test costs."
+
+  - id: e1.c.hotel-jobs
+    lesson: 02-designing-a-fair-bake-off
+    objective: e1.mode
+    prompt: "Your engineers look after a hotel chain's website, and they're about to start using a coding agent. Four kinds of work come in: correcting text on a page, designing a new way to book for groups, copying tonight's room prices from a list every evening, and changing how guests' cards are charged. How much of each would you give the agent, and why?"
+    answer: "Correcting text it can do alone, and an engineer reads the change, because a mistake is easy to see. Booking for groups needs decisions all the way through, so an engineer works on it together with the agent. The prices are the same job every evening, so that can start by itself, with a script that compares the page with the list. I'd keep card charges by hand for now. A mistake there takes money from guests, and it could be days before anybody noticed."
+    rubric:
+      - "Keeps card charges by hand, because a mistake does harm before anyone sees it."
+      - "Has an engineer work with the agent where decisions are needed along the way."
+      - "Lets the repeated job run by itself only with something that checks it."

@@ -117,7 +117,7 @@
 # Engineering track (3 h)
 
 ### E1. Piloting coding agents (0.75 h)
-1. **Designing a fair bake-off.** Which jobs to pair on, delegate or automate, then a fair comparison. Trust before parallelism as a pilot rule; feedback flags bias.
+1. **Run a fair test of two coding agents.** Design a three-week test, then turn over a card with the truth: easy jobs, a fan and counting too early pick the wrong agent by a lot. Which jobs to delegate, pair on, automate or keep by hand, and what to do when there's no difference to see.
 2. **Making the call.** Admin controls, data terms, seats vs. usage → scorecard decision.
 3. **Case: the budget blown in 4 months.** → branching scenario.
 

@@ -14,9 +14,22 @@ objectives:
     text: "See a budget problem coming before the pilot spreads."
 lessons:
   - slug: 02-designing-a-fair-bake-off
-    title: "Designing a fair bake-off"
-    summary: "Which jobs to pair on, delegate or automate, then a fair comparison: trust before parallelism, and feedback that flags bias."
-    minutes: 15
+    title: "Run a fair test of two coding agents"
+    summary: "Three weeks, one team and two agents. See how a careless test picks the wrong one by a lot, and design one you can believe."
+    minutes: 22
+    objectives: [e1.pilot, e1.mode]
+    goals:
+      - text: "Design a test of two coding agents that would pick the right one again if you repeated it, and say what it costs your team."
+        practice: "Design a test you can believe"
+      - text: "Take a result apart to see if one person or the easiest jobs decided it, and say when it doesn't show a winner."
+        practice: "Take a winning result apart"
+      - text: "Choose which jobs an agent does alone, which it does with an engineer, and which stay by hand."
+        practice: "Plan a test for another team"
+    sources:
+      - fact: metr-2026-left-out
+        for: "Developers who kept tasks out of an experiment because they didn't want to do them without AI"
+      - fact: microsoft-two-agents-compared
+        for: "Microsoft's comparison of two coding agents, and its limits"
   - slug: 03-making-the-call
     title: "Making the call"
     summary: "Admin controls, data terms, seats vs. usage → scorecard decision."
