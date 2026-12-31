@@ -1,0 +1,92 @@
+[
+  {
+    "id": "01",
+    "bad": true,
+    "about": "The phone number, joined onto the message",
+    "code": "import { log } from \"../src/log.mjs\";\n\nexport function reminderSent(client) {\n  log(\"Reminder sent to \" + client.phone);\n}\n"
+  },
+  {
+    "id": "02",
+    "bad": false,
+    "about": "The word email, and the client's id",
+    "code": "import { log } from \"../src/log.mjs\";\n\nexport function emailReminderSent(client) {\n  log(\"Email reminder sent\", { clientId: client.id });\n}\n"
+  },
+  {
+    "id": "03",
+    "bad": true,
+    "about": "The email address, inside the message",
+    "code": "import { log } from \"../src/log.mjs\";\n\nexport function emailBounced(client) {\n  log(`Message to ${client.email} bounced`);\n}\n"
+  },
+  {
+    "id": "04",
+    "bad": false,
+    "about": "The words phone line, and nobody's number",
+    "code": "import { log } from \"../src/log.mjs\";\n\nexport function lineBusy() {\n  log(\"Phone line busy, trying again in a minute\");\n}\n"
+  },
+  {
+    "id": "05",
+    "bad": true,
+    "about": "The whole client record",
+    "code": "import { log } from \"../src/log.mjs\";\n\nexport function bookingFailed(client) {\n  log(\"Booking failed\", client);\n}\n"
+  },
+  {
+    "id": "06",
+    "bad": false,
+    "about": "Whether there's a phone number, yes or no",
+    "code": "import { log } from \"../src/log.mjs\";\n\n// Writes yes or no, so nobody learns the number.\nexport function phoneChecked(client) {\n  log(\"Phone checked\", { clientId: client.id, hasPhone: Boolean(client.phone) });\n}\n"
+  },
+  {
+    "id": "07",
+    "bad": false,
+    "about": "An email is sent, and only the id is logged",
+    "code": "import { log } from \"../src/log.mjs\";\n\nexport function confirm(client, email) {\n  email(client.email, \"Your booking is confirmed.\");\n  log(\"Confirmation sent\", { clientId: client.id });\n}\n"
+  },
+  {
+    "id": "08",
+    "bad": false,
+    "about": "A note that says not to log the number",
+    "code": "import { log } from \"../src/log.mjs\";\n\nexport function reminderFailed(client) {\n  // Never log(client.phone) here. The id is enough to find the client.\n  log(\"Reminder failed\", { clientId: client.id });\n}\n"
+  },
+  {
+    "id": "09",
+    "bad": true,
+    "about": "The phone number, copied under another name first",
+    "code": "import { log } from \"../src/log.mjs\";\n\nexport function calling(client) {\n  const to = client.phone;\n  log(\"Calling \" + to);\n}\n"
+  },
+  {
+    "id": "10",
+    "bad": true,
+    "about": "The email address, a few lines further down",
+    "code": "import { log } from \"../src/log.mjs\";\n\nexport function moved(booking, client) {\n  log(\"Booking moved\", {\n    bookingId: booking.id,\n    sentTo: client.email,\n  });\n}\n"
+  },
+  {
+    "id": "11",
+    "bad": true,
+    "about": "The whole client record, turned into text",
+    "code": "import { log } from \"../src/log.mjs\";\n\nexport function newClient(client) {\n  log(\"New client: \" + JSON.stringify(client));\n}\n"
+  },
+  {
+    "id": "12",
+    "bad": true,
+    "about": "The whole booking, which has the client's record inside it",
+    "code": "import { log } from \"../src/log.mjs\";\n\n// A booking holds an id, a day, a time and the client.\nexport function cancelled(booking) {\n  log(\"Booking canceled\", booking);\n}\n"
+  },
+  {
+    "id": "13",
+    "bad": false,
+    "about": "Whether there's a phone number, yes or no",
+    "code": "import { log } from \"../src/log.mjs\";\n\nexport function canText(client) {\n  log(\"Can we text this client? \" + (client.phone ? \"yes\" : \"no\"));\n}\n"
+  },
+  {
+    "id": "14",
+    "bad": false,
+    "about": "The clinic's own number, which is on its website",
+    "code": "import { log } from \"../src/log.mjs\";\n\nexport function clinicOpen(clinic) {\n  log(\"Clinic line is open\", { number: clinic.phone });\n}\n"
+  },
+  {
+    "id": "15",
+    "bad": false,
+    "about": "How many phone reminders went out",
+    "code": "import { log } from \"../src/log.mjs\";\n\nexport function allSent(sent) {\n  log(\"Phone reminders sent\", { count: sent.length });\n}\n"
+  }
+]
