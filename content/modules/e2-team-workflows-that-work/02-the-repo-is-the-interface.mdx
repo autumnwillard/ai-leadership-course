@@ -67,10 +67,10 @@ The third question is close to [Anthropic's advice](https://code.claude.com/docs
 
 You probably can't stop everybody's work for a month to do all of this. If you have a day here and there, this order gets the most out of each one:
 
-1. **The locks, for the few things you can't take back.** That could be texting patients, charging cards or deleting bookings. Look for the two or three worst. Put the lock in the program, so that it holds for every tool and for people too. A <Term id="hooks">hook</Term> (U3.3) only works in the tool where somebody has set it up.
+1. **The locks, for the few things you can't take back.** That could be texting patients, charging cards or deleting bookings. Look for the two or three worst. Put the lock in the program, so that it holds for every tool and for people too. A <Term id="hooks">hook</Term> (U3.4) only works in the tool where somebody has set it up.
 2. **The verify command.** It should have one obvious name, like `npm run verify`. An agent has to be able to run it alone, without a password or a person. It should finish in a minute or two, end with yes or no, and say how to fix what's wrong. Now every agent can find its own mistakes before you see them.
 3. **The short file.** Do this one after the command, because the command makes it shorter. A limit that the command checks doesn't need a line of its own. The first line says to run the command, and the rest is what no script could tell. OpenAI's team keeps its file to about 100 lines, after one big file failed.
-4. **A separate copy for each agent,** once people run several at a time or leave them alone (U3.2). It needs its own made-up data as well. A second copy of the code that still talks to the real customers isn't separate.
+4. **A separate copy for each agent,** once people run several at a time or leave them alone (U3.3). It needs its own made-up data as well. A second copy of the code that still talks to the real customers isn't separate.
 
 The locks and a good command might take an engineer a week, and customers get nothing new in that week. If your team changes this code twice a year, a few lines in a file may be enough. If agents change it every day, it's worth the week.
 

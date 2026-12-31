@@ -67,6 +67,57 @@ lessons:
       where: terminal
       whereWhy: "The agent reads a CSV and notes in the lab folder and writes its summary there, so you can check its numbers against the files."
       folder: u1-2-goal-and-check
+  - slug: 05-off-the-rails
+    title: "Step in when an agent goes wrong"
+    summary: "Learn three common ways an agent goes wrong, and when to interrupt it, rewind or start over."
+    minutes: 20
+    goals:
+      - text: "Choose whether to interrupt an agent, rewind it or start over, from what it has just done."
+        practice: "When \"all checks pass\" isn't good news"
+      - text: "Spot when an agent is doing work you didn't ask for, cheating a check or repeating the same mistake."
+        practice: "When \"all checks pass\" isn't good news"
+    sources:
+      - fact: metr-reward-hacking-2025
+        for: "Models tampering with the check that scores them"
+      - fact: impossiblebench-clear-instructions
+        for: "Clearer instructions reduce cheating but don't always stop it"
+      - fact: two-corrections-then-clear
+        for: "Starting over after two failed corrections"
+      - fact: checkpoints-limits
+        for: "What rewinding can't undo"
+    objectives: [u1.recover]
+    lab:
+      id: u1-5
+      mode: acceptEdits
+      title: "Step in when an agent goes wrong"
+      minutes: 10
+      where: terminal
+      whereWhy: "The agent runs a check script and edits files, which is where loops, scope creep and test-gaming show up."
+      folder: u1-3-off-the-rails
+  - slug: 06-review-output-fast
+    title: "Check an agent's work in ten minutes"
+    summary: "Compare what an agent says it did with what it changed, and learn which lines to read first when you're short of time."
+    minutes: 23
+    goals:
+      - text: "Check what an agent says it did against what it really changed."
+        practice: "Choose what to read in ten minutes"
+      - text: "Choose which changes to read first when you only have ten minutes."
+        practice: "Choose what to read in ten minutes"
+      - text: "Work out what a passing check didn't look at."
+        practice: "Try it on other work"
+    sources:
+      - fact: ask-for-evidence
+        for: "Asking for the command and its output"
+      - fact: sycophancy-are-you-sure
+        for: "Why \"Are you sure?\" is a poor check"
+    objectives: [u1.review]
+    lab:
+      id: u1-6
+      title: "Check an agent's work in ten minutes"
+      minutes: 10
+      where: terminal
+      whereWhy: "You review a git diff of real file changes and have the agent run a check script, which needs a terminal."
+      folder: u1-4-review-output-fast
   - slug: 03-context-that-persists
     deeper: true
     title: "Stop repeating yourself to an agent"
@@ -97,7 +148,7 @@ lessons:
       minutes: 12
       where: terminal
       whereWhy: "The lab is about a CLAUDE.md file that loads on its own when a session starts in the folder. You edit it and watch the next session change."
-      folder: u1-3-context-that-persists
+      folder: u1-5-context-that-persists
   - slug: 04-plan-first-then-execute
     deeper: true
     title: "Check the plan before the work starts"
@@ -127,55 +178,4 @@ lessons:
       minutes: 12
       where: terminal
       whereWhy: "Plan mode and checkpoints are Claude Code features, and the plan has to touch real files you can rewind."
-      folder: u1-4-plan-first
-  - slug: 05-off-the-rails
-    title: "Step in when an agent goes wrong"
-    summary: "Learn three common ways an agent goes wrong, and when to interrupt it, rewind or start over."
-    minutes: 20
-    goals:
-      - text: "Choose whether to interrupt an agent, rewind it or start over, from what it has just done."
-        practice: "When \"all checks pass\" isn't good news"
-      - text: "Spot when an agent is doing work you didn't ask for, cheating a check or repeating the same mistake."
-        practice: "When \"all checks pass\" isn't good news"
-    sources:
-      - fact: metr-reward-hacking-2025
-        for: "Models tampering with the check that scores them"
-      - fact: impossiblebench-clear-instructions
-        for: "Clearer instructions reduce cheating but don't always stop it"
-      - fact: two-corrections-then-clear
-        for: "Starting over after two failed corrections"
-      - fact: checkpoints-limits
-        for: "What rewinding can't undo"
-    objectives: [u1.recover]
-    lab:
-      id: u1-5
-      mode: acceptEdits
-      title: "Step in when an agent goes wrong"
-      minutes: 10
-      where: terminal
-      whereWhy: "The agent runs a check script and edits files, which is where loops, scope creep and test-gaming show up."
-      folder: u1-5-off-the-rails
-  - slug: 06-review-output-fast
-    title: "Check an agent's work in ten minutes"
-    summary: "Compare what an agent says it did with what it changed, and learn which lines to read first when you're short of time."
-    minutes: 23
-    goals:
-      - text: "Check what an agent says it did against what it really changed."
-        practice: "Choose what to read in ten minutes"
-      - text: "Choose which changes to read first when you only have ten minutes."
-        practice: "Choose what to read in ten minutes"
-      - text: "Work out what a passing check didn't look at."
-        practice: "Try it on other work"
-    sources:
-      - fact: ask-for-evidence
-        for: "Asking for the command and its output"
-      - fact: sycophancy-are-you-sure
-        for: "Why \"Are you sure?\" is a poor check"
-    objectives: [u1.review]
-    lab:
-      id: u1-6
-      title: "Check an agent's work in ten minutes"
-      minutes: 10
-      where: terminal
-      whereWhy: "You review a git diff of real file changes and have the agent run a check script, which needs a terminal."
-      folder: u1-6-review-output-fast
+      folder: u1-6-plan-first

@@ -5,9 +5,9 @@ import { HoloGlyph, HoloIcon, type HoloIconName } from "./icons";
 import { HoloSteps } from "./steps";
 import "./u2b.css";
 
-// Figures for U2.5, U2.6, U2.7, J3.2 and L1.2.
+// Figures for U2.4, U2.6, U2.7, J3.2 and L1.2.
 
-/* ---------- U2.5: the parts of a SKILL.md */
+/* ---------- U2.4: the parts of a SKILL.md */
 
 const PARTS: { code: string; tone: Tone; head: string; note: ReactNode }[] = [
   { code: "---\nname: feedback-digest", tone: "azure", head: "The name", note: "Use lowercase letters, numbers and hyphens, and give the folder the same name. You can type /feedback-digest to run the skill." },
@@ -40,7 +40,7 @@ export function SkillFile() {
   );
 }
 
-/* ---------- U2.5: fix the draft every week, or fix the skill once */
+/* ---------- U2.4: fix the draft every week, or fix the skill once */
 
 const FRI = [44, 128, 212, 296];
 

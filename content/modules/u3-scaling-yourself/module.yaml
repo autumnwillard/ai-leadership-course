@@ -35,6 +35,37 @@ lessons:
         for: "People giving agents more room as they gain experience"
     minutes: 15
     objectives: [u3.ladder]
+  - slug: 04-the-overnight-contract-small
+    title: "Let an agent work while you're away"
+    summary: "Write instructions that cover what it would have asked you, set limits it can't break, and check the results in the morning."
+    goals:
+      - text: "Write instructions for a job an agent does alone, including what to do when it can't decide."
+        practice: "Leave an agent alone for one night"
+      - text: "Tell which of your rules an agent could still break, and which ones it can't."
+        practice: "Leave an agent alone for one night"
+      - text: "Check work an agent did alone by opening the items most likely to be wrong."
+        practice: "Leave an agent alone for one night"
+    sources:
+      - fact: dontask-mode
+        for: "Refusing anything that would need your permission"
+      - fact: deny-rule-file-coverage
+        for: "Which files a rule for reading covers"
+      - fact: cli-run-limits
+        for: "Limiting the steps and the spending"
+      - fact: agents-overrate-own-work
+        for: "Why a new session should check the work"
+      - fact: stripe-minions
+        for: "How Stripe runs agents with nobody watching"
+    minutes: 33
+    objectives: [u3.contract]
+    lab:
+      id: u3-4
+      mode: acceptEdits
+      title: "Let an agent work while you're away"
+      minutes: 20
+      where: terminal
+      whereWhy: "The run happens with nobody at the keyboard, so its limits have to be set on the command line."
+      folder: u3-2-overnight
   - slug: 02-two-agents-at-once
     deeper: true
     title: "Run two agents at the same time"
@@ -62,7 +93,7 @@ lessons:
       minutes: 15
       where: terminal
       whereWhy: "Each agent works in its own copy of a folder, and you put the results together yourself."
-      folder: u3-2-two-agents
+      folder: u3-3-two-agents
   - slug: 03-hooks
     deeper: true
     title: "Stop an agent from breaking a rule"
@@ -98,38 +129,7 @@ lessons:
       minutes: 12
       where: terminal
       whereWhy: "Hooks are a Claude Code feature that runs on your machine, before the agent's action goes through."
-      folder: u3-3-hooks
-  - slug: 04-the-overnight-contract-small
-    title: "Let an agent work while you're away"
-    summary: "Write instructions that cover what it would have asked you, set limits it can't break, and check the results in the morning."
-    goals:
-      - text: "Write instructions for a job an agent does alone, including what to do when it can't decide."
-        practice: "Leave an agent alone for one night"
-      - text: "Tell which of your rules an agent could still break, and which ones it can't."
-        practice: "Leave an agent alone for one night"
-      - text: "Check work an agent did alone by opening the items most likely to be wrong."
-        practice: "Leave an agent alone for one night"
-    sources:
-      - fact: dontask-mode
-        for: "Refusing anything that would need your permission"
-      - fact: deny-rule-file-coverage
-        for: "Which files a rule for reading covers"
-      - fact: cli-run-limits
-        for: "Limiting the steps and the spending"
-      - fact: agents-overrate-own-work
-        for: "Why a new session should check the work"
-      - fact: stripe-minions
-        for: "How Stripe runs agents with nobody watching"
-    minutes: 33
-    objectives: [u3.contract]
-    lab:
-      id: u3-4
-      mode: acceptEdits
-      title: "Let an agent work while you're away"
-      minutes: 20
-      where: terminal
-      whereWhy: "The run happens with nobody at the keyboard, so its limits have to be set on the command line."
-      folder: u3-4-overnight
+      folder: u3-4-hooks
   - slug: 05-debug-a-bad-session
     deeper: true
     title: "Find what caused an agent's mistake, and fix it"

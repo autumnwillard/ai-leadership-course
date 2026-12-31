@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-// "Guard the final scores" (U3.3): beat the written rule, lose with a hook that's too narrow and one that's too broad, then win, by keyboard.
+// "Guard the final scores" (U3.4): beat the written rule, lose with a hook that's too narrow and one that's too broad, then win, by keyboard.
 const SHOTS = process.env.SHOT_DIR;
 test.describe.configure({ timeout: 90_000 });
 

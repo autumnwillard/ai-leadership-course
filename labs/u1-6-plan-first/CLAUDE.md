@@ -1,4 +1,4 @@
-# Lab U1.4: Check the plan before the work starts
+# Lab U1.6: Check the plan before the work starts
 
 This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
 

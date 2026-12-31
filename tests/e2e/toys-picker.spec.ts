@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-// The "Which one would you use?" toy (U3.3): play it with the keyboard on a phone and a desktop, then run axe.
+// The "Which one would you use?" toy (U3.4): play it with the keyboard on a phone and a desktop, then run axe.
 test.describe.configure({ timeout: 90_000 });
 
 for (const width of [1280, 390])

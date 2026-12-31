@@ -1,4 +1,4 @@
-/** "Correct the plan" (U1.4). A swim school's plan for texting 12 families. The texts, and what's wrong with them, are worked out from the plan as it stands. */
+/** "Correct the plan" (U1.6). A swim school's plan for texting 12 families. The texts, and what's wrong with them, are worked out from the plan as it stands. */
 export type LineId = "who" | "days" | "place" | "time" | "cost" | "help";
 /** For each line, which version is in the plan. 0 is what the agent wrote. */
 export type Plan = Record<LineId, number>;

@@ -79,6 +79,14 @@ describe("around a lesson", () => {
     const n = neighbors(course, key);
     return [n.prev?.key, n.next?.key, n.deeper.map((l) => l.key)];
   };
+  it("goes through a module's deeper lessons in order, then on to the next module", () => {
+    const m = [lesson("a/1"), lesson("a/2", deeper), lesson("a/3", deeper), lesson("b/1")];
+    const beside = (key: string) => [neighbors(m, key).prev?.key, neighbors(m, key).next?.key];
+    expect(beside("a/1")).toEqual([undefined, "b/1"]);
+    expect(beside("a/2")).toEqual(["a/1", "a/3"]);
+    expect(beside("a/3")).toEqual(["a/2", "b/1"]);
+    expect(beside("b/1")).toEqual(["a/1", undefined]);
+  });
   it("links core lessons to each other and offers the module's other deeper ones", () => {
     expect(near("a/1")).toEqual([undefined, "a/3", ["a/2", "a/4"]]);
     expect(near("a/2")).toEqual(["a/1", "a/3", ["a/4"]]);
@@ -122,7 +130,11 @@ describe("the course's core path", () => {
   );
   it("holds twelve Use lessons", () =>
     expect(lessons.filter((l) => l.block === "use" && isCore(l)).map((l) => l.code)).toEqual(
-      ["U0.1", "U0.4", "U1.1", "U1.2", "U1.5", "U1.6", "U2.1", "U2.2", "U2.4", "U2.5", "U3.1", "U3.4"],
+      ["U0.1", "U0.2", "U1.1", "U1.2", "U1.3", "U1.4", "U2.1", "U2.2", "U2.3", "U2.4", "U3.1", "U3.2"],
     ));
+  it("puts a module's optional lessons after its core ones, so Next never skips a number", () => {
+    const early = lessons.filter((l, i) => l.deeper && lessons.slice(i + 1).some((x) => !x.deeper && x.code.split(".")[0] === l.code.split(".")[0]));
+    expect(early).toEqual([]);
+  });
   it("has every lesson outside Use on it", () => expect(lessons.filter((l) => l.block !== "use" && l.deeper)).toEqual([]));
 });

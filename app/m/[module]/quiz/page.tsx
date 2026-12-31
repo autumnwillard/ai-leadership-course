@@ -59,7 +59,7 @@ async function QuizWithProgress({
   const { quiz, questions, leftOut, last } = state!;
   // The authored intro describes the whole quiz, so it only fits when nothing is left out.
   const intro = leftOut
-    ? `These situations are about the core lessons, and any “Go deeper” lessons you've finished. For each one, pick what you'd do and say how sure you are. You need ${Math.round(quiz.pass * 100)}% to pass, and you can retake it any time.`
+    ? `These situations are about the core lessons, and any optional lessons you've finished. For each one, pick what you'd do and say how sure you are. You need ${Math.round(quiz.pass * 100)}% to pass, and you can retake it any time.`
     : quiz.intro;
   const mastery: ObjectiveMastery = Object.fromEntries(
     objectives.map((o) => [o.id, { level: masteryMap[o.id].level, checkDue: masteryMap[o.id].checkDue }]),

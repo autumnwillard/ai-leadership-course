@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { DiagChip } from "@/components/course/diagnostic-badge";
-import { DeeperTag } from "@/components/course/deeper-tag";
 import { LabTag } from "@/components/course/lab-tag";
 import { LessonTime, TotalTime } from "@/components/course/lesson-time";
 import { LessonStatus } from "@/components/course/lesson-status";
@@ -36,7 +35,7 @@ export function PickUp({ model }: { model: MapModel }) {
             <p className="m-pick-t">You’ve finished the core path</p>
             <p className="m-pick-s">
               Reviews keep what you learned fresh.
-              {model.deeper.done < model.deeper.total && " There are “Go deeper” lessons below if you want more."}
+              {model.deeper.done < model.deeper.total && " There are optional lessons below if you want more."}
             </p>
           </>
         )}
@@ -150,14 +149,24 @@ function Module({ m, current }: { m: MapModule; current?: string }) {
         )}
         <DiagChip mark={m.diag} />
       </div>
-      <ol className="m-rows">
-        {m.lessons.map((l) => (
-          <LessonRow key={l.key} l={l} current={l.key === current} labelUnwritten={m.total > 0} />
-        ))}
-      </ol>
+      <Rows m={m} lessons={m.lessons.filter((l) => !l.deeper)} current={current} />
+      {m.deeper > 0 && (
+        <>
+          <h4 className="m-opt">Optional lessons</h4>
+          <Rows m={m} lessons={m.lessons.filter((l) => l.deeper)} current={current} />
+        </>
+      )}
     </article>
   );
 }
+
+const Rows = ({ m, lessons, current }: { m: MapModule; lessons: MapLesson[]; current?: string }) => (
+  <ol className="m-rows">
+    {lessons.map((l) => (
+      <LessonRow key={l.key} l={l} current={l.key === current} labelUnwritten={m.total > 0} />
+    ))}
+  </ol>
+);
 
 function LessonRow({ l, current, labelUnwritten }: { l: MapLesson; current: boolean; labelUnwritten: boolean }) {
   return (
@@ -169,7 +178,6 @@ function LessonRow({ l, current, labelUnwritten }: { l: MapLesson; current: bool
         <span className="m-row-meta">
           {current && <span className="chip chip-signal">{l.state === "now" ? "In progress" : "Up next"}</span>}
           {!l.written && labelUnwritten && <span className="m-unwritten">Coming later</span>}
-          {l.deeper && <DeeperTag />}
           {l.written && l.lab && <LabTag where={l.lab} />}
           {l.written && (
             <span className="m-min">

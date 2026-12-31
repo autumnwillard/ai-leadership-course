@@ -1,6 +1,6 @@
 # How lessons should feel
 
-Read this before writing or rebuilding a lesson. For the writing, the models are U0.1, U1.1 and P1.1. For the toys, they're U1.3, U3.1 and L1.2.
+Read this before writing or rebuilding a lesson. For the writing, the models are U0.1, U1.1 and P1.1. For the toys, they're U1.5, U3.1 and L1.2.
 
 ## What belongs in the course
 
@@ -115,7 +115,7 @@ Based on what the course owner likes in Bring Your Own Laptop (say what you're m
 
 ## Larkspur
 
-Larkspur is the made-up scheduling company, introduced in U0.4. Keep it thin.
+Larkspur is the made-up scheduling company, introduced in U0.2. Keep it thin.
 
 - The **problem** builds over time (the Outlook sync bug). The characters don't need backstories.
 - **Every detail affects a decision.** If it's only there for colour, cut it.

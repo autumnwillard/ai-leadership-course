@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-// The marked proposal (U2.3): open lines by keyboard, then show every note, on a phone and a desktop, then axe.
+// The marked proposal (U2.5): open lines by keyboard, then show every note, on a phone and a desktop, then axe.
 const SHOTS = process.env.SHOT_DIR;
 test.describe.configure({ timeout: 90_000 });
 

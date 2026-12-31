@@ -24,7 +24,7 @@ In the exercise, each note worked best in one of three places. Here's what they 
 
 **Put it in `CLAUDE.md`.** This is a plain text file that you keep in your project folder. Claude Code [reads it at the start of every session](https://code.claude.com/docs/en/memory), so it's a good place for "never name customers", which is true for updates and for release notes. Some other AI tools use a file called `AGENTS.md` for the same thing, and Claude Code usually [reads that one](https://code.claude.com/docs/en/memory#agents-md) if there's no `CLAUDE.md`.
 
-**Make it a skill.** A <Term id="skill">skill</Term> is a set of written steps for one kind of job. The agent [opens it when that job comes up](https://code.claude.com/docs/en/best-practices#put-team-procedures-in-skills). The 20 steps for publishing release notes belong here, because the agent doesn't need to read them when it's writing a Friday update. You'll make a skill of your own in U2.5.
+**Make it a skill.** A <Term id="skill">skill</Term> is a set of written steps for one kind of job. The agent [opens it when that job comes up](https://code.claude.com/docs/en/best-practices#put-team-procedures-in-skills). The 20 steps for publishing release notes belong here, because the agent doesn't need to read them when it's writing a Friday update. You'll make a skill of your own in U2.4.
 
 When you have a new note and you're not sure where it goes, ask these questions in order:
 
@@ -147,7 +147,7 @@ You can also choose who the rules are for by where you save the file:
 Teams usually share the first one through git, which is the tool engineers use to share files and keep track of changes.
 
 <Callout title="A rule in CLAUDE.md can still be missed" kind="note">
-The agent will usually follow what's in the file, but [nothing forces it to](https://code.claude.com/docs/en/best-practices#deterministic-and-non-deterministic-instructions). For most rules that's fine, because you'll read the update before you post it and can fix a vague date. If something must never happen, you need a step that can stop it. In Claude Code that's called a <Term id="hooks">hook</Term>: a check that runs automatically and can block what the agent is about to do. You'll learn about those in U3.3.
+The agent will usually follow what's in the file, but [nothing forces it to](https://code.claude.com/docs/en/best-practices#deterministic-and-non-deterministic-instructions). For most rules that's fine, because you'll read the update before you post it and can fix a vague date. If something must never happen, you need a step that can stop it. In Claude Code that's called a <Term id="hooks">hook</Term>: a check that runs automatically and can block what the agent is about to do. You'll learn about those in U3.4.
 </Callout>
 
 </Step>

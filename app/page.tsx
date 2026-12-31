@@ -123,7 +123,7 @@ function menuItems(m: HomeModel): MenuItem[] {
           {m.deeper.done > 0 && (
             <>
               {" "}
-              · <Num>{m.deeper.done}</Num> deeper
+              · <Num>{m.deeper.done}</Num> optional
             </>
           )}
         </>

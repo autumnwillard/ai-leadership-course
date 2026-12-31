@@ -76,7 +76,7 @@ The lab is the same kind of job, with real files and a diff to read. If you can'
   ]}
 >
 
-Start with two short files in the lab folder, `~/starboard-labs/u1-6-review-output-fast`. `work/change-request.md` is what the agent was asked to do, and `agent-summary.md` is the full summary it wrote. You need to know what was asked for to notice when something else was done.
+Start with two short files in the lab folder, `~/starboard-labs/u1-4-review-output-fast`. `work/change-request.md` is what the agent was asked to do, and `agent-summary.md` is the full summary it wrote. You need to know what was asked for to notice when something else was done.
 
 Now paste this into Claude Code. You're in a new session, so this agent didn't do last night's work and doesn't remember it. It has to look at the files, just as you do. If it asks before it runs a command, read the command and say yes if it only reads files or runs the check.
 
@@ -87,7 +87,7 @@ Now paste this into Claude Code. You're in a new session, so this agent didn't d
 
 The last part of that prompt runs `check-prices.sh`, a small script that checks the Team price in the files. A "diff hunk" is one group of changed lines.
 
-Next, look at the changes yourself. Open a second terminal window and type `cd ~/starboard-labs/u1-6-review-output-fast` to go to the lab folder. Then paste this:
+Next, look at the changes yourself. Open a second terminal window and type `cd ~/starboard-labs/u1-4-review-output-fast` to go to the lab folder. Then paste this:
 
 <Prompt label="Your terminal" text={`cd work && git diff --stat && git diff plans.csv terms.md customer-email.md`} />
 
@@ -229,7 +229,7 @@ So have the agent add those two checks now. Next time there's a price change, yo
 - A passing check only covers **what it was written to check**.
 </Callout>
 
-This is the last lesson in U1. You've now watched an agent work, given it clear instructions, saved the rules you kept repeating, approved a plan, stopped a session that went wrong and checked the result. The quiz is next, with ten situations to try all of that on.
+This is the last core lesson in U1. You've now watched an agent work, given it clear instructions, stopped a session that went wrong and checked the result. There are two optional lessons, on saving the rules you keep repeating and on checking a plan before the work starts. You can take those next, or go straight to the quiz.
 
 **Try it this week:** the next time an agent tells you it has finished and checked something, reply "Show me the command and its output." Then look at what it changed, starting with the part you'd least like to be wrong.
 

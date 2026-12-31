@@ -207,7 +207,7 @@ export function WhoChecks() {
   );
 }
 
-/* --- U1.4: where one wrong assumption gets caught. */
+/* --- U1.6: where one wrong assumption gets caught. */
 const DOCS = [40, 107, 173, 240];
 
 function Spread({ caught }: { caught: boolean }) {
@@ -266,7 +266,7 @@ export function CatchItEarly() {
   );
 }
 
-/* --- U1.4: what rewind reaches. */
+/* --- U1.6: what rewind reaches. */
 export function RewindReach() {
   return (
     <HoloFigure title="What a rewind takes back, and what it can miss" caption="The numbers are messages you sent. Rewinding to 2 takes you back to just before you sent it.">
@@ -325,7 +325,7 @@ function Doc({ x, y, gone }: { x: number; y: number; gone?: boolean }) {
   );
 }
 
-/* --- U1.5: three ways off the track, drawn as routes to the finish flag. */
+/* --- U1.3: three ways off the track, drawn as routes to the finish flag. */
 export function OffTrack() {
   return (
     <HoloFigure title="Three ways an agent goes off track">
@@ -387,7 +387,7 @@ function Course({ ghost }: { ghost?: boolean }) {
   );
 }
 
-/* --- U1.5: three ways back, in the same track language. */
+/* --- U1.3: three ways back, in the same track language. */
 export function WaysBack() {
   return (
     <HoloFigure title="Three ways to step in">
@@ -437,7 +437,7 @@ export function WaysBack() {
   );
 }
 
-/* --- U1.6: three things to look at, from the agent's story to the files themselves. */
+/* --- U1.4: three things to look at, from the agent's story to the files themselves. */
 export function ThreeLayers() {
   return (
     <HoloFigure title="Three ways to find out what an agent did">
@@ -483,7 +483,7 @@ function Plate({ kind }: { kind: "say" | "show" | "diff" }) {
   );
 }
 
-/* --- U1.6: size of the change against what a mistake costs. Line counts are the lab's. */
+/* --- U1.4: size of the change against what a mistake costs. Line counts are the lab's. */
 const FILES: { file: string; what: string; lines: number; tone: "red" | "amber" | "azure" }[] = [
   { file: "plans.csv", what: "the prices billing charges", lines: 4, tone: "red" },
   { file: "terms.md", what: "legal terms", lines: 2, tone: "red" },

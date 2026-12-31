@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-// The two-copies figure (U3.2): lose a change in one folder, then keep both with a copy each, by keyboard.
+// The two-copies figure (U3.3): lose a change in one folder, then keep both with a copy each, by keyboard.
 const SHOTS = process.env.SHOT_DIR;
 test.describe.configure({ timeout: 90_000 });
 

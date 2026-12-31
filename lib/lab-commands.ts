@@ -12,7 +12,7 @@ function shq(s: string) {
 /**
  * Labs run from a copy in ~/starboard-labs, outside the course repo, so Claude Code doesn't
  * load the repo's own CLAUDE.md (developer instructions for this app). `folder` may name a
- * subfolder (e.g. `u2-4-mcp-in-practice/desk`): the whole top-level lab folder is copied and
+ * subfolder (e.g. `u2-3-mcp-in-practice/desk`): the whole top-level lab folder is copied and
  * the session starts in the subfolder. The start command never overwrites an existing copy.
  * Sessions start in an explicit permission mode, because Claude Code's built-in default has changed
  * before and several labs depend on seeing (or not seeing) prompts.

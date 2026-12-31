@@ -1,4 +1,4 @@
-/** "One night, eight receipts" (U3.4). The lines and limits you leave decide what the agent does with each receipt. */
+/** "One night, eight receipts" (U3.2). The lines and limits you leave decide what the agent does with each receipt. */
 export type LineId = "judge" | "park" | "keep" | "log" | "careful" | "done" | "stop" | "nopay";
 export const ROOM = 3;
 export const LINES: { id: LineId; text: string }[] = [

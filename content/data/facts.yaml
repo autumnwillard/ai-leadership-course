@@ -9,7 +9,7 @@
 # Background and corrections: docs/research/fact-check.md
 
 # ---------------------------------------------------------------------------
-# U0.2 timeline: models, agents, adoption and regulation (May–Nov 2026)
+# U0.3 timeline: models, agents, adoption and regulation (May–Nov 2026)
 # ---------------------------------------------------------------------------
 
 - id: anthropic-merge-volume-may-sep
@@ -2212,7 +2212,7 @@
   date: "2026-12-30"
   checked: "2026-12-30"
   confidence: primary
-  notes: 'Tried in v2.1.356, in copies of labs P4.1, P5.4, U3.3 and U3.11: Read, cat and sed were refused, and a Node script still changed the file. A Read rule also blocks Edit and Write on the same path.'
+  notes: 'Tried in v2.1.356, in copies of labs P4.1, P5.4, U3.4 and U3.11: Read, cat and sed were refused, and a Node script still changed the file. A Read rule also blocks Edit and Write on the same path.'
   tags: [u3, p4, p5]
 
 - id: bash-sandbox-limits

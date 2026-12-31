@@ -177,7 +177,7 @@ test("Trap, Compare and setup code render accessibly", async ({ page }) => {
   await expectNoAxeViolations(page);
   if (SHOTS) await compare.screenshot({ path: `${SHOTS}/compare.png` });
 
-  // <Trap> and code in `setup` in U1.6.
+  // <Trap> and code in `setup` in U1.4.
   await page.goto("/m/u1-agent-craft/06-review-output-fast");
   const lab = page.getByRole("region", { name: "Check an agent's work in ten minutes", exact: true });
   await expect(lab.first()).toBeVisible(NAV);

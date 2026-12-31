@@ -1,4 +1,4 @@
-/** U0.2: write a plan in April 2026, then see which lines last until January. */
+/** U0.3: write a plan in April 2026, then see which lines last until January. */
 
 export type LineId = "model" | "budget" | "access" | "review" | "rules";
 export type Plan = Record<LineId, string>;

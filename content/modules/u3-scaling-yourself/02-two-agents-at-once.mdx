@@ -98,7 +98,7 @@ When it says it's ready, type `/exit` to close that session.
 
 <Prompt
   label="Terminal 1"
-  text={`cd ~/starboard-labs/u3-2-two-agents && claude --permission-mode acceptEdits --worktree reminders`}
+  text={`cd ~/starboard-labs/u3-3-two-agents && claude --permission-mode acceptEdits --worktree reminders`}
 />
 
 <Prompt
@@ -110,7 +110,7 @@ Don't wait for it to finish. In the second window, start the agent that will wri
 
 <Prompt
   label="Terminal 2"
-  text={`cd ~/starboard-labs/u3-2-two-agents && claude --permission-mode acceptEdits --worktree cancellations`}
+  text={`cd ~/starboard-labs/u3-3-two-agents && claude --permission-mode acceptEdits --worktree cancellations`}
 />
 
 <Prompt
@@ -124,7 +124,7 @@ Now run this in either window. It shows what each agent changed. Lines that star
 
 <Prompt
   label="See what each agent changed"
-  text={`cd ~/starboard-labs/u3-2-two-agents\ngit diff main...worktree-reminders\ngit diff main...worktree-cancellations`}
+  text={`cd ~/starboard-labs/u3-3-two-agents\ngit diff main...worktree-reminders\ngit diff main...worktree-cancellations`}
 />
 
 Would you publish the reminders article? Would you publish the cancellations one? Decide before you go on.

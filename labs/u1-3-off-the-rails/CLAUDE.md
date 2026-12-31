@@ -1,4 +1,4 @@
-# Lab U1.5: Step in when an agent goes wrong
+# Lab U1.3: Step in when an agent goes wrong
 
 This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
 

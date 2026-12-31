@@ -76,7 +76,7 @@ The settings kept the addresses away from the agent. They couldn't keep back you
 
 In this lab the team drive and the outbox are ordinary folders on your computer, called `team-drive` and `outbox`. You don't need an account, and nothing is sent to anybody. With a real shared drive you'd usually have to sign in as well, but you'd still add the connection, look at its tools, approve what the agent does and remove it at the end.
 
-The setup command opens Claude Code in a third folder, `desk`, which has Priya's request in `task.md`. All three folders are in `~/starboard-labs/u2-4-mcp-in-practice`.
+The setup command opens Claude Code in a third folder, `desk`, which has Priya's request in `task.md`. All three folders are in `~/starboard-labs/u2-3-mcp-in-practice`.
 
 **Part 1: connect the drive so the agent can only read it**
 
@@ -184,7 +184,7 @@ So before you connect something, ask what the job needs. Which tools, and which 
 
 Approving requests is the weakest of the three, because it depends on you. After you've said yes twenty times, it's easy to say yes without reading. Anthropic says that people [accept 93% of the requests](https://www.anthropic.com/engineering/claude-code-auto-mode) Claude Code shows them. The other two still work when you're tired.
 
-You may see far fewer requests at work. In version 2.1.283 or later, Claude Code [starts new sessions in auto mode](https://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode) in the terminal and in VS Code. In auto mode, a second AI model checks actions before they run, and blocks the ones it judges risky. That helps, but it's a model too, so it can let something through or block something harmless. If something must never happen, use a **deny rule**, a line in the settings that Claude Code applies every time, whatever either model decides. You'll use one in U3.3. The labs in this course set their own mode, so that you see the requests each lab is about.
+You may see far fewer requests at work. In version 2.1.283 or later, Claude Code [starts new sessions in auto mode](https://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode) in the terminal and in VS Code. In auto mode, a second AI model checks actions before they run, and blocks the ones it judges risky. That helps, but it's a model too, so it can let something through or block something harmless. If something must never happen, use a **deny rule**, a line in the settings that Claude Code applies every time, whatever either model decides. You'll use one in U3.4. The labs in this course set their own mode, so that you see the requests each lab is about.
 
 </Step>
 
@@ -202,7 +202,7 @@ There are three more questions to ask when you do this at work.
 - With `--scope project`, it's saved in a file called `.mcp.json` in the folder. Everyone you share the folder with gets the same connection, and Claude Code asks each of them to approve it first. You'll use this one in U2.7.
 - With `--scope user`, it's just for you, in every folder you work in.
 
-**Will the agent ever run without you there?** You can start Claude Code with `claude -p`, which does a job without stopping to talk to you. In that case it uses the connections in `.mcp.json` without asking anyone to approve them, so read that file before you set up a job like that. Lesson U3.4 shows you how to run one safely.
+**Will the agent ever run without you there?** You can start Claude Code with `claude -p`, which does a job without stopping to talk to you. In that case it uses the connections in `.mcp.json` without asking anyone to approve them, so read that file before you set up a job like that. Lesson U3.2 shows you how to run one safely.
 
 </Step>
 

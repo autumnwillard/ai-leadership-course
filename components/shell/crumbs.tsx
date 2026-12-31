@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { sfx } from "@/lib/sound";
 
-/** Module id → [code, title, { lesson slug: "U1.3 Title" }]: just enough to name any route. */
+/** Module id → [code, title, { lesson slug: "U1.5 Title" }]: just enough to name any route. */
 export type CrumbIndex = Record<string, [code: string, title: string, lessons: Record<string, string>]>;
 type Crumb = { label: string; href: string };
 

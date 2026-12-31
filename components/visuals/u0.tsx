@@ -206,7 +206,7 @@ export async function CourseRoute() {
   );
 }
 
-/* --- U0.4: one booking in 50 goes missing */
+/* --- U0.2: one booking in 50 goes missing */
 
 const LOST = 33;
 const cell = (i: number) => ({ x: (i % 5) * 22, y: Math.floor(i / 5) * 16 });

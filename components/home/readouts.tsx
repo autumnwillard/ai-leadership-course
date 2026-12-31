@@ -62,8 +62,8 @@ function DiagnosticLine({ d }: { d: HomeModel["diagnostic"] }) {
 const Optional = ({ m }: { m: HomeModel }) =>
   m.optional && (
     <p className="read-note">
-      Optional: <Link href={m.optional.href}>
-        {m.optional.count} “Go deeper” {m.optional.count === 1 ? "lesson" : "lessons"} in {m.optional.code}
+      If you want more: <Link href={m.optional.href}>
+        {m.optional.count} optional {m.optional.count === 1 ? "lesson" : "lessons"} in {m.optional.code}
       </Link>
     </p>
   );
@@ -141,7 +141,7 @@ function Continue({ m }: { m: HomeModel }) {
         <Go href="/review">Open review</Go>
         {m.deeper.done < m.deeper.total && (
           <p className="read-note">
-            If you want more, <Link href="/map">{m.deeper.total - m.deeper.done} “Go deeper” lessons</Link> are still open.
+            If you want more, <Link href="/map">{m.deeper.total - m.deeper.done} optional lessons</Link> are still open.
           </p>
         )}
       </>

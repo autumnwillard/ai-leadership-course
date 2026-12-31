@@ -13,7 +13,7 @@ export type LessonState = "done" | "now" | "ahead";
 
 export type MapLesson = {
   key: string;
-  /** "U2.3" */
+  /** "U2.5" */
   code: string;
   title: string;
   href: string;

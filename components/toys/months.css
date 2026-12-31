@@ -1,4 +1,4 @@
-/* "Can your plan last until January?" (U0.2): a plan on the left, and the months happening to it on the right. HUD tokens only. */
+/* "Can your plan last until January?" (U0.3): a plan on the left, and the months happening to it on the right. HUD tokens only. */
 .months-strip, .months { --t: var(--cyan); --tg: rgb(95 230 255 / 0.45); }
 .months-strip [data-tone="teal"], .months [data-tone="teal"] { --t: var(--teal); --tg: rgb(55 220 192 / 0.45); }
 .months-strip [data-tone="red"], .months [data-tone="red"] { --t: var(--red); --tg: rgb(255 133 149 / 0.4); }

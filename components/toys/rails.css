@@ -1,4 +1,4 @@
-/* "Step in at the right time" (U1.5): the run is a vertical track, one node per step. HUD tokens only. */
+/* "Step in at the right time" (U1.3): the run is a vertical track, one node per step. HUD tokens only. */
 .toy-rails-task { margin-top: 0.875rem; font-weight: 700; color: var(--fg); }
 .toy-rails { display: grid; gap: 1rem; margin-top: 0.75rem; }
 .toy-rails-ctl { display: grid; gap: 0.5rem; align-content: start; }

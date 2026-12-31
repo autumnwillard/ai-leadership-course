@@ -1,4 +1,4 @@
-/** "Save what you corrected" (U2.5). Decide what to keep from two weeks of corrections, then see a new week's page written from it. */
+/** "Save what you corrected" (U2.4). Decide what to keep from two weeks of corrections, then see a new week's page written from it. */
 export type NoteId = "headings" | "phone" | "milk" | "cake" | "ben" | "oven";
 export type Keep = "same" | "wide" | "out";
 export type LabelId = "notes" | "week" | "job";

@@ -58,13 +58,17 @@ export function coreDone(lessons: PathLesson[], progress: PathProgress): boolean
   return core.length > 0 && core.every((l) => isDone(progress, l));
 }
 
-/** Around one lesson: the core lessons before and after it, and its module's other deeper ones. */
+/**
+ * Around one lesson, and its module's other deeper ones. From a core lesson, previous and next are
+ * core. From a deeper one they're the neighbors in its module, then the next module's first core lesson.
+ */
 export function neighbors<T extends PathLesson>(lessons: T[], key: string): { prev?: T; next?: T; deeper: T[] } {
   const at = lessons.findIndex((l) => l.key === key);
   const here = lessons[at];
+  const beside = (l: T) => isCore(l) || (here.deeper && l.written && l.module.id === here.module.id);
   return {
-    prev: lessons.slice(0, at).findLast(isCore),
-    next: lessons.slice(at + 1).find(isCore),
+    prev: lessons.slice(0, at).findLast(beside),
+    next: lessons.slice(at + 1).find(beside),
     deeper: lessons.filter((l) => l !== here && l.module.id === here.module.id && l.written && l.deeper),
   };
 }

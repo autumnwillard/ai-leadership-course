@@ -57,11 +57,11 @@ The note above says to use only made-up data. In this lab the rules and the jobs
 
 **1. Copy the template.** Paste the setup command above into your terminal. It opens Claude Code in the lab folder, which has a template called `my-agent-setup/`. Your own folder should live somewhere else, so type `/exit` to leave Claude Code. Then, in the same terminal, run `cp -R my-agent-setup ~/agent-setup` to make a copy in your home folder, and `cd ~/agent-setup` to go there.
 
-**2. Write your rules.** Open `CLAUDE.md` in the new folder. Say what your job is and who reads your work. Then replace the example rules with corrections you've had to make at least twice, and that a script couldn't catch. If you wrote rules in U1.3 that you'd use at work, bring those. Delete any example you haven't needed yourself.
+**2. Write your rules.** Open `CLAUDE.md` in the new folder. Say what your job is and who reads your work. Then replace the example rules with corrections you've had to make at least twice, and that a script couldn't catch. If you wrote rules in U1.5 that you'd use at work, bring those. Delete any example you haven't needed yourself.
 
-**3. Add one skill.** The best choice is one for a job from your own week. If you don't have one, you can borrow the customer summary skill you made in U2.5. (A summary like that is also called a digest.) To copy it, run `mkdir -p .claude/skills`, then `cp -R ~/starboard-labs/u2-5-package-it/.claude/skills/feedback-digest .claude/skills/`.
+**3. Add one skill.** The best choice is one for a job from your own week. If you don't have one, you can borrow the customer summary skill you made in U2.4. (A summary like that is also called a digest.) To copy it, run `mkdir -p .claude/skills`, then `cp -R ~/starboard-labs/u2-4-package-it/.claude/skills/feedback-digest .claude/skills/`.
 
-**4. Add one connection.** Pick a folder of documents that you often need and that aren't sensitive. The command below lets the agent read the files in it, but not change them. Put your folder's path in place of `/path/to/your/folder`, and run it in `~/agent-setup`. As in U2.4, you need Node.js 24 or later.
+**4. Add one connection.** Pick a folder of documents that you often need and that aren't sensitive. The command below lets the agent read the files in it, but not change them. Put your folder's path in place of `/path/to/your/folder`, and run it in `~/agent-setup`. As in U2.3, you need Node.js 24 or later.
 
 <Prompt
   label="Your terminal, in ~/agent-setup"
@@ -84,7 +84,7 @@ This saves the connection in a file called `.mcp.json` in your folder. The next 
 
 **Safety:** There's no customer data, password or access token in the folder. If something must *never* happen, you've noted that it needs a permission rule or a hook, because an agent can miss a line in `CLAUDE.md`.
 
-A permission rule or a hook can stop the agent before it does something. You'll make a hook in U3.3, so a note is enough for now.
+A permission rule or a hook can stop the agent before it does something. You'll make a hook in U3.4, so a note is enough for now.
 
 The folder is ready to use when it has **8 points or more out of 10, and no zeros**. If you're not there yet, that's normal on the first day. The log and the skill need some real use before they can score a 2.
 

@@ -139,7 +139,7 @@ export function PlausibleRange() {
   );
 }
 
-/* --- U2.3 */
+/* --- U2.5 */
 
 const FILES = [54, 106, 158];
 
@@ -229,7 +229,7 @@ export function PushbackLines() {
   );
 }
 
-/* --- U2.4 */
+/* --- U2.3 */
 
 function Gate({ tone, title, art, children }: { tone: Tone; title: string; art: ReactNode; children: ReactNode }) {
   return (

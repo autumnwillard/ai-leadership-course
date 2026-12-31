@@ -1,5 +1,5 @@
 /**
- * "Plan the school fair" (U3.2). Both agents work in one folder. An agent reads the folder when it
+ * "Plan the school fair" (U3.3). Both agents work in one folder. An agent reads the folder when it
  * starts a job and saves when it finishes, and everything that can go wrong follows from that.
  */
 export type JobId = "booths" | "map" | "raffle" | "parking" | "poster" | "letter";

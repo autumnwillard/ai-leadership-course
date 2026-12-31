@@ -1,7 +1,7 @@
-/* Figures for U2.5, U2.6, U2.7, J3.2 and L1.2 (u2b.tsx, gap-toy.tsx). */
+/* Figures for U2.4, U2.6, U2.7, J3.2 and L1.2 (u2b.tsx, gap-toy.tsx). */
 .hz .hz-u2b-mid { max-width: 27rem; }
 
-/* U2.5: the file on the left, what each part is for on the right. */
+/* U2.4: the file on the left, what each part is for on the right. */
 .hz-u2b-file { list-style: none; margin: 0; padding: 0; }
 .hz-u2b-file li { display: grid; }
 .hz-u2b-file code { display: block; padding: 0.625rem 0.875rem; border-left: 3px solid var(--t); background: rgb(6 18 31 / 0.9); font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.5; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }

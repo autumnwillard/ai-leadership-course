@@ -1,4 +1,4 @@
-/** "Step in at the right time" (U1.5). Three agent runs, watched one step at a time. Every outcome is worked out from what has happened so far. */
+/** "Step in at the right time" (U1.3). Three agent runs, watched one step at a time. Every outcome is worked out from what has happened so far. */
 export type Move = "interrupt" | "rewind" | "restart";
 export type Kind = "you" | "read" | "write" | "run" | "say";
 export type RailStep = {

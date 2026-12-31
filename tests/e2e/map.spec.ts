@@ -116,17 +116,15 @@ test("with every core lesson done, the strip points to Review", async ({ page })
 
 test("deeper lessons say so, are never up next, and can be continued", async ({ page }) => {
   await open(page);
-  await expect(page.locator(".m-row").getByText("Go deeper", { exact: true })).toHaveCount(LESSONS.filter((l) => l.deeper).length);
-  const row = (code: string) => page.locator(".m-row", { has: page.getByText(code, { exact: true }) });
-  await expect(row("U1.3")).toContainText("Go deeper");
-  await expect(row("U1.2")).not.toContainText("Go deeper");
+  await expect(page.locator(".m-opt ~ .m-rows .m-row")).toHaveCount(LESSONS.filter((l) => l.deeper).length);
+  await expect(mod(page, /^U1/).locator(".m-opt ~ .m-rows .m-row-code")).toHaveText(["U1.5", "U1.6"]);
   await seed([[DONE, "completed"], [NOW, "completed"]]);
   await page.reload();
-  await expect(pick(page).getByRole("link", { name: "Start U1.5" })).toBeVisible(NAV);
+  await expect(pick(page).getByRole("link", { name: "Start U1.3" })).toBeVisible(NAV);
   await seed([["u1-agent-craft/03-context-that-persists", "started"]]);
   await sql([{ sql: "UPDATE lesson_progress SET started_at = started_at + 1000 WHERE status = 'started'" }]);
   await page.reload();
-  await expect(pick(page).getByRole("link", { name: "Continue U1.3" })).toBeVisible(NAV);
+  await expect(pick(page).getByRole("link", { name: "Continue U1.5" })).toBeVisible(NAV);
 });
 
 for (const width of [1280, 390]) {

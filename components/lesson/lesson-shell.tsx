@@ -18,7 +18,7 @@ export type LessonGoal = { text: string; step: number };
 
 export type LessonLink = { href: string; title: string };
 
-type DeeperLinks = { code: string; lessons: LessonLink[] };
+type DeeperLinks = { code: string; atLastCore: boolean; lessons: LessonLink[] };
 
 /**
  * The lesson frame below the server-rendered title block (DESIGN §5.6): steps rail, reading
@@ -269,14 +269,15 @@ export function LessonShell({
   );
 }
 
-/** The deeper lessons left in the module: offered, folded away, and never the next step. */
-function GoDeeper({ code, lessons }: DeeperLinks) {
+/** The optional lessons left in the module: folded away, except at the end of the core ones, where the learner chooses. */
+function GoDeeper({ code, atLastCore, lessons }: DeeperLinks) {
   if (!lessons.length) return null;
   return (
-    <details className="lsn-deeper">
+    <details className="lsn-deeper" open={atLastCore}>
       <summary>
-        Go deeper in {code}: {lessons.length} optional {lessons.length === 1 ? "lesson" : "lessons"}
+        {lessons.length} optional {lessons.length === 1 ? "lesson" : "lessons"} in {code}
       </summary>
+      {atLastCore && <p>This is the last core lesson in {code}. Take any of these now, come back to them later, or skip them.</p>}
       <ul>
         {lessons.map((l) => (
           <li key={l.href}>

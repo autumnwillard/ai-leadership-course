@@ -39,7 +39,7 @@
 .hz-stage > svg.hz-u3-scene { max-width: 29rem; }
 .hz-u3-scene .hz-t { font-size: 16px; }
 
-/* --- U3.2: two timelines on one 24-column scale. */
+/* --- U3.3: two timelines on one 24-column scale. */
 .hz-u3-time { display: grid; gap: 1.5rem; }
 .hz-u3-time h4 { margin-bottom: 0.375rem; font-family: var(--font-sans); font-weight: 700; font-size: 1rem; color: var(--fg); }
 .hz-u3-lane { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 0.25rem 0; padding: 0.375rem 0; border-top: 1px solid var(--line); }
@@ -47,7 +47,7 @@
 .hz-u3-lane span { display: grid; place-items: center; min-width: 0; height: 2.25rem; margin-right: 2px; border: 1px solid var(--t); background: color-mix(in srgb, var(--t) 14%, var(--void)); font-size: 0.875rem; font-weight: 700; color: var(--t); white-space: nowrap; }
 .hz-u3-lane .is-end { place-items: center; border-style: dashed; border-color: var(--teal); background: none; color: var(--teal); }
 
-/* --- U3.3: which part. A problem on the left feeds one or more parts on the right. */
+/* --- U3.4: which part. A problem on the left feeds one or more parts on the right. */
 .hz-u3-pick { display: grid; gap: 1.25rem; }
 .hz-u3-pick > li { display: grid; grid-template-columns: minmax(0, 2fr) 2.5rem minmax(0, 3fr); align-items: center; }
 .hz-u3-ends { position: relative; display: grid; gap: 0.625rem; }
@@ -68,7 +68,7 @@
   .hz-u3-ends > li:last-child::after { bottom: 50%; }
 }
 
-/* --- U3.3: four moments on the path of a session. */
+/* --- U3.4: four moments on the path of a session. */
 .hz-u3-path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .hz-u3-path li { position: relative; padding: 5.25rem 0.75rem 0 0; }
 .hz-u3-path li::before { content: ""; position: absolute; left: 0; right: 0; top: 2.125rem; border-top: 2px solid var(--azure); filter: drop-shadow(0 0 4px var(--azure)); }

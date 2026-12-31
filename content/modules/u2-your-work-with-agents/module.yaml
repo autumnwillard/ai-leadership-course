@@ -74,31 +74,6 @@ lessons:
       where: terminal
       whereWhy: "The agent works from a spreadsheet of 144 customers in the lab folder, and shows you how it got each number."
       folder: u2-2-data-analysis
-  - slug: 03-writing
-    deeper: true
-    title: "Get honest criticism of your writing"
-    summary: "Ask an agent what's wrong with your proposal instead of what it thinks, then check that its fixes are true."
-    minutes: 28
-    objectives: [u2.writing]
-    goals:
-      - text: "Ask an agent for criticism in a way that finds real problems with your writing."
-        practice: "Try it on your proposal"
-      - text: "Tell whether an agent changed its mind for a good reason or just gave in to you."
-        practice: "Make each line match your evidence"
-      - text: "Find the claims in an edited document that go further than your evidence."
-        practice: "Make each line match your evidence"
-    sources:
-      - fact: sycophancy-study
-        for: "AI models backing down when you say they're wrong"
-      - fact: ai-summaries-overgeneralize
-        for: "AI summaries claiming more than the original did"
-    lab:
-      id: u2-3
-      title: "Get honest criticism of your writing"
-      minutes: 15
-      where: either
-      whereWhy: "Either works. In chat, attach draft-memo.md and the three files in context/. The terminal makes it easier to compare drafts and start fresh sessions."
-      folder: u2-3-writing
   - slug: 04-mcp-in-practice
     title: "Connect an agent to your files, safely"
     summary: "Give an agent access to a shared drive, check what it's about to send, and take the access away again."
@@ -130,7 +105,7 @@ lessons:
       minutes: 15
       where: terminal
       whereWhy: "You add and remove the connections by typing commands, and the agent asks you each time it wants to use one."
-      folder: u2-4-mcp-in-practice/desk
+      folder: u2-3-mcp-in-practice/desk
   - slug: 05-package-it
     title: "Turn a job you repeat into a skill"
     summary: "Take the corrections you keep giving an agent, write them down as a skill, and test whether the next result is better."
@@ -157,7 +132,32 @@ lessons:
       minutes: 15
       where: terminal
       whereWhy: "A skill is a folder of files that Claude Code loads from .claude/skills/. You write it, then test it in a fresh session in the same folder."
-      folder: u2-5-package-it
+      folder: u2-4-package-it
+  - slug: 03-writing
+    deeper: true
+    title: "Get honest criticism of your writing"
+    summary: "Ask an agent what's wrong with your proposal instead of what it thinks, then check that its fixes are true."
+    minutes: 28
+    objectives: [u2.writing]
+    goals:
+      - text: "Ask an agent for criticism in a way that finds real problems with your writing."
+        practice: "Try it on your proposal"
+      - text: "Tell whether an agent changed its mind for a good reason or just gave in to you."
+        practice: "Make each line match your evidence"
+      - text: "Find the claims in an edited document that go further than your evidence."
+        practice: "Make each line match your evidence"
+    sources:
+      - fact: sycophancy-study
+        for: "AI models backing down when you say they're wrong"
+      - fact: ai-summaries-overgeneralize
+        for: "AI summaries claiming more than the original did"
+    lab:
+      id: u2-3
+      title: "Get honest criticism of your writing"
+      minutes: 15
+      where: either
+      whereWhy: "Either works. In chat, attach draft-memo.md and the three files in context/. The terminal makes it easier to compare drafts and start fresh sessions."
+      folder: u2-5-writing
   - slug: 06-make-a-skill-good
     deeper: true
     title: "Find out if a skill is helping, and fix it"
