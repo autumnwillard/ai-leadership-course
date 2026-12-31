@@ -75,7 +75,7 @@
 
 ### J2. Tools, vendors and hype (1.0 h)
 1. **Get past the demo on a sales call.** What a benchmark, a demo or the word "agent" tells you, then ask for evidence on cases like yours → a 30-minute call, then sign, try it or say no, and write the terms of a trial.
-2. 🧪 [T] **Your personal eval set.** 8–10 of your real tasks, run on two tiers or tools and compared. This is your launch-day answer to "should we switch?"
+2. 🧪 [T] **Decide whether to switch AI tools, using your own work.** A personal eval set of 8–10 real tasks → pick five that would show a difference, write what a good answer contains, then run two tiers and judge the answers blind.
 3. **Tool sprawl.** Approve, consolidate or deny five team requests.
 
 *Artifact: your eval set, kept and re-run.*

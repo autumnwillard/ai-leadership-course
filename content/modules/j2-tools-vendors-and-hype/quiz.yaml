@@ -1,7 +1,7 @@
 # J2 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
 title: "Tools, vendors and hype quiz"
-intro: "Three situations about buying an AI product. For each one, pick what you'd do and say how sure you are. You need all but one right to pass, and you can retake it any time."
-pass: 0.66
+intro: "Seven situations about buying AI products and deciding when to switch. For each one, pick what you'd do and say how sure you are. You need all but one right to pass, and you can retake it any time."
+pass: 0.8
 questions:
   - id: j2.q.translation-price
     objective: j2.vendor
@@ -57,3 +57,79 @@ questions:
         correct: true
         why: "The checking may be fine, or even a good thing. Whether strangers may hear patients' visits is for your legal or privacy team to decide."
     explain: "People behind an AI product aren't a reason to say no. They change what you need to ask: who sees the data, and how long the work takes when they're busy."
+
+  - id: j2.q.forty-percent
+    objective: j2.claims
+    lesson: 03-the-vendor-call
+    type: single
+    scenario: "You manage the people who answer customers' emails at an online bookshop. A company wants to sell you an AI that drafts the replies. Its website says, \"Support teams answer 40% faster.\" You ask where that comes from. The seller says that it's from a phone company, where eight people tried it for two weeks."
+    prompt: "What do you do with the 40%?"
+    options:
+      - text: "Use 20% in your plan, to allow for some exaggeration"
+        why: "Halving a number doesn't make it yours. You still don't know what was timed, or if your emails are anything like theirs."
+      - text: "Ask exactly what they timed, then time the same thing on your own emails"
+        correct: true
+        why: "You'd learn if the 40% includes checking and correcting the drafts. Then you'd have a figure for your own team."
+      - text: "Leave it out, because the seller has a reason to make it look good"
+        why: "They do have a reason, but it may still be true. If you drop it, you could miss something that would help your team."
+      - text: "Ask for three more customers who got a result close to 40%"
+        why: "The seller would choose three that went well. You'd have more stories, and still nothing about emails like yours."
+    explain: "Ask three things about any claim like this: what was measured, on whom, and who is telling you. Here it was eight people at a phone company, over two weeks, and you heard it from the seller. That makes it worth trying, but it isn't a number to plan with."
+
+  - id: j2.q.charity-set
+    objective: j2.evalset
+    lesson: 04-your-personal-eval-set
+    type: multi
+    scenario: "You run the office of a small charity. Your team uses an AI tool for a lot of its writing. A volunteer says that another tool is better, and you want to find out by giving both of them a few tasks of your own."
+    prompt: "Which tasks do you put in your test? Choose all that apply."
+    options:
+      - text: "A thank-you letter to a donor, which your team writes 200 times a month"
+        correct: true
+        why: "You do it so often that even a small difference between the tools adds up."
+      - text: "A logic puzzle that people use online to show how clever a new tool is"
+        why: "Your office never has to solve one, so it doesn't matter which tool can."
+      - text: "A yearly report to a funder, where one wrong figure could lose you the grant"
+        correct: true
+        why: "You only write one a year, but a mistake in it would hurt more than a hundred clumsy letters."
+      - text: "Notes from a meeting, where your tool keeps mixing up who said what"
+        correct: true
+        why: "This is where a new tool could be better than yours. Without it, you'd only see where it's as good or worse."
+      - text: "A plan for the charity's next ten years, written from a single sentence"
+        why: "Neither tool could do this well, because it depends on things that you haven't told them. You wouldn't learn which one to use."
+    explain: "Choose work that you do a lot, work where a mistake costs a lot, and work that goes wrong today. Real tasks from last month are best, with names and private details swapped."
+
+  - id: j2.q.eight-beats-seven
+    objective: j2.evalset
+    lesson: 04-your-personal-eval-set
+    type: single
+    scenario: "You manage a team at a company that makes kitchen appliances. Ravi, one of your engineers, gave ten of the team's real tasks to today's AI tool and to a new one, once each. The new tool got eight right and today's got seven. Ravi had been looking forward to the new one, and knew which answers came from it. Now Ravi suggests that the team switches."
+    prompt: "What do you suggest?"
+    options:
+      - text: "Switch now, because the new tool did better on the team's own tasks"
+        why: "It got one more right in a single round. If you ran the same ten tomorrow, it could easily be the other way around."
+      - text: "Drop the idea, since ten tasks can't tell you anything about a tool"
+        why: "They can't settle a small difference. But they can show you a job that one tool gets wrong every time."
+      - text: "Run the ten again with the names hidden, and compare them one by one"
+        correct: true
+        why: "You'd see which failures happen again, and Ravi's hopes for the new tool couldn't change the marks."
+      - text: "Look up which of the two tools has the higher score on a public benchmark"
+        why: "That's about somebody else's tasks. You already have ten of your own, which tell you more."
+    explain: "Two things make this result weak. Each tool had only one try at each task, and the person marking knew which was which. Both are quick to put right, because the tasks and the lists already exist."
+
+  - id: j2.q.cheap-but-slow-to-fix
+    objective: j2.evalset
+    lesson: 04-your-personal-eval-set
+    type: single
+    scenario: "Your team answers 400 emails a month for a furniture shop, and an AI drafts the replies. You tested two tools on 20 answers each. Tool A costs $20 a month and passed 18. Its bad answers took a minute to correct. Tool B costs $5 a month and passed 15. Its bad answers took 12 minutes each, because the delivery dates were wrong and somebody had to look them up."
+    prompt: "What do you do?"
+    options:
+      - text: "Choose A, because correcting B's mistakes would add 19 hours of work a month"
+        correct: true
+        why: "About 100 of B's 400 replies would need 12 minutes each, which is 20 hours. A's would need less than one."
+      - text: "Choose B, because it costs a quarter as much and most of its answers pass"
+        why: "You'd save $15 a month, and your team would spend about 20 hours looking up delivery dates."
+      - text: "Test both again before you choose, because 18 and 15 are too close to call"
+        why: "The scores could change. But even if B made half as many mistakes, correcting them would take 10 hours a month."
+      - text: "Choose B if the company that makes it can bring the price down a little more"
+        why: "The price isn't the problem. Even if B were free, correcting its answers would cost you more than A does."
+    explain: "Multiply the time for one correction by how many you'd have in a month. A cheap tool can turn out to be the expensive one, and you only find out if you write down the minutes while you judge."

@@ -108,7 +108,7 @@
   source: https://www.anthropic.com/news/claude-opus-5-5
   sourceTitle: 'Introducing Claude Opus 5.5'
   date: "2026-09-22"
-  checked: "2026-11-05"
+  checked: "2026-12-30"
   confidence: primary
   notes: 'Useful for J2.1 (reading claims) and the personal eval set lab.'
   tags: [j2]
@@ -1612,7 +1612,7 @@
   source: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
   sourceTitle: Demystifying evals for AI agents
   date: "2026-01-09"
-  checked: "2026-12-27"
+  checked: "2026-12-30"
   confidence: primary
   notes: '"Because model outputs vary between runs, we run multiple trials to produce more consistent results." The older /engineering/ address redirects here.'
   tags:
@@ -2484,3 +2484,23 @@
   confidence: primary
   notes: '"only where a human author has determined sufficient expressive elements ... but not the mere provision of prompts." US only.'
   tags: [j5]
+
+- id: anthropic-eval-everything-passes
+  claim: 'Anthropic says that a test an AI passes completely can still show you if something gets worse, but gives no signal about improvement.'
+  source: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+  sourceTitle: Demystifying evals for AI agents
+  date: "2026-01-09"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"An eval at 100% tracks regressions but provides no signal for improvement." In step 7.'
+  tags: [j2]
+
+- id: claude-code-cost-is-an-estimate
+  claim: 'The dollar figure that Claude Code shows for a session is an estimate, worked out from list prices. On a Pro, Max or Ultra plan, it isn''t what you pay.'
+  source: https://code.claude.com/docs/en/costs
+  sourceTitle: 'Claude Code docs, "Manage costs effectively"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"Claude Code computes the dollar figure locally from token counts at list price"; "On Pro, Max, and Ultra, the `Estimated cost` figure isn''t your bill." An organization can set its own rates. The page is undated.'
+  tags: [j2]

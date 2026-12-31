@@ -19,3 +19,22 @@ cards:
       - "Says what you know and what you don't, instead of just \"I'm not sure\"."
       - "Suggests a small trial on your own emails, with a pass mark agreed first."
       - "Has Legal look at the data before it starts, and is honest about the delay."
+  # 04 · Decide whether to switch AI tools, using your own work
+  - id: j2.c.hotel-complaint
+    lesson: 04-your-personal-eval-set
+    objective: j2.evalset
+    prompt: "You manage the front desk of a hotel. You're building a small set of your own tasks, so that you can compare AI tools. One of them is a reply to a guest whose room had no hot water for a night. The hotel gives guests 20% off that night when this happens, and never a full refund. You haven't run it yet. What do you write down first, and what's on it?"
+    answer: "Before I see any answers, I write down what a good reply contains, so that a well-written one can't talk me into passing it. It says sorry for the night without hot water. It offers 20% off that night. It doesn't promise a full refund or anything else that we don't give. It's under 100 words. I left out \"sounds friendly\", because two of us could disagree about that. And I'd swap the guest's name and room number for made-up ones."
+    rubric:
+      - "Writes the list before seeing any answers, and says why."
+      - "Every point could be ticked yes or no, such as 20% off that night."
+      - "Includes something the reply must not do, such as offer a full refund."
+  - id: j2.c.publisher-switch
+    lesson: 04-your-personal-eval-set
+    objective: j2.evalset
+    prompt: "You lead a team at a publisher of school books. Your director has read about a new AI tool that costs a third less, and asks if you should switch. You gave both tools eight of your own tasks, twice each, and judged the answers without knowing which was which. Today's tool passed 14 of 16 and the new one 13. The new one failed both times at checking the answers to math exercises, and today's tool got those right. What do you tell your director?"
+    answer: "I'd use the new tool for most of our work, and keep today's one for checking math answers. The totals, 14 and 13, are too close to mean much. But the new tool got the math wrong both times, and a wrong answer in a printed school book is expensive to put right. For the rest, it did about as well for a third less. The downside is that we'd have two tools, and people need to know which one to use. When the new one is updated, I'll run the same tasks again."
+    rubric:
+      - "Makes a clear choice, and gives the task that decided it."
+      - "Doesn't treat 14 against 13 as a real difference."
+      - "Says what you'd give up, and when you'd test again."

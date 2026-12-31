@@ -3,7 +3,7 @@ code: J2
 title: "Tools, vendors and hype"
 block: judge
 hours: 1.0
-summary: "Decide which AI products are worth paying for. The lesson that's ready is a sales call, where you find out if a product would work on your own cases before you sign."
+summary: "Decide which AI products are worth paying for, and when to change. Two lessons are ready: a sales call, where you find out if a product would work on your own cases, and a small test of your own that tells you whether to switch tools."
 artifact: "your eval set, kept and re-run"
 objectives:
   - id: j2.claims
@@ -18,8 +18,8 @@ lessons:
   - slug: 03-the-vendor-call
     title: "Get past the demo on a sales call"
     summary: "You have 30 minutes with a seller whose demo looked wonderful. Find out how it would do on your own cases, then sign, try it or say no."
-    minutes: 14
-    objectives: [j2.vendor]
+    minutes: 16
+    objectives: [j2.vendor, j2.claims]
     goals:
       - text: "Ask a seller questions that get you facts about your own cases, your data and the price."
         practice: "Have the call, then decide"
@@ -27,15 +27,39 @@ lessons:
         practice: "Have the call, then decide"
       - text: "Write the terms of a trial, so that everyone can tell whether it passed."
         practice: "Write down what counts as a pass"
+    sources:
+      - fact: benchmark-margins-unreliable
+        for: "Why a small lead in test scores may not mean much"
   - slug: 04-your-personal-eval-set
-    title: "Your personal eval set"
-    summary: "8–10 of your real tasks, run on two tiers or tools and compared. This is your launch-day answer to \"should we switch?\""
-    minutes: 25
+    title: "Decide whether to switch AI tools, using your own work"
+    summary: "Collect a few tasks that your team really does, run them on two tools or models, and get an answer to \"should we switch?\" in half an hour."
+    minutes: 42
+    objectives: [j2.evalset]
+    goals:
+      - text: "Choose a few of your own tasks that would show you whether a new AI tool is better or worse for your team."
+        practice: "Pick five tasks and test two tools"
+      - text: "Write down what a good answer has to contain, before you've seen any."
+        practice: "Write down what a good answer contains"
+      - text: "Decide whether to switch, stay or use both, and say what you'd give up."
+        practice: "Decide, and say what you'd give up"
+    sources:
+      - fact: anthropic-outputs-vary-between-runs
+        for: "Running each test more than once"
+      - fact: anthropic-eval-everything-passes
+        for: "What a task that every tool passes can still tell you"
+      - fact: deny-rule-file-coverage
+        for: "What the lab's settings block, and what they don't"
+      - fact: claude-code-cost-is-an-estimate
+        for: "What the cost in the lab's results means"
     lab:
       id: j2-4
-      title: "Your personal eval set"
+      title: "Test two model tiers on your own work"
       minutes: 25
       where: terminal
+      whereWhy: "Claude helps you write the tasks, and a small script in the lab folder runs them on both tiers and hides which is which."
+      tierWhy: "The script compares the fast tier with the workhorse tier. Any model can help you write the tasks."
+      folder: j2-4-eval-set
+      mode: acceptEdits
   - slug: 05-tool-sprawl
     title: "Tool sprawl"
     summary: "Approve, consolidate or deny five team requests."
