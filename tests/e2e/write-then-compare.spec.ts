@@ -18,7 +18,9 @@ const EXERCISES = [
   { path: "/m/l1-leading-adoption/05-design-an-ai-factory", hidden: "Nina builds one report by hand", points: 5 },
   { path: "/m/l1-leading-adoption/06-plan-the-stages", hidden: "is the animal still there", points: 5 },
   { path: "/m/l1-leading-adoption/07-a-team-of-people-and-agents", hidden: "We can teach them how to work with agents", points: 5 },
+  { path: "/m/j3-should-this-be-ai-judging-proposals/05-build-compose-or-buy", hidden: "I'd like to keep renting the bidding software", points: 5 },
   { path: "/m/e1-piloting-coding-agents/02-designing-a-fair-bake-off", hidden: "Three engineers start with the agent", points: 5 },
+  { path: "/m/e2-team-workflows-that-work/03-task-fit-at-team-scale", hidden: "watches the line", points: 5 },
 ];
 
 async function expectNoAxeViolations(page: Page) {

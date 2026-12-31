@@ -2832,3 +2832,113 @@
   confidence: primary
   notes: 'Section 5.2.2: any use, +24.9% [+23.0%, +26.8%] and +11.4% [+9.4%, +13.6%]. Engineers who used both were excluded. An observational comparison, without random assignment. "heavier-use weeks may carry a lighter task mix". "Merged PRs are an imperfect proxy for throughput and reward small, frequent PRs". "Microsoft sells AI tools, encourages their use, and owns GitHub, the maker of Copilot CLI." The survey "does not explain why" one came out ahead.'
   tags: [e1]
+
+- id: plain-prompt-often-enough
+  claim: 'Anthropic says that in most cases a plain first request to Claude Code already does the right thing, and that extra setup pays off when the project has knowledge that Claude can''t see from the code.'
+  source: https://code.claude.com/docs/en/best-practices
+  sourceTitle: 'Claude Code docs, "Best practices"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"in most cases, your first plain prompt in a fresh session already does the right thing, without any setup on your part." The page is undated. Anthropic sells Claude Code.'
+  tags: [e2]
+
+- id: say-which-approach-you-want
+  claim: 'Anthropic says that Claude can''t read your preference between two reasonable approaches from the code, so if you care which one it picks, say so at the start.'
+  source: https://code.claude.com/docs/en/best-practices#write-a-specific-prompt
+  sourceTitle: 'Claude Code docs, "Best practices"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"The same goes for a preference between two reasonable approaches: Claude can''t read that from the code, so if you care which one it picks, say so up front." The page is undated.'
+  tags: [e2]
+
+- id: worktree-only-tracked-files
+  claim: 'A worktree that Claude Code makes is a fresh checkout. It starts from the project''s default branch, or from your latest commit if there is no remote, so changes you haven''t committed aren''t in it.'
+  source: https://code.claude.com/docs/en/worktrees#choose-the-base-branch
+  sourceTitle: 'Claude Code docs, "Run parallel sessions with worktrees"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"so the worktree starts from a clean tree matching the remote"; "If no remote is configured, or origin/HEAD isn''t cached locally and can''t be fetched, the worktree falls back to your current local HEAD." Tried in lab E2.1: an uncommitted edit in the main folder was not in the worktree.'
+  tags: [e2]
+
+- id: openai-environment-underspecified
+  claim: 'An OpenAI team that built a product without writing code by hand says it was slow at first because the environment was underspecified, and that what an agent can''t reach while it runs effectively doesn''t exist for it. One big AGENTS.md failed, so the team keeps a short one of roughly 100 lines that points to other files.'
+  source: https://openai.com/index/harness-engineering/
+  sourceTitle: 'OpenAI, "Harness engineering: leveraging Codex in an agent-first world"'
+  date: "2026-02-11"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"Early progress was slower than we expected, not because Codex was incapable, but because the environment was underspecified." "From the agent’s point of view, anything it can’t access in-context while running effectively doesn’t exist." "That Slack discussion that aligned the team on an architectural pattern? If it isn’t discoverable to the agent, it’s illegible in the same way it would be unknown to a new hire joining three months later." One team''s own account. OpenAI sells Codex.'
+  tags: [e2]
+
+- id: claude-would-it-look
+  claim: 'Anthropic''s test before writing something down for Claude: could it find this by reading the code, and would it actually go and look? If both are yes, leave it out.'
+  source: https://code.claude.com/docs/en/best-practices
+  sourceTitle: 'Claude Code docs, "Best practices for Claude Code"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"1. Could it find this by reading the code? 2. Would it actually go and look? If both are yes, leave it out." See Tell Claude what it can''t see. The page is undated.'
+  tags: [e2]
+
+- id: github-copilot-well-scoped
+  claim: 'GitHub says that its Copilot agent does better with clear, well-scoped tasks that say what a good solution looks like, and lists tasks with ambiguous requirements among those you may choose to do yourself.'
+  source: https://docs.github.com/en/copilot/tutorials/coding-agent/get-the-best-results
+  sourceTitle: 'GitHub Docs, "Best practices for using GitHub Copilot to work on tasks"'
+  date: "2026-12-30"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"GitHub Copilot provides better results when assigned clear, well-scoped tasks." An ideal task includes "Complete acceptance criteria on what a good solution looks like". "Issues that you may choose to work on yourself, rather than assigning to Copilot, include: ... Ambiguous tasks ... tasks with ambiguous requirements, open-ended tasks". Undated page; date is the date read. GitHub sells Copilot.'
+  tags: [e2]
+
+- id: willison-parallel-scout
+  claim: 'Simon Willison recommends a tip from Josh Bleecher Snyder: send an agent ahead as a scout, on a hard task whose code you don''t plan to keep, to see which files it changes and how it approaches the problem.'
+  source: https://simonwillison.net/2025/Oct/5/parallel-coding-agents/
+  sourceTitle: 'Simon Willison, "Embracing the parallel coding agent lifestyle"'
+  date: "2025-10-05"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"Send out a scout. Hand the AI agent a task just to find out where the sticky bits are, so you don''t have to make those mistakes." Willison: "I''ve tried this a few times with good results: give the agent a genuinely difficult task against a large codebase, with no intention of actually landing its code, just to get ideas from which files it modifies and how it approaches the problem." The same post: "the natural bottleneck on all of this is how fast I can review the results."'
+  tags: [e2]
+
+- id: fivetran-status-page
+  claim: 'Two Fivetran engineers used AI agents to replace a status page product that cost about $65,000 a year. By the company''s own estimate it took about 1,050 hours and $109,500, of which AI use was at most $4,500. 162 of the hours went to the first version, and it expects to earn the cost back in about 2.5 years.'
+  source: https://www.fivetran.com/blog/we-built-our-own-status-page-with-ai-replacing-a-65k-saas-product
+  sourceTitle: 'Fivetran, "We built our own status page with AI, replacing a $65k SaaS product"'
+  date: "2026-08-07"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'Fivetran sells data movement software. Hours: 52 + 88 + 160 before feature work, 162 for the MVP, 537 for hardening and rollout, 50 for bug fixing. Estimates from tracked work items at an illustrative $100 an hour, excluding management, QA and design time that was not separately tracked. "annual savings of roughly $40,000 – $53,000" is a forecast: it went live in late July 2026. "If your bill is $10,000 a year rather than $65,000, the answer is probably still "keep buying it.""'
+  tags: [j3]
+
+- id: cursor-left-cms
+  claim: 'Lee Robinson of Cursor moved cursor.com from a content management product to code and Markdown files in three days, with $260 in AI tokens, after estimating one to two weeks.'
+  source: https://leerob.com/agents
+  sourceTitle: 'Lee Robinson, "Coding Agents & Complexity Budgets"'
+  date: "2025-12-01"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'Cursor sells coding agents. The page only says "December 2025", so the day is a placeholder. The post doesn''t name the product. Sanity did. "I had estimated it would take 1-2 weeks, but was able to finish the migration in three days with $260 in tokens and hundreds of agents."'
+  tags: [j3]
+
+- id: sanity-answers-cursor
+  claim: 'Sanity, whose product Cursor left, says Cursor had to build several of its features again, including a tool for managing images and rules for who can publish.'
+  source: https://www.sanity.io/blog/you-should-never-build-a-cms
+  sourceTitle: 'Knut Melvær, "You should never build a CMS" (Sanity)'
+  date: "2025-12-14"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'Melvær is a principal developer marketing manager at Sanity, which sells the product. "You can delete the CMS, but you can''t delete the need to manage assets, control who can publish what, track changes, and structure your content for reusability and distribution at scale." Also: "we sort of agree with Lee''s take."'
+  tags: [j3]
+
+- id: google-half-of-characters
+  claim: 'In June 2024, Google said that AI code completion was assisting in the completion of 50% of code characters. That is accepted AI characters divided by accepted AI characters plus manually typed ones, and it leaves out characters from copy-pastes.'
+  source: https://research.google/blog/ai-in-software-engineering-at-google-progress-and-the-path-ahead/
+  sourceTitle: 'Google Research, "AI in software engineering at Google: Progress and the path ahead"'
+  date: "2024-06-06"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"an acceptance rate by software engineers of 37% assisting in the completion of 50% of code characters". Footnote: "Defined as the number of accepted characters from AI-generated suggestions divided by the sum of manually typed characters and accepted characters from AI-generated suggestions. Notably, characters from copy-pastes are not included in the denominator." Written by Satish Chandra and Maxim Tabachnyk, engineers at Google, which sells AI coding tools. The post does not say how much is pasted.'
+  tags: [j4]

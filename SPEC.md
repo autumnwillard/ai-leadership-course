@@ -30,15 +30,15 @@ An interactive, local-first course on AI for product managers and engineering ma
 
 ## 3. Curriculum
 
-**The lesson-level outline is [`docs/TOC.md`](docs/TOC.md), and it is authoritative.** The research tracks ([`curriculum-engineering.md`](docs/research/curriculum-engineering.md), [`curriculum-product.md`](docs/research/curriculum-product.md)) were merged, then restructured after a practitioner review ([`docs/reviews/toc-review.md`](docs/reviews/toc-review.md)). The review cut business fluff and moved hands-on agent use to the front. The outline plans about 29 h with 34 agent labs once everything is written.
+**The lesson-level outline is [`docs/TOC.md`](docs/TOC.md), and it is authoritative.** The research tracks ([`curriculum-engineering.md`](docs/research/curriculum-engineering.md), [`curriculum-product.md`](docs/research/curriculum-product.md)) were merged, then restructured after a practitioner review ([`docs/reviews/toc-review.md`](docs/reviews/toc-review.md)). The review cut business fluff and moved hands-on agent use to the front. The outline plans about 31 h with 34 agent labs once everything is written.
 
 ### 3.1 Structure
 | Block | Modules | Hours | Focus |
 |---|---|---|---|
 | **Use** | U0 Start here · U1 Agent craft · U2 Your work with agents · U3 Scaling yourself | 11.5 | Nearly all agent labs. Briefing, context, planning, recovery, review, MCP, skills, parallel and unattended runs, debugging sessions. |
-| **Judge** | J1 Concepts · J2 Tools, vendors and hype · J3 Should this be AI? · J4 Cost and impact · J5 What can go wrong with agents | 4.25 | Decisions, with one real lab per module (personal eval set, dashboard analysis, prompt-injection sandbox). |
+| **Judge** | J1 Concepts · J2 Tools, vendors and hype · J3 Should this be AI? · J4 Cost and impact · J5 What can go wrong with agents | 4.75 | Decisions, with one real lab per module (personal eval set, dashboard analysis, prompt-injection sandbox). |
 | **Lead** | L1 Put AI to work at a larger scale | 2.1 | Where AI should change the work, bottlenecks, shared setups, agents that run agents, AI factories, stages, and what the team looks like. |
-| **Engineering** | E1 Piloting coding agents · E2 Team workflows · E3 Review, quality and security | 3 | Pilots, repo-as-interface, compiling review comments into rules, review lanes. |
+| **Engineering** | E1 Piloting coding agents · E2 Team workflows · E3 Review, quality and security | 4.2 | Pilots, repo-as-interface, compiling review comments into rules, review lanes. |
 | **Product** | P1 How AI is changing product management · P2 AI in your product process · P3 Prototyping · P4 Specs agents can execute · P5 Developing AI features | 6.1 | The changing role, internal processes, prototypes, executable specs, autonomy, evals with an agent grader, cost per use. |
 | **Capstones** | Pick 2 of 4 | 2.5 | Includes an agent-run workflow capstone, graded on the audit and setup files rather than the code. |
 

@@ -3,7 +3,7 @@ code: CAP
 title: "Capstones"
 block: capstone
 hours: 2.5
-summary: ""
+summary: "Longer cases that use ideas from the whole course. You get the evidence and a deadline, and you decide what to do. One is ready: an AI feature that everybody calls mostly fine."
 objectives:
   - id: cap.run
     text: "Run an agent workflow from brief to audit."
@@ -27,8 +27,16 @@ lessons:
     minutes: 25
   - slug: 03-the-mostly-fine-feature
     title: "The \"mostly fine\" feature"
-    summary: "Diagnose it and explain the 3x bill."
+    summary: "An AI feature scores 91% and costs three times the plan. Find out what's wrong from the evidence, then decide what to keep, fix or switch off."
+    goals:
+      - text: "Find out why an AI feature costs more than planned and what's wrong with it, and back up both with evidence."
+        practice: "Find out what's wrong"
+      - text: "Decide what to keep, narrow, fix or switch off, for each kind of question and each group of customers."
+        practice: "Find out what's wrong"
+      - text: "Write a recommendation your boss could act on, with a way to tell in a month if it worked."
+        practice: "Write to Gwen"
     minutes: 25
+    objectives: [cap.judge]
   - slug: 04-from-problem-to-spec
     title: "From problem to spec"
     summary: "Interviews, a prototype and a spec for one Larkspur problem, with a decision to stop or go at each step."

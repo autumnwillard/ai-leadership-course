@@ -2,8 +2,8 @@ id: j3-should-this-be-ai-judging-proposals
 code: J3
 title: "Should this be AI? Judging proposals"
 block: judge
-hours: 0.75
-summary: "Decide if a job needs AI, and judge a proposal to use it. Two lessons are ready: one takes a job apart into steps for a program, AI or a person, and in the other a team wants an agent to answer support tickets."
+hours: 1
+summary: "Decide if a job needs AI, and what to do when somebody proposes it. Three lessons are ready: take a job apart into steps for a program, AI or a person, judge a plan to have an agent answer support tickets, and choose whether to buy a tool or build one."
 objectives:
   - id: j3.fit
     text: "Decide whether a job needs AI, an ordinary program, a person, or a mix."
@@ -11,6 +11,8 @@ objectives:
     text: "Ask for the evidence a credible AI proposal needs: results on real cases by type, the cost of being wrong, and who catches errors."
   - id: j3.scope
     text: "Approve with conditions or scope a proposal down to where the evidence is strong, instead of a flat yes or no."
+  - id: j3.build
+    text: "Decide whether to buy a tool, put it together with AI or build it, by what it takes to keep it working."
 lessons:
   - slug: 01-ai-not-ai-ai-human
     title: "Decide if a job needs AI at all"
@@ -51,6 +53,21 @@ lessons:
       - fact: overall-score-hides-subsets
         for: "How a good overall result can hide a weak one"
   - slug: 05-build-compose-or-buy
-    title: "Build, compose or buy"
-    summary: "→ decide using a vendor quote, an internal estimate and data constraints."
-    minutes: 10
+    title: "Decide whether to build it, put it together or buy it"
+    summary: "An agent can build a first version in a weekend. Choose three tools for a small company, live with them for two years, and find out what the weekend left out."
+    minutes: 20
+    objectives: [j3.build]
+    goals:
+      - text: "Choose whether to buy a tool, put one together with AI or build your own, by what it will take to look after."
+        practice: "Choose three tools, and live with them"
+      - text: "Use a quick version for a week to find out what you need, before you pay for a product."
+        practice: "Build a quick one to find out what you need"
+      - text: "Answer a colleague who built a replacement in a weekend, and say what would change your mind."
+        practice: "Decide what to do with a weekend app"
+    sources:
+      - fact: fivetran-status-page
+        for: "What it cost one company to build its own version of a $65,000 product"
+      - fact: cursor-left-cms
+        for: "How Cursor moved its website out of a product in three days"
+      - fact: sanity-answers-cursor
+        for: "What the seller of that product says they still had to build"

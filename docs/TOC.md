@@ -22,7 +22,7 @@
 >
 > ⭐ marks a **core** lesson in the Use block. The other Use lessons are optional, and the app labels them "Go deeper". Every lesson in the other blocks is core.
 >
-> **Total ≈ 29 h:** Use 11.5 · Judge 4.25 · Lead 2.1 · Engineering 3 · Product 6.1 · Capstones 2.5 (with slack for labs running long). **34 agent labs.**
+> **Total ≈ 31 h:** Use 11.5 · Judge 4.75 · Lead 2.1 · Engineering 4.2 · Product 6.1 · Capstones 2.5 (with slack for labs running long). **34 agent labs.**
 
 ---
 
@@ -70,7 +70,7 @@
 
 ---
 
-# Shared: Judge (4.25 h)
+# Shared: Judge (4.75 h)
 
 ### J1. Concepts that drive decisions (0.75 h)
 1. **Choose a model, and how hard it should think.** Tiers, effort and the cost/quality/speed tradeoff → set both for a team's AI jobs and test them.
@@ -83,16 +83,16 @@
 
 *Artifact: your eval set, kept and re-run.*
 
-### J3. Should this be AI? Judging proposals (0.75 h)
+### J3. Should this be AI? Judging proposals (1 h)
 1. **Decide if a job needs AI at all.** A program when the rule can be written down, AI for messy words, a person when somebody must stand behind it → take a cheese maker's ordering job apart, then have AI write a program once instead of asking it every time.
 2. **When your team proposes X.** The levers as Ask cards (fine-tune, RAG, "an agent that takes actions," "the best model").
 3. **Decide whether to approve an AI proposal.** Review one proposal: ask for what's missing, then approve the part the results support.
-4. **Build, compose or buy.** → decide using a vendor quote, an internal estimate and data constraints.
+4. **Decide whether to build it, put it together or buy it.** Agents made the first version cheap, and looking after it still takes people → live for two years with the tools you chose, use a quick version for a week before you buy, then answer a colleague who built one in a weekend.
 
-### J4. Cost and impact (0.75 h)
+### J4. Cost and impact (1 h)
 1. **Explain why your AI bill went up.** Cost per finished piece of work, with people's time → take a doubled bill apart, choose what to change, set limits that stop accidents, and answer Finance.
 2. **Find out if AI is really helping your team.** Outcomes vs. outputs, a baseline, and a pair of numbers that pull against each other → a quarter with the number you picked, then two numbers for your own team, and the result that would change your mind.
-3. 🧪 [T] **The misleading dashboard.** An agent analyzes the usage export, you catch the denominator trick, then write a 3-sentence exec summary with a baseline.
+3. 🧪 [T] **Find what a good-looking chart leaves out.** Out of what, who isn't in it, compared with what, since when → make three true but misleading charts fair to your decision, then have an agent check a summary and find out what it couldn't know.
 
 ### J5. What can go wrong with agents (0.9 h)
 1. 🧪 [T] **Keep a hidden instruction from leaking your data.** Text from outsiders, private data and a way out → run a guesthouse for a day, then try three settings on a real agent.
@@ -114,7 +114,7 @@
 
 ---
 
-# Engineering track (3 h)
+# Engineering track (4.2 h)
 
 ### E1. Piloting coding agents (0.75 h)
 1. **Run a fair test of two coding agents.** Design a three-week test, then turn over a card with the truth: easy jobs, a fan and counting too early pick the wrong agent by a lot. Which jobs to delegate, pair on, automate or keep by hand, and what to do when there's no difference to see.
@@ -123,10 +123,10 @@
 
 *Artifact: a one-page pilot plan.*
 
-### E2. Team workflows that work (1.0 h)
-1. 🧪 [T] **Same ticket, twice.** "Just fix it" vs. spec → plan → isolate → verify, on the demo codebase.
-2. 🧪 [T] **The repo is the interface.** Commit an `AGENTS.md`, a `/verify` skill and a hook, and give agents an environment they can't break (Stripe's devboxes).
-3. **Task fit at team scale.** Backlog sorter, and when to parallelize.
+### E2. Team workflows that work (1.75 h)
+1. 🧪 [T] **Give an agent the same ticket twice.** "Just fix it" against four short steps: say what you want, read the plan, give the agent its own copy, look at the proof. Choose which steps every ticket gets and which only some need, then try both on one vague ticket.
+2. 🧪 [T] **Put what agents need to know in the code.** Decide what to lock, what one command should check and what to write down, in which order. Watch a new agent work to find what's missing, then give one the same job four times and add a piece after each.
+3. **Plan two weeks of work for people and agents.** What goes first, what can run side by side and how much people can read → a two-week board with clashes, waits and a surprise, then two questions that turn a vague request into a job.
 4. **Practices that transfer.** Trust first, then parallel; make the shortcut the correct path. Includes the Lauren Tan / Grok Bot case, with a vendor-voice caveat.
 
 *Artifact: the repo diff from E2.2.*
@@ -185,7 +185,7 @@ Two different uses of AI, kept apart on purpose: P2 is AI in the team's *own pro
 # Capstones (pick 2, ~2.5 h)
 1. 🧪 [T] **Agent-run workflow.** Brief → plan → parallel → verify → audit. Graded on your audit and setup files, not the code.
 2. **The PR flood.** Agent output is overwhelming code review.
-3. **The "mostly fine" feature.** Diagnose it and explain the 3x bill.
+3. **The "mostly fine" feature.** It scores 91% and costs three times the plan → spend a day at an evidence desk, back up what you found, then give the team ten days of work and see the next month.
 4. **From problem to spec.** Interviews, a prototype and a spec for one problem, with a stop-or-go decision at each step.
 
 **Then vs. now:** re-run the U0 diagnostic *and* your J2 eval set, and compare.

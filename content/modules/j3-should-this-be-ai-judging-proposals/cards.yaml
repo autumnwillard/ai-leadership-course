@@ -41,3 +41,24 @@ cards:
       - "Approves the part with good results, and not the whole thing."
       - "Keeps a person on the electrical faults."
       - "Names who's in charge, what they'll check, or when to stop."
+
+  # 05 · Decide whether to build it, put it together or buy it
+  - id: j3.c.weekend-invoices
+    lesson: 05-build-compose-or-buy
+    objective: j3.build
+    prompt: "You manage a dance school. You pay $80 a month for software that sends invoices to parents. A colleague built a replacement with an AI agent last weekend, and it works for the ten families they tried. They say you'd save almost $1,000 a year. What do you tell them?"
+    answer: "I'd keep paying. Nobody chooses our school for its invoices, and every school needs them, so the product has already met the odd cases: parents who split a bill, refunds, a child who leaves mid-term. Our own app would meet those one at a time, and my colleague would have to fix each one. A few days of that costs more than $1,000. I'd ask what the new one does better, because that tells me what to look for in a product. I'd think again if the price went up a lot, and I'd check now how we'd get our records out."
+    rubric:
+      - "Compares the bill with the time it takes to look after your own app, and not only to build it."
+      - "Says that invoices are ordinary, or that customers don't choose the school for them."
+      - "Uses what the colleague learned, or says what would change the decision."
+
+  - id: j3.c.builder-leaves
+    lesson: 05-build-compose-or-buy
+    objective: j3.build
+    prompt: "Your travel magazine is known for its train maps. A colleague built the tool that draws them, with an AI agent, and has looked after it alone for a year. They've just told you that they're leaving in six weeks. No product draws maps like yours. What do you do with the six weeks?"
+    answer: "Readers come to us for these maps and nobody sells anything like them, so I'd keep our tool. The risk is that nobody else knows how it works. I'd choose a second person today and give them time for it. In the six weeks, they make the changes and my colleague watches, including the odd cases, until they can explain it without help. Then they need some hours every month, and I'd choose somebody to learn it from them. If I couldn't find anybody with the time, I'd plan for simpler maps."
+    rubric:
+      - "Keeps the tool, because readers choose the magazine for it and there's nothing to buy."
+      - "Names a second person who does the work before the colleague leaves."
+      - "Gives that person time every month, and not only for the handover."

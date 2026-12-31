@@ -1,0 +1,185 @@
+import { FrameToy } from "@/components/toys/frame-toy";
+import { Pasted } from "@/components/visuals/pasted";
+
+<Step>
+
+## Three charts that say yes
+
+In this lesson you'll take charts that make AI look like a success, find out what each one leaves out, and change it until it helps you decide something.
+
+You run operations at Pipkin, a made-up company that sells garden seeds by mail. About 120 people work at desks there, and 80 more grow the seeds and pack them. In April, Pipkin bought an AI assistant for the people at desks. It costs $30 a month for each seat, which is one person's login. That's $43,200 a year for all 120, and by Friday you have to say how many seats to renew.
+
+Hollis, who set the assistant up, has sent you three charts:
+
+- 92% use it every week.
+- The time it takes to answer a gardener's question has fallen 40% since April.
+- People who use it finish twice as much.
+
+Hollis hasn't made anything up. You could check every number and they'd all be right. But if you decide from these charts, you'll pay for seats that nobody uses, and you won't have enough help next spring. So before Friday, find out what they don't show.
+
+</Step>
+
+<Step>
+
+## Pull the frame back
+
+<FrameToy />
+
+</Step>
+
+<Step>
+
+## Four questions for any chart
+
+Every chart is a choice about what to put in the frame. These four questions tell you what was left out:
+
+| Ask | At Pipkin |
+|---|---|
+| **Out of what?** | The 92% was out of people who had opened the assistant. It left out 70 people who had a seat and never opened it that month. |
+| **Who isn't in it?** | Eight people tried the assistant and gave up, so they weren't in the chart of people who use it. |
+| **Compared with what?** | The people who use it were quicker than the others before it arrived. |
+| **Since when?** | The line started in April, when gardeners ask the most. It falls every summer. |
+
+You may have expected the widest frame to be the honest one, but it wasn't. If you count everybody at Pipkin, the assistant looks like a failure, because 80 of them were never given a seat. Two years ago people sent letters, so a line that starts there makes any year look good.
+
+So the four questions don't have one right answer. **It depends on what you're deciding.** You were deciding how many seats to pay for, so the 38% had to be out of seats. If you were choosing whether to buy seats for the packers as well, you'd need to ask different people. That's why it helps to write down your decision before you look at the chart.
+
+</Step>
+
+<Step>
+
+## Half of the code, out of what?
+
+The first question catches people out most easily, because a percentage sounds complete without it. Here's a real one. In June 2024, two engineers at Google wrote that AI was [helping to complete 50% of the characters](https://research.google/blog/ai-in-software-engineering-at-google-progress-and-the-path-ahead/) in the company's code. It's easy to repeat that as "AI writes half of Google's code".
+
+But they also said what the 50% was out of. They added up the characters that people typed and the characters that AI suggested and people accepted. Then they wrote: "Notably, characters from copy-pastes are not included in the denominator." The denominator is the number you divide by. Programmers often paste code from one place to another, so see how much that could matter.
+
+<Pasted />
+
+The amount of AI code never changed, only the whole that it was part of. Google was open about this, and its figure is a sensible one if you want to know how much typing AI saves. It just doesn't tell you how much of the code AI wrote. When somebody repeats a percentage to you, the note that explains it has usually been lost on the way.
+
+<Check
+  id="j4-3.check-bakery"
+  objective="j4.metrics"
+  question="You run online orders for a chain of bakeries. AI started to answer customers' emails in January. A colleague shows you that complaints fell from 60 in December to 30 in February, and suggests that you stop hiring people to answer emails. What do you find out first?"
+  options={[
+    "How many complaints and orders there were last February",
+    "What customers complained about most often in December",
+    "How many of the emails in February the AI answered itself",
+    "Whether complaints fell again in the first week of March",
+  ]}
+  answer={0}
+  why={{
+    1: "It could help you fix something. It won't tell you if the drop has anything to do with AI.",
+    2: "It could have answered nearly all of them, and complaints might have fallen anyway once the holidays were over.",
+    3: "One more low week would look encouraging. Early March may be just as quiet as February.",
+  }}
+  explain="December is the busiest month for a bakery, so complaints probably fall every February. If there were 30 last February too, with about as many orders, the emails were never the reason. You'd have stopped hiring because the holidays ended."
+/>
+
+</Step>
+
+<Step>
+
+## Have an agent check a summary, then ask what's missing
+
+An agent is very good at checking sums. In this lab you'll see how far that gets you. Merrow, a made-up group of 30 small hotels, also has an AI assistant, and its owners are deciding how many seats to renew. A manager called Jude has made them a cheerful page from an export, which is a file downloaded from the assistant. You've already practiced the main part above, so if you can't run this now, go on to the next step.
+
+<AgentLab
+  id="j4-3"
+  goal="Have an agent check a summary where every number is right, find out what it couldn't know, and redraw the chart for the decision."
+  permissions="accept edits. The agent saves one chart in the lab folder. It will ask before it runs a small program to do the counting, and that's fine here"
+  questions={[
+    "Which problem did the agent find by itself, and which one did it miss?",
+    "What did you find out by asking who isn't in the export?",
+    "How many seats would you tell the owners to renew, and what would you ask before that?",
+  ]}
+>
+
+**1. Look at Jude's page.** Open `summary-for-the-owners.html` in your browser. It's in your copy of the lab, `~/starboard-labs/j4-3-left-out`. Then ask the agent to check it.
+
+<Prompt
+  label="Prompt 1: is it right?"
+  text={`Jude made summary-for-the-owners.html from usage-export.csv. The owners will use it to decide whether to renew all of our seats. Check every number in it against the export and tell me if it's right. Keep it short.`}
+/>
+
+**2. Ask your own questions first.** Look at the agent's answer, and at one or two rows of `usage-export.csv`. Out of what is the 88%? Who might not be in this file at all? Write down what you'd ask Jude, and then paste Jude's reply:
+
+<Prompt
+  label="Prompt 2: what Jude tells you"
+  text={`I asked Jude about the export. It only has a row for people who have opened the assistant at least once since March. Merrow pays for 420 seats, at $25 a month each: 170 at the front desk, 60 in reservations, 40 in events, 90 for duty managers and 60 for housekeeping leads.
+
+For each of the two numbers in Jude's summary, answer these with figures from the export: Out of what? Who isn't in it? Compared with what? Since when? Keep it to one short table for each number.`}
+/>
+
+**3. Redraw it for the decision.**
+
+<Prompt
+  label="Prompt 3: one chart for the owners"
+  text={`The owners are deciding how many seats to pay for next year. Draw one chart for that decision and save it as chart.html. Under it, write three sentences: what the numbers show, what they don't show, and what you'd find out before deciding.`}
+/>
+
+**4. Check your own numbers.** Fill in the three numbers in `my-answer.txt` with any editor. For the last one, count everybody who tried the assistant, and compare them with themselves a year earlier. If the agent hasn't worked that out, ask it to. Then open a second terminal in the lab folder and run this:
+
+<Prompt label="Your terminal" text={`node check.mjs`} />
+
+<LookFor>
+**The agent probably found the second problem.** Jude's page says that regular users finish 47% more than everybody else. The export also has last year's figures, and they show that regular users were already well ahead. Compared with themselves a year earlier, they finish 10% more. Everybody who tried the assistant, taken together, finishes about 5% more.
+
+**It probably missed part of the first one.** We tried this twice, with a workhorse-tier model. Both times it told us that the 88% was correct and that 29 people hadn't used the assistant in September. It was really 213 seats out of 420, because 184 people had never opened it, and people like that have no row. One time it even suggested telling the owners that "53% of staff" used it regularly, when it was 30% of the seats.
+
+**If yours asked who was missing from the export, it did better than ours.** It still needed Jude to answer.
+
+**In the version for the owners,** look at the teams. Duty managers and housekeeping leads have 150 seats, and only six of those people used the assistant on four or more days.
+</LookFor>
+
+</AgentLab>
+
+The agent could compare people with last year because that was in the file. The people who never opened the assistant weren't in it, and nothing in the file said so. That's the part you add: ask how the data was collected, and who could never have ended up in it.
+
+</Step>
+
+<Step>
+
+## Say it in three sentences
+
+Once you know what a chart leaves out, you still have to tell somebody. It's tempting to say "the numbers are wrong", but they aren't, and the person who made them will be able to prove it. Say what the numbers do show, what they can't show, and what that means for the decision.
+
+Try it for a friend who runs a language school with 300 students. A company wants to sell the school an AI tutor for all of them next term. After a term of trying it out, the company sent a chart: **90% of the students who use our tutor every day pass their exam.** You asked the four questions, and your friend found this out:
+
+- 40 of the 300 students used the tutor every day, and 36 of them passed.
+- Those same 40 took last term's exam too, before there was a tutor, and 35 passed.
+- In the whole school, 210 students passed in each of the two terms.
+
+<WriteThenCompare
+  prompt="In two or three sentences, tell your friend what these numbers show, what they don't show, and what you'd do about the tutor."
+  rows={5}
+  checklist={[
+    "Says that the students who use it every day passed about as often before.",
+    "Doesn't say that the 90% is false, or that the tutor is useless.",
+    "Says something that the numbers can't tell you.",
+    "Says what to do about buying it for all 300.",
+  ]}
+>
+
+> The 90% is right, but it's about 40 students who nearly all passed before they had the tutor, 35 last term and 36 now. So it doesn't show that the tutor helped them, and it says nothing about what it would do for the 90 students who fail. I wouldn't buy it for all 300 yet. I'd offer it to half of the students who failed this term, chosen by drawing names, and compare them with the other half at the next exam.
+
+</WriteThenCompare>
+
+Yours may end differently. You could decide not to buy the tutor at all, or keep it for the 40 students who like it. Those are choices that your friend can now make for a reason.
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- A chart can mislead you when **every number on it is right**.
+- Ask **out of what, who isn't in it, compared with what, and since when**.
+- The widest frame isn't always the fair one. **Start from what you're deciding.**
+- An agent can check the sums. **It can't see people who aren't in the file,** so ask how the data was collected.
+- Say **what the numbers show, what they don't, and what you'd do**.
+</Callout>
+
+**Try it this week:** take one percentage from a chart that somebody has sent you, and ask them what it's out of. Then work it out again with everybody who your decision affects.
+
+</Step>

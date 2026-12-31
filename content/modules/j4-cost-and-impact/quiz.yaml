@@ -1,6 +1,6 @@
 # J4 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
 title: "Cost and impact quiz"
-intro: "Six situations about what a team spends on AI and what it gets back. For each one, pick what you'd do and say how sure you are. You need all but one right to pass, and you can retake it any time."
+intro: "Nine situations about what a team spends on AI and what it gets back. For each one, pick what you'd do and say how sure you are. You need all but one right to pass, and you can retake it any time."
 pass: 0.8
 questions:
   # 01 · Explain why your AI bill went up
@@ -113,3 +113,59 @@ questions:
       - text: "Tell the three people who asked that they have nothing to worry about"
         why: "The other five would hear about it second-hand. And you may not be able to promise that."
     explain: "The numbers were fine, because they're about customers and about the whole team. What was missing was the conversation. Only say what you know to be true about jobs, and say so if you don't know."
+
+  # 03 · Find what a good-looking chart leaves out
+  - id: j4.q.out-of-what
+    objective: j4.metrics
+    lesson: 03-the-misleading-dashboard
+    type: single
+    scenario: "A city runs 30 libraries, and you decide what they pay for. 60 librarians have a paid login for an AI tool that suggests books. A report says that 80% of its users open it every week. It turns out that 20 librarians have ever opened it, and 16 of them do so every week. The city employs 500 people. You're choosing how many logins to keep."
+    prompt: "Which figure do you use?"
+    options:
+      - text: "16 of the 20 who have ever opened it, or 80%"
+        why: "It leaves out 40 librarians with a login who never opened it. You're paying for them, so they matter most here."
+      - text: "16 of the 500 who work for the city, or 3%"
+        why: "Most of those people fix roads or run swimming pools. They make a useful tool look like a failure."
+      - text: "20 of the 60 librarians with a login, or 33%"
+        why: "It's closer, but it counts four people who opened the tool and don't use it anymore."
+      - text: "16 of the 60 librarians with a login, or 27%"
+        correct: true
+        why: "You're deciding about 60 logins, so all 60 belong in it, and nobody else does."
+    explain: "All four figures are true. The one to use depends on the decision, and here it's about logins. If you were deciding whether to improve the tool for people who like it, the 20 who had opened it would be a good place to start."
+
+  - id: j4.q.who-dropped-out
+    objective: j4.metrics
+    lesson: 03-the-misleading-dashboard
+    type: multi
+    scenario: "You run a chain of driving schools. 50 instructors volunteered to try an AI app that plans their lessons, and 20 of them still use it. Those 20 have a pass rate of 75%, and the instructors who never tried it have 60%. The company that makes the app says it adds 15 points. You're thinking of giving it to all 300 instructors."
+    prompt: "What do you need to know? Choose all that apply."
+    options:
+      - text: "The pass rate of those 20 before they had the app"
+        correct: true
+        why: "They may have been good instructors all along. If they had 74% last year, the app added very little."
+      - text: "What happened to the 30 who stopped using it"
+        correct: true
+        why: "If you give it to everybody, many will be like them. If their pass rate fell, that belongs in the picture."
+      - text: "How many lessons the app has planned so far"
+        why: "It shows that people use the app. It can't tell you if learners pass because of it."
+      - text: "How the 20 instructors rate the app out of ten"
+        why: "They're the ones who kept it, so they probably like it. You'd be asking the same small group again."
+    explain: "The 15 points compare 20 people who chose the app, and stuck with it, with people who never wanted it. A fairer start is all 50 who tried it, next to their own pass rate from the year before."
+
+  - id: j4.q.not-in-the-file
+    objective: j4.metrics
+    lesson: 03-the-misleading-dashboard
+    type: single
+    scenario: "Your company sells hiking boots online, and an AI chat helps customers choose a size. You give an agent a file of all the ratings that customers left after a chat, and ask how happy they are. It says that 91% gave four or five stars, and you've checked that this is right. You're about to remove the phone number for people who'd like to ask a person."
+    prompt: "What do you find out before you remove it?"
+    options:
+      - text: "Whether a second agent gets the same 91% from the same file"
+        why: "It would, because the sum is right. Both agents would be missing the same people."
+      - text: "How many people used the chat and left no rating"
+        correct: true
+        why: "They have no row in the file, so the agent couldn't count them. They may be the ones who gave up and called."
+      - text: "Which of the boots got the most five-star ratings in the file"
+        why: "That's about the boots. You're deciding whether people can manage without the phone."
+      - text: "What the average rating is, to one decimal place"
+        why: "It's a more exact number about the same people. It says nothing about anybody else."
+    explain: "People who are very happy or very annoyed are often the ones who leave a rating, and the file can't tell you about the others. Ask how it was collected. Then look at how many people call right after a chat."

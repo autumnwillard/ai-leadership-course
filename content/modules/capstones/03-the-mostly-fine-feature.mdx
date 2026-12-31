@@ -1,0 +1,143 @@
+import { MostlyToy } from "@/components/toys/mostly-toy";
+import { ScoreSwitches } from "@/components/toys/mostly-score";
+import { OneCause } from "@/components/visuals/cap";
+
+<Step>
+
+## Is "mostly fine" good enough?
+
+In this capstone you'll work out what's wrong with an AI feature that everybody calls "mostly fine", and what to do about it. Nothing is taught first. You get the evidence, one day to look through it, and a meeting where you have to back up what you say. You'll need ideas from several lessons at once, and it takes about 25 minutes.
+
+You're a product manager at <Term id="larkspur">Larkspur</Term>, a made-up company that sells a scheduling app to clinics and salons. Their clients often send them texts, to move an appointment, to ask what something costs, or just to say thanks. Two months ago, your team launched **suggested replies**. When a client's text comes in, an AI writes an answer to it. Somebody at the front desk reads that draft, changes it if they need to, and presses Send. Half of Larkspur's 2,000 customers have the feature.
+
+It has a quality score, which Nina, the product analyst, reports every month. It's 91%. Sam, who leads Support, has had only 14 complaints, but 11 of them are from Brightpath Clinics, your largest customer. And Dev, in Finance, planned for an AI bill of $6,000 a month. Last month's was $18,000.
+
+People have already told you what to do about it:
+
+- **Dev** says that Brightpath uses it too much, and wants to limit them.
+- **Marcus,** the engineering manager, says the AI model is too expensive, and wants to use a cheaper one.
+- **Jordan,** from Sales, says that customers love it, so leave it alone.
+
+Gwen, the VP of Product, would like to hear from you before anybody does anything. "What's wrong with it, why does it cost three times what we planned, and what should the team do? Tell me tomorrow."
+
+</Step>
+
+<Step>
+
+## Find out what's wrong
+
+<MostlyToy />
+
+</Step>
+
+<Step>
+
+## Why the bill and the complaints go together
+
+If you haven't finished the case yet, stop here, because the rest of the page gives it away.
+
+Dev was right that Brightpath is expensive. But each of its clinics gets about as many texts as any other clinic its size, so it wasn't using the feature too much. What it has is 12 locations, and nobody had told the AI which of them a client goes to.
+
+<OneCause />
+
+Brightpath was just the customer who complained. The other 39 customers with several locations had the same problem, and at least one of them found it quicker to rewrite the drafts than to tell you.
+
+That's also why Marcus's cheaper model doesn't help much. It fails just as often for these customers, because it's missing the same fact. For everybody else, it gets more of the moved appointments wrong. It did as well as today's model on opening hours, prices and directions, so that's where it makes sense to use it.
+
+The rest of the extra money was simpler. The feature wrote drafts for texts that nobody has to answer, and it sent the AI each client's whole history when the last few texts would do. Those cost $2,400 each. They're easy to stop, but if you'd started there, you'd have missed the reason for the other $7,200.
+
+</Step>
+
+<Step>
+
+## Why nobody saw the worst part
+
+The replies about health were a different problem. They were cheap, nobody complained about them, and they were 2 in every 100 texts. So they didn't show up on the bill or in Sam's inbox, and you probably wouldn't find one by reading 12 replies at random. The clients who got them thought that the clinic had answered.
+
+The score should have caught them, but it was asking the wrong thing. It passed a reply for answering the question. So it passed the 12 replies that gave health advice, and it failed the 8 that said a clinician would call. If the team had set out to raise that 60%, they'd have made the feature more dangerous.
+
+Now try three changes to the score, and see which of them it notices.
+
+<ScoreSwitches />
+
+Four in ten of the replies answer a text like "Thanks!", and those nearly always pass. With that many easy ones in it, a score can stay at 91% whatever happens to 20 replies about health.
+
+Wasn't there a person checking every draft? There was, and Esme at Fernhill Physio took about three seconds over each one. That's normal when nearly every draft is fine and there's a line at the desk. So if a mistake could hurt somebody, don't count on the person who presses Send to catch it. Keep those texts away from the AI, and have a clinician answer them.
+
+</Step>
+
+<Step>
+
+## What you could defend, and what you couldn't
+
+There are at least three good answers to Gwen. All of them keep the health questions away from the AI, and in all of them, somebody reads real replies next month. They differ in what you do for customers with several locations:
+
+| You could | You get | You give up |
+|---|---|---|
+| **Fix it:** tell the AI which clinic it's about | Drafts that work for them, too | Six of the team's ten days, so the bill stays well over the plan for now |
+| **Narrow it:** no drafts about moving appointments for them | No wrong times, and days left for the other savings, so the bill ends up under the plan | The drafts that were right, for customers who paid for the feature |
+| **Stop after two tries,** and show no draft if both fail | The drafts that were right, no wrong times, and the same savings | More than half of those texts come without a draft, and the cause is still there |
+
+You could pick any of these, depending on whether Larkspur is more worried about Brightpath or about the bill. Pausing the drafts for these customers while the team builds the fix is a good plan too.
+
+The evidence doesn't support the other ideas:
+
+- **Limiting Brightpath** punishes the customer who told you, and the other 39 go on costing just as much.
+- **Switching it off for everybody** takes away drafts that pass 95% of the time at the 960 customers with one location.
+- **Telling the AI to be more careful** doesn't help if it hasn't got the fact it needs. For health advice, a line in its instructions will mostly work, and here that means several clients a day still get bad advice.
+
+</Step>
+
+<Step>
+
+## Write to Gwen
+
+Gwen has read your findings and wants something to forward to Dev, Marcus and Sam. Use the plan you'd defend.
+
+<WriteThenCompare
+  prompt="Write four or five sentences to Gwen: what's wrong, why it costs three times the plan, what the team will do for which customers and which texts, and how you'll know in a month."
+  rows={8}
+  checklist={[
+    "Gives one reason for most of the extra money, with a number from the evidence.",
+    "Puts the health replies first, even though they're cheap and nobody complained.",
+    "Says what happens to customers with one location, and to those with several.",
+    "Says what your plan costs, or what it leaves undone.",
+    "Names something to look at in a month, and what would make you switch part of it off.",
+  ]}
+>
+
+> About 1,200 of the replies we suggest each month tell a client what to do about their health, and front desks send them without a second look. So we'll send those texts straight to a clinician, starting next week. Most of the extra bill, $7,200 of the $12,000, is for customers with several locations, Brightpath included: the AI doesn't know which clinic a client goes to, so it writes the same reply up to ten times and still gets it wrong. We'll stop drafting replies about moving appointments for those 40 customers, and we'll also stop answering "Thanks!" and sending whole histories. That should bring the bill to about $5,000 a month, but those customers will type those replies themselves until we've built the fix, which takes six days that we don't have before the next bill. In a month, Nina and I will read 30 texts of each kind from both sorts of customer, and we'll switch off any kind with more than 3 bad replies, or right away if one gives health advice.
+
+If you chose to fix it now, your fourth sentence would say that the bill will still be about $10,500 next month, and what comes next.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+## Which lessons to go back to
+
+If something in the case surprised you, this is where it was taught.
+
+| If you | Go back to |
+|---|---|
+| blamed the customer with the biggest bill | [P5.5, what an AI feature costs you](/m/p5-shipping-ai-features/05-what-each-use-costs) |
+| didn't look at what the money was spent on | [J4.1, why your AI bill went up](/m/j4-cost-and-impact/01-why-the-bill-rose-when-prices-fell) |
+| changed the model or the instructions before you asked what was missing | [J1.2, four things you can change](/m/j1-concepts-that-drive-decisions/02-the-four-levers) |
+| didn't read the replies about health | [P5.3, read AI answers](/m/p5-shipping-ai-features/03-read-the-outputs) |
+| believed the 91% | [P5.2, what a good answer looks like](/m/p5-shipping-ai-features/02-defining-good), and [P5.4, checking a grader](/m/p5-shipping-ai-features/04-a-20-case-eval-with-an-agent-grader) |
+| counted on the front desk or an instruction to stop bad advice | [P5.1, what a feature may do without asking](/m/p5-shipping-ai-features/01-how-much-autonomy) |
+| kept all of it or none of it | [P5.6, ready to launch](/m/p5-shipping-ai-features/06-when-its-wrong-and-launch-or-not), and [P5.7, was it worth it](/m/p5-shipping-ai-features/07-six-weeks-later) |
+
+<Callout title="What to remember" kind="key">
+- When a feature is "mostly fine", ask **which part isn't, and for whom.** Sort by kind and by customer.
+- Your most expensive customer may be the one that **the feature fails most often.**
+- The worst mistakes can be **cheap, rare and quiet.** Read some of each kind, including the kinds you hardly ever get.
+- A score only knows **what it was told to look for.**
+- **Keep what works.** You don't have to choose between all of it and none of it.
+</Callout>
+
+**Try it this week:** pick an AI feature that your company calls fine. Ask for its score and its bill, both split by kind of question and by customer. Then read ten answers from the smallest group.
+
+</Step>

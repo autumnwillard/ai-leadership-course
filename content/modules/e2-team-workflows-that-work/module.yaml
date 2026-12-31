@@ -2,8 +2,8 @@ id: e2-team-workflows-that-work
 code: E2
 title: "Team workflows that work"
 block: engineering
-hours: 1.0
-summary: ""
+hours: 1.75
+summary: "Get good work out of agents as a team. Three lessons are ready: choose the steps that each ticket needs, put what agents need to know in the code, and plan two weeks of work for people and agents together."
 artifact: "the repo diff from E2.2"
 objectives:
   - id: e2.flow
@@ -14,27 +14,74 @@ objectives:
     text: "Choose which backlog items suit agents, and which can run in parallel."
 lessons:
   - slug: 01-same-ticket-twice
-    title: "Same ticket, twice"
-    summary: "\"Just fix it\" vs. spec → plan → isolate → verify, on the demo codebase."
-    minutes: 15
+    title: "Give an agent the same ticket twice"
+    summary: "See what happens when a team tells an agent to \"just fix it\", and what four short steps would have caught. Then decide which tickets need all four, and which would only be slowed down."
+    minutes: 32
+    objectives: [e2.flow]
+    goals:
+      - text: "Decide which steps every ticket gets before an agent's work goes out, and which only some tickets need."
+        practice: "Choose the steps for each ticket"
+      - text: "Rewrite an unclear ticket so that it says what you want, how you'll know it worked, and what's still undecided."
+        practice: "Rewrite a ticket that could mean two things"
+    sources:
+      - fact: plain-prompt-often-enough
+        for: "A plain request is often enough"
+      - fact: say-which-approach-you-want
+        for: "An agent can't tell from the code which of two good options you'd prefer"
+      - fact: worktree-only-tracked-files
+        for: "A separate copy leaves out work that hasn't been saved to git"
+      - fact: ask-for-evidence
+        for: "Asking an agent for proof, and why \"all tests pass\" isn't much"
     lab:
       id: e2-1
-      title: "Same ticket, twice"
+      title: "Give an agent the same ticket twice"
       minutes: 15
       where: terminal
+      whereWhy: "The agent changes a small program and runs it, and the second time it works in a separate copy of the folder."
+      folder: e2-1-same-ticket-twice
+      mode: acceptEdits
   - slug: 02-the-repo-is-the-interface
-    title: "The repo is the interface"
-    summary: "Commit an `AGENTS.md`, a `/verify` skill and a hook, and give agents an environment they can't break. Includes Stripe's devboxes."
-    minutes: 15
+    title: "Put what agents need to know in the code"
+    summary: "Decide what to lock, what one command should check and what to write down, so that any agent on your team gets the job right the first time. Then watch a new one work, to see what's missing."
+    minutes: 35
+    objectives: [e2.repo]
+    goals:
+      - text: "Decide what your team's code should prevent, what it should check, and what it only needs to say."
+        practice: "Leave the studio to strangers"
+      - text: "Watch a new agent do one job, and find the places where it had to guess."
+        practice: "Find the three guesses"
+      - text: "Write a short file that gives an agent only what it couldn't find out by itself."
+        practice: "Write the file for the museum"
+    sources:
+      - fact: openai-environment-underspecified
+        for: "What an agent can't see, and why OpenAI's team keeps its file short"
+      - fact: claude-would-it-look
+        for: "What to leave out of the file"
     lab:
       id: e2-2
-      title: "The repo is the interface"
+      title: "Give an agent the same job four times"
       minutes: 15
       where: terminal
+      whereWhy: "The agent changes a small program and runs it, and you see what each thing you add to the folder changes."
+      folder: e2-2-first-try/reminders
+      mode: acceptEdits
   - slug: 03-task-fit-at-team-scale
-    title: "Task fit at team scale"
-    summary: "Backlog sorter, and when to parallelize."
-    minutes: 15
+    title: "Plan two weeks of work for people and agents"
+    summary: "Two people, plenty of agents and more requests than time. Decide what goes first, what can run side by side, and how much to start."
+    minutes: 22
+    objectives: [e2.fit]
+    goals:
+      - text: "Put two weeks of work in order, so that nothing gets built too early and no two jobs get in each other's way."
+        practice: "Plan two weeks on a board"
+      - text: "Turn a vague request into a job that an agent could do alone."
+        practice: "Get a vague job ready"
+      - text: "Decide how much agent work to start from how many days your people have to read it."
+        practice: "Plan two weeks for another team"
+    sources:
+      - fact: github-copilot-well-scoped
+        for: "GitHub's advice on which jobs to give to its agent"
+      - fact: willison-parallel-scout
+        for: "Sending an agent ahead as a scout, to find out where a job gets hard"
   - slug: 04-practices-that-transfer
     title: "Practices that transfer"
     summary: "Trust first, then parallel; make the shortcut the correct path. Includes the Lauren Tan / Grok Bot case, with a vendor-voice caveat."

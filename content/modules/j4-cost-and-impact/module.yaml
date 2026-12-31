@@ -2,8 +2,8 @@ id: j4-cost-and-impact
 code: J4
 title: "Cost and impact"
 block: judge
-hours: 0.75
-summary: "Explain what AI costs your team and what you get for it. Two lessons are ready: one takes a doubled bill apart so you can tell Finance what to cut, and one helps you find out if AI is really helping your team."
+hours: 1
+summary: "Explain what AI costs your team and what you get for it. Take a doubled bill apart so you can tell Finance what to cut, find out if AI is really helping your team, and see what a good-looking chart leaves out."
 objectives:
   - id: j4.cost
     text: "Explain an AI bill by cost per finished task, not price per token."
@@ -55,11 +55,25 @@ lessons:
       - fact: anthropic-activity-overstates-productivity
         for: "Why the amount of new code overstates what gets done"
   - slug: 03-the-misleading-dashboard
-    title: "The misleading dashboard"
-    summary: "An agent analyzes the usage export, you catch the denominator trick, then write a 3-sentence exec summary with a baseline."
-    minutes: 10
+    title: "Find what a good-looking chart leaves out"
+    summary: "Three charts say that AI is a success, and every number on them is true. Find out what each one doesn't show, make it fair to the decision you have to take, and say what you found in three sentences."
+    minutes: 32
+    objectives: [j4.metrics]
+    goals:
+      - text: "Ask four questions that show what a good-looking chart leaves out."
+        practice: "Pull the frame back"
+      - text: "Change a chart until it answers the question you have to decide."
+        practice: "Pull the frame back"
+      - text: "Say in two or three sentences what a set of numbers shows, what it doesn't, and what you'd do."
+        practice: "Say it in three sentences"
+    sources:
+      - fact: google-half-of-characters
+        for: "What 50% of the characters in Google's code was out of"
     lab:
       id: j4-3
-      title: "The misleading dashboard"
-      minutes: 10
+      title: "Check a summary where every number is right"
+      minutes: 15
       where: terminal
+      whereWhy: "The agent works from an export of 236 people in the lab folder and saves a chart there. You run a script that checks your own numbers."
+      folder: j4-3-left-out
+      mode: acceptEdits

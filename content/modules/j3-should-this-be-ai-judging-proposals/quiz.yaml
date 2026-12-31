@@ -1,6 +1,6 @@
 # J3 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
 title: "Should this be AI? quiz"
-intro: "Five situations about whether a job needs AI, and how much of a proposal to approve. For each one, pick what you'd do and say how sure you are. You need four right to pass, and you can retake it any time."
+intro: "Eight situations about whether a job needs AI, and how much of a proposal to approve. For each one, pick what you'd do and say how sure you are. You need four right to pass, and you can retake it any time."
 pass: 0.8
 questions:
   # 01 · Decide if a job needs AI at all
@@ -98,3 +98,62 @@ questions:
       - text: "Start on Monday with everything for a month, and then look at the complaints you've had"
         why: "You'd find out about the wrong answers from people whose pets ate the plant."
     explain: "The overall number mixes an easy kind of question with one where a mistake hurts. When you approve the first part, agree on who's in charge and what would make you stop. For the second, the AI could still find the page about the plant for your staff to read."
+
+  # 05 · Decide whether to build it, put it together or buy it
+  - id: j3.q.sailing-app
+    objective: j3.build
+    lesson: 05-build-compose-or-buy
+    type: single
+    scenario: "You run a sailing school. A year ago, an instructor used an AI agent to build your booking app in a weekend, and it saved you $150 a month. Since then, they've spent about two days a month on it: a boat that needs two instructors, a course that moves because of the wind. Now they'd like to get back to teaching. Several products for sailing schools can do all of this."
+    prompt: "What do you do?"
+    options:
+      - text: "Keep the app and have an agent fix each problem, since it built the app in the first place"
+        why: "An agent can help. But somebody still has to notice each problem, explain it and check the fix, and that's where the two days go."
+      - text: "Move to a product now, while the instructor is still there to help you get the bookings out"
+        correct: true
+        why: "Two days of an instructor's time each month costs more than $150, and the need is ordinary. Moving is easiest while somebody still knows the app."
+      - text: "Leave the app exactly as it is, because after a year it must have met most of the odd cases"
+        why: "It has met this year's. When the next one comes, nobody will be looking after it, and it could be the first week of summer."
+      - text: "Ask the instructor to write down how it all works, so that anybody could take it over later on"
+        why: "Notes help, but \"anybody\" isn't a person. Without a name and some time each month, the app has no owner."
+    explain: "Building it wasn't a mistake. A year with your own app taught you what a sailing school needs, so you know what to look for. The product's bill was easy to see from the start, and the two days a month weren't."
+
+  - id: j3.q.theater-wishes
+    objective: j3.build
+    lesson: 05-build-compose-or-buy
+    type: single
+    scenario: "Your theater lends costumes to schools, and wants a tool to keep track of them. You've found three products, and the salespeople all say that theirs does everything. Your team has made a list of 30 things it should do. A colleague could have an agent build a rough version by Friday."
+    prompt: "What's the best use of the rough version?"
+    options:
+      - text: "Put all 30 things in it, so that you can compare it with the three products side by side"
+        why: "You'd learn how well an agent builds your list. You still wouldn't know which of the 30 you'd use."
+      - text: "Offer it to every school straight away, and keep improving it so that you never need to buy"
+        why: "Now schools depend on it, and nobody has decided who looks after it. You may end up here, but choose it on purpose."
+      - text: "Skip it, since you can see from the 30 things which of the products comes closest"
+        why: "The list is a guess. Nobody has lent a costume with any of these tools yet."
+      - text: "Lend costumes with it for two weeks, and note what you use, what you skip and what's missing"
+        correct: true
+        why: "You'll come out with a short list from real loans. Then you can check each product for those few things."
+    explain: "Agree at the start when the two weeks end, and what happens then. A quick version is a cheap way to find out what you need, and it's also easy to keep by accident."
+
+  - id: j3.q.beekeeper-ways
+    objective: j3.build
+    lesson: 05-build-compose-or-buy
+    type: multi
+    scenario: "You run a cooperative that sells honey for 200 beekeepers. Buyers choose you because you can tell them which hillside each jar comes from. You're deciding which tools to build yourselves, and which to buy or put together. Two of your people can look after what you build."
+    prompt: "Which of these are good decisions? Select all that apply."
+    options:
+      - text: "Build the tool that follows each jar back to its hillside"
+        correct: true
+        why: "It's what buyers choose you for, it's unusual, and two people can look after it."
+      - text: "Build your own payroll, because an agent can do it in a weekend"
+        why: "Every employer needs payroll, and a mistake hurts. Your two people would be busy with rules that a product already knows."
+      - text: "Use an AI model with your own instructions to read beekeepers' voice messages, so that you can swap the model later"
+        correct: true
+        why: "This kind of AI improves quickly. You keep your instructions, and change the part that gets old."
+      - text: "Buy a product for the jars, and ask the seller to add hillsides one day"
+        why: "You'd be waiting for a promise about the very thing that buyers come to you for."
+      - text: "Before you sign for the payroll product, find out how you'd get your records out"
+        correct: true
+        why: "Prices rise and companies close. It's easier to ask while they'd still like your signature."
+    explain: "The same company ends up buying, building and putting together, because the three needs are different. Two people's time is the real limit, so spend it on the hillsides."

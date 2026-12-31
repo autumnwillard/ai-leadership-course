@@ -1,0 +1,192 @@
+import { FortnightToy } from "@/components/toys/fortnight-toy";
+import { SixWaysToy } from "@/components/toys/sixways-toy";
+
+<Step>
+
+## Plan two weeks on a board
+
+In this lesson you'll plan two weeks of work for a team of people and <Term id="agent">agents</Term>. You'll decide what goes first, what can run at the same time, and how much to start at all.
+
+You manage five engineers at a made-up company that rents out bikes in 12 cities. People find a bike in your app, unlock it, ride, and pay. The cities have sent you 28 requests for the app, and your boss would like to see at least 21 of them answered in the next two weeks.
+
+Three of your engineers are busy with the bikes that are already on the streets. That leaves Ines and Joss, and as many agents as you like. Agents are quick, but somebody has to read what an agent has made and try it on a real bike before riders get it. Only Ines and Joss can do that.
+
+The team's first idea is on the board below: give everything to agents on the first day. Each row is a part of the app, and each bar is a job. Run it once as it is, and see what riders get. Then clear the board and make a better plan.
+
+<FortnightToy />
+
+</Step>
+
+<Step>
+
+## Put the jobs in the right order
+
+In the first plan, nine agents worked hard for two weeks and riders got nothing. No single job was a mistake. The trouble was that they all started together, and the plans that work spread them out for three reasons.
+
+**Some work stands on other work.** One ride record answered no request, so it's easy to put it off. But four jobs were built on it, worth 20 of the 28 requests. It also changed every part of the app, so anything that ran beside it had to be fitted in again afterward. That's why it goes first, and while it's going on, the only other thing to do is work that doesn't change the app.
+
+**Some work isn't ready.** Joss spent the first two days talking to cities and answered no requests with that. The easy jobs would have looked better in those two days. But finding out what "easier" meant opened up a job that ten cities wanted, and the four easy ones came to eight together.
+
+**Some work meets in the same place.** [U3.2](/m/u3-scaling-yourself/02-two-agents-at-once) showed how two agents get in each other's way. When you plan for a team, you can often avoid that by choosing one job from each part of the app: one about the map, one about payments, one about messages. Two map jobs go one after the other.
+
+[E1.1](/m/e1-piloting-coding-agents/02-designing-a-fair-bake-off) was about how to do one job: alone, together or by hand. Here are the questions that tell you when to do it.
+
+<DecisionFlow
+  title="Four questions tell you when a job can start"
+  steps={[
+    {
+      ask: "Is it unclear what people want?",
+      hint: "“Make it easier”, “do something about the line”",
+      yes: { title: "Find out first", text: "Send a person on the first day. The job itself waits.", icon: "search" },
+    },
+    {
+      ask: "Are other jobs built on it?",
+      hint: "One ride record, a new way to log in",
+      yes: { title: "Do it early, with a person", text: "If it changes everything, let nothing else change the app until it's done.", icon: "flag" },
+    },
+    {
+      ask: "Does it change the same part as a job that's running?",
+      hint: "Two jobs about the map",
+      yes: { title: "Let it wait for that one", text: "Start something in another part.", icon: "clock" },
+    },
+    {
+      ask: "Will somebody have to make choices along the way?",
+      hint: "Who pays if a paused bike is stolen",
+      yes: { title: "Start when a person is free for all of it", text: "They work with the agent, and do nothing else on those days.", icon: "people" },
+    },
+  ]}
+  otherwise={{ title: "An agent can do it alone", text: "Start it when somebody will be free to read it on the day it's finished.", icon: "agent", tone: "teal" }}
+/>
+
+<Check
+  id="e2-3.check-first"
+  objective="e2.fit"
+  question="You manage four engineers who look after the website of a zoo. A new ticket system arrives on Monday, and somebody has to connect the website to it. Group tickets and gift tickets will both use it. New photos for the animal pages don't. One engineer is free on Monday, and you have plenty of agents. What do you start?"
+  options={[
+    "All four, since each one can go to its own agent and the engineer can read them on Friday",
+    "The connection with the engineer, and the photos with an agent",
+    "Group tickets and gift tickets with agents, because visitors have asked for those",
+    "Only the connection, and nothing else until every page works with it",
+  ]}
+  answer={1}
+  why={{
+    0: "Two agents would build tickets for a system that isn't connected yet. On Friday, one person would have four jobs to read, and two of them to send back.",
+    2: "Visitors want them, but there's nothing to build them on. The agents would have to guess how the new system works.",
+    3: "It's safe, but the photos have nothing to do with tickets. An agent could have finished them in the same days.",
+  }}
+  explain="The connection goes first, because two other jobs are built on it. The photos are in another part of the website, so they can't get in its way. And the engineer will have only one small thing to read when the connection is done."
+/>
+
+</Step>
+
+<Step>
+
+## Get a vague job ready
+
+On the board, Joss needed two days for "Ask about returns", and then the job was clear. It isn't always that easy, because you can ask a lot of questions and still not know what to build. So here are Joss's two days. This time, you choose the questions.
+
+<SixWaysToy />
+
+This gives you a way to tell if a job is ready: **would two agents that can't talk to each other build the same thing?** If not, somebody still has to decide something. But agreeing isn't enough, as you saw if you asked about the bigger button. What they'd build also has to be what would have helped a real person last week.
+
+GitHub, which sells an agent called Copilot, gives similar advice. Its guide asks for [clear, well-scoped tasks](https://docs.github.com/en/copilot/tutorials/coding-agent/get-the-best-results) that say what a good solution looks like. It lists "tasks with ambiguous requirements" among the ones that you may want to do yourself.
+
+An agent can help you get a job ready, though. Simon Willison, a software developer who writes about AI, likes a tip from another engineer, Josh Bleecher Snyder: [send out a scout](https://simonwillison.net/2025/Oct/5/parallel-coding-agents/). You give a hard job to an agent without planning to keep the result, just to see which parts of the code it changes and where it gets stuck. That also tells you what the job will collide with, which you need for the board. It can't tell you what people want. For that, somebody still has to go and look.
+
+</Step>
+
+<Step>
+
+## Start only what somebody will read
+
+A day spent on questions is a day without reading, and so is a day beside an agent. So count your people's days before you decide how many agents to start. Ines and Joss had 20 days between them. This is where they went in one of the plans that work:
+
+| What they did | Days |
+|---|---|
+| Worked beside an agent on the ride record | 2 |
+| Asked cities about returns | 2 |
+| Read what agents had made alone | 7 |
+| Repaired the bikes that stopped unlocking | 4 |
+| Had nothing planned | 5 |
+
+You could look at the last row and see five days for two more jobs. But when you made the plan, the repair wasn't in it. You'd have seen nine empty days, and four of those were gone by the end of the second week. If you fill the empty days in the plan, the next surprise takes the time that you needed for reading. Then finished work waits, or somebody waves it through.
+
+How much to leave empty depends on your team. Look at the last three times you planned two weeks, and count the days that went to something nobody had expected. That's a better number than any rule.
+
+[E3.1](/m/e3-review-quality-and-security/01-when-pr-volume-triples) is about shortening the wait for reading. There's something you can do in the plan too: start the jobs so that they finish on different days. Four small jobs that are done on the same Friday need two people for two days, and nothing gets read on Monday. If one finishes every day, one person can keep up with them.
+
+<Check
+  id="e2-3.check-room"
+  objective="e2.fit"
+  question="You manage three engineers at a company that makes software for libraries. It's Wednesday, and next Friday the two weeks are over. All three are beside agents until Monday, on jobs that need choices. Six agent jobs are finished, and nobody has read them. An engineer notices that no agent is running and offers to start four more small ones. What do you say?"
+  options={[
+    "Yes, because the agents can work while the three of them are busy",
+    "Yes, if a second agent reads them and passes on only what looks odd",
+    "Not yet. Next week there'll be six to read before any new ones",
+    "No, and stop one of the three jobs today so that somebody can read",
+  ]}
+  answer={2}
+  why={{
+    0: "They'd be built by tomorrow and wait until next week, behind the six that are there now. Libraries wouldn't get anything sooner.",
+    1: "It could find some mistakes. Somebody would still have to try each job out before libraries get it, and those people are busy.",
+    3: "It would get the six read a few days sooner. But you'd lose the thread of a job that somebody is in the middle of, and there's time next week.",
+  }}
+  explain="Agents without work look like a waste, but the days of your three engineers decide what gets out. From Tuesday they can read the six, and then you'll see if there's room for more. If there's one job that a library is really waiting for, have somebody read that one tonight."
+/>
+
+</Step>
+
+<Step>
+
+## Plan two weeks for another team
+
+Now plan without a board that tells you what happens. You manage the software for a chain of climbing gyms. Two engineers are free for the next two weeks, and you have agents. In most weeks, a gym calls with a problem that takes one engineer about a day.
+
+| Job | What it changes | What you know |
+|---|---|---|
+| Move all members to one new member record | Member page, checkout, calendar | Three of the jobs below use it. |
+| Sell cards for ten visits | Checkout, member page | The gyms have agreed on every detail. |
+| Take bookings for kids' birthdays | Calendar, member page | Parents pay a deposit. Nobody has said what happens if they cancel. |
+| New colors for the calendar | Calendar | The design is finished. |
+| Correct the opening hours of 40 gyms | Website | There's a list. |
+| "Do something about the line at six o'clock" | Nobody knows | Every gym has asked for it. |
+
+<WriteThenCompare
+  prompt="What happens on the first two days, and who does it? What comes next, and what runs at the same time? What do you leave out, and how much time do you keep free?"
+  rows={9}
+  checklist={[
+    "Starts with the member record, and lets nothing else change those three parts meanwhile.",
+    "Sends a person to find out about the line before anything is built for it.",
+    "Doesn't run two jobs together that change the same part.",
+    "Puts a person beside the birthday bookings.",
+    "Leaves something out, and keeps some days free.",
+  ]}
+>
+
+> **First two days.** One engineer moves the member record, working with an agent. The other stands in a gym at six o'clock and watches the line. An agent corrects the opening hours, because the website has nothing to do with the rest.
+>
+> **Rest of the first week.** An agent builds the cards for ten visits, and another does the calendar colors. They change different parts. One engineer reads both, and the opening hours. The other writes down what they saw at six o'clock, and tries it out with one gym.
+>
+> **Second week.** One engineer does the birthday bookings with an agent. They need the calendar, so the colors have to be finished. If we know by then what's wrong with the line, an agent starts on that, as long as it isn't in the calendar or the member page.
+>
+> **Left out:** if something has to go, it's the birthdays, because the line bothers every gym every day. I keep two days free in each week, one for reading and one for the gym that calls.
+
+You could also leave the birthdays out from the start and put both engineers on the line. You'd know sooner if you've understood it, and you'd have to tell the parents to wait.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- Do the change that **other jobs are built on** first, and keep everything else out of its way.
+- Send somebody to find out about the **biggest unclear job** on the first day. It can be worth more than several easy ones.
+- A job is ready when **two agents would build the same thing**, and it would have helped a real person.
+- Run jobs at the same time when they change **different parts**.
+- Count your **people's days** before you start agents, and leave some of them empty.
+</Callout>
+
+**Try it this week:** take your team's list of waiting work, and mark the jobs that others are built on and the ones that nobody could explain. Choose one of each, and start those two before anything else.
+
+</Step>
