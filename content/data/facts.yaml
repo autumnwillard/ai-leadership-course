@@ -2832,3 +2832,23 @@
   confidence: primary
   notes: 'Section 5.2.2: any use, +24.9% [+23.0%, +26.8%] and +11.4% [+9.4%, +13.6%]. Engineers who used both were excluded. An observational comparison, without random assignment. "heavier-use weeks may carry a lighter task mix". "Merged PRs are an imperfect proxy for throughput and reward small, frequent PRs". "Microsoft sells AI tools, encourages their use, and owns GitHub, the maker of Copilot CLI." The survey "does not explain why" one came out ahead.'
   tags: [e1]
+
+- id: openai-environment-underspecified
+  claim: 'An OpenAI team that built a product without writing code by hand says it was slow at first because the environment was underspecified, and that what an agent can''t reach while it runs effectively doesn''t exist for it. One big AGENTS.md failed, so the team keeps a short one of roughly 100 lines that points to other files.'
+  source: https://openai.com/index/harness-engineering/
+  sourceTitle: 'OpenAI, "Harness engineering: leveraging Codex in an agent-first world"'
+  date: "2026-02-11"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"Early progress was slower than we expected, not because Codex was incapable, but because the environment was underspecified." "From the agent’s point of view, anything it can’t access in-context while running effectively doesn’t exist." "That Slack discussion that aligned the team on an architectural pattern? If it isn’t discoverable to the agent, it’s illegible in the same way it would be unknown to a new hire joining three months later." One team''s own account. OpenAI sells Codex.'
+  tags: [e2]
+
+- id: claude-would-it-look
+  claim: 'Anthropic''s test before writing something down for Claude: could it find this by reading the code, and would it actually go and look? If both are yes, leave it out.'
+  source: https://code.claude.com/docs/en/best-practices
+  sourceTitle: 'Claude Code docs, "Best practices for Claude Code"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"1. Could it find this by reading the code? 2. Would it actually go and look? If both are yes, leave it out." See Tell Claude what it can''t see. The page is undated.'
+  tags: [e2]

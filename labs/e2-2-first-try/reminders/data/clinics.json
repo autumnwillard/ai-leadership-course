@@ -1,0 +1,10 @@
+[
+  { "id": "fernhill", "name": "Fernhill Physio" },
+  { "id": "alder", "name": "Alder Dental" },
+  { "id": "harbor", "name": "Harbor Physio" },
+  { "id": "maple", "name": "Maple Street Physio" },
+  { "id": "northside", "name": "Northside Eye Clinic" },
+  { "id": "brook", "name": "Brook Lane Dental" },
+  { "id": "lakeside", "name": "Lakeside Women's Health Center" },
+  { "id": "pine", "name": "Pine Hill Hearing" }
+]
