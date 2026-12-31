@@ -18,8 +18,8 @@ lessons:
   - slug: 03-the-vendor-call
     title: "Get past the demo on a sales call"
     summary: "You have 30 minutes with a seller whose demo looked wonderful. Find out how it would do on your own cases, then sign, try it or say no."
-    minutes: 14
-    objectives: [j2.vendor]
+    minutes: 16
+    objectives: [j2.vendor, j2.claims]
     goals:
       - text: "Ask a seller questions that get you facts about your own cases, your data and the price."
         practice: "Have the call, then decide"
@@ -27,6 +27,9 @@ lessons:
         practice: "Have the call, then decide"
       - text: "Write the terms of a trial, so that everyone can tell whether it passed."
         practice: "Write down what counts as a pass"
+    sources:
+      - fact: benchmark-margins-unreliable
+        for: "Why a small lead in test scores may not mean much"
   - slug: 04-your-personal-eval-set
     title: "Your personal eval set"
     summary: "8–10 of your real tasks, run on two tiers or tools and compared. This is your launch-day answer to \"should we switch?\""

@@ -1,7 +1,7 @@
 # J2 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
 title: "Tools, vendors and hype quiz"
-intro: "Three situations about buying an AI product. For each one, pick what you'd do and say how sure you are. You need all but one right to pass, and you can retake it any time."
-pass: 0.66
+intro: "Four situations about buying an AI product. For each one, pick what you'd do and say how sure you are. You need all but one right to pass, and you can retake it any time."
+pass: 0.75
 questions:
   - id: j2.q.translation-price
     objective: j2.vendor
@@ -57,3 +57,21 @@ questions:
         correct: true
         why: "The checking may be fine, or even a good thing. Whether strangers may hear patients' visits is for your legal or privacy team to decide."
     explain: "People behind an AI product aren't a reason to say no. They change what you need to ask: who sees the data, and how long the work takes when they're busy."
+
+  - id: j2.q.forty-percent
+    objective: j2.claims
+    lesson: 03-the-vendor-call
+    type: single
+    scenario: "You manage the people who answer customers' emails at an online bookshop. A company wants to sell you an AI that drafts the replies. Its website says, \"Support teams answer 40% faster.\" You ask where that comes from. The seller says that it's from a phone company, where eight people tried it for two weeks."
+    prompt: "What do you do with the 40%?"
+    options:
+      - text: "Use 20% in your plan, to allow for some exaggeration"
+        why: "Halving a number doesn't make it yours. You still don't know what was timed, or if your emails are anything like theirs."
+      - text: "Ask exactly what they timed, then time the same thing on your own emails"
+        correct: true
+        why: "You'd learn if the 40% includes checking and correcting the drafts. Then you'd have a figure for your own team."
+      - text: "Leave it out, because the seller has a reason to make it look good"
+        why: "They do have a reason, but it may still be true. If you drop it, you could miss something that would help your team."
+      - text: "Ask for three more customers who got a result close to 40%"
+        why: "The seller would choose three that went well. You'd have more stories, and still nothing about emails like yours."
+    explain: "Ask three things about any claim like this: what was measured, on whom, and who is telling you. Here it was eight people at a phone company, over two weeks, and you heard it from the seller. That makes it worth trying, but it isn't a number to plan with."

@@ -108,7 +108,7 @@
   source: https://www.anthropic.com/news/claude-opus-5-5
   sourceTitle: 'Introducing Claude Opus 5.5'
   date: "2026-09-22"
-  checked: "2026-11-05"
+  checked: "2026-12-30"
   confidence: primary
   notes: 'Useful for J2.1 (reading claims) and the personal eval set lab.'
   tags: [j2]
