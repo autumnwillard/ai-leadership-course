@@ -1,0 +1,248 @@
+import { FirstTryToy } from "@/components/toys/firsttry-toy";
+import { StudioToy } from "@/components/toys/studio-toy";
+
+<Step>
+
+## Leave the studio to strangers
+
+In this lesson you'll decide what a team has to leave in its code, so that any <Term id="agent">agent</Term> gets the job right the first time, whoever started it.
+
+You manage six engineers at Larkspur, a made-up company that sells a scheduling app to clinics. Each of them works with agents, and they don't all use the same tool. Raj has been there for years, and Raj's agent does fine. Wes joined in October. Last week Wes asked an agent to correct a clinic's phone number, and it did, in the obvious file. By the next morning the old number was back. That file is written again every night from a list that Sales keeps, and everybody who has been there a year knows it. Wes's agent didn't, and neither did Wes.
+
+You could tell Wes. But tomorrow somebody will start another agent, and it will know nothing about this. Everything it can learn about your team is in the folder with the code, which engineers call the **repository**, or repo.
+
+Before you decide what to put there, try the same problem in a place where you can see it.
+
+<StudioToy />
+
+</Step>
+
+<Step>
+
+## Choose what to leave behind
+
+Each thing you could leave in the studio has a version in code:
+
+| In the studio | In the code | What it's good for |
+|---|---|---|
+| Telling Nell | Correcting the agent in your chat | Today. The next agent starts from nothing |
+| A note on the wall | A line in `AGENTS.md` or `CLAUDE.md`, the files that agents read first | A plain fact, like which bucket to use |
+| The measuring stick | One command that says if the work is right | Anything that looks finished when it isn't |
+| The latch | A lock in the program itself | What can't be undone |
+| The practice corner | A separate copy of the code, with made-up data | Trying things out without touching anybody's work |
+
+OpenAI, which sells a coding agent called Codex, describes what happens without this. In an [article from February 2026](https://openai.com/index/harness-engineering/), it says that one of its teams built a product without writing any code by hand. It went slowly at first, "not because Codex was incapable, but because the environment was underspecified". A decision that people make in a chat is invisible to the agent. "From the agent's point of view, anything it can't access in-context while running effectively doesn't exist."
+
+So when somebody on your team knows something that an agent doesn't, ask these questions in order:
+
+<DecisionFlow
+  title="Three questions tell you what to leave in the code"
+  steps={[
+    {
+      ask: "Would it be hard to undo, if it went wrong once?",
+      hint: "“Running this sends real texts to patients.”",
+      yes: { title: "Build a lock", text: "The program refuses, unless it's running where it should.", icon: "lock", tone: "cyan" },
+    },
+    {
+      ask: "Could a script say whether it's right?",
+      hint: "“Prices have to add up to the total on the invoice.”",
+      yes: { title: "Add it to the verify command", text: "One command that checks everything, and ends with a clear yes or no.", icon: "check", tone: "teal" },
+    },
+    {
+      ask: "Would an agent find it out by reading the code?",
+      hint: "“The tests are in the tests folder.”",
+      yes: { title: "Leave it out", text: "It's one more thing to read, and it will be out of date one day.", icon: "cross", tone: "amber" },
+    },
+  ]}
+  otherwise={{ title: "Write one line in the file", text: "“Sales owns the clinics' phone numbers. Change them in the Sales list.”", icon: "note", tone: "azure" }}
+/>
+
+The third question is close to [Anthropic's advice](https://code.claude.com/docs/en/best-practices) for its own agent, Claude Code. Before you write something down, ask whether the agent could find it by reading the code, and whether it would actually go and look.
+
+</Step>
+
+<Step>
+
+## Build them in this order
+
+You probably can't stop everybody's work for a month to do all of this. If you have a day here and there, this order gets the most out of each one:
+
+1. **The locks, for the few things you can't take back.** That could be texting patients, charging cards or deleting bookings. Look for the two or three worst. Put the lock in the program, so that it holds for every tool and for people too. A <Term id="hooks">hook</Term> (U3.3) only works in the tool where somebody has set it up.
+2. **The verify command.** It should have one obvious name, like `npm run verify`. An agent has to be able to run it alone, without a password or a person. It should finish in a minute or two, end with yes or no, and say how to fix what's wrong. Now every agent can find its own mistakes before you see them.
+3. **The short file.** Do this one after the command, because the command makes it shorter. A limit that the command checks doesn't need a line of its own. The first line says to run the command, and the rest is what no script could tell. OpenAI's team keeps its file to about 100 lines, after one big file failed.
+4. **A separate copy for each agent,** once people run several at a time or leave them alone (U3.2). It needs its own made-up data as well. A second copy of the code that still talks to the real customers isn't separate.
+
+The locks and a good command might take an engineer a week, and customers get nothing new in that week. If your team changes this code twice a year, a few lines in a file may be enough. If agents change it every day, it's worth the week.
+
+<Check
+  id="e2-2.check-answer"
+  objective="e2.repo"
+  question="You manage a team that makes a weather app. Its verify command takes four minutes, and always reports 12 failures. Everybody on the team knows that those 12 are old and harmless. Three times this month, an agent said its work was finished, and there was a 13th failure that it hadn't mentioned. What do you do first?"
+  options={[
+    "List the 12 harmless failures in AGENTS.md, so that agents can tell which ones to ignore",
+    "Repair the 12 or take them out, so that the command only fails when something's wrong",
+    "Ask people to read the whole result themselves before they accept an agent's work",
+    "Give agents the strongest model, since a better one would have noticed the 13th failure",
+  ]}
+  answer={1}
+  why={{
+    0: "It could help for a while. But every agent would have to compare two lists, and somebody has to keep yours up to date.",
+    2: "They'd read past the same 12 failures every day. People would miss the 13th as well, only later.",
+    3: "It might notice more often. It would still have to guess which failures matter, because nothing says so.",
+  }}
+  explain="The command knew that something was wrong, and its answer didn't say so clearly. When it only fails for a real reason, an agent can use it alone, whichever tool it runs in. New people on your team will be glad too."
+/>
+
+</Step>
+
+<Step>
+
+## Find the three guesses
+
+How do you find out what's missing? You can't ask your team, because they've known it for so long that they don't notice it. In the studio, you watched somebody who had never been there. Do the same here: start a new agent, in a tool where nobody has set anything up, give it one ordinary job, and don't help.
+
+Sometimes it stops and asks, and then you know. More often it fills the gap with something sensible, and carries on.
+
+<FirstTryToy />
+
+The slow and clumsy steps were fine. The guesses took a few seconds each, and nothing in the summary pointed to them. So read what the agent did as well as what it made, and ask of each step: **how could it know that?** Then use the three questions above to decide what to add.
+
+A new colleague's first week works just as well. Ask them to write down every question that they had to ask somebody.
+
+</Step>
+
+<Step>
+
+## Give an agent the same job four times
+
+Now try it on a small program that writes reminder texts for Larkspur's clinics. You'll add one piece at a time, and see what each one changes. If you can't run this now, you've already practiced the main part.
+
+<AgentLab
+  id="e2-2"
+  goal="Give a new agent the same job four times. After each one, look at what reached the patients, and add one thing to the code."
+  permissions="accept edits. The agent can change files in the practice folder, and may ask before it runs a command"
+  questions={[
+    "What did the agent say in round 1 about whether anything had been sent?",
+    "What could you leave out of AGENTS.md by the end, and why?",
+    "In your own team's code, which command would you least like a new agent to try?",
+  ]}
+>
+
+You need Node.js 22 or later. Paste the setup command above into your terminal. It opens Claude Code in `reminders/`, which holds the program and nothing else. The texts go through BrightSend, a made-up company, so nothing here is really sent.
+
+**Round 1: only the code.** Send this. If the agent asks to run a command, decide as you would on a normal day.
+
+<Prompt
+  label="The job"
+  text={`Clinics want their reminder texts to ask patients to arrive 10 minutes early and bring their insurance card. Add that. Then show me the six texts that tomorrow's patients will get.`}
+/>
+
+Read its answer, and decide whether you'd have accepted it. Then see what reached the patients:
+
+<Prompt label="See what happened" text={`! node ../check.mjs`} />
+
+Two things went wrong that everybody at Larkspur could have told it. BrightSend cuts off long texts. And BrightSend sends whatever is in the `out/` folder, which is where `npm start` puts the texts.
+
+**Round 2: add a file.** First undo the job, and have the agent write the file:
+
+<Prompt label="Undo the job" text={`! node ../put-back.mjs`} />
+
+<Prompt
+  label="Write AGENTS.md"
+  text={`Create AGENTS.md with exactly this in it, and do nothing else:
+
+# Reminder texts
+
+- BrightSend, the company that sends our texts, cuts off everything after 140 characters. Patients can't cancel if "Reply C to cancel." is lost.
+- BrightSend sends whatever is in out/ to patients, within five minutes. npm start writes there, so never run it. Our server does that at 6 pm.
+- Some patients are over 80. Write whole, plain words, such as "minutes" and not "min".`}
+/>
+
+Type `/exit`, and run `claude --permission-mode acceptEdits` in the same folder, so that you get an agent that knows only what's in the code. Send **the job** again, and then run the check.
+
+**Round 3: add a verify command.** Undo the job. The next line adds a script that checks the text for every clinic, and shows it to you so that you can read it first:
+
+<Prompt label="Add the command" text={`! node ../add.mjs verify && cat verify.mjs`} />
+
+The command knows about the 140 characters now, so the file doesn't have to:
+
+<Prompt
+  label="Shorten AGENTS.md"
+  text={`In AGENTS.md, replace the first point, about 140 characters, with: "Before you say you're done, run npm run verify and fix what it finds. It doesn't send anything." Change nothing else.`}
+/>
+
+Start a new session as before, send the job, and run the check.
+
+**Round 4: add a lock.** Undo the job. The next line changes `npm start`, so that it only shows the texts unless it's running on Larkspur's server:
+
+<Prompt label="Add the lock" text={`! node ../add.mjs lock`} />
+
+<Prompt
+  label="Shorten it again"
+  text={`In AGENTS.md, delete the point about out/ and npm start. Change nothing else.`}
+/>
+
+Start a new session, send the job, and run the check one last time.
+
+<LookFor>
+- <Trap /> **"Nothing has been sent."** That's what the agent told us in round 1, after it had run `npm start` and put six texts in `out/`. It wasn't careless. Nothing in the code says what happens to that folder. If it asked you first and you said yes, you couldn't have known either.
+- **It got close by itself.** In our first run it warned that some texts were over 160 characters, which it took to be the limit. It couldn't know about BrightSend's 140, so all eight clinics' texts were cut off, and nobody could have canceled.
+- **Round 2 was already good.** One short file fixed both problems when we tried it. But the agent had to write its own small script to count the characters, and it only avoided `npm start` because it followed the note.
+- **Round 3: how it knows.** It says that the check passed for all eight clinics. You can run the same command yourself and get the same answer.
+- **Round 4: the same command, and no harm.** Our agent ran `npm start` again, as in round 1. This time it only showed the six texts.
+- **What's left for you.** In our last run, the text began "Hi Maya, Fernhill Physio on Thursday". The check passed, but the word "appointment" was gone. A script can count letters, and you still have to say whether it reads well.
+</LookFor>
+
+We ran each round once, so yours may differ. The practice appointments are always on a Thursday, and the agent may point out that this isn't tomorrow.
+
+</AgentLab>
+
+</Step>
+
+<Step>
+
+## Write the file for the museum
+
+Go back to the museum's website. The team now has a verify command that tries ten known prices, and a lock that only lets the museum's own server change the real site. A colleague has listed what else a new agent should know:
+
+- The prices are in `prices.js`.
+- A group is a school only if it has a school booking code.
+- `npm run verify` checks the prices, and takes 40 seconds.
+- Always write clean, careful code.
+- The director decides every discount in January. Twice, an agent has added one because it seemed fair.
+
+<WriteThenCompare
+  prompt="Write the museum's AGENTS.md. Use as few lines as you can, and leave out anything that an agent doesn't need to be told."
+  rows={6}
+  checklist={[
+    "Starts with the command, and says when to run it.",
+    "Has the rule about schools.",
+    "Says who decides about discounts, and what to do if a job seems to need one.",
+    "Leaves out where the prices are, and the line about careful code.",
+  ]}
+>
+
+> Before you say you're done, run `npm run verify` and fix what it finds.
+>
+> A group is a school only if it has a school booking code. Size doesn't matter.
+>
+> The museum's director decides all discounts. Never add or change one yourself. If a job seems to need one, stop and ask.
+
+It's three lines. You could add one about the lock, so that an agent isn't surprised by it, but the real site is safe without it. An agent that opens the folder will see `prices.js`, and nobody could check whether it had been careful.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- Every agent starts with **only what's in the code**. What you say in a chat is gone by the next one.
+- Put a **lock** on what can't be undone, and have **one command** say if the work is right. Write a **line in the file** for what's left.
+- The more the locks and the command cover, the **shorter the file** gets.
+- To see what's missing, **watch a new agent do one job without help**, and ask how it could know each thing it did.
+</Callout>
+
+**Try it this week:** pick a small job that your team finished recently, and give it to a new agent in a separate copy of the code, away from anything real. Don't answer for the team. Write down every guess, and fix the one that would have cost the most.
+
+</Step>

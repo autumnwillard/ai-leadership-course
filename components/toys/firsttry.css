@@ -1,0 +1,22 @@
+/* "Find the three guesses" (E2.2): one agent's session as a bar of time and a list of steps. HUD tokens only. */
+.ft-line { display: flex; gap: 3px; height: 1.75rem; }
+.ft-line i { flex: 1 1 0; min-width: 5px; background: color-mix(in srgb, var(--azure) 35%, transparent); transition: background-color var(--dur-slow) var(--ease-hud); }
+.ft-line i[data-on] { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+.ft-line i[data-hit] { background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+.ft-steps { display: grid; gap: 0.375rem; margin-top: 0.75rem; }
+.ft-steps li { border: 1px solid var(--line); background: var(--plate); }
+.ft-steps li:has(input:checked) { border-color: var(--cyan); }
+.ft-steps li[data-hit]:has(input:checked) { border-color: var(--amber); }
+.ft-steps li[data-miss]:has(input:checked) { border-color: var(--edge); border-style: dashed; }
+.ft-steps label { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) 3.5rem; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0.5rem 0.75rem; line-height: 1.4; cursor: pointer; }
+.ft-steps label:hover { background: var(--sel-fill); }
+.ft-steps input { width: 1.25rem; height: 1.25rem; accent-color: var(--cyan); }
+.ft-steps small { font-size: 0.875rem; color: var(--dim); text-align: right; }
+.ft-steps li p { padding: 0 0.75rem 0.625rem 2.625rem; font-size: 0.9375rem; line-height: 1.45; }
+.ft-steps li p > b { color: var(--dim); }
+.ft-steps li[data-hit] p > b { color: var(--amber); }
+.ft-steps li p span { display: block; margin-top: 0.25rem; }
+.ft-steps li p span b { color: var(--teal); }
+.ft-say { min-height: 3rem; margin-top: 0.875rem; }
+.ft-say:focus { outline: none; }
+.ft-say[data-won] { padding: 0.75rem 1rem; border: 1px solid var(--teal); }

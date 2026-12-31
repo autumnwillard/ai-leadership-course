@@ -20,3 +20,23 @@ cards:
       - "Explains that the agent's tests check the agent's own choice."
       - "Gives an example with a time or number that a wrong version would fail."
       - "Says how the open choice could have been noticed before building."
+
+  - id: e2.c.three-gaps
+    lesson: 02-the-repo-is-the-interface
+    objective: e2.repo
+    prompt: "You manage a team that makes an app for a chain of swimming pools. You watched a brand-new agent do one job, and it got three things wrong. It closed a pool on a holiday when it's open, because only your team knows which holidays count. It wrote opening hours that end before they start. And it sent a test message to all 9,000 members. You have about three days of an engineer's time. What do you add to the code for each one, and what comes first?"
+    answer: "The message comes first, because we can't take it back. I'd put a lock in the program, so that it can only message members from our own server, and everywhere else it just shows the text. Then I'd add the opening hours to the one command that checks our work, because a script can easily see that a pool closes before it opens. For the holidays, I'd write one line in the file that agents read first, saying which ones count or who decides."
+    rubric:
+      - "Starts with the message to members, because it can't be undone, and has the program prevent it."
+      - "Has a command check the opening hours."
+      - "Writes the holidays down in the file that agents read first."
+
+  - id: e2.c.long-file
+    lesson: 02-the-repo-is-the-interface
+    objective: e2.repo
+    prompt: "You've taken over a team that makes software for florists. Its AGENTS.md, the file that every agent reads first, has 400 lines. Each time an agent made a mistake, somebody added a line. The same mistakes still come back. An engineer suggests rewriting the file so that it's clearer. What do you suggest, and how will you know whether it worked?"
+    answer: "Before we rewrite it, let's see which lines should be something else. If a script could check a line, it goes into one command that says yes or no, and the file only has to say when to run it. If a mistake would be hard to undo, the program should refuse to do it. If an agent can see it in the code, we delete the line. What's left should be short. Then I'd start a new agent, give it an ordinary job without helping, and look for the places where it had to guess."
+    rubric:
+      - "Moves what a script can check into one command, and what can't be undone into a lock."
+      - "Deletes lines that an agent could find out by itself."
+      - "Tries a new agent on a real job, without help, to see if anything is missing."

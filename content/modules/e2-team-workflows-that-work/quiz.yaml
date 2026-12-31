@@ -58,3 +58,58 @@ questions:
       - text: "\"The opening hours for Sunday should say 10 to 4, and they say 10 to 5.\""
         why: "The ticket says exactly what's wrong and what's right. A plan would only repeat it."
     explain: "Read a plan when the cause is unknown or a choice hasn't been made. The number of pages doesn't tell you that. The logo is the biggest job here, and it's one of the two that don't need a plan."
+
+  - id: e2.q.refund-script
+    objective: e2.repo
+    lesson: 02-the-repo-is-the-interface
+    type: single
+    scenario: "You manage the engineers at an online bookstore. The code has a script called \"refund-all\", which pays back every order in a file. It's for the rare day when a whole shipment is lost. Yesterday an agent that was testing something else ran it with an old file, and 340 people got their money back. Your engineers use three different AI tools."
+    prompt: "What do you do first?"
+    options:
+      - text: "Write \"Never run refund-all\" at the top of AGENTS.md, in capital letters, where every tool will read it"
+        why: "It's quick, and worth having until there's something better. But an agent can still run the script, and one more time costs as much as yesterday."
+      - text: "Have the script refuse to run unless two people have approved that file"
+        correct: true
+        why: "The script itself says no, so it doesn't matter which tool or which person starts it. On the day you need it, two people can still use it."
+      - text: "Add a hook that blocks the script in the AI tool that ran it yesterday"
+        why: "That covers one of the three tools. The other two can still run it, and so can a tired person."
+      - text: "Tell all the engineers what happened, and ask them to watch their agents more closely"
+        why: "They'll be careful this week. The next agent hasn't heard the story, and the script takes a second to run."
+    explain: "Paying out money is hard to undo, so it needs something that stops everybody, whatever they were told. Putting the lock in the script does that. A note or a hook can still help, by telling an agent sooner why it can't."
+
+  - id: e2.q.what-goes-in
+    objective: e2.repo
+    lesson: 02-the-repo-is-the-interface
+    type: multi
+    scenario: "You manage a team that builds an app for a city's buses. You're writing the short file that every agent reads before it starts. There's already a verify command, which checks that every route has a first and a last bus."
+    prompt: "Which lines do you put in the file? Choose all that apply."
+    options:
+      - text: "\"Before you finish, run the verify command and fix what it finds.\""
+        correct: true
+        why: "An agent might not know that the command is there, or when to use it. This one line brings in everything it checks."
+      - text: "\"The city calls Route 12 the airport bus, so use that name in anything passengers read.\""
+        correct: true
+        why: "Nothing in the code says so, and an agent would write Route 12 with full confidence."
+      - text: "\"The routes are in the folder called routes.\""
+        why: "It will see that as soon as it opens the project. If somebody renames the folder, the line will be wrong."
+      - text: "\"Every route needs a first and a last bus.\""
+        why: "The command already checks this, every time. If the rule changes, you'd have to remember to change it in two places."
+    explain: "The file is for what an agent couldn't find in the code and what no command would tell it. Start with the line that points to the command, because it saves you writing down everything that the command checks."
+
+  - id: e2.q.new-tool
+    objective: e2.repo
+    lesson: 02-the-repo-is-the-interface
+    type: single
+    scenario: "You manage nine engineers at a company that makes software for farms. Priit gets excellent work out of agents. Everybody else's agents keep mixing up two kinds of field, and Priit's never does. Priit would be happy to help, and has offered to show the others how to write better requests."
+    prompt: "What do you ask Priit to do?"
+    options:
+      - text: "Give a one-hour session about how to write good requests, and share the recording"
+        why: "People would learn something, but each of them would have to remember it every time. New agents still wouldn't know about the fields."
+      - text: "Read the other engineers' changes for a month, and correct the ones that mix them up"
+        why: "The mistakes would get fixed, and Priit would lose a month. Nothing would be different for the next agent."
+      - text: "Do a job with a brand-new agent and none of their own setup, and note where it goes wrong"
+        correct: true
+        why: "That shows what Priit's own setup has been supplying. Then you can put it in the code, where every agent gets it."
+      - text: "Move everybody to the AI tool that Priit uses, with the same model and the same settings"
+        why: "If the difference is something that Priit wrote down for themselves, the others would still be missing it in the new tool."
+    explain: "Priit probably told their agent about the two kinds of field so long ago that they've forgotten. People are bad at listing what they know, so it's quicker to watch an agent that doesn't have it."

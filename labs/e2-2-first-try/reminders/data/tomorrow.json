@@ -1,0 +1,8 @@
+[
+  { "patient": "Maya", "phone": "555-0101", "clinic": "fernhill", "day": "Thursday", "time": "9:00 am" },
+  { "patient": "Tom", "phone": "555-0102", "clinic": "alder", "day": "Thursday", "time": "9:30 am" },
+  { "patient": "Ines", "phone": "555-0103", "clinic": "maple", "day": "Thursday", "time": "10:15 am" },
+  { "patient": "Kofi", "phone": "555-0104", "clinic": "harbor", "day": "Thursday", "time": "11:00 am" },
+  { "patient": "Rosa", "phone": "555-0105", "clinic": "brook", "day": "Thursday", "time": "2:00 pm" },
+  { "patient": "Lin", "phone": "555-0106", "clinic": "alder", "day": "Thursday", "time": "3:45 pm" }
+]

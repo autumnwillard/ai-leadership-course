@@ -2862,3 +2862,23 @@
   confidence: primary
   notes: '"so the worktree starts from a clean tree matching the remote"; "If no remote is configured, or origin/HEAD isn''t cached locally and can''t be fetched, the worktree falls back to your current local HEAD." Tried in lab E2.1: an uncommitted edit in the main folder was not in the worktree.'
   tags: [e2]
+
+- id: openai-environment-underspecified
+  claim: 'An OpenAI team that built a product without writing code by hand says it was slow at first because the environment was underspecified, and that what an agent can''t reach while it runs effectively doesn''t exist for it. One big AGENTS.md failed, so the team keeps a short one of roughly 100 lines that points to other files.'
+  source: https://openai.com/index/harness-engineering/
+  sourceTitle: 'OpenAI, "Harness engineering: leveraging Codex in an agent-first world"'
+  date: "2026-02-11"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"Early progress was slower than we expected, not because Codex was incapable, but because the environment was underspecified." "From the agent’s point of view, anything it can’t access in-context while running effectively doesn’t exist." "That Slack discussion that aligned the team on an architectural pattern? If it isn’t discoverable to the agent, it’s illegible in the same way it would be unknown to a new hire joining three months later." One team''s own account. OpenAI sells Codex.'
+  tags: [e2]
+
+- id: claude-would-it-look
+  claim: 'Anthropic''s test before writing something down for Claude: could it find this by reading the code, and would it actually go and look? If both are yes, leave it out.'
+  source: https://code.claude.com/docs/en/best-practices
+  sourceTitle: 'Claude Code docs, "Best practices for Claude Code"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"1. Could it find this by reading the code? 2. Would it actually go and look? If both are yes, leave it out." See Tell Claude what it can''t see. The page is undated.'
+  tags: [e2]
