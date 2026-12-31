@@ -62,6 +62,8 @@ const ModuleMeta = z.object({
   /** Planned hours, for the outline. The app adds up the lessons that are written instead (lib/time.ts). */
   hours: z.number().positive(),
   summary: z.string(),
+  /** How many of its lessons finish the module, when the learner chooses (lib/path.ts). Without it, all the core ones. */
+  pick: z.number().int().positive().optional(),
   objectives: z.array(z.object({ id: z.string(), text: z.string() })).default([]),
   artifact: z.string().optional(),
   lessons: z.array(LessonMeta),

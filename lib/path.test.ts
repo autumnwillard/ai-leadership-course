@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { parse } from "yaml";
 import { describe, expect, it } from "vitest";
-import { coreDone, currentLesson, isAway, isCore, lastOpened, neighbors, openObjectives, quizQuestions, type PathLesson, type PathProgress } from "./path";
+import { coreDone, corePath, currentLesson, isAway, isCore, lastOpened, neighbors, openObjectives, quizQuestions, type PathLesson, type PathProgress } from "./path";
 
 const lesson = (key: string, over: Partial<PathLesson> = {}, objectives: string[] = []): PathLesson => {
   const [id, slug] = key.split("/");
@@ -51,6 +51,27 @@ describe("done", () => {
     expect(coreDone(mod("b"), seen("b/1+"))).toBe(true);
   });
   it("a module with nothing written never is", () => expect(coreDone([lesson("d/1", { written: false })], {})).toBe(false));
+});
+
+describe("a module where you pick two", () => {
+  const cap = ["1", "2", "3", "4"].map((n) => ({ ...lesson(`cap/${n}`, {}, [`cap.${n}`]), module: { id: "cap", pick: 2 } }));
+  const all = [lesson("a/1"), ...cap];
+  const counted = (...keys: string[]) => corePath(all, seen(...keys)).map((l) => l.key);
+  it("counts two, whichever they are", () => {
+    expect(counted()).toEqual(["a/1", "cap/1", "cap/2"]);
+    expect(counted("cap/4+")).toEqual(["a/1", "cap/1", "cap/4"]);
+    expect(counted("cap/2+", "cap/4+")).toEqual(["a/1", "cap/2", "cap/4"]);
+    expect(counted("cap/1+", "cap/2+", "cap/3+")).toEqual(["a/1", "cap/1", "cap/2"]);
+  });
+  it("counts one in progress before one that isn't started", () => expect(counted("cap/3")).toEqual(["a/1", "cap/1", "cap/3"]));
+  it("is done after any two, and suggests no more", () => {
+    expect(coreDone(all, seen("a/1+", "cap/4+"))).toBe(false);
+    expect(currentLesson(all, seen("a/1+", "cap/4+"))?.key).toBe("cap/1");
+    expect(coreDone(all, seen("a/1+", "cap/3+", "cap/4+"))).toBe(true);
+    expect(currentLesson(all, seen("a/1+", "cap/3+", "cap/4+"))).toBeUndefined();
+  });
+  it("still continues a third one once it's open", () => expect(currentLesson(all, seen("a/1+", "cap/3+", "cap/4+", "cap/1"))?.key).toBe("cap/1"));
+  it("shows the objectives of the ones that count", () => expect([...openObjectives(cap, seen("cap/3+", "cap/4+"))]).toEqual(["cap.3", "cap.4"]));
 });
 
 describe("around a lesson", () => {

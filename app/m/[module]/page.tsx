@@ -60,7 +60,7 @@ type Row = { status?: Status; current: boolean };
 
 /**
  * Each lesson's status, plus the current lesson: the one in progress opened last, else the
- * first unfinished core one. Nothing is current once those are done. Without progress (the
+ * first unfinished core one. Nothing is current once those are done, or as many as you need to pick. Without progress (the
  * streaming fallback) rows carry no status.
  */
 function moduleRows(m: ModuleMeta, progress?: Progress): Row[] {
@@ -76,10 +76,13 @@ function moduleRows(m: ModuleMeta, progress?: Progress): Row[] {
         +progress[lessonKey(m.id, b.slug)].startedAt -
         +progress[lessonKey(m.id, a.slug)].startedAt,
     );
+  const core = coreLessons(m);
+  const enough = core.filter((l) => status(l.slug) === "completed").length >= (m.pick ?? Infinity);
   const current =
     started[0]?.slug ??
     m.lessons.find(
       (l) =>
+        !enough &&
         status(l.slug) !== "completed" &&
         isCore({ written: isLessonWritten(m.id, l.slug), deeper: l.deeper }),
     )?.slug;
@@ -93,11 +96,12 @@ function moduleRows(m: ModuleMeta, progress?: Progress): Row[] {
 
 async function HeaderProgress({ m }: { m: ModuleMeta }) {
   const core = new Set(coreLessons(m));
-  const total = core.size;
+  const total = Math.min(core.size, m.pick ?? Infinity);
   const rows = moduleRows(m, await getLessonProgressMap());
-  const done = rows.filter(
+  const finished = rows.filter(
     (r, i) => r.status === "completed" && core.has(m.lessons[i]),
   ).length;
+  const done = Math.min(finished, total);
   const idx = rows.findIndex((r) => r.current);
   const verb =
     rows[idx]?.status === "started"
@@ -115,7 +119,7 @@ async function HeaderProgress({ m }: { m: ModuleMeta }) {
         <span className="num">
           {done}/{total}
         </span>{" "}
-        {total < writtenLessons(m).length ? "core lessons" : "lessons"} done
+        {!m.pick && total < writtenLessons(m).length ? "core lessons" : "lessons"} done
       </p>
       {idx >= 0 && (
         <ChargeLink
@@ -164,9 +168,10 @@ async function ModuleHeader({ m }: { m: ModuleMeta }) {
           {written.length > 0 && (
             <>
               <li>
-                <TotalTime time={sumTime(core.map(lessonTime))} />
+                <TotalTime time={sumTime(core.slice(0, m.pick).map(lessonTime))} />
               </li>
               <li>
+                {m.pick && <>pick <span className="num">{m.pick}</span> of </>}
                 <span className="num">{core.length}</span>{" "}
                 {deeper.length > 0 && "core "}
                 {core.length === 1 ? "lesson" : "lessons"}
@@ -398,7 +403,7 @@ async function ModuleContent({
           )}
 
           {objectives.length > 0 && (
-            <Panel label="Objectives" meta={inCore.size > 0 && `${inCore.size} to master`}>
+            <Panel label="Objectives" meta={!m.pick && inCore.size > 0 && `${inCore.size} to master`}>
               <Suspense fallback={<ObjectiveList objectives={objectives} />}>
                 <ObjectivesWithMastery objectives={objectives} />
               </Suspense>
