@@ -1,0 +1,9 @@
+/* "One number for everybody can hide a gap" (J5.4) */
+.agegap { display: grid; gap: 1rem 1.5rem; margin-top: 1rem; }
+.agegap > div { min-width: 0; }
+.agegap p b { display: block; color: var(--t); }
+.agegap p span { display: block; }
+.agegap > div > div { display: grid; grid-template-columns: repeat(auto-fill, 1rem); gap: 0.25rem; margin-top: 0.5rem; }
+.agegap i { height: 1rem; border: 1px solid var(--t); }
+.agegap i[data-on] { background: var(--t); box-shadow: 0 0 6px -1px var(--tg); }
+@media (min-width: 40rem) { .agegap { display: flex; } .agegap > div { flex: 1 1 0; } }
