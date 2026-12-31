@@ -92,7 +92,7 @@
 ### J4. Cost and impact (0.75 h)
 1. **Explain why your AI bill went up.** Cost per finished piece of work, with people's time → take a doubled bill apart, choose what to change, set limits that stop accidents, and answer Finance.
 2. **Find out if AI is really helping your team.** Outcomes vs. outputs, a baseline, and a pair of numbers that pull against each other → a quarter with the number you picked, then two numbers for your own team, and the result that would change your mind.
-3. 🧪 [T] **The misleading dashboard.** An agent analyzes the usage export, you catch the denominator trick, then write a 3-sentence exec summary with a baseline.
+3. 🧪 [T] **Find what a good-looking chart leaves out.** Out of what, who isn't in it, compared with what, since when → make three true but misleading charts fair to your decision, then have an agent check a summary and find out what it couldn't know.
 
 ### J5. What can go wrong with agents (0.9 h)
 1. 🧪 [T] **Keep a hidden instruction from leaking your data.** Text from outsiders, private data and a way out → run a guesthouse for a day, then try three settings on a real agent.

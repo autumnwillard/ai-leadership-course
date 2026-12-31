@@ -2932,3 +2932,13 @@
   confidence: primary
   notes: 'Melvær is a principal developer marketing manager at Sanity, which sells the product. "You can delete the CMS, but you can''t delete the need to manage assets, control who can publish what, track changes, and structure your content for reusability and distribution at scale." Also: "we sort of agree with Lee''s take."'
   tags: [j3]
+
+- id: google-half-of-characters
+  claim: 'In June 2024, Google said that AI code completion was assisting in the completion of 50% of code characters. That is accepted AI characters divided by accepted AI characters plus manually typed ones, and it leaves out characters from copy-pastes.'
+  source: https://research.google/blog/ai-in-software-engineering-at-google-progress-and-the-path-ahead/
+  sourceTitle: 'Google Research, "AI in software engineering at Google: Progress and the path ahead"'
+  date: "2024-06-06"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"an acceptance rate by software engineers of 37% assisting in the completion of 50% of code characters". Footnote: "Defined as the number of accepted characters from AI-generated suggestions divided by the sum of manually typed characters and accepted characters from AI-generated suggestions. Notably, characters from copy-pastes are not included in the denominator." Written by Satish Chandra and Maxim Tabachnyk, engineers at Google, which sells AI coding tools. The post does not say how much is pasted.'
+  tags: [j4]
