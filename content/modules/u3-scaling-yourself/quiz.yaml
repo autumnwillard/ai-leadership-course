@@ -25,14 +25,14 @@ questions:
     scenario: "You're running a customer workshop next month. You want one agent to write the invitation and another to write the guide for the person leading it, and both have to say how long the workshop is. The agents will look that up in agenda.md, which says 90 minutes. This morning you cut the workshop to 60 minutes, and you haven't told anyone or changed the file."
     prompt: "What's the best way to get both jobs done today?"
     options:
-      - text: "Start both now in separate copies of the folder, and rely on git to report any conflict"
+      - text: "Start both in separate copies of the folder, and let git report any conflict"
         why: "Git only reports a conflict when both agents change the same lines. These are two different files, so it would combine them without a word about the time."
-      - text: "Tell both agents it's now 60 minutes, then start them"
+      - text: "Tell both agents that the workshop is now 60 minutes, then start them"
         correct: true
         why: "The length is the one thing the two jobs share. Once both agents have the new one, neither has to wait for the other."
-      - text: "Start both now in the same folder, so that each can see what the other is writing"
+      - text: "Start both in the same folder, so each can see what the other writes"
         why: "They'd both still read 90 minutes in the agenda. Working in one folder doesn't tell them about a change that's only in your head."
-      - text: "Start both now, and have a third agent look for differences between them at the end"
+      - text: "Start both, and have a third agent look for differences at the end"
         why: "Both would say 90 minutes, so the third agent wouldn't find a difference. The two would agree, and both would be wrong."
     explain: "Before you start two jobs together, look for a fact that has to appear in both, and give both agents the right version. Then correct agenda.md too, so the next agent that opens it doesn't pick up the old time."
 
@@ -62,11 +62,11 @@ questions:
     scenario: "You coach a youth soccer team, and an agent helps you plan who plays each Saturday. Parents use a sign-up app to say whether their child can come, and they change their answers all week. You copy the answers out of the app and paste them in for the agent. Twice now, your copy was a day old, and the plan included a child who wasn't coming."
     prompt: "Which fix deals with the cause?"
     options:
-      - text: "A skill, which is a set of steps the agent opens for one kind of job, explaining how to plan a Saturday"
+      - text: "A skill, which is steps it opens for one job, on planning a Saturday"
         why: "The agent already plans well from the answers it's given. Better steps wouldn't tell it that a parent had changed their mind."
-      - text: "A line in CLAUDE.md, the file it reads every session, saying to always use the latest answers"
+      - text: "A line in CLAUDE.md, which it always reads, to use the latest answers"
         why: "The latest answers it can see are the ones you pasted. It has no way to know that they're a day old."
-      - text: "A hook, which is a script that runs by itself, to stop the agent if you haven't pasted any answers"
+      - text: "A hook, a script that stops the agent if you haven't pasted any answers"
         why: "You did paste them, both times. The script would see a list of answers and let the agent carry on."
       - text: "A connection that lets the agent read the answers in the sign-up app itself"
         correct: true
@@ -96,19 +96,20 @@ questions:
     scenario: "An agent writes the welcome email for each new hire at your company. The last two people went to an office you moved out of in June. You find the old address in CLAUDE.md, the file of instructions the agent reads at the start of every session. The office manager keeps the current address in office-info.md, in the same folder. The company is moving again in the spring."
     prompt: "What do you change?"
     options:
-      - text: "Replace the old address in CLAUDE.md with the current one, and check it carefully for typos"
+      - text: "Put the current address in CLAUDE.md, and check it for typos"
         why: "The next email would be right. But in the spring the office manager will update their own file, and yours will send people to the wrong place again."
-      - text: "Add a line to CLAUDE.md that says to double-check every address before it goes in an email"
+      - text: "Add a line to CLAUDE.md that says to double-check every address"
         why: "The old address is still in the file, so the agent could check it there and decide it's right."
       - text: "Delete the address from CLAUDE.md, and say it's in office-info.md"
         correct: true
         why: "The agent then gets the address from the file that somebody keeps up to date, so it will still be right after the move."
-      - text: "Leave CLAUDE.md as it is, and tell the agent the right address each time you ask for a welcome email"
+      - text: "Leave CLAUDE.md as it is, and give the right address each time you ask"
         why: "This only works until somebody forgets. A new session reads the old address again every time."
     explain: "A fact that's written in two places has to be changed in two places, and people forget one. Once you've made the change, ask for a welcome email in a new session. If the old address still turns up, look for another file that has it."
 
   - id: u3.q.which-to-send
     objective: u3.subagents
+    lesson: 06-when-to-use-a-subagent
     type: multi
     scenario: "You manage an apartment building, and you've spent the morning with your agent on next year's repair budget. You've talked through what to fix first and why. The owners meet this afternoon to vote on it. Your agent can do the jobs that are left itself, or start a subagent, a second agent that does one job and sends back a report without having seen your conversation."
     prompt: "Which jobs would you have it give to a subagent? Select all that apply."
@@ -129,6 +130,7 @@ questions:
 
   - id: u3.q.missing-rule
     objective: u3.subagents
+    lesson: 07-brief-a-subagent
     type: single
     scenario: "You run an animal shelter, and on Saturday families are coming to meet some of the dogs. You and your agent agreed on two rules: no dogs under a year old, and a dog with a health problem can come if it's being treated. Then you said, \"Have a subagent read the 80 dog files and pick the ones for Saturday.\" A subagent is a second agent that your agent starts for one job. Its list includes two puppies."
     prompt: "What do you do first?"
@@ -146,6 +148,7 @@ questions:
 
   - id: u3.q.noisy-reviewer
     objective: u3.subagents
+    lesson: 08-build-a-reviewer
     type: single
     scenario: "You run a small travel agency. You've saved a reviewer, a subagent that checks each itinerary before it goes to the customer. Its instructions say: \"Compare the itinerary with the bookings, and report everything that could be better.\" It sends you about 15 remarks each time, mostly about wording. Last week you skimmed them and missed the one that mattered: a hotel was booked for the wrong night."
     prompt: "What would you change?"
@@ -163,16 +166,17 @@ questions:
 
   - id: u3.q.handbook-access
     objective: u3.connect
+    lesson: 09-choose-a-connection
     type: single
     scenario: "You're a school principal. Teachers ask you about school rules every day, and the answers are spread over 120 documents that your staff keep updating. You want an agent to look them up, so you're connecting it to the school's shared drive with your own account. The connection was made by the company that runs the drive, and your school allows it. Your account can also open the teachers' performance reviews. As you sign in, you can choose which folders it covers, and whether it can only read or also make changes."
     prompt: "What do you choose?"
     options:
-      - text: "Only the folder with the school rules, and only reading"
+      - text: "Only the folder with the school rules, and let it read but not change them"
         correct: true
         why: "That's all it needs to answer the questions, and the performance reviews stay out of its reach."
-      - text: "The whole drive, but only reading, so that it can't change or delete anything"
+      - text: "The whole drive, but only reading, so that nothing can be changed"
         why: "It couldn't change the performance reviews, but it could read them, and something from one could end up in an answer."
-      - text: "The whole drive, with an instruction never to open the performance reviews"
+      - text: "The whole drive, and tell it never to open the performance reviews"
         why: "It would probably listen. But it could still open them, for example when a search brings one up."
       - text: "Everything for now, and cut it back once you know what it uses"
         why: "Until you get around to it, it can read and change everything that you can."
@@ -180,6 +184,7 @@ questions:
 
   - id: u3.q.discontinued-rank
     objective: u3.connect
+    lesson: 10-change-a-shared-tool
     type: rank
     scenario: "You manage the stock for four garden centers, and all of them work from the same stock system. About 70 products need to be marked \"no longer sold\", and an agent that's connected to the system can do that for you. As soon as a product is marked, the staff take it off the shelf and send it back to the supplier."
     prompt: "Rank these ways to do it from best to worst."
@@ -196,6 +201,7 @@ questions:
 
   - id: u3.q.rooms-at-four
     objective: u3.connect
+    lesson: 11-check-a-connected-agent
     type: single
     scenario: "You run the front desk at a hotel, and your agent is connected to the booking system. At 8:00 it looked up tonight's rooms for you, and six were free. Your colleagues have been taking bookings all day. At 4:00 a tour guide calls and needs five rooms. In the same session, you ask your agent if there are enough. It says, \"Yes, six rooms are free tonight.\" You can see that it hasn't opened the booking system since 8:00."
     prompt: "What do you do before you answer the guide?"
@@ -204,7 +210,7 @@ questions:
         why: "It can look in the system, but this time it didn't. Some of those six rooms may have been booked since."
       - text: "Ask the agent if it's sure that six rooms are free tonight"
         why: "It could say yes because of what it read at 8:00. You didn't ask it to look anything up."
-      - text: "Have the agent look up tonight's rooms again"
+      - text: "Have the agent look up tonight's rooms in the system again"
         correct: true
         why: "Then the answer comes from the system as it is now, with the bookings your colleagues made today."
       - text: "Go through this morning's list and count the free rooms yourself"

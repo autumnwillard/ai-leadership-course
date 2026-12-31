@@ -30,7 +30,7 @@ questions:
         why: "The count is right, but the sentence claims more than that. The owners would think they were getting twice the results."
       - text: "Cut the sentence, because a count of plans tells the owners nothing at all"
         why: "It does tell them that writing got faster, which is worth knowing. They need to hear what was counted, and what came of it."
-      - text: "Ask the product managers how much faster they feel, and use the average instead"
+      - text: "Ask the product managers how much faster they feel, and use that"
         why: "People can feel faster while their plans sit waiting for a decision. You'd swap a clear count for a guess."
       - text: "Say that the team wrote twice as many plans, and add what has reached customers"
         correct: true
@@ -40,27 +40,27 @@ questions:
   - id: p1.q.swim-changes
     objective: p1.build
     type: multi
-    scenario: "You're a product manager for an app that parents use to book swimming lessons. Your colleagues, who aren't engineers, used an AI agent to make five changes to the app's code. Each change is separate. An engineer has time to review all five and has agreed to look after them. Some can go to customers after that review. For the others, the agent's version should only be an example, and an engineer should build the real thing."
-    prompt: "Which ones can go to customers after the review? Select all that apply."
+    scenario: "You're a product manager for an app that parents use to book swimming lessons. Your colleagues, who aren't engineers, used an AI agent to make five changes to the app's code. Each change is separate. An engineer has reviewed the code of all five, found no mistakes, and agreed to look after them from now on. Nobody else has seen them yet."
+    prompt: "Which ones can go to customers now, without anybody else's approval? Select all that apply."
     options:
       - text: "A discount for a second child that goes from 10% to 15%, by changing one number"
-        why: "The edit is tiny, but it changes what people pay. If it's wrong, you'd have to correct payments that have already gone through."
+        why: "The code can stay as it is. But the engineer can't decide what parents pay, so whoever is in charge of prices has to approve it. Then test it on real cases, such as a family with three children, before it goes out."
       - text: "New wording for the message people see when a class is full"
         correct: true
         why: "If the wording is confusing, you can put the old message back, and nobody has lost anything."
       - text: "A text message to everyone on the waiting list when a place opens, with a switch to turn it off"
-        why: "The switch stops the next message. It can't take back the ones that parents have already read and acted on."
+        why: "The switch stops the next message. It can't take back the ones that parents have already read and acted on. Somebody who's responsible for messages to customers should agree to it, and you'd send it to a few parents first."
       - text: "A map of the pools in place of the list, with a switch that brings the list back"
         correct: true
-        why: "If the map doesn't work, parents are stuck only until somebody flips the switch. The reviewer should also try it in the running app."
+        why: "If the map doesn't work, parents are stuck only until somebody flips the switch. Try it in the running app as well before it goes out."
       - text: "Parents' phone numbers on the page that instructors see"
-        why: "It changes who can see private information. If that's a mistake, hiding the numbers again doesn't help once people have seen them."
-    explain: "Ask what would be left to put right after you'd undone the change. With the wording and the map, there's almost nothing. With money, private information and messages to customers, the harm is still there. The size of the edit doesn't tell you which kind you have."
+        why: "It changes who can see private information, so the person in charge of privacy has to agree. If it's a mistake, hiding the numbers again doesn't help once people have seen them."
+    explain: "An engineer's review tells you that the code does what it's meant to do. It doesn't tell you that the company wants to charge that price or show those phone numbers. For changes to money, private information and messages to customers, get the approval of the person who's responsible, test real cases, and release to a few people first. The changes don't have to be built again for that."
 
   - id: p1.q.running-club
     objective: p1.build
     type: single
-    scenario: "You're a product manager for an app where running clubs keep their members' race times. Your team sorts changes into three kinds. Wording gets a quick read. Changes to a screen get a full review and a switch to turn them off. Anything that affects private data has to be built by an engineer. A colleague's AI agent has added a box to the profile page that says \"Show my times\". Neither of you can tell whether it changes who can see them. The engineers can look at it on Thursday."
+    scenario: "You're a product manager for an app where running clubs keep their members' race times. Your team sorts changes into three kinds. Wording gets a quick read. Changes to a screen get a full review and a switch to turn them off. Anything that affects private data needs approval from the person in charge of privacy, tests, and an engineer who's responsible for it. A colleague's AI agent has added a box to the profile page that says \"Show my times\". Neither of you can tell whether it changes who can see them. The engineers can look at it on Thursday."
     prompt: "What do you do with it until then?"
     options:
       - text: "Treat it as private data, and let the engineers move it down if it isn't"

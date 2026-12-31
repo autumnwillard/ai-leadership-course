@@ -62,14 +62,14 @@ questions:
     scenario: "You're hiring an engineer. You want an agent to read each new application and save a short note about it in a folder called Notes. You've connected it to the company's hiring drive, which holds the applications, the Notes folder and a list of what everyone at the company is paid. The connection can read and change everything on the drive. You've also let the agent send email from your account."
     prompt: "What do you change before you start?"
     options:
-      - text: "Write a rule telling it to leave the pay list alone and never send email"
+      - text: "Write a rule telling it to ignore the pay list and never send email"
         why: "It will usually follow the rule. But it could still open the list and send an email, by mistake or because an application told it to."
       - text: "Let it reach only the applications and Notes folders, and turn off email"
         correct: true
         why: "It can still do the whole job. It can't open the pay list or email anyone, whatever it reads in an application."
-      - text: "Leave the access as it is, and approve every request before it goes ahead"
+      - text: "Leave the access as it is, and approve every request yourself"
         why: "That works while you read each one carefully. After dozens of applications, it's easy to say yes without looking."
-      - text: "Make the whole drive read-only, and leave everything else the way it is now"
+      - text: "Make the whole drive read-only, and leave the rest as it is"
         why: "Then it couldn't save its notes, and it could still read the pay list and send email."
     explain: "Applications are written by people outside the company, so one could contain instructions meant for an AI agent. With the first setup, the agent could read those, read everyone's pay and send it out. Work out which files and tools the job needs, and give it only those."
 
@@ -164,6 +164,7 @@ questions:
 
   - id: u2.q.steps-crowd-file
     objective: u2.claude-md
+    lesson: 08-shorten-claude-md
     type: single
     scenario: "You own a bike repair shop, and an agent helps you answer customers. It reads the shop's CLAUDE.md at the start of every session. Half of that file is the 24 steps for counting your stock, which you do twice a year. Lately the agent has missed a rule that matters: don't give a price until we've looked at the bike. You want the file to be shorter, and you want the agent to find the stock steps by itself when you need them."
     prompt: "What do you do with the 24 steps?"
@@ -181,6 +182,7 @@ questions:
 
   - id: u2.q.shared-file-lines
     objective: u2.claude-md
+    lesson: 09-share-claude-md
     type: multi
     scenario: "You coordinate a food bank. You and six volunteers each use an agent to write messages to the families you deliver to, and you all work in one shared folder. You're writing its CLAUDE.md, the file of instructions that everyone's agent will read. Anyone who can open the folder can read the file, and new volunteers join every month."
     prompt: "Which of these lines belong in the shared file? Select all that apply."
@@ -201,17 +203,18 @@ questions:
 
   - id: u2.q.old-rule-clash
     objective: u2.claude-md
+    lesson: 10-conflicting-rules
     type: single
     scenario: "You run a landscaping company, and an agent writes your price quotes. Some of them say the price is good for 30 days, and others say 14. You find the reason in your instruction files. The company's CLAUDE.md says \"Quotes are good for 30 days\", and the one in the quotes folder says \"Quotes are good for 14 days\". You changed it to 14 last spring, when plant prices started moving faster, and nobody updated the company's file. You look after both files."
     prompt: "What's the best fix?"
     options:
       - text: "Add a line to the quotes folder's file saying that its rules come first"
         why: "This may help, but the agent would still read the 30-day rule, so you couldn't count on getting 14."
-      - text: "Delete the 30-day line from the company's CLAUDE.md"
+      - text: "Delete the 30-day line from the company's CLAUDE.md, so that only 14 is left"
         correct: true
         why: "That rule is out of date. Without it, the agent has only one number to use."
       - text: "Put the 14-day rule in capitals, so that the agent knows it matters more"
         why: "The agent would still have two rules that disagree, and it could follow either one."
-      - text: "Leave both files alone, since the more specific file replaces the general one"
-        why: "Neither file replaces the other. The agent reads both together, which is why you've been getting both numbers."
+      - text: "Leave both files alone, since the more specific one wins"
+        why: "Neither file wins. The agent reads both together, which is why you've been getting both numbers."
     explain: "The files can show you that two rules disagree, but they can't tell you which is right. You knew because you made the change. After you delete the line, ask for the same quote a few times in new sessions, because you sometimes got 14 before the fix too."

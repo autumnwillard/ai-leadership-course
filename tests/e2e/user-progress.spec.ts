@@ -18,11 +18,15 @@ test.beforeAll(async () => {
 const SHOTS = process.env.SHOT_DIR;
 const LESSON = "/m/u1-agent-craft/01-the-agent-loop-felt";
 
-type Options = { id: string; objective: string; options: { text: string; correct?: boolean }[] };
+/** The question to miss, which U1.1 teaches. */
+const MISSED = "u1.q.no-read";
+
+type Shared = { id: string; objective: string; scenario: string; prompt: string };
+type Options = Shared & { options: { text: string; correct?: boolean; why: string }[] };
 type Q =
   | (Options & { type: "single" })
   | (Options & { type: "multi" })
-  | { id: string; objective: string; type: "rank"; items: { text: string }[] };
+  | (Shared & { type: "rank"; items: { text: string }[] });
 const quiz = parse(readFileSync("content/modules/u1-agent-craft/quiz.yaml", "utf8")) as { questions: Q[] };
 
 // First compiles under `next dev` can be slow, so page transitions get a longer wait.
@@ -73,19 +77,36 @@ async function answer(page: Page, q: Q, correct: boolean) {
   await page.getByRole("button", { name: "Check answer" }).click();
 }
 
-/** Takes the whole U1 quiz, missing only the first question. */
+/** The question on screen. Questions and options are in a new order on every attempt. */
+async function currentQuestion(page: Page): Promise<Q> {
+  const prompt = await page.locator(".qz-card legend").innerText();
+  const scenario = await page.locator(".qz-scen").innerText();
+  const q = quiz.questions.find((x) => x.prompt === prompt && x.scenario === scenario);
+  if (!q) throw new Error(`No question with the prompt "${prompt}"`);
+  return q;
+}
+
+/** Takes the whole U1 quiz, missing only the question about what the agent read. Returns the order it came in. */
 async function takeQuiz(page: Page) {
+  const seen: string[] = [];
   await page.goto("/m/u1-agent-craft/quiz");
   await page.getByRole("button", { name: /(Start|Retake) quiz/ }).click(NAV);
   await expect(page.getByRole("heading", { name: "Question 1 of 10" })).toBeFocused();
   await expectNoAxeViolations(page);
 
-  for (const [i, q] of quiz.questions.entries()) {
+  for (let i = 0; i < quiz.questions.length; i++) {
     await expect(page.getByRole("heading", { name: `Question ${i + 1} of 10` })).toBeVisible();
-    const correct = i !== 0;
+    const q = await currentQuestion(page);
+    seen.push(q.id);
+    await expect(page.getByText("u1.", { exact: false })).toHaveCount(0); // no objective codes
+    const correct = q.id !== MISSED;
     await answer(page, q, correct);
     const feedback = page.getByRole("heading", { name: correct ? "Correct." : "Not quite." });
     await expect(feedback).toBeFocused();
+    if (q.type !== "rank") {
+      // Each explanation is still next to its own option.
+      for (const o of q.options) await expect(page.locator(".qz-op", { hasText: o.why })).toContainText(o.text);
+    }
     if (i === 0 || q.type === "rank" || q.type === "multi") {
       await expectNoAxeViolations(page);
       if (SHOTS) await page.screenshot({ path: `${SHOTS}/quiz-${q.type}-${i + 1}.png`, fullPage: true });
@@ -96,13 +117,19 @@ async function takeQuiz(page: Page) {
   await expect(page.getByRole("heading", { name: "Results" })).toBeFocused();
   await expect(page.getByText("90%")).toBeVisible();
   await expect(page.getByText(/Passed\./)).toBeVisible();
-  const loopRow = page.getByRole("row", { name: /u1\.loop/ });
+  const loopRow = page.getByRole("row", { name: /Look back at what an agent did/ });
   await expect(loopRow).toContainText("0 / 1");
-  await expect(page.getByRole("row", { name: /u1\.brief/ })).toContainText("2 / 2");
+  const briefRow = page.getByRole("row", { name: /Tell an agent what you want/ });
+  await expect(briefRow).toContainText("2 / 2");
   // Mastery comes from the server after the last answer.
-  await expect(page.getByRole("row", { name: /u1\.brief/ })).toContainText("Proficient", NAV);
+  await expect(briefRow).toContainText("Proficient", NAV);
+  // Only the missed question links back to its lesson.
+  const back = page.getByRole("link", { name: /^Go back to/ });
+  await expect(back).toHaveCount(1);
+  await expect(back).toHaveAttribute("href", LESSON);
   await expectNoAxeViolations(page);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/quiz-results.png`, fullPage: true });
+  return seen;
 }
 
 test("a check answer is restored after reload, and can be retried", async ({ page }) => {
@@ -147,8 +174,10 @@ test("the module quiz runs end to end, and mastery shows on the module page and 
   await expectNoAxeViolations(page);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/quiz-intro-dark.png`, fullPage: true });
 
-  await takeQuiz(page);
-  await expect(page.getByRole("row", { name: /u1\.brief/ })).toContainText("Not started → Proficient");
+  const seen = await takeQuiz(page);
+  expect(seen).not.toEqual(quiz.questions.map((q) => q.id));
+  expect([...seen].sort()).toEqual(quiz.questions.map((q) => q.id).sort());
+  await expect(page.getByRole("row", { name: /Tell an agent what you want/ })).toContainText("Not started → Proficient");
 
   await page.getByRole("link", { name: "Back to module" }).click();
   await expect(page).toHaveURL(/\/m\/u1-agent-craft$/, NAV);

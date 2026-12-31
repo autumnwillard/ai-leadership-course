@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, useTransition, type ReactNode } fro
 import Link from "next/link";
 import { ArrowDown, ArrowUp, CircleCheck, CircleX, RotateCcw } from "lucide-react";
 import type { QuizQuestion } from "@/lib/content";
-import { gradeQuestion, initialRankOrder, summarizeRun, type QuizAnswer } from "@/lib/quiz";
+import { gradeQuestion, initialRankOrder, shuffled, summarizeRun, type QuizAnswer } from "@/lib/quiz";
 import { LEVELS, type Level } from "@/lib/mastery";
 import { recordDiagnosticAnswer, recordQuizAnswer } from "@/app/actions";
 import { Button, buttonClass } from "@/components/ui/button";
@@ -38,13 +38,21 @@ type Result = { value: QuizAnswer; confidence: Confidence; correct: boolean };
 
 const LETTERS = "ABCDEFGH";
 
-/** One question at a time, immediate feedback, then a results screen (DESIGN §5.4, §5.6). */
+/**
+ * One question at a time, immediate feedback, then a results screen (DESIGN §5.4, §5.6).
+ *
+ * Each attempt shuffles the options, and in a module quiz the questions too. The order is drawn when
+ * the learner presses Start, so the server never renders one. Answers are always stored and graded by
+ * an option's authored index, whatever position it was shown in.
+ */
 export function QuizRunner(props: Props) {
-  const { mode = "quiz", modules = [], moduleId, intro, pass, questions, objectives, mastery, lastRun } = props;
+  const { mode = "quiz", modules = [], moduleId, intro, pass, objectives, mastery, lastRun } = props;
   const diagnostic = mode === "diagnostic";
   const noun = diagnostic ? "diagnostic" : "quiz";
   const [phase, setPhase] = useState<"intro" | "question" | "results">("intro");
   const [run, setRun] = useState("");
+  // The questions of the current attempt. Fixed at the start, because the page refreshes after every answer.
+  const [questions, setQuestions] = useState(props.questions);
   const [index, setIndex] = useState(0);
   const [results, setResults] = useState<Record<string, Result>>({});
   const [before, setBefore] = useState<ObjectiveMastery>(mastery);
@@ -59,7 +67,9 @@ export function QuizRunner(props: Props) {
 
   function start() {
     moved.current = true;
-    setRun(crypto.randomUUID());
+    const id = crypto.randomUUID();
+    setRun(id);
+    setQuestions(diagnostic ? props.questions : shuffled(id, props.questions.length).map((i) => props.questions[i]));
     setResults({});
     setIndex(0);
     setBefore(mastery);
@@ -81,7 +91,7 @@ export function QuizRunner(props: Props) {
         <dl className="qz-stats">
           <div>
             <dt>Questions</dt>
-            <dd className="num">{questions.length}</dd>
+            <dd className="num">{props.questions.length}</dd>
           </div>
           {!diagnostic && (
             <div>
@@ -170,8 +180,8 @@ export function QuizRunner(props: Props) {
                 </p>
               ) : (
                 <p className="qz-verdict">
-                  <RotateCcw aria-hidden /> Not yet. {Math.round(pass * 100)}% passes; review the objectives below and
-                  retake it when you&apos;re ready.
+                  <RotateCcw aria-hidden /> Not yet. {Math.round(pass * 100)}% passes. Go back to the lessons for the
+                  questions you missed, and retake it when you&apos;re ready.
                 </p>
               )}
             </div>
@@ -196,7 +206,6 @@ export function QuizRunner(props: Props) {
                 return (
                   <tr key={row.objective}>
                     <th scope="row">
-                      <span className="oid">{row.objective}</span>
                       {objectiveText.get(row.objective)}
                     </th>
                     <td className="num">
@@ -252,7 +261,6 @@ export function QuizRunner(props: Props) {
         <h2 id="quiz-question-heading" ref={headingRef} tabIndex={-1} className="hud-title outline-none">
           Question {index + 1} of {questions.length}
         </h2>
-        {q.objective && <span className="chip">Obj · {q.objective}</span>}
       </div>
       <div aria-hidden className="qz-pips">
         {questions.map((x, i) => (
@@ -262,6 +270,7 @@ export function QuizRunner(props: Props) {
       <QuestionCard
         key={`${run}-${q.id}`}
         question={q}
+        seed={`${run}-${q.id}`}
         saved={results[q.id]}
         isLast={index + 1 === questions.length}
         onAnswer={(value, confidence) => {
@@ -302,6 +311,14 @@ function AnswerList({ questions, results }: { questions: QuizQuestion[]; results
                 {r?.confidence === "sure" && !r.correct && <span className="dim"> (with confidence)</span>}
                 <span className="dim"> · </span>
                 {q.prompt}
+                {!r?.correct && q.revisit && (
+                  <Link href={q.revisit.href} className="qz-revisit">
+                    <Icon name="book" />
+                    <span>
+                      Go back to <span className="t">{q.revisit.title}</span>
+                    </span>
+                  </Link>
+                )}
               </span>
             </li>
           );
@@ -313,12 +330,15 @@ function AnswerList({ questions, results }: { questions: QuizQuestion[]; results
 
 function QuestionCard({
   question: q,
+  seed,
   saved,
   isLast,
   onAnswer,
   onNext,
 }: {
   question: QuizQuestion;
+  /** Decides the order the options are shown in. */
+  seed: string;
   saved?: Result;
   isLast: boolean;
   onAnswer: (value: QuizAnswer, confidence: Confidence) => Promise<unknown>;
@@ -327,7 +347,9 @@ function QuestionCard({
   const name = useId();
   const [single, setSingle] = useState<number | null>(null);
   const [multi, setMulti] = useState<number[]>([]);
-  const [order, setOrder] = useState<number[]>(() => (q.type === "rank" ? initialRankOrder(q.id, q.items.length) : []));
+  const [order, setOrder] = useState<number[]>(() => (q.type === "rank" ? initialRankOrder(seed, q.items.length) : []));
+  // Authored option indexes in the order shown, so letters, Tab order and reading order all match.
+  const [shown] = useState<number[]>(() => (q.type === "rank" ? [] : shuffled(seed, q.options.length)));
   const [confidence, setConfidence] = useState<Confidence | null>(null);
   const [announcement, setAnnouncement] = useState("");
   const [, startTransition] = useTransition();
@@ -385,14 +407,15 @@ function QuestionCard({
 
         {q.type === "single" && (
           <div className="qz-opts">
-            {q.options.map((opt, i) => {
+            {shown.map((i, position) => {
+              const opt = q.options[i];
               const isAnswer = submitted && opt.correct;
               const isWrongPick = submitted && saved.value === i && !opt.correct;
               const picked = submitted ? saved.value === i : single === i;
               return (
                 <OptionRow
                   key={i}
-                  letter={LETTERS[i]}
+                  letter={LETTERS[position]}
                   text={opt.text}
                   submitted={submitted}
                   state={isAnswer ? "right" : isWrongPick ? "wrong" : "none"}
@@ -409,7 +432,8 @@ function QuestionCard({
 
         {q.type === "multi" && (
           <div className="qz-opts">
-            {q.options.map((opt, i) => {
+            {shown.map((i, position) => {
+              const opt = q.options[i];
               const picked = submitted ? (saved.value as number[]).includes(i) : multi.includes(i);
               const state = !submitted ? "none" : opt.correct ? "right" : picked ? "wrong" : "none";
               const tag = !submitted
@@ -424,7 +448,7 @@ function QuestionCard({
               return (
                 <OptionRow
                   key={i}
-                  letter={LETTERS[i]}
+                  letter={LETTERS[position]}
                   text={opt.text}
                   submitted={submitted}
                   multi
