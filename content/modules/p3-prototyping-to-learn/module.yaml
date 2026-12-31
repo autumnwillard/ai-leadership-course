@@ -4,14 +4,14 @@ title: "Prototyping to learn"
 block: product
 hours: 1.35
 summary: "Use a quick prototype to answer one question. Then throw it away, find out what it would take to turn it into something customers can use, and decide whether the design is good enough."
-artifact: "a one-page policy that says what a prototype needs before customers can use it"
+artifact: "five decisions about one of your own prototypes, such as who can open it and when it gets deleted"
 objectives:
   - id: p3.choose
     text: "Work out what somebody wants to learn from a prototype, and pick the quickest way to find out."
   - id: p3.build
     text: "Build a rough prototype with an agent, test it on somebody, and say what the test did and didn't show."
   - id: p3.graduate
-    text: "Put things right when a customer takes a prototype for a real product, and set rules for turning one into a product."
+    text: "Put things right when a customer takes a prototype for a real product, and decide what has to happen before customers can use one."
   - id: p3.judge
     text: "Decide if a working screen is good enough for customers, and say what has to change first."
 lessons:
@@ -55,12 +55,12 @@ lessons:
       mode: acceptEdits
   - slug: 03-the-prototype-escaped
     title: "When a customer thinks your prototype is real"
-    summary: "Sales showed your test page to a customer and gave them a date. Put it right, then write rules so it's less likely to happen again."
+    summary: "Sales showed your test page to a customer and gave them a date. Put it right, then make five quick decisions that keep it from happening with another one."
     goals:
       - text: "Correct a promise made to a customer without making another one you can't keep."
         practice: "Decide what to do about it"
-      - text: "Write a one-page policy that says what a prototype needs before customers can use it."
-        practice: "Write the rules for your team"
+      - text: "Decide who can see a prototype, when it gets deleted, and who takes it over if customers want it."
+        practice: "Make five decisions about a prototype"
     minutes: 15
     objectives: [p3.graduate]
   - slug: 04-is-it-good-enough
