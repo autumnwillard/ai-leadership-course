@@ -41,6 +41,9 @@ messages:
 # Moving new customers' old appointment books into Larkspur by hand (J2.3)
 old_books: { a_month: 60, spreadsheets: 42, paper_diaries: 18, dollars_each_by_hand: 30 }
 
+# What one engineering team of 14 spends on its own AI tools (J4.1)
+team_ai_bill: { october: 4000, november: 8000, finished_october: 44, finished_november: 74 }
+
 outlook_bug:
   lost: 1 in 50 # bookings that never reach Outlook (U0.4)
 

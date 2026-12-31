@@ -1,0 +1,63 @@
+/* "Where did $8,000 go?" (J4.1): one square for every $100, regrouped, then changed. HUD tokens only. */
+.bill { display: grid; gap: 1rem; --t: var(--cyan); }
+.bill [data-tone="teal"] { --t: var(--teal); }
+.bill [data-tone="azure"] { --t: var(--azure); }
+.bill [data-tone="amber"] { --t: var(--amber); }
+.bill [data-tone="violet"] { --t: var(--violet); }
+.bill [data-tone="red"] { --t: var(--red); }
+.bill h4 { font-size: 1.125rem; scroll-margin: 8rem 0; }
+.bill h4:focus { outline: none; }
+.bill-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+.bill-h small { font-weight: 400; font-size: 0.9375rem; color: var(--dim); }
+.bill .seg { flex-wrap: wrap; }
+.bill > .btn { justify-self: start; min-height: 2.75rem; }
+
+.bill-rows { display: grid; gap: 0.875rem; padding: 0.875rem; border: 1px solid var(--line); background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 100%, var(--void); }
+.bill-rows li { animation: bill-in var(--dur-slow) var(--ease-hud) backwards; }
+@keyframes bill-in { from { opacity: 0; transform: translateX(-6px); } }
+:root[data-motion="off"] .bill-rows li { animation: none; }
+.bill-rows p { display: flex; justify-content: space-between; gap: 1rem; }
+.bill-rows p span { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.bill-rows small { display: block; margin-top: 0.25rem; font-size: 0.9375rem; line-height: 1.4; color: var(--dim); }
+.bill-sq { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 0.25rem; }
+.bill-sq i { display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border: 1px solid var(--t); background: color-mix(in srgb, var(--t) 22%, var(--void)); font-style: normal; font-size: 0.75rem; font-weight: 700; line-height: 1; color: var(--t); }
+.bill-says { min-height: 3rem; padding-left: 0.75rem; border-left: 3px solid var(--cyan); }
+.bill-key { font-size: 0.9375rem; color: var(--dim); }
+
+.bill-parts { display: grid; gap: 0.5rem; }
+.bill-part { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; width: 100%; min-height: 3.5rem; padding: 0.5rem 0.75rem; border: 1px dashed var(--line); text-align: left; font-size: 0.9375rem; line-height: 1.4; color: var(--ink); }
+button.bill-part { border: 1px solid var(--edge); background: var(--plate); cursor: pointer; }
+button.bill-part:hover { background: var(--hover); }
+.bill-part > i { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--t); font-style: normal; font-weight: 700; color: var(--t); }
+.bill-part b { display: block; font-size: 1rem; }
+.bill-part em { font-style: normal; color: var(--cyan); }
+.bill-part > span:last-child { font-family: var(--font-mono); }
+.bill-parts [data-picked] > .bill-part { border-color: var(--cyan); box-shadow: inset 3px 0 0 var(--cyan); }
+.bill-acts { display: grid; gap: 0.375rem; margin: 0.375rem 0 0.5rem 1rem; padding-left: 0.75rem; border-left: 2px solid var(--cyan); }
+.bill-acts button { min-height: 2.75rem; padding: 0.5rem 0.75rem; border: 1px solid var(--edge); text-align: left; line-height: 1.4; color: var(--ink); cursor: pointer; }
+.bill-acts button:hover { background: var(--sel-fill); }
+.bill-acts button[aria-pressed="true"] { border-color: var(--cyan); background: var(--cyan); color: var(--on-cyan); font-weight: 700; }
+.bill-acts button:disabled { border-style: dashed; background: none; color: var(--dim); cursor: default; }
+.bill-acts p { font-size: 0.9375rem; color: var(--amber); }
+.bill .toy-row { margin-top: 0; }
+
+.bill-end { --t: var(--amber); display: flex; gap: 0.875rem; padding: 0.875rem; border: 1px solid var(--t); }
+.bill-end[data-good] { --t: var(--teal); }
+.bill-end h4 { color: var(--t); }
+.bill-end p { margin-top: 0.375rem; }
+.bill svg.hz-i { width: 2rem; height: 2rem; stroke-width: 2.25; }
+.bill-months { display: grid; gap: 0.625rem; }
+.bill-months li { padding: 0.625rem 0.75rem; border: 1px solid var(--line); background: var(--void); }
+.bill-months li:last-child { border-color: var(--cyan); }
+.bill-months h5 { font-weight: 700; }
+.bill-months dl { display: grid; gap: 0.5rem; margin-top: 0.375rem; }
+.bill-months dl > div { display: grid; align-content: space-between; }
+.bill-months dt { font-size: 0.875rem; line-height: 1.3; color: var(--dim); }
+.bill-months dd { font-family: var(--font-mono); font-size: 1.25rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.bill-months dd i { display: block; height: 0.375rem; background: var(--t); }
+.bill-costs { display: grid; gap: 0.125rem; }
+.bill-costs dt { font-weight: 700; }
+.bill-costs dd { margin-bottom: 0.625rem; }
+
+@media (max-width: 39.99rem) { .bill .seg { display: grid; width: 100%; } .bill .seg label + label { border-top: 1px solid var(--edge); } .bill .seg span { width: 100%; } .bill-end { display: block; } }
+@media (min-width: 40rem) { .bill-months { grid-template-columns: repeat(3, minmax(0, 1fr)); } .bill-months li { display: grid; grid-template-rows: auto 1fr; } .bill-months dl { grid-template-rows: auto auto 1fr; } }

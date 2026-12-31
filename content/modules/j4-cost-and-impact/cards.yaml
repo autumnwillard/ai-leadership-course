@@ -1,0 +1,21 @@
+# J4 review cards. Format: see lib/content.ts (CardsMeta); authoring notes in README.md.
+cards:
+  # 01 · Explain why your AI bill went up
+  - id: j4.c.cut-by-a-third
+    lesson: 01-why-the-bill-rose-when-prices-fell
+    objective: j4.budget
+    prompt: "You manage a team at a company that designs kitchens. Your AI bill rose from $2,000 to $3,000 last month. You've found that $700 of it paid for a weekly summary that nobody has read since spring. The rest went on designs that customers have accepted, 60 last month and 45 the month before. Your finance partner asks everyone to use AI a third less. What do you say?"
+    answer: "You're right that it went up, and I've found $700 we don't need: a weekly summary that nobody reads. I'm switching it off this week, so the bill should come down to about $2,300. The rest paid for 60 finished designs, up from 45 the month before. If everybody uses it a third less, we'd lose some of those, and the summary would still be running. Let's look at the bill and the number of finished designs together at the end of next month."
+    rubric:
+      - "Admits the waste, says how much it was, and stops it."
+      - "Shows what the rest of the money bought, next to the month before."
+      - "Explains why a cut for everybody would hit good work, and offers a day to check again."
+  - id: j4.c.cheaper-than-ever
+    lesson: 01-why-the-bill-rose-when-prices-fell
+    objective: j4.cost
+    prompt: "At lunch, a director at your company says: \"AI gets cheaper every month. So how can your team's bill be going up? Somebody must be doing something wrong.\" You manage the team, and it's a fair question. How do you explain it, without any technical words?"
+    answer: "The price of doing the same thing has come down a lot, but we aren't doing the same thing. More of us use it now, we give it bigger jobs, and some jobs take more than one try. So the bill can go up while the price goes down, a bit like driving much farther when gas gets cheaper. Some of it may well be waste, so I look at what we finished for the money, including the time people spent checking it, and compare that with last month."
+    rubric:
+      - "Separates the price of one thing from how much you use."
+      - "Names at least two reasons for using more, such as more people, bigger jobs or repeated tries."
+      - "Says how you'd find out if it was worth it: finished work, with people's time, next to an earlier month."

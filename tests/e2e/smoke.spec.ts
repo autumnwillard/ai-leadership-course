@@ -27,6 +27,8 @@ const PAGES = [
   "/m/u2-your-work-with-agents",
   "/m/j2-tools-vendors-and-hype",
   "/m/j2-tools-vendors-and-hype/quiz",
+  "/m/j4-cost-and-impact",
+  "/m/j4-cost-and-impact/quiz",
   "/m/j5-risk-and-governance", // nothing written yet
   "/m/j2-tools-vendors-and-hype/01-reading-claims",
   "/glossary",

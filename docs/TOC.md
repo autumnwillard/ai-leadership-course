@@ -89,7 +89,7 @@
 5. **Build, compose or buy.** → decide using a vendor quote, an internal estimate and data constraints.
 
 ### J4. Cost and impact (1.0 h)
-1. **Why the bill rose when prices fell.** Cost per task, not per token → bill explainer.
+1. **Explain why your AI bill went up.** Cost per finished piece of work, with people's time → take a doubled bill apart, choose what to change, and answer Finance.
 2. **Metrics that resist gaming.** Outcomes vs. outputs, and the "N PRs a month" trap → Goodhart game.
 3. 🧪 [T] **The misleading dashboard.** An agent analyzes the usage export, you catch the denominator trick, then write a 3-sentence exec summary with a baseline.
 4. **Budgets, caps and tier defaults.** → cost calculator.

@@ -446,33 +446,33 @@
   tags: [j4, e3]
 
 - id: orosz-ai-spend-per-dev
-  claim: 'The Pragmatic Engineer found AI spend per developer ranging from about $150 to $3,000 a month across companies, with spend peaking in June–July 2026 at nearly all of them.'
+  claim: 'The Pragmatic Engineer found AI spending across 27 companies ranging from a limit of $150 a month for each developer to $3,000 a month, with spending highest in June and July 2026 at nearly all of them.'
   source: https://newsletter.pragmaticengineer.com/p/whats-the-roi-of-software-engineers
   sourceTitle: 'Gergely Orosz, "What''s the ROI of software engineers'' spending on AI?"'
   date: "2026-10-20"
-  checked: "2026-11-05"
+  checked: "2026-12-30"
   confidence: press
-  notes: 'Caps are common and "easily avoided"; one 5,000-person company saw flat PR frequency but 3x PR size. The incident.io $4,500 → $1,600 figure is not in the free portion and is unverified.'
+  notes: 'The $150 is a cap at a 1,500-engineer public company; the $3,000 is what a two-person startup spends. Company size and spend were unrelated. Costs have "roughly halved" since the peak for those on API plans. Caps are common and "easily avoided"; one 5,000-person company saw flat PR frequency but 3x PR size. The incident.io $4,500 → $1,600 figure is not in the free portion and is unverified.'
   tags: [j4]
 
 - id: claude-code-typical-cost
   claim: 'Anthropic says Claude Code costs enterprises about $13 per developer per active day, or $150–250 per developer per month, with 90% of users under $30 per active day.'
   source: https://code.claude.com/docs/en/costs
   sourceTitle: 'Claude Code docs, "Manage costs effectively"'
-  date: "2026-11-05"
-  checked: "2026-11-05"
+  date: "2026-12-30"
+  checked: "2026-12-30"
   confidence: primary
   notes: 'Docs page is undated; `date` is the access date.'
   tags: [j4, e1]
 
 - id: epoch-cost-decline
   claim: 'Epoch AI estimates that the cost of reaching a fixed benchmark score has fallen about 47% per quarter since 2023, roughly 13-fold a year.'
-  source: https://www.stateof.ai/2026-explore/business
-  sourceTitle: 'State of AI Report 2026, Business section'
-  date: "2026-10-08"
-  checked: "2026-11-05"
-  confidence: press
-  notes: 'Epoch''s own analysis (Sep 22, 2026) was not opened. This is cost at fixed capability, not total spend.'
+  source: https://epoch.ai/publications/the-plunging-price-of-thought
+  sourceTitle: 'Epoch AI, "The plunging price of thought"'
+  date: "2026-09-22"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Five benchmarks in math, science and games of skill. This is cost at fixed capability, not total spend. The authors say the figures "should not be read as exact".'
   tags: [j4]
 
 - id: forrester-adoption-gap

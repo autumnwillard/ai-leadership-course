@@ -3,7 +3,7 @@ code: J4
 title: "Cost and impact"
 block: judge
 hours: 1.0
-summary: ""
+summary: "Explain what AI costs your team and what you get for it. The lesson that's ready takes a doubled bill apart, so you can tell Finance what to cut and what to leave alone."
 objectives:
   - id: j4.cost
     text: "Explain an AI bill by cost per finished task, not price per token."
@@ -15,9 +15,24 @@ objectives:
     text: "Answer an executive with a number, its baseline and its limits."
 lessons:
   - slug: 01-why-the-bill-rose-when-prices-fell
-    title: "Why the bill rose when prices fell"
-    summary: "Cost per task, not per token → bill explainer."
-    minutes: 10
+    title: "Explain why your AI bill went up"
+    summary: "Your team's AI bill has doubled, and Finance wants to limit everyone. Find out what the money bought, choose what to change, and explain it in three sentences."
+    minutes: 14
+    objectives: [j4.cost, j4.budget]
+    goals:
+      - text: "Take an AI bill apart to find the money that didn't lead to finished work."
+        practice: "Take the bill apart, then choose what to change"
+      - text: "Choose what to change and what to leave alone, so that waste goes down and good work carries on."
+        practice: "Take the bill apart, then choose what to change"
+      - text: "Tell Finance in three sentences why the bill went up and what happens next."
+        practice: "Answer Dev in three sentences"
+    sources:
+      - fact: epoch-cost-decline
+        for: "How fast the price of the same AI performance has fallen"
+      - fact: claude-code-typical-cost
+        for: "What companies pay for Claude Code, according to the company that sells it"
+      - fact: orosz-ai-spend-per-dev
+        for: "What 27 companies told a newsletter they spend on AI for each developer"
   - slug: 02-metrics-that-resist-gaming
     title: "Metrics that resist gaming"
     summary: "Outcomes vs. outputs, and the \"N PRs a month\" trap → Goodhart game."
