@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getModule, getQuiz, getQuizModuleIds } from "@/lib/content";
-import { getMasteryMap, getQuizRuns } from "@/lib/progress";
+import { getMasteryMap, getQuizState } from "@/lib/progress";
 import { QuizRunner, type ObjectiveMastery } from "@/components/quiz/quiz-runner";
 import { HudFrame } from "@/components/ui/panel";
 import "@/components/quiz/quiz.css";
@@ -42,7 +42,7 @@ async function QuizContent({ params }: { params: Params }) {
         </h1>
       </HudFrame>
       <Suspense fallback={<div aria-hidden className="qz-skeleton" />}>
-        <QuizWithProgress moduleId={m.id} objectives={m.objectives} quiz={quiz} />
+        <QuizWithProgress moduleId={m.id} objectives={m.objectives} />
       </Suspense>
     </div>
   );
@@ -51,23 +51,25 @@ async function QuizContent({ params }: { params: Params }) {
 async function QuizWithProgress({
   moduleId,
   objectives,
-  quiz,
 }: {
   moduleId: string;
   objectives: { id: string; text: string }[];
-  quiz: NonNullable<Awaited<ReturnType<typeof getQuiz>>>;
 }) {
-  const [masteryMap, runs] = await Promise.all([getMasteryMap(), getQuizRuns(quiz.questions.map((q) => q.id))]);
+  const [masteryMap, state] = await Promise.all([getMasteryMap(), getQuizState(moduleId)]);
+  const { quiz, questions, leftOut, last } = state!;
+  // The authored intro describes the whole quiz, so it only fits when nothing is left out.
+  const intro = leftOut
+    ? `These situations are about the core lessons, and any “Go deeper” lessons you've finished. For each one, pick what you'd do and say how sure you are. You need ${Math.round(quiz.pass * 100)}% to pass, and you can retake it any time.`
+    : quiz.intro;
   const mastery: ObjectiveMastery = Object.fromEntries(
     objectives.map((o) => [o.id, { level: masteryMap[o.id].level, checkDue: masteryMap[o.id].checkDue }]),
   );
-  const last = runs.find((r) => r.answered === quiz.questions.length);
   return (
     <QuizRunner
       moduleId={moduleId}
-      intro={quiz.intro}
+      intro={intro}
       pass={quiz.pass}
-      questions={quiz.questions}
+      questions={questions}
       objectives={objectives}
       mastery={mastery}
       lastRun={last && { correct: last.correct, total: last.answered }}

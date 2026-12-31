@@ -46,7 +46,7 @@ for (const slug of LESSONS) {
     const path = `/m/u2-your-work-with-agents/${slug}`;
     const res = await page.goto(path);
     expect(res?.status()).toBe(200);
-    await expect(page.getByText("Not written yet")).toHaveCount(0);
+    await expect(page.getByText("Coming later")).toHaveCount(0);
 
     // Every step is on the page from the start.
     const status = page.getByText(/^Step \d+ of \d+$/);

@@ -1,7 +1,7 @@
 # U0 placement diagnostic. Same format as a module quiz (lib/content.ts, QuizMeta), except each
 # question lists the modules it `informs` instead of an `objective`. Answers are recorded as
-# source "diagnostic" and never count toward mastery. lib/diagnostic.ts turns them into
-# recommendations: every module needs at least two questions informing it before it can be a skip.
+# source "diagnostic" and never count toward mastery. lib/diagnostic.ts turns them into three
+# suggestions at most: a module needs at least two questions here before its quiz can be suggested first.
 title: "Diagnostic"
 intro: "Read each situation, choose what you'd really do, and say how sure you are. After each answer you'll see which choice we'd make and why. Your suggestions come at the end."
 questions:

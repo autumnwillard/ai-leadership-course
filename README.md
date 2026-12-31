@@ -2,7 +2,7 @@
 
 Interactive, local-first course on using, judging and leading with AI, for product and engineering managers. See [SPEC.md](SPEC.md), the approved outline in [docs/TOC.md](docs/TOC.md), and the visual design in [docs/DESIGN.md](docs/DESIGN.md).
 
-> **Work in progress.** 53 of the 96 planned lessons are written: Start here, Agent craft, Your work with agents, Scaling yourself (U0–U3), Concepts that drive decisions (J1), the full Product track (P1–P5), one more lesson in Judge (J3.4) and one in Lead (L1.2). The rest are outlined in [docs/TOC.md](docs/TOC.md) and show "Not written yet" in the app.
+> **Work in progress.** 53 of the 96 planned lessons are written: Start here, Agent craft, Your work with agents, Scaling yourself (U0–U3), Concepts that drive decisions (J1), the full Product track (P1–P5), one more lesson in Judge (J3.4) and one in Lead (L1.2). The rest are outlined in [docs/TOC.md](docs/TOC.md) and show as "Coming later" in the app, which never counts them in your progress.
 
 ## Run it
 
@@ -32,7 +32,9 @@ The app never calls an AI model. Agent labs give instructions to run in your own
 - `docs/LESSON-GUIDE.md`: how lessons should feel. Read it before writing one. Toys live in `components/toys/`.
 - `content/data/models.yaml`: model tiers. Lessons name tiers, never specific models.
 
-Lessons without an `.mdx` file show as "Not written yet."
+Lessons without an `.mdx` file show as "Coming later". Totals and progress count written lessons only.
+
+**The core path.** A lesson with `deeper: true` in `module.yaml` is optional. The app labels it "Go deeper", leaves it out of progress and of "Next lesson", and asks its quiz questions only after the learner finishes it. If several lessons teach a question's objective, name the right one with `lesson: <slug>` in `quiz.yaml`. The rules are in `lib/path.ts`.
 
 ## Checks
 

@@ -3,6 +3,7 @@ import { createClient } from "@libsql/client";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { parse } from "yaml";
+import { CORE } from "./course";
 
 // Runs after smoke.spec.ts and u1-lessons.spec.ts (files run in name order, one
 // worker, shared test DB), so it copes with lesson 1 being complete already, or not.
@@ -12,6 +13,8 @@ import { parse } from "yaml";
 test.beforeAll(async () => {
   const db = createClient({ url: "file:data/test.db", timeout: 5000 });
   await db.execute("DELETE FROM attempts");
+  // With no deeper lesson finished, the quiz asks about the core lessons only.
+  await db.execute("DELETE FROM lesson_progress");
   db.close();
 });
 
@@ -28,6 +31,9 @@ type Q =
   | (Options & { type: "multi" })
   | (Shared & { type: "rank"; items: { text: string }[] });
 const quiz = parse(readFileSync("content/modules/u1-agent-craft/quiz.yaml", "utf8")) as { questions: Q[] };
+const inCore = new Set(CORE.flatMap((l) => l.objectives));
+const asked = quiz.questions.filter((q) => inCore.has(q.objective));
+const N = asked.length;
 
 // First compiles under `next dev` can be slow, so page transitions get a longer wait.
 const NAV = { timeout: 60_000 };
@@ -91,11 +97,11 @@ async function takeQuiz(page: Page) {
   const seen: string[] = [];
   await page.goto("/m/u1-agent-craft/quiz");
   await page.getByRole("button", { name: /(Start|Retake) quiz/ }).click(NAV);
-  await expect(page.getByRole("heading", { name: "Question 1 of 10" })).toBeFocused();
+  await expect(page.getByRole("heading", { name: `Question 1 of ${N}` })).toBeFocused();
   await expectNoAxeViolations(page);
 
-  for (let i = 0; i < quiz.questions.length; i++) {
-    await expect(page.getByRole("heading", { name: `Question ${i + 1} of 10` })).toBeVisible();
+  for (let i = 0; i < N; i++) {
+    await expect(page.getByRole("heading", { name: `Question ${i + 1} of ${N}` })).toBeVisible();
     const q = await currentQuestion(page);
     seen.push(q.id);
     await expect(page.getByText("u1.", { exact: false })).toHaveCount(0); // no objective codes
@@ -111,11 +117,11 @@ async function takeQuiz(page: Page) {
       await expectNoAxeViolations(page);
       if (SHOTS) await page.screenshot({ path: `${SHOTS}/quiz-${q.type}-${i + 1}.png`, fullPage: true });
     }
-    await page.getByRole("button", { name: i === 9 ? "See results" : "Next question" }).click();
+    await page.getByRole("button", { name: i === N - 1 ? "See results" : "Next question" }).click();
   }
 
   await expect(page.getByRole("heading", { name: "Results" })).toBeFocused();
-  await expect(page.getByText("90%")).toBeVisible();
+  await expect(page.getByText(`${Math.round(((N - 1) / N) * 100)}%`)).toBeVisible();
   await expect(page.getByText(/Passed\./)).toBeVisible();
   const loopRow = page.getByRole("row", { name: /Look back at what an agent did/ });
   await expect(loopRow).toContainText("0 / 1");
@@ -175,21 +181,21 @@ test("the module quiz runs end to end, and mastery shows on the module page and 
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/quiz-intro-dark.png`, fullPage: true });
 
   const seen = await takeQuiz(page);
-  expect(seen).not.toEqual(quiz.questions.map((q) => q.id));
-  expect([...seen].sort()).toEqual(quiz.questions.map((q) => q.id).sort());
+  expect(seen).not.toEqual(asked.map((q) => q.id));
+  expect([...seen].sort()).toEqual(asked.map((q) => q.id).sort());
   await expect(page.getByRole("row", { name: /Tell an agent what you want/ })).toContainText("Not started → Proficient");
 
   await page.getByRole("link", { name: "Back to module" }).click();
   await expect(page).toHaveURL(/\/m\/u1-agent-craft$/, NAV);
   await expect(page.getByRole("listitem").filter({ hasText: "u1.brief" })).toContainText("Proficient", NAV);
-  await expect(page.getByRole("listitem").filter({ hasText: "u1.plan" })).toContainText("Familiar");
-  await expect(page.getByRole("link", { name: /Module quiz/ })).toContainText("Last · 9/10");
+  await expect(page.getByRole("listitem").filter({ hasText: "u1.plan" })).toContainText("Not started");
+  await expect(page.getByRole("link", { name: /Module quiz/ })).toContainText(`Last · ${N - 1}/${N}`);
   await expectNoAxeViolations(page);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/module-mastery-dark.png`, fullPage: true });
 
   await page.goto("/");
   await page.getByRole("navigation", { name: "Main menu" }).getByRole("link", { name: /^Progress/ }).focus();
-  await expect(page.getByRole("region", { name: "Progress" })).toContainText(/4 of \d+ objectives\s+Proficient\+/, NAV);
+  await expect(page.getByRole("region", { name: "Progress" })).toContainText(/3 of \d+ objectives\s+Proficient\+/, NAV);
   // The deck shows the focus module's gauges (the module of the lesson opened last).
   await expect(page.locator("#deck").getByRole("heading", { name: /mastery/ })).toBeVisible();
   await expectNoAxeViolations(page);

@@ -1,44 +1,48 @@
 import { describe, expect, it } from "vitest";
-import { recommendModules, startHere, type DiagnosticAnswer } from "./diagnostic";
+import { suggestionHref, suggestionReason, suggestModules, type DiagnosticAnswer, type DiagnosticModule } from "./diagnostic";
 
 const questions = [
   { id: "q1", informs: ["a", "b"] },
   { id: "q2", informs: ["a", "c"] },
   { id: "q3", informs: ["b", "c"] },
   { id: "q4", informs: ["d"] },
+  { id: "q5", informs: ["e", "f"] },
 ];
-const order = ["a", "b", "c", "d", "e"];
+const mod = (id: string, over: Partial<DiagnosticModule> = {}): DiagnosticModule => ({ id, written: true, quiz: true, ...over });
+const modules = ["a", "b", "c", "d", "e", "f"].map((id) => mod(id));
 const right = (confidence: DiagnosticAnswer["confidence"] = "sure"): DiagnosticAnswer => ({ correct: true, confidence });
 const wrong = (confidence: DiagnosticAnswer["confidence"] = "unsure"): DiagnosticAnswer => ({ correct: false, confidence });
 
-const rec = (answers: Record<string, DiagnosticAnswer>) =>
-  Object.fromEntries(recommendModules(questions, answers, order).map((r) => [r.moduleId, r.recommendation]));
+const rec = (answers: Record<string, DiagnosticAnswer>, ms = modules) => suggestModules(questions, answers, ms).map((s) => `${s.moduleId}:${s.action}`);
 
-describe("recommendModules", () => {
-  it("suggests a skip only with two or more right answers and no guesses", () => {
-    expect(rec({ q1: right(), q2: right("unsure"), q3: right(), q4: right() })).toEqual({
-      a: "skip",
-      b: "skip",
-      c: "skip",
-      d: "planned", // one question is not enough evidence to skip
-    });
-    expect(rec({ q1: right("guess"), q2: right(), q3: right() }).a).toBe("planned");
+describe("suggestModules", () => {
+  it("suggests the quiz first after two right answers without a guess, and never on one", () => {
+    expect(rec({ q1: right(), q2: right("unsure"), q3: right(), q4: right() })).toEqual(["a:quiz", "b:quiz", "c:quiz"]);
+    expect(rec({ q1: right("guess"), q2: right(), q3: right() })).toEqual(["c:quiz"]);
   });
 
-  it("prioritizes a confident miss, or half or more wrong", () => {
-    expect(rec({ q1: wrong("sure"), q2: right(), q3: right() })).toMatchObject({ a: "prioritize", b: "prioritize", c: "skip" });
-    expect(rec({ q1: wrong(), q2: right(), q3: right() })).toMatchObject({ a: "prioritize", b: "prioritize" });
+  it("suggests a module after a confident miss, or half or more wrong", () => {
+    expect(rec({ q1: wrong("sure"), q2: right(), q3: right() })).toEqual(["a:start", "b:start", "c:quiz"]);
+    expect(rec({ q1: wrong(), q2: right(), q3: right() })).toEqual(["a:start", "b:start", "c:quiz"]);
   });
 
-  it("returns course order and leaves out modules nothing informed", () => {
-    const readings = recommendModules(questions, { q3: wrong(), q1: right() }, order);
-    expect(readings.map((r) => r.moduleId)).toEqual(["a", "b", "c"]);
-    expect(readings.find((r) => r.moduleId === "b")).toMatchObject({ correct: 1, total: 2 });
+  it("keeps to three when everything is wrong, in course order, confident misses first to be kept", () => {
+    const all = Object.fromEntries(questions.map((q) => [q.id, wrong()]));
+    expect(rec(all)).toEqual(["a:start", "b:start", "c:start"]);
+    expect(rec({ ...all, q5: wrong("sure") })).toEqual(["a:start", "e:start", "f:start"]);
   });
 
-  it("picks the first module to prioritize as the place to start, else the first planned", () => {
-    expect(startHere(recommendModules(questions, { q1: right(), q2: right(), q3: wrong("sure") }, order))).toBe("b");
-    expect(startHere(recommendModules(questions, { q1: right(), q2: right(), q3: right(), q4: right() }, order))).toBe("d");
-    expect(startHere([])).toBeUndefined();
+  it("leaves out modules with no written lessons, and never sends anyone to a quiz that isn't there", () => {
+    expect(rec({ q1: wrong(), q2: wrong() }, [mod("a", { written: false }), mod("b"), mod("c")])).toEqual(["b:start", "c:start"]);
+    expect(rec({ q1: right(), q2: right() }, [mod("a", { quiz: false })])).toEqual([]);
+  });
+
+  it("gives a reason and a link", () => {
+    const [a, , c] = suggestModules(questions, { q1: wrong("sure"), q2: right(), q3: right() }, modules);
+    expect(suggestionReason(a)).toMatch(/sure about an answer/);
+    expect(suggestionHref(a)).toBe("/m/a");
+    expect(suggestionReason(c)).toMatch(/^You got both questions/);
+    expect(suggestionHref(c)).toBe("/m/c/quiz");
+    expect(suggestionReason(suggestModules(questions, { q4: wrong() }, modules)[0])).toBe("You missed the question about this.");
   });
 });

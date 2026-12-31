@@ -29,6 +29,7 @@ lessons:
       - fact: hallucination-despite-source
         for: "AI can get a document wrong even when it has it"
   - slug: 01-what-changed-in-the-last-6-months
+    deeper: true
     title: "Does your AI plan still hold?"
     summary: "Take a plan written in April 2026, see what has changed in AI since, and work out what to rewrite."
     minutes: 10
@@ -68,11 +69,12 @@ lessons:
         for: "When AI-made content has to be marked in the EU"
     objectives: [u0.landscape, u0.sowhat]
   - slug: 02-diagnostic
+    deeper: true
     title: "Find out where to start"
-    summary: "Answer twelve short work situations and get a list of modules to begin with and ones you might skip."
+    summary: "Answer twelve short work situations and get up to three modules to begin with."
     minutes: 10
     goals:
-      - text: "Choose which modules to start with and which to skip, based on your answers to twelve work situations."
+      - text: "Choose which modules to start with, based on your answers to twelve work situations."
         practice: "What your answers are used for"
   - slug: 03-meet-larkspur
     title: "Meet Larkspur, the company in the examples"

@@ -175,6 +175,13 @@ main:has(> .lsn) { max-width: var(--container-stage); padding-top: 1rem; }
 .lsn-links a:hover { border-color: var(--cyan); background: var(--sel-fill); }
 .lsn-links .nx { grid-column: 2; text-align: right; }
 .lsn-links .lsn-quiz { grid-column: 1 / -1; }
+.lsn-deeper { margin-top: 0.75rem; border: 1px solid var(--line); color: var(--dim); }
+.lsn-deeper summary { padding: 0.75rem 1rem; cursor: pointer; }
+.lsn-deeper summary:hover { color: var(--cyan); background: var(--sel-fill); }
+.lsn-deeper summary:focus-visible { outline-offset: -2px; }
+.lsn-deeper ul { margin: 0; padding: 0 1rem 0.75rem; list-style: none; }
+.lsn-deeper a { display: block; padding: 0.375rem 0; color: var(--fg); text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 0.2em; }
+.lsn-deeper a:hover { color: var(--cyan); text-decoration-color: var(--cyan); }
 .lsn-links .k { display: flex; align-items: center; gap: 0.375rem; margin-bottom: 0.125rem; font-size: 0.875rem; color: var(--cyan); }
 .lsn-links .nx .k { justify-content: flex-end; }
 

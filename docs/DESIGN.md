@@ -197,18 +197,21 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
 - **One row from 760px up.** The crumbs give way first: the current page ellipsizes, and under 1088px its ancestors too (full text in `title`). Under 1088px the toggles also drop their switch glyph and show "on" as a solid cyan fill, and under 1024px the rail hides.
 - **Small screens:** under 760px the crumbs and Back take a second row (hidden on home) and the Esc hint hides. Under 560px the toggles are icon-only (the word stays as the accessible name) and the due chip shows its icon and count ("Review: 3 due" stays the name).
 - **Settings** (`/settings`) hosts the same Sound and Motion as labelled `role="switch"` rows; both share `useHudPrefs()` in `hud-toggles.tsx`, so they stay in sync.
+- **"I can't run labs"** (`LabsPref`, in Settings and in U0.1's "What you'll need") is stored in `localStorage["sb-labs"]` and applied as `html[data-labs="off"]` by the same script. The server can't know it, so both versions are in the markup, and `.labs-only` / `.nolabs-only` show one. Use those classes for anything that mentions lab time. `LabGate` replaces each lab with a one-line note and a "Show the lab" button.
 - **Skip link** to `#main` is kept, and so is the Settings link.
 
 ### 5.2 Home (`/`)
 
 `app/page.tsx` plus `components/home/*`. The data comes from `lib/home.ts` (`getHomeModel`), one read per request over the real progress, mastery, review, diagnostic and glossary data.
 
+**Intro** (`.home-intro`, above the stage): one line on who the course is for and what they'll be able to do, and one on the core path's size and hours and how many lessons are still planned. The numbers are computed.
+
 **Stage** (`.home-stage`, 1280px max, a `--line-2` frame) has three columns: the game menu, the holo brain, and the readout. The brain's canvas runs 4rem under the menu's right edge. From 860 to 1200px the readout moves under the brain so the brain keeps its width. Under 860px it stacks: menu, brain (a square band, at most 26rem tall), legend, readout, deck.
 
 **Game menu** (`GameMenu`, a client island):
 
 - Real links, in this order: **Continue** (or **Start** for a new learner) to the next lesson, **Missions** `/map`, **Labs** `/labs`, **Review** `/review`, **Codex** `/glossary`, **Progress** `#deck` (it scrolls to and focuses the deck until `/progress` exists).
-- Each item has a label (Jura, `text-menu`, uppercase) and one status line of real data ("U2.3 Writing · in progress", "9/84 lessons", "3 due" chip).
+- Each item has a label (Jura, `text-menu`, uppercase) and one status line of real data ("U2.2 Find out what's behind a number · step 2 of 6", "9/34 core lessons · 2 deeper", "3 due" chip). Missions is the only place on home that gives the lesson count.
 - **Selection:** hover and focus both select. The bracket (`.gm-sel`) is measured from the item's box and slides with `transform` over 340ms `--ease-hud`. It doesn't animate its first placement. The selected label turns cyan, 600 weight, 0.09em, with `glow-text`.
 - **Keys:** ArrowUp and ArrowDown move focus and wrap; Home and End jump. Enter and click **charge** the item, then navigate. Modified clicks (new tab) are left to the browser.
 - **Focus indicator:** the standard 2px cyan ring, inset (`outline-offset: -2px`, because the item clips its charge layer), plus an underlined label. Hover can move the bracket elsewhere, so the ring is what marks keyboard focus.
@@ -217,15 +220,17 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
 **Readout** (`.gm-read`, a `hud-panel`): server-rendered content per command (`components/home/readouts.tsx`), headed by an `h2#gm-read-h`.
 
 - Continue: the lesson code and title, summary, step pips with "Step N of M" and "~X min left" for a started lesson (the step count is the lesson's top-level `<Step>` blocks; time left is pro rata), else the module and minutes; "Agent lab · [T] Terminal"; and a solid Resume/Start/Begin `ChargeLink`. The menu's status line says "step N of M" too.
-- Missions: lessons done per block. Labs: the next lab. Review: due cards with their prompts, or the next due time. Codex: the term count. Progress: objectives Proficient+, the quiz, rhythm and the diagnostic result.
+- Missions: core lessons done per block. Labs: the next lab. Review: due cards with their prompts, or the next due time. Codex: the term count. Progress: objectives Proficient+, the quiz, rhythm and the diagnostic result.
 
-**States:**
+**States** (what comes next is decided in `lib/path.ts`, see §5.6):
 
 - **New learner** (nothing opened): "Start", "First mission" U0.1 with Begin, a link to take the diagnostic, empty rings, and "No sessions yet this week".
-- **Module complete** (the last lesson opened finished its module): "U1 complete · quiz next" (or "next U2.1"), with the quiz or next lesson as the primary action.
-- **Course complete:** Continue goes to review.
+- **Away** (nothing opened, finished or reviewed for a week or more): "Welcome back", the step they were on by name, or the lesson they finished and the next one, then up to three due cards and a link to Review.
+- **Module complete** (the last lesson opened finished the core lessons of its module): "U1 complete · quiz next" (or "next U2.1"), with the quiz or next lesson as the primary action.
+- **Course complete** (every core lesson is done): Continue goes to review.
+- When the last module opened has unfinished "Go deeper" lessons, the readout links to them in one line, below the main button.
 
-**Instrument deck** (`InstrumentDeck`, `#deck`, `tabIndex=-1`) shares the stage's frame below a `TickRail` whose lit length is the share of lessons done.
+**Instrument deck** (`InstrumentDeck`, `#deck`, `tabIndex=-1`) shares the stage's frame below a `TickRail` whose lit length is the share of core lessons done.
 
 - Left: the **focus module's** mastery. The focus module is the one of the lesson last opened, or the next module with objectives.
   - A `SummaryRing`: one arc per objective filled to level/4, with "N/M Proficient+" in the centre.
@@ -247,7 +252,7 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
   - lab: a diamond (`--azure` outline when ahead), whatever its state;
   - review due: amber arc brackets around the anchor;
   - module arcs join consecutive lessons of a module on the same part, teal when both ends are done.
-- **HUD:** rotating arcs and a tick ring around the brain, and a progress arc with "SYNC n%" and "done/total" at the lower left; the projector disc has rings, ticks, a light cone and rising motes.
+- **HUD:** rotating arcs and a tick ring around the brain, and an arc at the lower left that fills with the share of the core path done (no numbers: the menu has them); the projector disc has rings, ticks, a light cone and rising motes.
 - **Palette:** read from the CSS tokens with `getComputedStyle`: `--void` ground, `--hull` centre wash, `--fg`, `--dim`, `--edge` for lines and neutral points, `--teal` lit, `--cyan` now, `--azure` labs and accent, `--amber` due. Read once, on mount; there is no day palette.
 - **Highlights:** the menu sets `data-hl`; the component maps it to a highlight (a block or a set of lesson keys) and mirrors its name as `data-highlight`. Lit anchors stay bright and their surface points and arcs brighten; the other points, arcs and anchors dim. Each change fades over 300ms (it snaps under reduced motion); the per-point, per-anchor and per-arc dimming is computed once per change (`highlightMask` in `geometry.ts`), and frames only blend two masks.
 
@@ -265,7 +270,7 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
   - **Drag** rotates it (pointer only, with a short fling). A press becomes a drag after 5px (10px for touch), and a drag is never a click.
   - **Hover** (mouse): the node gets a cyan ring, a pointer cursor and a tooltip with its code and title, and the spin pauses so it can be clicked.
   - **Click or tap** a node facing the viewer (reach about 31px across for a mouse, 45px for touch; the nearest wins): it locks on and its **lesson card** opens. The lock is four square `--cyan` brackets that close on the node over 260ms, a `--fg` core, and a leader line to the card. Clicking another node swaps the card.
-  - **The card** (`.holo-card`): place in the course, Previous/Next/Close, code and title, module, state in words, minutes, lab tag, "Review due", the summary, and one primary link: Start lesson, Continue lesson or Open again. A lesson that isn't written says so and links to its module instead.
+  - **The card** (`.holo-card`): place in the course, Previous/Next/Close, code and title, module, state in words, "Go deeper" if it's off the core path, minutes, lab tag, "Review due", the summary, and one primary link: Start lesson, Continue lesson or Open again. A lesson that isn't written says so and links to its module instead.
   - While a card is open **the spin stops**; scanlines, disc, motes and HUD arcs carry on. The card stays beside its node, clear of the menu and legend, as you drag, and closes when the node turns to the far side. If the card would cover the "NOW" callout, the callout hides.
   - **Previous/Next** go through the course in order and wrap. The brain turns the lesson to the front over 620ms while the card stays put, so its buttons don't move under the cursor.
   - **Under 860px** the card docks below the brain, over the projector disc, with the line dropping to it.
@@ -313,11 +318,13 @@ Restyle these routes with the components above and the demo parts in `design/ref
 | Route | Design | Notes |
 |---|---|---|
 | `/` | §5.2 | Done in phase 1 |
-| `/map` (Missions) | One server-rendered list of plain links; no graphic | It replaced a holo-ring whose rings nobody could read. Progress in words over a `TickRail`; a "Pick up here" strip with the view's one primary button (Start / Continue, or Go to Review when every written lesson is done); jump links to each block with done/total; a legend for the status glyphs; then every block > module > lesson in course order. A lesson is one link at least 40px tall: glyph, code, title, lab tag, minutes. The current lesson says "Up next" or "In progress" and has `aria-current="step"`. Unwritten lessons are dimmed to `--dim` and say "Not written yet" (once at module level when none are written); they are never the current lesson. Keep the perf fix (one progress read, one Suspense, light fallback, CSS glyphs; `docs/perf-analysis.md`). Diagnostic chips from `getDiagnosticResult()` |
-| `/m/[module]` | Module header in a `HudFrame`, module rows, objective gauges (`RingGauge`) | |
-| `/m/[module]/[lesson]` | `08-lesson.js`, `04-lesson.css` | A HUD frame in the header band (grid texture, ticks) and an "In this lesson" rail that links to every step. Prose on `--plate`, nothing behind it. **The whole lesson is on the page and nothing is gated:** no placeholder lines, no button to get more. Each step fades in the first time it's scrolled to. The current step follows the scroll, and the furthest one is saved, so a return visit offers "Jump back in". The bar sticks to the bottom: pips and step name, **Mark complete** (always available, then "Completed · Undo") and **Next lesson**. Previous and next, by name, close the page; they skip unwritten lessons, and a module's last lesson also links its quiz. Check card: fieldset, [A]–[D] radio labels, a Guess/Unsure/Sure segmented radio group, and feedback as icon plus word plus explanation |
+| `/map` (Missions) | One server-rendered list of plain links; no graphic | It replaced a holo-ring whose rings nobody could read. Progress in words over a `TickRail`; a "Pick up here" strip with the view's one primary button (Start / Continue, or Go to Review when every core lesson is done); jump links to each block with core lessons done/total; a legend for the status glyphs; then every block > module > lesson in course order. A lesson is one link at least 40px tall: glyph, code, title, "Go deeper" if it's off the core path, lab tag, reading and lab minutes. The current lesson says "Up next" or "In progress" and has `aria-current="step"`. Unwritten lessons are dimmed to `--dim` and say "Coming later" (once at module level when none are written); they are never the current lesson. Keep the perf fix (one progress read, one Suspense, light fallback, CSS glyphs; `docs/perf-analysis.md`). Diagnostic chips from `getDiagnosticResult()` |
+| `/m/[module]` | Module header in a `HudFrame`, module rows, objective gauges (`RingGauge`) | Hours and "N/M core lessons done" count the core path; deeper lessons are counted beside it. Rows and objectives taught only in deeper lessons say "Go deeper" |
+| `/m/[module]/[lesson]` | `08-lesson.js`, `04-lesson.css` | A HUD frame in the header band (grid texture, ticks) and an "In this lesson" rail that links to every step. Prose on `--plate`, nothing behind it. **The whole lesson is on the page and nothing is gated:** no placeholder lines, no button to get more. Each step fades in the first time it's scrolled to. The current step follows the scroll, and the furthest one is saved, so a return visit offers "Jump back in". The bar sticks to the bottom: pips and step name, **Mark complete** (always available, then "Completed · Undo") and **Next lesson**. A lesson off the core path has a "Go deeper" chip in its header. Previous and next, by name, close the page; they follow the core path, from a deeper lesson too. Below them, a closed "Go deeper in U2" list links the module's other deeper lessons. From a module's last core lesson on, the quiz is linked as well. An unwritten lesson's page says so in one sentence and links on. Check card: fieldset, [A]–[D] radio labels, a Guess/Unsure/Sure segmented radio group, and feedback as icon plus word plus explanation |
 | `/review` | `07-review.js` | Source chip, question, Show answer (charge), then Again/Hard/Good/Easy each with its real next interval, then a queue-clear state |
-| `/glossary` (Codex), `/labs`, `/m/[module]/quiz`, `/settings` | Panels, lists and chips from §5.4 | Settings also hosts Sound and Motion |
+| `/glossary` (Codex), `/labs`, `/m/[module]/quiz`, `/settings` | Panels, lists and chips from §5.4 | Settings also hosts Sound, Motion and "I can't run labs". The quiz asks about the core lessons, and about deeper ones once they're finished |
+
+**The core path** (`lib/path.ts`, pure and unit-tested): every written lesson is on it unless module.yaml says `deeper: true`. It decides what comes next, what counts as done, and which quiz questions are asked. Someone who left a deeper lesson unfinished is offered that one first. Nothing is locked or hidden. Always use the words "Go deeper" (`DeeperTag`) for the rest, never color alone.
 
 Keep each screen's existing behaviour, keyboard shortcuts (with the SC 2.1.4 off switch) and test hooks while restyling.
 
@@ -408,5 +415,5 @@ Colour and opacity changes that carry state stay. JS checks `motionOK()` from `l
 | `components/shell/` | `site-header.tsx`, `crumbs.tsx`, `hud-toggles.tsx` |
 | `components/ui/` | `button.tsx`, `panel.tsx`, `instruments.tsx`, `icon.tsx`, `svg-defs.tsx`, `charge-link.tsx` |
 | `components/home/` | `game-menu.tsx`, `readouts.tsx`, `holo-brain/` (§5.3), `instrument-deck.tsx`, `boot-sequence.tsx`, `home.css` |
-| `lib/` | `home.ts` (home data), `rhythm.ts`, `prefs.ts`, `sound.ts`, `charge.ts` |
+| `lib/` | `home.ts` (home data), `path.ts` (the core path), `rhythm.ts`, `prefs.ts`, `sound.ts`, `charge.ts` |
 | `docs/design/reference/` | The round-5 demo sources and SPEC-NOTES (reference only) |

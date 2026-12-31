@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Panel } from "@/components/ui/panel";
-import { DisplayPrefs } from "@/components/shell/display-prefs";
-import "./settings.css";
+import { DisplayPrefs, LabsPref } from "@/components/shell/display-prefs";
 
 export const metadata: Metadata = { title: "Settings" };
 
@@ -12,11 +11,15 @@ export default function SettingsPage() {
       <header className="set-head">
         <p className="set-kicker">Ship systems</p>
         <h1 className="set-title">Settings</h1>
-        <p className="set-lede">How Starboard sounds and moves on this device. The same switches sit in the top bar.</p>
+        <p className="set-lede">How Starboard sounds and moves on this device, and whether it shows labs. Sound and Motion are in the top bar too.</p>
       </header>
 
       <Panel label="Display" meta="Saved in this browser">
         <DisplayPrefs />
+      </Panel>
+
+      <Panel label="Labs" meta="Saved in this browser">
+        <LabsPref />
       </Panel>
 
       <Panel label="Keys">
@@ -39,9 +42,11 @@ export default function SettingsPage() {
         </dl>
       </Panel>
 
-      <Panel label="Progress" meta={<span className="chip chip-signal">Coming soon</span>}>
-        <p className="set-note">Export and import of your progress arrive in build phase 9.</p>
-        <p className="set-note">Until then, your progress stays in the course database on this machine.</p>
+      <Panel label="Progress">
+        <p className="set-note">
+          Your progress is saved on this computer, in the course&rsquo;s own folder. You can&rsquo;t export it or move it to
+          another computer yet.
+        </p>
       </Panel>
     </div>
   );

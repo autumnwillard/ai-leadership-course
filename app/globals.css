@@ -1178,6 +1178,11 @@
 :root[data-motion="off"] .boot { display: none !important; }
 :root.is-hidden :is(.amb, .amb *) { animation-play-state: paused !important; }
 
+/* "I can't run labs" (html[data-labs="off"], lib/prefs.ts): pages carry both versions of a time
+   or a note, and this shows one. Unlayered, so it wins over the parts' own display. */
+html[data-labs="off"] .labs-only,
+html:not([data-labs="off"]) .nolabs-only { display: none; }
+
 /* --------------------------------------------------------------------------
    8. Third-party theming (React Flow, Sonner). Mermaid is themed in JS from
       the computed values of these same variables (see DESIGN.md §6.4).

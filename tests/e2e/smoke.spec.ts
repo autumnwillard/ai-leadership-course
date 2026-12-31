@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { CORE } from "./course";
 
 const SHOTS = process.env.SHOT_DIR;
 const PAGES = [
@@ -24,6 +25,8 @@ const PAGES = [
   "/m/j1-concepts-that-drive-decisions/quiz",
   "/m/e3-review-quality-and-security/quiz",
   "/m/u2-your-work-with-agents",
+  "/m/j2-tools-vendors-and-hype", // nothing written yet
+  "/m/j2-tools-vendors-and-hype/01-reading-claims",
   "/glossary",
   "/review",
   "/settings",
@@ -138,11 +141,11 @@ test("a lesson can be completed end to end, and progress persists", async ({
   const missions = page
     .getByRole("navigation", { name: "Main menu" })
     .getByRole("link", { name: /^Missions/ });
-  await expect(missions).toContainText("1/96");
+  await expect(missions).toContainText(`1/${CORE.length}`);
   await missions.focus();
   await expect(
     page.getByRole("region", { name: "Missions" }).getByRole("listitem").filter({ hasText: "Use" }),
-  ).toContainText("1/31");
+  ).toContainText(`1/${CORE.filter((l) => l.block === "use").length}`);
   await page.goto("/labs");
   await expect(
     page.getByRole("link", { name: /Watch an agent work.*Done/ }),

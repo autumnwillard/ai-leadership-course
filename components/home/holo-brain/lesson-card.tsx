@@ -3,7 +3,9 @@
 import type { Ref } from "react";
 import Link from "next/link";
 import type { BrainLesson } from "@/lib/home";
+import { DeeperTag } from "@/components/course/deeper-tag";
 import { LabTag } from "@/components/course/lab-tag";
+import { LessonTime } from "@/components/course/lesson-time";
 import { buttonClass } from "@/components/ui/button";
 import { ChargeLink } from "@/components/ui/charge-link";
 import { Icon } from "@/components/ui/icon";
@@ -13,7 +15,7 @@ const STATES: Record<BrainLesson["state"] | "unwritten", State> = {
   done: { word: "Done", icon: "glyph-circle-check", action: "Open again" },
   started: { word: "In progress", icon: "glyph-circle-dot", action: "Continue lesson" },
   new: { word: "Not started", icon: "glyph-circle", action: "Start lesson" },
-  unwritten: { word: "Not written yet", icon: "glyph-circle", action: "" },
+  unwritten: { word: "Coming later", icon: "glyph-circle", action: "" },
 };
 
 const cardState = (l: BrainLesson) => (l.written || l.state === "done" ? l.state : "unwritten");
@@ -73,13 +75,16 @@ export function LessonCard({
       <p className="hc-state">
         <span aria-hidden="true" className={`glyph size-4 ${icon}`} />
         {word}
-        <span className="hc-min">
-          <span className="num">{l.minutes}</span> min
-        </span>
+        {l.written && (
+          <span className="hc-min">
+            <LessonTime time={l.time} />
+          </span>
+        )}
       </p>
-      {(l.where || due) && (
+      {((l.written && l.where) || l.deeper || due) && (
         <p className="hc-tags">
-          {l.where && (
+          {l.deeper && <DeeperTag />}
+          {l.written && l.where && (
             <>
               <span className="sr-only">Agent lab: </span>
               <LabTag where={l.where} />
@@ -93,7 +98,7 @@ export function LessonCard({
           )}
         </p>
       )}
-      <p className="hc-sum">{l.summary}</p>
+      {l.written && <p className="hc-sum">{l.summary}</p>}
       {l.written ? (
         <ChargeLink href={l.href} className={buttonClass("primary", "sm", "hc-go")}>
           {action} <Icon name="go" />

@@ -10,7 +10,7 @@ web
 
 ## Users
 
-Product managers, engineering managers and people who want to lead both kinds of team through AI adoption. Each person runs their own local copy. Mixed technical background. They know APIs and MCP and have used AI tools, but learned ad hoc, so expect gaps in: a coherent mental model, judging technical proposals, productivity evidence, the agent security model, cost mechanics and leading adoption. They study in 10–15 minute sessions, about 20 hours in total, on localhost.
+Product managers, engineering managers and people who want to lead both kinds of team through AI adoption. Each person runs their own local copy. Mixed technical background. They know APIs and MCP and have used AI tools, but learned ad hoc, so expect gaps in: a coherent mental model, judging technical proposals, productivity evidence, the agent security model, cost mechanics and leading adoption. They study in 10–15 minute sessions, on localhost. The app adds up how long the course takes from the lessons that are written, so no total is written down here.
 
 ## Product Purpose
 

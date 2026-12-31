@@ -12,11 +12,15 @@ import {
 import {
   getLessonProgressMap,
   getMasteryMap,
-  getQuizRuns,
+  getQuizState,
 } from "@/lib/progress";
 import { objectiveName } from "@/lib/home";
+import { isCore } from "@/lib/path";
+import { lessonTime, sumTime } from "@/lib/time";
 import type { MasteryResult } from "@/lib/mastery";
+import { DeeperTag } from "@/components/course/deeper-tag";
 import { LabTag } from "@/components/course/lab-tag";
+import { LessonTime, TotalTime } from "@/components/course/lesson-time";
 import { LessonStatus, type Status } from "@/components/course/lesson-status";
 import { DiagnosticBadge } from "@/components/course/diagnostic-badge";
 import { HudFrame, Panel, TickRail } from "@/components/ui/panel";
@@ -44,6 +48,10 @@ export default function ModulePage({ params }: PageProps<"/m/[module]">) {
   );
 }
 
+const writtenLessons = (m: ModuleMeta) =>
+  m.lessons.filter((l) => isLessonWritten(m.id, l.slug));
+const coreLessons = (m: ModuleMeta) => writtenLessons(m).filter((l) => !l.deeper);
+
 type Progress = Record<
   string,
   { status: "started" | "completed"; startedAt: Date }
@@ -52,7 +60,7 @@ type Row = { status?: Status; current: boolean };
 
 /**
  * Each lesson's status, plus the current lesson: the one in progress opened last, else the
- * first unfinished one that is written. Nothing is current once those are done. Without progress (the
+ * first unfinished core one. Nothing is current once those are done. Without progress (the
  * streaming fallback) rows carry no status.
  */
 function moduleRows(m: ModuleMeta, progress?: Progress): Row[] {
@@ -71,7 +79,9 @@ function moduleRows(m: ModuleMeta, progress?: Progress): Row[] {
   const current =
     started[0]?.slug ??
     m.lessons.find(
-      (l) => status(l.slug) !== "completed" && isLessonWritten(m.id, l.slug),
+      (l) =>
+        status(l.slug) !== "completed" &&
+        isCore({ written: isLessonWritten(m.id, l.slug), deeper: l.deeper }),
     )?.slug;
   return m.lessons.map((l) => ({
     status: status(l.slug),
@@ -82,8 +92,12 @@ function moduleRows(m: ModuleMeta, progress?: Progress): Row[] {
 /* ---------- header: place in block, hours, labs, diagnostic, progress ---------- */
 
 async function HeaderProgress({ m }: { m: ModuleMeta }) {
+  const core = new Set(coreLessons(m));
+  const total = core.size;
   const rows = moduleRows(m, await getLessonProgressMap());
-  const done = rows.filter((r) => r.status === "completed").length;
+  const done = rows.filter(
+    (r, i) => r.status === "completed" && core.has(m.lessons[i]),
+  ).length;
   const idx = rows.findIndex((r) => r.current);
   const verb =
     rows[idx]?.status === "started"
@@ -94,14 +108,14 @@ async function HeaderProgress({ m }: { m: ModuleMeta }) {
   return (
     <>
       <TickRail
-        lit={m.lessons.length ? done / m.lessons.length : 0}
+        lit={done / total}
         className="mod-rail"
       />
       <p className="mod-progress">
         <span className="num">
-          {done}/{m.lessons.length}
+          {done}/{total}
         </span>{" "}
-        lessons done
+        {total < writtenLessons(m).length ? "core lessons" : "lessons"} done
       </p>
       {idx >= 0 && (
         <ChargeLink
@@ -123,7 +137,11 @@ async function DiagnosticBadgeItem({ moduleId }: { moduleId: string }) {
 async function ModuleHeader({ m }: { m: ModuleMeta }) {
   const course = await getCourse();
   const block = course.blocks.find((b) => b.modules.includes(m.id));
-  const labs = m.lessons.filter((l) => l.lab).length;
+  const written = writtenLessons(m);
+  const core = coreLessons(m);
+  const deeper = written.filter((l) => l.deeper);
+  const planned = m.lessons.length - written.length;
+  const labs = written.filter((l) => l.lab).length;
   return (
     <HudFrame grid className="mod-head">
       <span aria-hidden className="micro mod-micro">
@@ -143,16 +161,34 @@ async function ModuleHeader({ m }: { m: ModuleMeta }) {
         </h1>
         {m.summary && <p className="mod-summary">{m.summary}</p>}
         <ul className="mod-stats">
-          <li>
-            <span className="num">{m.hours.toFixed(1)} h</span>
-          </li>
-          <li>
-            <span className="num">{m.lessons.length}</span> lessons
-          </li>
+          {written.length > 0 && (
+            <>
+              <li>
+                <TotalTime time={sumTime(core.map(lessonTime))} />
+              </li>
+              <li>
+                <span className="num">{core.length}</span>{" "}
+                {deeper.length > 0 && "core "}
+                {core.length === 1 ? "lesson" : "lessons"}
+              </li>
+              {deeper.length > 0 && (
+                <li>
+                  <span className="num">{deeper.length}</span> to go deeper, another{" "}
+                  <TotalTime time={sumTime(deeper.map(lessonTime))} />
+                </li>
+              )}
+            </>
+          )}
           {labs > 0 && (
             <li>
               <span className="num">{labs}</span> agent{" "}
               {labs === 1 ? "lab" : "labs"}
+            </li>
+          )}
+          {planned > 0 && (
+            <li>
+              <span className="num">{planned}</span>{" "}
+              {written.length ? "more coming later" : "lessons coming later"}
             </li>
           )}
           <Suspense fallback={null}>
@@ -160,11 +196,13 @@ async function ModuleHeader({ m }: { m: ModuleMeta }) {
           </Suspense>
         </ul>
       </div>
-      <div className="mod-prog">
-        <Suspense fallback={<TickRail lit={0} className="mod-rail" />}>
-          <HeaderProgress m={m} />
-        </Suspense>
-      </div>
+      {written.length > 0 && (
+        <div className="mod-prog">
+          <Suspense fallback={<TickRail lit={0} className="mod-rail" />}>
+            <HeaderProgress m={m} />
+          </Suspense>
+        </div>
+      )}
     </HudFrame>
   );
 }
@@ -206,17 +244,22 @@ function LessonRows({ m, rows }: { m: ModuleMeta; rows: Row[] }) {
               </span>
               <span className="mod-row-body">
                 <span className="mod-row-t">{l.title}</span>
-                <span className="mod-row-s">{l.summary}</span>
+                {written && <span className="mod-row-s">{l.summary}</span>}
               </span>
               <span className="mod-row-meta">
                 {r.current && r.status && (
                   <span className="chip chip-signal">{NOW_WORD[r.status]}</span>
                 )}
                 {!written && (
-                  <span className="chip mod-unwritten">Not written yet</span>
+                  <span className="chip mod-unwritten">Coming later</span>
                 )}
-                {l.lab && <LabTag where={l.lab.where} />}
-                <span className="num mod-min">{l.minutes} min</span>
+                {l.deeper && <DeeperTag />}
+                {written && l.lab && <LabTag where={l.lab.where} />}
+                {written && (
+                  <span className="mod-min">
+                    <LessonTime time={lessonTime(l)} />
+                  </span>
+                )}
               </span>
             </Link>
           </li>
@@ -234,7 +277,7 @@ async function LessonRowsWithProgress({ m }: { m: ModuleMeta }) {
 
 /* ---------- objectives ---------- */
 
-type Objective = { id: string; text: string };
+type Objective = { id: string; text: string; deeper: boolean };
 
 function ObjectiveList({
   objectives,
@@ -256,6 +299,11 @@ function ObjectiveList({
             )}
             <p className="mod-obj-t">
               <span className="num mod-obj-id">{o.id}</span> {o.text}
+              {o.deeper && (
+                <span className="mod-due">
+                  <DeeperTag />
+                </span>
+              )}
               {r?.checkDue && (
                 <span className="chip chip-due mod-due">
                   <Icon name="due" /> Check due
@@ -280,9 +328,18 @@ async function ObjectivesWithMastery({
 
 /* ---------- quiz ---------- */
 
-async function LastQuizResult({ questionIds }: { questionIds: string[] }) {
-  const runs = await getQuizRuns(questionIds);
-  const last = runs.find((r) => r.answered === questionIds.length);
+/** How many questions this learner is asked (lib/path.ts). */
+async function QuizCount({ moduleId }: { moduleId: string }) {
+  const s = (await getQuizState(moduleId))!;
+  return (
+    <>
+      {s.questions.length} questions ·{" "}
+    </>
+  );
+}
+
+async function LastQuizResult({ moduleId }: { moduleId: string }) {
+  const last = (await getQuizState(moduleId))?.last;
   if (!last) return null;
   return (
     <span className="num mod-quiz-last">
@@ -299,7 +356,13 @@ async function ModuleContent({
   const id = (await params).module;
   const [m, quiz] = await Promise.all([getModule(id), getQuiz(id)]);
   if (!m) notFound();
-  const minutes = m.lessons.reduce((s, l) => s + l.minutes, 0);
+  const written = writtenLessons(m);
+  // Only objectives a written lesson teaches: the others can't be practiced yet.
+  const taught = new Set(written.flatMap((l) => l.objectives));
+  const inCore = new Set(coreLessons(m).flatMap((l) => l.objectives));
+  const objectives = m.objectives
+    .filter((o) => taught.has(o.id))
+    .map((o) => ({ ...o, deeper: !inCore.has(o.id) }));
   return (
     <div className="mod">
       <ModuleHeader m={m} />
@@ -307,7 +370,6 @@ async function ModuleContent({
       <div className="mod-grid">
         <Panel
           label="Lessons"
-          meta={<span className="num">{minutes} min</span>}
           className="mod-lessons"
         >
           <Suspense fallback={<LessonRows m={m} rows={moduleRows(m)} />}>
@@ -322,26 +384,28 @@ async function ModuleContent({
               <span className="mod-quiz-body">
                 <span className="mod-quiz-t">Module quiz</span>
                 <span className="mod-quiz-s">
-                  {quiz.questions.length} scenario questions ·{" "}
+                  <Suspense fallback={null}>
+                    <QuizCount moduleId={m.id} />
+                  </Suspense>
                   {Math.round(quiz.pass * 100)}% to pass
                 </span>
               </span>
               <Suspense fallback={null}>
-                <LastQuizResult questionIds={quiz.questions.map((q) => q.id)} />
+                <LastQuizResult moduleId={m.id} />
               </Suspense>
               <Icon name="go" className="mod-quiz-go" />
             </Link>
           )}
 
-          {m.objectives.length > 0 && (
-            <Panel label="Objectives" meta={`${m.objectives.length} to master`}>
-              <Suspense fallback={<ObjectiveList objectives={m.objectives} />}>
-                <ObjectivesWithMastery objectives={m.objectives} />
+          {objectives.length > 0 && (
+            <Panel label="Objectives" meta={inCore.size > 0 && `${inCore.size} to master`}>
+              <Suspense fallback={<ObjectiveList objectives={objectives} />}>
+                <ObjectivesWithMastery objectives={objectives} />
               </Suspense>
             </Panel>
           )}
 
-          {m.artifact && (
+          {m.artifact && written.length > 0 && (
             <Panel label="Artifact" className="mod-artifact">
               <p>{m.artifact}</p>
             </Panel>

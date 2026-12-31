@@ -1,5 +1,5 @@
 /**
- * Per-device HUD preferences (DESIGN.md §6): Motion and Sound. They live in localStorage
+ * Per-device HUD preferences (DESIGN.md §6): Motion, Sound and "I can't run labs". They live in localStorage
  * because they describe this browser, not the learner's progress. The inline script in
  * app/layout.tsx applies Motion before first paint; these helpers keep it in sync after.
  *
@@ -8,6 +8,7 @@
 
 export const MOTION_KEY = "sb-motion"; // "off" | absent
 export const SOUND_KEY = "sb-sound"; // "on" | absent (Sound is off by default)
+export const LABS_KEY = "sb-labs"; // "off" | absent: "I can't run labs"
 export const BOOT_KEY = "sb-boot"; // sessionStorage: "1" once the boot ran this session
 
 function read(store: "local" | "session", key: string): string | null {
@@ -39,6 +40,15 @@ export function setMotion(on: boolean) {
   write("local", MOTION_KEY, on ? null : "off");
 }
 
+export const labsOff = () => document.documentElement.dataset.labs === "off";
+
+/** "I can't run labs": CSS hides lab blocks and lab time (app/globals.css, components/lesson/lab-gate.tsx). */
+export function setLabsOff(off: boolean) {
+  if (off) document.documentElement.dataset.labs = "off";
+  else delete document.documentElement.dataset.labs;
+  write("local", LABS_KEY, off ? "off" : null);
+}
+
 export const soundPref = () => read("local", SOUND_KEY) === "on";
 export const setSoundPref = (on: boolean) => write("local", SOUND_KEY, on ? "on" : null);
 
@@ -46,8 +56,8 @@ export const bootSeen = () => read("session", BOOT_KEY) === "1";
 export const markBootSeen = () => write("session", BOOT_KEY, "1");
 
 /**
- * Runs before first paint (inlined in <head> by app/layout.tsx): applies Motion off, and flags
+ * Runs before first paint (inlined in <head> by app/layout.tsx): applies Motion off and labs off, and flags
  * the home boot sequence when it should play (home, first time this session, motion allowed).
  * Keep it dependency-free and in sync with the keys above.
  */
-export const PREFS_SCRIPT = `(function(){try{var d=document.documentElement,m=localStorage.getItem("${MOTION_KEY}");if(m==="off")d.dataset.motion="off";if(location.pathname==="/"&&m!=="off"&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&sessionStorage.getItem("${BOOT_KEY}")!=="1")d.classList.add("boot-pending")}catch(e){}})()`;
+export const PREFS_SCRIPT = `(function(){try{var d=document.documentElement,m=localStorage.getItem("${MOTION_KEY}");if(m==="off")d.dataset.motion="off";if(localStorage.getItem("${LABS_KEY}")==="off")d.dataset.labs="off";if(location.pathname==="/"&&m!=="off"&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&sessionStorage.getItem("${BOOT_KEY}")!=="1")d.classList.add("boot-pending")}catch(e){}})()`;

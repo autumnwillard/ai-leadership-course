@@ -1,35 +1,14 @@
 import type { RefObject } from "react";
 import Link from "next/link";
-import { recommendModules, startHere, type DiagnosticAnswer, type Recommendation } from "@/lib/diagnostic";
+import { suggestionHref, suggestionReason, suggestModules, type DiagnosticAnswer, type DiagnosticModule } from "@/lib/diagnostic";
 import type { Level } from "@/lib/mastery";
 import { buttonClass } from "@/components/ui/button";
-import { Icon, type IconName } from "@/components/ui/icon";
+import { Icon } from "@/components/ui/icon";
 import { SummaryRing } from "@/components/ui/instruments";
 
-export type ModuleInfo = { id: string; code: string; title: string };
+export type ModuleInfo = DiagnosticModule & { code: string; title: string };
 
-const GROUPS: { id: Recommendation; title: string; blurb: string; icon: IconName }[] = [
-  {
-    id: "prioritize",
-    title: "Start with these",
-    blurb: "You were sure about an answer that turned out to be wrong, or you missed at least half the questions about the module.",
-    icon: "flag",
-  },
-  {
-    id: "planned",
-    title: "Take as planned",
-    blurb: "You got some of these wrong, guessed a right answer, or only had one question about the module. Do them in the normal course order.",
-    icon: "go",
-  },
-  {
-    id: "skip",
-    title: "Suggested skips",
-    blurb: "You got every question about these right without guessing. Look through the lesson titles, and open any that sound new to you.",
-    icon: "skip",
-  },
-];
-
-/** The diagnostic's results: where to start, what to skip, and why. Pure; computed from this run. */
+/** The diagnostic's results: up to three modules to begin with, in order, and why. Pure; computed from this run. */
 export function DiagnosticRecommendation({
   headingRef,
   headingId,
@@ -51,9 +30,7 @@ export function DiagnosticRecommendation({
   ring: Level[];
 }) {
   const info = new Map(modules.map((m) => [m.id, m]));
-  const readings = recommendModules(questions, answers, modules.map((m) => m.id));
-  const first = startHere(readings);
-  const firstModule = first ? info.get(first) : undefined;
+  const suggestions = suggestModules(questions, answers, modules);
 
   return (
     <>
@@ -75,54 +52,46 @@ export function DiagnosticRecommendation({
               You handled <b>{correct} of {total}</b> situations the way the course recommends.
               This doesn&apos;t change your progress scores. We only use it to suggest where to start.
             </p>
-            {firstModule && (
-              <p className="qz-start">
-                <span className="lbl">Start here</span>
-                <Link href={`/m/${firstModule.id}`} className={buttonClass("primary", "md")}>
-                  {firstModule.code} {firstModule.title} <Icon name="go" />
-                </Link>
-              </p>
-            )}
           </div>
         </div>
       </div>
 
-      {GROUPS.map((g) => {
-        const rows = readings.filter((r) => r.recommendation === g.id);
-        if (!rows.length) return null;
-        return (
-          <div key={g.id} className="hud-panel qz-grp">
-            <h3 className="hud-title qz-grp-h">
-              <Icon name={g.icon} /> {g.title}
-              <span className="num">{rows.length}</span>
-            </h3>
-            <p className="blurb">{g.blurb}</p>
-            <ul className="qz-list qz-mods">
-              {rows.map((r) => {
-                const m = info.get(r.moduleId);
-                if (!m) return null;
-                return (
-                  <li key={r.moduleId}>
-                    <Link href={`/m/${m.id}`}>
-                      <span className="num">{m.code}</span> {m.title}
-                    </Link>
-                    <span className="sc">
-                      {r.correct} / {r.total}
-                      <span className="sr-only"> right</span>
-                    </span>
-                    {r.confidentMiss && <span className="chip">Missed while sure</span>}
-                    {!r.confidentMiss && r.guessed > 0 && <span className="chip">{r.guessed} right by guessing</span>}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        );
-      })}
-
-      <p className="qz-foot">
-        Nothing is locked. The course map and dashboard show these suggestions until you retake the diagnostic.
-      </p>
+      <div className="hud-panel qz-grp">
+        <h3 className="hud-title qz-grp-h">
+          <Icon name="flag" /> Where to start
+        </h3>
+        {suggestions.length ? (
+          <ol className="qz-list qz-sugg">
+            {suggestions.map((s, i) => {
+              const m = info.get(s.moduleId)!;
+              return (
+                <li key={m.id}>
+                  <span aria-hidden className="n">
+                    {i + 1}
+                  </span>
+                  <div className="p">
+                    <p className="t">
+                      <Link href={`/m/${m.id}`}>
+                        <span className="num">{m.code}</span> {m.title}
+                      </Link>
+                    </p>
+                    <p className="dim">{suggestionReason(s)}</p>
+                  </div>
+                  <Link href={suggestionHref(s)} className={buttonClass(i === 0 ? "primary" : "secondary", "md")}>
+                    {s.action === "quiz" ? `Take the ${m.code} quiz` : `Open ${m.code}`} <Icon name="go" />
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+        ) : (
+          <p className="blurb">Nothing stood out, so take the lessons in the order they&apos;re in.</p>
+        )}
+        <p className="qz-foot">
+          {suggestions.length > 0 && "After that, take the rest in the order they're in. "}
+          Every lesson stays open to you, and your course map shows these suggestions until you retake the diagnostic.
+        </p>
+      </div>
     </>
   );
 }
