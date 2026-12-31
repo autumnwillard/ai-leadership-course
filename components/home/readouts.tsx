@@ -58,16 +58,92 @@ function DiagnosticLine({ d }: { d: HomeModel["diagnostic"] }) {
   );
 }
 
+/** Deeper lessons left in the module they just worked on: an offer, never the next step. */
+const Optional = ({ m }: { m: HomeModel }) =>
+  m.optional && (
+    <p className="read-note">
+      Optional: <Link href={m.optional.href}>
+        {m.optional.count} “Go deeper” {m.optional.count === 1 ? "lesson" : "lessons"} in {m.optional.code}
+      </Link>
+    </p>
+  );
+
+const Cards = ({ cards }: { cards: HomeModel["review"]["upNext"] }) => (
+  <ul className="read-feed">
+    {cards.map((c) => (
+      <li key={c.prompt}>
+        <Icon name="due" className="text-amber" />
+        <span>
+          <span className="read-q">{c.prompt}</span>
+          <span className="read-w">
+            from <span className="num">{c.from}</span>
+            {c.missed ? " · missed with confidence, so it came back early" : ""}
+          </span>
+        </span>
+      </li>
+    ))}
+  </ul>
+);
+
+/** After a week or more away: where they were, the one thing to do next, and up to three cards due. */
+function WelcomeBack({ m, at }: { m: HomeModel; at: NonNullable<HomeModel["away"]> }) {
+  const quiz = m.finished?.quizHref && !m.finished.quizPassed ? m.finished : null;
+  return (
+    <>
+      <H>Welcome back</H>
+      <p className="read-big">
+        <span className="num">{at.code}</span> {at.title}
+      </p>
+      <p>
+        {at.done ? (
+          m.state === "course-done" ? "This was your last lesson, and you’ve finished the core path." : "You finished this lesson last time."
+        ) : (
+          <>
+            You were on step <span className="num">{at.step}</span> of <span className="num">{at.steps}</span>
+            {at.stepTitle && `: ${at.stepTitle}`}
+          </>
+        )}
+      </p>
+      {!at.done ? (
+        <Go href={at.href}>Resume</Go>
+      ) : quiz ? (
+        <Go href={quiz.quizHref!}>Take the {quiz.code} quiz</Go>
+      ) : m.next ? (
+        <Go href={m.next.href}>Next: {m.next.code}</Go>
+      ) : (
+        <Go href="/review">Open review</Go>
+      )}
+      {m.review.due > 0 && (
+        <div className="read-diag">
+          <h3 className="read-sub">Due for review</h3>
+          <Cards cards={m.review.upNext} />
+          <p className="read-note">
+            <Link href="/review">
+              Review {m.review.due} {m.review.due === 1 ? "card" : "cards"}
+            </Link>
+          </p>
+        </div>
+      )}
+    </>
+  );
+}
+
 function Continue({ m }: { m: HomeModel }) {
+  if (m.away) return <WelcomeBack m={m} at={m.away} />;
   if (m.state === "course-done")
     return (
       <>
         <H>Course complete</H>
         <p className="read-big">
-          All <span className="num">{m.total}</span> lessons done
+          All <span className="num">{m.total}</span> core lessons done
         </p>
         <p>Keep what you learned: spaced review brings each idea back just before it fades.</p>
         <Go href="/review">Open review</Go>
+        {m.deeper.done < m.deeper.total && (
+          <p className="read-note">
+            If you want more, <Link href="/map">{m.deeper.total - m.deeper.done} “Go deeper” lessons</Link> are still open.
+          </p>
+        )}
       </>
     );
   const n = m.next;
@@ -79,7 +155,7 @@ function Continue({ m }: { m: HomeModel }) {
           <span className="num">{m.finished.code}</span> {m.finished.title}
         </p>
         <p>
-          Every lesson is done.{" "}
+          You’ve finished its core lessons.{" "}
           {m.finished.quizHref && !m.finished.quizPassed ? "The module quiz checks what stuck (80% to pass)." : "Nice work."}
         </p>
         {m.finished.quizHref && !m.finished.quizPassed ? (
@@ -95,6 +171,7 @@ function Continue({ m }: { m: HomeModel }) {
             </Link>
           </p>
         )}
+        <Optional m={m} />
       </>
     );
   if (!n) return null;
@@ -133,13 +210,14 @@ function Continue({ m }: { m: HomeModel }) {
           )}</span>
       </div>
       {n.lab && (
-        <div className="read-row read-lab">
+        <div className="read-row read-lab labs-only">
           <span>
             Agent lab · <LabTag where={n.lab.where} />
           </span>
         </div>
       )}
       <Go href={n.href}>{m.state === "new" ? "Begin" : n.started ? "Resume" : "Start"}</Go>
+      <Optional m={m} />
       {m.state === "new" && <DiagnosticLine d={m.diagnostic} />}
     </>
   );
@@ -153,9 +231,9 @@ export function readouts(m: HomeModel): Record<string, ReactNode> {
       <>
         <H>Missions</H>
         <p className="read-big">
-          <TotalTime time={m.time} long /> in all
+          The core path
         </p>
-        <ul className="read-list" aria-label="Lessons done per block">
+        <ul className="read-list" aria-label="Core lessons done per block">
           {m.blocks.map((b) => (
             <li key={b.id}>
               <span>{b.title}</span>
@@ -206,20 +284,7 @@ export function readouts(m: HomeModel): Record<string, ReactNode> {
               <span className="num">{m.review.due}</span> {m.review.due === 1 ? "card" : "cards"}, about{" "}
               <span className="num">{Math.max(1, Math.round(m.review.due * 1.5))}</span> min
             </p>
-            <ul className="read-feed">
-              {m.review.upNext.map((c) => (
-                <li key={c.prompt}>
-                  <Icon name="due" className="text-amber" />
-                  <span>
-                    <span className="read-q">{c.prompt}</span>
-                    <span className="read-w">
-                      from <span className="num">{c.from}</span>
-                      {c.missed ? " · missed with confidence, so it came back early" : ""}
-                    </span>
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <Cards cards={m.review.upNext} />
             <Go href="/review">Start review</Go>
           </>
         ) : (

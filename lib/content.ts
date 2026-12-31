@@ -39,6 +39,8 @@ const LessonGoal = z.object({
 
 const LessonMeta = z.object({
   slug: z.string(),
+  /** Off the core path: labelled "Go deeper", and never needed to finish the module (lib/path.ts). */
+  deeper: z.boolean().default(false),
   title: z.string(),
   summary: z.string(),
   /** The whole lesson, lab included. */
@@ -101,6 +103,8 @@ const QuizBase = {
   id: z.string().regex(/^[a-z0-9][a-z0-9.-]*$/, "use lowercase letters, digits, dots and dashes"),
   /** The module objective this question assesses. Required in a module quiz. */
   objective: z.string().optional(),
+  /** The lesson it's about, when its objective is taught in more than one. Decides who is asked it (lib/path.ts). */
+  lesson: z.string().optional(),
   /** Diagnostic only, and required there: the module ids this question helps place you in. */
   informs: z.array(z.string()).min(1).optional(),
   /** Optional situation shown above the question. */
@@ -219,6 +223,8 @@ export type OutlineLesson = {
   lesson: LessonMeta;
   /** False while the lesson is only planned. */
   written: boolean;
+  /** Off the core path. */
+  deeper: boolean;
   time: Time;
 };
 
@@ -231,6 +237,7 @@ export async function getOutline(): Promise<OutlineLesson[]> {
     module,
     lesson,
     written: isLessonWritten(module.id, lesson.slug),
+    deeper: lesson.deeper,
     time: lessonTime(lesson),
   }));
 }
@@ -254,6 +261,9 @@ export async function getQuiz(moduleId: string): Promise<Quiz | undefined> {
   for (const q of quiz.questions) {
     if (!q.objective || !objectives.has(q.objective)) {
       throw new Error(`content/${rel}: question "${q.id}" uses unknown objective "${q.objective}"`);
+    }
+    if (q.lesson && !mod.lessons.some((l) => l.slug === q.lesson && l.objectives.includes(q.objective!))) {
+      throw new Error(`content/${rel}: question "${q.id}" names lesson "${q.lesson}", which doesn't teach "${q.objective}"`);
     }
     if (seen.has(q.id)) throw new Error(`content/${rel}: duplicate question id "${q.id}"`);
     seen.add(q.id);

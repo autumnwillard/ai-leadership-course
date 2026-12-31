@@ -59,7 +59,7 @@ test("module page: progress, current lesson, keyboard and axe", async ({ page })
   const main = page.locator("#main");
   await expect(main.getByRole("heading", { level: 1 })).toContainText("U2", NAV);
   await expect(main.getByText(/block · module/)).toBeVisible();
-  await expect(main.getByText("1/10")).toBeVisible();
+  await expect(main.getByText("1/4 core lessons done")).toBeVisible();
 
   // Rows carry status as text, and the lesson in progress is the current one.
   const rows = main.getByRole("list").filter({ has: page.locator(".mod-row") }).getByRole("link");
@@ -67,6 +67,8 @@ test("module page: progress, current lesson, keyboard and axe", async ({ page })
   await expect(rows.nth(1)).toHaveAttribute("aria-current", "step");
   await expect(rows.nth(1)).toContainText("In progress");
   await expect(rows.nth(2)).not.toHaveAttribute("aria-current");
+  await expect(rows.nth(2)).toContainText("Go deeper");
+  await expect(rows.nth(3)).not.toContainText("Go deeper");
 
   // Keyboard: the primary action, then each lesson in order.
   const go = main.getByRole("link", { name: "Continue U2.2" });

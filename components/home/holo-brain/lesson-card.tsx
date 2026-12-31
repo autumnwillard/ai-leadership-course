@@ -3,6 +3,7 @@
 import type { Ref } from "react";
 import Link from "next/link";
 import type { BrainLesson } from "@/lib/home";
+import { DeeperTag } from "@/components/course/deeper-tag";
 import { LabTag } from "@/components/course/lab-tag";
 import { LessonTime } from "@/components/course/lesson-time";
 import { buttonClass } from "@/components/ui/button";
@@ -80,8 +81,9 @@ export function LessonCard({
           </span>
         )}
       </p>
-      {((l.written && l.where) || due) && (
+      {((l.written && l.where) || l.deeper || due) && (
         <p className="hc-tags">
+          {l.deeper && <DeeperTag />}
           {l.written && l.where && (
             <>
               <span className="sr-only">Agent lab: </span>

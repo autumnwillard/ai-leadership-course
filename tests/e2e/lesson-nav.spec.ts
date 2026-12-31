@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 // Moving through and between lessons (DESIGN.md §5.6): the whole lesson is on the page, scrolling
 // moves the current step and saves it, nothing has to be answered, "Mark complete" is always there
-// and can be undone, and Next goes straight to the next written lesson.
+// and can be undone, and Next goes straight to the next lesson on the core path.
 
 const SHOTS = process.env.SHOT_DIR;
 const NAV = { timeout: 60_000 };
@@ -106,17 +106,19 @@ test("Mark complete works from the top, can be undone, and Next goes on", async 
   await page.getByRole("link", { name: "Next lesson" }).click();
   await expect(page).toHaveURL(/\/04-mcp-in-practice$/, NAV);
   const between = page.getByRole("navigation", { name: "Previous and next" });
-  await between.getByRole("link", { name: /^Previous U2\.3/ }).click();
-  await expect(page).toHaveURL(new RegExp(`${KEY}$`), NAV);
+  await between.getByRole("link", { name: /^Previous U2\.2/ }).click();
+  await expect(page).toHaveURL(/\/02-data-analysis$/, NAV);
 });
 
-test("Next skips lessons that aren't written, and a module's last lesson offers its quiz", async ({ page }) => {
+test("Next skips lessons that aren't written, and a module's last core lesson offers its quiz", async ({ page }) => {
   await page.goto("/m/j1-concepts-that-drive-decisions/03-decode-the-meeting");
   await page.getByRole("link", { name: "Next lesson" }).click();
   await expect(page).toHaveURL(/\/m\/j3-/, NAV);
   await expect(page.getByRole("heading", { level: 1, name: /^J3\./ })).toBeVisible(NAV);
   await expect(page.getByText("Coming later")).toHaveCount(0);
 
+  await page.goto("/m/u2-your-work-with-agents/05-package-it");
+  await expect(page.getByRole("link", { name: /^Module quiz/ })).toHaveAttribute("href", "/m/u2-your-work-with-agents/quiz");
   await page.goto("/m/u1-agent-craft/06-review-output-fast");
   await page.getByRole("link", { name: /^Module quiz/ }).click();
   await expect(page).toHaveURL(/\/m\/u1-agent-craft\/quiz$/, NAV);

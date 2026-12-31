@@ -14,6 +14,8 @@
 >
 > 🧪 marks an **agent lab**, where you do it in your own agent with instructions from the app. The tag shows where: **[T]** terminal (Claude Code, in a `labs/` folder), **[C]** chat, **[T/C]** either. Model tier and effort are given on the lab card only when they matter.
 >
+> ⭐ marks a **core** lesson in the Use block. The other Use lessons are optional, and the app labels them "Go deeper". Every lesson in the other blocks is core.
+>
 > **Total ≈ 28 h:** Use 10.75 · Judge 5 · Lead 1.75 · Engineering 3.0 · Product 5.25 · Capstones 2.5 (with slack for labs running long). **36 agent labs.**
 
 ---
@@ -21,25 +23,25 @@
 # Shared: Use (10.75 h)
 
 ### U0. Start here (0.6 h)
-1. **What AI is, and what this course is for.** The basics with no background assumed: how today's AI works, chat vs. agent, what it's good and bad at, and where the course takes you.
+1. ⭐ **What AI is, and what this course is for.** The basics with no background assumed: how today's AI works, chat vs. agent, what it's good and bad at, and where the course takes you.
 2. **Does your AI plan still hold?** What changed in the last six months, line by line in a real plan, then a timeline of models, agents, adoption and regulation.
 3. **Find out where to start.** The diagnostic: 12 "what would you do?" scenarios. It recommends modules to skip.
-4. **Meet Larkspur, the company in the examples.** Try the made-up company's product, hit its bug and meet the people. Five minutes.
+4. ⭐ **Meet Larkspur, the company in the examples.** Try the made-up company's product, hit its bug and meet the people. Five minutes.
 
 ### U1. Agent craft (2.25 h)
-1. 🧪 [T] **Watch an agent work.** A first real run, then the picture of what happened (context window, tools, non-determinism), drawn on your own session.
-2. 🧪 [T] **Tell an agent what you want, and how to check it.** The same task delegated with and without a brief, and the "restate the brief back to me" trick.
+1. ⭐ 🧪 [T] **Watch an agent work.** A first real run, then the picture of what happened (context window, tools, non-determinism), drawn on your own session.
+2. ⭐ 🧪 [T] **Tell an agent what you want, and how to check it.** The same task delegated with and without a brief, and the "restate the brief back to me" trick.
 3. 🧪 [T] **Stop repeating yourself to an agent.** Sort notes between a prompt, `CLAUDE.md` and a skill, then `CLAUDE.md` as "rules I'm tired of repeating," with outputs compared with and without it.
 4. 🧪 [T] **Check the plan before the work starts.** Break the work down, approve the plan, use checkpoints.
-5. 🧪 [T] **Step in when an agent goes wrong.** Spot loops, scope creep and test-gaming, then interrupt, rewind or restart.
-6. 🧪 [T] **Check an agent's work in ten minutes.** Demand evidence, read diffs rather than narration, spot-check by risk.
+5. ⭐ 🧪 [T] **Step in when an agent goes wrong.** Spot loops, scope creep and test-gaming, then interrupt, rewind or restart.
+6. ⭐ 🧪 [T] **Check an agent's work in ten minutes.** Demand evidence, read diffs rather than narration, spot-check by risk.
 
 ### U2. Your work with agents (4 h)
-1. 🧪 [T] **Check an agent's summary of customer feedback.** Tickets, NPS comments and transcripts → catch the fabricated quote.
-2. 🧪 [T] **Find out what's behind a number.** A usage export → catch the wrong cohort definition.
+1. ⭐ 🧪 [T] **Check an agent's summary of customer feedback.** Tickets, NPS comments and transcripts → catch the fabricated quote.
+2. ⭐ 🧪 [T] **Find out what's behind a number.** A usage export → catch the wrong cohort definition.
 3. 🧪 [T/C] **Get honest criticism of your writing.** The agent as drafter, critic and editor, and how to beat sycophancy.
-4. 🧪 [T] **Connect an agent to your files, safely.** Connect a read-only server, then a write tool, and see exactly what you granted.
-5. 🧪 [T] **Turn a job you repeat into a skill.** Take the corrections you keep making, write them up, and test the result in a new session.
+4. ⭐ 🧪 [T] **Connect an agent to your files, safely.** Connect a read-only server, then a write tool, and see exactly what you granted.
+5. ⭐ 🧪 [T] **Turn a job you repeat into a skill.** Take the corrections you keep making, write them up, and test the result in a new session.
 6. 🧪 [T] **Find out if a skill is helping, and fix it.** Descriptions that trigger, what to leave out, testing against no skill, and vetting other people's.
 7. 🧪 [T] **Set up a folder for your own work.** Your rules, a skill and a connection in one folder, scored on evidence, and a log that shows what to add next.
 8. 🧪 [T] **Keep your CLAUDE.md short.** One question for every line, what to delete, reword or move to a skill, and the same job run before and after.
@@ -49,10 +51,10 @@
 *Artifact: your personal agent setup: a folder with a `CLAUDE.md`, one skill, one MCP connection, and a started "what AI did / what I fixed" log.*
 
 ### U3. Scaling yourself (4 h)
-1. **Decide how closely to check an agent.** The trust ladder: fifty runs, three jobs, one price per mistake → local → checked → longer → parallel → unattended. Trust first, then parallel.
+1. ⭐ **Decide how closely to check an agent.** The trust ladder: fifty runs, three jobs, one price per mistake → local → checked → longer → parallel → unattended. Trust first, then parallel.
 2. 🧪 [T] **Run two agents at the same time.** Separate checkouts, a clash git can't see, and the bottleneck moving to your review.
 3. 🧪 [T] **Stop an agent from breaking a rule.** A hook that holds even when you ask to break the rule, which rules need one, then what prompts, `CLAUDE.md`, skills, hooks, MCP and subagents are each for.
-4. 🧪 [T] **Let an agent work while you're away.** A bounded unattended run (goal, finish condition, permissions, escape hatch), then a morning audit.
+4. ⭐ 🧪 [T] **Let an agent work while you're away.** A bounded unattended run (goal, finish condition, permissions, escape hatch), then a morning audit.
 5. 🧪 [T] **Find what caused an agent's mistake, and fix it.** Find the root cause in a transcript and fix the setup, not the output.
 6. **Decide when to use a subagent.** What a subagent is, which jobs are worth sending to one, and what it costs.
 7. 🧪 [T] **Tell a subagent what it needs to know.** A subagent starts without your conversation: write its brief, then check its report against what it read.

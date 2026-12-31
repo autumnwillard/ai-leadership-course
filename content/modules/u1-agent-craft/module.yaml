@@ -68,6 +68,7 @@ lessons:
       whereWhy: "The agent reads a CSV and notes in the lab folder and writes its summary there, so you can check its numbers against the files."
       folder: u1-2-goal-and-check
   - slug: 03-context-that-persists
+    deeper: true
     title: "Stop repeating yourself to an agent"
     summary: "Find out where to write down the things you keep telling an agent, so it reads them every time you start a new session."
     minutes: 20
@@ -98,6 +99,7 @@ lessons:
       whereWhy: "The lab is about a CLAUDE.md file that loads on its own when a session starts in the folder. You edit it and watch the next session change."
       folder: u1-3-context-that-persists
   - slug: 04-plan-first-then-execute
+    deeper: true
     title: "Check the plan before the work starts"
     summary: "Get a plan from an agent, correct what it got wrong, then let it work one step at a time and practice undoing a step."
     minutes: 23

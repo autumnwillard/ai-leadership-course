@@ -1,7 +1,7 @@
 import { createClient } from "@libsql/client";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { LESSONS, WRITTEN } from "./course";
+import { CORE, LESSONS, WRITTEN } from "./course";
 
 // Home (DESIGN.md §5.2–5.3): the game menu, its readouts and the holo brain, the boot
 // sequence, reduced motion, the weekly-rhythm rider, the empty and finished-module states,
@@ -66,7 +66,7 @@ test("a brand-new learner gets a Start command, the first lesson and empty instr
   await expect(readout(page).getByRole("heading", { name: "First mission" })).toBeVisible();
   await expect(readout(page).getByRole("link", { name: /Begin/ })).toHaveAttribute("href", `/m/${U0[0]}`);
   await expect(readout(page).getByRole("link", { name: "Take the diagnostic" })).toBeVisible();
-  await expect(item(page, "Missions")).toContainText(`0/${WRITTEN.length}`);
+  await expect(item(page, "Missions")).toContainText(`0/${CORE.length}`);
   await expect(item(page, "Review")).toContainText("Unlocks as you finish lessons");
   await expect(page.locator("#deck")).toContainText("No sessions yet this week");
   // The brain: a text alternative naming the current lesson, and a canvas once the renderer loads.
@@ -296,7 +296,7 @@ test("finishing a module shows the module-complete state", async ({ page }) => {
   await expect(item(page, "Continue")).toContainText("U0 complete");
   await expect(readout(page).getByRole("heading", { name: "Module complete" })).toBeVisible();
   await expect(readout(page).getByRole("link", { name: /Next: U1\.1/ })).toBeVisible();
-  await expect(item(page, "Missions")).toContainText(`4/${WRITTEN.length}`);
+  await expect(item(page, "Missions")).toContainText(`2/${CORE.length} core lessons · 2 deeper`);
   await expect(page.getByRole("img", { name: new RegExp(`written so far, 4 done\\. Current lesson U1\\.1 `) })).toBeVisible();
 });
 

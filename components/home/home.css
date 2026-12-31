@@ -7,6 +7,7 @@ main:has(> .home) { max-width: var(--container-stage); padding-top: 1rem; paddin
 
 /* What the course is and how much of it there is, above the stage. */
 .home-intro { margin: 0 0 0.875rem; display: grid; gap: 0.125rem; }
+.home-intro p.home-for { font-size: 1.0625rem; color: var(--fg); }
 .home-intro p { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--dim); }
 
 /* ---------- stage: menu | brain | readout ---------- */
@@ -75,6 +76,7 @@ main:has(> .home) { max-width: var(--container-stage); padding-top: 1rem; paddin
   font-size: 0.9375rem;
   color: var(--dim);
 }
+.gm-status-in { display: contents; }
 .gm-status .num { font-size: 0.875rem; }
 .gm-item.on .gm-label { color: var(--cyan); font-weight: 600; letter-spacing: 0.09em; text-shadow: 0 0 14px var(--glow), 0 0 2px var(--glow); }
 .gm-item.on .gm-status { color: var(--fg); }

@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { DiagChip } from "@/components/course/diagnostic-badge";
+import { DeeperTag } from "@/components/course/deeper-tag";
 import { LabTag } from "@/components/course/lab-tag";
 import { LessonTime, TotalTime } from "@/components/course/lesson-time";
 import { LessonStatus } from "@/components/course/lesson-status";
 import { buttonClass } from "@/components/ui/button";
 import { ChargeLink } from "@/components/ui/charge-link";
 import { Icon } from "@/components/ui/icon";
+import { isCore } from "@/lib/path";
 import type { MapBlock, MapLesson, MapModel, MapModule } from "./model";
 
 /* The Missions page's parts (DESIGN.md §5.6). Server-rendered; everything is a plain link. */
@@ -32,8 +34,11 @@ export function PickUp({ model }: { model: MapModel }) {
           </>
         ) : (
           <>
-            <p className="m-pick-t">You’ve finished every lesson written so far</p>
-            <p className="m-pick-s">Reviews keep what you learned fresh.</p>
+            <p className="m-pick-t">You’ve finished the core path</p>
+            <p className="m-pick-s">
+              Reviews keep what you learned fresh.
+              {model.deeper.done < model.deeper.total && " There are “Go deeper” lessons below if you want more."}
+            </p>
           </>
         )}
       </div>
@@ -120,24 +125,24 @@ export function MissionIndex({ model }: { model: MapModel }) {
 
 function Module({ m, current }: { m: MapModule; current?: string }) {
   return (
-    <article className="m-mod" data-unwritten={m.written ? undefined : ""}>
+    <article className="m-mod" data-unwritten={m.total ? undefined : ""}>
       <div className="m-mod-head">
         <h3>
           <Link href={m.href}>
             <span className="num m-code">{m.code}</span> {m.title}
           </Link>
         </h3>
-        {m.written ? (
+        {m.total ? (
           <>
             <p className="m-mod-meta">
               <TotalTime time={m.time} /> ·{" "}
               <span>
-                <span className="num">{m.done}</span> of <span className="num">{m.written}</span> done
+                <span className="num">{m.done}</span> of <span className="num">{m.total}</span> {m.deeper ? "core lessons done" : "done"}
               </span>
             </p>
             <div aria-hidden className="m-segs">
               {m.lessons
-                .filter((l) => l.written)
+                .filter(isCore)
                 .map((l) => (
                   <i key={l.key} data-s={l.state} />
                 ))}
@@ -150,7 +155,7 @@ function Module({ m, current }: { m: MapModule; current?: string }) {
       </div>
       <ol className="m-rows">
         {m.lessons.map((l) => (
-          <LessonRow key={l.key} l={l} current={l.key === current} labelUnwritten={m.written > 0} />
+          <LessonRow key={l.key} l={l} current={l.key === current} labelUnwritten={m.total > 0} />
         ))}
       </ol>
     </article>
@@ -167,6 +172,7 @@ function LessonRow({ l, current, labelUnwritten }: { l: MapLesson; current: bool
         <span className="m-row-meta">
           {current && <span className="chip chip-signal">{l.state === "now" ? "In progress" : "Up next"}</span>}
           {!l.written && labelUnwritten && <span className="m-unwritten">Coming later</span>}
+          {l.deeper && <DeeperTag />}
           {l.written && l.lab && <LabTag where={l.lab} />}
           {l.written && (
             <span className="m-min">

@@ -1,6 +1,7 @@
 "use client";
 
 import { MOTION_WHY, useHudPrefs } from "./hud-toggles";
+import "@/app/settings/settings.css";
 
 type Row = { id: string; label: string; hint: string; on: boolean; disabled?: boolean; toggle: () => void };
 
@@ -23,8 +24,30 @@ export function DisplayPrefs() {
     },
   ];
 
+  return <SwitchList rows={rows} />;
+}
+
+/** "I can't run labs", on /settings and in U0.1. */
+export function LabsPref() {
+  const p = useHudPrefs();
   return (
-    <ul className="set-list">
+    <SwitchList
+      rows={[
+        {
+          id: "labs",
+          label: "I can’t run labs",
+          hint: "Hides each lab behind a short note, and takes lab time out of the times you see. You can still open any of them.",
+          on: p.noLabs,
+          toggle: p.toggleLabs,
+        },
+      ]}
+    />
+  );
+}
+
+function SwitchList({ rows }: { rows: Row[] }) {
+  return (
+    <ul className="set-list not-prose">
       {rows.map((r) => (
         <li key={r.id} className="set-row">
           <div className="set-text">

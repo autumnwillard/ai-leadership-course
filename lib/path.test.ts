@@ -1,0 +1,107 @@
+import { existsSync, readFileSync } from "node:fs";
+import { parse } from "yaml";
+import { describe, expect, it } from "vitest";
+import { coreDone, currentLesson, isAway, isCore, lastOpened, neighbors, openObjectives, quizQuestions, type PathLesson, type PathProgress } from "./path";
+
+const lesson = (key: string, over: Partial<PathLesson> = {}, objectives: string[] = []): PathLesson => {
+  const [id, slug] = key.split("/");
+  return { key, module: { id }, lesson: { slug, objectives }, written: true, deeper: false, ...over };
+};
+const deeper = { deeper: true };
+// a: core, deeper, core, deeper · b: core, planned · c: core
+const course = [
+  lesson("a/1", {}, ["a.one"]),
+  lesson("a/2", deeper, ["a.two"]),
+  lesson("a/3", {}, ["a.three"]),
+  lesson("a/4", deeper, ["a.two"]),
+  lesson("b/1"),
+  lesson("b/2", { written: false }),
+  lesson("c/1"),
+];
+/** Lessons in the order they were opened; "+" marks a finished one. */
+const seen = (...keys: string[]): PathProgress =>
+  Object.fromEntries(keys.map((k, i) => [k.replace("+", ""), { status: k.endsWith("+") ? ("completed" as const) : ("started" as const), startedAt: new Date(1000 + i) }]));
+const next = (...keys: string[]) => currentLesson(course, seen(...keys))?.key;
+
+describe("what comes next", () => {
+  it("starts at the first core lesson and steps over deeper and planned ones", () => {
+    expect(next()).toBe("a/1");
+    expect(next("a/1+")).toBe("a/3");
+    expect(next("a/1+", "a/3+", "b/1+")).toBe("c/1");
+  });
+  it("continues a lesson in progress, deeper or not", () => {
+    expect(next("a/1+", "a/2")).toBe("a/2");
+    expect(next("a/1+", "a/3")).toBe("a/3");
+  });
+  it("goes on to the next core lesson after a deeper one", () => expect(next("a/1+", "a/2+")).toBe("a/3"));
+  it("comes back for core lessons that were passed over", () => expect(next("c/1+")).toBe("a/1"));
+  it("has nothing left once the core is done, unless a deeper lesson is open", () => {
+    const core = ["a/1+", "a/3+", "b/1+", "c/1+"];
+    expect(next(...core)).toBeUndefined();
+    expect(next(...core, "a/4")).toBe("a/4");
+  });
+  it("knows the lesson opened last", () => expect(lastOpened(course, seen("a/3+", "a/1"))?.key).toBe("a/1"));
+});
+
+describe("done", () => {
+  const mod = (id: string) => course.filter((l) => l.module.id === id);
+  it("a module is done with its core lessons", () => {
+    expect(coreDone(mod("a"), seen("a/1+", "a/2+"))).toBe(false);
+    expect(coreDone(mod("a"), seen("a/1+", "a/3+"))).toBe(true);
+    expect(coreDone(mod("b"), seen("b/1+"))).toBe(true);
+  });
+  it("a module with nothing written never is", () => expect(coreDone([lesson("d/1", { written: false })], {})).toBe(false));
+});
+
+describe("around a lesson", () => {
+  const near = (key: string) => {
+    const n = neighbors(course, key);
+    return [n.prev?.key, n.next?.key, n.deeper.map((l) => l.key)];
+  };
+  it("links core lessons to each other and offers the module's other deeper ones", () => {
+    expect(near("a/1")).toEqual([undefined, "a/3", ["a/2", "a/4"]]);
+    expect(near("a/2")).toEqual(["a/1", "a/3", ["a/4"]]);
+    expect(near("b/1")).toEqual(["a/3", "c/1", []]);
+  });
+});
+
+describe("the module quiz", () => {
+  const mod = course.slice(0, 4);
+  const qs = [{ id: "core", objective: "a.one" }, { id: "both", objective: "a.two" }, { id: "first", objective: "a.two", lesson: "2" }];
+  const asked = (...keys: string[]) => quizQuestions(qs, mod, seen(...keys)).map((q) => q.id);
+  it("asks about core lessons, and about deeper ones once they're finished", () => {
+    expect(asked()).toEqual(["core"]);
+    expect(asked("a/2")).toEqual(["core"]);
+    expect(asked("a/2+")).toEqual(["core", "first"]);
+    expect(asked("a/2+", "a/4+")).toEqual(["core", "both", "first"]);
+  });
+  it("counts objectives the same way", () => {
+    expect([...openObjectives(mod, {})]).toEqual(["a.one", "a.three"]);
+    expect([...openObjectives(mod, seen("a/4+"))]).toContain("a.two");
+  });
+});
+
+describe("away", () => {
+  const now = new Date(2026, 11, 30, 9);
+  it("is a week or more since the last visit", () => {
+    expect(isAway([], now)).toBe(false);
+    expect(isAway([new Date(2026, 11, 1), new Date(2026, 11, 24, 8)], now)).toBe(false);
+    expect(isAway([new Date(2026, 11, 23, 23)], now)).toBe(true);
+  });
+});
+
+describe("the course's core path", () => {
+  const read = (rel: string) => parse(readFileSync(`content/${rel}`, "utf8"));
+  const blocks = (read("course.yaml") as { blocks: { id: string; modules: string[] }[] }).blocks;
+  const lessons = blocks.flatMap((b) =>
+    b.modules.flatMap((id) => {
+      const m = read(`modules/${id}/module.yaml`) as { code: string; lessons: { slug: string; deeper?: boolean }[] };
+      return m.lessons.map((l, i) => ({ block: b.id, code: `${m.code}.${i + 1}`, deeper: !!l.deeper, written: existsSync(`content/modules/${id}/${l.slug}.mdx`) }));
+    }),
+  );
+  it("holds twelve Use lessons", () =>
+    expect(lessons.filter((l) => l.block === "use" && isCore(l)).map((l) => l.code)).toEqual(
+      ["U0.1", "U0.4", "U1.1", "U1.2", "U1.5", "U1.6", "U2.1", "U2.2", "U2.4", "U2.5", "U3.1", "U3.4"],
+    ));
+  it("has every lesson outside Use on it", () => expect(lessons.filter((l) => l.block !== "use" && l.deeper)).toEqual([]));
+});

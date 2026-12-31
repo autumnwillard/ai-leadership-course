@@ -3,7 +3,8 @@ import { cache } from "react";
 import { and, asc, desc, eq, inArray, isNotNull, sql } from "drizzle-orm";
 import { connection } from "next/server";
 import { db, dbReady, schema } from "./db";
-import { getAllLabs, getCourse, getDiagnostic, getDiagnosticModules } from "./content";
+import { getAllLabs, getCourse, getDiagnostic, getDiagnosticModules, getOutline, getQuiz } from "./content";
+import { quizQuestions } from "./path";
 import { computeMastery, labEvidence, type Evidence, type MasteryResult } from "./mastery";
 import { suggestModules, type DiagnosticAnswer, type Suggestion } from "./diagnostic";
 
@@ -28,16 +29,6 @@ export async function getLessonProgress(lessonKey: string) {
     .select()
     .from(schema.lessonProgress)
     .where(eq(schema.lessonProgress.lessonKey, lessonKey));
-  return row;
-}
-
-export async function getLastOpenedLesson() {
-  await ready();
-  const [row] = await db
-    .select()
-    .from(schema.lessonProgress)
-    .orderBy(desc(schema.lessonProgress.startedAt))
-    .limit(1);
   return row;
 }
 
@@ -142,7 +133,14 @@ export async function getMasteryMap(at?: Date): Promise<Record<string, MasteryRe
   return out;
 }
 
-export type QuizRunSummary = { run: string; correct: number; answered: number; at: Date };
+export type QuizRunSummary = {
+  run: string;
+  correct: number;
+  answered: number;
+  /** How many questions the quiz had in this run. Missing on runs from before quizzes could vary. */
+  of?: number;
+  at: Date;
+};
 
 /** Past runs through a quiz, most recent first, from attempts tagged with a run id. */
 export async function getQuizRuns(questionIds: string[]): Promise<QuizRunSummary[]> {
@@ -154,9 +152,9 @@ export async function getQuizRuns(questionIds: string[]): Promise<QuizRunSummary
     .where(and(eq(schema.attempts.source, "quiz"), inArray(schema.attempts.itemId, questionIds)));
   const runs = new Map<string, QuizRunSummary>();
   for (const r of rows) {
-    const run = (r.answer as { run?: string } | null)?.run;
+    const { run, of } = (r.answer ?? {}) as { run?: string; of?: number };
     if (!run) continue;
-    const s = runs.get(run) ?? { run, correct: 0, answered: 0, at: r.at };
+    const s = runs.get(run) ?? { run, of, correct: 0, answered: 0, at: r.at };
     s.answered++;
     if (r.correct) s.correct++;
     if (r.at > s.at) s.at = r.at;
@@ -164,6 +162,19 @@ export async function getQuizRuns(questionIds: string[]): Promise<QuizRunSummary
   }
   return [...runs.values()].sort((a, b) => b.at.getTime() - a.at.getTime());
 }
+
+/**
+ * A module's quiz for this learner: the questions they're asked (lib/path.ts), the last run they
+ * finished, and whether it passed. A pass stands when finishing a deeper lesson adds questions.
+ */
+export const getQuizState = cache(async (moduleId: string) => {
+  const quiz = await getQuiz(moduleId);
+  if (!quiz) return undefined;
+  const [outline, progress, runs] = await Promise.all([getOutline(), getLessonProgressMap(), getQuizRuns(quiz.questions.map((q) => q.id))]);
+  const questions = quizQuestions(quiz.questions, outline.filter((l) => l.module.id === moduleId), progress);
+  const last = runs.find((r) => r.answered >= (r.of ?? quiz.questions.length));
+  return { quiz, questions, leftOut: quiz.questions.length - questions.length, runs, last, passed: !!last && last.correct / last.answered >= quiz.pass };
+});
 
 export type DiagnosticResult = {
   at: Date;

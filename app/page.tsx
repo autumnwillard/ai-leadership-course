@@ -7,6 +7,7 @@ import { BootSequence } from "@/components/home/boot-sequence";
 import { InstrumentDeck } from "@/components/home/instrument-deck";
 import { readouts } from "@/components/home/readouts";
 import { LabTag } from "@/components/course/lab-tag";
+import { TotalTime } from "@/components/course/lesson-time";
 import { Icon } from "@/components/ui/icon";
 import "@/components/home/home.css";
 
@@ -37,8 +38,13 @@ async function HomeStage() {
   return (
     <>
       <div className="home-intro">
+        <p className="home-for">
+          For product and engineering managers. By the end you can give an AI agent real work and check it, judge an AI proposal, and help your team
+          do the same.
+        </p>
         <p>
-          <Num>{m.total}</Num> lessons are ready. <Num>{m.planned}</Num> more are planned, and marked “Coming later”.
+          The core path is <Num>{m.total}</Num> lessons, about <TotalTime time={m.time} long />. <Num>{m.planned}</Num> more lessons are planned,
+          and marked “Coming later”.
         </p>
       </div>
       <div className="home-stage">
@@ -58,7 +64,7 @@ function menuItems(m: HomeModel): MenuItem[] {
   const quizNext = !!(m.finished?.quizHref && !m.finished.quizPassed);
   const cont: MenuItem =
     m.state === "course-done"
-      ? { key: "continue", label: "Continue", href: "/review", status: "Course complete · keep it fresh" }
+      ? { key: "continue", label: "Continue", href: "/review", status: "Core path complete · keep it fresh" }
       : m.state === "module-done" && m.finished
         ? {
             key: "continue",
@@ -84,7 +90,7 @@ function menuItems(m: HomeModel): MenuItem[] {
             label: m.state === "new" ? "Start" : "Continue",
             href: n?.href ?? "/map",
             status: n ? (
-              <>
+              <span>
                 <Num>{n.code}</Num> {n.title}
                 {n.started && (
                   <>
@@ -92,7 +98,7 @@ function menuItems(m: HomeModel): MenuItem[] {
                     · step <Num>{n.step}</Num> of <Num>{n.steps}</Num>
                   </>
                 )}
-              </>
+              </span>
             ) : (
               "Open the course map"
             ),
@@ -108,7 +114,13 @@ function menuItems(m: HomeModel): MenuItem[] {
           <Num>
             {m.done}/{m.total}
           </Num>{" "}
-          lessons · course map
+          core lessons
+          {m.deeper.done > 0 && (
+            <>
+              {" "}
+              · <Num>{m.deeper.done}</Num> deeper
+            </>
+          )}
         </>
       ),
     },
@@ -118,16 +130,19 @@ function menuItems(m: HomeModel): MenuItem[] {
       href: "/labs",
       status: (
         <>
-          <Num>
-            {m.labs.done}/{m.labs.total}
-          </Num>{" "}
-          done
-          {m.labs.next && (
-            <>
-              {" "}
-              · next <Num>{m.labs.next.code}</Num> {m.labs.next.lab && <LabTag where={m.labs.next.lab.where} compact />}
-            </>
-          )}
+          <span className="nolabs-only">Turned off in Settings</span>
+          <span className="labs-only gm-status-in">
+            <Num>
+              {m.labs.done}/{m.labs.total}
+            </Num>{" "}
+            done
+            {m.labs.next && (
+              <>
+                {" "}
+                · next <Num>{m.labs.next.code}</Num> {m.labs.next.lab && <LabTag where={m.labs.next.lab.where} compact />}
+              </>
+            )}
+          </span>
         </>
       ),
     },

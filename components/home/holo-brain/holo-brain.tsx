@@ -95,10 +95,10 @@ export function HoloBrain({ brain, id }: { brain: HomeModel["brain"]; id: string
   const [card, setCard] = useState<typeof CardModule | null>(null);
   const wantRef = useRef<string | null>(null); // opened from the keyboard before the renderer loaded
 
-  const { lessons, done, current, due } = brain;
+  const { lessons, done, current, due, progress } = brain;
   const data = useMemo<HoloData>(
-    () => ({ lessons, done: new Set(done), current, due: new Set(due) }),
-    [lessons, done, current, due],
+    () => ({ lessons, done: new Set(done), current, due: new Set(due), progress }),
+    [lessons, done, current, due, progress],
   );
   const dataRef = useRef(data);
   const brainRef = useRef(brain);
@@ -108,7 +108,7 @@ export function HoloBrain({ brain, id }: { brain: HomeModel["brain"]; id: string
   const written = brain.lessons.filter((l) => l.written).length;
   const label = [
     `Course network shaped like a brain: ${n} lessons, ${written} of them written so far, ${brain.done.length} done.`,
-    cur ? `Current lesson ${cur.code} ${cur.title}.` : brain.done.length === written ? "Every lesson is done." : "",
+    cur ? `Current lesson ${cur.code} ${cur.title}.` : brain.done.length ? "Every core lesson is done." : "",
     brain.due.length ? `${brain.due.length} ${brain.due.length === 1 ? "lesson has" : "lessons have"} review cards due.` : "No reviews due.",
     "Agent-lab lessons are diamonds.",
   ]

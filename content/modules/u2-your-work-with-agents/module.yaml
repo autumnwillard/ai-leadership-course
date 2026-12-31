@@ -71,6 +71,7 @@ lessons:
       whereWhy: "The agent works from a spreadsheet of 144 customers in the lab folder, and shows you how it got each number."
       folder: u2-2-data-analysis
   - slug: 03-writing
+    deeper: true
     title: "Get honest criticism of your writing"
     summary: "Ask an agent what's wrong with your proposal instead of what it thinks, then check that its fixes are true."
     minutes: 28
@@ -152,6 +153,7 @@ lessons:
       whereWhy: "A skill is a folder of files that Claude Code loads from .claude/skills/. You write it, then test it in a fresh session in the same folder."
       folder: u2-5-package-it
   - slug: 06-make-a-skill-good
+    deeper: true
     title: "Find out if a skill is helping, and fix it"
     summary: "Compare an agent's work with and without a skill, rewrite one that makes things worse, and check a skill from somebody else before you use it."
     minutes: 30
@@ -183,6 +185,7 @@ lessons:
       whereWhy: "You test a skill in fresh Claude Code sessions, rewrite its files, and run a script that checks the results."
       folder: u2-6-better-skills
   - slug: 07-your-agent-setup
+    deeper: true
     title: "Set up a folder for your own work"
     summary: "Give an agent your rules, the steps for one job and the documents it needs, so you don't have to explain them every time."
     goals:
@@ -211,6 +214,7 @@ lessons:
       whereWhy: "You build a folder that Claude Code starts in, with files and a connection it loads by itself."
       folder: u2-7-agent-setup
   - slug: 08-shorten-claude-md
+    deeper: true
     title: "Keep your CLAUDE.md short"
     summary: "Take a file that has grown for a year, cut what isn't helping, and see whether the agent's work gets better or worse."
     goals:
@@ -246,6 +250,7 @@ lessons:
       whereWhy: "Claude Code loads the file by itself, and you can compare its work before and after your cuts."
       folder: u2-8-shorten
   - slug: 09-share-claude-md
+    deeper: true
     title: "Share a CLAUDE.md with your team"
     summary: "Work out which rules belong to everyone and which are only yours, and put each one where the right people's agents will read it."
     goals:
@@ -271,6 +276,7 @@ lessons:
     minutes: 20
     objectives: [u2.claude-md]
   - slug: 10-conflicting-rules
+    deeper: true
     title: "Find rules that contradict each other"
     summary: "When two rules disagree, the agent may follow either one. Find the pairs that clash, work out which rule is right, and fix the other."
     goals:

@@ -3,7 +3,7 @@
 import { refresh } from "next/cache";
 import { and, eq } from "drizzle-orm";
 import { db, dbReady, schema } from "@/lib/db";
-import { bumpActivity } from "@/lib/progress";
+import { bumpActivity, getQuizState } from "@/lib/progress";
 import { getDiagnostic, getQuiz } from "@/lib/content";
 import { gradeQuestion, type QuizAnswer } from "@/lib/quiz";
 import { getScenario } from "@/lib/scenario-loader";
@@ -80,14 +80,14 @@ export async function recordQuizAnswer(input: {
   const q = quiz?.questions.find((x) => x.id === input.questionId);
   if (!q) throw new Error(`Unknown quiz question ${input.moduleId}/${input.questionId}`);
   const correct = gradeQuestion(q, input.value);
-  await dbReady();
+  const of = (await getQuizState(input.moduleId))?.questions.length;
   await db.insert(schema.attempts).values({
     itemId: q.id,
     objectiveId: q.objective,
     source: "quiz",
     correct,
     confidence: input.confidence,
-    answer: { run: input.run, value: input.value },
+    answer: { run: input.run, value: input.value, of },
     at: new Date(),
   });
   await noteConfidentMiss({ objectiveId: q.objective, correct, confidence: input.confidence });

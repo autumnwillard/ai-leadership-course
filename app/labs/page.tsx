@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getAllLabs, isLessonWritten, lessonKey } from "@/lib/content";
 import { getLabOutcomes, getLessonProgressMap } from "@/lib/progress";
+import { DeeperTag } from "@/components/course/deeper-tag";
 import { LabTag } from "@/components/course/lab-tag";
 import { HudFrame, TickRail } from "@/components/ui/panel";
 import { Icon } from "@/components/ui/icon";
@@ -67,6 +68,9 @@ export default async function LabsPage() {
           <p className="labs-summary">
             Hands-on labs you run in your own agent. Each one says where to run it, and calls out model tier and
             effort only when they matter.
+          </p>
+          <p className="labs-summary nolabs-only">
+            You said you can&apos;t run labs, so lessons hide them. You can change that in <Link href="/settings">Settings</Link>.
           </p>
           <ul className="labs-stats">
             <li>
@@ -152,6 +156,7 @@ function LabGroups({ groups, progress }: { groups: Groups; progress?: Progress }
                       <span className="labs-body">
                         <span className="labs-t">{lab.title}</span>
                         <span className="labs-meta">
+                          {lesson.deeper && <DeeperTag />}
                           <LabTag where={lab.where} />
                           <span className="num labs-min">~{lab.minutes} min</span>
                         </span>

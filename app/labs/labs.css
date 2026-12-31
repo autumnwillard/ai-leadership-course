@@ -122,3 +122,4 @@
 
 .labs-later { margin: 1.25rem 0 0; color: var(--dim); }
 .labs-later .num { color: var(--fg); }
+.labs-summary a { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }

@@ -34,6 +34,8 @@ The app never calls an AI model. Agent labs give instructions to run in your own
 
 Lessons without an `.mdx` file show as "Coming later". Totals and progress count written lessons only.
 
+**The core path.** A lesson with `deeper: true` in `module.yaml` is optional. The app labels it "Go deeper", leaves it out of progress and of "Next lesson", and asks its quiz questions only after the learner finishes it. If several lessons teach a question's objective, name the right one with `lesson: <slug>` in `quiz.yaml`. The rules are in `lib/path.ts`.
+
 ## Checks
 
 ```sh

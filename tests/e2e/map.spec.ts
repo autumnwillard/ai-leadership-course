@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { createClient } from "@libsql/client";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { LESSONS } from "./course";
+import { CORE, LESSONS } from "./course";
 
 // Missions, /map (DESIGN.md §5.6): the lesson to pick up, jump links to each block, then every
 // block, module and lesson as plain links. Progress is seeded in the test DB only, and removed
@@ -69,7 +69,7 @@ test("a new learner is told where to start", async ({ page }) => {
   await open(page);
   await expect(page).toHaveTitle(/Missions/);
   await expect(page.getByRole("heading", { level: 1, name: "Missions" })).toBeVisible();
-  await expect(page.locator("#main").getByText(/^0 of \d+ lessons done$/)).toBeVisible();
+  await expect(page.locator(".m-count")).toHaveText(/^0 of \d+ core lessons done$/);
   const strip = page.getByRole("region", { name: "Start with this lesson" });
   await expect(strip).toContainText(/U0\.1\s*What AI is/);
   await expect(strip).toContainText(/\d+ min/);
@@ -84,13 +84,13 @@ test("a new learner is told where to start", async ({ page }) => {
 test("a returning learner continues the lesson in progress", async ({ page }) => {
   await seed([[DONE, "completed"], [NOW, "started"]]);
   await open(page);
-  await expect(page.locator("#main").getByText(/^1 of \d+ lessons done$/)).toBeVisible();
+  await expect(page.locator(".m-count")).toHaveText(/^1 of \d+ core lessons done$/);
   const strip = page.getByRole("region", { name: "Pick up here" });
   await expect(strip).toContainText("In progress");
   await expect(strip.getByRole("link", { name: "Continue U1.2" })).toHaveAttribute("href", `/m/${NOW}`);
 
   const u1 = mod(page, /^U1/);
-  await expect(u1).toContainText(/1 of \d+ done/);
+  await expect(u1).toContainText(/1 of 4 core lessons done/);
   await expect(u1.locator(`a[href="/m/${DONE}"]`)).toContainText("Completed");
   const current = page.getByRole("article").locator("[aria-current]");
   await expect(current).toHaveCount(1);
@@ -104,17 +104,29 @@ test("after a finished lesson, the next one in order is up", async ({ page }) =>
   await expect(page.getByRole("region", { name: "Pick up here" }).getByRole("link", { name: "Start U1.2" })).toBeVisible();
 });
 
-test("with every written lesson done, the strip points to Review", async ({ page }) => {
+test("with every core lesson done, the strip points to Review", async ({ page }) => {
   await open(page);
-  const hrefs = await page.locator(".m-row").evaluateAll((els) => els.map((e) => e.getAttribute("href")!));
-  const written = hrefs.map((h) => h.replace("/m/", "")).filter((k) => existsSync(`content/modules/${k}.mdx`));
-  expect(written.length).toBeGreaterThan(0);
-  await seed(written.map((k) => [k, "completed"]));
+  await seed(CORE.map((l) => [l.key, "completed"]));
   await page.reload();
   const strip = page.getByRole("region", { name: "All caught up" });
-  await expect(strip).toContainText("finished every lesson", NAV);
+  await expect(strip).toContainText("finished the core path", NAV);
   await expect(strip.getByRole("link", { name: "Go to Review" })).toHaveAttribute("href", "/review");
   await expect(page.getByRole("article").locator("[aria-current]")).toHaveCount(0);
+});
+
+test("deeper lessons say so, are never up next, and can be continued", async ({ page }) => {
+  await open(page);
+  await expect(page.locator(".m-row").getByText("Go deeper", { exact: true })).toHaveCount(LESSONS.filter((l) => l.deeper).length);
+  const row = (code: string) => page.locator(".m-row", { has: page.getByText(code, { exact: true }) });
+  await expect(row("U1.3")).toContainText("Go deeper");
+  await expect(row("U1.2")).not.toContainText("Go deeper");
+  await seed([[DONE, "completed"], [NOW, "completed"]]);
+  await page.reload();
+  await expect(pick(page).getByRole("link", { name: "Start U1.5" })).toBeVisible(NAV);
+  await seed([["u1-agent-craft/03-context-that-persists", "started"]]);
+  await sql([{ sql: "UPDATE lesson_progress SET started_at = started_at + 1000 WHERE status = 'started'" }]);
+  await page.reload();
+  await expect(pick(page).getByRole("link", { name: "Continue U1.3" })).toBeVisible(NAV);
 });
 
 for (const width of [1280, 390]) {

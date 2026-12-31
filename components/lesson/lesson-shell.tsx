@@ -18,6 +18,8 @@ export type LessonGoal = { text: string; step: number };
 
 export type LessonLink = { href: string; title: string };
 
+type DeeperLinks = { code: string; lessons: LessonLink[] };
+
 /**
  * The lesson frame below the server-rendered title block (DESIGN §5.6): steps rail, reading
  * plate and sticky bar. The whole lesson is on the page and nothing is gated: steps fade in as
@@ -36,6 +38,7 @@ export function LessonShell({
   prev,
   next,
   quiz,
+  deeper,
   savedAnswers = {},
 }: {
   lessonKey: string;
@@ -51,8 +54,10 @@ export function LessonShell({
   completed: boolean;
   prev?: LessonLink;
   next?: LessonLink;
-  /** The module's quiz, on the module's last lesson. */
+  /** The module's quiz, from its last core lesson on. */
   quiz?: LessonLink;
+  /** The module's other deeper lessons that aren't finished. */
+  deeper: DeeperLinks;
   /** Latest answer per check/predict id, restored when the lesson is revisited. */
   savedAnswers?: Record<string, SavedAnswer>;
 }) {
@@ -220,6 +225,7 @@ export function LessonShell({
                 )}
               </p>
               <LessonLinks prev={prev} next={next} quiz={quiz} />
+              <GoDeeper {...deeper} />
             </div>
           </div>
         </div>
@@ -263,7 +269,26 @@ export function LessonShell({
   );
 }
 
-/** Previous and next lesson by name, and the module quiz after a module's last lesson. */
+/** The deeper lessons left in the module: offered, folded away, and never the next step. */
+function GoDeeper({ code, lessons }: DeeperLinks) {
+  if (!lessons.length) return null;
+  return (
+    <details className="lsn-deeper">
+      <summary>
+        Go deeper in {code}: {lessons.length} optional {lessons.length === 1 ? "lesson" : "lessons"}
+      </summary>
+      <ul>
+        {lessons.map((l) => (
+          <li key={l.href}>
+            <Link href={l.href}>{l.title}</Link>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
+/** Previous and next lesson by name, and the module quiz after a module's last core lesson. */
 export function LessonLinks({ prev, next, quiz }: { prev?: LessonLink; next?: LessonLink; quiz?: LessonLink }) {
   if (!prev && !next && !quiz) return null;
   return (
