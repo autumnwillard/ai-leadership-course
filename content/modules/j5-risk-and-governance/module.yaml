@@ -2,13 +2,15 @@ id: j5-risk-and-governance
 code: J5
 title: "What can go wrong with agents"
 block: judge
-hours: 1.0
-summary: "Give agents real work without nasty surprises. You'll keep a hidden instruction from leaking your data, and limit what an agent can break when it gets something wrong."
+hours: 0.9
+summary: "Give agents real work without nasty surprises. You'll keep a hidden instruction from leaking your data, limit what an agent can break, and make sure that somebody understands the work that matters."
 objectives:
   - id: j5.inject
     text: "Recognize when an agent has private data, untrusted input and a way to send things out, and remove one."
   - id: j5.access
     text: "Find out what an agent could break, and limit that before you leave it alone."
+  - id: j5.grasp
+    text: "Notice when work is shipping that nobody understands, and decide what somebody has to understand."
 lessons:
   - slug: 01-inject-your-own-agent
     title: "Keep a hidden instruction from leaking your data"
@@ -65,3 +67,22 @@ lessons:
         for: "What Claude Code's own sandbox covers"
       - fact: sandbox-whole-app
         for: "How to close off the whole app, and what can still leak"
+  - slug: 03-work-nobody-understands
+    title: "Notice when nobody understands the work"
+    summary: "Agents can ship code and plans that pass every check and that nobody can explain. Decide which parts somebody has to understand, and keep your speed on the rest."
+    minutes: 15
+    objectives: [j5.grasp]
+    goals:
+      - text: "Decide which of an agent's work somebody has to understand, and which is fine without."
+        practice: "Choose what your team has to know"
+      - text: "Find out whether you understand something, or have only agreed with it."
+        practice: "See if you could explain it"
+      - text: "Explain a piece of an agent's work in a few sentences, without looking at it."
+        practice: "Three habits that cost a few minutes"
+    sources:
+      - fact: willison-cognitive-debt-often-fine
+        for: "Why you don't have to understand everything an agent builds"
+      - fact: storey-cognitive-debt-student-team
+        for: "The student team that could no longer change its own software"
+      - fact: anthropic-coding-skill-formation
+        for: "How people who learned with an AI assistant did on a quiz, and what the study can't show"

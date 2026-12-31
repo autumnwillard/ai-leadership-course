@@ -20,7 +20,7 @@
 >
 > ⭐ marks a **core** lesson in the Use block. The other Use lessons are optional, and the app labels them "Go deeper". Every lesson in the other blocks is core.
 >
-> **Total ≈ 30 h:** Use 11.5 · Judge 4.75 · Lead 1.9 · Engineering 3 · Product 6.1 · Capstones 2.5 (with slack for labs running long). **36 agent labs.**
+> **Total ≈ 29 h:** Use 11.5 · Judge 4.25 · Lead 1.9 · Engineering 3 · Product 6.1 · Capstones 2.5 (with slack for labs running long). **36 agent labs.**
 
 ---
 
@@ -68,7 +68,7 @@
 
 ---
 
-# Shared: Judge (4.75 h)
+# Shared: Judge (4.25 h)
 
 ### J1. Concepts that drive decisions (0.75 h)
 1. **Choose a model, and how hard it should think.** Tiers, effort and the cost/quality/speed tradeoff → set both for a team's AI jobs and test them.
@@ -94,10 +94,10 @@
 3. 🧪 [T] **The misleading dashboard.** An agent analyzes the usage export, you catch the denominator trick, then write a 3-sentence exec summary with a baseline.
 4. **Exec Q&A.** Including "why aren't we 10x?" → simulator.
 
-### J5. What can go wrong with agents (1.1 h)
+### J5. What can go wrong with agents (0.9 h)
 1. 🧪 [T] **Keep a hidden instruction from leaking your data.** Text from outsiders, private data and a way out → run a guesthouse for a day, then try three settings on a real agent.
 2. **Limit what an agent can break.** What it could do, not what it's meant to do; rules, approvals and sandboxes → one bad night with an agent that had too much access.
-3. **Notice when nobody understands the work.** Work that passes every check and that nobody can explain, and skills that fade.
+3. **Notice when nobody understands the work.** Ship a ferry line's app with agents and choose what somebody has to know → then find out if you could explain four rules you just accepted.
 
 ---
 

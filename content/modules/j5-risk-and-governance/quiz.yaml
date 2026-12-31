@@ -1,6 +1,6 @@
 # J5 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
 title: "What can go wrong with agents quiz"
-intro: "Six situations about hidden instructions and limits for agents. For each one, pick what you'd do and say how sure you are. You need all but one right to pass, and you can retake it any time."
+intro: "Nine situations about hidden instructions, limits for agents, and work that nobody understands. For each one, pick what you'd do and say how sure you are. You need eight right to pass, and you can retake it any time."
 pass: 0.8
 questions:
   # 01 · Keep a hidden instruction from leaking your data
@@ -112,3 +112,58 @@ questions:
         correct: true
         why: "If the connector turns out to be bad, it can reach a copy of your recipes and not the pay details. You could start this week."
     explain: "You often can't be sure about something from the internet, even after you've looked into it. So decide what it could reach if you turned out to be wrong about it, and move anything that would really hurt."
+
+  # 03 · Notice when nobody understands the work
+  - id: j5.q.which-to-learn
+    objective: j5.grasp
+    lesson: 03-work-nobody-understands
+    type: single
+    scenario: "You run a small music school. Agents have built four things for you this month, and all of them seem to work. You have one free afternoon, enough to really learn how one of them does its job."
+    prompt: "Which one do you learn?"
+    options:
+      - text: "The poster maker, which puts each concert's date and photo on a page"
+        why: "You see every poster before you print it. If one is wrong, you make another."
+      - text: "The billing script, which works out what each family owes after missed lessons"
+        correct: true
+        why: "A mistake takes money from people, and you might not notice it. Families will also ask why they owe what they owe."
+      - text: "The practice game, which 60 of your students play and which took the longest to build"
+        why: "It's the biggest, and the students would tell you quickly if it broke. Nobody is hurt if it's down for a day."
+      - text: "The script that renames your sheet music files, because you run it every single day"
+        why: "You can see the new names, and run it again if they're wrong. Using something often doesn't mean that you have to know how it works."
+    explain: "Size and how often you use it are easy to notice, but they don't tell you what a mistake would do. Ask who'd be hurt, whether you'd see it, and who might ask you why."
+
+  - id: j5.q.fourth-fix
+    objective: j5.grasp
+    lesson: 03-work-nobody-understands
+    type: single
+    scenario: "You manage the team behind a library's website. For the third time this month, members can't renew books on a Sunday. Each time an agent found a cause and fixed it, and the tests passed. You ask Jo, who shipped the renewals, what decides whether a book can be renewed. \"I'd have to ask the agent,\" Jo says."
+    prompt: "What do you do first?"
+    options:
+      - text: "Have the agent try once more, on a stronger model and with all three earlier fixes to read"
+        why: "It may find something. But nobody could tell whether the fourth fix is any better than the first three."
+      - text: "Have the agent add a test for Sundays, so that you'll know at once if it happens again"
+        why: "That's useful, and you'd find out sooner. You still wouldn't know why it keeps happening."
+      - text: "Give Jo a day to work out how renewals are decided, and to explain it to you"
+        correct: true
+        why: "Then somebody can tell a real cause from a guess, and can judge the agent's next fix."
+      - text: "Ask the team to read every line that agents write from now on, starting with renewals"
+        why: "They'd soon fall behind and start to skim. One part needs somebody who knows it, and most of the others don't."
+    explain: "Fixing the same thing again and again is a sign that nobody knows how it works. Jo can use the agent to learn it, by asking questions and then checking the answers on the real website."
+
+  - id: j5.q.slow-week
+    objective: j5.grasp
+    lesson: 03-work-nobody-understands
+    type: single
+    scenario: "You lead product at a company that makes a travel app. Last spring, agents took over reading customers' comments, and you get a one-page summary every Monday. This week, it says that customers love the new packing list. It strikes you that you haven't read a comment yourself since April, and that you've no idea if that's right."
+    prompt: "What do you change?"
+    options:
+      - text: "Read 20 of the comments yourself, now and once a month, and compare them with the page"
+        correct: true
+        why: "It takes less than an hour. You find out if this summary is right, and you stay able to judge the next one."
+      - text: "Go back to reading all of the comments yourself, since it's your job to know customers"
+        why: "You'd know them well, and lose hours every week that the agent saves you. A few are enough to keep your judgment."
+      - text: "Ask the agent to say how sure it is about each point, and to add three quotes for each"
+        why: "Quotes help, but the agent still chose them. You wouldn't see what it left out."
+      - text: "Nothing yet, since the summaries have been good and nobody has complained"
+        why: "You can't say that they've been good. Nobody has compared one with the comments since April."
+    explain: "You can hand over the work and keep the skill of judging it, if you still do a little of it by hand. Pick the work where people rely on your judgment, and let the rest go."
