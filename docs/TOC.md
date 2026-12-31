@@ -132,7 +132,7 @@
 *Artifact: the repo diff from E2.2.*
 
 ### E3. Review, quality and security (1.25 h)
-1. **When PR volume triples.** Where the queue moves: review, then tests, then merging. What an AI reviewer catches and misses → bottleneck simulator.
+1. **Keep up when code changes triple.** Where the wait moves: reading, then tests, then merging. What an AI reviewer catches and misses, and the case for fewer changes → four weeks of one team's changes, then ten comments from an AI reviewer.
 2. 🧪 [T] **Turn a repeated review comment into a check.** Decide which repeated comments a script could catch, and which to make impossible or leave to a person. Test the check on good and bad changes, run it on everybody's, and tell the team.
 3. **Risk-classified review lanes.** Which changes a person must read, and which an AI reviewer can clear → design lanes for a fictional codebase.
 4. **Agent security controls.** Sandboxing, least privilege, secrets → the "can it access prod?" and "can it run overnight or auto-merge?" Ask cards.

@@ -1,0 +1,151 @@
+import { DoorsToy } from "@/components/toys/doors-toy";
+import { RemarksToy } from "@/components/toys/remarks-toy";
+import { WaitSigns } from "@/components/visuals/doors";
+
+<Step>
+
+## Find out where the changes are waiting
+
+In this lesson you'll find out why a team that writes three times as many code changes can get less to its customers, and what you can do about it.
+
+You manage eight engineers at Larkspur, a made-up company that sells a scheduling app to clinics. A year ago, your team made about eight changes to the app a day. Now the engineers work with agents, and they make 24.
+
+Each change goes through the same three steps before clinics get it:
+
+1. **Somebody reads it.** The engineer sends it in as a **pull request**, which is a change that waits for somebody else to agree to it. Lena, your most senior engineer, reads most of them.
+2. **It's tested.** A shared computer tries out the app with the change in it, to see if anything stopped working.
+3. **It's put together with everybody else's.** This is called **merging**. All the changes made that day have to work in the same app.
+
+Those steps were set up for eight changes a day, and about eight still get through. But agents also make changes that nobody asked for, and those wait in the same lines. So of the 12 changes a day that a clinic or a colleague did ask for, only four get out. It used to be seven.
+
+You can fix one thing a week. Before you choose, look at the changes that are waiting.
+
+<DoorsToy />
+
+</Step>
+
+<Step>
+
+## Read the signs on your own team
+
+Fixing one step moved the wait to the next. When more changes got read, they stopped at the tests. When the tests worked, changes met each other and broke. And if you fixed a step that wasn't holding anything up yet, clinics got nothing more that week. So a plan like "buy an AI reviewer" is really a plan for one step, and you need to know what comes after it.
+
+Anthropic, which sells Claude, went through this in the same order. "Once PR review gets accelerated, CI starts feeling the pressure," [one of its engineers wrote](https://claude.com/blog/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic). PR is short for pull request, and CI is the shared computer that runs the tests. A month later, another team there [described the last step](https://www.anthropic.com/engineering/redesigning-source-control): so many changes go in while the tests are running that they "can conflict", and it says that agents can usually repair that. Few teams have that many changes, or that many agents to clean up after them.
+
+You don't need a dashboard to find the wait on your team. Pick ten changes that went in last week, look at what happened to each one, and compare it with this:
+
+<WaitSigns />
+
+The sign that people miss most often is the test that fails at random. Engineers call it a **flaky test**. When there were eight changes a day, running it again was a small nuisance. At 24, those second tries fill the computers, and people learn that a failed test means nothing. Then they ignore the one that was right.
+
+For the third step, your code site may have a tool called a **merge queue**. It lines up the changes and [tests each one together with those ahead of it](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue) before it goes in. That's how you'd catch the two reminder changes that each worked alone. It needs reliable tests, because one random failure holds up everybody behind it.
+
+<Check
+  id="e3-1.check-signs"
+  objective="e3.flow"
+  question="You manage the engineers at a company that runs gyms. Their changes are read within an hour, and the tests take ten minutes and rarely fail. Still, a finished change takes three days to reach members. Twice last week the app broke after two changes went in, and everything stopped until somebody took one out. What do you try first?"
+  options={[
+    "Add an AI reviewer that reads each change before a person does",
+    "Rent more computers, so that the tests take five minutes",
+    "Test each change together with the ones going in ahead of it",
+    "Ask two more engineers to read changes in the afternoon",
+  ]}
+  answer={2}
+  why={{
+    0: "Changes are read within an hour already. The reviewer would see each one alone, and alone they were fine.",
+    1: "You'd save five minutes out of three days. The tests pass, but they never try the two changes together.",
+    3: "They'd shorten a wait of an hour. The three days come after that.",
+  }}
+  explain="The signs point to the last step: each change was fine, and the app broke when they met. Testing them together finds that before they go in, so one bad pair no longer stops everybody. It will give the tests more to do, so look at those again in a few weeks."
+/>
+
+</Step>
+
+<Step>
+
+## Answer an AI reviewer's comments
+
+Many teams start with an AI reviewer, because it can read all 24 changes and it doesn't get tired. In the first puzzle it did help. But somebody has to answer what it writes, so try that job for one change.
+
+<RemarksToy />
+
+The reviewer was good at one thing here. It worked through every step and found a case that the engineer hadn't thought of. That's what to use it for: **concrete mistakes that can be found by reading the change.**
+
+There were two things it couldn't do:
+
+- **Say that the change shouldn't exist.** It was asked whether the code was right, and it answered that. Whether clients should get this text is a question about people.
+- **Know what your team never wrote down.** Researchers looked at 470 conversations about AI reviewers' comments that hadn't led to a fix. The two most common reasons were that the comment was wrong and that [the code was that way on purpose](https://arxiv.org/abs/2607.21997).
+
+It also used up attention. After six comments that don't matter, most of us stop reading properly, and the seventh looks like the rest. In another study, of an AI reviewer called CodeRabbit, engineers [turned down 56% of the comments and accepted 36%](https://arxiv.org/abs/2607.03316). It only counted comments that somebody had answered, up to September 2025, so today's reviewers may do better or worse. You can count this on your own team.
+
+So before you turn one on for everybody:
+
+1. **Ask it only for mistakes that would break something,** and to say what would happen. "The name could be clearer" isn't one. If your team really cares about names, a script can check them.
+2. **Count what people do with its comments.** If they skip most of them, ask it for fewer. It's better to get two comments that people read than ten that they don't.
+3. **Write down the reasons** that only your team knows, where the reviewer can read them. One line about what happened in May would have been enough.
+4. **Keep a person on the question it can't answer:** do we want this?
+
+</Step>
+
+<Step>
+
+## Make the case for fewer changes
+
+There's another option, and people rarely like it: start less work. In the first puzzle, it nearly doubled what clinics got in a week, without anybody reading faster. Half of the changes weren't for anyone, and they were waiting in the same lines as the rest.
+
+Something like this may be common. A [December 2026 paper](https://fion.ac/jellyfish.pdf) looked at several hundred companies that started using coding agents. Each person sent in 35.7% more pull requests, but finished only 13.7% more tasks, and that second number could partly be chance. The paper hasn't been reviewed by other researchers yet.
+
+**Smaller changes** help as well, because a person can read one properly between two other jobs. Google's advice to its engineers is that [100 lines is usually reasonable and 1,000 is usually too large](https://google.github.io/eng-practices/review/developer/small-cls.html). An agent will happily write 1,000. But if you split a big change into five, there are five to test and put together, so do this along with fixing the tests, and leave out the parts nobody needs.
+
+Starting less has a real cost. Some of the ideas that go on the list are good, and engineers who enjoy what they can now make will feel held back. It's also hard to explain to a boss who pays for agents and sees them idle.
+
+<WriteThenCompare
+  prompt="Gwen, Larkspur's VP of Product, has heard that you want to go from 24 new changes a day to 13, and asks: “We pay for these agents. Why would we use them less?” Write your answer in four or five sentences."
+  rows={7}
+  checklist={[
+    "Says what clinics get now, not only how busy the team is.",
+    "Says where the changes are waiting, in words that Gwen would use.",
+    "Admits what you'd give up.",
+    "Says what will be better, by when, and what you'd do if it isn't.",
+  ]}
+>
+
+> We make three times as many changes as last year, and clinics get fewer of the ones they asked for: four a day, down from seven. The rest are waiting for somebody to read and test them, and about half of those are ideas that nobody asked for. So for the next three weeks, I'd like us to start only what a clinic or one of us has asked for, and to use the spare time to repair the tests that keep failing for no reason. We'll have to put some good ideas on a list, and you and I can pick from it every Monday. By the end of January, clinics should be getting ten a day. If they aren't, I was wrong about where the wait is, and we'll start more again.
+
+</WriteThenCompare>
+
+<Check
+  id="e3-1.check-fewer"
+  objective="e3.flow"
+  question="You run a web team at a museum. Agents tripled its changes, and now 40 are waiting for your two reviewers. The team suggests an AI reviewer. You look at the 40: 24 of them are redesigns of old pages that agents proposed and nobody has asked for. What do you do first?"
+  options={[
+    "Turn on the AI reviewer, and let it approve the redesigns",
+    "Close the redesigns, and keep one list of those worth a second look",
+    "Ask both reviewers to clear the 40 before anything new starts",
+    "Split each redesign into small parts that are quick to read",
+  ]}
+  answer={1}
+  why={{
+    0: "It could tell you whether the code works. Then you'd have 24 new pages to look after, and nobody wanted them.",
+    2: "The two of them would spend most of that time on pages that nobody asked for, while the other 16 wait.",
+    3: "Each part would be easier to read, but there'd be more of them, and still no reason to have them.",
+  }}
+  explain="Closing them takes a few minutes, and the reviewers can get to the 16 that somebody is waiting for. You might lose a good idea, which is why there's a list. An AI reviewer may still be worth trying, on changes that you know you want."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- When changes triple, the wait **moves**: first to the people who read them, then to the tests, then to putting them together.
+- Look at **ten real changes** to see where they waited. Fixing a step that isn't holding things up gets nothing to customers.
+- Repair **tests that fail at random** early. They fill the computers, and they teach people to ignore failures.
+- An AI reviewer finds **concrete mistakes**. It can't tell you **whether the change should exist**, or what your team never wrote down.
+- **Too many comments** hide the one that matters.
+- Try **fewer and smaller changes**. It costs you some ideas, and it's often the quickest fix.
+</Callout>
+
+**Try it this week:** pick ten changes that your team finished last week. For each one, write down when it was sent in, first read, tested and put in, and whether somebody had asked for it. Then you'll know where the wait is, and how much of the work in it you need.
+
+</Step>

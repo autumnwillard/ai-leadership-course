@@ -1,0 +1,23 @@
+/* "Ten comments on one small change" (E3.1). HUD tokens only. */
+.remarks-change { padding: 0.875rem 1rem; border: 1px solid var(--line); background: var(--void); }
+.remarks-change ol { display: grid; gap: 0.25rem; margin: 0.375rem 0 0 1.25rem; list-style: decimal; }
+.remarks-change li::marker { font-weight: 700; color: var(--cyan); }
+.remarks-strip { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0.25rem; margin-top: 1rem; }
+.remarks-strip li { display: grid; place-items: center; height: 1.75rem; border: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.875rem; color: var(--dim); }
+.remarks-strip [data-is="now"] { border-color: var(--violet); color: var(--violet); box-shadow: 0 0 9px -2px var(--violet); }
+.remarks-strip [data-is="fix"] { border-color: var(--cyan); background: var(--hover); color: var(--cyan); }
+.remarks-strip [data-real] { outline: 2px solid var(--amber); outline-offset: 1px; }
+.remarks-now { margin-top: 0.75rem; padding: 0.875rem 1rem 1rem; border: 1px solid var(--violet); background: var(--plate); }
+.remarks-now h4 { color: var(--violet); }
+.remarks-text { min-height: 3.25rem; margin-top: 0.375rem; font-size: 1.0625rem; animation: remarks-in 220ms var(--ease-hud); }
+@keyframes remarks-in { from { opacity: 0; transform: translateX(0.75rem); } }
+.remarks-end { margin-top: 0.75rem; padding: 0.875rem 1rem 1rem; border: 1px solid var(--amber); }
+.remarks-end[data-ok] { border-color: var(--teal); }
+.toy .remarks-end h4 { margin-bottom: 0.375rem; font-family: var(--font-display); font-size: 1.125rem; scroll-margin: 7rem 0 14rem; }
+.remarks-end h4:focus { outline: none; }
+.remarks-sam { margin-top: 0.875rem; padding: 0.75rem 0.875rem; border: 1px solid var(--cyan); background: var(--void); }
+.remarks-all { margin-top: 0.75rem; }
+.remarks-all summary { display: flex; align-items: center; min-height: 2.75rem; color: var(--cyan); cursor: pointer; }
+.remarks-all ol { display: grid; gap: 0.5rem; margin-left: 1.5rem; list-style: decimal; }
+.remarks-all small { display: block; font-size: 0.875rem; color: var(--dim); }
+.remarks-all [data-kind="real"] small { color: var(--amber); }

@@ -1,7 +1,6 @@
 # E3 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
-# Only E3.2 is written so far, so every question is about that lesson.
 title: "Review, quality and security quiz"
-intro: "Four situations about turning repeated review comments into checks. For each one, pick what you'd do and say how sure you are. You need 75% to pass, and you can retake it any time."
+intro: "A few situations about keeping up with more code changes than people can read. For each one, pick what you'd do and say how sure you are. You need 75% to pass, and you can retake it any time."
 pass: 0.75
 questions:
   - id: e3.q.form-dates
@@ -76,3 +75,59 @@ questions:
       - text: "Have an agent rewrite it so that it skips the notes and only looks at code"
         why: "The false alarms would stop. But you'd be looking after a check for a mistake that can't happen anymore."
     explain: "A check is worth having while the mistake can still happen. When it can't, the check is one more thing to look after. Its owner should look now and then at what it has stopped, and say when it's time to delete it."
+
+  # 01 · Keep up when code changes triple
+  - id: e3.q.second-try
+    objective: e3.flow
+    lesson: 01-when-pr-volume-triples
+    type: single
+    scenario: "You manage the engineers at a company that makes a parking app. With agents, they send in three times as many changes as last year. You follow ten of them. Each was read within two hours, and then spent most of a day at the tests. Seven of the ten failed a test, and then passed when somebody ran it again without changing anything."
+    prompt: "What do you do first?"
+    options:
+      - text: "Rent twice as many computers, so that second and third tries finish sooner"
+        why: "You'd pay every month to repeat tests that tell you nothing. People would still see a failure and assume that it's a mistake."
+      - text: "Find the tests that fail for no reason, and repair them or take them out"
+        correct: true
+        why: "Then most changes need one try, so the computers have room again. A failure also means something."
+      - text: "Have an AI reviewer read every change before it goes to the tests"
+        why: "Changes are read within two hours already. More of them would reach the tests sooner, and wait there."
+      - text: "Let a change go in when it has failed only one of its tests"
+        why: "One of those failures will be a real mistake some day, and then it goes straight to drivers."
+    explain: "Seven of the ten passed on a second try with nothing changed, so the tests were wrong and not the changes. More computers might still be worth paying for later, once each test runs for a reason."
+
+  - id: e3.q.half-the-comments
+    objective: e3.flow
+    lesson: 01-when-pr-volume-triples
+    type: single
+    scenario: "Three weeks ago, your team at a map company turned on an AI reviewer. It writes about nine comments on each change, mostly about names and layout. Last Tuesday it pointed out that a change would show people their neighbor's saved places. The engineer skipped the comment along with the others, and the change went in."
+    prompt: "What do you change first?"
+    options:
+      - text: "Ask engineers to answer every comment in writing before a change can go in"
+        why: "They'd write \"not needed\" eight times for each change. That's slower, and it doesn't make the ninth comment stand out."
+      - text: "Turn the reviewer off, since the team has stopped listening to it"
+        why: "It found a serious mistake that nobody else saw. The mistake got lost among the comments around it."
+      - text: "Have it report only what would break something for people who use the app"
+        correct: true
+        why: "The comment about saved places would then be one of one or two, and people have a reason to read those."
+      - text: "Add a second AI reviewer that looks for mistakes the first one missed"
+        why: "The first one didn't miss it. Now there would be even more comments to skip."
+    explain: "The reviewer did its part, and the comment was right. People stop reading when most comments don't matter. If the team cares about names and layout, a script can check those without anybody reading a comment."
+
+  - id: e3.q.unwritten
+    objective: e3.flow
+    lesson: 01-when-pr-volume-triples
+    type: multi
+    scenario: "You run a team that makes an app for a chain of cinemas. An AI reviewer now reads each change first, and you want to know which mistakes you still have to look for yourself."
+    prompt: "Which of these would the AI reviewer probably not tell you about? Choose all that apply."
+    options:
+      - text: "A new page works, but the cinemas told you by phone last week that they don't want it."
+        correct: true
+        why: "The code is fine, and the phone call isn't in it. Somebody who knows about the call has to say so."
+      - text: "The app stops working when somebody buys zero tickets."
+        why: "This can be found by reading the change and trying unusual cases, which an AI reviewer is good at."
+      - text: "The seat map loads slowly on purpose, because a faster one sold the same seat twice. Only one engineer remembers."
+        correct: true
+        why: "It might even suggest making it faster. Write the reason next to the code, and it can take that into account."
+      - text: "The price for children is worked out with the price for adults."
+        why: "Both are in the code, so the reviewer can see that the wrong one is used."
+    explain: "It can read everything in the change. It can't read a phone call or somebody's memory. So keep a person for the question of whether you want the change, and write down the reasons that only your team knows."
