@@ -110,7 +110,7 @@
 4. **Decide when agents should run other agents.** One splits the work, others do it, another checks it: when that beats one agent, how a mistake spreads, and what it costs.
 5. **Design an AI factory.** What goes in, which steps agents do, what checks the work, where a person decides, and when a factory isn't worth building, with the open argument about factories where nobody reads the work → build a line and run it for a month, then choose what to watch.
 6. **Plan the stages to get there.** From people using AI on their own, to shared setups, to agents running work, and what has to be true before each stage.
-7. **Plan a team where agents do much of the work.** What people do, what they still have to learn, and who to hire next.
+7. **Plan a team where agents do much of the work.** What people do, which work they keep because it builds judgment, how many agents one person can look after, and who joins next → run a team for three winters while its experts retire, then write a two-year plan.
 
 ---
 

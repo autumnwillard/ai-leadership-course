@@ -2652,3 +2652,33 @@
   confidence: primary
   notes: '"many harnessed loops running at once, fed by a queue of work and drained through a review gate into production". "you can only hand a loop as much autonomy as you can cheaply and reliably verify, and not one inch more". The biography at addyosmani.com/bio says that, as of 2026, Osmani works at Anthropic on Claude Code, which Anthropic sells.'
   tags: [l1]
+
+- id: anthropic-paradox-of-supervision
+  claim: 'In August 2025 Anthropic surveyed 132 of its engineers and researchers and interviewed 53 of them about working with Claude. Its report describes a "paradox of supervision": supervising Claude requires the skills that may atrophy from AI overuse. The people it interviewed were divided on how much this matters.'
+  source: https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic
+  sourceTitle: 'Anthropic, "How AI is transforming work at Anthropic"'
+  date: "2025-12-02"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"effectively using Claude requires supervision, and supervising Claude requires the very coding skills that may atrophy from AI overuse". "But engineers are divided on whether this matters." "I am for sure atrophying in my skills as a software engineer... But those skills could come back if they ever needed to, and I just don''t need them anymore!" Self-reported by people at the company that sells Claude; skill loss itself was not measured.'
+  tags: [l1]
+
+- id: osmani-orchestration-tax
+  claim: 'Addy Osmani says that the right number of parallel agents is how many you can properly review, and that for most people this is a low single digit.'
+  source: https://addyosmani.com/blog/orchestration-tax/
+  sourceTitle: 'Addy Osmani, "The Orchestration Tax"'
+  date: "2026-05-24"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"The right number of paralell agents is how many you can actually code review properly. For most of us this is a low single digit." (Spelling as in the original.) An opinion from experience, not a measurement. The biography at addyosmani.com/bio says that Osmani joined Anthropic in 2026 and works on Claude Code.'
+  tags: [l1]
+
+- id: larson-domain-context
+  claim: 'Will Larson, CTO at Imprint, argues that durable teams that know their part of the business matter even more with AI, because people with high judgment get "hemmed in by lack of domain context".'
+  source: https://lethain.com/revised-rules-of-engineering-leadership/
+  sourceTitle: 'Will Larson, "Revised rules of engineering leadership"'
+  date: "2026-06-15"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"High judgment individuals can wander across a company doing remarkable things, but at some point they do get hemmed in by lack of domain context, which is why durable teams are the fundamental building block, even in this era." The about page on the same site says that Larson is CTO at Imprint and has written four books. Imprint calls its product "Modern co-branded credit cards".'
+  tags: [l1]
