@@ -1,0 +1,132 @@
+/* "The PR flood" (CAP.2): what's in each paper on the desk, the flow of changes, and the months. The desk itself is desk.css. HUD tokens only. */
+.flood { --t: var(--cyan); --tg: var(--glow-2); display: grid; gap: 1rem; }
+.flood > * { min-width: 0; }
+.flood [data-tone="teal"] { --t: var(--teal); }
+.flood [data-tone="amber"] { --t: var(--amber); }
+.flood svg.hz-i { width: 1.75rem; height: 1.75rem; stroke-width: 2.5; }
+.flood h5 { font-weight: 700; }
+.toy .flood-top { scroll-margin-top: 7rem; font-family: var(--font-display); font-size: 1.25rem; }
+.flood-top:focus { outline: none; }
+.flood-dim { font-size: 0.9375rem; line-height: 1.4; color: var(--dim); }
+.flood-warn { color: var(--amber); }
+.flood-warn::before { content: "! " / ""; font-weight: 700; }
+
+.flood-pick { min-width: 0; }
+.flood-pick legend { margin-bottom: 0.5rem; font-weight: 700; }
+.flood-pick label { display: grid; grid-template-columns: 1.125rem minmax(0, 1fr); align-items: center; gap: 0.625rem; min-height: 2.75rem; margin-top: -1px; padding: 0.5rem 0.75rem; border: 1px solid var(--edge); line-height: 1.35; cursor: pointer; }
+.flood-pick label:hover { background: var(--sel-fill); }
+.flood-pick label:has(input:checked) { position: relative; border-color: var(--cyan); background: var(--sel-fill); box-shadow: inset 0 0 14px -6px var(--glow); }
+.flood-pick input { width: 1.125rem; height: 1.125rem; accent-color: var(--cyan); }
+.flood-pick small { display: block; font-size: 0.875rem; color: var(--dim); }
+
+.flood-says:empty { display: none; }
+.flood .flood-end:empty { height: 0; padding: 0; border: 0; }
+.flood-says ul { display: grid; gap: 0.5rem; margin-top: 0.5rem; }
+.flood-says li { --t: var(--amber); display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0.75rem; padding: 0.625rem 0.875rem; border-left: 3px solid var(--amber); background: var(--plate); line-height: 1.4; }
+.flood-says li b { display: block; color: var(--amber); }
+
+/* The flow: a line in front of a reader, a road back, and lights for what theaters get. */
+.flood-flows { display: grid; gap: 0.875rem; padding: 0.875rem; border: 1px solid var(--line); background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 100%, var(--void); }
+.flood-flows > * { min-width: 0; }
+.flood-month { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.2; color: var(--cyan); }
+.flood-lane h5 { margin-bottom: 0.375rem; }
+.flood-lane h5 small { font-weight: 400; font-size: 0.875rem; color: var(--dim); }
+.flood-road { display: grid; grid-template: "line reader" "back back" "out out" / minmax(0, 1fr) 6rem; gap: 0.5rem 0.75rem; }
+.flood-road p { font-size: 0.9375rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.flood-road p b { font-family: var(--font-mono); font-size: 1.125rem; }
+.flood-line { grid-area: line; padding: 0.5rem 0.625rem; border: 1px solid var(--edge); background: var(--plate); }
+.flood-line p b { color: var(--amber); }
+.flood-line > div { display: flex; flex-wrap: wrap; align-content: start; gap: 3px; min-height: 2.25rem; margin-top: 0.375rem; }
+.flood-line i, .flood-key [data-k="line"] { width: 0.625rem; height: 0.625rem; background: var(--amber); }
+.flood-reader { grid-area: reader; display: grid; align-content: center; justify-items: center; gap: 0.25rem; text-align: center; }
+.flood-back { grid-area: back; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.625rem; }
+.flood-back > span, .flood-key [data-k="back"] { height: var(--w); background: repeating-linear-gradient(90deg, var(--red) 0 10px, transparent 10px 16px); }
+.flood-back > span { position: relative; transition: height var(--dur-slow) var(--ease-hud); }
+.flood-back > span::before { content: ""; position: absolute; left: -2px; top: 50%; border: 8px solid transparent; border-right-color: var(--red); border-left: 0; transform: translate(-3px, -50%); }
+.flood-back p b { color: var(--red); }
+.flood-back[data-none] { visibility: hidden; }
+.flood-flows[data-moving] .flood-back > span { animation: flood-back 500ms linear infinite; }
+@keyframes flood-back { to { background-position-x: -16px; } }
+.flood-out { grid-area: out; }
+.flood-out p b { color: var(--teal); }
+.flood-out p .is-bad { color: var(--red); }
+.flood-broke { min-height: 1.5rem; }
+.flood-out > div { display: flex; flex-wrap: wrap; gap: 4px; min-height: 0.875rem; margin-top: 0.375rem; }
+.flood-out i, .flood-key [data-k="got"] { width: 0.875rem; height: 0.875rem; border: 1.5px solid var(--edge); border-radius: 50%; }
+.flood-out i[data-lit], .flood-key [data-k="got"] { border-color: var(--teal); background: var(--teal); box-shadow: 0 0 8px -1px var(--teal); }
+.flood-out i[data-bad], .flood-key [data-k="broke"] { border: 0; border-radius: 0; background: var(--red); transform: rotate(45deg) scale(0.75); }
+.flood-key { display: grid; gap: 0.25rem 1.25rem; padding-top: 0.625rem; border-top: 1px solid var(--line); font-size: 0.875rem; line-height: 1.3; color: var(--dim); }
+.flood-key li { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); align-items: center; gap: 0.5rem; }
+.flood-key i { justify-self: center; }
+.flood-key [data-k="back"] { --w: 6px; width: 1.25rem; }
+.flood-key [data-k="broke"] { width: 0.875rem; height: 0.875rem; }
+
+.flood-chart > p { margin-top: 0.5rem; font-size: 0.9375rem; line-height: 1.35; }
+.flood-chart > p:first-child { margin: 0; font-size: 1rem; font-weight: 700; }
+.flood-chart > p small { display: block; font-weight: 400; font-size: 0.875rem; color: var(--dim); }
+.flood-chart ol { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.375rem; font-variant-numeric: tabular-nums; text-align: center; }
+.flood-chart > p + ol:not(.flood-cols) { margin-top: 0.125rem; border-top: 1px solid var(--line); color: var(--dim); }
+.flood-chart ol > li[data-bad] { color: var(--amber); }
+.flood-chart li[data-bad]::before { content: "! " / ""; }
+.flood-cols::before { content: ""; position: absolute; left: 0; right: 0; top: calc(9rem * (1 - var(--goal) * 0.82)); border-top: 2px dashed var(--ink); }
+.flood-cols li > div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 9rem; border-bottom: 1px solid var(--edge); }
+.flood-cols i { flex: none; width: 100%; max-width: 3.25rem; background: linear-gradient(var(--cyan), rgb(80 220 255 / 0.25)); animation: flood-up var(--dur-slow) var(--ease-hud); transform-origin: bottom; }
+.flood-cols li[data-ok] i { background: linear-gradient(var(--teal), rgb(55 220 192 / 0.25)); }
+.flood-cols b { position: relative; line-height: 1.35; padding-inline: 0.25rem; background: var(--hull); }
+@keyframes flood-up { from { transform: scaleY(0); } }
+
+.flood-end { display: grid; gap: 0.75rem; padding: 0.875rem 1rem; border: 1px solid var(--t); background: var(--plate); line-height: 1.5; }
+.flood-end h5 { display: flex; align-items: center; gap: 0.625rem; font-size: 1.125rem; line-height: 1.3; color: var(--t); }
+.flood-cost { padding-top: 0.625rem; border-top: 1px solid var(--line); }
+.flood-cost b { display: block; color: var(--t); }
+.flood-goals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+.flood-goals > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 0.5rem 0.625rem; border: 1px solid var(--line); background: var(--void); }
+.flood-goals dt { font-size: 0.875rem; line-height: 1.3; color: var(--dim); }
+.flood-goals dd { white-space: nowrap; font-family: var(--font-mono); font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
+.flood-goals [data-ok="true"] dd { color: var(--teal); }
+.flood-goals [data-ok="true"] dd::before { content: "✓ " / ""; }
+.flood-goals [data-ok="false"] dd { color: var(--amber); }
+.flood-goals [data-ok="false"] dd::before { content: "! " / ""; }
+.flood-again li { padding: 0.25rem 0; line-height: 1.4; }
+.flood-again a { color: var(--cyan); text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* In the papers. */
+.flood-bars dt { margin-top: 0.5rem; font-size: 0.9375rem; font-weight: 700; line-height: 1.3; }
+.flood-bars dt:first-child { margin-top: 0; }
+.flood-bars dd { display: grid; grid-template-columns: minmax(0, 1fr) 8.5rem; align-items: center; gap: 0.75rem; margin-top: 0.1875rem; font-size: 0.9375rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.flood-bars dd i { display: block; height: 0.875rem; background: var(--cyan); }
+.flood-bars [data-t="dim"] i { background: none; border: 1.5px solid var(--dim); }
+.flood-bars [data-t="amber"] i { background: var(--amber); }
+.flood-bars [data-t="teal"] i { background: var(--teal); }
+.flood blockquote { padding: 0.5rem 0.875rem; border-left: 3px solid var(--azure); background: var(--void); }
+.flood cite { display: block; font-style: normal; font-size: 0.875rem; color: var(--dim); }
+.flood-table { width: 100%; border-collapse: collapse; line-height: 1.3; }
+.flood-table th { padding: 0.5rem 0.25rem 0.5rem 0; font-weight: 400; text-align: left; }
+.flood-table thead th { font-size: 0.875rem; vertical-align: bottom; color: var(--dim); }
+.flood-table td, .flood-table thead th:not(:first-child) { padding-inline: 0.5rem 0; text-align: right; }
+.flood-table tbody tr { border-top: 1px solid var(--line); }
+.flood-table td { font-family: var(--font-mono); font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+.flood-fifty { display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); gap: 3px; max-width: 30rem; }
+.flood-fifty i { aspect-ratio: 1; border: 1.5px solid var(--dim); }
+.flood-fifty i[data-on] { border-color: var(--violet); background: var(--violet); }
+.flood-notes { display: grid; gap: 0.375rem; }
+.flood-notes li { padding: 0.375rem 0.75rem 0.5rem; border: 1px solid var(--line); background: var(--void); line-height: 1.35; }
+.flood-notes small { display: block; font-size: 0.875rem; color: var(--dim); }
+
+/* Ten finished changes, further down the lesson. */
+.flood-ten { display: grid; gap: 0.75rem; }
+.flood-ten label { display: grid; gap: 0.25rem; }
+.flood-ten input { width: 100%; height: 2.75rem; accent-color: var(--cyan); cursor: pointer; }
+.flood-ten input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.flood-ten-row { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 4px; max-width: 28rem; }
+.flood-ten-row i { aspect-ratio: 1; border: 1.5px solid var(--red); background: repeating-linear-gradient(135deg, var(--red) 0 2px, transparent 2px 6px); }
+.flood-ten-row i[data-done] { border-color: var(--teal); background: var(--teal); }
+.flood-ten-row hr { grid-column: 1 / -1; width: 100%; height: 0; margin: 0.125rem 0; border: 0; border-top: 2px dashed var(--ink); }
+.flood-ten [role="status"] { min-height: 4.5rem; line-height: 1.45; }
+
+@media (min-width: 40rem) {
+  .flood-road { grid-template: "line reader out" "back back out" / minmax(0, 1fr) 6.5rem minmax(0, 1fr); }
+  .flood-out { padding-left: 0.875rem; border-left: 1px solid var(--line); }
+  .flood-key, .flood-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .flood-goals { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

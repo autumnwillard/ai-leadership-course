@@ -877,6 +877,16 @@
   notes: 'Working paper, not peer reviewed. Press coverage quotes older versions with other numbers. The measures are pull requests opened, issues resolved, and time from review submission to merge.'
   tags: [j4, e3, p1]
 
+- id: agents-review-wait-2026
+  claim: 'After companies adopted coding agents, code changes waited 59.9% longer before anybody began to review them, and got 38.6% more review comments each. By July 2026, 79.1% of the companies had used AI tools in code review, but only 10.8% of the changes had a comment from one. The study by Chen and Stratton hasn''t been peer reviewed.'
+  source: https://fion.ac/jellyfish.pdf
+  sourceTitle: 'Chen and Stratton, job-market paper (December 2026 version)'
+  date: "2026-12-16"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'Working paper, 655 firms. "Backlog" is the time before active review starts. The authors write: "This bottleneck is not eliminated by adoption of AI tools in the review process". The time figures cover changes with at least one comment.'
+  tags: [cap, e3]
+
 - id: cagan-feature-team-pms
   claim: 'Marty Cagan argues that AI leaves "less need for feature team product managers", with discovery defined "much more by product sense and judgement".'
   source: https://www.svpg.com/ai-and-the-future-of-the-product-role/
