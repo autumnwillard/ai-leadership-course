@@ -1,0 +1,15 @@
+/* Figure for J4.2 (docs/VISUALS.md). */
+.hz-gauge { display: grid; gap: 1.5rem; }
+.hz-gauge li { position: relative; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); align-items: center; gap: 0.75rem; }
+.hz-gauge svg.hz-i { width: 2.25rem; height: 2.25rem; }
+.hz-gauge small { display: block; font-size: 0.9375rem; line-height: 1.35; color: var(--dim); }
+.hz-gauge li + li::before { content: ""; position: absolute; top: -1.375rem; left: 1.875rem; height: 1.125rem; border-left: 2px solid var(--flt); }
+.hz-gauge-ends { display: flex; justify-content: space-between; gap: 1.5rem; margin-top: 1rem; padding-top: 0.75rem; border-top: 2px solid var(--edge); font-size: 0.9375rem; line-height: 1.35; }
+.hz-gauge-ends p { max-width: 15rem; }
+.hz-gauge-ends p + p { text-align: right; }
+.hz-gauge-ends b { display: block; color: var(--fg); }
+@media (min-width: 40rem) {
+  .hz-gauge { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+  .hz-gauge li { grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; }
+  .hz-gauge li + li::before { top: 50%; left: -1.125rem; width: 1rem; height: 0; border-left: 0; border-top: 2px solid var(--flt); }
+}

@@ -90,7 +90,7 @@
 
 ### J4. Cost and impact (1.0 h)
 1. **Why the bill rose when prices fell.** Cost per task, not per token → bill explainer.
-2. **Metrics that resist gaming.** Outcomes vs. outputs, and the "N PRs a month" trap → Goodhart game.
+2. **Choose a number that shows if AI is helping your team.** Outcomes vs. outputs, a baseline, and a pair of numbers that pull against each other → a quarter with the number you picked, then a reply to your director.
 3. 🧪 [T] **The misleading dashboard.** An agent analyzes the usage export, you catch the denominator trick, then write a 3-sentence exec summary with a baseline.
 4. **Budgets, caps and tier defaults.** → cost calculator.
 5. **Exec Q&A.** Including "why aren't we 10x?" → simulator.
