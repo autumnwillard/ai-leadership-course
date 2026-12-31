@@ -42,3 +42,23 @@ cards:
       - "Approval: depends on a person's attention, so ask how many there are."
       - "Sandbox: ask what's inside it, and what still runs outside."
 
+  # 03 · Notice when nobody understands the work
+  - id: j5.c.catering-prices
+    lesson: 03-work-nobody-understands
+    objective: j5.grasp
+    prompt: "You run a catering company with four people. In two months, agents have built you a price calculator that customers use, a page of photos, a script that sorts your receipts, and a plan for opening a second kitchen that you'll show the bank. Everything works, and none of you could say how any of it does its job. A friend says you should all go through every bit of it. What do you do instead?"
+    answer: "I'd learn two of them. The price calculator decides what customers pay, and we might not notice if it's wrong. So one of us finds out what it does with unusual orders, and tells the rest. The bank will ask me why I believe the plan, so I need to be able to defend its main reasons without opening it. I'd leave the other two alone. I can see it if the photos are wrong, and I can run the receipts again and compare the total."
+    rubric:
+      - "Picks the calculator, because a mistake there costs people money and could go unnoticed."
+      - "Picks the plan, because somebody will ask why."
+      - "Leaves the photos and receipts alone, because they're easy to check or do again."
+
+  - id: j5.c.new-rota
+    lesson: 03-work-nobody-understands
+    objective: j5.grasp
+    prompt: "Femi, on your team at a hospital, had an agent write the rules that decide who works which night shift. You've read them, and they look fair. All the tests pass, and Femi wants to switch it on tomorrow. How do you find out, in about fifteen minutes, whether the two of you really understand it?"
+    answer: "Looking fair as I read it only tells me that I agree. I'd put the rules away and ask Femi to tell me in two sentences how it chooses somebody, and why it's done that way. Then we'd have the agent ask us about unusual cases, such as two people calling in sick on the same night. We'd say what we think happens before it tells us, and then run that case to see. If we get one wrong, we've found something to learn or to decide before tomorrow."
+    rubric:
+      - "Explains it without looking, and doesn't count reading it again as proof."
+      - "Tries an unusual case, and guesses before seeing the answer."
+      - "Checks the answer by running it, and doesn't only take the agent's word."

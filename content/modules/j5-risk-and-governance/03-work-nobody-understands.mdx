@@ -1,0 +1,156 @@
+import { HarborToy } from "@/components/toys/harbor-toy";
+import { LateToy } from "@/components/toys/late-toy";
+
+<Step>
+
+## A question that nobody can answer
+
+In this lesson you'll practice noticing when your team ships work that nobody understands. You'll also decide which parts somebody really has to understand, because it isn't all of them.
+
+You lead a product team at Larkspur, a made-up company that sells a scheduling app to clinics. Since September, agents have written most of the code and the first draft of most plans. The team finishes far more than it used to, and every change passes its tests.
+
+This morning, a clinic wrote to ask about the waitlist, which offers canceled appointments to patients who want to come sooner. Somebody canceled last night, and the app offered the appointment to a patient who had only joined that day. Another patient had been waiting for six weeks. The clinic would like to know why.
+
+You ask Raj, the engineer who released the waitlist in November. "I'm not sure," Raj says. "An agent wrote it, and the tests passed. I can ask the agent." So you open the plan, which you approved yourself. It says that the waitlist should be fair, and you can't remember what you meant by that.
+
+Nobody was careless here. But the clinic is waiting for an answer, and if you decide to change how the waitlist works, nobody knows where to start. Before you write back, try running a team that has the same problem coming.
+
+</Step>
+
+<Step>
+
+## Choose what your team has to know
+
+<HarborToy />
+
+</Step>
+
+<Step>
+
+## Ask what happens when it goes wrong
+
+Leaving some windows dark was fine. If the boat map breaks, you can see that it's wrong, and an agent can build it again in a day. People have always relied on code and tools that they couldn't explain. Simon Willison, a software developer who writes about AI, says the same about losing track of how an agent's code works: ["For a lot of things this doesn't matter."](https://simonwillison.net/guides/agentic-engineering-patterns/interactive-explanations/) His example is code that fetches some data and shows it.
+
+The prices, refunds and seat counts are different. People lose money or can't board, and an agent's repairs don't help much while nobody can tell if they're right. The winter plan had no code in it at all, but somebody was going to ask why.
+
+<DecisionFlow
+  title="Two questions tell you if somebody has to understand it"
+  steps={[
+    {
+      ask: "Could a mistake hurt somebody, or be hard to take back?",
+      hint: "Prices, refunds, who can see what",
+      yes: { title: "Somebody learns it", text: "Before it ships, one person can say how it works and why.", icon: "brain" },
+    },
+    {
+      ask: "Will somebody ask you why, or want it changed?",
+      hint: "A strategy, a forecast, the main part of your product",
+      yes: { title: "Somebody learns the reasons", text: "They can defend the main choices without opening the file.", icon: "speech" },
+    },
+  ]}
+  otherwise={{ title: "Let it be", text: "A prototype you'll throw away, or a script you can run again and check.", icon: "check", tone: "teal" }}
+/>
+
+"Learn it" doesn't mean reading every line. It means knowing what it does, what it does in unusual cases, and who chose that.
+
+</Step>
+
+<Step>
+
+## See if you could explain it
+
+Go back to Larkspur's waitlist. Raj has asked the agent to write down the rules it built, in plain words. This is the point where most of us say "looks right", so try it as you would at work.
+
+<LateToy />
+
+That was the clinic's evening. You read all four rules and accepted them, and they're only about 70 words long. Agreeing with something as you read it feels a lot like understanding it. You find out which one it was when you put the page away and try an unusual case.
+
+</Step>
+
+<Step>
+
+## Notice it before something breaks
+
+Margaret-Anne Storey, a professor of computer science at the University of Victoria, taught a course where student teams built software. After seven or eight weeks, one team [could "no longer make even simple changes without breaking something unexpected"](https://margaretstorey.com/blog/2026/02/09/cognitive-debt/). They blamed messy code. The real problem, she writes, was that "no one on the team could explain why certain design decisions had been made". This is often called cognitive debt. It's one teacher's story about one team, so it doesn't tell you how common this is. But you can look for the same signs:
+
+- **"Let me ask the agent"** is the answer to every question about why.
+- **People avoid a part of the work,** or give an agent the same bug for the third time.
+- **You can't defend your own document.** Somebody asks why you chose the smaller market, and you scroll.
+
+<Check
+  id="j5-3.check-shops"
+  objective="j5.grasp"
+  question="Tomorrow you'll tell the owners of a chain of bakeries which two of its five shops to close. An agent wrote the 30-page analysis, and a colleague has checked every figure in it. You agree with it. You have one hour left. How do you use it?"
+  options={[
+    "Read as many of the 30 pages as you can, so that you've seen most of the detail",
+    "Say why it's those two without looking, then look up whatever you got stuck on",
+    "Have the agent write answers to 20 likely questions, and take them with you",
+    "Have a second agent look for mistakes in the analysis, in case your colleague missed one",
+  ]}
+  answer={1}
+  why={{
+    0: "You'd recognize a lot of it tomorrow. But reading doesn't show you which part you can't explain.",
+    2: "It helps with those 20. The owners will ask the 21st, and then you're reading from a page that you don't understand.",
+    3: "The figures have been checked already. What's missing is somebody who can say why they lead to these two shops.",
+  }}
+  explain="The figures can all be right and you can still be stuck at the first “why not the one on Mill Street?” An hour is enough to learn the two or three reasons that the decision rests on. Leave the rest in the file, and say so if somebody asks."
+/>
+
+</Step>
+
+<Step>
+
+## Keep the skill that you judge with
+
+The same thing can happen to one person. If you stop reading customer interviews yourself, or stop fixing bugs, you may slowly get worse at telling whether the agent did it well.
+
+There's some evidence for that, about people learning something new. Anthropic, which sells Claude, asked 52 software engineers, most of them junior, to do a task with a tool they hadn't used before. Half of them had an AI assistant. On a quiz a few minutes later, they [scored 50% on average, and those who had worked by hand scored 67%](https://www.anthropic.com/research/AI-assistance-coding-skills). Those who used the assistant to ask questions, and not only to get code, tended to do better.
+
+It's a small study with a quiz right after the task. It can't show whether experienced people lose skills they already have, or what happens over a year. The engineers also chose for themselves how to use the assistant, so asking questions may not be the reason that some did better.
+
+</Step>
+
+<Step>
+
+## Three habits that cost a few minutes
+
+1. **Whoever ships it explains it in two sentences, without looking.** One says what it does, and the other says why it's that way. Do this for the work that has to be understood, and skip it for the rest.
+2. **Have the agent ask you.** It can find the unusual cases faster than you can. Then check its answers against the real thing, because its explanation can be wrong too.
+3. **Do one by hand now and then,** in the work that you're expected to judge. Read one interview from start to finish, or find one bug yourself.
+
+<Prompt
+  label="Prompt: ask me about it"
+  text={`I'm about to approve the work you just did. Ask me three questions about what it does in unusual cases, one at a time. Wait for my answer before you tell me yours. After each one, show me where in the work itself I can check it, or run that case so I can see what happens. At the end, list the choices you made that I never asked for.`}
+/>
+
+Now try the first habit on the clinic's question.
+
+<WriteThenCompare
+  prompt="Without going back to the rules, tell the clinic in two or three sentences why the newer patient got the offer, and what you'll do about it."
+  rows={4}
+  checklist={[
+    "Says what happened to the patient who had waited longest.",
+    "Says why, in words a receptionist would use.",
+    "Doesn't blame the AI, or say that it was working as intended.",
+    "Says what somebody will now decide.",
+  ]}
+>
+
+> We did text the patient who had waited longest, but our app only gives people two hours to answer, and theirs ran out at 10 at night. We don't send texts that late, so the next patient got the offer at 8 this morning. Nobody here had thought about what should happen overnight. We're going to decide that this week, and I'd like to know what would work for you.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- Work can **pass every check** when nobody on the team could explain it.
+- Somebody has to understand what could **hurt people, is hard to take back, or will be questioned or changed**. The rest can stay dark.
+- **Agreeing isn't understanding.** Put the page away and try an unusual case.
+- Explain it in **two sentences without looking**, and have the agent **ask you questions**.
+- Now and then, **do one by hand** in the work that you're expected to judge.
+</Callout>
+
+**Try it this week:** choose one thing your team shipped with an agent last month that could hurt somebody if it went wrong. Ask whoever shipped it, or yourself, to explain it in two sentences. If that's hard, spend half an hour on it now.
+
+</Step>

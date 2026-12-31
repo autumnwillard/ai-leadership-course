@@ -1,0 +1,74 @@
+/* "Keep enough lights on" (J5.3): a harbor at night, where a window is lit while somebody knows how that part works. HUD tokens only. */
+.harbor-scene, .harbor-panel { --t: var(--cyan); }
+.harbor-panel [data-tone="teal"], .harbor-end[data-tone="teal"] { --t: var(--teal); }
+.harbor-panel [data-tone="amber"], .harbor-end[data-tone="amber"] { --t: var(--amber); }
+.harbor-panel [data-tone="red"], .harbor-end[data-tone="red"] { --t: var(--red); }
+
+.harbor-scene { position: relative; overflow: hidden; padding: 1rem 0.5rem 0; border: 1px solid var(--line); background: linear-gradient(var(--void), var(--plate) 88%); }
+.harbor-sky { position: absolute; inset: 0 0 auto; width: 100%; height: 7.5rem; }
+.harbor-sky circle { fill: var(--dim); }
+.harbor-sky .is-moon { fill: var(--dim); opacity: 0.55; }
+.harbor-sky .is-hill { fill: none; stroke: var(--line); stroke-width: 1.25; }
+.harbor-scene ul { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.625rem 0; }
+.harbor-scene li { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; padding-bottom: 0.25rem; text-align: center; line-height: 1.25; }
+.harbor-scene li b { width: 100%; padding: 0.3125rem 0.125rem 0; border-top: 1px solid var(--edge); font-size: 0.875rem; }
+.harbor-scene li small { max-width: 5.5rem; text-wrap: balance; font-size: 0.8125rem; color: var(--dim); }
+.harbor-scene li[data-state="known"] small { color: var(--cyan); }
+.harbor-scene li[data-state="dark"] small { color: var(--amber); }
+.harbor-scene li[data-broken] b { color: var(--red); }
+@media (min-width: 48rem) {
+  .harbor-scene { padding-top: 2.75rem; }
+  .harbor-scene ul { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+}
+
+.harbor-b { display: block; width: 100%; max-width: 6.25rem; overflow: visible; }
+.harbor-walls { fill: rgb(6 18 31 / 0.9); stroke: var(--azure); stroke-width: 1.75; stroke-linejoin: round; transition: stroke var(--dur-slow) var(--ease-hud); }
+.harbor-win rect { fill: var(--ink); stroke: var(--cyan); stroke-width: 1; filter: drop-shadow(0 0 4px var(--cyan)); transition: fill 500ms var(--ease-hud), stroke 500ms var(--ease-hud), filter 500ms var(--ease-hud); }
+.harbor-halo { fill: var(--cyan); opacity: 0.13; filter: blur(9px); transition: opacity 500ms var(--ease-hud); }
+.harbor-b[data-state="known"] .harbor-walls { stroke: var(--cyan); }
+.harbor-b[data-state="known"] .harbor-halo { opacity: 0.3; }
+.harbor-b[data-state="dark"] .harbor-walls { stroke: var(--flt); stroke-dasharray: 3 3; }
+.harbor-b[data-state="dark"] .harbor-win rect { fill: var(--void); stroke: var(--flt); filter: none; }
+.harbor-b[data-state="dark"] .harbor-halo { opacity: 0; }
+.harbor-flag { fill: none; stroke: var(--teal); stroke-width: 1.75; stroke-linejoin: round; animation: harbor-up var(--dur-reveal) var(--ease-hud); }
+@keyframes harbor-up { from { opacity: 0; transform: translateY(12px); } }
+.harbor-b[data-broken] .harbor-walls { stroke: var(--red); }
+.harbor-hit { fill: none; stroke: var(--red); stroke-width: 3; stroke-linejoin: round; filter: drop-shadow(0 0 5px var(--red)); animation: harbor-hit 900ms steps(2, jump-none) 2; }
+@keyframes harbor-hit { from { opacity: 0.2; } }
+
+.harbor-sea { position: relative; height: 2.25rem; margin: 0.5rem -0.5rem 0; border-top: 1px solid var(--edge); background: repeating-linear-gradient(180deg, transparent 0 7px, var(--line) 7px 8px), var(--void); }
+.harbor-sea svg { position: absolute; top: 0.125rem; width: 3rem; fill: var(--hull); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; transition: left 900ms var(--ease-hud-inout), transform 900ms var(--ease-hud-inout); }
+
+.harbor-panel { margin-top: 1rem; }
+.harbor-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; }
+.toy .harbor-panel h4 { font-family: var(--font-display); font-size: 1.125rem; scroll-margin: 7rem 0 16rem; }
+.harbor-panel h4:focus { outline: none; }
+.harbor-top p b { color: var(--cyan); }
+.harbor-top p b[data-tone="red"], .harbor-top .is-over { color: var(--red); }
+.harbor-days { display: flex; gap: 0.25rem; }
+.harbor-days i { width: 1.5rem; height: 0.875rem; border: 1px solid var(--edge); transition: background-color var(--dur-slow) var(--ease-hud); }
+.harbor-days i[data-on] { background: var(--cyan); }
+.harbor-days i[data-over] { border-color: var(--red); background: var(--red); }
+
+.harbor-cards { display: grid; gap: 0.625rem; margin-top: 0.75rem; }
+.harbor-cards li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: center; gap: 0.5rem 0.875rem; padding: 0.75rem; border: 1px solid var(--line); background: var(--plate); }
+.harbor-cards p { line-height: 1.4; }
+.harbor-cards .seg { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr 1.5fr; width: 100%; }
+.harbor-cards .seg span { height: 100%; flex-direction: column; justify-content: center; gap: 0; padding: 0.375rem 0.25rem; text-align: center; line-height: 1.25; }
+.harbor-cards .seg small { display: block; font-size: 0.8125rem; font-weight: 400; }
+@media (min-width: 48rem) {
+  .harbor-cards li { grid-template-columns: 5rem minmax(0, 1fr) 21rem; }
+  .harbor-cards .seg { grid-column: auto; }
+}
+
+.harbor-event { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 0.875rem; margin-top: 0.75rem; padding: 0.875rem 1rem; border: 1px solid var(--t); background: var(--void); animation: harbor-up var(--dur-reveal) var(--ease-hud); }
+.harbor-event p + p { margin-top: 0.25rem; }
+.harbor-took { font-weight: 700; color: var(--t); }
+.harbor-end { padding: 1rem; border: 1px solid var(--t); background: var(--void); }
+.toy .harbor-end h4 { font-size: 1.25rem; color: var(--t); }
+.harbor-end dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 0.75rem 0; }
+.harbor-end dt { font-size: 0.875rem; line-height: 1.3; color: var(--dim); }
+.harbor-end dl > div { display: grid; align-content: space-between; }
+.harbor-end dd { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; }
+.harbor-end [data-ok="true"] dd { color: var(--teal); }
+.harbor-end [data-ok="false"] dd { color: var(--red); }
