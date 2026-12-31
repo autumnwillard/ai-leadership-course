@@ -77,6 +77,8 @@ lessons:
         for: "How many marked answers you need to trust a grader"
       - fact: anthropic-calibrate-graders
         for: "Checking AI graders against people's marks"
+      - fact: shopify-grading-defines-quality
+        for: "Product managers defining quality by grading conversations"
     minutes: 28
     objectives: [p5.eval]
     lab:
