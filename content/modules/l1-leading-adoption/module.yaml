@@ -24,6 +24,21 @@ lessons:
     title: "Decide where AI should change how work gets done"
     summary: "Look at everything a department does, and choose the few places where AI should change the work itself. Leave the rest alone."
     minutes: 15
+    objectives: [l1.change]
+    goals:
+      - text: "Choose the few jobs in a department where AI should change how the work gets done."
+        practice: "Redraw a department's work"
+      - text: "Decide which jobs to leave alone, and give a reason that fits each one."
+        practice: "Plan it for a different department"
+    sources:
+      - fact: masai-screen-reading
+        for: "The breast screening trial where AI decided how many doctors look"
+      - fact: anthropic-work-not-done-otherwise
+        for: "Work that people wouldn't have done without AI"
+      - fact: dora-j-curve
+        for: "Why a change slows people down at first"
+      - fact: wharton-workflow-redesign-roi
+        for: "The return in departments that finished changing how they work"
   - slug: 02-where-it-gets-stuck
     title: "Find the step that's holding your team up"
     summary: "See why faster drafts don't always reach customers sooner, look at what four companies changed, and find where your own team's work waits."

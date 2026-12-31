@@ -2512,3 +2512,23 @@
   confidence: primary
   notes: 'Shen and Tamkin, arXiv 2601.20245. Anthropic sells Claude. Small sample, one library, quiz right after the task. "Our qualitative analysis does not draw a causal link between interaction patterns and learning outcomes". The assistant sat in a sidebar and wasn''t an agent; the authors expect a stronger effect with agents, but didn''t test it.'
   tags: [j5]
+
+- id: masai-screen-reading
+  claim: 'In a Swedish trial of 105,934 women, an AI score decided whether one or two doctors read each breast screening. Doctors did 44.2% fewer readings (61,248 against 109,692), and 338 cancers were found, against 262 with the usual two doctors. False positives weren''t significantly higher.'
+  source: https://europepmc.org/article/MED/39904652
+  sourceTitle: 'Hernström and others, "Screening performance and characteristics of breast cancer detected in the MASAI trial", The Lancet Digital Health'
+  date: "2025-02-03"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Read as the published abstract. Publicly funded (Swedish Cancer Society and others); the AI is Transpara, from ScreenPoint Medical. Groups of 53,043 and 52,872. The AI also marked suspicious findings, so the triage and the marks can''t be told apart. Scores 1 to 9 went to one reader and 10 to two (the 2023 safety analysis, MED/37541274). The 2026 final report (MED/41620232) found that cancers appearing between screenings were no more common in the AI group (1.55 against 1.76 per 1,000).'
+  tags: [l1]
+
+- id: anthropic-work-not-done-otherwise
+  claim: 'Anthropic employees estimated that 27% of the work they did with Claude wouldn''t have been done without it.'
+  source: https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic
+  sourceTitle: 'Anthropic, "How AI is transforming work at Anthropic"'
+  date: "2025-12-02"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: '"Employees estimated that 27% of their Claude-assisted work wouldn''t have been done without it." Examples include scaling projects, "nice-to-haves (e.g. interactive data dashboards)" and exploratory work. Self-reported by engineers and researchers at the company that sells Claude.'
+  tags: [l1]

@@ -104,7 +104,7 @@
 # Shared: Lead (1.75 h)
 
 ### L1. Put AI to work at a larger scale (1.75 h)
-1. **Decide where AI should change how work gets done.** Look at everything a department does and choose the few places worth changing, and what to leave alone.
+1. **Decide where AI should change how work gets done.** Adding AI to a step, or changing the work itself → spend five months of a crew on an instrument rental company's jobs, then plan it for a second department, with reasons for what you leave alone.
 2. **Find the step that's holding your team up.** Sharing, setup, environments, review, tests: what Shopify, Figma, Stripe and Anthropic hit, and what they changed → review simulator, then find your team's stuck step.
 3. **Turn one good setup into the team's.** Show a real session, keep what worked, decide where it lives and who looks after it. The written part so far is about showing a session.
 4. **Decide when agents should run other agents.** One splits the work, others do it, another checks it: when that beats one agent, how a mistake spreads, and what it costs.

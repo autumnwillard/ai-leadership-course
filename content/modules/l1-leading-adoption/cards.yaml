@@ -1,5 +1,26 @@
 # L1 review cards. Format: see lib/content.ts (CardsMeta); authoring notes in README.md.
 cards:
+  # 01 · Decide where AI should change how work gets done
+  - id: l1.c.faster-same
+    lesson: 01-where-ai-should-change-the-work
+    objective: l1.change
+    prompt: "You run the repairs office for 3,000 rented apartments. Last year you gave an agent one step in each of your five jobs. Your staff say that they save an hour a day. Tenants still wait nine days for a plumber, as they did before. Your boss asks what went wrong, and what you'd do this year. What do you say?"
+    answer: "Nothing broke, but we made steps faster that weren't the ones tenants wait for. The hour went into other work in the office. This year I'd choose one job, the plumbing repairs, and follow the nine days to see where a request just sits. If it waits while we ask the tenant what's wrong and then send somebody to look, I'd have an agent ask for photos when the tenant reports it, and a plumber confirm the fault from them, so that the first visit goes away. I'd leave the other four jobs as they are until that's finished."
+    rubric:
+      - "Says that the saved time didn't reach the tenants, because the wait was somewhere else."
+      - "Chooses one job, and names a step that would disappear or be new."
+      - "Says what will be left alone for now."
+
+  - id: l1.c.never-done
+    lesson: 01-where-ai-should-change-the-work
+    objective: l1.change
+    prompt: "You lead the customer team at a company that delivers groceries. You've listed the ten jobs your team does every week, and you're about to choose where AI should change the work. A colleague says that the list is missing the most interesting part. What could they mean, how would you find it, and what do you need to settle before you start on it?"
+    answer: "The list only has work we already do. What's missing is work we gave up on because it cost too much, such as reading every comment customers leave about a delivery, or calling somebody after a second late order. I'd look for things we collect and never read, things we only check a few of, and things we only do for our biggest customers. Before I start, I'd settle who acts on what the agent finds and how much of their week it gets, and how they can tell quickly if it's wrong. Without that, we'd only have a longer list."
+    rubric:
+      - "Names work that isn't done today because it takes too long."
+      - "Says where to look, such as things that are collected and never read."
+      - "Settles who will act on the result, or who checks it, before starting."
+
   # 01 · Help 40 people start using AI at work
   - id: l1.c.first-session
     lesson: 03-show-your-session
