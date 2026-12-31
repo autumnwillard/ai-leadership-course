@@ -391,7 +391,7 @@
   source: https://knowledge.wharton.upenn.edu/special-report/2026-ai-adoption-report/
   sourceTitle: 'Wharton, 2026 AI Adoption Report'
   date: "2026-10-13"
-  checked: "2026-11-05"
+  checked: "2026-12-30"
   confidence: primary
   tags: [l1, j4]
 
@@ -1011,6 +1011,16 @@
   confidence: primary
   notes: 'Self-reported. Launched July 2025. No per-site permissions: any employee can see and overwrite any site.'
   tags: [l1, p3]
+
+- id: bitly-over-the-shoulder
+  claim: 'Bitly''s engineers held "Over the Shoulder" sessions, where volunteers showed real work with AI coding tools, including how they "refined results when things went wrong". Senior engineers who were new to the tools ran the early ones.'
+  source: https://bitly.com/blog/rolling-out-ai-coding-tools/
+  sourceTitle: 'Bitly, "How We Rolled Out AI Coding Tools at Bitly: Six Months and Counting"'
+  date: "2025-11-17"
+  checked: "2026-12-30"
+  confidence: primary
+  notes: 'Self-reported. "One of our most effective tactics", with no measurement of the sessions themselves; on AI tools overall, "We know there is an impact, but we''re not sure how much." 60 engineers. Daily for two weeks, then weekly, then monthly.'
+  tags: [l1]
 
 - id: figma-pm-os
   claim: 'Figma product managers share PM OS, a toolkit of 31 skills that every PM can download, alongside a private workspace for their own context.'

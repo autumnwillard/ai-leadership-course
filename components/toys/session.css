@@ -1,0 +1,50 @@
+/* "Host Theo's session" (L1.3): a session on a big screen, the team watching it, and what you do next. HUD tokens only. */
+.session-stage { padding: 0.75rem 0.75rem 0.625rem; border: 1px solid var(--line); background: radial-gradient(ellipse 75% 60% at 50% 35%, rgb(90 162 255 / 0.16), transparent 75%), var(--void); scroll-margin: 7rem 0; }
+.session-reel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.375rem; margin-bottom: 0.75rem; }
+.session-reel li { padding-top: 0.375rem; border-top: 4px dashed var(--flt); font-size: 0.875rem; line-height: 1.3; color: var(--dim); }
+.session-reel .is-seen { border-top: 4px solid var(--azure); }
+.session-reel .is-now { border-top: 4px solid var(--cyan); color: var(--cyan); font-weight: 700; }
+.session-reel b { display: block; color: var(--amber); }
+
+.session-screen { display: grid; align-content: center; gap: 0.625rem; max-width: 38rem; min-height: 15rem; margin: 0 auto; padding: 1rem; border: 2px solid var(--azure); background: var(--hull); box-shadow: 0 0 34px -8px var(--azure), inset 0 0 40px -18px var(--azure); }
+.session-screen[data-tone="teal"] { border-color: var(--teal); box-shadow: 0 0 34px -8px var(--teal); }
+.session-screen[data-tone="amber"] { border-color: var(--amber); box-shadow: 0 0 34px -10px var(--amber); }
+.session-screen > * { animation: session-in var(--dur-slow) var(--ease-hud) backwards; }
+@keyframes session-in { from { opacity: 0; transform: translateY(4px); } }
+:root[data-motion="off"] .session-screen > * { animation: none; }
+.session-wait { text-align: center; font-size: 1.125rem; }
+.session-line { max-width: 90%; padding: 0.5rem 0.875rem; border: 1px solid var(--teal); background: rgb(55 220 192 / 0.08); }
+.session-line b { display: block; font-size: 0.875rem; color: var(--teal); }
+.session-line[data-who="Agent"] { justify-self: end; border-color: var(--violet); background: rgb(183 156 255 / 0.08); }
+.session-line[data-who="Agent"] b { color: var(--violet); }
+.session-then { font-style: italic; }
+.session-says { font-size: 1.125rem; }
+.session-talk { display: grid; gap: 0.375rem; padding: 0.625rem 0.875rem; border-left: 3px solid var(--amber); background: var(--plate); }
+.session-talk p:last-child { font-size: 1.0625rem; }
+.session-later { font-size: 0.9375rem; color: var(--dim); }
+.toy .session-title { font-size: 1.1875rem; color: var(--amber); }
+[data-tone="teal"] .session-title { color: var(--teal); }
+.session-cost { padding-top: 0.625rem; border-top: 1px solid var(--line); }
+
+.session-room { display: block; width: 100%; max-width: 30rem; margin: 0.75rem auto 0; fill: var(--void); stroke: var(--flt); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.session-room .f { fill: var(--cyan); stroke: none; }
+.session-theo { stroke: var(--cyan); }
+.session-theo[data-ease="0"] { stroke: var(--amber); }
+.session-theo[data-ease="0"] .f { fill: var(--amber); }
+.session-face { fill: none; }
+.session-up { stroke: var(--teal); }
+.session-up path:last-child { fill: none; }
+.session-mood { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; max-width: 38rem; margin: 0.5rem auto 0; font-size: 0.9375rem; }
+.session-mood b { color: var(--cyan); }
+.session-mood span { color: var(--amber); }
+
+.toy .session-h { margin: 1rem 0 0.5rem; }
+.session-h:focus { outline: none; }
+.session-picks { display: grid; gap: 0.5rem; }
+.session-picks button { width: 100%; min-height: 2.75rem; padding: 0.5rem 0.875rem; border: 1px solid var(--edge); text-align: left; line-height: 1.4; color: var(--ink); cursor: pointer; }
+.session-picks button:hover { border-color: var(--cyan); background: var(--sel-fill); }
+.session-picks b { display: block; }
+.session-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.session-row .btn { min-height: 2.75rem; }
+@media (min-width: 40rem) { .session-stage { padding: 1rem 1.25rem 0.75rem; } .session-screen { padding: 1.25rem 1.5rem; } }
+@media (max-width: 39.99rem) { .session-reel li:not(.is-now) span { font-size: 0.8125rem; } .session-row .btn { flex: 1 1 100%; } }
