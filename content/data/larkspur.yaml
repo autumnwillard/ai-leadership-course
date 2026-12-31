@@ -24,6 +24,9 @@ help_assistant:
   per_seat: 2.45
   lost_on_heavy: 3500
 
+# The assistant six weeks after half the customers got it (P5.7). How-to tickets in four weeks, for 1,000 customers each.
+six_weeks: { how_to_with: 768, how_to_without: 840, cost_of_a_ticket: 12 }
+
 messages:
   help_chat_a_month: 60000 # every message typed into the app's help chat (J1.1)
   support_tickets_a_month: 3900 # J3.4

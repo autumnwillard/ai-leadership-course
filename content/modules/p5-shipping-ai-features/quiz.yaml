@@ -1,6 +1,6 @@
 # P5 module quiz. Format: see lib/content.ts (QuizMeta) and the notes in U1's quiz.yaml.
 title: "Developing AI features quiz"
-intro: "Twelve situations about AI in a product your customers use: what it may do, how good it is, what it costs and when to launch. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
+intro: "Fifteen situations about AI in a product your customers use: what it may do, how good it is, what it costs, when to launch and whether it was worth it. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
 pass: 0.8
 questions:
   - id: p5.q.grocery-actions
@@ -211,3 +211,61 @@ questions:
       - text: "If the summaries aren't good enough anymore, we'll talk about it at the monthly meeting"
         why: "Worst. People will disagree about what 'good enough' means, false summaries could stay up for weeks, and the rule only promises a talk."
     explain: "Start from the worst thing that could happen, and ask if you'd accept it a second time. If you wouldn't, one case is enough to switch the feature off. Have Ines try the switch before launch to make sure that it works. Only your first and last places are scored."
+
+  - id: p5.q.library-chat
+    objective: p5.worth
+    lesson: 07-six-weeks-later
+    type: single
+    scenario: "A city has 20 libraries. In March, ten of them, picked at random, got an AI assistant on their website that answers questions about opening hours, borrowing and events. The goal was fewer phone calls, because staff spend hours on them. By May, calls to those ten had fallen from 2,000 a month to 1,500. In the same weeks, calls to the other ten fell from 2,000 to 1,600. The head of the libraries wants to announce that the assistant cut calls by a quarter."
+    prompt: "What do you say the assistant did?"
+    options:
+      - text: "It cut calls by a quarter, because they fell from 2,000 to 1,500"
+        why: "Calls fell by a fifth in libraries without it. Something else, such as the time of year, explains most of that drop."
+      - text: "It did nothing, because calls fell in all 20 of the libraries"
+        why: "They fell further in the ten that have it, from the same starting point. That gap is what the assistant may have added."
+      - text: "It may have saved about 100 calls a month in those ten libraries"
+        correct: true
+        why: "Without it, you'd expect about 1,600 calls, as in the other ten. They had 1,500, so the difference is about 100."
+      - text: "Nobody can tell until all 20 of the libraries have had it for a while"
+        why: "Then you'd have nothing left to compare with. The ten without it are the reason you can answer now."
+    explain: "The libraries without the assistant show what would have happened anyway. The next question is whether 100 calls a month is worth what the assistant costs. It's also worth looking at each library, because one with lots of events might account for most of the difference."
+
+  - id: p5.q.care-home-notes
+    objective: p5.worth
+    lesson: 07-six-weeks-later
+    type: single
+    scenario: "Your company makes software for care homes. Two months ago, half the homes, picked at random, got an AI feature that writes up a carer's spoken notes. You'd agreed that it should cut the time spent on notes by a quarter, and that you'd decide today. In small homes, the time fell by a third compared with small homes that don't have it. In large homes it didn't change, because their carers already use forms with checkboxes. The average is a drop of 6%. Small and large homes cost you the same amount each."
+    prompt: "What do you recommend?"
+    options:
+      - text: "Take it out everywhere, because 6% is far below the quarter you agreed on"
+        why: "It missed the goal overall, and you should say so. But small homes would lose something that saves their carers a third of the time."
+      - text: "Keep it in small homes, give large ones notice, and set a day to check again"
+        correct: true
+        why: "You pay where it helps and stop where it doesn't. The day gives you a chance to see if other small homes get the same result."
+      - text: "Keep it everywhere for now, and decide when you have more months of data"
+        why: "You have an answer for large homes, and a good reason for it. Without a day to decide, you'd just go on paying."
+      - text: "Keep it everywhere, and judge it by how many carers say that they enjoy using it"
+        why: "Carers may well enjoy it. You'd be swapping the goal for one it can pass, and large homes would save no time."
+    explain: "The average mixed homes that it helps with homes that didn't need it. The reason matters as much as the number here: large homes already had a quick way to write notes, so there's no sign that waiting would change anything."
+
+  - id: p5.q.parking-goodbye
+    objective: p5.worth
+    lesson: 07-six-weeks-later
+    type: multi
+    scenario: "You look after a parking app. Its AI feature suggests where to park, and you've decided to take it out. It didn't get drivers parked any faster than drivers who don't have it. But about 300 people use it every day, and some of them have a disability and use it to find spaces near an entrance."
+    prompt: "What belongs in your plan for taking it out? Select all that apply."
+    options:
+      - text: "Talk to some of the 300 about what they use it for"
+        correct: true
+        why: "They may rely on something your numbers didn't measure, like finding a space near an entrance."
+      - text: "Tell everybody who uses it when it's going, and why"
+        correct: true
+        why: "People can make other plans if they know in time. If it just disappears, they'll think that the app is broken."
+      - text: "Hide the button, and see how many people complain"
+        why: "Many of them won't complain. They'll be stuck in a parking lot, and you won't hear about it."
+      - text: "Show accessible spaces on the ordinary map first"
+        correct: true
+        why: "It gives the people who need it most another way to do the same thing, before the old way goes."
+      - text: "Leave it running for the 300, with nobody looking after it"
+        why: "It would slowly get worse as parking lots change, and these drivers would be the ones sent to the wrong place."
+    explain: "Removing something can be the right decision and still hurt people if it's done badly. If the talks show that drivers with a disability depend on it, you could also keep it for them, with a goal of its own."

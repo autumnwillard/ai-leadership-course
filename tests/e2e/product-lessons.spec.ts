@@ -67,8 +67,8 @@ async function expectSteps(page: Page) {
   expect(total).toBeGreaterThanOrEqual(4);
 }
 
-test("the product track has 17 lessons", () => {
-  expect(LESSONS).toHaveLength(17);
+test("the product track has 18 lessons", () => {
+  expect(LESSONS).toHaveLength(18);
 });
 
 for (const key of LESSONS) {

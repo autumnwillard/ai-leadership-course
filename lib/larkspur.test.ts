@@ -29,6 +29,13 @@ test("P5.5's accounts add up to every customer, seat and dollar", () => {
     expect(text).toContain(said);
 });
 
+test("P5.7 uses the same bill, tickets and customers", () => {
+  const { how_to_with, how_to_without, cost_of_a_ticket } = facts.six_weeks;
+  const text = lesson("p5", "07");
+  for (const said of [`${num(facts.customers.total)} customers`, `$${num(facts.help_assistant.bill)}`, `${num(facts.messages.support_tickets_a_month)} requests a month`, `to ${how_to_with}`, `difference of ${how_to_without - how_to_with} tickets`, `about $${cost_of_a_ticket}.`])
+    expect(text).toContain(said);
+});
+
 test("the plans cost the same in every lab", () => {
   const plans = csv("labs/u1-6-review-output-fast/baseline/plans.csv").map(([name, price, , seats]) => [name, { price: +price, seats: +seats || seats }]);
   expect(Object.fromEntries(plans)).toEqual(facts.plans);

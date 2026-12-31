@@ -160,3 +160,14 @@
   .hz-p5-router { grid-template-columns: 10rem minmax(0, 1fr); }
   .hz-p5-router .hz-card { display: flex; align-items: center; gap: 0.75rem; }
 }
+
+/* P5.7: how-to tickets before and after, with and without the assistant */
+.hz-p5-fell { display: grid; gap: 1.125rem; }
+.hz-p5-fell p b { font-size: 1.25rem; color: var(--t); font-variant-numeric: tabular-nums; }
+.hz-p5-fell div { position: relative; height: 1.5rem; margin-top: 0.25rem; }
+.hz-p5-fell i, .hz-p5-fell s { position: absolute; inset-block: 0; left: 0; border: 1.5px solid var(--t); background: linear-gradient(90deg, transparent, var(--tg)); }
+.hz-p5-fell i { border-left: 0; }
+.hz-p5-fell s { border: 1.5px dashed var(--amber); background: none; }
+.hz-p5-fell [data-tone="cyan"] s { border-color: var(--teal); background: repeating-linear-gradient(135deg, rgb(55 220 192 / 0.3) 0 4px, transparent 4px 8px); }
+.hz-p5-fell .hz-p5-gap { margin-top: 0.25rem; text-align: right; }
+.hz-p5-fell .hz-p5-gap b { font-size: 1rem; }
