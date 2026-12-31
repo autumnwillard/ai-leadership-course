@@ -58,9 +58,6 @@ questions:
         why: "More people would see it. Unless one of them has time set aside, it would keep growing."
     explain: "Finding problems was the part that used to cost too much. Once it's cheap, the work has moved to whoever fixes them, and that has to be part of the plan."
 
-  # 01 · Help 40 people start using AI at work
-
-  # 03 · Turn one good setup into the team's
   - id: l1.q.same-files
     objective: l1.share
     lesson: 03-share-a-good-setup
@@ -115,7 +112,6 @@ questions:
         why: "Every new price list would then need nine repairs, and the copies would soon give different answers."
     explain: "It works today because one person gives up their evenings. That's easy to miss, since nothing is broken. The colleague's first repair will be slow, and it's better to do that while Ines is there to ask."
 
-  # 04 · Decide when agents should run other agents
   - id: l1.q.wrong-in-every-part
     objective: l1.crew
     lesson: 04-agents-that-run-agents
@@ -170,7 +166,6 @@ questions:
         why: "Then nobody knows what the others chose, and your visitors might see the same castle on Monday and on Wednesday."
     explain: "Dividing by kind of work feels natural, because people often specialize. But the research, the plan and the costs for one city need the same knowledge, so they belong together. The cities don't need anything from each other."
 
-  # 05 · Design an AI factory
   - id: l1.q.factory-refunds
     objective: l1.factory
     lesson: 05-design-an-ai-factory
@@ -225,7 +220,6 @@ questions:
         why: "The designers get help where it's useful. A line can wait until there's plenty of work that's quick to check."
     explain: "Eight different designs that take days to judge are the wrong work for a line. The same team may have something that suits one, like answering weekly questions about spare parts from a price list."
 
-  # 06 · Plan the stages to get there
   - id: l1.q.stages-next
     objective: l1.stages
     lesson: 06-plan-the-stages
@@ -279,3 +273,57 @@ questions:
         correct: true
         why: "Whether a recording is missing is easy to check. Which choir is better isn't, so that part stays where it is."
     explain: "Different kinds of work can be at different stages for years. If good judges disagree, you can't build a check for the decision, and there's no next stage to plan. The part around the decision can still move."
+
+  - id: l1.q.team-keep-one
+    objective: l1.team
+    lesson: 07-a-team-of-people-and-agents
+    type: single
+    scenario: "You run the kitchen where a company tests its new soups. Agents can now do four jobs that your cooks have always done. You decide to keep one of them for people, because in two years you'll need cooks who can tell when an agent's recipe won't work."
+    prompt: "Which one do you keep?"
+    options:
+      - text: "Typing up the notes after each tasting, because every cook has to do it today"
+        why: "Everybody does it, and nobody gets better at soup by typing. It's a good one to give away."
+      - text: "Working out what's wrong with a soup that failed, and what to change"
+        correct: true
+        why: "This is how a cook learns what a recipe does. It's slower than asking an agent, and you're paying for the learning."
+      - text: "Ordering the vegetables, because a wrong order can stop the kitchen for a day"
+        why: "A mistake would hurt, so somebody should check the order. Doing it by hand teaches nobody how a soup works."
+      - text: "Reading every recipe that the agents write, before anybody starts to cook it"
+        why: "Somebody should read them. But a cook who has only ever read recipes will find it hard to say what's wrong with one."
+    explain: "Work can be important, or common, without building judgment. Ask which job would make somebody good at the thing you'll need. Some of the others still need a check, which is a separate decision."
+
+  - id: l1.q.team-last-year
+    objective: l1.team
+    lesson: 07-a-team-of-people-and-agents
+    type: single
+    scenario: "You lead the team that keeps a zoo's feeding plans up to date. Agents write them. Wen is the one who notices when a plan is wrong for a sick animal, and Wen will retire in a year. The rest of the team is good with agents, and busy. You can free up one day of Wen's week."
+    prompt: "How do you use that day?"
+    options:
+      - text: "Wen writes down everything they know, so that the agents and the team can look it up later"
+        why: "Some of it will help. But Wen can't write down the cases they haven't thought of, and nobody will have practiced by the time Wen leaves."
+      - text: "Wen looks after three more agents, so the others get some time back for learning"
+        why: "It helps with this year's work, and uses up the only thing you can't replace. Nobody could tell the others whether they were right."
+      - text: "Wen checks every plan for sick animals, as nobody else can"
+        why: "The animals would be in good hands for a year. At the end of it, you'd be exactly where you are now."
+      - text: "Two people take the sick animals first, and then go through them with Wen"
+        correct: true
+        why: "They practice on real cases while there's still somebody who can say what they missed. The plans will take longer this year."
+    explain: "Until Wen leaves, you can choose between using what they know and passing it on. The first feels more urgent every week, so the second only happens if you plan it. With two people learning, you also don't depend on one again."
+
+  - id: l1.q.team-streams
+    objective: l1.team
+    lesson: 07-a-team-of-people-and-agents
+    type: single
+    scenario: "At a company that rents out tents for festivals, four people each look after agents that write quotes for customers. Three of them have two agents each. Dara has nine, and sends more quotes than the other three together. Last month, two of Dara's quotes had no toilets in them, and Dara hadn't noticed."
+    prompt: "What do you change?"
+    options:
+      - text: "Bring Dara down to three, and add more only while they still catch the mistakes"
+        correct: true
+        why: "Nine agents make more quotes than Dara can judge. The right number is the one where a missing toilet still gets noticed."
+      - text: "Bring the other three up to nine as well, since Dara shows that it can be done"
+        why: "Dara shows that nine agents can be started. The two quotes show that one person can't look after them."
+      - text: "Ask Dara to be more careful, and leave the nine agents since they bring in the most"
+        why: "Dara probably is careful. There are more quotes in a day than one person can read well, and that wouldn't change."
+      - text: "Tell the agents to always include toilets, and leave everything else the way it is"
+        why: "That fixes toilets. The next thing that's missing will go out too, because nobody has time to see it."
+    explain: "The number of quotes tells you how fast the agents are. How many mistakes a person still catches tells you how many agents they can look after. A check for toilets is a good idea too, once somebody has time to notice what else is missing."

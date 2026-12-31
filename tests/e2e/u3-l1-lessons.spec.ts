@@ -32,6 +32,7 @@ const TOYS = [
   "l1-leading-adoption/04-agents-that-run-agents",
   "l1-leading-adoption/05-design-an-ai-factory",
   "l1-leading-adoption/06-plan-the-stages",
+  "l1-leading-adoption/07-a-team-of-people-and-agents",
 ];
 // Short lessons have one check.
 const SHORT = ["l1-leading-adoption/01-where-ai-should-change-the-work", "l1-leading-adoption/03-share-a-good-setup"];

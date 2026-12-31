@@ -1,0 +1,81 @@
+/* "Keep somebody above the ridge" (L1.7): a mountain at night, where the height you stand at is how well you can judge. HUD tokens only. */
+.ridge { border: 1px solid var(--line); background: linear-gradient(var(--void), var(--plate)); }
+.ridge-top { display: flex; align-items: end; justify-content: space-between; gap: 0.75rem; padding: 0.75rem 1rem 0.25rem; }
+.toy .ridge-top h4 { font-family: var(--font-display); font-size: 1.125rem; line-height: 1.3; scroll-margin: 7rem 0 34rem; }
+.ridge-top h4:focus { outline: none; }
+.ridge-chart { flex: none; width: 8.25rem; text-align: right; line-height: 1.2; }
+.ridge-chart small { font-size: 0.8125rem; color: var(--dim); }
+.ridge-bars { width: 100%; }
+.ridge-bars rect { fill: var(--teal); opacity: 0.75; transition: y var(--dur-slow) var(--ease-hud), height var(--dur-slow) var(--ease-hud); }
+.ridge-bars rect[data-low] { fill: var(--amber); }
+.ridge-bars rect[data-now] { fill: none; stroke: var(--teal); stroke-width: 1.5; opacity: 1; }
+.ridge-bars rect[data-now][data-low] { stroke: var(--amber); }
+.ridge-bars path { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.ridge-scene { position: relative; }
+.ridge-svg { display: block; width: 100%; }
+.ridge-label { position: absolute; left: 75%; transform: translate(-42%, -1.625rem); white-space: nowrap; font-size: 0.875rem; color: var(--ink); }
+.ridge-stars circle { fill: var(--dim); }
+.ridge-hill { fill: rgb(6 18 31 / 0.82); stroke: var(--azure); stroke-width: 1.75; stroke-linejoin: round; filter: drop-shadow(0 -2px 6px rgb(90 162 255 / 0.35)); }
+.ridge-near { fill: var(--void); stroke: var(--line); }
+.ridge-steps { stroke: var(--flt); stroke-width: 2; stroke-linecap: round; }
+
+.ridge-line { fill: none; stroke-width: 1.75; }
+.ridge-line.is-agent { stroke: var(--violet); stroke-dasharray: 2 6; stroke-linecap: round; animation: ridge-run 0.9s linear infinite; }
+.ridge-line.is-hand { stroke: var(--teal); stroke-width: 2.25; }
+.ridge-line.is-spare { stroke: var(--violet); stroke-dasharray: 2 6; opacity: 0.45; }
+@keyframes ridge-run { to { stroke-dashoffset: -16; } }
+
+.ridge-p { transition: transform 900ms var(--ease-hud-inout); }
+.ridge-p text { fill: var(--ink); font-family: var(--font-display); font-size: 17px; font-weight: 700; text-anchor: middle; }
+.ridge-p .is-body { fill: var(--void); stroke: var(--violet); stroke-width: 2.25; }
+.ridge-p[data-work="hand"] .is-body { stroke: var(--teal); }
+.ridge-p .is-halo { fill: var(--ink); opacity: 0; transition: opacity var(--dur-slow) var(--ease-hud); }
+.ridge-p[data-high] .is-halo { opacity: 0.14; }
+.ridge-p .is-sight { stroke: var(--amber); stroke-width: 2; stroke-dasharray: 5 4; }
+.ridge-next { fill: none; stroke: var(--amber); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.ridge-next[data-up] { stroke: var(--teal); }
+.ridge-help { fill: none; stroke: var(--cyan); stroke-width: 1.5; stroke-dasharray: 4 3; }
+
+.ridge-town path { fill: var(--hull); stroke: var(--flt); stroke-width: 1.25; stroke-linejoin: round; }
+.ridge-town .is-win { stroke: none; fill: var(--void); }
+.ridge-town[data-lit] path { stroke: var(--ink); }
+.ridge-town[data-lit] .is-win { fill: var(--amber); filter: drop-shadow(0 0 3px var(--amber)); }
+.ridge-town .is-snow { fill: var(--dim); stroke: none; }
+
+.ridge-cloud { animation: ridge-storm 1200ms var(--ease-hud); }
+.ridge-cloud path { fill: var(--hull); stroke: var(--dim); stroke-width: 2; stroke-linejoin: round; }
+.ridge-cloud .is-rain { stroke: var(--azure); }
+.ridge-svg[data-storm="blind"] .ridge-cloud path:first-child { stroke: var(--red); }
+.ridge-svg[data-storm="seen"] .ridge-cloud path:first-child { stroke: var(--amber); }
+@keyframes ridge-storm { from { opacity: 0; transform: translateX(90px); } }
+
+/* Four columns, under the four people. */
+.ridge-team { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--edge); }
+.ridge-team li { padding: 0.5rem 0.1875rem 0.75rem; text-align: center; line-height: 1.25; }
+.ridge-team li + li { border-left: 1px solid var(--line-2); }
+.ridge-team b, .ridge-team small { display: block; }
+.ridge-team small { font-size: 0.875rem; color: var(--dim); }
+.ridge-team li[data-high] small { color: var(--ink); font-weight: 700; }
+.ridge-pick { display: grid; gap: 0.25rem; margin: 0.5rem auto 0.375rem; max-width: 9rem; }
+.ridge-pick label { position: relative; display: block; cursor: pointer; }
+.ridge-pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.ridge-pick span { display: grid; place-items: center; min-height: 2.75rem; border: 1px solid var(--edge); font-size: 0.9375rem; }
+.ridge-pick label:hover span { background: var(--sel-fill); }
+.ridge-pick input:checked + span { background: var(--teal); border-color: var(--teal); color: var(--on-cyan); font-weight: 700; }
+.ridge-pick [data-work="agents"] input:checked + span { background: var(--violet); border-color: var(--violet); }
+.ridge-pick input:focus-visible + span { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.ridge-team p { font-size: 0.875rem; }
+.ridge-team p span { display: block; }
+.ridge-team [data-move="up"] { color: var(--teal); }
+.ridge-team [data-move="down"], .ridge-team .is-leaving { color: var(--amber); }
+
+.ridge-say { margin-top: 0.875rem; }
+.ridge-say [data-low] { color: var(--amber); }
+.ridge-news { margin-top: 0.5rem; padding-left: 0.75rem; border-left: 3px solid var(--edge); color: var(--ink); }
+.ridge-news[data-tone="red"] { border-color: var(--red); }
+.ridge-end { --t: var(--teal); margin-top: 1rem; padding: 1rem; border: 1px solid var(--t); background: var(--void); }
+.ridge-end[data-tone="amber"] { --t: var(--amber); }
+.ridge-end[data-tone="red"] { --t: var(--red); }
+.ridge-end h5 { margin-bottom: 0.375rem; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--t); }
+.ridge-end p + p { margin-top: 0.5rem; }

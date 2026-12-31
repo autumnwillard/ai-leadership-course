@@ -146,5 +146,20 @@ lessons:
         for: "What has to be true before an agent works alone"
   - slug: 07-a-team-of-people-and-agents
     title: "Plan a team where agents do much of the work"
-    summary: "Decide what people should do, what they should still learn, and who to hire next."
-    minutes: 15
+    summary: "Run a team for three winters, and find out who can still judge the agents' work at the end. Then decide which work people keep, and who joins next."
+    minutes: 20
+    objectives: [l1.team]
+    goals:
+      - text: "Plan who does what over several years, so that somebody can still judge the agents' work after your most experienced people leave."
+        practice: "Plan three winters"
+      - text: "Choose who should join a team, from what it will be missing in two years."
+        practice: "Choose who joins next"
+      - text: "Choose which work people keep doing, although an agent could do it, and say what that costs."
+        practice: "Write a plan for two years"
+    sources:
+      - fact: anthropic-paradox-of-supervision
+        for: "You need skills to check AI that you may lose by using it"
+      - fact: osmani-orchestration-tax
+        for: "How many agents one person can look after"
+      - fact: larson-domain-context
+        for: "Why good judgment also needs time with one part of the business"

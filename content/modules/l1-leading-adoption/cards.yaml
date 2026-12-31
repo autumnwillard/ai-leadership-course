@@ -21,7 +21,6 @@ cards:
       - "Says where to look, such as things that are collected and never read."
       - "Settles who will act on the result, or who checks it, before starting."
 
-  # 01 · Help 40 people start using AI at work
   - id: l1.c.seven-copies
     lesson: 03-share-a-good-setup
     objective: l1.share
@@ -42,7 +41,6 @@ cards:
       - "Shortens the setup, instead of adding a louder line about frames."
       - "Checks the shorter version on real or known reports before every museum gets it."
 
-  # 04 · Decide when agents should run other agents
   - id: l1.c.all-agree
     lesson: 04-agents-that-run-agents
     objective: l1.crew
@@ -63,9 +61,6 @@ cards:
       - "Has one part done first, and compares it with the original."
       - "Keeps the menu with one agent, because each choice affects the others."
 
-  # 05 · Talk to people who doubt AI, fear it or overdo it
-
-  # 05 · Design an AI factory
   - id: l1.c.factory-recipes
     lesson: 05-design-an-ai-factory
     objective: l1.factory
@@ -86,7 +81,6 @@ cards:
       - "Keeps a small random sample, or something else that doesn't come from the line itself."
       - "Says what would make them stop the line or look closer."
 
-  # 06 · Plan the stages to get there
   - id: l1.c.stages-order
     lesson: 06-plan-the-stages
     objective: l1.stages
@@ -106,3 +100,23 @@ cards:
       - "Doesn't move on in May, and connects the corrections with what changed in April."
       - "Steps back at least for the new products, and updates the check with what people correct."
       - "Names a number or a sign that would let the work move up again."
+
+  - id: l1.c.team-busy-year
+    lesson: 07-a-team-of-people-and-agents
+    objective: l1.team
+    prompt: "You lead seven people who value antiques for an auction house, from photos and letters that owners send in. Since the spring, agents write the first valuation, and the team has done three times as many as last year. The two people who can spot a fake are both over 60, and the three newest have never valued anything without an agent. Your boss calls it the best year ever and wants to change nothing. What worries you, and what would you change?"
+    answer: "The number is real, but it doesn't show who'll be able to spot a fake in three years. The three newest only read what the agents wrote, so they aren't learning it. I'd keep some valuations for them to do before they see the agent's, and I'd have them do the doubtful pieces together with one of the two experts. The experts would do less of the ordinary work, so we'd value fewer things this year. I'd tell my boss how many fewer, and that we can only do this while those two are still here."
+    rubric:
+      - "Says that this year's number hides that nobody new is learning to judge."
+      - "Has the newer people try it themselves, and work on the difficult pieces beside an expert."
+      - "Says what it costs now, instead of promising both."
+
+  - id: l1.c.team-next-person
+    lesson: 07-a-team-of-people-and-agents
+    objective: l1.team
+    prompt: "Your team plans the timetable for a city's buses, and agents work out most of it. You can bring in one person. Everybody on the team is very good with agents. Only Marisol has ever driven a bus or talked to passengers, and Marisol will move to another city next year. The two people you're considering are an engineer who has run 20 agents at once, and a bus driver who has never used one. How do you decide, and what would you do in the first months?"
+    answer: "I'd look at what will be missing next year, and not at what we do most of today. Without Marisol, nobody would know what a timetable is like for a driver or a passenger, and nobody could say when an agent's plan won't work on the road. So I'd choose the driver, if they're curious and like to ask why. Everybody else can teach them the agents. In the first months, they'd work beside Marisol on the odd cases, such as a parade or a closed bridge. We'd be slower for a while, and the engineer would have been useful sooner."
+    rubric:
+      - "Starts from what the team will be missing after Marisol leaves."
+      - "Uses the time that's left with Marisol to pass on what they know."
+      - "Names what they give up with this choice."

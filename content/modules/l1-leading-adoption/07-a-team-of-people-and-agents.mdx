@@ -1,0 +1,160 @@
+import { JoinsToy } from "@/components/toys/joins-toy";
+import { RidgeToy } from "@/components/toys/ridge-toy";
+
+<Step>
+
+## Plan three winters
+
+When agents do most of the work on a team, you still have to decide what the people do. It's tempting to have everybody run agents, because that gets the most done this year. In this lesson you'll plan further ahead: who'll be able to judge the agents' work in two or three years, and how they'll learn it.
+
+You lead four people who plan the snowplows for 80 mountain towns. On winter evenings they read the weather stations and write a plan for each town: which roads, in which order, and when. Until last year they did all of that by hand. Now <Term id="agent">agents</Term> can write the plans, and your people read them before the drivers set off. On most nights the plans are fine. But if a plan is wrong on a strange night, a town can be cut off for days, and the plan itself looks as sensible as any other.
+
+Hana and Otto have done this for 20 years, and they can see at a glance that something's off. Mio and Pia started recently, and they can't yet. Hana retires after this winter, and Otto after the next one.
+
+Decide what each of them does. If you change nothing, everybody runs agents.
+
+<RidgeToy />
+
+</Step>
+
+<Step>
+
+## Why the best first winter came before the worst third
+
+With everybody on agents, you made 130 plans in the first weeks, and no other choice makes more. But two things happened that you couldn't see in that number. Hana and Otto got out of practice, so they could look after fewer agents. And Mio and Pia never did the work that had taught Hana and Otto to judge a plan. When the storm came, there was nobody left to ask.
+
+Working by hand didn't save you either, because four people can't write plans for 80 towns. What worked was slower at first: somebody ran agents to keep up, while the others learned from Otto before Otto left.
+
+Anthropic found the same worry in its own company. In 2025 it [surveyed 132 of its engineers and researchers, and interviewed 53](https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic) about working with Claude, the AI that it makes and sells. Its report describes a "paradox of supervision": to check the AI's work you need skills that you may lose by leaving the work to the AI. The people interviewed didn't agree on how much this matters. One said that they were losing some skills and didn't need them anymore. So it's a risk that some experienced people see coming, and nobody has measured how fast it happens.
+
+</Step>
+
+<Step>
+
+## Keep some work that an agent could do
+
+You can't keep everything, so choose the work that builds judgment. Ask of each kind of work: **will somebody need to be good at this in two years, and is this how they'd get good at it?**
+
+For the snowplow team, copying the weather readings teaches you nothing, so give that away. An ordinary plan teaches a beginner a lot, and teaches Otto nothing. The strange nights teach everybody, but only if somebody who understands them is there to explain. That's why Mio and Pia couldn't get above the ridge by themselves.
+
+The easy tasks used to do this teaching for free. A beginner did a hundred simple plans because somebody had to, and learned from them. Now you have to set the time aside, and there are cheaper ways than doing all hundred:
+
+- **Try it first, then look.** Pia writes a plan for one town before opening the agent's, and has to explain every difference.
+- **Share the strange ones.** When Otto gets an odd night, Mio works on it too. That makes Otto slower, and it's the best use of Otto's last winter.
+- **Own something small completely.** Mio looks after two towns alone, from the weather to the phone call the next morning, and hears what went wrong.
+
+Experienced people need some of this as well. [J5.3](/m/j5-risk-and-governance/03-work-nobody-understands) is about keeping your own skill. In a plan for a team, it becomes a number of hours that you don't fill with anything else.
+
+<Check
+  id="l1-7.check-keep"
+  objective="l1.team"
+  question="You lead eight translators at a publisher of travel guides. Agents now write a good first version of everything. Two of the eight are new, and in two years they should be able to tell a good translation from one that only sounds good. You can keep one afternoon a week free for them. What do they do with it?"
+  options={[
+    "Read as many of the agents' finished translations as they can, to see what good work looks like",
+    "Translate the opening hours and addresses by hand, since a beginner can't do much harm there",
+    "Translate a page that the senior people argued about, then compare notes with one of them",
+    "Take a course on how to write better instructions for the agents that do the translating",
+  ]}
+  answer={2}
+  why={{
+    0: "They'd read a lot of smooth sentences. Without having tried it themselves, they wouldn't notice what the agent had missed.",
+    1: "It's safe because there's nothing to judge. After two years, they'd be very good at opening hours.",
+    3: "They'd get better first versions from the agents. They still couldn't say which of those are good.",
+  }}
+  explain="The pages that experts argue about are where judgment is needed. Trying one first means that they have an opinion of their own to compare. It takes an hour of a senior translator's week too, so count that when you plan."
+/>
+
+</Step>
+
+<Step>
+
+## Decide how many agents one person looks after
+
+In the toy, people on a higher step could look after more agents. Real teams don't have steps with numbers, but the idea holds: the limit isn't how many agents you can start, it's how much of their work you can judge. Addy Osmani, an engineer who writes about working with agents and now works on Claude Code at Anthropic, says that the right number is [how many you can "actually code review properly"](https://addyosmani.com/blog/orchestration-tax/). "For most of us this is a low single digit," the article says.
+
+That's one person's experience with code. Your number will depend on the work: it's higher if a script can check most of it, or if all the agents do similar things, and lower if every piece needs thought. So plan with two or three for each person, and find out before you raise it.
+
+<Check
+  id="l1-7.check-streams"
+  objective="l1.team"
+  question="Your team answers complaints for a railway. Each person looks after three agents, and they seem to manage well. Your director would like it to be eight, starting next month. How do you find out if that would work?"
+  options={[
+    "Give one person eight for a week, and count how many answers they send compared with now",
+    "Give one person eight, mix in ten answers you know are wrong, and count how many they stop",
+    "Ask everybody how many agents they'd be comfortable with, and take the average of that",
+    "Go to eight, and have one more agent read all the answers so that people can go faster",
+  ]}
+  answer={1}
+  why={{
+    0: "They'd send a lot more. That number goes up just as nicely if they've stopped reading.",
+    2: "It's worth asking, but most people don't notice that they're missing things. That's what makes it hard.",
+    3: "It might help. But then you'd have changed two things, and you still wouldn't know what your people let through.",
+  }}
+  explain="The question is whether they'd still notice a bad answer, so test exactly that. Tell them that you're trying it out and that it isn't about them. Try four and five as well, because the number where they start missing things is the one that you want to plan with."
+/>
+
+</Step>
+
+<Step>
+
+## Choose who joins next
+
+When a place on your team is free, it's natural to look for somebody who's good at what the team is busy with today. If you plan ahead, you look at what will be missing. Here's another team, with the five things that people still do when agents do the rest.
+
+<JoinsToy />
+
+The same three people were a good or a bad choice depending on who was leaving. And Amir was only the right choice for the first team because there was still a year with Ruth. If you wait until somebody has left, nobody can teach what they knew.
+
+So look for somebody who fills the gap that's coming, or who could learn to while there's still somebody to learn from. The second kind of person asks why, wants to try it themselves, and doesn't mind that it's slower.
+
+It takes time to know customers well, which is a good reason to keep a team together. Will Larson runs engineering at Imprint, a credit card company, and writes books for engineering leaders. In June, Larson [wrote](https://lethain.com/revised-rules-of-engineering-leadership/) that people with very good judgment can move around a company and do remarkable things, "but at some point they do get hemmed in by lack of domain context". By that, Larson means that they don't know enough about that part of the business. It's one leader's view, from one company.
+
+</Step>
+
+<Step>
+
+## Write a plan for two years
+
+Now plan for a team where nobody has decided yet. You lead six people at a company that insures bicycles. About 500 claims come in each week. Agents could settle nearly all of them, and your director would like that by summer, so that customers get their money in one day and not in five.
+
+About ten claims a week are strange: a thief who claims for the same bike under three names, or a new kind of battery that catches fire. So far, only Noor spots those. Noor used to repair bikes, and will leave in 18 months. Two of the six joined this year, and they've hardly settled a claim without an agent.
+
+<WriteThenCompare
+  prompt="Which claims do people still settle, and who works with whom? What does it cost, and what would you tell your director? If you could bring in one person, what would you look for?"
+  rows={9}
+  checklist={[
+    "Keeps some claims for people, and says what they learn from those.",
+    "Uses Noor's 18 months to teach somebody, with time set aside for it.",
+    "Lets agents settle most of the ordinary claims.",
+    "Says plainly what gets slower or doesn't get done this year.",
+    "Looks for what will be missing when Noor leaves.",
+  ]}
+>
+
+> Agents settle the ordinary claims from the spring, starting with the small ones. We keep about 40 a week for ourselves: all ten strange ones, and 30 ordinary ones picked at random. The two new people settle those 30 before they look at what the agent would have done.
+>
+> Noor doesn't look after any agents. Noor takes the strange claims, always together with one of the two new people, and by next winter those two take turns doing them first. The other three look after three agents each.
+>
+> What I'd tell the director: most customers will get their money in one day, but we'll get there in the fall and not by summer. If we put all six on agents now, we'd make the summer. Then, in 18 months, nobody here could tell a thief from a customer.
+>
+> I'd look for somebody who has worked with bikes and is curious about people. We can teach them how to work with agents.
+
+You could also put more people on agents now, and have only one person learn from Noor. That gets you closer to the summer, and you'd depend on that one person. It's a fair choice if you say so.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- People **choose the work, know the customer, judge the results, look after the agents and handle the unusual cases**. Plan who does each of those in two years.
+- If everybody runs agents, **this year looks great** and nobody learns to judge the work.
+- Keep some work **because of what it teaches**, and do the strange cases **in pairs** while there's somebody to learn from.
+- One person can look after as many agents as they can **still judge properly**. Test it before you raise it.
+- Look for the next person in **the gap that's coming**, and not in what's busy today.
+</Callout>
+
+**Try it this week:** write the five things people do in a list, and next to each one the names of everybody on your team who could do it alone. If there's only one name anywhere, choose who learns it, and which piece of work they'll do together this month.
+
+</Step>
