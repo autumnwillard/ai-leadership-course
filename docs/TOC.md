@@ -185,7 +185,7 @@ Two different uses of AI, kept apart on purpose: P2 is AI in the team's *own pro
 # Capstones (pick 2, ~2.5 h)
 1. 🧪 [T] **Agent-run workflow.** Brief → plan → parallel → verify → audit. Graded on your audit and setup files, not the code.
 2. **The PR flood.** Agent output is overwhelming code review.
-3. **The "mostly fine" feature.** Diagnose it and explain the 3x bill.
+3. **The "mostly fine" feature.** It scores 91% and costs three times the plan → spend a day at an evidence desk, back up what you found, then give the team ten days of work and see the next month.
 4. **From problem to spec.** Interviews, a prototype and a spec for one problem, with a stop-or-go decision at each step.
 
 **Then vs. now:** re-run the U0 diagnostic *and* your J2 eval set, and compare.
