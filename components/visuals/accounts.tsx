@@ -8,30 +8,30 @@ const ACCOUNTS: { icon: HoloIconName; name: string; tone: Tone; rows: [string, s
     name: "A personal account",
     tone: "amber",
     rows: [
-      ["Who agreed to the terms?", "Nina, by signing up"],
+      ["Who agreed to the terms?", "You, by signing up"],
       ["Can the AI company learn from it?", "Often yes, depending on a setting"],
-      ["Who can find it or delete it?", "Nina. Larkspur can't"],
+      ["Who can find it or delete it?", "You. Larkspur can't"],
     ],
   },
   {
     icon: "people",
-    name: "The company's account",
+    name: "Your work account",
     tone: "teal",
     rows: [
       ["Who agreed to the terms?", "Larkspur, in a contract"],
       ["Can the AI company learn from it?", "Usually not, unless Larkspur agrees"],
-      ["Who can find it or delete it?", "Whoever runs it at Larkspur, within what the contract allows"],
+      ["Who can find it or delete it?", "Whoever runs it at Larkspur, even after you leave"],
     ],
   },
 ];
 
-/** J5.3: the same paste into two kinds of account. */
+/** U2.1: the same paste into two kinds of account. */
 export function TwoAccounts() {
   return (
-    <HoloFigure title="The same tool can treat the same file differently" caption="A paid personal account is still a personal account. A company account still has to be approved for this kind of data.">
+    <HoloFigure title="The same tool can treat the same file differently" caption="A personal account that you pay for is still a personal account.">
       <div className="hz-accounts">
         <p className="hz-accounts-top" data-tone="cyan">
-          <HoloIcon name="note" /> The same patient list
+          <HoloIcon name="note" /> The same customer feedback
         </p>
         <div className="hz-row">
           {ACCOUNTS.map((a) => (

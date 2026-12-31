@@ -2413,7 +2413,7 @@
   checked: "2026-12-30"
   confidence: primary
   notes: 'Product terms, so recheck before relying on them. The page is undated. It lists an exception for some API customers, whose content may be used to train safety classifiers. Rating an answer on a personal plan can share that conversation even after opting out.'
-  tags: [j5]
+  tags: [u2]
 
 - id: openai-training-off-keeps-chats
   claim: 'In ChatGPT, turning off the setting that lets OpenAI train on your chats doesn''t delete or hide the chats you''ve saved.'
@@ -2423,37 +2423,7 @@
   checked: "2026-12-30"
   confidence: primary
   notes: '"Turning off Improve the model for everyone does not delete or hide saved chats." Product terms, so recheck before relying on them. The page is undated.'
-  tags: [j5]
-
-- id: openai-deleted-chats
-  claim: 'A deleted ChatGPT chat leaves the account at once and can''t be restored. OpenAI schedules it for removal from its systems within 30 days, unless it has to keep it longer for security or legal reasons.'
-  source: https://help.openai.com/en/articles/8809935-how-to-delete-and-archive-chats-in-chatgpt
-  sourceTitle: 'OpenAI Help Center, "How to delete and archive chats in ChatGPT"'
-  date: "2026-12-30"
-  checked: "2026-12-30"
-  confidence: primary
-  notes: '"You cannot restore a deleted chat in ChatGPT or through OpenAI Support." Chats already separated from the account and de-identified are another exception. Product terms, so recheck before relying on them.'
-  tags: [j5]
-
-- id: anthropic-personal-training
-  claim: 'Anthropic uses chats from personal Claude accounts to improve its models if the person allows it, or if a chat is flagged for safety review.'
-  source: https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training
-  sourceTitle: 'Anthropic Privacy Center, "Is my data used for model training?" (consumer)'
-  date: "2026-03-16"
-  checked: "2026-12-30"
-  confidence: primary
-  notes: 'Product terms, so recheck before relying on them. Covers Free, Pro and Max. Chats sent as feedback are also stored.'
-  tags: [j5]
-
-- id: anthropic-business-training
-  claim: 'By default, Anthropic doesn''t train its models on what goes into or comes out of its business products, such as Claude for Work and the API.'
-  source: https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training
-  sourceTitle: 'Anthropic Privacy Center, "Is my data used for model training?" (commercial)'
-  date: "2026-08-18"
-  checked: "2026-12-30"
-  confidence: primary
-  notes: 'Product terms, so recheck before relying on them. The exceptions are feedback or bug reports that somebody sends, and data an organization chooses to share.'
-  tags: [j5]
+  tags: [u2]
 
 - id: anthropic-eval-everything-passes
   claim: 'Anthropic says that a test an AI passes completely can still show you if something gets worse, but gives no signal about improvement.'
