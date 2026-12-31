@@ -29,6 +29,7 @@ const TOYS = [
   "l1-leading-adoption/01-where-ai-should-change-the-work",
   "l1-leading-adoption/02-where-it-gets-stuck",
   "l1-leading-adoption/03-share-a-good-setup",
+  "l1-leading-adoption/04-agents-that-run-agents",
 ];
 // Short lessons have one check.
 const SHORT = ["l1-leading-adoption/01-where-ai-should-change-the-work", "l1-leading-adoption/03-share-a-good-setup"];
@@ -74,6 +75,8 @@ async function expectSteps(page: Page) {
 
 test("the written lessons are found", () => {
   expect(LESSONS.length).toBeGreaterThan(12);
+test("U3 has 11 lessons and L1 has 3 so far", () => {
+  expect(LESSONS).toHaveLength(14);
 });
 
 for (const key of LESSONS) {

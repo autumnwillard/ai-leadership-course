@@ -88,7 +88,24 @@ lessons:
   - slug: 04-agents-that-run-agents
     title: "Decide when agents should run other agents"
     summary: "One agent splits up the work, others do it, and another checks it. See when that beats a single agent, and how one mistake spreads."
-    minutes: 15
+    minutes: 20
+    objectives: [l1.crew]
+    goals:
+      - text: "Choose between one agent and several for a job, from how much its parts depend on each other."
+        practice: "Run three jobs before two o'clock"
+      - text: "Put a check where it stops one wrong instruction from ending up in everybody's work."
+        practice: "Run three jobs before two o'clock"
+      - text: "Split a job so that agents don't have to wait for each other's decisions."
+        practice: "Split a job so nobody has to wait"
+    sources:
+      - fact: cognition-reviewer-clean-context
+        for: "A reviewing agent that hasn't seen the first agent's side"
+      - fact: anthropic-multi-agent-when
+        for: "What several agents cost, and why not to split by kind of work"
+      - fact: anthropic-multi-agent-research
+        for: "How much better a crew did at research, and where it doesn't fit"
+      - fact: scaling-agent-systems-2026
+        for: "Where several agents did better than one, and where they did worse"
   - slug: 05-design-an-ai-factory
     title: "Design an AI factory"
     summary: "Build a system where agents take work from start to finish. Choose what goes in, what checks it, and where a person decides."

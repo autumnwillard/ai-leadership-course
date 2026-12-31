@@ -14,6 +14,7 @@ const EXERCISES = [
   { path: "/m/u3-scaling-yourself/01-the-trust-ladder", hidden: "So you could tell Jordan", points: 3 },
   { path: "/m/l1-leading-adoption/01-where-ai-should-change-the-work", hidden: "ask all four hotels at once", points: 5 },
   { path: "/m/l1-leading-adoption/03-share-a-good-setup", hidden: "Yes to showing who has agreed", points: 4 },
+  { path: "/m/l1-leading-adoption/04-agents-that-run-agents", hidden: "Use at most six agents", points: 5 },
 ];
 
 async function expectNoAxeViolations(page: Page) {

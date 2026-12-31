@@ -115,3 +115,58 @@ questions:
       - text: "Have each center look after its own copy, and spend the two days teaching them"
         why: "Every new price list would then need nine repairs, and the copies would soon give different answers."
     explain: "It works today because one person gives up their evenings. That's easy to miss, since nothing is broken. The colleague's first repair will be slow, and it's better to do that while Ines is there to ask."
+
+  # 04 · Decide when agents should run other agents
+  - id: l1.q.wrong-in-every-part
+    objective: l1.crew
+    lesson: 04-agents-that-run-agents
+    type: single
+    scenario: "You manage a chain of campsites. You asked for the quietest places to pitch a tent, and a lead agent told ten others to go through 3,000 guest reviews and \"count the word quiet\". They're finished. While you read a few reviews yourself, you notice \"not quiet at all\" and \"we slept so well\"."
+    prompt: "What do you do with the result?"
+    options:
+      - text: "Drop the reviews you've just read from the count, and use the rest"
+        why: "You found those two because you happened to look. Every agent counted the same way, so there are many more like them."
+      - text: "Fix the instruction, try it on 50 reviews, read those, and then do all 3,000 again"
+        correct: true
+        why: "The mistake was in the instruction, so it's in every part. Trying 50 first shows you if the new one works before you pay for the rest."
+      - text: "Have another agent check that each of the ten counted the word correctly in its share"
+        why: "They probably did. That check would come back clean, and \"not quiet at all\" would still be in the count."
+      - text: "Add ten more agents, so that a few strange reviews matter less in the total"
+        why: "The new ones would get the same instruction. You'd have the same mistake in twice as many places."
+    explain: "If one agent slips, you can fix its part. If the instruction was wrong, no part can be trusted, however well the agents did their work. Two reviews that you read yourself told you more than ten reports that agreed."
+
+  - id: l1.q.one-or-many
+    objective: l1.crew
+    lesson: 04-agents-that-run-agents
+    type: single
+    scenario: "You run a small theater company. Your new play has to go from two hours to 90 minutes. An agent has already started, and it's slow, because it goes back to earlier scenes whenever it cuts something. A colleague suggests a lead agent and five others, with one act each. \"It'd be done in a fifth of the time.\""
+    prompt: "What do you decide?"
+    options:
+      - text: "Split it, and have the lead put the five acts together in the right order at the end"
+        why: "The order isn't the problem. A joke in the last act stops working if somebody else cut its setup from the first."
+      - text: "Split it, and have a checker make sure that each act is 18 minutes long"
+        why: "Every act could be exactly 18 minutes, and the story could still have holes in it. The checker would be asking the wrong question."
+      - text: "Stay with one agent, because the cuts in one act depend on the others"
+        correct: true
+        why: "It goes back because it needs to. That's slow, but it still knows what it has cut when it gets to the end."
+      - text: "Stay with one agent, because a script is too important to give to several"
+        why: "Importance isn't the reason. You could have five agents look for spelling mistakes in the same script, and nothing would go wrong."
+    explain: "Look at what the agent does while it's slow. If it keeps going back to its own decisions, the parts aren't independent, and five agents would each make those decisions alone. A crew saves time on work where nobody has to look back."
+
+  - id: l1.q.how-to-cut
+    objective: l1.crew
+    lesson: 04-agents-that-run-agents
+    type: single
+    scenario: "Your travel agency wants a guide to each of nine cities. Each guide needs research, a three-day plan and a list of what it costs. You can use three agents at the same time."
+    prompt: "How do you split the work?"
+    options:
+      - text: "One does the research, one writes the plans, and one works out the costs"
+        why: "The plans need the research, and the costs need the plans. Two agents would always be waiting, or guessing."
+      - text: "Each agent makes three of the guides, from the research to the costs"
+        correct: true
+        why: "The agent that chose a museum in Lisbon also knows what it costs. No agent needs anything from the other two."
+      - text: "All three make all nine guides, and a lead picks the best of each"
+        why: "You'd pay three times for everything. It can make sense for one difficult guide, but it doesn't share out the work."
+      - text: "Each agent plans one of the three days, for every one of the cities"
+        why: "Then nobody knows what the others chose, and your visitors might see the same castle on Monday and on Wednesday."
+    explain: "Dividing by kind of work feels natural, because people often specialize. But the research, the plan and the costs for one city need the same knowledge, so they belong together. The cities don't need anything from each other."

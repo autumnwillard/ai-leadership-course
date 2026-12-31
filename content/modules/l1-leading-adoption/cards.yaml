@@ -41,3 +41,30 @@ cards:
       - "Keeps the textile lines with the one museum that needs them."
       - "Shortens the setup, instead of adding a louder line about frames."
       - "Checks the shorter version on real or known reports before every museum gets it."
+
+      - "Goes back to the useful habit before the meeting ends."
+      - "Turns it into one written thing in a place the guides will use, with an owner."
+      - "Has a way to keep the next meeting off the subject of tools."
+
+  # 04 · Decide when agents should run other agents
+  - id: l1.c.all-agree
+    lesson: 04-agents-that-run-agents
+    objective: l1.crew
+    prompt: "You look after a city's playgrounds. You asked which of the 200 playgrounds need repairs. A lead agent split up the inspectors' reports among eight others, and a last agent checked their work. All of them say that only three playgrounds need repairs. Your colleague says, \"Nine agents agree, so that's settled.\" What do you say, and what do you check before you believe it?"
+    answer: "All nine worked from what the lead told them, so if the lead got it wrong, they'd all be wrong in the same way. I'd read the lead's instructions next to what I asked. Maybe it told them to look for the word \"broken\", and the inspectors write \"worn\" or \"loose\". Then I'd take two playgrounds that I know need repairs, and see if they're among the three. I'd also ask what the last agent compared the work with. If it was the instructions, I'd have a new one go back to a few of the reports."
+    rubric:
+      - "Says that agents with the same instructions can all make the same mistake."
+      - "Compares the lead's instructions with the original request, or tries a case where the answer is known."
+      - "Has the check go back to the reports, and not only to the instructions."
+
+  - id: l1.c.worth-a-crew
+    lesson: 04-agents-that-run-agents
+    objective: l1.crew
+    prompt: "You run a catering company with two jobs for this week. For the first, 150 suppliers' price lists have to be searched for anything with nuts in it. For the second, you need a menu for a wedding, where every dish has to suit the budget, the season and the other dishes. A friend offers to set up a lead agent with ten others for both. Which job would you give to a crew, what would you do before all ten start, and what would you do with the other job?"
+    answer: "I'd give the price lists to the crew. There's a lot to read, and no list depends on another. Before all ten start, I'd have one agent do a single list that I've read myself, and compare the two, because if \"nuts\" leaves out almond paste, every agent would miss it. At the end, I'd have a new agent go back to some of the lists. The menu stays with one agent. Each dish changes what's left of the budget and what goes with it, so several agents would each plan dishes that don't fit together."
+    rubric:
+      - "Gives the price lists to the crew, because the lists don't depend on each other."
+      - "Has one part done first, and compares it with the original."
+      - "Keeps the menu with one agent, because each choice affects the others."
+
+  # 05 · Talk to people who doubt AI, fear it or overdo it
