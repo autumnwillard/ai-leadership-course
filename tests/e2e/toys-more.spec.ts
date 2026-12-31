@@ -69,7 +69,7 @@ for (const width of [1280, 390])
       await check(page);
     });
 
-    test("prototype: rough it up, then match six situations", async ({ page }) => {
+    test("prototype: rough it up, then match eight situations", async ({ page }) => {
       await page.goto("/m/p3-prototyping-to-learn/01-prototype-or-write");
       const r = page.getByRole("region", { name: "How rough should it be?" });
       await expect(r.getByRole("status")).toContainText("0 of 3");
@@ -79,12 +79,16 @@ for (const width of [1280, 390])
       await expect(r.getByRole("status")).toContainText("All three");
 
       const a = page.getByRole("region", { name: "What would answer it?" });
-      const right = ["Clickable prototype", "Fake door", "Written spec", "Engineer's spike", "Just change it", "Run it by hand"];
+      const right = ["Clickable prototype", "Two or three versions", "Realistic prototype", "Signed pilot or paid trial", "Written spec", "Engineer's spike", "Just change it", "Run it by hand"];
+      await press(a, "radio", "Written spec"); // one wrong try, so the score isn't perfect
+      await press(a, "button", "Try it");
+      await expect(a.getByRole("status")).toContainText("That won't tell you.");
       for (const [i, name] of right.entries()) {
         await press(a, "radio", name);
+        await press(a, "button", "Try it");
         if (i < right.length - 1) await press(a, "button", "Next situation");
       }
-      await expect(a.getByRole("status")).toContainText("That's all six");
+      await expect(a.getByRole("status")).toContainText("That's all eight, and you got 7 on your first try");
       await check(page);
     });
 
