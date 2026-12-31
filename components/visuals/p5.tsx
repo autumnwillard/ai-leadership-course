@@ -279,30 +279,33 @@ export function GrowingTurns() {
   );
 }
 
-const ACCOUNTS: { name: string; n: number; use: string; bill: number; left: string; tone: Tone }[] = [
-  { name: "150 light accounts", n: 150, use: "5 seats, 20 questions a person", bill: 750, left: "You keep $35 on each", tone: "azure" },
-  { name: "40 regular accounts", n: 40, use: "10 seats, 60 questions a person", bill: 1440, left: "You keep $44 on each", tone: "cyan" },
-  { name: "10 heavy accounts", n: 10, use: "5 seats, 150 questions a person", bill: 750, left: "You lose $35 on each", tone: "red" },
+/** The totals must match content/data/larkspur.yaml (lib/larkspur.test.ts). `left` is dollars a month for one account. */
+export const ACCOUNTS: { kind: string; n: number; seats: number; asks: number; bill: number; left: number; tone: Tone }[] = [
+  { kind: "light", n: 1500, seats: 5, asks: 20, bill: 7500, left: 35, tone: "azure" },
+  { kind: "regular", n: 400, seats: 10, asks: 60, bill: 14400, left: 44, tone: "cyan" },
+  { kind: "heavy", n: 100, seats: 5, asks: 150, bill: 7500, left: -35, tone: "red" },
 ];
+const PER_DOT = 10;
+const num = (n: number) => n.toLocaleString("en-US");
 
-/** 200 accounts as dots, and the AI bill they share. */
+/** 2,000 accounts as dots, ten to a dot, and the AI bill they share. */
 export function HeavyFew() {
   return (
-    <HoloFigure title="10 of the 200 accounts cause a quarter of the AI bill" caption="An estimate for one month, with invented numbers. Each seat pays $12 and has $4 of other costs, which leaves $8 to pay for AI.">
+    <HoloFigure title="100 of the 2,000 accounts cause a quarter of the AI bill" caption="Each dot is 10 accounts. An estimate for one month, with invented numbers. It counts every seat at $12, with $4 of other costs, which leaves $8 to pay for AI.">
       <ul className="hz-p5-accounts">
         {ACCOUNTS.map((a) => (
-          <li key={a.name} data-tone={a.tone}>
-            <p><b>{a.name}</b>{a.use}<strong>{a.left}</strong></p>
-            <span aria-hidden="true">{Array.from({ length: a.n }, (_, i) => <i key={i} />)}</span>
+          <li key={a.kind} data-tone={a.tone}>
+            <p><b>{num(a.n)} {a.kind} accounts</b>{a.seats} seats, {a.asks} questions a person<strong>You {a.left < 0 ? "lose" : "keep"} ${Math.abs(a.left)} on each</strong></p>
+            <span aria-hidden="true">{Array.from({ length: a.n / PER_DOT }, (_, i) => <i key={i} />)}</span>
           </li>
         ))}
       </ul>
-      <p className="hz-p5-bill-h">The AI bill: <b>$2,940</b></p>
+      <p className="hz-p5-bill-h">The AI bill: <b>${num(ACCOUNTS.reduce((sum, a) => sum + a.bill, 0))}</b></p>
       <ul className="hz-p5-bill">
         {ACCOUNTS.map((a) => (
-          <li key={a.name} data-tone={a.tone} style={{ flexGrow: a.bill }}>
-            {a.name.split(" ")[1]}
-            <b>${a.bill.toLocaleString("en-US")}</b>
+          <li key={a.kind} data-tone={a.tone} style={{ flexGrow: a.bill }}>
+            {a.kind}
+            <b>${num(a.bill)}</b>
           </li>
         ))}
       </ul>

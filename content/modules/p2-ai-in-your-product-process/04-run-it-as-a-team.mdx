@@ -5,11 +5,11 @@ import { OldRoad } from "@/components/visuals/p12";
 
 ## What happens when nobody checks
 
-When an agent has done a job well for a few weeks, it's easy to stop checking its work. In this lesson you'll see what that can cost. Then you'll choose what to check each week, decide when to switch the agent off, and put it all in a one-page plan.
+When an agent has done a job well for a few weeks, it's easy to stop checking its work. In this lesson you'll see what that can cost. Then you'll choose what to check each day, decide when to switch the agent off, and put it all in a one-page plan.
 
 You're a product manager at Larkspur, a made-up company that sells a scheduling app. When customers write in, each message has to reach the team that can help. Six weeks ago you handed that job to an <Term id="agent">agent</Term>. Every morning it reads the new messages, puts each one in a team's queue, and marks whether it was sure. (You build this agent in P2.3, but you don't need to have done that lesson.)
 
-For the first two weeks you read some of its choices, and they looked right. Then you got busy. Nobody has checked its work for a month.
+It started with about 25 messages a week. For the first two weeks you read some of its choices, and they looked right, so you gave it everything that reaches the product team. That's about 25 messages a day. Then you got busy. Nobody has checked its work for a month.
 
 Today Sam, who leads Support, tells you that a customer called Tidewater Yoga has cancelled. Three weeks ago they wrote to say they were "trying another system for the spring classes". Sam's team would have called them that day. But the agent put the message in the scheduling team's queue and marked itself sure. The scheduling team thought it was a comment about a feature, and closed it.
 
@@ -21,7 +21,7 @@ Sam asks you who was checking the agent. You thought Sam's team was, and they th
   options={[
     "A stronger model",
     "More detailed rules for the agent",
-    "One person whose job is to read some of its choices every week",
+    "One person whose job is to read some of its choices every day",
     "A chart of how many messages the agent sorts each day",
   ]}
   explain="A stronger model or better rules would mean fewer mistakes, but there would still be some. The chart would have looked fine, because the agent did sort the message. It just put it in the wrong place. To find that out, somebody has to read the message and see where it went."
@@ -33,17 +33,19 @@ Sam asks you who was checking the agent. You thought Sam's team was, and they th
 
 ## Which messages should you read?
 
-The agent sorts about 25 messages a week. If you read them all, you may as well sort them yourself. So let's say you have time to read ten, which takes about ten minutes.
+Sorting one message properly takes a person about four minutes. You read it, look up the customer's account, check whether somebody has already reported the same thing, and log it in the right queue. For 25 messages a day, that's an hour and 40 minutes, so the agent saves you a lot of work.
+
+Checking one of its choices takes about a minute, because you only read the message and see where it went. Let's say you have ten minutes a day for that, so you can read ten.
 
 Which ten? Some messages are riskier than others. If the agent gets a question about lunch breaks wrong, somebody will be a little annoyed. If it gets a customer who's about to leave wrong, you can lose them. Try three ways of choosing, and see which mistakes you'd find.
 
 <SampleToy />
 
-At Larkspur, the risky messages are the ones about leaving, money, privacy, or who can get into an account. With 25 messages a week you can look down the list and pick those out. Read them all. Add a couple the agent wasn't sure about, then fill up with others chosen at random.
+At Larkspur, the risky messages are the ones about leaving, money, privacy, or who can get into an account. With 25 messages a day you can look down the list and pick those out. Read them all. Add a couple the agent wasn't sure about, then fill up with others chosen at random.
 
 You need all three kinds. If you'd only read the ones the agent wasn't sure about, you'd have missed Tidewater Yoga, because it marked itself sure. And the random ones are there for problems you haven't thought of yet.
 
-Reading ten messages won't tell you exactly how often the agent is wrong. But if you usually find none or one, and this week you find three, you know something has changed.
+Reading ten messages won't tell you exactly how often the agent is wrong. But if you usually find none or one, and today you find three, you know something has changed.
 
 </Step>
 
@@ -53,7 +55,7 @@ Reading ten messages won't tell you exactly how often the agent is wrong. But if
 
 Suppose you read your ten and find a bad mistake. Do you keep the agent running while you look into it? If you decide that on the day, there will always be a reason to carry on: it was only one message, it was an odd one, everybody's busy. So agree on it now. For example, you could switch the agent off if it gets even one risky message wrong, or if three or more of the ten are wrong.
 
-Switching it off is only possible if the messages still get sorted. Before the agent, Sam's team did that by hand, and they can do it again if they can still see every message in one place and they remember how. It's worth having them sort a day's messages by hand now and then to make sure.
+Switching it off is only possible if the messages still get sorted. Sam's team can do that by hand, if they can still see every message in one place and they know how. It would take somebody most of two hours a day, so agree on that now as well. It's worth having them sort a day's messages by hand now and then to make sure.
 
 <OldRoad />
 
@@ -70,7 +72,7 @@ Run the same test when anything changes, even if nothing seems wrong. That could
 Now put it on one page. Copy these five questions into a note and answer them for the agent that sorts Larkspur's messages. Write each answer so that somebody who joined last week could follow it.
 
 1. Who checks the agent's work, and who does it when they're away?
-2. What do they read each week?
+2. What do they read each day?
 3. What makes them switch the agent off?
 4. Who sorts the messages while it's off?
 5. When do you test the agent again, and with what?
@@ -87,13 +89,13 @@ Yours can be different. Check that every answer has a name, a number or a clear 
 
 | Question | Answer |
 |---|---|
-| Who checks? | You, every Monday. When you're away, Priya, the other product manager |
-| What do they read? | Ten messages from last week: all the risky ones, two the agent wasn't sure about, and the rest at random. If there are more than ten risky ones, read them all |
+| Who checks? | You, every morning. When you're away, Priya, the other product manager |
+| What do they read? | Ten of yesterday's messages: all the risky ones, two the agent wasn't sure about, and the rest at random. If there are more than ten risky ones, read them all |
 | When do we switch it off? | One wrong message about leaving, money, privacy or account access, or three or more wrong out of ten |
 | Who sorts while it's off? | Sam's team, from the full list of messages. They practice once a month |
 | When do we test again? | Before switching it back on, and after any change to the rules, the model or where messages come from. Use the set of messages we've sorted by hand |
 
-Would this have helped with Tidewater Yoga? You'd have read their message within about a week, because it was about leaving. They cancelled about three weeks after they wrote, so Sam's team would have had around two weeks to call them. They might still have left, but you'd have had a chance to help.
+Would this have helped with Tidewater Yoga? You'd have read their message the next morning, because it was about leaving. They cancelled about three weeks after they wrote, so Sam's team would have had nearly all of that time to call them. They might still have left, but you'd have had a chance to help.
 
 <Callout title="Be careful who gets the number" kind="note">
 "One wrong out of ten" is there to help you decide whether to stop. If it becomes a target in somebody's report, there's pressure to make it look good, and the easy way is to read ten simple messages. Writing down how you choose the ten makes that harder to do.
@@ -170,7 +172,7 @@ Larkspur's finance team also uses an agent. It matches about 200 customer paymen
 
 <Callout title="What to remember" kind="key">
 - Give the checking to **one named person**, and name somebody for when they're away.
-- Each week, read **the risky ones first**, then some the agent wasn't sure about and a few at random.
+- Every time you check, read **the risky ones first**, then some the agent wasn't sure about and a few at random.
 - Agree **when to switch it off** before anything goes wrong, and keep a way to do the job by hand.
 - **Test it again** after any change, on examples where you know the right answer.
 </Callout>

@@ -50,21 +50,21 @@ for (const width of [1280, 390])
       await check(page);
     });
 
-    test("sample: a mix finds the risky mistake every week", async ({ page }) => {
+    test("sample: a mix finds the risky mistake every day", async ({ page }) => {
       await page.goto("/m/p2-ai-in-your-product-process/04-run-it-as-a-team");
       const t = page.getByRole("region", { name: "Which ten do you read?" });
-      const toWeekTen = async () => {
+      const toDayTen = async () => {
         for (let n = 2; n <= 10; n++) {
-          await press(t, "button", "Next week");
-          await expect(t.getByText(`Week ${n} of 10`)).toBeVisible();
+          await press(t, "button", "Next day");
+          await expect(t.getByText(`Day ${n} of 10`)).toBeVisible();
         }
       };
       await firstPress(() => press(t, "radio", "Risky only"), () => expect(t.getByText(/^All five risky messages, plus/)).toBeVisible({ timeout: 500 }));
-      await toWeekTen();
+      await toDayTen();
       await expect(t.getByRole("status")).toContainText("You only looked where you expected trouble");
       await press(t, "radio", "A mix");
-      await expect(t.getByText("Week 1 of 10")).toBeVisible();
-      await toWeekTen();
+      await expect(t.getByText("Day 1 of 10")).toBeVisible();
+      await toDayTen();
       await expect(t.getByRole("status")).toContainText("You did it.");
       await check(page);
     });
