@@ -1,4 +1,4 @@
-/* "One number for everybody can hide a gap" (J5.4) */
+/* "One number for everybody can hide a gap" (P5.3) */
 .agegap { display: grid; gap: 1rem 1.5rem; margin-top: 1rem; }
 .agegap > div { min-width: 0; }
 .agegap p b { display: block; color: var(--t); }

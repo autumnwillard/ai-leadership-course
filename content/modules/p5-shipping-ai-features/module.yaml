@@ -59,6 +59,8 @@ lessons:
         practice: "Read and sort twelve answers"
       - text: "Choose which kind of mistake to fix first, from how often it happens and how much harm it does."
         practice: "Read and sort twelve answers"
+      - text: "Find out whether a good total hides one group that gets worse results."
+        practice: "Try it on some new answers"
     sources:
       - fact: husain-shankar-error-analysis
         for: "How many answers to read before asking an agent"
@@ -129,8 +131,6 @@ lessons:
         for: "Why real customers test a feature better than your team does"
       - fact: openai-guessing-rewarded
         for: "Why an honest \"I don't know\" should count as a pass"
-      - fact: eu-article-50-transparency
-        for: "The EU rules on AI disclosure and marking"
       - fact: anthropic-user-feedback-sparse
         for: "Why few complaints doesn't mean all is well"
     minutes: 15

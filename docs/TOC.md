@@ -172,7 +172,7 @@ Two different uses of AI, kept apart on purpose: P2 is AI in the team's *own pro
 ### P5. Developing AI features (2 h)
 1. **Decide what an AI feature may do without asking.** Suggest → draft → act with undo → act and report, set by the cost of a mistake.
 2. **Define what a good AI answer looks like.** Rewrite vague criteria into concrete pass/fail checks, and use code where code can judge.
-3. **Read AI answers and choose what to fix first.** Twelve assistant answers → error analysis with pattern counts.
+3. **Read AI answers and choose what to fix first.** Twelve assistant answers → error analysis with pattern counts, then the same results split by group.
 4. 🧪 [T] **Check whether an AI can grade answers for you.** Mark 20 answers yourself, then count how many bad ones an agent grader misses.
 5. **Find out what an AI feature costs you.** Cost per task, the heavy user problem, and price, cap or absorb.
 6. **Decide whether an AI feature is ready to launch.** Sources, "I don't know," undo, escalation, then a beta-results decision and what to watch after.
