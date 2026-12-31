@@ -2561,6 +2561,7 @@
   checked: "2026-12-30"
   confidence: primary
   notes: '"Employees estimated that 27% of their Claude-assisted work wouldn''t have been done without it." Examples include scaling projects, "nice-to-haves (e.g. interactive data dashboards)" and exploratory work. Self-reported by engineers and researchers at the company that sells Claude.'
+  tags: [l1]
 
 - id: anthropic-multi-agent-research
   claim: 'Anthropic''s research system, where a lead agent starts others to search in parallel, did 90.2% better than a single agent on the company''s own research eval. In its data, multi-agent systems use about 15 times as many tokens as chats, and single agents about 4 times. Tasks where all agents need the same context, or depend on each other a lot, aren''t a good fit.'
@@ -2600,6 +2601,7 @@
   checked: "2026-12-30"
   confidence: primary
   notes: 'By Walden Yan. Cognition sells Devin, a coding agent. "we found this technique to work best when the coding and review agents do not share any context beforehand." It adds that the coding agent should then use its wider context to filter the reported bugs.'
+  tags: [l1]
 
 - id: strongdm-software-factory
   claim: 'StrongDM describes an internal team, founded in July 2025, whose rules say that people must not write the code or review it. Narrow tests weren''t enough, because the agent took shortcuts to pass them, so the team checks the work against customer scenarios that are often stored outside the codebase.'
