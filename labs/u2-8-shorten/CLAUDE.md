@@ -61,13 +61,13 @@ question to the product team when it's about plans, features or what's coming.
 
 ## Plans
 
-- Larkspur has three plans: Starter, Team and Group.
+- Larkspur has three plans: Starter, Team and Business.
 - Starter is the smallest plan.
 - Team is the middle plan.
-- Group is the biggest plan.
+- Business is the biggest plan.
 - Starter includes 3 calendars. A customer who needs more has to move to Team.
 - Team includes more calendars than Starter.
-- Group includes more calendars than Team.
+- Business includes more calendars than Team.
 - `plans-new.md` is a proposal for next summer that hasn't been agreed. What customers have today is in `plans.md`.
 - Customers can change their plan.
 - When a customer on Starter asks about plans, tell them they can try Team free for 60 days.

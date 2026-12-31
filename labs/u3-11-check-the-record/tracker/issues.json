@@ -705,7 +705,7 @@
   {
     "id": "LARK-358",
     "title": "Reminder doesn't say which location to go to",
-    "description": "Brightpath Clinics has four locations. The reminder only gives the name of the business.",
+    "description": "Brightpath Clinics has 12 locations. The reminder only gives the name of the business.",
     "status": "open",
     "team": "Reminders",
     "priority": "normal",

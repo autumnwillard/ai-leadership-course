@@ -24,4 +24,4 @@ Interviewer: Priya (PM). Customer: Tom, clinic manager. 25-minute phone call. Tr
 
 **Priya:** Anything else on your list?
 
-**Tom:** The mobile app is fine. Calendar sync is fine for us since we're on Google. It's really the rescheduling.
+**Tom:** The mobile app is fine. It's really the rescheduling.

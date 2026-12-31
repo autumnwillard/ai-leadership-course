@@ -2,10 +2,10 @@
 
 Last changed: October 1, 2026
 
-| | Starter | Team | Group |
+| | Starter | Team | Business |
 |---|---|---|---|
-| Price per month | $29 | $79 | $199 |
-| Calendars included | 5 | 15 | No limit |
+| Price per person, each month | $8 | $12 | $24 |
+| Calendars included, one per person | 5 | 50 | No limit |
 | Offices | 1 | 3 | No limit |
 | Email reminders | Yes | Yes | Yes |
 | Text reminders | No | Yes | Yes |
