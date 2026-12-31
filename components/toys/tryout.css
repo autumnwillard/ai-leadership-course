@@ -1,0 +1,21 @@
+/* "Choose, try it for a week, choose again" (J3.4). HUD tokens only. */
+.toy .tryout-week h4 { font-family: var(--font-display); font-size: 1.125rem; scroll-margin: 7rem 0 16rem; }
+.tryout-week h4:focus, .tryout-shop legend:focus { outline: none; }
+.tryout-week ol { display: grid; gap: 0.5rem; margin: 0.625rem 0 1.25rem; }
+@media (min-width: 44rem) { .tryout-week ol { grid-template-columns: 1fr 1fr; } }
+.tryout-week li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.625rem; padding: 0.625rem 0.75rem; border: 1px solid var(--line); background: var(--plate); --t: var(--dim); }
+.tryout-week li[data-need] { border-color: var(--cyan); --t: var(--cyan); }
+.tryout-week li svg { width: 1.5rem; height: 1.5rem; margin-top: 0.125rem; }
+.tryout-week em { display: block; font-style: normal; font-weight: 700; color: var(--t); }
+.tryout-shop { display: grid; gap: 0.625rem; }
+.tryout-shop legend { margin-bottom: 0.625rem; font-weight: 700; scroll-margin-top: 7rem; }
+@media (min-width: 44rem) { .tryout-shop { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tryout-shop label { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); align-content: start; gap: 0.125rem 0.5rem; padding: 0.75rem; border: 1px solid var(--edge); cursor: pointer; }
+.tryout-shop label:hover { background: var(--sel-fill); }
+.tryout-shop label:has(input:checked) { border-color: var(--cyan); background: var(--sel-fill); box-shadow: inset 0 0 0 1px var(--cyan); }
+.tryout-shop input { width: 1.125rem; height: 1.125rem; margin-top: 0.1875rem; accent-color: var(--cyan); }
+.tryout-name { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.5rem; }
+.tryout-name em { font-family: var(--font-mono); font-style: normal; font-size: 0.9375rem; }
+.tryout-shop small { grid-column: 2; font-size: 0.875rem; color: var(--azure); }
+.tryout-shop ul { grid-column: 2; display: grid; gap: 0.25rem; margin-top: 0.375rem; font-size: 0.9375rem; line-height: 1.35; color: var(--dim); }
+.tryout-shop li[data-need], .tryout-shop li[data-need] b { color: var(--cyan); }

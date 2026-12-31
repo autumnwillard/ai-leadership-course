@@ -1,0 +1,138 @@
+import { RootsToy } from "@/components/toys/roots-toy";
+import { TryoutToy } from "@/components/toys/tryout-toy";
+import { StatusPageHours } from "@/components/visuals/statuspage";
+
+<Step>
+
+## Choose three tools, and live with them
+
+In this lesson you'll decide whether to buy a tool, put one together from parts, or build your own. Then you'll find out what each choice costs you over two years.
+
+You run the office of a small company that sells walking vacations. You need a schedule for your guides, something to plan the routes, and a way to read the messages that walkers send every evening. You've been looking at products, and each one would send you a bill for as long as you use it.
+
+Tove, your only developer, looked at the prices and said, "We could build that in a weekend." A few years ago you'd have smiled. But Tove asked an AI <Term id="agent">agent</Term> to try it, and on Monday there was a guide schedule that worked. So why would you pay for one?
+
+There's a third way as well. You could take an AI model that somebody else runs, give it your own instructions and data, and connect it to tools you already have, like your calendar. That's what "put it together" means here.
+
+You can choose differently for each of the three. Nobody can tell you today what the next two years will bring, and that's true of the real decision too.
+
+<RootsToy />
+
+</Step>
+
+<Step>
+
+## See what the weekend left out
+
+Tove was right about the weekend. In the first month, building the schedule was cheaper than buying one. If you built it, the rest came later: two guides swapped a day, a certificate ran out, the clocks went back. A product for shift work has met all of those with other customers. Your own app meets them one at a time, and each time somebody has to stop what they're doing and fix it.
+
+The route planner needed work every six months too, but there it was worth it. People book with you because nobody has to hurry, and no product does that for you. Building it only went well if a second person knew how it worked before Tove left.
+
+One company has published what this looked like with real numbers. Fivetran, which sells software that moves companies' data, paid about $65,000 a year for its status page, the public page that says whether its service is working. In 2026, two of its engineers [built their own with AI agents](https://www.fivetran.com/blog/we-built-our-own-status-page-with-ai-replacing-a-65k-saas-product). The AI itself cost $4,500 at most. With people's time, the whole thing came to about $109,500.
+
+<StatusPageHours />
+
+The company still thinks it was right to build. It expects to save $40,000 to $53,000 a year, so it would take about two and a half years to get the money back. The page is also faster now, and the old price went up with every new subscriber. But look at what it tells everybody else: "If your bill is $10,000 a year rather than $65,000, the answer is probably still 'keep buying it.'" The new page had only been in use for a few weeks when they wrote that, so the savings are a forecast.
+
+</Step>
+
+<Step>
+
+## Ask five questions before you choose
+
+How fast you could build it isn't on this list, because agents can now build a first version of most small tools quickly.
+
+1. **Do customers choose you for this?** If they do, it's worth building or shaping yourself. Nobody books a walk because of your guide schedule.
+2. **How unusual is what you need?** If hundreds of companies need the same thing, a product has already met the odd cases. If you'd have to fight the product every day, look at the other two.
+3. **How fast is this changing?** AI that reads messages gets better every few months. If you put a tool together, you can swap in a better model. If you wrote hundreds of rules of your own, you may end up throwing them away.
+4. **How would you leave?** A seller can double the price or close. Find out how you'd get your data out, and what moving would take. Ask this about your own app as well.
+5. **Who looks after it when the person who built it moves on?** You need a name, and some of that person's time every month. If you can't think of anybody, don't build it.
+
+The answers often point in different directions. The route planner has to be unusual, and it needs somebody to look after it for good. When that happens, decide which one would hurt more: a tool that doesn't quite fit, or a job that never ends.
+
+<Check
+  id="j3-5.check-fish"
+  objective="j3.build"
+  question="Your company sells tropical fish. Every week, 300 customers send a photo of a sick one. Two fish vets answer them, and people buy from you because of those answers, which are all on file. AI that can read photos has improved a lot this year, and there's more to come. What would you try first?"
+  options={[
+    "Buy a pet health app for $500 a month, which knows a little about 40 kinds of animal",
+    "Have your developer spend three months training your own AI on the old photos",
+    "Give an AI model your vets' old answers to draft from, and have a vet check each reply",
+    "Have an agent build an app that matches each photo with a list of rules from the vets",
+  ]}
+  answer={2}
+  why={{
+    0: "Somebody else would look after it. But customers come for your vets' answers, and they'd get general ones that any shop could give.",
+    1: "It would fit your fish. By the time it's finished, a new model may do as well with the old answers next to it, and you'd have to look after yours.",
+    3: "It would be quick to build. But sick fish look different in every photo, so the vets would be adding rules forever.",
+  }}
+  explain="The part that's yours is what the vets know, and you'd keep that. The part that changes quickly is the AI that looks at a photo, so rent it, and make it easy to replace. You'd still need somebody to look after the instructions, and vets with time to check."
+/>
+
+</Step>
+
+<Step>
+
+## Build a quick one to find out what you need
+
+A weekend version is still very useful, even if you end up buying. Before you've used something, it's hard to know what you need, so people compare the products by counting features. A quick version that you use for a week shows you which ones matter.
+
+<TryoutToy />
+
+If you started with the longest list, you weren't careless. "Loans of any length" was on it, among other things that sounded just as good. Booking for somebody else wasn't, and you had no reason to miss it until Tuesday.
+
+Before you start, decide how long the quick version will run, and use nothing private in it. If people already depend on it at the end of the week, choose again on purpose: buy something, or give it an owner.
+
+Sometimes you'll find that you need less than you were paying for. Lee Robinson works at Cursor, which sells coding agents. In 2025, Robinson [moved Cursor's website](https://leerob.com/agents) out of the product they had been using to edit its pages, in three days, with $260 worth of AI. From then on, people could change a page by asking an agent.
+
+Knut Melvær works for Sanity, the company that had sold them that product, and [wrote an answer](https://www.sanity.io/blog/you-should-never-build-a-cms). Melvær agreed with a lot of it. But Robinson had also needed a new tool for the images, and a new way to decide who can publish. "You can delete the CMS, but you can't delete the need to manage assets, control who can publish what, track changes," Melvær wrote. (CMS is the name for that kind of product.) Each of the two works for a company that sells one of the answers, and both have a point. Robinson had worked out what Cursor really used. A company with 40 writers who don't work with code might need the rest.
+
+</Step>
+
+<Step>
+
+## Decide what to do with a weekend app
+
+You're the manager of a small auction house that sells old clocks. Collectors come to you because your two experts write honest descriptions of what's been repaired. Twice a month there's a sale, and about 300 people bid online. For that you rent bidding software, which costs $300 a month, and you find it ugly.
+
+Your colleague Ines spent a weekend with an agent, and built a much nicer one. Five friends tried it out, and it worked. Ines would like to use it for the next sale. If the bidding stops in the middle of a sale, clocks go for too little, and sellers take the next ones somewhere else.
+
+<WriteThenCompare
+  prompt="Write Ines a reply. Say what you'd do about the bidding and why, what you'd do with the app, and what would make you change your mind."
+  rows={8}
+  checklist={[
+    "Says whether collectors choose you for the bidding software.",
+    "Says who would look after the app, on the night of a sale and in two years.",
+    "Finds a use for what Ines made or learned.",
+    "Names something that would change your mind, such as a price or a missing feature.",
+    "Says what you're giving up with your choice.",
+  ]}
+>
+
+> This is much nicer than what we have, and I can see why you'd want to use it. I'd like to keep renting the bidding software for now. Every auction house needs one, and ours has been through thousands of sales. If yours stops at nine in the evening with 300 people bidding, you're the only one who can fix it, and you couldn't ever be away on a sale night.
+>
+> What did you add because the old one couldn't do it? Send me that list, and I'll look for a product that has those things. We'd be stuck with an ugly screen until then.
+>
+> I'd love your help with something else. People come to us for the experts' descriptions, and searching the old ones is hopeless. Could you try a quick version of that? If it's down for a day, nobody loses a clock. We'd need a second person who knows how it works, so let's choose them before you start.
+>
+> I'd think again about the bidding if the price went over $1,500 a month, or if we wanted a kind of sale that no product can do. I'll also find out this week how we'd get our bidders' details out, in case we ever have to leave.
+
+You might have chosen to try the app at one small sale, with the rented software ready to take over. That can be a good answer too, if somebody other than Ines can run it.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- Agents made **the first version** cheap. Looking after it for years still takes people's time.
+- **Buy** what every company needs. **Build** what customers choose you for, if two people will know how it works.
+- **Put it together** when the AI part changes quickly, so that you can swap in a better model.
+- Before you choose, find out **how you'd leave**, and who looks after it when the builder moves on.
+- Use **a quick version for a week** to find out what you need, and then perhaps buy it.
+</Callout>
+
+**Try it this week:** choose one tool that your team built, and ask who'd fix it if the person who made it left tomorrow. If nobody can say, have a second person learn it, or look for a product that could replace it.
+
+</Step>

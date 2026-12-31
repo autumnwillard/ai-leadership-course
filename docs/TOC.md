@@ -87,7 +87,7 @@
 1. **Decide if a job needs AI at all.** A program when the rule can be written down, AI for messy words, a person when somebody must stand behind it → take a cheese maker's ordering job apart, then have AI write a program once instead of asking it every time.
 2. **When your team proposes X.** The levers as Ask cards (fine-tune, RAG, "an agent that takes actions," "the best model").
 3. **Decide whether to approve an AI proposal.** Review one proposal: ask for what's missing, then approve the part the results support.
-4. **Build, compose or buy.** → decide using a vendor quote, an internal estimate and data constraints.
+4. **Decide whether to build it, put it together or buy it.** Agents made the first version cheap, and looking after it still takes people → live for two years with the tools you chose, use a quick version for a week before you buy, then answer a colleague who built one in a weekend.
 
 ### J4. Cost and impact (0.75 h)
 1. **Explain why your AI bill went up.** Cost per finished piece of work, with people's time → take a doubled bill apart, choose what to change, set limits that stop accidents, and answer Finance.
