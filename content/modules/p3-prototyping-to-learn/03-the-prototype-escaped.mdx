@@ -4,7 +4,7 @@ import { EscapeRoute } from "@/components/visuals/p34";
 
 ## A customer thinks your prototype is real
 
-A prototype you made to test an idea can end up in front of a customer, who may think they're looking at a product they can soon buy. In this lesson you'll deal with that when it happens, and then write some simple rules for your own team so it's less likely to happen again.
+A prototype you made to test an idea can end up in front of a customer, who may think they're looking at a product they can soon buy. In this lesson you'll deal with that when it happens, and then make five quick decisions about another prototype, so it's less likely to happen with that one.
 
 You're a product manager at Larkspur, a made-up company that sells a scheduling app. You had an <Term id="agent">agent</Term> build a rough web page where clients could change the time of their own appointments. You made it to find out one thing: would people understand that a late change needs the office's approval? The data on it is made up. Nobody has to sign in, and it isn't connected to a calendar, so nothing you do on it is saved.
 
@@ -42,7 +42,7 @@ You'll make up to five decisions. Each one leads to a different situation, so re
 
 Jordan wasn't being careless. The page showed something a customer really wanted, and nothing on it said it was a test. Somebody in Sales will do the same again, and you'd want them to, because that's how you found out Meridian needs this. So asking Sales to stay away from your prototypes isn't a good answer.
 
-It works better to agree on a few rules beforehand. Step through this to see what they do:
+It works better to agree on a few things beforehand. Step through this to see what difference they make:
 
 <EscapeRoute />
 
@@ -52,41 +52,43 @@ It's best to agree on these before anything goes wrong. If you bring them up the
 
 <Step>
 
-## Write the rules for your team
+## Make five decisions about a prototype
 
-Here's a one-page policy with blanks in it. Copy it and fill in each blank for your own team. An agent can help you tidy the wording, but it doesn't know who in your company should own a prototype or approve one, so decide those things yourself.
+You don't need a long document for this. For each prototype, there are five things to decide, and it usually takes a few minutes:
 
-<Prompt
-  label="Prototype-to-production policy (template)"
-  text={`PROTOTYPES AT [team]
+1. **How will people see that it's a prototype?** Put it on every screen, in words such as "Prototype. Nothing is saved." Somebody will take a screenshot of just one screen and send it on.
+2. **What data is on it?** Use made-up data. If you copy in a real customer's details, everybody who sees the page sees those too.
+3. **Who can open it, and who may show it to a customer?** Agree on what they'll say first, and that they won't give a date.
+4. **When does it get deleted?** Pick a day and a person. Otherwise it stays online, and somebody can come across it months later and think it's real.
+5. **If people want it, who takes it over?** Name an engineer who'll decide whether to keep the code or start again. It was written quickly to answer one question, so either could be right. Before customers use it, it also needs a security review, tests, and a support plan, which says who helps customers when it goes wrong.
 
-While it is a prototype
-- Label: every screen says "[wording, e.g. Prototype. Nothing is saved.]"
-- Data: made-up data only. No real customer data is entered, imported or pasted.
-- Access: it lives [where, e.g. a local file or a sign-in-only address]. No public links.
-- Expiry: deleted by [N] days after it was made unless [name] renews it.
-- Who may demo it to a customer: [roles]. They open with: "[the sentence]". No dates.
-- Creator keeps a note: the one question it tests and what it showed.
+Now try it on a real one. Open a prototype that you or your team made. If you don't have one, use this one from Larkspur:
 
-To become a product (all of these, before real users)
-- Owner: [a named person in engineering] accepts it.
-- Security review: done by [who], covering sign-in, data and access.
-- Tests: [what must be covered], running automatically.
-- Support plan: who answers, what they say, how to turn it off.
-- Rewrite or keep: decided by [who], written down with the reason.
+Theo, a product manager, had an agent build a page that shows a clinic its busiest hours. Theo wanted to know if clinics would understand the chart. Three clinics tried it in October, and they did. The page is still online, and anyone with the link can open it. It shows the real appointment numbers of those three clinics, with their names. It looks finished. On Thursday, Jordan would like to show it to a fourth clinic.
 
-If one escapes
-- Whoever notices tells [name] the same day.
-- We correct the customer's expectation together with Sales within [N] working days.
-- If anyone is relying on it, take it down first.`}
-/>
+<WriteThenCompare
+  prompt="Make the five decisions for your prototype, or for Theo's. What has to change before anybody else sees it?"
+  rows={7}
+  checklist={[
+    "Says what people will see on the page that tells them it's a prototype.",
+    "Gets rid of any real customer's data before the page is shown again.",
+    "Says who can open it, and what a customer hears before they see it.",
+    "Gives a day when it will be deleted, and who will do it.",
+    "Names who decides what happens to it if customers want it.",
+  ]}
+>
 
-Two of the lines are easy to skip, so here's why they're there:
+> For Theo's page, the data comes first. A fourth clinic shouldn't see how busy the other three are, so Theo takes the page offline today and replaces the names and numbers with made-up ones.
+>
+> Every screen gets a line at the top: "Prototype. These numbers are made up." After that, only people at Larkspur can open it. Jordan can still show it on Thursday by sharing their screen, and starts with, "This is an idea we're testing, and we haven't decided to build it."
+>
+> Theo's question was answered in October, so the page has done its job. Theo deletes it on Friday, after Jordan's call.
+>
+> If the fourth clinic wants it too, that's worth knowing. Marcus, the engineering manager, picks an engineer to look at the code and decide whether to keep any of it. Nobody mentions a date until that person has worked one out.
 
-- **Expiry.** Without a date, nobody remembers to delete a prototype. It stays online, and somebody can come across it months later and think it's real.
-- **Rewrite or keep.** The code was written to answer one question quickly. It might be good enough for the real product, or it might be better to start again. This line makes sure somebody looks at it and decides.
+</WriteThenCompare>
 
-Try to keep it to one page. Somebody like Jordan needs to be able to read it just before a call with a customer.
+If you were working on your own prototype, make the changes now, while you have it open. The label only takes a minute, and it's what would have helped most with Meridian.
 
 </Step>
 
@@ -146,7 +148,7 @@ Try to keep it to one page. Somebody like Jordan needs to be able to read it jus
     2: "That's worth doing this week, but patients are using the form right now.",
     3: "You'll want to know that later. It doesn't help the patients who are using the form today.",
   }}
-  explain="Stop people using it first, and be honest with the clinic about what it is. Then find out what was typed in and where it went. After that you can work out how it happened and change the rules."
+  explain="Stop people using it first, and be honest with the clinic about what it is. Then find out what was typed in and where it went. After that you can work out how it happened and what to do differently."
 />
 
 </Step>
@@ -154,13 +156,13 @@ Try to keep it to one page. Somebody like Jordan needs to be able to read it jus
 <Step>
 
 <Callout title="What to remember" kind="key">
-- **Label every prototype**, keep real data out of it, and set a date to delete it.
+- **Label every prototype**, keep real data out of it, and decide who can open it and when it gets deleted.
 - If a customer has been told something wrong, **correct it early**, together with the person who told them.
 - If you don't have a delivery date, give them **a date when you'll know more**.
 - If somebody is relying on a prototype, **take it down first**.
 - Before customers use it, it needs **an owner, a security review, tests and a support plan**.
 </Callout>
 
-**Try it this week:** find one prototype your team made in the last few months. Check where it is, who can open it, and whether somebody could think it's the real product.
+**Try it this week:** find one prototype your team made in the last few months. Delete it if it has answered its question. If you still need it, add a label and a date.
 
 </Step>

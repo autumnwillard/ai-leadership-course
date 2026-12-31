@@ -3,15 +3,15 @@ import { WhereYouCount } from "@/components/visuals/gauge";
 
 <Step>
 
-## Your director wants a number
+## Is AI helping, or does it only look that way?
 
-In this lesson you'll choose a number that shows whether AI is helping your team. You'll see what people do once they know it's being counted, and then you'll write to the director who asked for it.
+In this lesson you'll find out how to tell whether AI is really helping your team, so that you can decide what to do with it next. You'll choose what to count, see what people do once it's being counted, and then choose two numbers for a team of your own.
 
 You're an engineering manager at Larkspur, a made-up company that sells a scheduling app to clinics. Your team looks after the reminders that patients get before an appointment. When a reminder is late or wrong, a clinic reports it, and your team fixes it. That took about 12 days last quarter. One report is much harder than the rest: some reminders ignore changes made in the clinic's calendar, and it has been waiting for nine weeks.
 
-Everyone on your team is getting an AI coding tool in January. Two people have been trying it out. On Monday, your director writes: "We're paying a lot for this, and I have to say what we get for it. Could you send me pull requests per person each month?" (A pull request is one proposed change to the code.) "If that doesn't suit you, the share of people using AI would do."
+Two people on your team have been trying out AI <Term id="agent">agents</Term>, and in January everybody gets them. At the end of March you'll make a decision. You could let agents make the first attempt at everything clinics report, or you could stop paying for them.
 
-It's a fair question. The company is spending the money, and your director has to answer for it. But your team will notice whatever you count, and it will change what they do.
+Either choice could be a mistake. If agents aren't helping and you give them more to do, your team will spend its days checking their work while clinics wait. If they are helping and you stop, fixes will slow down again. So you want to count something, and the easiest thing would be pull requests, because the code tool already keeps a list. (A pull request is one proposed change to the code.) But your team will notice whatever you count, and it will change what they do.
 
 </Step>
 
@@ -27,12 +27,12 @@ It's a fair question. The company is spending the money, and your director has t
 
 ## What the good pairs have in common
 
-Nobody on the team cheated. Three small pull requests really are easier to review than one big one. But the team had been told what counted, so they did more of it. This happens so often that it has a name, <Term id="goodharts-law">Goodhart's law</Term>: when a measure becomes a target, it stops being a good measure.
+Nobody on the team cheated. Three small pull requests really are easier to review than one big one. But people knew what was being counted, so they did more of it. This happens so often that it has a name, <Term id="goodharts-law">Goodhart's law</Term>: when a measure becomes a target, it stops being a good measure.
 
 Five things made it harder for the number to go up without helping a clinic:
 
 - **It counts an outcome.** Pull requests are output, which means something your team made. A fix that works is an outcome, which means something changed for a clinic. (P1.1 looks at the same difference in a product manager's week.)
-- **It has a baseline.** You knew it was 12 days before AI, so you could see it change. If nobody measured something last quarter, look for records that let you work it out.
+- **It has a baseline.** You knew it was 12 days last quarter, so you could see it change. If nobody measured something last quarter, look for records that let you work it out.
 - **It comes with a second number that pulls the other way.** If people hurry, fixes arrive sooner but more of them come back. You only believe the first number if the second one holds.
 - **It's about the team.** Once each person had a row in a table, Lena stopped helping Wes, because helping only improved somebody else's row.
 - **The team knows what it's for and when it stops.** People guess when they aren't told, and they usually guess that it's about their jobs.
@@ -53,7 +53,7 @@ That doesn't mean AI slows people down today. METR says those results are out of
 
 Counting output has a different problem. Microsoft found that engineers who took up AI agents got [about 24% more pull requests accepted](https://arxiv.org/html/2607.01418), and the authors say it's still an open question whether the software got any better. Another study, which other researchers haven't reviewed yet, found [35.7% more pull requests per person but only 13.7% more finished tasks](https://fion.ac/jellyfish.pdf), and the second figure could be chance. Even Anthropic, which sells AI agents, says that the amount of new code ["almost certainly overstates"](https://www.anthropic.com/institute/scaling-agents) how much more they get done.
 
-So ask people what AI helps with and where it gets in the way, because only they can tell you. Don't use their guesses as the number.
+So if your team tells you that AI makes them much faster, they may well believe it and still be wrong. Ask people what AI helps with and where it gets in the way, because only they can tell you. Don't use their guesses as the number.
 
 <Check
   id="j4-2.check-documents"
@@ -78,28 +78,37 @@ So ask people what AI helps with and where it gets in the way, because only they
 
 <Step>
 
-## Reply to your director
+## Choose two numbers for your own team
 
-Your director has to say something about AI in a budget meeting on Friday. You can't just turn down the request, so offer something better.
+At Larkspur, suppose you had counted days to a fix and fixes that clinics report again. By the end of March, a typical fix takes 8 days, down from 12, and no more of them come back than before. It isn't proof, because Wes only joined in October and would probably have got faster anyway. But it's a good enough reason to give agents more of the everyday reports. Neither number says anything about hard problems like the calendar one, so you'd still decide about those one at a time.
+
+That decision is easier if you made it in January, before you had any results. Write down what you'd need to see to use AI more, and what would make you stop. If you wait until the numbers arrive, you can nearly always find a reason to carry on, especially if you like the tool.
+
+Now do this for a team you lead or work in. Choose something you really have to decide about AI, such as whether to use it for another kind of work.
 
 <WriteThenCompare
-  prompt="Write back to your director in four to six sentences. Offer numbers that show whether AI is helping your team, and be honest about what they can't show."
+  prompt="What are you deciding about AI on your team, and which two numbers would help you decide? Say how somebody could make them look good without helping anybody, and what result would change your mind."
+  rows={7}
   checklist={[
-    "Offers a number that a clinic would notice, with last quarter's value.",
-    "Adds a second number that would get worse if people hurried.",
-    "Keeps it to the whole team, and says why.",
-    "Says something the numbers can't show.",
-    "Says when you'll send it, and when you'll stop or look at it again.",
+    "Names a real decision, and when you'll make it.",
+    "Has one number that a customer, or whoever uses your work, would notice, and says what it was before.",
+    "Has a second number that would get worse if people hurried.",
+    "Describes a shortcut that sensible people might take, and what you'd do about it.",
+    "Says which result would make you use AI more, and which would make you stop.",
   ]}
 >
 
-> I'd rather not send pull requests, because we can double those without a clinic noticing. I suggest two numbers for the whole team: how many days it takes us to fix what a clinic reports, and how many fixes get reported again. Last quarter those were 12 days and 4 out of 40. I'll send them at the end of each month until June, and then we can decide if we still need them. They won't tell you how much of a change is due to AI, because Wes has only just joined us, and they won't show which hard requests are still waiting, so I'll add a line about the oldest one. I haven't split them by person, because the team would stop helping each other. For Friday, you could say that we know where we started and will have a first answer at the end of January.
+> I lead five people who write price quotes for a company that installs solar panels. AI has drafted the quotes since November. At the end of March I'll decide whether it should also answer customers' questions about them.
+>
+> I'll count the days from our visit to the customer's quote, which was six before AI. Beside it I'll count the quotes we have to correct after the customer has seen them, which was 3 out of 50.
+>
+> We could make both look good by sending a quote quickly with "price to be confirmed" in it. So a quote only counts once it has a final price.
+>
+> If quotes take four days or less, and no more than 3 out of 50 need correcting, I'll let AI draft the answers too. If more need correcting, it goes back to simple roofs only. If nothing has changed, we'll stop paying for it. Spring is also when we get busier, so I'll look at last spring's numbers before I say that AI made the difference.
 
 </WriteThenCompare>
 
-Your director may be a little disappointed, because one number for each person would have been easier to put on a slide. If they still want to know who's using AI, you can offer that for a few weeks, to find out who needs help getting started.
-
-Before you send anything, tell the team what you're counting, why, who will see it and when it stops. Then ask them how they'd make it look good without helping a clinic. They'll find the weak spot faster than you will.
+Before you start counting, tell the team what you're counting, what you'll decide with it and when you'll stop. Then ask them how they'd make it look good without helping a customer. They know the work better than you do, so they'll probably find a shortcut you missed.
 
 </Step>
 
@@ -110,9 +119,10 @@ Before you send anything, tell the team what you're counting, why, who will see 
 - Know what the number was **before**, or you can't say that it changed.
 - Add **a second number that gets worse** when people take a shortcut.
 - Look at **the team**, and don't rank people.
-- **Tell the team** what it's for and when it stops, and tell your boss what it can't show.
+- Decide **what result would change your mind** before you see any results.
+- **Tell the team** what you're counting, what it's for and when it stops.
 </Callout>
 
-**Try it this week:** take one number your team already reports. Ask two people on the team how they could make it look better without helping a customer, then find a second number that would show it.
+**Try it this week:** find out what your first number was before your team started using AI. If nobody kept track, look through old tickets, emails or calendars and work it out for ten pieces of work.
 
 </Step>

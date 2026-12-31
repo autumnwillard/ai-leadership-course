@@ -3,7 +3,7 @@ code: J4
 title: "Cost and impact"
 block: judge
 hours: 0.75
-summary: "Explain what AI costs your team and what you get for it. Two lessons are ready: one takes a doubled bill apart so you can tell Finance what to cut, and one helps you choose a number that shows if AI is helping your team."
+summary: "Explain what AI costs your team and what you get for it. Two lessons are ready: one takes a doubled bill apart so you can tell Finance what to cut, and one helps you find out if AI is really helping your team."
 objectives:
   - id: j4.cost
     text: "Explain an AI bill by cost per finished task, not price per token."
@@ -34,8 +34,8 @@ lessons:
       - fact: orosz-ai-spend-per-dev
         for: "What 27 companies told a newsletter they spend on AI for each developer"
   - slug: 02-metrics-that-resist-gaming
-    title: "Choose a number that shows if AI is helping your team"
-    summary: "Your director wants a number. Pick one, see what your team does once it's being counted, and write back with something better."
+    title: "Find out if AI is really helping your team"
+    summary: "You're about to give AI more of your team's work, or stop using it. Choose what to count, see what people do once it's being counted, and find numbers you can decide from."
     minutes: 13
     objectives: [j4.metrics]
     goals:
@@ -43,8 +43,8 @@ lessons:
         practice: "Choose what to measure"
       - text: "Say what sensible people would do to raise a number, before you start counting it."
         practice: "Choose what to measure"
-      - text: "Offer your boss a better number than the one they asked for, and say what it can't show."
-        practice: "Reply to your director"
+      - text: "Choose two numbers for your own team, and say what result would change your mind about using AI."
+        practice: "Choose two numbers for your own team"
     sources:
       - fact: metr-2025-slowdown
         for: "People can be wrong about how much AI speeds them up"

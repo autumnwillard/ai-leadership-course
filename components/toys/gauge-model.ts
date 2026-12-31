@@ -20,9 +20,9 @@ export const PARTNERS: { id: Partner; name: string; unit: string; before: number
   { id: "oldest", name: "How long the oldest request has waited", unit: "weeks", before: 9 },
 ];
 export const TELLS: { id: Told; name: string; hint: string }[] = [
-  { id: "each", name: "Show each person's figure in a weekly table", hint: "This is what your director suggested." },
-  { id: "quiet", name: "Send your director one figure for the team", hint: "You don't mention it to the team, so nobody worries." },
-  { id: "told", name: "Send one figure, and explain it to the team first", hint: "You say what it's for, that it isn't about anyone's performance, and that it stops in June." },
+  { id: "each", name: "Show each person's figure in a weekly table", hint: "Everybody can see how they're doing." },
+  { id: "quiet", name: "Keep one figure for the team to yourself", hint: "You don't mention it, so nobody worries." },
+  { id: "told", name: "Keep one figure for the team, and explain it first", hint: "You say what you'll decide with it, that it isn't about anyone's performance, and that you'll stop counting in April." },
 ];
 
 type Amount = "none" | "some" | "lots";
@@ -50,7 +50,7 @@ export function customers(s: Setup): Customers {
 }
 export const change = (k: keyof Customers, now: number) => (Math.abs(now - BEFORE[k]) <= 1 ? "same" : now < BEFORE[k] ? "better" : "worse");
 
-/** What the report to the director says. */
+/** What your own numbers say. */
 export function report(s: Setup): { main: number; partner: number | null } {
   const c = customers(s);
   const more = { none: 0, some: 3, lots: 9 };
@@ -106,7 +106,7 @@ export function verdict(s: Setup): { good: boolean; title: string; text: string;
   if (holds(s))
     return {
       good: true,
-      title: "You could defend this one.",
+      title: "You could decide from this one.",
       text: "Clinics get fixes sooner, and the number says so because it's true. When people were tempted to take a shortcut, one number made the other look worse.",
       next:
         (s.partner === "back"
@@ -118,14 +118,14 @@ export function verdict(s: Setup): { good: boolean; title: string; text: string;
     return {
       good: false,
       title: "The number shot up, and clinics wait longer.",
-      text: "More pull requests meant more to review, so each fix reached clinics later. Nobody lied. They were asked for pull requests, and that's what they made.",
+      text: "More pull requests meant more to review, so each fix reached clinics later. Nobody lied. You counted pull requests, so that's what they made. Going by the number, you'd have given agents even more to do.",
       next: s.partner === "oldest" ? "Your second number did get the calendar problem fixed. The first one is what needs to change." : "Look for a number that only moves when a clinic gets something.",
     };
   if (s.main === "usage")
     return {
       good: false,
       title: "Everyone uses AI now, and clinics can't tell.",
-      text: "The number went as high as it can go. It counted whether people opened a tool, so they opened it.",
+      text: "The number went as high as it can go. It counted whether people opened a tool, so they opened it. You still can't tell whether to give agents more work or stop.",
       next: "It's fair to count this for a few weeks, to see who needs help getting started. To see if AI helps, count something a clinic would notice.",
     };
   if (s.main === "hours")
@@ -152,7 +152,7 @@ export function verdict(s: Setup): { good: boolean; title: string; text: string;
     : {
         good: false,
         title: "These are good numbers, but nobody knew what they were for.",
-        text: `The team found the report in the second week and guessed that it was about their jobs. So nobody told you about ${hides}.`,
+        text: `The team found your spreadsheet in the second week and guessed that it was about their jobs. So nobody told you about ${hides}.`,
         next: "Keep the pair. Tell the team about it before you start.",
       };
 }

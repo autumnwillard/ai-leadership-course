@@ -91,7 +91,7 @@
 
 ### J4. Cost and impact (0.75 h)
 1. **Explain why your AI bill went up.** Cost per finished piece of work, with people's time → take a doubled bill apart, choose what to change, set limits that stop accidents, and answer Finance.
-2. **Choose a number that shows if AI is helping your team.** Outcomes vs. outputs, a baseline, and a pair of numbers that pull against each other → a quarter with the number you picked, then a reply to your director.
+2. **Find out if AI is really helping your team.** Outcomes vs. outputs, a baseline, and a pair of numbers that pull against each other → a quarter with the number you picked, then two numbers for your own team, and the result that would change your mind.
 3. 🧪 [T] **The misleading dashboard.** An agent analyzes the usage export, you catch the denominator trick, then write a 3-sentence exec summary with a baseline.
 
 ### J5. What can go wrong with agents (0.9 h)
@@ -163,7 +163,7 @@ Two different uses of AI, kept apart on purpose: P2 is AI in the team's *own pro
 ### P3. Prototyping to learn (1.35 h)
 1. **Decide if you need a prototype.** Start from the question → decision drill.
 2. 🧪 [T/C] **Build a prototype and test it on a colleague.** A 20-minute prototype that answers one question, plus the reflection. Not graded on code.
-3. **When a customer thinks your prototype is real.** Sales promised it to a customer → branching scenario, ending with a prototype-to-production policy.
+3. **When a customer thinks your prototype is real.** Sales promised it to a customer → branching scenario, then five decisions about a prototype in front of you.
 4. **Decide if a design is good enough.** Three working versions of one screen → look at the bad days, pick one, choose what to fix first, and write feedback a designer can use.
 
 ### P4. Specs agents can execute (0.5 h)
