@@ -12,6 +12,8 @@ objectives:
     text: "Build a rough prototype with an agent, test it on somebody, and say what the test did and didn't show."
   - id: p3.graduate
     text: "Put things right when a customer takes a prototype for a real product, and set rules for turning one into a product."
+  - id: p3.judge
+    text: "Decide if a working screen is good enough for customers, and say what has to change first."
 lessons:
   - slug: 01-prototype-or-write
     title: "Decide if you need a prototype"
@@ -61,3 +63,16 @@ lessons:
         practice: "Write the rules for your team"
     minutes: 15
     objectives: [p3.graduate]
+  - slug: 04-is-it-good-enough
+    title: "Decide if a design is good enough"
+    summary: "Compare three working versions of one screen on the days when things go wrong, pick one, and say what has to change before customers see it."
+    goals:
+      - text: "Compare working versions of a screen on a bad day, then pick one and say what has to change first."
+        practice: "Choose a version and what to change"
+      - text: "Write feedback that says who has a problem, when it happens and what it leads to."
+        practice: "Write feedback Dana can use"
+    sources:
+      - fact: figma-taste-comes-from-doing
+        for: "Why picking from what an AI made isn't the whole job"
+    minutes: 20
+    objectives: [p3.judge]

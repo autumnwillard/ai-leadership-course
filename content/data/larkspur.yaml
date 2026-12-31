@@ -35,6 +35,9 @@ messages:
 outlook_bug:
   lost: 1 in 50 # bookings that never reach Outlook (U0.4)
 
+# P3.4's clinic. Esme is on the front desk, and the day screen shows 22 people on a packed day.
+fernhill_physio: { receptionist: Esme, physios: [Bea, Carl, Ivy], packed_day: 22 }
+
 # `is` holds the words a lesson may use for the person's job, as a pattern.
 people:
   Priya: { role: Senior product manager, is: "product|PM" }
