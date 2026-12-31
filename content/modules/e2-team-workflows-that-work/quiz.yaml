@@ -167,3 +167,58 @@ questions:
       - text: "No, but we can add them if nothing has broken by the end of the first week"
         why: "It's fair to add work later if there's room. But the plan is too full already, and this doesn't change that."
     explain: "The price of an agent isn't what limits you here. Your three engineers have 12 days, and going by the last three plans, only eight or nine of those are really yours to plan with. If nothing breaks this time, you can add a job in the second week."
+
+  # 04 · Copy habits from a team that's ahead of you
+  - id: e2.q.ferry-habits
+    objective: e2.transfer
+    lesson: 04-practices-that-transfer
+    type: single
+    scenario: "You manage five engineers who make the timetable app for a ferry company. You've read how a famous team works, and you'd like to start with one of its habits this month. Today, a person on your team reads every change before it goes out, and nothing else would catch a mistake."
+    prompt: "Which habit do you start with?"
+    options:
+      - text: "Agents put in their own changes, and people look at a few of them the next morning"
+        why: "At that team, something else catches the mistakes first. On yours, passengers would find them."
+      - text: "Each time somebody corrects an agent, the team turns that into an automatic check"
+        correct: true
+        why: "It needs nothing that you don't have. It also builds what the other two habits stand on."
+      - text: "Every engineer keeps twenty agents busy, and a second agent sums up what they did"
+        why: "Everything they made would wait for the same five people. A summary doesn't tell you if a timetable is right."
+      - text: "None of them yet, until the famous team has shown that it works for a small one"
+        why: "You'd wait for somebody else to try it out. One of these is cheap enough to try yourself this week."
+    explain: "Ask of each habit what catches the mistakes. For two of these, the answer is something that you'd have to build first, and turning corrections into checks is how you'd start to build it."
+
+  - id: e2.q.radio-number
+    objective: e2.transfer
+    lesson: 04-practices-that-transfer
+    type: single
+    scenario: "You lead the product team at a podcast company. A company that sells coding agents writes that its own engineers put in 6,000 changes last month, and that fewer than 1 in 100 were undone. An engineer on your team wants to make 1,000 changes a month your goal for spring."
+    prompt: "What do you say about the number?"
+    options:
+      - text: "It's a good goal, as long as we also keep the share that we undo below 1 in 100"
+        why: "People could reach both with tiny changes that nobody needs, and by repairing mistakes with more changes."
+      - text: "It's made up to sell agents, so there's nothing in that post for us to learn from"
+        why: "You have no sign that it's made up. How they check that much work could be the most useful part of the post."
+      - text: "It shows that they rarely undo a change. It doesn't say what listeners got from them"
+        correct: true
+        why: "That's as far as the number goes. A goal for spring should be about something that listeners would notice."
+      - text: "It would suit us if we divide it by the number of engineers, to make the goal fair"
+        why: "It would be a fairer count of the same thing. You still wouldn't know if any of the changes were worth making."
+    explain: "It can be true and still be the wrong goal. Find out what lets them check so many changes, and see if you could build a small part of that. Then choose a goal that a listener would care about."
+
+  - id: e2.q.recipe-shortcut
+    objective: e2.transfer
+    lesson: 04-practices-that-transfer
+    type: single
+    scenario: "Your team makes a recipe app. Amounts should come from one shared converter, so that cups and grams always match. Using it takes five steps, and agents keep typing the numbers in by hand. Last week you blocked that with a check. Now agents write the amounts into the description of the recipe, where the check doesn't look."
+    prompt: "What do you do next?"
+    options:
+      - text: "Get the converter down to one step, and have the check's message show how to use it"
+        correct: true
+        why: "Then the right way is the shortest one, and an agent that tries a shortcut is told about it at the right moment."
+      - text: "Make the check look at the descriptions as well, and at any other text in a recipe"
+        why: "That closes the second shortcut. The right way still takes five steps, so a third shortcut will turn up."
+      - text: "Write in the agents' instructions that amounts never belong in a description"
+        why: "It might help for a while. Nothing happens when an agent misses the line, and the five steps are still there."
+      - text: "Take the check out again, because the numbers were easier to find where they were"
+        why: "You'd be back where you started, with cups and grams that don't match."
+    explain: "The check did its job, and it showed that the agents weren't being careless. They took whatever was shortest. Once the right way is short, you can still close the others, and there'll be less to close."

@@ -127,7 +127,7 @@
 1. 🧪 [T] **Give an agent the same ticket twice.** "Just fix it" against four short steps: say what you want, read the plan, give the agent its own copy, look at the proof. Choose which steps every ticket gets and which only some need, then try both on one vague ticket.
 2. 🧪 [T] **Put what agents need to know in the code.** Decide what to lock, what one command should check and what to write down, in which order. Watch a new agent work to find what's missing, then give one the same job four times and add a piece after each.
 3. **Plan two weeks of work for people and agents.** What goes first, what can run side by side and how much people can read → a two-week board with clashes, waits and a surprise, then two questions that turn a vague request into a job.
-4. **Practices that transfer.** Trust first, then parallel; make the shortcut the correct path. Includes the Lauren Tan / Grok Bot case, with a vendor-voice caveat.
+4. **Copy habits from a team that's ahead of you.** What a habit stands on: copy it, cut it to size, or build something first → a small toy hospital that borrows from a famous one. What thousands of changes a month count and leave out (Lauren Tan on Grok Bot, who sells what included). Then make the easy way the right one.
 
 *Artifact: the repo diff from E2.2.*
 
