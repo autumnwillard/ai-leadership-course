@@ -16,7 +16,7 @@
 >
 > ⭐ marks a **core** lesson in the Use block. The other Use lessons are optional, and the app labels them "Go deeper". Every lesson in the other blocks is core.
 >
-> **Total ≈ 28 h:** Use 10.75 · Judge 5 · Lead 1.75 · Engineering 3.0 · Product 5.25 · Capstones 2.5 (with slack for labs running long). **36 agent labs.**
+> **Total ≈ 29.5 h:** Use 10.75 · Judge 5 · Lead 1.75 · Engineering 3.25 · Product 6.1 · Capstones 2.5 (with slack for labs running long). **36 agent labs.**
 
 ---
 
@@ -119,7 +119,7 @@
 
 ---
 
-# Engineering track (3.0 h)
+# Engineering track (3.25 h)
 
 ### E1. Piloting coding agents (1.0 h)
 1. **Pair, delegate, automate.** Harness vs. model → mode matcher.
@@ -137,7 +137,7 @@
 
 *Artifact: the repo diff from E2.2.*
 
-### E3. Review, quality and security (1.0 h)
+### E3. Review, quality and security (1.25 h)
 1. **When PR volume triples.** Where the queue moves: review, then tests, then merging. What an AI reviewer catches and misses → bottleneck simulator.
 2. 🧪 [T] **Turn a repeated review comment into a check.** Decide which repeated comments a script could catch, and which to make impossible or leave to a person. Test the check on good and bad changes, run it on everybody's, and tell the team.
 3. **Risk-classified review lanes.** Which changes a person must read, and which an AI reviewer can clear → design lanes for a fictional codebase.
@@ -148,11 +148,11 @@
 
 ---
 
-# Product track (5.25 h)
+# Product track (6.1 h)
 
 Two different uses of AI, kept apart on purpose: P2 is AI in the team's *own process*, and P5 is AI in the *product customers use*.
 
-### P1. How AI is changing product management (0.75 h)
+### P1. How AI is changing product management (1 h)
 1. **What AI speeds up, and what it doesn't.** Output is up and outcomes aren't keeping pace → rework one week of a PM's calendar.
 2. **Which changes can a PM ship?** Another PM's agent has changed your product's code → decide what can go in, and who has to check it.
 3. **Decide whose AI advice to trust.** Compare what four well-known sources say about AI → choose who your team should follow.
@@ -166,7 +166,7 @@ Two different uses of AI, kept apart on purpose: P2 is AI in the team's *own pro
 
 *Artifact: a working intake loop (a skill, routing rules and a weekly audit).*
 
-### P3. Prototyping to learn (1 h)
+### P3. Prototyping to learn (1.35 h)
 1. **Decide if you need a prototype.** Start from the question → decision drill.
 2. 🧪 [T/C] **Build a prototype and test it on a colleague.** A 20-minute prototype that answers one question, plus the reflection. Not graded on code.
 3. **When a customer thinks your prototype is real.** Sales promised it to a customer → branching scenario, ending with a prototype-to-production policy.

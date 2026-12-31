@@ -2,8 +2,8 @@ id: p3-prototyping-to-learn
 code: P3
 title: "Prototyping to learn"
 block: product
-hours: 1
-summary: "Use a quick prototype to answer one question. Then throw it away, or find out what it would take to turn it into something customers can use."
+hours: 1.35
+summary: "Use a quick prototype to answer one question. Then throw it away, find out what it would take to turn it into something customers can use, and decide whether the design is good enough."
 artifact: "a one-page policy that says what a prototype needs before customers can use it"
 objectives:
   - id: p3.choose

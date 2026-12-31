@@ -3,7 +3,7 @@ code: J3
 title: "Should this be AI? Judging proposals"
 block: judge
 hours: 1.0
-summary: ""
+summary: "Judge a proposal to use AI. In the lesson that's ready, a team wants an agent to answer support tickets, and you decide which part of the plan to approve."
 objectives:
   - id: j3.ask
     text: "Ask for the evidence a credible AI proposal needs: results on real cases by type, the cost of being wrong, and who catches errors."
