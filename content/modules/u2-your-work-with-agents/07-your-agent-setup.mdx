@@ -1,106 +1,158 @@
-import { FolderLoop } from "@/components/visuals/u2b";
+import { MondaysToy } from "@/components/toys/mondays-toy";
+import { FolderLoop, FolderParts } from "@/components/visuals/u2b";
 
 <Step>
 
-## One folder with everything the agent needs
+## Make next week easier than this week
 
-In this lesson you'll set up a folder for your own work. When you start Claude Code in that folder, the agent will already have your rules, the steps for one job you do often, and a way to open documents you choose. Then you'll score the folder to find out what's still missing.
+In this lesson you'll set up a folder for one job that you do every week. It tells an agent what the job is and how you like it done, so that you don't have to explain it again each time.
 
-Here's an example of why that helps. Say you're a product manager at Larkspur, a made-up company that sells a scheduling app to clinics. Every Friday you post a summary of what customers said that week, and your team uses it to decide what to fix next. An agent writes the first draft.
+Say you used AI for a weekly summary last Monday, and it took a few tries. You had to say who reads it, ask for the decision at the top, and take out somebody's name. This Monday you start a new session, and it makes the same three mistakes. That's because each session [starts fresh](https://code.claude.com/docs/en/memory). Some tools save a few notes for themselves, but they choose what to keep, and your corrections may not be in there.
 
-This Friday you started the agent in a new, empty folder, and three things went wrong:
+If you write those corrections down once, in a place where the agent reads them, you only have to make them once. Try that with somebody else's job first.
 
-- It said five customers had the same problem. In fact, one customer had written in five times.
-- It left out the section on what customers *didn't* mention, which your team uses to see whether an old problem has gone away.
-- It asked you to paste in the survey comments, because it couldn't open the folder where your team keeps them.
-
-You'd corrected the first two last Friday as well. But an agent starts fresh in every new session. Claude Code can [save some notes for itself](https://code.claude.com/docs/en/memory) when you correct it, but it keeps separate notes for each project. In a new folder it had no way of knowing what you'd said, and you had to explain it all again. If you miss one of those mistakes on a busy Friday, your team could spend its time on a problem that only one customer has.
-
-Each of these has a fix you can keep in a folder:
-
-- **A rule** in `CLAUDE.md`, the file Claude Code reads at the start of every session. For example, "Count customers, not messages."
-- **A skill**, which is a set of written steps for one kind of job. It would list the sections your summary always has. The agent opens it when that job comes up.
-- **An MCP connection**, which gives the agent tools for reaching something outside the folder. Here, that's the survey comments.
-
-<Predict
-  id="u2-7.predict-size"
-  question="You're setting up a folder like this for your own work. Which starting point is most likely to still be helping you in three months?"
-  options={[
-    "A long CLAUDE.md that covers every situation you can think of",
-    "Two rules, one skill and one connection, all of which you've needed",
-    "Ten popular skills that other people wrote",
-    "An empty folder, because the agent will learn how you work",
-  ]}
-  explain="Start with what you've already needed. The agent has to read a long CLAUDE.md every time, and it follows a long file less well. Other people's skills describe how they work, which may not suit you. And in an empty folder, the agent starts without anything you've told it before. It may save some notes as you correct it, but you don't choose what it keeps. You can always add more later, when you find yourself making the same correction twice."
-/>
+<MondaysToy />
 
 </Step>
 
 <Step>
 
-## Build your folder
+## What goes in the folder
 
-You'll start from a template and replace the examples with your own. It doesn't have to be finished today. If you don't have something yet, leave it out, and the score at the end will remind you.
+Your folder needs the same kinds of things as the food bank's. It's a normal folder with four short text files in it:
 
-<AgentLab
-  id="u2-7"
-  goal="Make a folder with your rules, one skill, one connection and a record of what you've had to fix. Then score it."
-  permissions="Manual. This folder is for real work, so look at each change before you say yes"
-  questions={[
-    "What did you leave out of the folder, and why?",
-    "Where did the agent give you a different score from your own, and which of you had better evidence?",
-    "What job will you use this folder for first?",
+<FolderParts />
+
+One of them has a special name. Claude Code reads a file called <Term id="claude-md">`CLAUDE.md`</Term> [at the start of every session](https://code.claude.com/docs/en/memory) in that folder, so that's where the most important things go. It also tells the agent to read the other files before it starts.
+
+We tried this in December 2026 with that manager's summary, on the workhorse and the fast tier of models. We asked for it six times with a folder like this one and six times without, always in a new session. Without the folder, all six summaries named engineers, which the manager never does. They were also between 187 and 251 words long, and the manager wants 120 at most. With the folder, none of them named anybody, and all six began by saying whether the director had to act. They were between 88 and 128 words long, so two of them still went a little over.
+
+</Step>
+
+<Step>
+
+## Set up the folder for your job
+
+Now do it for the job you do every week. An agent can write most of the files, but it has to get the facts from you, so start with the two things that only you know.
+
+<YourJob>
+
+Think about the last time you did this job.
+
+- **Who reads the result, and what do they do with it?** If it's only for you, say what you use it for.
+- **What would you correct if somebody else did it for you?** Two or three things are enough.
+
+</YourJob>
+
+<WriteThenCompare
+  id="u2-7.write-rules"
+  prompt="For a job you do every week: say who reads the result and what they use it for. Then write two or three rules for it."
+  rows={6}
+  checklist={[
+    "Says who reads it, and what they do with it.",
+    "Has two or three rules, and each one is something you'd really correct.",
+    "You could look at the result and say whether each rule was followed.",
+    "Leaves out anything that's only true this week.",
   ]}
 >
 
-The note above says to use only made-up data. In this lab the rules and the jobs should be your own, but **keep customer data, passwords and access tokens out of the folder**.
+> **Who it's for:** My director reads it on her phone before a 10 am meeting, to decide whether she has to step in.
+>
+> **Rules:**
+> - The first line says yes or no: does she need to act?
+> - Count separate problems, not alerts.
+> - Never name the engineer who caused a problem.
 
-**1. Copy the template.** Paste the setup command above into your terminal. It opens Claude Code in the lab folder, which has a template called `my-agent-setup/`. Your own folder should live somewhere else, so type `/exit` to leave Claude Code. Then, in the same terminal, run `cp -R my-agent-setup ~/agent-setup` to make a copy in your home folder, and `cd ~/agent-setup` to go there.
+"Make it clear and professional" wouldn't help here. The agent tries to do that anyway, and you couldn't check it.
 
-**2. Write your rules.** Open `CLAUDE.md` in the new folder. Say what your job is and who reads your work. Then replace the example rules with corrections you've had to make at least twice, and that a script couldn't catch. If you wrote rules in U1.5 that you'd use at work, bring those. Delete any example you haven't needed yourself.
+</WriteThenCompare>
 
-**3. Add one skill.** The best choice is one for a job from your own week. If you don't have one, you can borrow the customer summary skill you made in U2.7. (A summary like that is also called a digest.) To copy it, run `mkdir -p .claude/skills`, then `cp -R ~/starboard-labs/u2-4-package-it/.claude/skills/feedback-digest .claude/skills/`.
+Next, let an agent interview you about the rest. If you can't do that now, keep what you've written. You can paste it in front of your request the next time you ask an AI for help with this job.
 
-**4. Add one connection.** Pick a folder of documents that you often need and that aren't sensitive. The command below lets the agent read the files in it, but not change them. Put your folder's path in place of `/path/to/your/folder`, and run it in `~/agent-setup`. As in U2.6, you need Node.js 24 or later.
+<AgentLab
+  id="u2-7"
+  goal="Let an agent interview you and write the files. Correct them, and then do this week's job with them."
+  privacy="This lab uses your own work. Leave out passwords, other people's private details and anything your company wouldn't want outside it."
+  permissions="manual. The agent asks before it changes a file, so you can read what it wrote first"
+  questions={[
+    "What did you have to change in the files the agent wrote?",
+    "How long did the job take this time, with the checking, and how long does it usually take?",
+    "What's the first line in your log?",
+  ]}
+>
 
-<Prompt
-  label="Your terminal, in ~/agent-setup"
-  text={`claude mcp add --scope project --transport stdio my-docs -- npx -y @modelcontextprotocol/server-filesystem@2.6.0 --read-only "/path/to/your/folder"`}
-/>
+**1. Copy the folder.** Paste the setup command above into your terminal. It opens Claude Code in the lab folder, which has an empty `weekly-job` folder in it. You'll want to keep yours after the course, so type `/exit` and make a copy in your home folder:
 
-This saves the connection in a file called `.mcp.json` in your folder. The next time you start Claude Code there, it will ask you to approve the connection. That's expected, so say yes. If you ever want to remove it, run `claude mcp remove my-docs`.
+<Prompt label="Your terminal" text={`cp -R weekly-job ~/weekly-job && cd ~/weekly-job && claude --permission-mode manual`} />
 
-**5. Start a log.** Open `ai-log.md`. It's a table with one row for each job you give an agent, where you write down what it did and what you had to fix. Fill in the jobs from your own work that you remember. If you only have one or two, that's fine. You'll add more as you go.
-
-**6. Score it yourself.** The template includes `rubric.md`, which describes what earns 0, 1 or 2 points for each part. This is what earns 2:
-
-**Rules:** Each one is a correction you've made at least twice. You could look at a piece of work and tell whether it was followed. The agent couldn't have found it out for itself.
-
-**Skill:** Its description says what it does and when to use it, and its `name` matches its folder. It includes a way to check the result. You've run it in a new session, on something it hadn't seen before.
-
-**Connection:** It gives the agent only the access the job needs. You can name every tool it adds, and you know the command that removes it.
-
-**Log:** It has three or more jobs from your own work. Each says what you fixed and whether you'd give the agent that job again.
-
-**Safety:** There's no customer data, password or access token in the folder. If something must *never* happen, you've noted that it needs a permission rule or a hook, because an agent can miss a line in `CLAUDE.md`.
-
-A permission rule or a hook can stop the agent before it does something. You'll make a hook in U3.4, so a note is enough for now.
-
-The folder is ready to use when it has **8 points or more out of 10, and no zeros**. If you're not there yet, that's normal on the first day. The log and the skill need some real use before they can score a 2.
-
-**7. Get a second opinion.** Run `claude --permission-mode manual` in the folder, approve the connection, and paste this:
+**2. Let it interview you.** Answer the way you'd explain the job to a colleague who's covering for you.
 
 <Prompt
-  label="Second opinion, in ~/agent-setup"
-  text={`Score this folder against rubric.md. For each criterion give 0, 1 or 2, and quote the file and line that earns it. Be strict: no evidence means 0. Don't praise anything. Then name the one change that would most raise my lowest score.`}
+  label="Prompt 1: the interview"
+  text={`This folder is for one job that I do every week. Interview me about it, then fill in the folder for me.
+
+Ask one question at a time and wait for my answer. Find out:
+- what the job is
+- who reads the result, and what they use it for
+- what I start from, and the steps I take
+- how long the result should be, and what's in it
+- what I'd have to correct if somebody else did it for me
+
+If an answer is vague, ask for an example. Stop after eight questions at most.
+
+Then fill in CLAUDE.md and steps.md, in my words. Write two or three rules that I could check by looking at the result. Keep both files short, and don't add anything that I didn't tell you. Leave example.md and log.md as they are.`}
 />
 
-Where the agent's score is different from yours, look at the line it quoted and decide who's right. Then make the one change that would help your lowest score most. It may not be the one the agent picked.
+**3. Correct what it wrote.** Open `CLAUDE.md` and `steps.md` in any text editor. Delete anything you didn't say, and add what you forgot to mention.
+
+**4. Add one good example.** Open `example.md` and paste in one you were happy with. Take out names, prices and anything else that's private. The agent only needs it for the layout and the tone.
+
+**5. Do this week's job.** Type `/exit`, then run `claude --permission-mode manual` in the same folder. That starts a session that has only seen your files. Paste what you start from under this request:
+
+<Prompt
+  label="Prompt 2: in a new session"
+  text={`Do this week's job. Follow the steps, the rules and the example in this folder. Show me the result here, and don't save it. Here's what I have:`}
+/>
+
+**6. Check it, and use it.** Look at two things: whether it followed each of your rules, and whether the most important name or number matches what you pasted in. If you'd send it after a few small changes, it's good enough. Make them, and send it.
+
+**7. Write the first line in `log.md`.** Put the date and what you had to change. If you changed nothing, write that.
+
+<InChat>
+
+You can do the same with one saved note, in any chatbot.
+
+**1. Get the note.** Paste this into a new chat and answer the questions:
+
+<Prompt
+  label="Prompt 1 for a chat: the interview"
+  text={`Interview me about one job that I do every week. Then write a note that I can paste into a new chat each time, so that I don't have to explain the job again.
+
+Ask one question at a time and wait for my answer. Find out:
+- what the job is
+- who reads the result, and what they use it for
+- what I start from, and the steps I take
+- how long the result should be, and what's in it
+- what I'd have to correct if somebody else did it for me
+
+If an answer is vague, ask for an example. Stop after eight questions at most.
+
+Then write the note in my words, with these headings: The job, Who it's for, Steps, Rules, One I was happy with. Write two or three rules that I could check by looking at the result. Leave the last heading empty, because I'll paste an example there. Keep the note short, and don't add anything that I didn't tell you. End it with: "If something you need is missing or unclear, ask me. Don't guess."`}
+/>
+
+**2. Save it** wherever you keep notes. Correct it, and paste a good example under the last heading, without the private details.
+
+**3. Do this week's job.** Start a new chat and paste the note. Under it, write "Do this week's. Here's what I have:" and add what you start from. If your chatbot has projects, where it keeps instructions for one subject, you can save the note in one and skip the pasting.
+
+**4. Check the result** in the same way as in step 6. Then start your log on a separate page, with the date and what you had to change.
+
+</InChat>
 
 <LookFor>
-- **Rules you copied but never needed.** The template's rules are only examples. If you've never made that correction yourself, delete it.
-- **A score with nothing behind it.** The agent can't see whether you've run the skill on something new unless you wrote that down. If it gives the skill a 2, ask what it's basing that on.
-- **What the connection can do.** Type `/mcp` and open `my-docs`. You should be able to say what each tool in the list does. They should all be for looking at files, because you asked for read-only.
+- **Something you never mentioned.** The agent only knows what came up in the interview. In our first try, the 120-word limit never came up, so it wasn't in the files.
+- **Something you never said.** In another try, the file said that the alerts came from a dashboard, and that this was a guess. Replace a guess like that, or delete it.
+- **A rule you couldn't check.** Change "keep it short" to a number.
+- **Facts from your example.** The layout should match it. The names and numbers should all come from this week.
 </LookFor>
 
 </AgentLab>
@@ -109,83 +161,44 @@ Where the agent's score is different from yours, look at the line it quoted and 
 
 <Step>
 
-## Use the log to decide what to add
+## Use the log to improve it
 
-Your score tells you how the folder is doing today. The log helps you improve it, because it shows you which corrections keep coming up.
+The first version won't cover everything. In our tests, the alerts for that week included a warning about a full disk that no customer had noticed. Some summaries counted it as a problem and some didn't, because nothing in the folder said which was right. So the manager's first line in the log would be "Took out a warning that no customer noticed."
+
+If that happens again next Monday, it's time for a new rule: "Only count problems that a customer noticed." It's [the same advice Anthropic gives](https://code.claude.com/docs/en/features-overview): add to your setup when the agent gets something wrong a second time.
 
 <FolderLoop />
 
-Go back to the Friday summary at Larkspur. The folder now has the counting rule, a skill that lists the sections, and a connection to the survey comments. The next Friday, you don't have to explain any of that. You still read the draft before you post it, because an agent can miss a rule. Over the next week, you write down what you had to fix:
+You still read every result before you send it. An agent usually follows what's in the folder, but [nothing forces it to](https://code.claude.com/docs/en/memory#claude-md-vs-auto-memory).
 
-| Job | What you fixed |
-|---|---|
-| Friday summary | Took out a project's code name, because the sales team didn't know what it meant |
-| Notes from a customer call | Added that the customer is away next week |
-| Update for the VP of Product | Took out a code name again |
-
-You removed code names twice, so don't rely on noticing the third one yourself. First ask whether a script could catch it. This one could, because your company has a list of its code names. So ask the agent: "Write a script that searches a draft for the code names in `code-names.txt` and shows me any it finds. Add a line to `CLAUDE.md` that says to run it on every draft." The agent might forget to run it, but you can run it yourself in a second.
-
-If a script couldn't catch it, write the rule down. "Count customers, not messages" is one of those, because somebody has to work out which messages came from the same customer. A rule for everything you do goes in `CLAUDE.md`, and a rule for one kind of job goes in the skill for that job.
-
-The customer being away only matters this week, so it stays in the log.
-
-Now try it with a different log.
+Now read somebody else's log.
 
 <Check
   id="u2-7.check-log"
   objective="u2.setup"
-  question="You manage a team of engineers. An agent drafts your outage reports using a skill, and it helps with other writing too. Your log has three fixes. Two outage reports didn't say how many customers were affected, so you added it. A note to a job candidate was too long to read on a phone while they were traveling, so you shortened it. What should you change?"
+  question="You organize a running club, and an agent writes your message to the members every week. This is your log. Week 1: added where the run starts. Week 2: added where the run starts, and said that Thursday's run is off because of the ice. Week 3: changed “Hi all” to “Hello everyone”. What do you change in the folder?"
   options={[
-    "Add a step to the outage report skill: say how many customers were affected",
-    "Put both corrections in CLAUDE.md, so that every new session starts with them",
-    "Nothing yet, because no correction has come up in three different jobs",
-    "Make a second skill for writing short notes to candidates who are traveling",
+    "Add a step: “Say where each run starts.”",
+    "Add a rule: “There's no run on Thursdays.”",
+    "Nothing yet, because no fix has come up three times",
+    "Add a rule for each of the three things you fixed",
   ]}
   answer={0}
   why={{
-    1: "Then the agent would read about outages when it's writing to a candidate. And you've only shortened a note once, for one person's trip.",
-    2: "Twice is enough. If you wait, you'll make the same correction in the next outage report.",
-    3: "You've done that once, for one candidate. If it keeps coming up, you can write it down then.",
+    1: "The ice will melt. After that, the agent would keep telling people that there's no run.",
+    2: "Twice is enough. If you wait, you'll be adding the starting place again next week.",
+    3: "One of them was only about this week's ice, and you've only changed the greeting once. Leave those two in the log.",
   }}
-  explain="You made the same correction twice, and it only matters for one kind of job, so it belongs in the steps for that job. A script could check that there's a number, but not that it's the right one. The short note was for one candidate. Leave it in the log, where you'll notice if it happens again."
+  explain="You added the starting place twice, and every message needs it. The ice was only true that week. If you find yourself changing the greeting again, you can add a rule for it then."
 />
-
-</Step>
-
-<Step>
-
-<Check
-  id="u2-7.check-evidence"
-  objective="u2.setup"
-  question="A colleague asks you to look over their folder. They have a skill for writing interview summaries. Its name matches its folder, its description says when to use it, and it checks its own result. They wrote it this morning and haven't used it yet. How would you score the skill?"
-  options={[
-    "2, because everything the rubric asks for is written in the file",
-    "0, because a skill that hasn't been used isn't worth anything yet",
-    "1, until they've run it in a new session on a new interview",
-    "Whatever the agent gives it, because it knows skills better than you do",
-  ]}
-  answer={2}
-  why={{
-    0: "The file looks good, but a 2 also needs a run on something new. The agent might not pick the skill up, or might skip a step.",
-    1: "The skill is there, and it has a clear description. A 0 is for one that's missing or isn't set up properly.",
-    3: "The agent can read the file, but it can't tell whether your colleague has tried it. You can ask them.",
-  }}
-  explain="Reading the file shows that the skill is well written. It doesn't show that it works. Your colleague can find out in a few minutes: start a new session, ask for a summary of an interview the skill hasn't seen, and read what comes back."
-/>
-
-</Step>
-
-<Step>
 
 <Callout title="What to remember" kind="key">
-- Keep your **rules, skills and connections in one folder**, so that the agent has them every time you start it there.
-- Start with a few things **you've already needed**. [Anthropic's guide](https://code.claude.com/docs/en/features-overview) suggests adding to your setup in the same way.
-- Give a connection **only the access the job needs**.
-- **Write down what you fix.** When you've fixed the same thing twice, have the agent **add a check** if a script could catch it. If it couldn't, write the rule in `CLAUDE.md`, or in a skill if it's about one kind of job.
+- Keep what an agent needs for your weekly job **in one place**: who it's for, two or three rules, the steps, a good example and a log.
+- Let an agent **interview you** and write it, and then correct what it wrote.
+- **Write down what you fix.** When you've fixed the same thing twice, change a rule or a step.
+- Leave out anything that's **only true this week**.
 </Callout>
 
-You now have a folder you can use for real work. As you add to its `CLAUDE.md`, the next three lessons help you keep it short, share it with your team, and fix rules that contradict each other.
-
-**Try it this week:** do one real job in `~/agent-setup`, and add a row to the log that says what you had to fix.
+**Try it this week:** put a reminder in your calendar for the next time this job comes up, with the name of the folder or the note in it. Use it again, and add a second line to the log.
 
 </Step>

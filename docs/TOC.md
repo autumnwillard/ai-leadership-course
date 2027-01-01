@@ -54,17 +54,17 @@
 6. 🧪 [T] **Check the plan before the work starts.** Answer the plan's questions with what only you know, choose where the agent stops, and undo a step.
 
 ### U2. Your work with agents (4.25 h)
-1. ⭐ 🧪 [T/C] **Set up a folder for your own work.** One weekly job of the learner's own, its rules and steps in one place, and a log that shows what to add next.
+1. ⭐ 🧪 [T/C] **Set up a folder for your own work.** One weekly job of the learner's own. An agent interviews them and writes the files (who it's for, two or three rules, the steps), they add a good example and do the job once for real, and a log shows what to add next. In a chat, it's one saved note.
 2. ⭐ **Use AI before and after a meeting.** Get ready for a real meeting, then turn the notes into decisions and actions, and check what nobody actually agreed to.
 3. ⭐ **Get help with email and updates.** Answer a long thread, write a hard message and turn rough notes into an update, in the learner's own voice.
 4. ⭐ 🧪 [T/C] **Check an agent's summary of customer feedback.** Tickets, NPS comments and transcripts → a summary in minutes, a script that matches the quotes, and the judgment that's left for you.
 5. ⭐ 🧪 [T] **Find out what's behind a number.** A usage export → the same question with and without a rule that only you know.
 6. ⭐ 🧪 [T] **Connect an agent to your files, safely.** Connect a read-only server, then a write tool, and see exactly what you granted.
-7. ⭐ 🧪 [T] **Turn a job you repeat into a skill.** Take the corrections you keep making, write them up, and test the result in a new session.
+7. ⭐ 🧪 [T] **Turn a job you repeat into a skill.** Take the corrections you keep making, write them up, and test the result in a new session. Then make one for your own weekly job, from the U2.1 folder and its log.
 8. 🧪 [T/C] **Get honest criticism of your writing.** The agent as drafter, critic and editor, and how to beat sycophancy.
 9. 🧪 [T] **Find out if a skill is helping, and fix it.** Descriptions that trigger, what to leave out, testing against no skill, and vetting other people's.
 
-*Artifact: your personal agent setup: a folder with a `CLAUDE.md`, one skill, one MCP connection, and a started "what AI did / what I fixed" log.*
+*Artifact: a folder for one weekly job, with its rules, steps, a good example and a started log, and a skill made from it.*
 
 ### U3. Scaling yourself (4.4 h)
 1. ⭐ **Decide how closely to check an agent.** The trust ladder: fifty runs, three jobs, one price per mistake → watched → checked → filtered by a script → sampled. How many agents to run is a separate question (U3.3).
