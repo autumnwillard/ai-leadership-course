@@ -22,6 +22,9 @@ export const LESSONS = (read("course.yaml") as { blocks: { id: string; modules: 
   }),
 );
 export const WRITTEN = LESSONS.filter((l) => l.written);
-/** The core path for a new learner (lib/path.ts): where a module lets you pick, its first few count. */
-export const CORE = WRITTEN.filter((l) => !l.deeper).filter((l, _, core) => !l.pick || core.filter((x) => x.module === l.module).indexOf(l) < l.pick);
+/** The core path once the learner has chosen a track, or before they have (lib/path.ts): where a module lets you pick, its first few count. */
+export const coreFor = (track?: "engineering" | "product") =>
+  WRITTEN.filter((l) => !l.deeper && (!["engineering", "product"].includes(l.block) || l.block === track)).filter((l, _, core) => !l.pick || core.filter((x) => x.module === l.module).indexOf(l) < l.pick);
+/** The core path for a new learner. */
+export const CORE = coreFor();
 export const PLANNED = LESSONS.length - WRITTEN.length;

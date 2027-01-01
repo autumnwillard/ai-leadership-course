@@ -1,7 +1,7 @@
 import { createClient } from "@libsql/client";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { CORE, PLANNED, WRITTEN } from "./course";
+import { CORE, coreFor, PLANNED, WRITTEN } from "./course";
 
 // The core path (lib/path.ts) beyond the map: a deeper lesson's page, the quiz it adds questions to,
 // home after a week away and at the end of the path, and "I can't run labs".
@@ -20,7 +20,9 @@ async function sql(statements: { sql: string; args?: (string | number | null)[] 
     db.close();
   }
 }
-const clear = () => sql([{ sql: "DELETE FROM lesson_progress" }, { sql: "DELETE FROM activity" }]).catch(() => {}); // no tables before the first request
+const ENGINEERING = coreFor("engineering");
+const chooseEngineering = () => sql([{ sql: "INSERT OR REPLACE INTO settings (key, value) VALUES ('track', ?)", args: [JSON.stringify("engineering")] }]);
+const clear = () => sql([{ sql: "DELETE FROM settings WHERE key = 'track'" }, { sql: "DELETE FROM lesson_progress" }, { sql: "DELETE FROM activity" }]).catch(() => {}); // no tables before the first request
 
 /** Lessons in the order they were opened, the last one `ago` days back. A step means it isn't finished. */
 const seed = (rows: [key: string, step?: number][], ago = 0) =>
@@ -143,16 +145,18 @@ test("after a week away home says where they were and shows up to three cards du
 });
 
 test("the course is complete when the core path is", async ({ page }) => {
-  await seed(CORE.map((l): [string] => [l.key]));
+  await chooseEngineering();
+  await seed(ENGINEERING.map((l): [string] => [l.key]));
   await page.goto("/");
   await expect(readout(page).getByRole("heading", { name: "Course complete" })).toBeVisible(NAV);
-  await expect(readout(page)).toContainText(`All ${CORE.length} core lessons done`);
+  await expect(readout(page)).toContainText(`All ${ENGINEERING.length} core lessons done`);
   await check(page, "home-done");
 });
 
 test("any two capstones finish the course", async ({ page }) => {
   const caps = WRITTEN.filter((l) => l.pick);
-  const others = CORE.filter((l) => !l.pick);
+  await chooseEngineering();
+  const others = ENGINEERING.filter((l) => !l.pick);
   await seed([...others, caps[3]].map((l): [string] => [l.key]));
   await page.goto("/m/capstones");
   await expect(page.getByText("1/2 lessons done")).toBeVisible(NAV);
@@ -161,7 +165,7 @@ test("any two capstones finish the course", async ({ page }) => {
   await seed([[caps[2].key]]);
   await page.goto("/map");
   await expect(page.getByRole("region", { name: "All caught up" })).toBeVisible(NAV);
-  await expect(page.locator(".m-count")).toContainText(`${CORE.length} of ${CORE.length} core lessons done`);
+  await expect(page.locator(".m-count")).toContainText(`${ENGINEERING.length} of ${ENGINEERING.length} core lessons done`);
   await expect(page.locator("#capstone")).toContainText("2 of 2 done");
   await page.goto("/m/capstones");
   await expect(page.getByText("2/2 lessons done")).toBeVisible(NAV);
