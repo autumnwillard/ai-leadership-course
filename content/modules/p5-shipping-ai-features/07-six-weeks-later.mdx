@@ -5,13 +5,13 @@ import { FellAnyway } from "@/components/visuals/p5";
 
 ## Keep it, change it or take it out?
 
-In this lesson you'll decide what to do with an AI feature that people use a lot, when it isn't clear that it has helped. You'll choose what to look into, make a recommendation, and see where it leads three months later.
+In this lesson you'll decide what to do with an AI feature that people use a lot, when it isn't clear that it has helped. You'll choose what to look into, make a recommendation, and see where it leads. All the numbers are invented.
 
 You're a product manager at <Term id="larkspur">Larkspur</Term>, a made-up company that sells a scheduling app to clinics and salons. Your team has been launching an AI help assistant in stages, and six weeks ago it reached half of Larkspur's 2,000 customers. They type a question, like "How do I add a second reminder?", and it answers from the articles in Larkspur's help center. The team picked that half at random, and the other half will get it next.
 
 Every week you send Gwen, the VP of Product, an update that starts with the good news: more than half of the customers who have the assistant used it last month. But it was meant to save people from having to write to Support, and that has hardly changed. Customers sent about 3,900 requests a month before launch, and they send about 3,700 now. (Each request is called a ticket.) Sam, who leads Support, also says that some customers have written in just to say how much they love it.
 
-If all 2,000 customers get the assistant, it will cost about $29,400 a month, and two engineers already spend half their time looking after it. So Gwen asks, "Do we keep it, change it or take it out? Tell me tomorrow."
+If all 2,000 customers get the assistant, the AI bill will be about $29,400 a month. An engineer also spends about a day a week reading its answers and fixing it when the app changes. That costs about $3,000 a month, however many customers have it. So Gwen asks, "Do we keep it, change it or take it out? Tell me tomorrow."
 
 </Step>
 
@@ -29,27 +29,37 @@ The assistant only answers how-to questions, so those are the tickets it could r
 
 ## What would have happened anyway?
 
-If you'd only looked at customers who have the assistant, you'd have seen their how-to tickets fall from 900 to 768 in four weeks. That's 15% fewer, and it looks like a good start. But tickets fell for customers who don't have it too, because Support rewrote some of the help articles in the same weeks.
+If you'd only looked at customers who have the assistant, you'd have seen their how-to tickets fall from 900 to 768 in four weeks. That looks like a good start. But tickets fell for customers who don't have it too, because Support rewrote some of the help articles in the same weeks.
 
 <FellAnyway />
 
-So the assistant itself made a difference of 72 tickets, or about 9%. You can only see that because you launched in stages, and some customers were still waiting for their turn. That's worth remembering for your next launch: decide who goes first by picking at random, and count the same thing for both halves.
+So the assistant itself made a difference of 72 tickets, or about 9%. You can only see that because some customers were still waiting for their turn. So in your next launch, pick who goes first at random, and count the same things for both halves.
 
-It wouldn't have been fair to compare customers who chose to use the assistant with customers who didn't. People who try new things may be different in other ways too. For example, they might have been better at finding answers for themselves all along.
-
-The other things you could look into had limits as well. A lot of questions can mean that people get help, or that they keep asking because they don't. And few small customers wrote to Support after asking the assistant, which looks like success. But small customers without the assistant didn't write any more often, so most of them would have found the answer in the help center.
+It wouldn't have been fair to compare customers who chose to use the assistant with customers who didn't. People who try new things might have been better at finding answers for themselves all along.
 
 </Step>
 
 <Step>
 
-## An average can hide the customers it helps
+## Count everything it brings in, and everything it costs
 
-A drop of 9% sounds like a little help for everybody. In fact, all of it came from the 72 new customers. They sent one how-to ticket each instead of two, and the assistant cost $720 a month for them, or $10 for each ticket it saved. Answering a ticket costs Larkspur about $12. For the other 928 customers, the bill was $13,980 and their tickets didn't change.
+A drop of 9% sounds like a little help for everybody. In fact, all of it came from the 72 new customers, who sent one how-to ticket each instead of two. For the other 928, tickets didn't change, and their AI bill was $13,980. An average can hide the group a feature helps.
 
-So the best answer isn't the same for everyone. You'd keep the assistant for new customers. For the rest, you could stop paying for it, or change it for one group and check again on a day you've set. Both are good choices. The first gives your engineers their time back, and the second costs three weeks of work that might not pay off.
+But tickets alone make the assistant look like a bad deal even for new customers. It also helps them finish setting up: 60 of the 72 had finished, against 45 of the 72 who didn't have it. Most customers who don't finish leave. One who finishes brings in about $576 in their first year, because they have six seats on average, and Larkspur has $8 a month left from each after its other costs. Those 72 signed up over three months, so 15 more in each half comes to 10 more a month. Here's a month if every new customer has it, and nobody else:
 
-But be careful when you split an average into groups. If you try enough of them, one will look good by luck. Two things make this result more believable. The difference is large, and there's an obvious reason for it, because new customers have the most to set up. It still needs a second look, and you have a way to get one: give it to the new customers in the other half, and see if their tickets halve too.
+| What you count | A month |
+|---|---|
+| 144 fewer how-to tickets, at $12 each | $1,728 |
+| 10 more customers who finish setup, at $576 each | $5,760 |
+| AI bill | <span className="whitespace-nowrap">−$1,440</span> |
+| An engineer's day a week | <span className="whitespace-nowrap">−$3,000</span> |
+| **What's left** | **$3,048** |
+
+With only the tickets, you'd be $2,712 a month short, and taking it out for everybody would be sensible. With the customers, it's clearly worth keeping. Popularity made the assistant look better than it is, and tickets made it look worse.
+
+For everybody else, you could stop paying for it, or change it for one group and check again on a day you've set. A change costs about $10,000 of an engineer's time, and might not pay off.
+
+Be careful when you split an average into groups, though. If you try enough of them, one will look good by luck. This result is more believable because the difference is large, and new customers have the most to set up. It still needs a second look, so give it to the new customers in the other half, and see if the same thing happens.
 
 </Step>
 
@@ -70,12 +80,12 @@ This is when a different goal starts to look attractive.
     "Keep the first goal, and test this idea separately if it matters",
     "Ignore it, because only the first goal can ever matter",
   ]}
-  explain="We'd keep the first goal. If you look through enough numbers after launch, you'll usually find one that went up, and then no feature would ever fail. Opening the app more often might not be good news either, since people also do that when they're stuck. If you think it matters, say why, write down how much it should change, and check it on customers who haven't got the assistant yet."
+  explain="We'd keep the first goal. If you look through enough numbers after launch, you'll usually find one that went up, and then no feature would ever fail. People also open an app more often when they're stuck. If you think it matters, write down how much it should change, and check it on customers who haven't got the assistant yet."
 />
 
-Looking at new customers separately is different, because you're still counting how-to tickets. But you are changing who the assistant is for, so say so. Tell Gwen that it missed the goal you set for everybody. Then write a new one for new customers before you see any more results, with a number and a day to check it.
+Isn't finished setup a new number too? It is, and two things make it different. Answering setup questions is what the assistant is for, and you can say what a finished setup is worth in dollars. But you still found it after launch, so say so. Tell Gwen that the assistant missed the goal you set for everybody. Then write a new goal for new customers before you see any more results, with a number and a day to check it.
 
-The day matters as much as the number. If you say "let's wait for more data", nobody has to decide anything, and Larkspur goes on paying.
+Without a day, nobody has to decide anything, and Larkspur goes on paying.
 
 </Step>
 
@@ -83,13 +93,13 @@ The day matters as much as the number. If you say "let's wait for more data", no
 
 ## Taking it out needs a plan too
 
-Some of the customers who'd lose the assistant use it every day, even if it hasn't cut their tickets. Launching it had a plan, and removing it needs one too:
+Some of the customers who'd lose the assistant use it every day, even if it hasn't cut their tickets. So plan how you'll remove it:
 
-1. **Find out who relies on it.** Call the customers who use it most, and ask what they use it for. You may find something the numbers missed.
+1. **Find out who relies on it.** Call the customers who use it most, and ask what they use it for. You may learn something new.
 2. **Tell people before it goes.** Give the date, the reason, and where to get help from then on.
-3. **Put something in its place.** If large customers ask how to add a second location and no article covers it, write that article.
-4. **Warn Support.** Sam's team will get the questions, so tell them the date and what to say.
-5. **Really remove it.** Have the engineers take out the parts nobody uses now, or they'll go on looking after them.
+3. **Put something in its place.** If no article covers adding a second location, write one.
+4. **Warn Support.** Tell Sam's team the date and what to say.
+5. **Really remove it.** Otherwise the engineers go on looking after parts nobody uses.
 
 </Step>
 
@@ -97,21 +107,22 @@ Some of the customers who'd lose the assistant use it every day, even if it hasn
 
 ## Write to Gwen
 
-Gwen has two minutes before the next meeting. Use what you found, and pick the choice you'd defend.
+Gwen has two minutes before the next meeting. Pick the choice you'd defend.
 
 <WriteThenCompare
   prompt="Write your recommendation to Gwen in three sentences: what you'd do for each group of customers, why, and what happens next."
   checklist={[
     "Says what happens to each group of customers, and doesn't treat them all the same.",
     "Compares customers who have it with customers who don't.",
+    "Says what it's worth after the AI bill and the engineer's time.",
     "Says plainly that it missed the goal for everybody.",
     "Gives one number and one day for the next decision.",
   ]}
 >
 
-> Let's keep the assistant for new customers and take it out for everyone else, with two weeks' notice. It missed the goal we set before launch: how-to tickets are only 9% lower than for customers who don't have it, and all of that comes from new customers, who send half as many. We'll now give it to every new customer, and if they aren't still sending at least a third fewer how-to tickets six weeks from now, we'll take it out for them too.
+> Let's keep the assistant for new customers and take it out for everyone else, with two weeks' notice. It missed our goal, because how-to tickets are only 9% lower than for customers who don't have it, but 83% of new customers finish setup instead of 63%, and that leaves us about $3,000 a month after the AI bill and the engineer's time. We'll now give it to every new customer, and if fewer than 75% of them have finished setup six weeks from now, we'll take it out for them too.
 
-If you chose to change it for large customers, your second sentence would say what's wrong now (no article covers their questions), and your third would give the number that change has to reach.
+At 75%, it would still pay for itself. If you chose to change it for large customers, say what's wrong now (no article covers their questions), and what number the change has to reach.
 
 </WriteThenCompare>
 
@@ -122,22 +133,22 @@ If you chose to change it for large customers, your second sentence would say wh
 ## Try it on two other features
 
 <Check
-  id="p5-7.check-fair"
+  id="p5-7.check-sum"
   objective="p5.worth"
-  question="A gym's app has an AI coach that members can switch on. After two months, members who switched it on visit 30% more often than members who didn't. The gym's director wants to pay for it for another year. What do you say?"
+  question="A company runs 20 vet clinics. Half of them, picked at random, got an AI that answers the phone at night. It was meant to save the vets on call some work, and that's worth $900 a month. Those clinics also get 40 more bookings a month than the others, and each booking leaves $80 after costs. The AI costs $1,800 a month, and a manager spends $1,200 of their time on it. What do you tell the owner?"
   options={[
-    "Pay for it, because 30% more visits is a big difference",
-    "Ask how much each group visited before the coach arrived",
-    "Ask the members who switched it on whether it helped them",
-    "Don't pay for it, because two months is too short to tell",
+    "It loses $2,100 a month, so take it out",
+    "It brings in $2,300 a month, so keep it",
+    "It brings in $1,100 a month, so keep it",
+    "Nobody can say until every clinic has it",
   ]}
-  answer={1}
+  answer={2}
   why={{
-    0: "It's big, but the coach may not have caused it. Keen members are more likely to try a coach, and they'd visit more anyway.",
-    2: "Many would say yes, and you still wouldn't know if they visit any more than they used to.",
-    3: "More time won't help if you go on comparing keen members with the rest.",
+    0: "That only counts the vets' time. The bookings are worth another $3,200 a month.",
+    1: "You left out the manager's $1,200. Somebody has to look after it every month.",
+    3: "Then you'd have no clinics left to compare with. You can tell now because half of them don't have it.",
   }}
-  explain="If the members who switched it on already visited 30% more, the coach changed nothing. Next time, offer it to half the members, picked at random, and compare everyone who was offered it with everyone who wasn't."
+  explain="It brings in $900 and $3,200, and costs $1,800 and $1,200, so $1,100 is left. The bookings weren't the goal, so say that, and check them again in the clinics that get it next."
 />
 
 <Check
@@ -152,8 +163,8 @@ If you chose to change it for large customers, your second sentence would say wh
   ]}
   answer={3}
   why={{
-    0: "You'd pay for every visitor's searches, and orders from most of them haven't changed.",
-    1: "That's right for most visitors. But you might be throwing away something that helps gift buyers, and it's cheap to find out.",
+    0: "You'd pay for every visitor's searches, and most of them don't order more.",
+    1: "That's right for most visitors. But it may help gift buyers, and it's cheap to find out.",
     2: "It missed the goal, which was for all visitors. And with 20 groups, one could easily be up 12% by luck.",
   }}
   explain="The result for gift buyers is a good reason to look again, and it isn't proof yet. If new gift buyers also order about 10% more, keep it for them. If they don't, take it out on the day you set."
@@ -166,11 +177,12 @@ If you chose to change it for large customers, your second sentence would say wh
 <Callout title="What to remember" kind="key">
 - **Being used a lot isn't the same as being worth it.** Ask what changed for the people who use it.
 - **Compare with customers who don't have it,** over the same weeks. If you launch in stages, you'll have some.
-- **Look at each group.** An average can hide the one it helps. Then check that result again on new customers.
+- **Look at each group.** An average can hide the one it helps.
+- **Count everything it brings in and everything it costs,** including the customers who stay and the people who look after it.
 - **Judge it by the goal you wrote before launch.** Be suspicious of a new one that turns up now.
 - End with **a number and a day.** If you take it out, tell people first and help the ones who rely on it.
 </Callout>
 
-**Try it this week:** pick a feature your team launched in the last few months. Write down what it was meant to change, what has changed since, and who didn't get it. If you can't fill in the last one, plan it into your next launch.
+**Try it this week:** pick a feature your team launched in the last few months. Write down what it was meant to change, what has changed since, and who didn't get it.
 
 </Step>

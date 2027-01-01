@@ -28,7 +28,19 @@ help_assistant:
   lost_on_heavy: 3500
 
 # The assistant six weeks after half the customers got it (P5.7). How-to tickets in four weeks, for 1,000 customers each.
-six_weeks: { how_to_with: 768, how_to_without: 840, cost_of_a_ticket: 12 }
+# Of the 72 new customers in each half, `finished` had finished setup. Without the assistant it's the usual 25 in 40 (see above).
+# Each one who finishes brings in $576 in their first year: 6 seats (the average), $8 a month left from each (P5.5), 12 months.
+# `upkeep` is a day a week of an engineer's time, in dollars a month. `change` is three weeks of it.
+six_weeks:
+  how_to_with: 768
+  how_to_without: 840
+  cost_of_a_ticket: 12
+  new_customers: 72
+  finished: { with: 60, without: 45 }
+  left_per_seat: 8
+  first_year: 576
+  upkeep: 3000
+  change: 10000
 
 # Suggested replies: an AI writes answers to the texts that clients send a clinic, and the front desk sends them (CAP.3).
 # Two months after launch, for one month. Brightpath is the largest of the 40 customers with more than one location.

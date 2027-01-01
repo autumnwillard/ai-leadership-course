@@ -137,11 +137,11 @@ lessons:
     objectives: [p5.launch]
   - slug: 07-six-weeks-later
     title: "Decide if an AI feature was worth it"
-    summary: "Six weeks after launch, find out what an AI assistant changed and for whom, then keep it, change it or take it out."
+    summary: "Six weeks after launch, find out what an AI assistant changed, for whom and what that's worth, then keep it, change it or take it out."
     goals:
       - text: "Find out what an AI feature really changed, by comparing customers who have it with customers who don't."
         practice: "Look into it, then tell Gwen"
-      - text: "Decide for each group of customers whether to keep a feature, change it or take it out, with a number and a day to check again."
+      - text: "Add up what a feature brings in and everything it costs, then keep it, change it or take it out for each group of customers."
         practice: "Look into it, then tell Gwen"
       - text: "Write a three-sentence recommendation that your boss could act on."
         practice: "Write to Gwen"

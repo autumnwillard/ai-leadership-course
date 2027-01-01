@@ -4,16 +4,17 @@ import { useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { HoloIcon, type HoloIconName } from "@/components/visuals/icons";
-import { canLook, EMPTY, EXIT, GROUPS, HOURS, hoursLeft, LOOKS, MEASURE, missing, MOVE, sum, takesOut, TALK, threeMonths, TICKET_COST, WHEN, type End, type GroupId, type LookId, type Move, type Plan } from "./sixweeks-model";
+import { canLook, CHANGE_COST, EMPTY, EXIT, GROUPS, HOURS, hoursLeft, LOOKS, MEASURE, missing, MOVE, SETUP, sum, takesOut, TALK, threeMonths, TICKET_COST, usd, WHEN, CUSTOMER_WORTH, type End, type GroupId, type LookId, type Move, type Plan } from "./sixweeks-model";
 import { Toy } from "./toy";
 import "@/components/visuals/visuals.css";
 import "./sixweeks.css";
 
 type Phase = "look" | "decide" | "end";
-const ICON: Record<LookId, HoloIconName> = { total: "chart", thumbs: "check", who: "people", ask: "speech", anyway: "send", compare: "copies", cost: "money", instead: "tools" };
+const ICON: Record<LookId, HoloIconName> = { total: "chart", thumbs: "check", who: "people", ask: "speech", anyway: "send", compare: "copies", cost: "money", setup: "flag" };
 const hrs = (n: number) => `${n} ${n === 1 ? "hour" : "hours"}`;
-const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 const keys = <T extends string>(o: Record<T, string>) => Object.keys(o) as T[];
+
+const tone = (e: End) => (e.good ? "teal" : e.fair ? "cyan" : "amber");
 
 const Mark = ({ id }: { id: GroupId }) => <i className="sixweeks-mark" data-group={id} aria-hidden="true" />;
 
@@ -38,6 +39,15 @@ function Fact({ look, id }: { look: LookId; id: GroupId }) {
         {g.again} of 10
       </span>
     );
+  if (look === "setup")
+    return id === "new" ? (
+      <span className="sixweeks-pair">
+        <Bar n={SETUP.with} of={g.n} label={`${SETUP.with} of ${g.n} with it`} />
+        <Bar quiet n={SETUP.without} of={g.n} label={`${SETUP.without} of ${g.n} without`} />
+      </span>
+    ) : (
+      <span>Already set up</span>
+    );
   return (
     <span className="sixweeks-pair">
       <Bar n={g.with} of={GROUPS[1].with} label={`${g.with} with it`} />
@@ -45,8 +55,8 @@ function Fact({ look, id }: { look: LookId; id: GroupId }) {
     </span>
   );
 }
-const BY_GROUP: LookId[] = ["who", "ask", "anyway", "compare", "cost"];
-const FACT_NAME: Partial<Record<LookId, string>> = { who: "Used it", ask: "They ask", anyway: "Wrote to Support anyway", compare: "How-to tickets", cost: "AI bill" };
+const BY_GROUP: LookId[] = ["who", "ask", "anyway", "compare", "setup", "cost"];
+const FACT_NAME: Partial<Record<LookId, string>> = { who: "Used it", ask: "They ask", anyway: "Wrote to Support anyway", compare: "How-to tickets", setup: "Finished setup", cost: "AI bill" };
 
 export function SixWeeksToy() {
   const [phase, setPhase] = useState<Phase>("look");
@@ -110,7 +120,7 @@ export function SixWeeksToy() {
               <div className="sixweeks-hours" aria-hidden="true">{Array.from({ length: HOURS }, (_, i) => <i key={i} data-left={i < left || undefined} />)}</div>
             </>
           )}
-          {end && <p role="status" data-tone={end.good ? "teal" : "amber"}><HoloIcon name={end.good ? "check" : "warning"} /><b>{end.title}</b></p>}
+          {end && <p role="status" data-tone={tone(end)}><HoloIcon name={end.good ? "check" : end.fair ? "search" : "warning"} /><b>{end.title}</b></p>}
         </div>
 
         {phase === "look" && (
@@ -154,7 +164,7 @@ export function SixWeeksToy() {
         {phase === "decide" && (
           <>
             <p>
-              Your decision covers all 2,000 customers, including the half that doesn&apos;t have it yet. <b>Change it</b> means that a group only sees it while they&apos;re setting something up, and gets the help articles it&apos;s missing. That takes the team three weeks for each group, and then you need about three weeks of tickets to see if it worked.
+              Your decision covers all 2,000 customers, including the half that doesn&apos;t have it yet. <b>Change it</b> means that a group only sees it while they&apos;re setting something up, and gets the help articles it&apos;s missing. That takes an engineer three weeks for each group, or about {usd(CHANGE_COST)}, and then you need about three weeks of tickets to see if it worked.
             </p>
             <ul className="sixweeks-groups">
               {GROUPS.map((g) => (
@@ -182,10 +192,10 @@ export function SixWeeksToy() {
         )}
 
         {end && (
-          <div className="sixweeks-end" data-tone={end.good ? "teal" : "amber"}>
+          <div className="sixweeks-end" data-tone={tone(end)}>
             <p>{end.text}</p>
             <Result end={end} />
-            <p className="sixweeks-cost"><b>{end.good ? "What it cost you" : "What to take from it"}</b>{end.cost}</p>
+            <p className="sixweeks-cost"><b>{end.good ? "What it cost you" : end.fair ? "What you missed" : "What to take from it"}</b>{end.cost}</p>
             {end.good && <p>There are other good answers. Go back and try one, to see what it costs instead.</p>}
             <div className="toy-row">
               <Button size="sm" onClick={() => go("decide")}>Change your recommendation</Button>
@@ -224,12 +234,13 @@ function Pick<T extends string>({ legend, hideLegend, row, options, value, onPic
   );
 }
 
-/** One month, three months on: tickets against what they'd be without it, and the bill. */
+/** One month, three months on: tickets against what they'd be without it, then everything it's worth and everything it costs. */
 function Result({ end }: { end: End }) {
+  const { fewer, saved, more, worth, bill, upkeep, total } = end.sum;
   const most = Math.max(...end.rows.map((r) => Math.max(r.without, r.now)));
   return (
     <div className="sixweeks-result">
-      <h5>How-to tickets and AI bill, for the latest four weeks</h5>
+      <h5>The latest month, for all of Larkspur</h5>
       <ul>
         {end.rows.map((r) => {
           const g = GROUPS.find((x) => x.id === r.id)!;
@@ -243,9 +254,11 @@ function Result({ end }: { end: End }) {
         })}
       </ul>
       <dl>
-        <div><dt>Tickets it saves</dt><dd>{end.bill ? Math.max(0, end.fewer) : 0}</dd></div>
-        <div><dt>AI bill</dt><dd>{usd(end.bill)}</dd></div>
-        <div data-over={(end.bill > 0 && end.bill / end.fewer > 20) || undefined}><dt>AI cost for each ticket saved (answering one costs ${TICKET_COST})</dt><dd>{end.bill > 0 && end.fewer > 0 ? usd(Math.round(end.bill / end.fewer)) : end.bill > 0 ? "None saved" : "–"}</dd></div>
+        <div><dt>{fewer} how-to tickets saved, at ${TICKET_COST} each</dt><dd>{usd(saved)}</dd></div>
+        <div><dt>{more} more new customers finish setup, worth ${CUSTOMER_WORTH} each in their first year</dt><dd>{usd(worth)}</dd></div>
+        <div><dt>AI bill</dt><dd>{usd(-bill)}</dd></div>
+        <div><dt>Looking after it</dt><dd>{usd(-upkeep)}</dd></div>
+        <div className="is-sum" data-over={total < 0 || undefined}><dt>{total < 0 ? "What Larkspur loses" : "What's left for Larkspur"}</dt><dd>{usd(total)}</dd></div>
       </dl>
     </div>
   );
