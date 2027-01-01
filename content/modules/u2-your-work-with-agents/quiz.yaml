@@ -1,6 +1,6 @@
 # U2 module quiz. Format: see lib/content.ts (QuizMeta) and the notes in U1's quiz.yaml.
 title: "Your work with agents quiz"
-intro: "Thirteen situations about using an agent for everyday work, from customer feedback to a folder for your own job. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
+intro: "Thirteen situations about using an agent for everyday work, from a folder for your own job to customer feedback. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
 pass: 0.8
 questions:
   - id: u2.q.residents-survey
@@ -187,10 +187,10 @@ questions:
     options:
       - text: "\"Mia will borrow the tables by Friday.\" Based on: Mia, \"I'll get the tables from my office. Friday at the latest.\""
         why: "Mia offered to do it and gave a day, so this line is fine."
-      - text: "\"Omar will book the band.\" Based on: Jo, \"Omar knows a band, so he could sort that out.\""
+      - text: "\"Rui will book the band.\" Based on: Jo, \"Rui knows a band, so he could sort that out.\""
         correct: true
-        why: "Jo suggested Omar. Nothing here shows that Omar said yes, so ask him first, or write \"nobody yet\"."
-      - text: "\"Decided: we start at 3:00.\" Based on: Jo, \"Three o'clock?\" Mia, \"Yes.\" Omar, \"Yes, perfect.\""
+        why: "Jo suggested Rui. Nothing here shows that Rui said yes, so ask him first, or write \"nobody yet\"."
+      - text: "\"Decided: we start at 3:00.\" Based on: Jo, \"Three o'clock?\" Mia, \"Yes.\" Rui, \"Yes, perfect.\""
         why: "Somebody asked, and the others said yes. You can write it down as decided."
       - text: "\"Decided: we close the street to cars.\" Based on: Mia, \"I'd love that, if the city lets us.\""
         correct: true
@@ -217,7 +217,7 @@ questions:
   - id: u2.q.thread-reply
     objective: u2.messages
     type: multi
-    scenario: "You organize a neighborhood street fair. While you were away, the other organizers wrote 20 emails. Lee thinks the fair should end at 8 instead of 10. Noor needs to know by tonight, so that she can book the band. Sam wrote, 'I think we agreed to pay for the band's dinner?' You don't remember that. You asked an AI to read the thread and write your reply. You haven't told it anything else."
+    scenario: "You organize a neighborhood street fair. While you were away, the other organizers wrote 20 emails. Lee thinks the fair should end at 8 instead of 10. Noor needs to know by tonight, so that she can book the band. Tara wrote, 'I think we agreed to pay for the band's dinner?' You don't remember that. You asked an AI to read the thread and write your reply. You haven't told it anything else."
     prompt: "Which lines do you stop and check before you send it? Select all that apply."
     options:
       - text: "\"Noor, I know you need an answer tonight.\""
@@ -227,7 +227,7 @@ questions:
         why: "Ending at 8 was Lee's idea. This line makes the decision for you, and Noor will book the band because of it."
       - text: "\"As we agreed, we'll pay for the band's dinner.\""
         correct: true
-        why: "Sam wasn't sure, and you don't remember it. Here a guess has become something you've agreed to pay for."
+        why: "Tara wasn't sure, and you don't remember it. Here a guess has become something you've agreed to pay for."
       - text: "\"I've already told the neighbors about the noise.\""
         correct: true
         why: "Nothing in the thread says so, and you haven't told the AI. If you haven't spoken to them, the others will think it's done."

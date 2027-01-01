@@ -23,7 +23,7 @@ Your folder needs the same kinds of things as the food bank's. It's a normal fol
 
 <FolderParts />
 
-One of them has a special name. Claude Code reads a file called <Term id="claude-md">`CLAUDE.md`</Term> [at the start of every session](https://code.claude.com/docs/en/memory) in that folder, so that's where the most important things go. It also tells the agent to read the other files before it starts.
+One of them has a special name. Claude Code reads a file called <Term id="claude-md">`CLAUDE.md`</Term> [at the start of every session](https://code.claude.com/docs/en/memory) in that folder, so that's where the most important things go. It also tells the agent to read the steps and the example before it starts.
 
 We tried this in December 2026 with that manager's summary, on the workhorse and the fast tier of models. We asked for it six times with a folder like this one and six times without, always in a new session. Without the folder, all six summaries named engineers, which the manager never does. They were also between 187 and 251 words long, and the manager wants 120 at most. With the folder, none of them named anybody, and all six began by saying whether the director had to act. They were between 88 and 128 words long, so two of them still went a little over.
 
@@ -71,7 +71,7 @@ Next, let an agent interview you about the rest. If you can't do that now, keep 
 
 <AgentLab
   id="u2-7"
-  goal="Let an agent interview you and write the files. Correct them, and then do this week's job with them."
+  goal="Let an AI interview you about the job and write it down. Correct that, and then do this week's job with it."
   privacy="This lab uses your own work. Leave out passwords, other people's private details and anything your company wouldn't want outside it."
   permissions="manual. The agent asks before it changes a file, so you can read what it wrote first"
   questions={[
@@ -81,7 +81,7 @@ Next, let an agent interview you about the rest. If you can't do that now, keep 
   ]}
 >
 
-**1. Copy the folder.** Paste the setup command above into your terminal. It opens Claude Code in the lab folder, which has an empty `weekly-job` folder in it. You'll want to keep yours after the course, so type `/exit` and make a copy in your home folder:
+**1. Copy the folder.** Paste the setup command above into your terminal. It opens Claude Code in the lab folder, which has an empty `weekly-job` folder in it. You'll want to keep yours after the course, so type `/exit` and make a copy in your home folder. (If you already have a `weekly-job` folder there, use another name.)
 
 <Prompt label="Your terminal" text={`cp -R weekly-job ~/weekly-job && cd ~/weekly-job && claude --permission-mode manual`} />
 
@@ -118,6 +118,13 @@ Then fill in CLAUDE.md and steps.md, in my words. Write two or three rules that 
 
 **7. Write the first line in `log.md`.** Put the date and what you had to change. If you changed nothing, write that.
 
+<LookFor>
+- **Something you never mentioned.** The agent only knows what came up in the interview. In our first try, the 120-word limit never came up, so it wasn't in the files.
+- **Something you never said.** In another try, the file said that the alerts came from a dashboard, and that this was a guess. Replace a guess like that, or delete it.
+- **A rule you couldn't check.** Change "keep it short" to a number.
+- **Facts from your example.** The layout should match it. The names and numbers should all come from this week.
+</LookFor>
+
 <InChat>
 
 You can do the same with one saved note, in any chatbot.
@@ -142,20 +149,20 @@ Then write the note in my words, with these headings: The job, Who it's for, Ste
 
 **2. Save it** wherever you keep notes. Correct it, and paste a good example under the last heading, without the private details.
 
-**3. Do this week's job.** Start a new chat and paste the note. Under it, write "Do this week's. Here's what I have:" and add what you start from. If your chatbot has projects, where it keeps instructions for one subject, you can save the note in one and skip the pasting.
+**3. Do this week's job.** Start a new chat and paste the note. Under it, write "Do this week's job. Here's what I have:" and add what you start from. If your chatbot has projects, where it keeps instructions for one subject, you can save the note in one and skip the pasting.
 
 **4. Check it, and use it.** Look at two things: whether it followed each of your rules, and whether the most important name or number matches what you pasted in. If you'd send it after a few small changes, it's good enough. Make them, and send it.
 
 **5. Start your log** on a separate page, with the date and what you had to change. If you changed nothing, write that.
 
-</InChat>
-
 <LookFor>
-- **Something you never mentioned.** The agent only knows what came up in the interview. In our first try, the 120-word limit never came up, so it wasn't in the files.
-- **Something you never said.** In another try, the file said that the alerts came from a dashboard, and that this was a guess. Replace a guess like that, or delete it.
+- **Something you never mentioned.** The note only has what came up in the interview. If you gave no limit for the length, for example, it can't be in there.
+- **Something you never said.** If the note has a guess in it, correct it or delete it.
 - **A rule you couldn't check.** Change "keep it short" to a number.
 - **Facts from your example.** The layout should match it. The names and numbers should all come from this week.
 </LookFor>
+
+</InChat>
 
 </AgentLab>
 

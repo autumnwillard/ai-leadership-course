@@ -50,7 +50,7 @@ const HEARD: { said: string; who: string; goes: string; why: string; tone: Tone 
   { said: "“Tuesday works.” “Yes, Tuesday.” “Good for me, too.”", who: "Everybody, about the day to pack", goes: "Decided", why: "Everybody said yes, and nobody took it back.", tone: "teal" },
   { said: "“The third floor is fine, if there's room for the lab.”", who: "Ravi, about which floor to take", goes: "Still open", why: "There's an “if” in it, and nobody has checked the room.", tone: "amber" },
   { said: "“I'll order the boxes by Friday.”", who: "Elif, about their own job", goes: "Elif, by Friday", why: "Elif offered, and gave a day.", tone: "teal" },
-  { said: "“Paul could call the movers.”", who: "Ravi, about Paul", goes: "Nobody yet", why: "Paul hasn't said yes. Ask Paul first.", tone: "amber" },
+  { said: "“Nadia could call the movers.”", who: "Ravi, about Nadia", goes: "Nobody yet", why: "Nadia hasn't said yes. Ask Nadia first.", tone: "amber" },
 ];
 
 /** U2.2: four things people said, and which list each belongs on. */

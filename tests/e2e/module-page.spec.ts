@@ -8,7 +8,7 @@ import AxeBuilder from "@axe-core/playwright";
 // run later (one worker, shared test DB) see the same state as before.
 const SHOTS = process.env.SHOT_DIR;
 const MOD = "/m/u2-your-work-with-agents";
-const KEYS = ["u2-your-work-with-agents/01-research-and-synthesis", "u2-your-work-with-agents/02-data-analysis"];
+const KEYS = ["u2-your-work-with-agents/07-your-agent-setup", "u2-your-work-with-agents/10-meetings"];
 const NAV = { timeout: 60_000 };
 
 async function sql(statements: { sql: string; args?: (string | number)[] }[]) {
@@ -59,7 +59,7 @@ test("module page: progress, current lesson, keyboard and axe", async ({ page })
   const main = page.locator("#main");
   await expect(main.getByRole("heading", { level: 1 })).toContainText("U2", NAV);
   await expect(main.getByText(/block · module/)).toBeVisible();
-  await expect(main.getByText("1/4 core lessons done")).toBeVisible();
+  await expect(main.getByText("1/7 core lessons done")).toBeVisible();
 
   // Rows carry status as text, and the lesson in progress is the current one.
   const rows = main.getByRole("list").filter({ has: page.locator(".mod-row") }).getByRole("link");
@@ -67,13 +67,13 @@ test("module page: progress, current lesson, keyboard and axe", async ({ page })
   await expect(rows.nth(1)).toHaveAttribute("aria-current", "step");
   await expect(rows.nth(1)).toContainText("In progress");
   await expect(rows.nth(2)).not.toHaveAttribute("aria-current");
-  // The optional lessons come after the four core ones, under their own heading.
+  // The optional lessons come after the seven core ones, under their own heading.
   await expect(main.getByRole("heading", { name: "Optional lessons" })).toBeVisible();
-  await expect(rows.nth(3)).toContainText("U2.7");
+  await expect(rows.nth(6)).toContainText("U2.7");
   await expect(main.locator(".mod-opt ~ .mod-rows .mod-row-code").first()).toHaveText("U2.8");
 
   // Keyboard: the primary action, then each lesson in order.
-  const go = main.getByRole("link", { name: "Continue U2.5" });
+  const go = main.getByRole("link", { name: "Continue U2.2" });
   await go.focus();
   await expect(go).toBeFocused();
   const n = await rows.count();

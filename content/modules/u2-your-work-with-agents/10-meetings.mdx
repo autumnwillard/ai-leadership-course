@@ -5,7 +5,7 @@ import { PrepFigure, WhoSaidYes } from "@/components/visuals/meetings";
 
 ## What you know that the invitation doesn't say
 
-In this lesson you'll get ready for a real meeting in about five minutes, and then turn your notes from it into a follow-up message that people can act on. Any chatbot will do. If you made a folder for your own work in U2.1, you can do it all in there.
+In this lesson you'll get ready for a real meeting in a few minutes, and then turn your notes from it into a follow-up message that people can act on. Any chatbot will do.
 
 Here's the meeting we'll use as an example. You're a product manager at a company that makes a booking app for sports centers. Customers can use a new booking page now, but the old one is still running, and at 2:00 today you have half an hour to agree on a date for switching it off. Three people are coming:
 
@@ -25,7 +25,7 @@ With only the invitation, we got a fair guess at what a support lead might ask. 
 
 ## Write down what the invitation leaves out
 
-So most of your five minutes should go into telling the AI what you know. These are the four things to include:
+So most of your time should go into telling the AI what you know. These are the four things to include:
 
 - **What you want to leave with.** "A date for switching off the old page" is something you can tell you've got. "Discuss the old page" isn't.
 - **Who's coming, and what you think each of them wants.** You may be wrong, so say which parts are guesses.
@@ -60,7 +60,7 @@ We tried this with a made-up designer who had asked to lead a project. Their man
 
 <Prompt
   label="Before a one-on-one"
-  text={`Help me get ready for a one-on-one in five minutes. Use what I tell you below, and don't guess at how the other person feels.
+  text={`Help me get ready for a one-on-one. I have about five minutes to prepare. Use what I tell you below, and don't guess at how the other person feels.
 
 Give me:
 1. Anything I promised them last time, and what I can honestly say about it now.
@@ -90,7 +90,7 @@ Now it's 2:30, and your meeting about the old booking page has just ended. Every
 
 Two things went wrong in that draft, and they're the two to look for in any summary of a meeting. Something that people only discussed was written down as decided. And somebody was given a job they hadn't agreed to do.
 
-You can check for both in a minute, because you're looking for one thing: somebody saying yes. Here's how that works for a different meeting, where a team is planning to move to a new office.
+You told the AI in U1.1 to list only the jobs that somebody had agreed to. You can check for that yourself in a minute, because you're looking for one thing: somebody saying yes. Here's how that works for a different meeting, where a team is planning to move to a new office.
 
 <WhoSaidYes />
 
@@ -100,7 +100,7 @@ You can check for both in a minute, because you're looking for one thing: somebo
 
 ## How often does an AI get this wrong?
 
-We wanted to know, so in December 2026 we wrote a longer version of that meeting, once as a word-for-word transcript and once as the rough notes you'd type while listening. Then we asked for a summary with decisions, action items and open questions. We did that 20 times, half of them on the <Term id="model-tier">workhorse tier</Term> and half on the fast tier. After that, we did it 20 more times with a request that has three rules in it:
+We wanted to know, so in December 2026 we wrote a longer version of the meeting about the old booking page, once as a word-for-word transcript and once as the rough notes you'd type while listening. Then we asked for a summary with decisions, action items and open questions. We did that 20 times, half of them on the <Term id="model-tier">workhorse tier</Term> and half on the fast tier. After that, we did it 20 more times with a request that has three rules in it:
 
 - It's only decided if everybody agreed, and nobody changed it or added a condition later.
 - A name only goes on a job if that person said they'd do it. Otherwise, write "nobody yet".
@@ -109,7 +109,7 @@ We wanted to know, so in December 2026 we wrote a longer version of that meeting
 | What we found in the list | Plain request | With the three rules |
 |---|---|---|
 | March 1 was under "decisions" | 15 of 20 | 0 of 20 |
-| Oskar had the job of writing to customers | 14 of 20 | 1 of 20 |
+| Oskar, who never said yes, had the job of writing to customers | 14 of 20 | 1 of 20 |
 
 Most of the wrong lines had a small warning beside them, like "to confirm" or "if customers hear from us first". That's better than nothing, but people skim a follow-up, and they remember the date.
 
@@ -186,7 +186,7 @@ Open your calendar and find the next meeting where you want something to happen.
 
 <Prompt
   label="Before the meeting"
-  text={`Help me get ready for a meeting in five minutes. Use what I tell you below. If you guess at what somebody thinks, say that it's a guess.
+  text={`Help me get ready for a meeting. I have about five minutes to prepare. Use what I tell you below. If you guess at what somebody thinks, say that it's a guess.
 
 Give me:
 1. The three questions I'm most likely to be asked, and who will ask each one. Give me a short answer if I've told you enough. If I haven't, say what I need to find out.
@@ -218,7 +218,7 @@ My notes:`}
 
 Answer its questions at the end, because those are the things your notes didn't say. Then ask for the message, using the request from the last section.
 
-If you have a folder from U2.1, save your notes in it as a file and say which file to read. After you've used these requests a few times, you'll know what you always have to add. That's when it's worth turning them into a skill, which you'll do in U2.7.
+If a meeting is your weekly job from U2.1, save these two requests with its steps. After you've used them a few times, you'll know what you always have to add. That's when it's worth saving them as a note that you paste in, or as a skill, which U2.7 covers.
 
 <Callout title="What to remember" kind="key">
 - Before a meeting, **tell the AI what isn't written down**, such as what happened last time and who promised what.

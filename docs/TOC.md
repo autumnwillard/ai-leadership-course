@@ -20,7 +20,7 @@
 >
 > Also on 2026-12-31, at the owner's request: a new module, U4, on building with AI. The labs that waited for an agent to make a mistake were changed after we ran them on current agents and the mistakes mostly didn't happen. What's left to teach is giving an agent what only you know, handing over whole jobs, and having it prove the result.
 >
-> And again on 2026-12-31, at the owner's request, because three reviewers said the course wasn't the way to get somebody started: a new U0.1 on one of the learner's own jobs, one weekly job carried through the lessons and asked about on home, chat versions of three early labs, two everyday lessons in U2 (meetings; email and updates), and the folder lesson made core and moved to the front of U2. The two lessons on `CLAUDE.md` moved to the end of U3. Notes above use the older numbers.
+> And again on 2026-12-31, at the owner's request, because three reviewers said the course wasn't the way to get somebody started: a new U0.1 on one of the learner's own jobs, one weekly job carried through the lessons and asked about on home, chat versions of four early labs, two everyday lessons in U2 (meetings; email and updates), and the folder lesson made core and moved to the front of U2. The two lessons on `CLAUDE.md` moved to the end of U3. Notes above use the older numbers.
 >
 > **Order:** Use → Judge → Lead, then a role track (Engineering, Product or both, which the learner chooses in U0.2), then capstones. Nothing is locked.
 >
@@ -32,14 +32,14 @@
 >
 > ⭐ marks a **core** lesson in the Use block. The other Use lessons are optional. They come last in their module, and the app labels them "Optional". Every lesson in the other blocks is core, except that the role track a learner didn't choose is optional for them.
 >
-> **Total ≈ 35 h:** Use 15.2 · Judge 4.65 · Lead 2.1 · Engineering 3.9 · Product 6.65 · Capstones 2.5 (with slack for labs running long). **38 agent labs.**
+> **Total ≈ 35 h:** Use 15.4 · Judge 4.65 · Lead 2.1 · Engineering 3.9 · Product 6.65 · Capstones 2.5 (with slack for labs running long). **38 agent labs.**
 
 ---
 
-# Shared: Use (15.2 h)
+# Shared: Use (15.4 h)
 
-### U0. Start here (0.8 h)
-1. ⭐ [C] **Do one of your own jobs.** Fifteen minutes in any chatbot, on a real job: pick one, ask for it, fix what's wrong, and time it. Then choose the weekly job to carry through the course.
+### U0. Start here (1 h)
+1. ⭐ [C] **Do one of your own jobs.** A real job in any chatbot, in about fifteen minutes: pick one, ask for it, fix what's wrong, and time it. Then choose the weekly job to carry through the course.
 2. ⭐ **What AI is, and what this course is for.** The basics with no background assumed: how today's AI works, chat vs. agent, what it's good and bad at, and where the course takes you.
 3. ⭐ **Meet Larkspur, the company in the examples.** Try the made-up company's product, hit its bug and meet the people. Five minutes.
 4. **Does your AI plan still hold?** What changed in the last six months, line by line in a real plan, then a timeline of models, agents, adoption and regulation.

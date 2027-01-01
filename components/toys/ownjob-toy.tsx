@@ -82,7 +82,7 @@ export function SecondMessageToy() {
         <div className="oj-msg is-you">
           <h4>You asked</h4>
           <p>{ASKED}</p>
-          <p className="oj-quote"><span className="sr-only">The email from Ines: </span>“{EMAIL}”</p>
+          <p className="oj-quote"><b>Ines, Tuesday, June 9:</b> “{EMAIL}”</p>
         </div>
 
         <DraftCard title="The AI's first draft" draft={draftFor([])} />

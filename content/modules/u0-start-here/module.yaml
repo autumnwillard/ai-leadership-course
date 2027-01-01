@@ -2,7 +2,7 @@ id: u0-start-here
 code: U0
 title: "Start here"
 block: use
-hours: 0.8
+hours: 1
 summary: "Get one of your own jobs done with AI, then find out how it works and where this course goes. Two optional lessons cover what has changed in the last six months and which modules to start with."
 objectives:
   - id: u0.landscape
@@ -13,7 +13,7 @@ lessons:
   - slug: 04-do-one-of-your-own-jobs
     title: "Do one of your own jobs"
     summary: "Use any chatbot to finish something you have to do this week, fix its first draft with a second message, and choose a weekly job to bring to the rest of the course."
-    minutes: 15
+    minutes: 25
     goals:
       - text: "Get one of your own jobs done with a chatbot, and check the part that's most likely to be wrong."
         practice: "Pick a job you have to do this week"
@@ -21,6 +21,9 @@ lessons:
         practice: "Practice on a made-up email"
       - text: "Choose a job from your own week that's a good one to do with AI."
         practice: "Choose one job to do with AI every week"
+    sources:
+      - fact: chatbots-free-versions
+        for: "ChatGPT and Claude having a free version"
   - slug: 00-what-ai-is
     title: "What AI is, and what this course is for"
     summary: "The big picture in ten minutes: how today's AI works, what makes something an agent, and what you'll be able to do by the end."

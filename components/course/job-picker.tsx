@@ -176,7 +176,7 @@ export function JobPicker({ job, inCard = false }: { job: string | null; inCard?
               <p className="myjob-note myjob-saved">
                 <CircleCheck aria-hidden />
                 <span>
-                  <b>Saved.</b> Later lessons come back to this job, and home asks once a week how it’s going.
+                  <b>Saved.</b> Later lessons come back to this job, and the home page asks once a week how it’s going.
                 </span>
               </p>
               <SaveFailed failed={failed} />

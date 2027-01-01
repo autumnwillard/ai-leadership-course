@@ -201,7 +201,7 @@ There are three more questions to ask when you do this at work.
 **Who will be able to use the connection?** Claude Code calls this the scope, and you choose it when you add the connection:
 
 - If you don't say anything, it's just for you, in the folder you're in. That's what the commands in the lab do.
-- With `--scope project`, it's saved in a file called `.mcp.json` in the folder. Everyone you share the folder with gets the same connection, and Claude Code asks each of them to approve it first. You'll use this one in U2.1.
+- With `--scope project`, it's saved in a file called `.mcp.json` in the folder. Everyone you share the folder with gets the same connection, and Claude Code asks each of them to approve it first.
 - With `--scope user`, it's just for you, in every folder you work in.
 
 **Will the agent ever run without you there?** You can start Claude Code with `claude -p`, which does a job without stopping to talk to you. In that case it uses the connections in `.mcp.json` without asking anyone to approve them, so read that file before you set up a job like that. Lesson U3.2 shows you how to run one safely.

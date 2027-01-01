@@ -3247,3 +3247,13 @@
   confidence: primary
   notes: '"Developers building products or services that interact with Claude''s capabilities, including those using the Agent SDK, should use API key authentication through Claude Console or a supported cloud provider." The page is undated.'
   tags: [u4]
+
+- id: chatbots-free-versions
+  claim: 'ChatGPT and Claude both have a free plan, with limits on how much you can use it.'
+  source: https://claude.com/pricing
+  sourceTitle: 'Claude, "Pricing"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'Claude: "Free for everyone", $0, with limited usage every 5 hours and every week. ChatGPT (https://chatgpt.com/pricing): "The free version of ChatGPT is available to everyone." Neither page is dated, and plans change often.'
+  tags: [u0]
