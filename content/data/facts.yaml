@@ -3022,3 +3022,23 @@
   confidence: primary
   notes: 'Self-reported stories from product managers, with no measured results. Order they describe: "problem framing → early prototyping → a sharper, more informed PRD → final designs." Prototypes "show what an idea might look like or how it might work, not why a direction was chosen". PRD-first cases include strategic problems with little interface, high-risk areas, complex dependencies and mobile-first products. The alt text of Figure 4 lists prototype seduction, skipping the "why" and anchoring bias as pitfalls. Read through a page-reading tool, because the site refuses plain downloads.'
   tags: [p3]
+
+- id: wharton-delegate-three-variables
+  claim: 'A November 2026 article from Wharton Executive Education, with Ethan Mollick, says that handing a task to AI is worth it or not depending on how long it would take you, how likely the AI is to succeed and how long it takes to check what comes back. It calls a one-hour task that takes half an hour to verify a trap, and says that a ten-hour task with an hour of verification pays off even after three tries.'
+  source: https://executiveeducation.wharton.upenn.edu/thought-leadership/wharton-at-work/2026/11/three-ways-to-work-with-ai/
+  sourceTitle: 'Wharton@Work, "Three Ways to Work with AI, and How to Choose"'
+  date: "2026-11-01"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"how long the task would take you, how likely the AI is to succeed, and how long it takes to check what comes back. A one-hour task that takes half an hour to verify is a trap; a ten-hour task with an hour of verification pays off even after three tries." Advice, with no measured results. Ethan Mollick is credited as the contributor. The page gives a month and no day.'
+  tags: [u4]
+
+- id: parallel-prototyping-study
+  claim: 'In a Stanford experiment published in 2010, 33 novice designers each made five draft web ads and a final one. Those who got feedback on three drafts together and then on two more made final ads with more clicks and higher expert ratings than those who got feedback after every draft.'
+  source: https://hci.stanford.edu/publications/2010/parallel-prototyping/ParallelPrototyping2010-submitted.pdf
+  sourceTitle: 'Dow et al., "Parallel Prototyping Leads to Better Design Results, More Divergence, and Increased Self-Efficacy" (ACM TOCHI, 2010)'
+  date: "2010-12-01"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'Author''s manuscript. "As measured by click-through data and expert ratings, ads created in the Parallel condition significantly outperformed those from the Serial condition." About 445 against 398 clicks per million impressions (p<0.05). No participant was a professional designer. The authors warn that iteration "can also give rise to fixation". People made the ads, not AI.'
+  tags: [u4]

@@ -15,6 +15,8 @@ const PAGES = [
   "/m/u1-agent-craft",
   "/m/u1-agent-craft/01-the-agent-loop-felt",
   "/m/u1-agent-craft/quiz",
+  "/m/u4-build-with-ai/03-hand-over-the-whole-job",
+  "/m/u4-build-with-ai/04-make-it-good",
   "/m/u2-your-work-with-agents/quiz",
   "/m/u3-scaling-yourself/quiz",
   "/m/p1-how-ai-is-changing-product/quiz",
