@@ -1,7 +1,249 @@
+import { InboxToy } from "@/components/toys/inbox-toy";
+import { MarkedPage } from "@/components/visuals/marked";
+import { REPLY } from "@/components/visuals/marked-model";
+
 <Step>
 
-## Placeholder
+## Write a message that's hard to write
 
-This lesson is being written.
+In this lesson you'll get help with three kinds of writing that take up a manager's week: a message you've been putting off, a long thread that's waiting for your answer, and a weekly update. All of it works in any chatbot, and in the folder from U2.1.
+
+Start with the message you've been putting off. Say you're a product manager at a company that makes software for libraries. Ingrid is a customer who runs 14 of them. You promised her an export, a spreadsheet of every loan, which she wants to show her board. It's going to be late, and you have to tell her.
+
+You could ask an AI to "write an email to Ingrid telling her that the export is late". You'd get a polite email in seconds. Here's what Ingrid might think of it, and what you can do about that.
+
+<InboxToy />
+
+</Step>
+
+<Step>
+
+## Ask for it the way you'd brief a colleague
+
+The AI can already write a polite sentence. What it's missing is what you know about Ingrid, so most of a good request is facts:
+
+<Prompt
+  label="For any message that's hard to write"
+  text={`Write an email to [name, and who they are to you].
+
+After reading it, they should know [what], and be able to [what they'll do next].
+
+What's true:
+- [the facts, with dates]
+
+What happened before:
+- [anything they'll still be thinking about]
+
+For you only, so leave it out:
+- [what you wouldn't want them to read]
+
+Here are three messages I've written. Write it the way I would.
+[paste them]
+
+Don't add a promise, a date or a reason that isn't here. Under 130 words. Write two versions that take different approaches, and say in one line how they differ.`}
+/>
+
+We tried this on Ingrid's email in December 2026, with a workhorse-tier model and a fast one. Some parts of the request mattered more than we expected:
+
+- **The facts and the history.** When all we gave it was the two dates, none of the eight drafts made up a reason. But they all offered Ingrid more help that we hadn't mentioned, and one said "I wanted to tell you as soon as possible", which the AI had no way of knowing. With the facts and the history, those offers mostly went away, and every draft owned up to what happened last time.
+- **"For you only."** When we listed Omar, the engineer, among the facts, 21 of 22 answers named him to the customer. When we put his name under "for you only", none of the eight did.
+- **Two versions.** One usually opened with the delay, and the other with what Ingrid could show her board. Take the opening from one and the apology from the other if you like.
+
+### Make it sound like you
+
+Your own messages make the biggest difference when you haven't said much else. Here we asked for a message to Jonas, who runs sales, saying no to a dark color theme. Both are from the workhorse model:
+
+<Compare title="The same no, without and with three of your messages">
+<Side label="Without them" tone="worse">
+
+We won't be adding the dark theme you asked about this morning. The team is full until April with work that customers already pay for, and no one else has asked for a dark theme, so I can't justify moving that work back for it.
+
+Please don't promise it to the library, either as part of the deal or as something coming later. […] If it would help, I'm happy to join a call with them […]
+
+</Side>
+<Side label="With them" tone="better">
+
+Hi Jonas, no to the dark theme, sorry. The team is full until April with things customers already pay for, and nobody else has asked for one. I know it's a big library and you'd like to sign them, but please don't tell them it's coming.
+
+</Side>
+</Compare>
+
+We never offered to join a call, and with our messages to copy from, the workhorse model stopped offering things in all four tries. The fast model got shorter too, but it still offered to look for "something smaller" or similar every time. So read for that even when a draft sounds like you. We didn't ask for the warning about promising the theme either, so keep a line like that only if you agree with it.
+
+Short, ordinary messages that you wrote yourself work well as samples. Check that it has only copied how you sound. One of ours said no to something "this year", and two of the fast model's drafts then said no to the dark theme "this year", which isn't what we'd told it. If you made a folder in U2.1, save them there in a file, so you don't have to paste them each time.
+
+</Step>
+
+<Step>
+
+## Write the request for a broken promise
+
+Now do one yourself. You manage a community hall, and Rosa runs the chess club that rents your small room. The club has had Tuesday evenings for six years, and in September you told Rosa that Tuesdays were safe for the whole year.
+
+They aren't. From Tuesday, March 2, a class for people recovering from falls needs that evening, because the small room is the only one with a ramp. The club can have the same room on Wednesdays from March 3, and you won't charge them for March. Your treasurer has also been saying that the club pays too little, but that has nothing to do with it.
+
+<WriteThenCompare
+  id="u2-11.write-request"
+  prompt="You manage a community hall, and you have to move Rosa's chess club from Tuesdays to Wednesdays after promising that Tuesdays were safe. Write the request you'd give an AI for the email to Rosa."
+  rows={9}
+  checklist={[
+    "Says what Rosa should know or do once she has read the email.",
+    "Gives the reason, both dates and the offer of a free month.",
+    "Tells the AI that you're breaking a promise from September.",
+    "Keeps the treasurer's remark out of the email, or doesn't mention it at all.",
+    "Asks it not to add promises, dates or reasons of its own.",
+  ]}
+>
+
+> Write an email to Rosa, who runs the chess club that rents our small room.
+>
+> After reading it, she should know that Tuesday evenings end after February 23, and be able to tell me whether Wednesdays work for the club.
+>
+> **What's true:** from March 2, a class for people recovering from falls needs the room on Tuesdays. It's the only room we have with a ramp. The club can have the same room on Wednesdays at the same time, from March 3, and we won't charge for March.
+>
+> **What happened before:** the club has had Tuesdays for six years. In September I told Rosa that Tuesdays were safe for the whole year, so I'm breaking a promise.
+>
+> **For you only, so leave it out:** our treasurer thinks the club pays too little. That isn't why we're doing this.
+>
+> Don't add a promise, a date or a reason that isn't here. Under 130 words. Write two versions that take different approaches, and say in one line how they differ.
+
+You can leave the treasurer out of the request completely. It's worth including when you're worried that the email might hint at it.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+## Answer a long thread without agreeing to things
+
+Ingrid's email started from nothing. A thread is different, because the AI can read what everybody has said. You're back at the library company, and you've been away since Monday. Your team is about to start texting people when a book they've reserved is ready, and this is waiting for you on Wednesday:
+
+> **Omar, engineering:** The phone company may not approve our number until the 20th. I'd plan on the 21st, not the 15th.
+>
+> **Ruth, support:** Will libraries be able to turn the texts off?
+>
+> **Omar:** Yes, there's a switch in settings. They're on by default.
+>
+> **Ruth:** People who share a phone will see each other's books. Can they be off by default? Three libraries are waiting to hear.
+>
+> **Omar:** Easy either way, but it's not my call. I think you said on by default back in November?
+>
+> **Bea, marketing:** So is it the 15th or the 21st? I have to book the newsletter by 5 today, or we wait until February.
+
+You remember talking about the default in November, but you never agreed to anything. You paste the thread into a chatbot, say that you've been away, and ask for a summary and a reply. The reply looks ready to send. Decide which lines you'd stop, then open each one to check.
+
+<MarkedPage {...REPLY} />
+
+When we asked for a summary and a reply in one go, all eight summaries found both open questions and Bea's deadline. But every reply was written as if you'd chosen the 21st and "off by default". The AI did say above the reply that these were its suggestions, and that's easy to skip when you're in a hurry.
+
+So ask in two goes, and make your decisions in between:
+
+<Prompt
+  label="First, catch up"
+  text={`Catch me up on the thread below in under 120 words. What has been decided, what's still open, and what does each person need from me? Say which message each answer comes from. Don't write a reply yet.
+
+[paste the thread]`}
+/>
+
+<Prompt
+  label="Then, once you've decided"
+  text={`Now write one reply to everyone.
+
+After reading it, [name] should be able to [what they need to do].
+
+What's true, and they don't know yet:
+- [what you've decided]
+- [what you've heard somewhere else]
+
+Don't add a promise, a date or a reason that isn't here or in the thread. Under 130 words.`}
+/>
+
+Asked this way, all eight replies said what we'd decided, and none of them added a promise. If your mail program has an AI built in, it may already see the thread, so you might not need to paste anything. It still doesn't know what somebody told you on the phone this morning.
+
+Before you send a reply, look for three things: **a promise or date you didn't give, a reason that isn't true, and a line you'd never say.** Look closely at small additions to a date. In an earlier try, four of eight replies put a weekday next to "the 21st", and two of those had the wrong day.
+
+</Step>
+
+<Step>
+
+## Turn rough notes into an update people finish
+
+Most updates list what you did. Your reader wants to know what they have to do, and whether anything they're counting on has changed. The AI can't tell which of your notes those are unless you say who's reading.
+
+We gave it 12 rough notes from a week at the library company. They covered everything from the launch date to the office printer, and the eighth said that Tess, the boss, had to approve two interviews by Thursday or lose a candidate. When we only said "turn these notes into my weekly update", the fast model kept all 12 every time, and Tess's job was under "Hiring", halfway down. The workhorse model moved it to the top without being asked.
+
+When we said who Tess was and what she needed, all 16 updates from both models opened with the interviews and left out the printer. This is the request we ended up with:
+
+<Prompt
+  label="For a weekly update"
+  text={`Turn these notes into my weekly update for [name], [who they are]. They read it [where and when].
+
+After reading it, they should know what they have to do, and whether anything they're counting on has moved. Put what they have to do first.
+
+Use only what's in the notes. Leave out what they don't need. At most 100 words. Under the update, list what you left out, and any note you weren't sure how to read.
+
+[paste your notes]`}
+/>
+
+The last line is there because your notes make sense to you and not always to anybody else. Ours said "holds texts", meaning the texts about reserved books. Before we added that line, two of eight updates said that the texts were "on hold". After we added it, none of the eight did, and each one came with a short list of notes the AI had to guess at.
+
+If a draft is still too long, say "Cut this to half its length. Keep every fact and date, and don't add anything." Then check the small words. When we tried that on an email, two of the six short versions had lost "in our tests", so a test result had turned into a promise.
+
+<Check
+  id="u2-11.check-update"
+  objective="u2.messages"
+  question="You run the volunteers at a food bank. Farid chairs the board and reads your weekly note on his phone. Your notes say: 212 boxes went out. Saturday's delivery is now Monday. The price for the new freezer ends Wednesday, and Farid has to sign. The van passed its inspection. Which draft do you send?"
+  options={[
+    "212 boxes went out this week and the van passed its inspection. Saturday's delivery is now Monday. The freezer needs signing by Wednesday.",
+    "Please sign for the freezer by Wednesday, or we lose the price. Saturday's delivery has moved to Monday.",
+    "Please sign for the freezer by Wednesday, or we lose the price. Saturday's delivery has moved to Monday, and we'll make sure it isn't late again.",
+    "The freezer price ends on Wednesday and Saturday's delivery has moved to Monday. It was a good week, with 212 boxes sent out.",
+  ]}
+  answer={1}
+  why={{
+    0: "Everything in it is true. But Farid's job comes last, and nothing says that it's his job.",
+    2: "You never said that. It's the kind of promise an AI adds to be helpful, and you'd be the one who has to keep it.",
+    3: "It says that the price is ending, but not that Farid has to sign, so he may think you're dealing with it.",
+  }}
+  explain="Farid sees what he has to do, by when and why, and then the one thing that moved. The boxes and the van can wait until he asks."
+/>
+
+<YourJob>
+
+Think about who gets the result of this job. Write down one sentence: "After reading it, they should know this, and be able to do this." Put that sentence in your next request, along with two or three things you've written for the same people before. Then see what you have to change, and whether it's less than last time.
+
+</YourJob>
+
+</Step>
+
+<Step>
+
+## When to write it yourself
+
+A two-line reply doesn't need any of this. By the time you've explained it to an AI, you could have sent it.
+
+Some messages should be in your own words even if they take longer, such as a thank-you, a note to somebody who has lost a parent, or feedback that will be hard to hear. The other person may care that you wrote it yourself. You can still ask for a second opinion:
+
+<Prompt
+  label="When the words should be yours"
+  text={`I wrote this message to [name, and who they are to you]. Don't rewrite it. Tell me only what they might misread, or take harder than I mean it, and quote the words.
+
+What I mean: [what you want them to understand]
+
+[paste your message]`}
+/>
+
+We tried it on a message telling an engineer to speak up sooner when a date slips. All six answers picked out "that can't happen again" and "I need to be able to trust", and noticed that the message never said his job was safe. They listed smaller worries too, so fix the one or two that you agree with.
+
+**Do a real one this week.** Pick the message you've been putting off, the longest thread in your inbox, or your next update. Leave out anything your company wouldn't want outside it. Time yourself, including the checking, and compare that with how long it usually takes. If it took longer, that's worth knowing too.
+
+<Callout title="What to remember" kind="key">
+- **Say what the reader should know or do** after reading it.
+- **Give it the facts and the history.** Put what it mustn't repeat under "for you only".
+- **Add two or three messages you've written,** and ask for two versions.
+- With a thread, **catch up first, decide, and then ask for the reply.**
+- Before you send it, look for **a promise, a date or a reason that isn't yours.**
+</Callout>
 
 </Step>

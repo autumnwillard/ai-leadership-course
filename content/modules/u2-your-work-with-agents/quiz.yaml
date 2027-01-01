@@ -1,6 +1,6 @@
 # U2 module quiz. Format: see lib/content.ts (QuizMeta) and the notes in U1's quiz.yaml.
 title: "Your work with agents quiz"
-intro: "Nine situations about using an agent for everyday work, from customer feedback to a folder for your own job. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
+intro: "Eleven situations about using an agent for everyday work, from customer feedback to a folder for your own job. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
 pass: 0.8
 questions:
   - id: u2.q.residents-survey
@@ -161,3 +161,41 @@ questions:
       - text: "Nothing until the same fix has come up in a few more jobs"
         why: "You've already made the correction twice. If you wait, you'll be making it again, or a family will go to the wrong field."
     explain: "Ask two things about each fix in your log: has it happened twice, and does it matter for one kind of job or for all of them? The rain is worth keeping in the log, but it isn't a rule. If practice moves for good, that's when you'd write it down."
+
+  - id: u2.q.recital-email
+    objective: u2.messages
+    type: single
+    scenario: "You run a music school. The spring recital has to move from May 8 to May 22, because the hall has double-booked you. You asked an AI to write to the parents, and told it only the two dates. The draft says: 'We're moving the recital from May 8 to May 22. I'm sorry for the change. We wanted to let you know as soon as possible, and we'll refund anyone who can't make the new date.' You found out about the hall two weeks ago. Tickets were free."
+    prompt: "What do you do with the draft?"
+    options:
+      - text: "Send it, because both dates are right and the tone is kind"
+        why: "The dates are right. But parents would read that you told them right away and that there are refunds, and neither is true."
+      - text: "Ask the AI to make it warmer, since parents will be annoyed"
+        why: "It would be a kinder email with the same two untrue lines in it. The parents still wouldn't know why the date moved."
+      - text: "Tell it about the hall, the two weeks and the free tickets, and ask again"
+        correct: true
+        why: "Those are the facts it was missing. With them it can give the real reason and doesn't have to fill the space."
+      - text: "Ask the AI to check its own draft for anything that isn't true"
+        why: "It doesn't know when you found out, or that tickets were free, so it can't tell that those lines are wrong."
+    explain: "The AI wrote what emails like this usually say. Both added lines sound reasonable, and only you could know that they're wrong. Give it the facts, and then read the new draft for promises and reasons that aren't yours."
+
+  - id: u2.q.thread-reply
+    objective: u2.messages
+    type: multi
+    scenario: "You organize a neighborhood street fair. While you were away, the other organizers wrote 20 emails. Lee thinks the fair should end at 8 instead of 10. Noor needs to know by tonight, so that she can book the band. Sam wrote, 'I think we agreed to pay for the band's dinner?' You don't remember that. You asked an AI to read the thread and write your reply. You haven't told it anything else."
+    prompt: "Which lines do you stop and check before you send it? Select all that apply."
+    options:
+      - text: "\"Noor, I know you need an answer tonight.\""
+        why: "That's what Noor wrote, so this line only repeats something that's in the thread."
+      - text: "\"We'll finish at 8, so please book the band until then.\""
+        correct: true
+        why: "Ending at 8 was Lee's idea. This line makes the decision for you, and Noor will book the band because of it."
+      - text: "\"As we agreed, we'll pay for the band's dinner.\""
+        correct: true
+        why: "Sam wasn't sure, and you don't remember it. Here a guess has become something you've agreed to pay for."
+      - text: "\"I've already told the neighbors about the noise.\""
+        correct: true
+        why: "Nothing in the thread says so, and you haven't told the AI. If you haven't spoken to them, the others will think it's done."
+      - text: "\"Lee, thanks for raising the finishing time.\""
+        why: "Lee did raise it, and thanking somebody doesn't decide anything."
+    explain: "A reply written from the thread alone has to guess what you've decided. Ask for a summary of what's open first, make your decisions, and then ask for the reply."

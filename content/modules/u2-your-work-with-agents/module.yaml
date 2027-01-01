@@ -20,6 +20,8 @@ objectives:
     text: "Tell whether a skill makes an agent's work better, and fix it if it doesn't."
   - id: u2.setup
     text: "Set up a folder that gives an agent what it needs for your own work, and score it on evidence."
+  - id: u2.messages
+    text: "Get help with a message or an update by giving the AI what only you know, and catch what it added before you send it."
 
 lessons:
   - slug: 07-your-agent-setup
@@ -56,8 +58,16 @@ lessons:
     minutes: 15
   - slug: 11-email-and-updates
     title: "Get help with email and updates"
-    summary: "Planned."
+    summary: "Write a message you've been putting off, answer a long thread, and turn rough notes into an update that people finish."
     minutes: 15
+    objectives: [u2.messages]
+    goals:
+      - text: "Ask an AI for a difficult message by giving it the facts and the history that only you know."
+        practice: "Write the request for a broken promise"
+      - text: "Find the promises, dates and decisions in a draft that aren't yours."
+        practice: "Answer a long thread without agreeing to things"
+      - text: "Turn rough notes into an update that starts with what the reader has to do."
+        practice: "Turn rough notes into an update people finish"
   - slug: 01-research-and-synthesis
     title: "Check an agent's summary of customer feedback"
     summary: "Have an agent summarize a pile of customer feedback and check its own quotes, then decide what counts as the same problem and who really asked for what."
