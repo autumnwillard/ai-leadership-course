@@ -11,6 +11,7 @@ import "./brief.css";
 const UNIT = [{ value: "messages", label: "messages" }, { value: "alarms", label: "alarms" }, { value: "apartments", label: "apartments" }] as const;
 const SCOPE = [{ value: "any", label: "anything about an alarm" }, { value: "smoke", label: "anything about a smoke alarm" }, { value: "broken", label: "only smoke alarms that need replacing" }] as const;
 const UNCLEAR = [{ value: "silent", label: "(don't mention this)" }, { value: "ask", label: "don't count it, and tell me" }, { value: "judge", label: "use your best judgment" }] as const;
+const KNOWN = [{ value: "silent", label: "(nothing)" }, { value: "vague", label: "some have been replaced already" }, { value: "told", label: "I replaced the ones in apartments 1 and 4" }] as const;
 const PROOF = [{ value: "number", label: "the number" }, { value: "double", label: "the number, double-checked" }, { value: "show", label: "the number, plus what you counted and left out" }] as const;
 
 export function BriefToy() {
@@ -59,7 +60,7 @@ export function BriefToy() {
       title="Order the right number of smoke alarms"
       goal={
         <>
-          Change the request until you trust the agent&apos;s number, then place the order. <b>Can you order exactly enough, and look up a few messages first so you know it&apos;s right?</b>
+          This morning you put up new alarms in apartments 1 and 4, and nobody has written that down. Change the request until you trust the agent&apos;s number, then place the order. <b>Can you order exactly enough, and look up a few messages first so you know it&apos;s right?</b>
         </>
       }
       note="The building and the messages are invented."
@@ -70,6 +71,7 @@ export function BriefToy() {
         <Segments label="Count the…" options={UNIT} value={req.unit} onChange={(unit) => set({ unit })} />
         <Segments label="Include…" options={SCOPE} value={req.scope} onChange={(scope) => set({ scope })} />
         <Segments label="If you can't tell whether an alarm is broken…" options={UNCLEAR} value={req.unclear} onChange={(unclear) => set({ unclear })} />
+        <Segments label="Something you should know…" options={KNOWN} value={req.known} onChange={(known) => set({ known })} />
         <Segments label="Give me…" options={PROOF} value={req.proof} onChange={(proof) => set({ proof })} />
       </div>
 
