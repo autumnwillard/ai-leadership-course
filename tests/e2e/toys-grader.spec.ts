@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 // "Check the grader" (P5.4): lose, retry and win with the keyboard, on a phone and a desktop, then run axe.
 const SHOTS = process.env.SHOT_DIR;
@@ -12,6 +12,12 @@ async function clean(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 }
 
+// The toy moves focus one frame after a change. Wait for that, or it can take the next key press.
+async function key(on: Locator, k: "Enter" | "Space") {
+  await on.press(k);
+  await on.page().evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
+}
+
 for (const width of [1280, 390]) {
   test(`grader: a rule has to work on new answers too (${width}px)`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -20,9 +26,9 @@ for (const width of [1280, 390]) {
     const t = page.getByRole("region", { name: "Check the grader", exact: true });
     const status = t.getByRole("status");
     const shot = async (n: string) => { if (SHOTS) { await page.addStyleTag({ content: ".lsn-bar,.topbar,nextjs-portal{display:none!important}" }); await page.waitForTimeout(1200); await t.screenshot({ path: `${SHOTS}/grader-${width}-${n}.png` }); } };
-    const press = (name: string) => t.getByRole("button", { name }).press("Enter");
-    const mark = (id: number, m: "Pass" | "Fail") => t.getByRole("group", { name: `Your mark for answer ${id}`, exact: true }).getByRole("button", { name: m }).press("Enter");
-    const pick = (name: string) => t.getByRole("radio", { name, exact: true }).press("Space");
+    const press = (name: string) => key(t.getByRole("button", { name }), "Enter");
+    const mark = (id: number, m: "Pass" | "Fail") => key(t.getByRole("group", { name: `Your mark for answer ${id}`, exact: true }).getByRole("button", { name: m }), "Enter");
+    const pick = (name: string) => key(t.getByRole("radio", { name, exact: true }), "Space");
 
     // Passing everything doesn't get you to the grader's marks.
     for (let id = 1; id <= 8; id++) await mark(id, "Pass");
