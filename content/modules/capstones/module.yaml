@@ -36,6 +36,8 @@ lessons:
       title: "Get a guidebook ready for the printer"
       minutes: 35
       where: terminal
+      agent: claude
+      elsewhere: "Another agent that can start subagents, such as Codex, can follow the same brief. But this lab depends on the agents not being able to open the designer's folder, and it's Claude Code's settings that block it. Another agent would only be asked to stay out."
       whereWhy: "Claude Code starts the agents in a practice folder, and you run a few small scripts there to check their work."
       folder: cap-1-valley-guide
   - slug: 02-the-pr-flood
