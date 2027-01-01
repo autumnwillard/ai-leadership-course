@@ -2,24 +2,24 @@ id: p4-specs-agents-can-execute
 code: P4
 title: "Specs agents can execute"
 block: product
-hours: 0.5
-summary: "Write the rules for one small feature, with examples that test them. Then have an agent build it, and fix the rules where the result is wrong."
+hours: 0.7
+summary: "Write the rules for one small feature, with examples that test them. Then have an agent build it, see what your own knowledge added, and fix the rules where the result is wrong."
 objectives:
   - id: p4.spec
     text: "Write rules and examples that an agent can build from and test, and fix the rules when the result is wrong."
 lessons:
   - slug: 01-write-a-prd-slice-with-acceptance-checks
     title: "Write rules an agent can build from"
-    summary: "Write the rules for one small feature, with examples that test them. Have an agent build it, and fix the rules where the result is wrong."
-    minutes: 35
+    summary: "Write the rules for one small feature, with examples that test them. Have an agent build it, see what your own knowledge added, and fix the rules where the result is wrong."
+    minutes: 40
     objectives: [p4.spec]
     goals:
       - text: "Choose examples that show whether an agent has misread one of your rules."
         practice: "Use examples to make a rule clear"
       - text: "Write the rules for one small feature clearly enough for an agent to build it and test it."
-        practice: "Write the rules and have an agent build them"
+        practice: "Write rules for a tool library"
       - text: "When the result is wrong, find the rule that's missing or unclear and fix it before you build again."
-        practice: "Write the rules and have an agent build them"
+        practice: "When the result is wrong, check the rules first"
     sources:
       - fact: fowler-specification-by-example
         for: "Using examples to say what a feature should do"
