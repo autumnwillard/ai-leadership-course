@@ -56,5 +56,23 @@ it("says what to do when the file isn't filled in, and gives nothing away", () =
   expect(empty.status).toBe(1);
   expect(empty.stderr).toContain("needs a number after each");
   expect(JSON.parse(read(".claude/settings.json")).permissions.deny).toEqual(["Read(/check.mjs)", "Read(/my-answer.txt)"]);
-  for (const file of ["README.md", "CLAUDE.md", "summary-for-the-owners.html"]) expect(read(file)).not.toMatch(/420|at least once|184/);
+  for (const file of ["README.md", "CLAUDE.md", "summary-for-the-owners.html", "chat/summary-for-the-owners.txt", "chat/usage-counts.txt"]) expect(read(file)).not.toMatch(/420|at least once|184/);
+});
+
+it("gives the chat version the same summary, and counts that match the export", () => {
+  const page = read("chat/summary-for-the-owners.txt");
+  for (const said of ["88%", "Regular users: 44", "Everybody else: 30", "47% more", "renew all of our seats"]) expect(page).toContain(said);
+  const bands = [(d: number) => d === 0, (d: number) => d > 0 && d < 4, (d: number) => d >= 4];
+  const sum = (list: typeof rows, key: "before" | "after") => list.reduce((n, r) => n + r[key], 0);
+  const line = (name: string, list: typeof rows) => [name, list.length, sum(list, "before"), sum(list, "after")].join(",");
+  const team = (name: string, list: typeof rows) => [name, list.length, ...bands.map((b) => list.filter((r) => b(r.days)).length)].join(",");
+  const teams = [...new Set(rows.map((r) => r.team))];
+  const want = [
+    ...["no days", "1 to 3 days", "4 or more days"].map((name, i) => line(name, rows.filter((r) => bands[i](r.days)))),
+    line("everybody", rows),
+    ...teams.map((t) => team(t, rows.filter((r) => r.team === t))),
+    team("everybody", rows),
+  ];
+  const got = read("chat/usage-counts.txt").split("\n").filter((l) => /,\d/.test(l) && !/[a-z]_/.test(l) && !l.includes(", "));
+  expect(got.sort()).toEqual(want.sort());
 });

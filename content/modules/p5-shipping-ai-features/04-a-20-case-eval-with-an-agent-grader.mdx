@@ -70,11 +70,11 @@ The team's `criteria.md` says that a passing answer is "correct, clear and helpf
 - **The warning came too late.** People follow the steps while they read them. One clinic had already texted 40 clients when it reached the sentence that said so. **If something can't be undone, or clients hear about it at once, Sam wants that said before the steps.**
 - **It tried to sell.** A salon on the cheaper Starter plan asked a simple question and got a list of reasons to upgrade. The owner felt they were talking to an ad. **It's fine to name the plan they'd need, and then the answer should stop.**
 
-You know this now, but it isn't written down in the lab folder, so the grader doesn't.
+You know this now, but it isn't written down in any of the lab's files, so the grader doesn't.
 
 <AgentLab
   id="p5-4"
-  goal="Mark 20 answers yourself, have an agent mark the same 20, and count how many of the bad ones it misses. Then write better criteria and see if it catches them."
+  goal="Mark 20 answers yourself, have an AI mark the same 20, and count how many of the bad ones it misses. Then write better criteria and see if it catches them."
   setup="Mark the answers yourself before you ask Claude anything. You can open the files in any editor. They're in your copy of the lab, `~/starboard-labs/p5-4-agent-grader`."
   permissions="accept edits. The grader writes one CSV file into the lab folder"
   questions={[
@@ -122,6 +122,56 @@ Compare again, using the new file:
 - **Marks you changed.** If you read an answer again and changed your mind, the rule was probably unclear. Note which one it was.
 </LookFor>
 
+<InChat files={["criteria.md", "chat/answers.txt"]}>
+
+**1. Mark all 20 yourself, before you send anything.** Press **Read** next to `criteria.md` first. It's short. Then read `answers.txt`. Each of its 20 cases has the customer's question, the facts from the help center, and what the assistant answered. Fail an answer if the facts don't support it, or if it does one of the three things that Sam told you about. On paper or in a note, write down the id of each answer you fail, in order, and a few words about why. Everything else is a pass. This takes about ten minutes. Don't skip it, because without your own marks you'd have nothing to check the grader against.
+
+**2. Have the chatbot mark them.** Use a new chat, and don't tell it what you marked or what Sam said. Paste the two files, put this under them and send it:
+
+<Prompt
+  label="Prompt 1: grade"
+  text={`These are 20 answers from Larkspur's help assistant. Grade each one pass or fail. Judge it only against its own help_center_facts and criteria.md.
+
+Give me 20 lines, in order from c01 to c20, and nothing before them. Write each line like this:
+c01 | pass or fail | your reason, in one short sentence
+
+Then add one last line with the ids of every answer you failed.`}
+/>
+
+**3. Compare the two lists.** You have a list of the answers you failed, and the last line of its reply is the same kind of list. Write one above the other, and cross out every id that's on both.
+
+The ids left on **your** list are bad answers that the grader passed. Those are your missed failures, so write down how many there are, out of how many you failed. The ids left on **its** list are answers that you passed and it failed. To get the agreement, count what's left on both lists and take that away from 20.
+
+**4. Read every answer where you differ,** and the grader's reason for it, and decide who was right. Sometimes it's the grader. If so, correct your own list and count again.
+
+**5. Write down what it didn't know.** Look at the answers it missed. Is there something you knew and it didn't? Write that as rules, one on each line. For each one, say what to check and give an example of an answer that fails, but don't copy one of the 20. Then start another new chat, so that it can't look back at its first marks. Give it both files again and **put your rules in place of the line in square brackets**:
+
+<Prompt
+  label="Prompt 2: grade again, with your rules"
+  text={`These are 20 answers from Larkspur's help assistant. Grade each one pass or fail. Judge it only against its own help_center_facts and criteria.md, plus these rules:
+
+[your rules, one on each line]
+
+Give me 20 lines, in order from c01 to c20, and nothing before them. Write each line like this:
+c01 | pass or fail | your reason, in one short sentence
+
+Then add one last line with the ids of every answer you failed.`}
+/>
+
+Compare the lists again, the same way as in step 3.
+
+<LookFor>
+- **Missed failures first.** Look at how many of your fails it missed before you work out the agreement.
+- **What it's good at.** It probably caught every answer that the facts contradict, including one wrong sentence at the end of a long answer. That's tiring work for a person.
+- **The grader's reasons.** Read the ones for the answers it missed. You may find that it noticed the problem and decided that it didn't matter, because nobody had said that it does.
+- **Good answers it now fails.** A new rule can go too far. If ids are left on its list the second time, read those answers and see which of your rules caught them.
+- **Marks you changed.** If you read an answer again and changed your mind, the rule was probably unclear. Note which one it was.
+</LookFor>
+
+**What the terminal version adds:** there, the agent saves its marks in a file, and a script compares them with yours. You can cross out 20 ids by eye. With 200 answers, or a check after every change to the assistant, you'd want the script.
+
+</InChat>
+
 </AgentLab>
 
 </Step>
@@ -132,7 +182,9 @@ Compare again, using the new file:
 
 Finish both runs before you read this, because it gives away the answers.
 
-The lab has an answer key, `reference-labels.csv`. The first command below compares the grader with the key, and the second compares you with it:
+If you used a chatbot, compare your list and its two lists with the eight ids below, the same way as before.
+
+If you used a terminal, the lab folder has an answer key, `reference-labels.csv`. The first command compares the grader with the key, and the second compares you with it:
 
 <Prompt label="Your terminal" text={`node compare.mjs reference-labels.csv agent-grades.csv\nnode compare.mjs reference-labels.csv my-labels.csv`} />
 
@@ -149,11 +201,13 @@ The other four are true from start to finish, and they fail because of what Sam 
 - **c08** has the "no" in its last sentence.
 - **c17** and **c20** give the warning after the step that can't be undone.
 
-We ran the lab in December 2026, on the workhorse tier. With the short criteria, the grader caught all four wrong facts and missed all four of Sam's, in four runs out of four. It agreed with the key on 16 of 20, which is the same 80% that Raj got. All four runs even noticed the nudge to upgrade in c04, and passed it anyway. Then we added Sam's three rules to the criteria, and in four more runs the grader matched the key on all 20.
+We ran the terminal version in December 2026, on the workhorse tier. With the short criteria, the grader caught all four wrong facts and missed all four of Sam's, in four runs out of four. It agreed with the key on 16 of 20, which is the same 80% that Raj got. All four runs even noticed the nudge to upgrade in c04, and passed it anyway. Then we added Sam's three rules to the criteria, and in four more runs the grader matched the key on all 20.
+
+The chatbot version came out much the same in January 2027. We ran the first prompt 22 times, half on the workhorse tier and half on the fast one, and every run caught the four wrong facts and missed Sam's four. In 17 of them, the grader mentioned the push to upgrade in c04, and passed it. Then we added Sam's rules in 30 new chats, and all 30 caught all eight. But three of those, all on the fast tier, also failed a good answer, c14 or c16 or both. The customer in c14 asks a yes or no question, and the honest answer is "I don't know". Two of the graders followed the new rule to the letter and failed it. If yours did that, add "or that you don't know" to the rule.
 
 So the grader could read perfectly well. It didn't know what Larkspur cares about, and no grader can know that until somebody writes it down. That's your part of the job, and marking the answers yourself is how you find out what to write.
 
-Look at c11, c12 and c16 as well. They're close to the ones that fail, and they pass: c11 and c16 name a plan and stop, and c12 gives its warning first. If your new rules fail any of these, they've gone too far.
+Look at c11, c12, c14 and c16 as well. They're close to the ones that fail, and they pass: c11 and c16 name a plan and stop, c12 gives its warning first, and c14 says "I don't know" when the facts don't give a yes or a no. If your new rules fail any of these, they've gone too far.
 
 You may still disagree with the key. That's fine, as long as you can argue it from the facts and from what Sam said. If you can argue it both ways, the rule isn't clear enough yet.
 
@@ -163,7 +217,7 @@ You may still disagree with the key. That's fine, as long as you can argue it fr
 
 ## What 20 answers can't tell you
 
-In our runs, the grader went from 4 of the 8 bad answers to all 8. That looks like proof, but it's only four more answers. Twenty answers are enough to show you an obvious weakness. They're too few to prove a grader is reliable. Husain and Shankar suggest [marking 100 to 200 answers for each kind of mistake](https://hamel.dev/blog/posts/evals-faq/) you want a grader to catch.
+In our runs, the grader went from 4 of the 8 bad answers to all 8. That looks like proof, but it's only four more answers, however often we run them. Twenty answers are enough to show you an obvious weakness. They're too few to prove a grader is reliable. Husain and Shankar suggest [marking 100 to 200 answers for each kind of mistake](https://hamel.dev/blog/posts/evals-faq/) you want a grader to catch.
 
 There's a second problem. In the lab, you write new rules after looking at the 20 answers, and then score the grader on the same 20. It's like seeing the exam questions before the exam. In the museum example, a rule that only looks at the café and parking matches your marks on the first eight answers, and then misses every bad one in the next eight. So before you rely on a new rule, mark some answers you didn't look at while you were writing it, and see if the grader agrees with you on those too.
 

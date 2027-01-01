@@ -91,8 +91,10 @@ lessons:
       id: p5-4
       title: "Check whether an AI can grade answers for you"
       minutes: 20
-      where: terminal
-      whereWhy: "The agent grades a CSV of answers in the lab folder, and you run a script that compares its grades with yours."
+      where: either
+      whereWhy: "In a terminal, the agent saves its grades in a file, and a script compares them with yours. In a chatbot, you paste the answers in and compare two short lists by eye."
+      chat: true
+      agent: any
       folder: p5-4-agent-grader
       mode: acceptEdits
   - slug: 05-what-each-use-costs
