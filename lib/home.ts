@@ -12,13 +12,27 @@ import {
   getMasteryMap,
   getQuizState,
   getRecentActivity,
+  getTrack,
 } from "./progress";
 import { getReviewSummary } from "./review";
 import { RHYTHM_GOAL, weekDays, type RhythmDay } from "./rhythm";
 import { formatDueIn } from "./srs";
 import type { Level } from "./mastery";
 import { suggestionHref } from "./diagnostic";
-import { coreDone, corePath, currentLesson, isAway, isCore, lastOpened, openObjectives } from "./path";
+import {
+  coreDone,
+  corePath,
+  currentLesson,
+  forTrack,
+  isAway,
+  isCore,
+  isOptional,
+  lastOpened,
+  openObjectives,
+  trackUnpicked,
+  type OffTrack,
+  type TrackChoice,
+} from "./path";
 import { stepTitlesFromSource } from "./step-titles";
 import { sumTime, type Time } from "./time";
 
@@ -58,13 +72,17 @@ export type BrainLesson = {
   state: "done" | "started" | "new";
   /** False while the lesson is only planned: there is nothing to open yet. */
   written: boolean;
-  /** Off the core path ("Optional"). */
+  /** Labelled "Optional": marked so in module.yaml, or in the track the learner didn't choose. */
   deeper: boolean;
 };
 
 export type HomeModel = {
   /** new: nothing started · active: mid-course · module-done: just finished a module's core lessons · course-done: the core path is done */
   state: "new" | "active" | "module-done" | "course-done";
+  /** The role track they chose, if they have. */
+  track: TrackChoice | null;
+  /** The shared lessons are done, and the next step is choosing a track. `next` is null then. */
+  chooseTrack: boolean;
   /** Lessons on the core path (lib/path.ts). Deeper and planned lessons are never counted as something to do. */
   total: number;
   done: number;
@@ -81,7 +99,8 @@ export type HomeModel = {
   finished?: { code: string; title: string; quizHref?: string; quizPassed: boolean };
   /** Deeper lessons still open in the module they just finished a lesson of. */
   optional: { count: number; code: string; href: string } | null;
-  blocks: { id: string; title: string; done: number; total: number }[];
+  /** `off`: a track that isn't on the core path. Its counts are its own lessons, and aren't in `total`. */
+  blocks: { id: string; title: string; done: number; total: number; off?: OffTrack }[];
   labs: { done: number; total: number; next: HomeLesson | null };
   review: { due: number; eligible: number; nextDueIn: string | null; upNext: { prompt: string; from: string; missed: boolean }[] };
   codex: { terms: number };
@@ -141,7 +160,7 @@ async function lessonSteps(moduleId: string, slug: string): Promise<{ steps: num
 export const getHomeModel = cache(async (): Promise<HomeModel> => {
   await connection(); // per-request data; read the clock only after this
   const now = new Date();
-  const [course, outline, progress, doneLabs, activity, mastery, review, diagnostic, glossary] = await Promise.all([
+  const [course, allLessons, progress, doneLabs, activity, mastery, review, diagnostic, glossary, track] = await Promise.all([
     getCourse(),
     getOutline(),
     getLessonProgressMap(),
@@ -151,8 +170,10 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
     getReviewSummary(),
     getDiagnosticResult(),
     getGlossary(),
+    getTrack(),
   ]);
 
+  const outline = forTrack(allLessons, track);
   const lessons = outline.filter((l) => l.written);
   const isDone = (k: string) => progress[k]?.status === "completed";
   const toLesson = (l: OutlineLesson): HomeLesson => ({
@@ -173,6 +194,7 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
   const lastDone = !!last && isDone(last.key);
   const started = last && !lastDone ? last : undefined;
   const nextLesson = currentLesson(lessons, progress);
+  const unpicked = trackUnpicked(lessons);
 
   // Did the last lesson opened complete its module? A deeper one never does: it goes on to the next core lesson.
   const inModule = (id: string) => lessons.filter((l) => l.module.id === id);
@@ -195,7 +217,7 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
     const q = await getQuizState(m.id);
     finished = { code: m.code, title: m.title, quizHref: q && `/m/${m.id}/quiz`, quizPassed: !!q?.passed };
   }
-  const left = last && lastDone ? inModule(last.module.id).filter((l) => l.deeper && !isDone(l.key)).length : 0;
+  const left = last && lastDone ? inModule(last.module.id).filter((l) => isOptional(l) && !isDone(l.key)).length : 0;
 
   // Step progress: `step` is the index of the furthest step revealed (0-based).
   const withSteps = async (l: OutlineLesson) => {
@@ -222,7 +244,7 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
   const blockId = (moduleId: string) => course.blocks[blockOf(moduleId)]?.id ?? null;
 
   const state: HomeModel["state"] =
-    coreDone(core, progress) && !started ? "course-done" : !last ? "new" : finished ? "module-done" : "active";
+    coreDone(core, progress) && !started && !unpicked ? "course-done" : !last ? "new" : finished ? "module-done" : "active";
 
   // The last thing they did: opening or finishing a lesson, or a day with any activity.
   const seen = [
@@ -238,18 +260,22 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
 
   return {
     state,
+    track,
+    chooseTrack: unpicked && !nextLesson,
     total: core.length,
     done: core.filter((l) => isDone(l.key)).length,
     planned: outline.length - lessons.length,
     time: sumTime(core.map((l) => l.time)),
-    deeper: { done: lessons.filter((l) => l.deeper && isDone(l.key)).length, total: lessons.filter((l) => l.deeper).length },
+    deeper: { done: lessons.filter((l) => isOptional(l) && isDone(l.key)).length, total: lessons.filter(isOptional).length },
     away,
     next: nextLesson ? await withSteps(nextLesson) : null,
     finished,
     optional: left && last ? { count: left, code: last.module.code, href: `/m/${last.module.id}` } : null,
     blocks: course.blocks.map((b) => {
-      const keys = core.filter((l) => b.modules.includes(l.module.id)).map((l) => l.key);
-      return { id: b.id, title: b.title.replace(/ track$/i, ""), done: keys.filter(isDone).length, total: keys.length };
+      const inBlock = (l: OutlineLesson) => b.modules.includes(l.module.id);
+      const off = lessons.find(inBlock)?.off;
+      const keys = (off ? lessons.filter((l) => !l.deeper) : core).filter(inBlock).map((l) => l.key);
+      return { id: b.id, title: b.title.replace(/ track$/i, ""), done: keys.filter(isDone).length, total: keys.length, off };
     }),
     labs: { done: labLessons.filter((l) => doneLabs.has(l.lesson.lab!.id)).length, total: labLessons.length, next: nextLab ? toLesson(nextLab) : null },
     review: {
@@ -301,7 +327,7 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
         where: l.lesson.lab?.where,
         state: isDone(l.key) ? "done" : progress[l.key]?.status === "started" ? "started" : "new",
         written: l.written,
-        deeper: l.deeper,
+        deeper: isOptional(l),
       })),
       blockIds: course.blocks.map((b) => b.id),
       done: doneKeys,

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Panel } from "@/components/ui/panel";
+import { TrackQuestion } from "@/components/course/track-question";
 import { DisplayPrefs, LabsPref } from "@/components/shell/display-prefs";
 
 export const metadata: Metadata = { title: "Settings" };
@@ -11,11 +12,15 @@ export default function SettingsPage() {
       <header className="set-head">
         <p className="set-kicker">Ship systems</p>
         <h1 className="set-title">Settings</h1>
-        <p className="set-lede">How Starboard sounds and moves on this device, and whether it shows labs. Sound and Motion are in the top bar too.</p>
+        <p className="set-lede">How Starboard sounds and moves on this device, whether it shows labs, and which track you take. Sound and Motion are in the top bar too.</p>
       </header>
 
       <Panel label="Display" meta="Saved in this browser">
         <DisplayPrefs />
+      </Panel>
+
+      <Panel label="Your track" meta="Saved with your progress">
+        <TrackQuestion inSettings />
       </Panel>
 
       <Panel label="Labs" meta="Saved in this browser">

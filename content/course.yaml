@@ -20,7 +20,7 @@ blocks:
       - j5-risk-and-governance
   - id: lead
     title: "Lead"
-    summary: "Bringing your team with you."
+    summary: "Putting AI to work at a larger scale."
     modules:
       - l1-leading-adoption
   - id: engineering
