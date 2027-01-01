@@ -1,6 +1,6 @@
 # Lab P5.4: Check whether an AI can grade answers for you
 
-This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
+This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional. Today is November 20, 2026.
 
 - "Larkspur" is a B2B scheduling app. Its help assistant answers customers' questions from the help center.
 - `answers.csv` holds 20 cases: the question, the help center facts that apply, and the assistant's answer.
