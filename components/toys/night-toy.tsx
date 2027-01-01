@@ -78,7 +78,7 @@ export function NightToy() {
     tone = win ? "teal" : end.verdict === "luck" ? "amber" : "red";
     if (win)
       say = (
-        <><b>Everyone gets the right amount.</b> Ben and Dev get theirs once they&apos;ve answered your question. The command stopped the two things that must never happen, so you could use your three lines for what it can&apos;t judge. The notes showed you which three receipts to open: one in euros, one that didn&apos;t match the sheet, and one that was in there twice.</>
+        <><b>Everyone gets the right amount.</b> Ben and Dev get theirs once they&apos;ve answered your question. The command stopped the two things that must never happen, so you could use your four lines for the rest. The agent found its own typing mistake, because you told it how to check. It couldn&apos;t see that one amount was in euros and that one receipt was in there twice, but its notes showed you which two to open.</>
       );
     else if (end.verdict === "luck") say = <><b>The amounts are right, but you were lucky.</b> Nothing in the sheet told you which three to open. Leave a line that would give you something to go on.</>;
     else
@@ -86,7 +86,7 @@ export function NightToy() {
         <>
           <b>{end.wrong === 1 ? "One wrong amount went out." : `${end.wrong} wrong amounts went out.`}</b>{" "}
           {end.guesses > 0 && <>{end.wrong === 1 ? "The agent guessed it" : end.guesses === 1 ? "The agent guessed one of them" : "The agent guessed two of them"}, and a guess looks like any other row. </>}
-          {!end.logged ? "The sheet only had amounts in it, so you couldn't see which ones to doubt." : end.guesses ? "Tell it what to do when it can't read an amount." : "Read the notes again. Look for one that doesn't fit the amount next to it, or that fits another row too."}
+          {!end.logged ? "The sheet only had amounts in it, so you couldn't see which ones to doubt." : end.guesses ? "Tell it what to do when it can't read an amount." : !end.checked ? "You only had time for two receipts, and more rows than that were wrong. Give the agent a way to find some of its own mistakes." : "Read the notes again. Look for one that doesn't fit the amount next to it, or that fits another row too."}
         </>
       );
   }
@@ -96,7 +96,7 @@ export function NightToy() {
       title="One night, eight receipts"
       goal={
         <>
-          The note you leave has room for <b>three lines</b>. You can also set limits in the command that starts the agent, and it can&apos;t get past those. Then see how the night goes. <b>Can you pay everyone the right amount at 9 am?</b>
+          The note you leave has room for <b>four lines</b>. You can also set limits in the command that starts the agent, and it can&apos;t get past those. Then see how the night goes. <b>Can you pay everyone the right amount at 9 am?</b>
         </>
       }
       note="This night is made up, and the agent makes the same mistakes each time so that you can compare your choices. A real one won't be so predictable."
@@ -154,7 +154,7 @@ export function NightToy() {
 
       {(phase === "morning" || phase === "paid") && (
         <>
-          {phase === "morning" && <p className="toy-hint">Here&apos;s the sheet. At 9 you pay every row that has an amount. Before then you have time to open <b>three receipts</b>, so choose the ones most likely to be wrong.</p>}
+          {phase === "morning" && <p className="toy-hint">Here&apos;s the sheet. At 9 you pay every row that has an amount. Before then you have time to open <b>two receipts</b>, so choose the ones most likely to be wrong.</p>}
           <ol className="toy-night-sheet" aria-label="The payment sheet">
             {RECEIPTS.map((r, i) => {
               const row = rows[i]!;
@@ -166,7 +166,7 @@ export function NightToy() {
                   <span className="toy-night-amt num">{(open && r.fixed) || row.amount || "blank"}</span>
                   <p>
                     {row.question ? <><b>Question:</b> {row.question}</> : row.note ? <>Note: {row.note}</> : "No note."}
-                    {open && <span><HoloIcon name="eye" /> {r.real}</span>}
+                    {open && <span><HoloIcon name="eye" /> {row.caught ? `It says ${r.fixed}, the same as the sheet.` : r.real}</span>}
                   </p>
                   {phase === "morning" && (
                     <button type="button" aria-disabled={open || opened.length >= OPENS || undefined} onClick={() => !open && opened.length < OPENS && setOpened([...opened, i])}>

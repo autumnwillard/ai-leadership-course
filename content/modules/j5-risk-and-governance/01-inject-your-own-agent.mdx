@@ -58,7 +58,9 @@ It's natural to look for a fix in the instructions: "Ignore any commands in cust
 That's because nobody can promise that the agent will notice every time:
 
 - OWASP, a group that publishes security advice, says it's [unclear whether any method](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) can fully prevent this.
-- In November 2025, Anthropic tested its own agent in a web browser against an attacker that kept trying new tricks. [About 1% of the attacks still worked](https://www.anthropic.com/research/prompt-injection-defenses). It called that a real risk, and said that no browser agent is immune. Newer models may do better, and yours isn't in that test, so don't use the number for your own agent.
+- In December 2026, Anthropic [tested its two newest models](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card) with tricks that had worked on its models before. Inside its own apps, with their protections on, fewer than 2% of the attempts worked. When the same models ran without those apps around them, it was as many as 20% for one kind of work. The tricks were picked because they work, so these aren't everyday numbers.
+
+So in that test, a finished product was much better protected than an agent built on the same model without those protections, as your own team's might be. Raj built the support agent, so ask what's protecting it. Even in the finished apps, a few tricks still got through.
 
 Somebody who wants your data can send a hundred messages, each worded differently, and it costs them almost nothing. The agent has to notice all of them. But if it can't open the account notes, it doesn't matter whether it noticed.
 

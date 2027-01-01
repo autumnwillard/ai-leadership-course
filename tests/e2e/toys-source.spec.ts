@@ -57,6 +57,20 @@ for (const width of [1280, 390]) {
     await main.press("Enter");
     await expect(status).toContainText("That fixed it.");
     await shot("won-2");
+
+    await page.keyboard.press("Enter"); // on to problem 3, where an old rule makes it stop and ask
+    await btn("Answer it in the chat").press("Enter");
+    await btn("Don't ask me so many questions. + Add this").press("Enter");
+    await main.press("Enter");
+    await expect(status).toContainText("One is ready and two aren't");
+    await expect(t.getByText("✕ Not written")).toHaveCount(2);
+    await clean(page);
+    await shot("asking");
+    await btn("Undo my changes").press("Enter");
+    await btn("Never state a day, a time or a rule without asking me first. Cross out").press("Enter");
+    await main.press("Enter");
+    await expect(status).toContainText("That fixed it.");
+    await shot("won-3");
     await expect(btn("Play again")).toBeFocused();
     await clean(page);
   });

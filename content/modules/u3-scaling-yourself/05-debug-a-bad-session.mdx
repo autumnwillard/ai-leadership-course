@@ -36,11 +36,11 @@ Each session starts fresh. When you correct the agent in the chat, that fixes th
 
 What the next session always gets is <Term id="claude-md">`CLAUDE.md`</Term>, a file of notes that the agent [reads at the start of every session](https://code.claude.com/docs/en/memory). Those notes can send it to other files, so a wrong date in a notice can start in a file you weren't even looking at. That's why you trace a mistake back before you change anything. Ask two questions: what had the agent read that led to this, and what did it need that it wasn't given?
 
-Try it on a smaller case than the Exchange 2016 notice. There are two problems to solve. For each one, cross out lines or add one, then ask again and see what a new session writes.
+Try it on a smaller case than the Exchange 2016 notice. There are three problems to solve, and in the last one the agent doesn't get anything wrong. For each one, cross out lines or add one, then ask again and see what a new session writes.
 
 <SourceToy />
 
-The first problem came from a line that was wrong, and the second from something your files never asked for. The notice has both kinds of mistake, and you can look for them in the lab. If you can't run the lab right now, you've already practiced the main part here.
+The first problem came from a line that was wrong, and the second from something your files never asked for. The third came from a rule that was too careful, and we'll come back to that one. The Exchange 2016 notice has the first two kinds, and you can look for them in the lab. If you can't run the lab right now, you've already practiced the main part here.
 
 </Step>
 
@@ -122,6 +122,26 @@ Dates, prices and names change, and it's easy to forget that you wrote them in y
 
 <Step>
 
+## When an agent keeps stopping to ask
+
+In the swim school's third problem, every email the agent had written was right. It still cost you an afternoon, because it stopped to ask about a time that was in its files. You can trace that back in the same way as a mistake.
+
+The cause is often an old rule. Somebody adds "Never state a time without asking me first" after a bad week, and nobody takes it out when the reason is gone. Some of the newest models follow a line like that to the letter. Anthropic says that [cautious instructions can pile up](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2) in an agent's files until it asks for approval it doesn't need, and that being too careful is [the most notable problem](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card) with one of its newest models. We gave the swim school's files to an agent three times in December 2026, on the workhorse tier. All three times, it stopped with a list of questions, and there was no finished email.
+
+It doesn't always ask, either. Sometimes it does less than you wanted, and may not tell you. So these are the signs to look for:
+
+- It asks about something that's already in its files, or that you could easily undo.
+- It stops halfway through, or hands you a draft with gaps.
+- It does a smaller job than the one you gave it.
+
+To find the cause, ask: "Which instruction made you stop? Quote the line and say which file it's in." Then open that file and check, because its explanation can be wrong. Look for words like "never", "always ask" and "be very careful", in `CLAUDE.md`, in your skills, and in the notes it has saved for itself, which you can see with `/memory`.
+
+Then ask what the rule was for. If that reason is gone, delete the line. If part of it still matters, say exactly when it applies: "Write the draft without asking. Ask me before you send anything." A line like "don't ask so many questions" is too vague, because the agent can't tell which ones you meant. Keep the questions about what you can't take back, such as sending, paying or deleting.
+
+</Step>
+
+<Step>
+
 ## Other mistakes, and what usually causes them
 
 You'll run into other kinds of mistakes, and the same approach works for them. These are common:
@@ -129,8 +149,10 @@ You'll run into other kinds of mistakes, and the same approach works for them. T
 | What you see | A likely cause | What to change |
 |---|---|---|
 | It says it's done, but it isn't what you wanted | You didn't say what "done" means | Add "Done when…" to your instructions, with a way to check it |
-| It forgets an instruction late in a long session | Your message is buried under everything it has read since, or was [lost when the session was summarized](https://code.claude.com/docs/en/memory#instructions-seem-lost-after-compact) | Use shorter sessions, and put lasting rules in `CLAUDE.md` |
+| It forgets an instruction late in a long session | Your message is buried under everything it has read since, or was [lost when the session was summarized](https://code.claude.com/docs/en/memory#instructions-seem-lost-after-compact) | Start a new session for each new job, repeat a rule that matters now, and put lasting ones in `CLAUDE.md` |
 | You make the same correction every time | The rule isn't written down anywhere | Put it in `CLAUDE.md` or a <Term id="skill">skill</Term>. If it must never be broken, use a <Term id="hooks">hook</Term>, a script that runs automatically |
+
+A long session isn't a problem by itself, so you don't have to cut one job into pieces. Start a new one when you move on to something else, so that the last job doesn't get mixed up with the next.
 
 If none of those fit, the job may be too hard for the model you're using, so try a stronger one. Do that last, though. A stronger model would have read the same `CLAUDE.md`, with the same wrong date in it.
 
@@ -179,22 +201,22 @@ Sometimes you won't find a cause at all. You may have typed something unclear, o
 />
 
 <Check
-  id="u3-5.check-error"
+  id="u3-5.check-stall"
   objective="u3.debug"
-  question="You asked an agent to write a price comparison from two files. In the transcript you see 'Error: file does not exist', then 'I have what I need', and then a finished comparison. What should you suspect?"
+  question="An agent sorts the photos for your real estate listings. Since last week, it stops at each house and asks whether it may move the blurry ones to the 'unused' folder. You always say yes, and you can move them back at any time. CLAUDE.md says 'Never remove a photo from a listing without approval.' Somebody added it after an agent deleted some. What do you change?"
   options={[
-    "Nothing. It hit an error, recovered and found another way",
-    "It got the missing prices from somewhere else",
-    "The agent is broken and needs to be reinstalled",
-    "The comparison is wrong from top to bottom",
+    "Add 'Please work faster, and ask fewer questions'",
+    "Say that moving is fine, and that deleting needs approval",
+    "Delete the rule, since you always say yes anyway",
+    "Move to a stronger model that knows when to ask",
   ]}
   answer={1}
   why={{
-    0: "It may have. But it doesn't say how, and you can't tell from the finished comparison.",
-    2: "Agents often do this when the instructions don't say what to do about a missing file.",
-    3: "The part from the file it did read may be fine. Check the part that needed the missing one.",
+    0: "The old rule is still there, and it says never. The agent can't tell which questions you'd like it to skip.",
+    2: "That would stop the questions. But the rule was there for a reason, and a deleted photo may be gone for good.",
+    3: "A stronger model would read the same rule, and might follow it even more closely.",
   }}
-  explain="It never opened one of the files, so those prices came from another file, or it made them up. When you read a transcript, look for errors that the agent carried on past. Then add a line to your instructions: if a file is missing, stop and tell me."
+  explain="The rule was written about deleting, but its words also cover moving. You can undo a move, so the agent doesn't need to ask about it. Saying exactly which step needs your approval stops the questions, and still protects the photos."
 />
 
 </Step>
@@ -206,7 +228,8 @@ Sometimes you won't find a cause at all. You may have typed something unclear, o
 - Trace a mistake back to **where it started**. That's often a wrong line, or something your instructions left out.
 - Make **the smallest change** that would have prevented it. Then **make the same request in a new session** to see if it worked.
 - Keep **dates and prices** out of `CLAUDE.md`, and say where to find them.
-- Try **a stronger model** last.
+- If an agent **keeps stopping to ask**, look for an old rule that tells it to. Delete it, or say exactly when it applies.
+- Start **a new session for each new job**. Try **a stronger model** last.
 </Callout>
 
 **Try it this week:** the next time you correct an agent, ask yourself where the mistake came from. If it came from a file, fix that file, and then ask again in a new session.
