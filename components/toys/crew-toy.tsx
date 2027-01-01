@@ -103,7 +103,7 @@ export function CrewToy() {
           Choose who does each job and where the work gets checked, then run it. You can change your mind and run a job again. <b>Get all three done with no more than one of the 12 parts wrong in each, for ${BUDGET} or less.</b> You have a meeting soon, so you can only read one result yourself.
         </>
       }
-      note="The jobs, prices and mistakes are made up, and these agents make the same ones each time. A real lead often passes a request on well, and a real checker sometimes misses something."
+      note="The jobs, prices, speeds and mistakes are made up, and these agents make the same ones each time. A real lead often passes a request on well, and a real checker sometimes misses something."
     >
       <div className="crew-jobs" role="radiogroup" aria-label="Job">
         {JOBS.map((j) => {

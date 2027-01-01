@@ -28,7 +28,7 @@
 .toy-errands .toy-seg-l > span { display: block; font-size: 0.9375rem; }
 /* The buttons use the space under the icon too. */
 .toy-errands .seg { display: flex; width: calc(100% + 2.375rem); max-width: none; margin: auto 0 0 -2.375rem; }
-.toy-errands .seg label { flex: 1; }
+.toy-errands .seg label { display: flex; flex: 1; }
 .toy-errands .seg span { min-height: 2.75rem; justify-content: center; width: 100%; padding-inline: 0.25rem; text-align: center; line-height: 1.2; }
 .toy-errands .toy-seg { display: flex; flex-direction: column; min-width: 0; }
 

@@ -76,7 +76,7 @@ export function ErrandsToy() {
           It&apos;s 11:45. For each job, choose who does it. Your agent does its own jobs <b>here</b>, one at a time, in this order. A <b>new subagent</b> only gets a short message about the job, and a <b>fork</b> starts with your whole conversation. Those all work at once. <b>Can you have all six jobs done properly by noon?</b>
         </>
       }
-      note="The case and the times are made up, and real ones vary. Here, your agent's message to a new subagent always leaves something out. A fuller one would have helped."
+      note="The case and the times are made up, and real ones vary. Here, your agent keeps its message to a new subagent short. A fuller one would have prevented some of the mistakes."
     >
       <div ref={stage} className="toy-errands" data-ran={ran || undefined}>
         <div className="toy-errands-talk">
