@@ -41,5 +41,29 @@ lessons:
   - slug: 05-put-ai-in-what-you-build
     title: "Put AI inside what you build"
     summary: "Mark what good answers look like first, then build a step that uses AI and see how it scores."
+    goals:
+      - text: "Pick the step in a job that needs AI, and leave the rest to an ordinary program."
+        practice: "Find the one step that needs AI"
+      - text: "Mark real examples before you build, and turn what you and a colleague disagree on into rules."
+        practice: "Mark the examples before you build"
+      - text: "Improve an AI step from the answers it got wrong, and decide when it's good enough to use."
+        practice: "Read what it got wrong, and fix the cause"
+    sources:
+      - fact: shopify-build-against-the-marks
+        for: "Two product managers grading the same conversation, and engineers testing against the grades"
+      - fact: claude-p-uses-your-plan
+        for: "What the lab's AI step counts toward"
+      - fact: claude-code-cost-is-an-estimate
+        for: "Why the cost is an estimate from list prices"
+      - fact: claude-products-need-api-key
+        for: "Why a product needs its own API key"
     minutes: 35
     objectives: [u4.aistep]
+    lab:
+      id: u4-5
+      title: "Build a tool that finds your promises"
+      minutes: 20
+      where: terminal
+      whereWhy: "The agent builds a small program in the lab folder, and the program asks Claude about one message at a time."
+      folder: u4-5-promise-finder
+      mode: acceptEdits

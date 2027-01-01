@@ -3022,3 +3022,33 @@
   confidence: primary
   notes: 'Self-reported stories from product managers, with no measured results. Order they describe: "problem framing → early prototyping → a sharper, more informed PRD → final designs." Prototypes "show what an idea might look like or how it might work, not why a direction was chosen". PRD-first cases include strategic problems with little interface, high-risk areas, complex dependencies and mobile-first products. The alt text of Figure 4 lists prototype seduction, skipping the "why" and anchoring bias as pitfalls. Read through a page-reading tool, because the site refuses plain downloads.'
   tags: [p3]
+
+- id: shopify-build-against-the-marks
+  claim: 'Vanessa Lee, VP of Product at Shopify, said in March 2026 that two product managers grade the same conversation with its AI assistant to check that they agree, that an AI judge is made from those grades, and that engineers test what they build against that judge.'
+  source: https://productschool.com/resources/product-podcast/vanessa-lee-shopify-transforming-saas-ai-native
+  sourceTitle: 'Vanessa Lee on The Product Podcast (Product School, transcript)'
+  date: "2026-03-18"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"We have two different PMs rate the same conversation to ensure alignment on subjective goals." "It imparts all of our opinions on what good looks like into this data, right?" "we have an automated way of creating and prompting a judge based on this." "whatever the engineers are building for sidekick, they test it against the judge." Shopify sells Sidekick, and Product School sells courses. See also shopify-grading-defines-quality.'
+  tags: [u4]
+
+- id: claude-p-uses-your-plan
+  claim: 'Running `claude -p` while signed in with a Claude plan counts toward that plan''s usage limits. A change to bill it separately, announced for June 15, 2026, has been paused.'
+  source: https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan
+  sourceTitle: 'Claude Help Center, "Use the Claude Agent SDK with your Claude plan"'
+  date: "2026-10-07"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"Claude Agent SDK, `claude -p`, and third-party app usage still draw from your subscription limits." An update of October 7, 2026 adds monthly API credits to Max, Ultra and Team plans, for use with an API key. This has changed before, so check it again at each refresh.'
+  tags: [u4]
+
+- id: claude-products-need-api-key
+  claim: 'Anthropic says that developers who build a product or service on Claude should use an API key or a supported cloud provider, and can''t run their users'' requests through a Claude plan.'
+  source: https://code.claude.com/docs/en/legal-and-compliance
+  sourceTitle: 'Claude Code docs, "Legal and compliance"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"Developers building products or services that interact with Claude''s capabilities, including those using the Agent SDK, should use API key authentication through Claude Console or a supported cloud provider." The page is undated.'
+  tags: [u4]
