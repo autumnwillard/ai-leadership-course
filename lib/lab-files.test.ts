@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -49,6 +49,13 @@ describe("chat versions in the lessons", async () => {
     return { lab, steps: inChat?.[2], files: list("files"), later: list("later") };
   });
   const chats = labs.filter((l) => l.steps);
+
+  it("a lab that needs Claude Code says what carries over, and one for any agent has notes to copy", () => {
+    for (const { lab } of labs) {
+      if (lab.agent !== "any") expect(lab.elsewhere, lab.id).toBeTruthy();
+      else if (lab.folder) expect(existsSync(`labs/${lab.folder}/CLAUDE.md`), lab.id).toBe(true);
+    }
+  });
 
   it("`chat: true` is set on exactly the labs that have one", () => {
     expect(labs.filter((l) => l.lab.chat).map((l) => l.lab.id)).toEqual(chats.map((l) => l.lab.id));

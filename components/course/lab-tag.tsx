@@ -19,3 +19,8 @@ export function LabTag({ where, compact = false }: { where: LabMeta["where"]; co
     </span>
   );
 }
+
+/** Which agents a lab works in: any of them, or only Claude Code. */
+export function AgentTag({ agent }: { agent: LabMeta["agent"] }) {
+  return <span className="chip min-h-6">{agent === "any" ? "Any agent" : "Needs Claude Code"}</span>;
+}
