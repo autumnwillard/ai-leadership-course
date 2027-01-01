@@ -85,6 +85,8 @@ for (const width of [1280, 390]) {
     await change(/earlier repairs/);
     await expect(miss.t.getByRole("checkbox", { name: /stronger model/ })).toBeDisabled();
     await miss.press("Run the ten again");
+    // Focus moves to the result a frame later. Wait for it, or it can take the next key press.
+    await expect(miss.t.getByRole("heading", { name: "10 of 10 right" })).toBeFocused();
     await miss.press("Try ten new messages");
     await expect(miss.t.getByRole("heading", { name: "Ten new messages: 9 of 10 right" })).toBeFocused();
     await expect(miss.status).toContainText("you can start using it");
