@@ -3,7 +3,7 @@ code: U2
 title: "Your work with agents"
 block: use
 hours: 4.25
-summary: "Use an agent for the work you already do: summarizing feedback, looking into numbers, writing, and opening your team's files. Most labs have a mistake hidden in them for you to catch, and you finish with a folder set up for your own job."
+summary: "Use an agent for the work you already do: summarizing feedback, looking into numbers, writing, and opening your team's files. You learn what to tell an agent, how to check what matters in a few minutes, and you finish with a folder set up for your own job."
 artifact: "a folder for your own work, with your rules, the steps for one job, one connection to your documents, and a log of what you've had to fix"
 objectives:
   - id: u2.research
@@ -91,7 +91,7 @@ lessons:
         for: "The server used in the lab, and its tools"
       - fact: willison-lethal-trifecta
         for: "The three things that let private data get out"
-      - fact: auto-mode-beats-approvals
+      - fact: approvals-against-auto-mode-test
         for: "How often people say yes to requests, and how often they stop a dangerous one"
       - fact: claude-code-cli-first
         for: "Using a command-line tool when there is one"
