@@ -4,7 +4,7 @@ import { and, asc, desc, eq, inArray, isNotNull, sql } from "drizzle-orm";
 import { connection } from "next/server";
 import { db, dbReady, schema } from "./db";
 import { getAllLabs, getCourse, getDiagnostic, getDiagnosticModules, getOutline, getQuiz } from "./content";
-import { quizQuestions } from "./path";
+import { inTrack, isTrackChoice, quizQuestions, type TrackChoice } from "./path";
 import { computeMastery, labEvidence, type Evidence, type MasteryResult } from "./mastery";
 import { suggestModules, type DiagnosticAnswer, type Suggestion } from "./diagnostic";
 
@@ -211,7 +211,7 @@ export type DiagnosticResult = {
  */
 export const getDiagnosticResult = cache(async (): Promise<DiagnosticResult | undefined> => {
   await ready();
-  const [diagnostic, modules] = await Promise.all([getDiagnostic(), getDiagnosticModules()]);
+  const [diagnostic, modules, track] = await Promise.all([getDiagnostic(), getDiagnosticModules(), getTrack()]);
   if (!diagnostic) return undefined;
   const ids = diagnostic.questions.map((q) => q.id);
   const rows = await db
@@ -238,7 +238,7 @@ export const getDiagnosticResult = cache(async (): Promise<DiagnosticResult | un
     at: latest.at,
     correct: Object.values(latest.answers).filter((a) => a.correct).length,
     total: ids.length,
-    suggestions: suggestModules(diagnostic.questions, latest.answers, modules),
+    suggestions: suggestModules(diagnostic.questions, latest.answers, inTrack(modules, track)),
   };
 });
 
@@ -261,3 +261,10 @@ export async function getScenarioProgress(id: string): Promise<ScenarioProgress 
   const v = row?.value as Partial<ScenarioProgress> | undefined;
   return v && typeof v.run === "string" && Array.isArray(v.picks) ? { run: v.run, picks: v.picks.map(String) } : null;
 }
+
+/** The role track the learner chose (`settings` key `track`), or null before they have. Cached per request. */
+export const getTrack = cache(async (): Promise<TrackChoice | null> => {
+  await ready();
+  const [row] = await db.select().from(schema.settings).where(eq(schema.settings.key, "track"));
+  return isTrackChoice(row?.value) ? row.value : null;
+});

@@ -16,7 +16,8 @@ const SETTLE_MS = 800;
 /** Something the learner can do afterwards, and the index of the step where they do it. */
 export type LessonGoal = { text: string; step: number };
 
-export type LessonLink = { href: string; title: string };
+/** `after`: what follows "Next" on the bar's button, where there's room, instead of "lesson". */
+export type LessonLink = { href: string; title: string; after?: string };
 
 type DeeperLinks = { code: string; atLastCore: boolean; lessons: LessonLink[] };
 
@@ -259,7 +260,7 @@ export function LessonShell({
         {next && (
           <Link href={next.href} className={buttonClass(done ? "primary" : "secondary", "md")}>
             <span>
-              Next<span className="lsn-next-w"> lesson</span>
+              Next<span className="lsn-next-w">{next.after ?? " lesson"}</span>
             </span>
             <ArrowRight aria-hidden className="size-4" />
           </Link>

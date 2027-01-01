@@ -7,6 +7,7 @@ import {
   getQuiz,
   isLessonWritten,
   lessonKey,
+  moduleTrack,
   type ModuleMeta,
 } from "@/lib/content";
 import {
@@ -19,6 +20,7 @@ import { isCore } from "@/lib/path";
 import { lessonTime, sumTime } from "@/lib/time";
 import type { MasteryResult } from "@/lib/mastery";
 import { DeeperTag } from "@/components/course/deeper-tag";
+import { OtherTrackTag } from "@/components/course/other-track-tag";
 import { LabTag } from "@/components/course/lab-tag";
 import { LessonTime, TotalTime } from "@/components/course/lesson-time";
 import { LessonStatus, type Status } from "@/components/course/lesson-status";
@@ -196,6 +198,9 @@ async function ModuleHeader({ m }: { m: ModuleMeta }) {
               {written.length ? "more coming later" : "lessons coming later"}
             </li>
           )}
+          <Suspense fallback={null}>
+            <OtherTrackTag track={moduleTrack(course, m.id)} as="li" />
+          </Suspense>
           <Suspense fallback={null}>
             <DiagnosticBadgeItem moduleId={m.id} />
           </Suspense>

@@ -1,7 +1,8 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { getCourse, getOutline } from "@/lib/content";
-import { getDiagnosticResult, getLessonProgressMap } from "@/lib/progress";
+import { getDiagnosticResult, getLessonProgressMap, getTrack } from "@/lib/progress";
 import { CoreLength } from "@/components/course/core-length";
 import { TickRail } from "@/components/ui/panel";
 import { buildMapModel } from "@/components/map/model";
@@ -32,8 +33,14 @@ export default function MapPage() {
 }
 
 async function Missions() {
-  const [course, outline, progress, diagnostic] = await Promise.all([getCourse(), getOutline(), getLessonProgressMap(), getDiagnosticResult()]);
-  const model = buildMapModel(course, outline, progress, diagnostic);
+  const [course, outline, track, progress, diagnostic] = await Promise.all([
+    getCourse(),
+    getOutline(),
+    getTrack(),
+    getLessonProgressMap(),
+    getDiagnosticResult(),
+  ]);
+  const model = buildMapModel(course, outline, track, progress, diagnostic);
   return (
     <>
       <p className="m-count">
@@ -45,6 +52,11 @@ async function Missions() {
         )}
       </p>
       <TickRail lit={model.done / model.total} className="m-rail" />
+      {model.unpicked && !model.chooseTrack && (
+        <p className="m-track">
+          Your track isn’t in that count yet. <Link href="/#track">Choose your track</Link>
+        </p>
+      )}
       <PickUp model={model} />
       <BlockNav blocks={model.blocks} />
       <Legend planned={model.planned} />

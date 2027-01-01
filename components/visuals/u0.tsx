@@ -1,4 +1,5 @@
 import { getCourse, isLessonWritten } from "@/lib/content";
+import { TrackQuestion } from "@/components/course/track-question";
 import { HoloFigure, type Tone } from "./holo";
 import { HoloGlyph, HoloIcon, type HoloIconName } from "./icons";
 import { HoloSteps } from "./steps";
@@ -144,7 +145,7 @@ export function SameContract() {
 const STOPS: { id: string; name: string; icon: HoloIconName; x: number; y: number; end?: boolean; text: string }[] = [
   { id: "use", name: "Use", icon: "tools", x: 62, y: 50, text: "Give an agent real work from your job, and check what it gives you back." },
   { id: "judge", name: "Judge", icon: "eye", x: 190, y: 118, text: "Work out whether an AI idea, tool or price is any good." },
-  { id: "lead", name: "Lead", icon: "people", x: 80, y: 196, text: "Help your team start using AI, including the people who aren't keen." },
+  { id: "lead", name: "Lead", icon: "people", x: 80, y: 196, text: "Plan how a whole team works when AI does more of the job." },
   { id: "engineering", name: "Engineering", icon: "code", x: 45, y: 280, text: "Pick this track if your team writes the code." },
   { id: "product", name: "Product", icon: "chart", x: 290, y: 300, end: true, text: "Pick this one if you decide what gets built." },
   { id: "capstone", name: "Capstones", icon: "flag", x: 170, y: 376, text: "Two bigger projects that use everything you've learned." },
@@ -201,6 +202,9 @@ export async function CourseRoute() {
             </div>
           ))}
         </dl>
+      </div>
+      <div className="hz-u0-track">
+        <TrackQuestion />
       </div>
     </HoloFigure>
   );

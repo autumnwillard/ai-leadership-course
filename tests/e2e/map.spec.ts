@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { createClient } from "@libsql/client";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { CORE, LESSONS } from "./course";
+import { coreFor, LESSONS } from "./course";
 
 // Missions, /map (DESIGN.md §5.6): the lesson to pick up, jump links to each block, then every
 // block, module and lesson as plain links. Progress is seeded in the test DB only, and removed
@@ -48,6 +48,7 @@ test.beforeEach(() => test.slow());
 
 test.afterEach(async () => {
   await sql([...seeded].map((key) => ({ sql: "DELETE FROM lesson_progress WHERE lesson_key = ?", args: [key] })));
+  await sql([{ sql: "DELETE FROM settings WHERE key = 'track'" }]);
   seeded.clear();
 });
 
@@ -106,7 +107,8 @@ test("after a finished lesson, the next one in order is up", async ({ page }) =>
 
 test("with every core lesson done, the strip points to Review", async ({ page }) => {
   await open(page);
-  await seed(CORE.map((l) => [l.key, "completed"]));
+  await sql([{ sql: "INSERT OR REPLACE INTO settings (key, value) VALUES ('track', ?)", args: [JSON.stringify("engineering")] }]);
+  await seed(coreFor("engineering").map((l) => [l.key, "completed"]));
   await page.reload();
   const strip = page.getByRole("region", { name: "All caught up" });
   await expect(strip).toContainText("finished the core path", NAV);

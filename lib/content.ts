@@ -5,6 +5,7 @@ import path from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
 import { lessonToRevisit } from "./quiz";
+import { isTrack, type OffTrack, type Track } from "./path";
 import { lessonTime, type Time } from "./time";
 import { parseExercises, type Exercise } from "./written";
 
@@ -233,11 +234,22 @@ export type OutlineLesson = {
   written: boolean;
   /** Off the core path. */
   deeper: boolean;
+  /** Its role track, if it's in one. */
+  track?: Track;
+  /** Set by `forTrack` (lib/path.ts). */
+  off?: OffTrack;
   time: Time;
 };
 
+/** The role track a module belongs to, if any. */
+export function moduleTrack(course: Course, moduleId: string): Track | undefined {
+  const id = course.blocks.find((b) => b.modules.includes(moduleId))?.id;
+  return isTrack(id) ? id : undefined;
+}
+
 /** Every lesson in course order, with what pages need to name it, link to it and count it. */
 export async function getOutline(): Promise<OutlineLesson[]> {
+  const course = await getCourse();
   return (await getAllLessons()).map(({ module, lesson }) => ({
     key: lessonKey(module.id, lesson.slug),
     code: `${module.code}.${module.lessons.indexOf(lesson) + 1}`,
@@ -246,6 +258,7 @@ export async function getOutline(): Promise<OutlineLesson[]> {
     lesson,
     written: isLessonWritten(module.id, lesson.slug),
     deeper: lesson.deeper,
+    track: moduleTrack(course, module.id),
     time: lessonTime(lesson),
   }));
 }
@@ -326,6 +339,7 @@ export async function getDiagnosticModules() {
       title: m.title,
       written: m.lessons.some((l) => isLessonWritten(m.id, l.slug)),
       quiz: quizzes.includes(m.id),
+      track: moduleTrack(course, m.id),
     }));
 }
 

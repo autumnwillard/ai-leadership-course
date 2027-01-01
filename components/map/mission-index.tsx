@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DeeperTag, UnpickedTag } from "@/components/course/deeper-tag";
 import { DiagChip } from "@/components/course/diagnostic-badge";
 import { LabTag } from "@/components/course/lab-tag";
 import { LessonTime, TotalTime } from "@/components/course/lesson-time";
@@ -19,7 +20,7 @@ export function PickUp({ model }: { model: MapModel }) {
     <section className="hud-panel hud-ticks m-pick" aria-labelledby="m-pick-h">
       <div className="m-pick-body">
         <h2 id="m-pick-h" className="hud-title">
-          {!l ? "All caught up" : l.state === "ahead" && model.done === 0 ? "Start with this lesson" : "Pick up here"}
+          {model.chooseTrack ? "Next step" : !l ? "All caught up" : l.state === "ahead" && model.done === 0 ? "Start with this lesson" : "Pick up here"}
         </h2>
         {l ? (
           <>
@@ -29,6 +30,11 @@ export function PickUp({ model }: { model: MapModel }) {
             <p className="m-pick-s">
               {l.state === "now" ? "In progress" : "Up next"} · <LessonTime time={l.time} />
             </p>
+          </>
+        ) : model.chooseTrack ? (
+          <>
+            <p className="m-pick-t">Choose your track</p>
+            <p className="m-pick-s">You’ve finished the lessons everyone takes. The next ones come from the track you choose.</p>
           </>
         ) : (
           <>
@@ -40,8 +46,8 @@ export function PickUp({ model }: { model: MapModel }) {
           </>
         )}
       </div>
-      <ChargeLink href={l?.href ?? "/review"} className={buttonClass("primary", "lg")}>
-        {l ? `${l.state === "now" ? "Continue" : "Start"} ${l.code}` : "Go to Review"} <Icon name="go" />
+      <ChargeLink href={l?.href ?? (model.chooseTrack ? "/#track" : "/review")} className={buttonClass("primary", "lg")}>
+        {l ? `${l.state === "now" ? "Continue" : "Start"} ${l.code}` : model.chooseTrack ? "Choose your track" : "Go to Review"} <Icon name="go" />
       </ChargeLink>
     </section>
   );
@@ -57,7 +63,7 @@ export function BlockNav({ blocks }: { blocks: MapBlock[] }) {
         {blocks.map((b) => (
           <li key={b.id}>
             <a href={`#${b.id}`}>
-              {b.title}{" "}
+              {b.title} {b.off === "other" && <span className="m-later">optional </span>}
               {b.total ? (
                 <span className="num">
                   {b.done}/{b.total}
@@ -103,6 +109,7 @@ export function MissionIndex({ model }: { model: MapModel }) {
     <section key={b.id} id={b.id} aria-labelledby={`${b.id}-h`} className="m-block">
       <div className="m-block-head">
         <h2 id={`${b.id}-h`}>{b.title}</h2>
+        {b.off && <p>{b.off === "other" ? <DeeperTag /> : <UnpickedTag />}</p>}
         <p>{b.summary}</p>
         <p className="m-block-n">
           {b.total ? (
@@ -136,6 +143,7 @@ function Module({ m, current }: { m: MapModule; current?: string }) {
               <TotalTime time={m.time} /> ·{" "}
               <span>
                 <span className="num">{m.done}</span> of <span className="num">{m.total}</span> {m.deeper ? "core lessons done" : "done"}
+                {m.off === "other" && " · optional"}
               </span>
             </p>
             <div aria-hidden className="m-segs">

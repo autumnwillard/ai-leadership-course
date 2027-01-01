@@ -1,8 +1,9 @@
 import { Suspense, cache } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getAllLabs, isLessonWritten, lessonKey } from "@/lib/content";
-import { getLabOutcomes, getLessonProgressMap } from "@/lib/progress";
+import { getAllLabs, getOutline, isLessonWritten, lessonKey } from "@/lib/content";
+import { getLabOutcomes, getLessonProgressMap, getTrack } from "@/lib/progress";
+import { forTrack, isOptional } from "@/lib/path";
 import { DeeperTag } from "@/components/course/deeper-tag";
 import { LabTag } from "@/components/course/lab-tag";
 import { HudFrame, TickRail } from "@/components/ui/panel";
@@ -120,10 +121,12 @@ async function HeaderProgress({ labs }: { labs: Labs }) {
 }
 
 async function LabGroupsWithProgress({ labs, groups }: { labs: Labs; groups: Groups }) {
-  return <LabGroups groups={groups} progress={await labProgress(labs)} />;
+  const [progress, outline, track] = await Promise.all([labProgress(labs), getOutline(), getTrack()]);
+  const optional = new Set(forTrack(outline, track).filter(isOptional).map((l) => l.key));
+  return <LabGroups groups={groups} progress={progress} optional={optional} />;
 }
 
-function LabGroups({ groups, progress }: { groups: Groups; progress?: Progress }) {
+function LabGroups({ groups, progress, optional }: { groups: Groups; progress?: Progress; optional?: Set<string> }) {
   return (
     <div className="labs-groups">
       {groups.map(({ module, items }) => {
@@ -156,7 +159,7 @@ function LabGroups({ groups, progress }: { groups: Groups; progress?: Progress }
                       <span className="labs-body">
                         <span className="labs-t">{lab.title}</span>
                         <span className="labs-meta">
-                          {lesson.deeper && <DeeperTag />}
+                          {(lesson.deeper || optional?.has(lessonKey(module.id, lesson.slug))) && <DeeperTag />}
                           <LabTag where={lab.where} />
                           <span className="num labs-min">~{lab.minutes} min</span>
                         </span>

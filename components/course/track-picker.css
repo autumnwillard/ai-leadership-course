@@ -1,0 +1,6 @@
+/* The track question, in U0.1, on home and in Settings. */
+.track-pick { display: grid; gap: 0.5rem; outline-offset: 0.25rem; scroll-margin-top: 6rem; }
+.track-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.track-q { font-weight: 600; color: var(--fg); }
+.track-s { margin: 0; text-wrap: pretty; font-size: 0.9375rem; line-height: 1.5; color: var(--dim); }
+.home-intro .track-pick { margin-top: 0.5rem; }

@@ -1,7 +1,25 @@
 import { existsSync, readFileSync } from "node:fs";
 import { parse } from "yaml";
 import { describe, expect, it } from "vitest";
-import { coreDone, corePath, currentLesson, isAway, isCore, lastOpened, neighbors, openObjectives, quizQuestions, type PathLesson, type PathProgress } from "./path";
+import {
+  coreDone,
+  corePath,
+  currentLesson,
+  forTrack,
+  inTrack,
+  isAway,
+  isCore,
+  isOptional,
+  isTrackChoice,
+  lastOpened,
+  neighbors,
+  openObjectives,
+  quizQuestions,
+  trackUnpicked,
+  type PathLesson,
+  type PathProgress,
+  type TrackChoice,
+} from "./path";
 
 const lesson = (key: string, over: Partial<PathLesson> = {}, objectives: string[] = []): PathLesson => {
   const [id, slug] = key.split("/");
@@ -92,6 +110,84 @@ describe("around a lesson", () => {
     expect(near("a/2")).toEqual(["a/1", "a/3", ["a/4"]]);
     expect(near("b/1")).toEqual(["a/3", "c/1", []]);
   });
+});
+
+describe("the role track", () => {
+  const eng = { track: "engineering" as const };
+  const prod = { track: "product" as const };
+  const all = [
+    lesson("l/1"),
+    lesson("l/2", deeper),
+    lesson("e/1", eng, ["e.one"]),
+    lesson("e/2", eng),
+    lesson("p/1", prod, ["p.one"]),
+    lesson("q/1", prod),
+    lesson("cap/1"),
+  ];
+  const core = (choice: TrackChoice | null) => corePath(forTrack(all, choice)).map((l) => l.key);
+  const up = (choice: TrackChoice | null, ...keys: string[]) => currentLesson(forTrack(all, choice), seen(...keys))?.key;
+  const near = (choice: TrackChoice | null, key: string) => {
+    const n = neighbors(forTrack(all, choice), key);
+    return [n.prev?.key, n.chooseTrack ? "choose" : n.next?.key];
+  };
+
+  it("counts only the chosen one", () => {
+    expect(core("engineering")).toEqual(["l/1", "e/1", "e/2", "cap/1"]);
+    expect(core("product")).toEqual(["l/1", "p/1", "q/1", "cap/1"]);
+    expect(core("both")).toEqual(["l/1", "e/1", "e/2", "p/1", "q/1", "cap/1"]);
+    expect(core(null)).toEqual(["l/1", "cap/1"]);
+  });
+  it("labels the other one optional, and neither before there's a choice", () => {
+    const optional = (choice: TrackChoice | null) => forTrack(all, choice).filter(isOptional).map((l) => l.key);
+    expect(optional("engineering")).toEqual(["l/2", "p/1", "q/1"]);
+    expect(optional(null)).toEqual(["l/2"]);
+    expect([trackUnpicked(forTrack(all, null)), trackUnpicked(forTrack(all, "product")), trackUnpicked(all)]).toEqual([true, false, false]);
+  });
+  it("goes from the shared lessons through the chosen track to the capstones", () => {
+    expect(near("engineering", "l/1")).toEqual([undefined, "e/1"]);
+    expect(near("engineering", "e/2")).toEqual(["e/1", "cap/1"]);
+    expect(near("engineering", "cap/1")).toEqual(["e/2", undefined]);
+    expect(near("product", "l/1")).toEqual([undefined, "p/1"]);
+    expect(near("both", "e/2")).toEqual(["e/1", "p/1"]);
+    expect(up("engineering", "l/1+", "e/1+", "e/2+")).toBe("cap/1");
+  });
+  it("follows the other track to its end, then goes on along the path", () => {
+    expect(near("engineering", "p/1")).toEqual(["e/2", "q/1"]);
+    expect(near("engineering", "q/1")).toEqual(["p/1", "cap/1"]);
+    expect(up("engineering", "l/1+", "p/1")).toBe("p/1");
+    expect(up("engineering", "l/1+", "p/1+")).toBe("e/1");
+  });
+  it("asks for a choice after the shared lessons, before any capstone", () => {
+    expect(near(null, "l/1")).toEqual([undefined, "choose"]);
+    expect(near(null, "l/2")).toEqual(["l/1", "choose"]);
+    expect(near(null, "e/1")).toEqual(["l/1", "e/2"]);
+    expect(near(null, "e/2")).toEqual(["e/1", "choose"]);
+    expect(near(null, "q/1")).toEqual(["p/1", "choose"]);
+    expect(near(null, "cap/1")).toEqual(["l/1", undefined]);
+    expect(up(null)).toBe("l/1");
+    expect(up(null, "l/1+")).toBeUndefined();
+    expect(up(null, "l/1+", "cap/1")).toBe("cap/1");
+  });
+  it("is done without the other one, and shows its objectives once they're finished", () => {
+    const list = forTrack(all, "engineering");
+    const done = seen("l/1+", "e/1+", "e/2+", "cap/1+");
+    expect(coreDone(list, done)).toBe(true);
+    expect([...openObjectives(list, done)]).toEqual(["e.one"]);
+    expect([...openObjectives(list, { ...done, ...seen("p/1+") })]).toEqual(["e.one", "p.one"]);
+  });
+  it("still asks every question in the other track's quizzes", () => {
+    const mod = forTrack(all, "engineering").filter((l) => l.module.id === "p");
+    expect(quizQuestions([{ objective: "p.one" }], mod, {})).toHaveLength(1);
+  });
+  it("leaves the other track's modules out of suggestions, and none before there's a choice", () => {
+    const modules = [{ id: "l" }, { id: "e", ...eng }, { id: "p", ...prod }];
+    const ids = (choice: TrackChoice | null) => inTrack(modules, choice).map((m) => m.id);
+    expect(ids("engineering")).toEqual(["l", "e"]);
+    expect(ids("product")).toEqual(["l", "p"]);
+    expect(ids("both")).toEqual(["l", "e", "p"]);
+    expect(ids(null)).toEqual(["l", "e", "p"]);
+  });
+  it("accepts only a real choice", () => expect(["engineering", "product", "both", "judge", null, undefined].map(isTrackChoice)).toEqual([true, true, true, false, false, false]));
 });
 
 describe("the module quiz", () => {
