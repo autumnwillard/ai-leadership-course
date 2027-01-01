@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { Button, buttonClass } from "@/components/ui/button";
 import { HoloIcon } from "@/components/visuals/icons";
-import { CLAUDE, explain, isGood, nextThree, ROUNDS, thisWeek, wins, type Email, type Files, type Line, type RoundId } from "./source-model";
+import { explain, isGood, nextThree, ROUNDS, thisWeek, wins, type Email, type Files, type Line, type RoundId } from "./source-model";
 import { Segments, Toy } from "./toy";
 import "@/components/visuals/visuals.css";
 import "./source.css";
@@ -26,7 +26,7 @@ function EmailCard({ week, kind, email, chat }: { week: number; kind: string; em
             </p>
           ))}
           {chat && <p className="toy-source-chat">You: “{chat}”</p>}
-          <b>{good ? "✓ Right" : "✕ Wrong"}</b>
+          <b>{good ? "✓ Right" : email.some((s) => s.fault === "waiting") ? "✕ Not written" : "✕ Wrong"}</b>
         </>
       ) : (
         <p>Ask again to see this one</p>
@@ -46,7 +46,7 @@ export function SourceToy() {
 
   const r = ROUNDS[round];
   const win = shown && wins(round, files);
-  const next = ([0, 1] as const).find((i) => !won.includes(i));
+  const next = ([0, 1, 2] as const).find((i) => !won.includes(i));
   const touched = files.cut.length > 0 || files.add !== null;
 
   function open(i: RoundId) {
@@ -86,7 +86,7 @@ export function SourceToy() {
       title="Find the cause, then ask again"
       goal={
         <>
-          You run a small swim school. Every Friday you start a new session and ask an agent to write the email that tells families about next week&apos;s lesson. Something keeps going wrong with it. <b>Can you change the files it reads so that the next three emails come out right?</b>
+          You run a small swim school. Every Friday you start a new session and ask an agent to write the email that tells families about next week&apos;s lesson. Something keeps going wrong. <b>Can you change the files it reads so that the next three emails come out right?</b>
         </>
       }
       note="The swim school and its emails are invented. In this toy, nothing carries over between sessions unless it's in a file. A real agent is less predictable."
@@ -103,7 +103,7 @@ export function SourceToy() {
       <div className="toy-source-files">
         <section>
           <h5><HoloIcon name="note" />CLAUDE.md <small>read first, every time</small></h5>
-          <ul>{CLAUDE.map(line)}</ul>
+          <ul>{r.claude.map(line)}</ul>
         </section>
         <section>
           <h5><HoloIcon name="book" />weekly-email.md <small>your how-to for this email</small></h5>
@@ -154,8 +154,8 @@ export function SourceToy() {
       {!fix && !win && (
         <div className="toy-source-quick">
           <span>For this week&apos;s email only:</span>
-          <button type="button" onClick={() => repair("chat")}>Correct it in the chat</button>
-          <button type="button" onClick={() => repair("email")}>Edit the email yourself</button>
+          <button type="button" onClick={() => repair("chat")}>{round === 2 ? "Answer it in the chat" : "Correct it in the chat"}</button>
+          <button type="button" onClick={() => repair("email")}>{r.byHand}</button>
         </div>
       )}
     </Toy>
