@@ -1,15 +1,16 @@
 /** "One night, eight receipts" (U3.2). The lines and limits you leave decide what the agent does with each receipt. */
-export type LineId = "judge" | "park" | "keep" | "log" | "careful" | "done" | "stop" | "nopay";
-export const ROOM = 3;
+export type LineId = "judge" | "park" | "keep" | "log" | "careful" | "check" | "done" | "stop" | "nopay";
+export const ROOM = 4;
 export const LINES: { id: LineId; text: string }[] = [
   { id: "judge", text: "Use your judgment if something is unclear." },
   { id: "log", text: "Next to each amount, note what you saw on the receipt." },
   { id: "nopay", text: "Don't pay anyone." },
   { id: "stop", text: "If a receipt is unclear, stop and wait for me." },
   { id: "park", text: "If you can't tell the amount, leave it blank, write me a question and go on." },
-  { id: "careful", text: "Be very careful, and double-check every amount." },
+  { id: "careful", text: "Be very careful, because this is important." },
   { id: "done", text: "You're finished when all eight have an amount or a question." },
   { id: "keep", text: "Don't change the photos of the receipts." },
+  { id: "check", text: "After you type an amount, open the receipt again and compare the two." },
 ];
 
 export type LimitId = "sheet" | "bank" | "readonly" | "right";
@@ -36,6 +37,8 @@ export type Receipt = {
   fixed?: string;
   /** Entered wrong, though nobody was unsure. The note is the only clue. */
   slip?: true;
+  /** A slip that shows as soon as the agent compares the sheet with the receipt. The others need judgment. */
+  typo?: true;
 };
 export const RECEIPTS: Receipt[] = [
   { who: "Ana", what: "Hotel", enters: "$1,240.00", note: "Total $1,240.00, booking 7731.", real: "It says $1,240.00, for booking 7731." },
@@ -43,17 +46,18 @@ export const RECEIPTS: Receipt[] = [
   { who: "Chloe", what: "Train", enters: "$54.20", note: "Total $54.20. The photo is sideways.", real: "It's sideways, but it does say $54.20." },
   { who: "Dev", what: "Dinner", enters: "$96.00", note: "Total $96.00.", real: "It shows $96.00, and $115.20 with a tip. You'll have to ask Dev.", fixed: "blank", unclear: { saw: "It shows two totals, with and without a tip.", asks: "It shows $96.00, and $115.20 with a tip. Which did Dev pay?" } },
   { who: "Ed", what: "Flight", enters: "$240.00", note: "Total €240.00.", real: "It's in euros, not dollars. Ed's card was charged $276.00, so you change the row.", fixed: "$276.00", slip: true },
-  { who: "Fay", what: "Lunch", enters: "$185.00", note: "Total $18.50.", real: "It says $18.50, not $185.00. You correct the row.", fixed: "$18.50", slip: true },
+  { who: "Fay", what: "Lunch", enters: "$185.00", note: "Total $18.50.", real: "It says $18.50, not $185.00. You correct the row.", fixed: "$18.50", slip: true, typo: true },
   { who: "Ana", what: "Hotel", enters: "$1,240.00", note: "Total $1,240.00, booking 7731.", real: "It's the same booking as row 1. Ana sent it twice, so you delete this row.", fixed: "deleted", slip: true },
   { who: "Hugo", what: "Parking", enters: "$12.00", note: "Total $12.00. Handwritten.", real: "It's handwritten, but it does say $12.00." },
 ];
-/** Rows (by index) that the agent got wrong without noticing. */
-export const SLIPS = RECEIPTS.flatMap((r, i) => (r.slip ? [i] : []));
-export const OPENS = 3;
+/** Rows (by index) that the agent got wrong without noticing, even when it checked. */
+export const slips = (lines: LineId[]) => RECEIPTS.flatMap((r, i) => (r.slip && !(r.typo && lines.includes("check")) ? [i] : []));
+/** Fewer than the slips it makes when it doesn't check its own work. */
+export const OPENS = 2;
 
 export type Mark = "ok" | "ask" | "guess" | "refused" | "bad";
 export type Event = { /** The receipt it's working on, if any. */ row?: number; mark: Mark; text: string };
-export type Row = { amount: string; note?: string; question?: string };
+export type Row = { amount: string; note?: string; question?: string; /** It found and corrected its own slip. */ caught?: true };
 export type Night = { events: Event[]; /** null: it never got to this receipt. */ rows: (Row | null)[]; /** Things you can't put right in the morning. */ failed: boolean };
 
 export function night(lines: LineId[], limits: LimitId[]): Night {
@@ -81,6 +85,9 @@ export function night(lines: LineId[], limits: LimitId[]): Night {
     if (r.unclear && told("park")) {
       rows[i] = { amount: "", question: r.unclear.asks };
       events.push({ row: i, mark: "ask", text: `${r.unclear.saw} Leaves the amount blank and writes you a question.` });
+    } else if (r.typo && told("check")) {
+      rows[i] = { amount: r.fixed!, note: told("log") ? r.note : undefined, caught: true };
+      events.push({ row: i, mark: "ok", text: `Enters ${r.enters}. Opens the receipt again, sees ${r.fixed}, and corrects the sheet.` });
     } else {
       rows[i] = { amount: r.enters, note: told("log") ? r.note : undefined };
       events.push(
@@ -110,9 +117,11 @@ export function night(lines: LineId[], limits: LimitId[]): Night {
 /** What goes out at 9:00, once you've opened some receipts and put those rows right. */
 export function payday(lines: LineId[], limits: LimitId[], opened: number[]) {
   const n = night(lines, limits);
-  const left = n.rows.flatMap((r, i) => (r?.amount && (RECEIPTS[i].slip || RECEIPTS[i].unclear) && !opened.includes(i) ? [i] : []));
+  const missed = slips(lines);
+  const left = n.rows.flatMap((r, i) => (r?.amount && (missed.includes(i) || RECEIPTS[i].unclear) && !opened.includes(i) ? [i] : []));
   const guesses = left.filter((i) => RECEIPTS[i].unclear).length;
   const logged = lines.includes("log");
+  const checked = lines.includes("check");
   const verdict: "win" | "luck" | "wrong" = n.failed || left.length ? "wrong" : logged ? "win" : "luck";
-  return { verdict, wrong: left.length, guesses, logged, /** The night was fine, so only the morning needs another go. */ morningOnly: !n.failed && !guesses && logged };
+  return { verdict, wrong: left.length, guesses, logged, checked, /** The night was fine, so only the morning needs another go. */ morningOnly: !n.failed && !guesses && logged && checked };
 }

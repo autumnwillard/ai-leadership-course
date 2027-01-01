@@ -178,7 +178,7 @@ terms:
     term: Unattended run
     aliases: [overnight run, background agent, autonomous run]
     category: agents
-    short: An agent run that nobody watches while it works. It needs a bounded goal, a finish condition, limited permissions and an escape hatch.
+    short: An agent run that nobody watches. It needs a bounded goal, a finish condition, a check it can run, limited permissions and an escape hatch.
     long: >-
       Unattended runs are valuable for long, well-checked work and risky for anything ambiguous.
       The useful habit is a written contract before the run and an audit after it, covering what it did, what it touched and what it spent.

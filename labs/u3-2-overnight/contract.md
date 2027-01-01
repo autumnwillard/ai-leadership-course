@@ -10,4 +10,6 @@
 
 **When you can't decide.** Nobody is here to answer. [What should it do instead of guessing? Name the kinds of case.]
 
-**Log.** In `log.md`, write one row per article: file, what you did (FIXED, OK or PARKED), the line in `facts.md` you relied on, and why.
+**Check your work.** [How should it check each article before it goes on to the next? Name something it can do, such as searching for the old words again.]
+
+**Log.** In `log.md`, write one row per article: file, what you did (FIXED, OK or PARKED), the line in `facts.md` you relied on, why, and what you saw when you checked.

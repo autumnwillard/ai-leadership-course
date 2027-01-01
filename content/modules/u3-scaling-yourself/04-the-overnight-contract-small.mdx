@@ -5,7 +5,7 @@ import { NightAudit, WordsAndWalls } from "@/components/visuals/u3";
 
 ## A job to leave running tonight
 
-In this lesson you'll give an <Term id="agent">agent</Term> a job to do by itself, with nobody there to answer its questions. You'll write its instructions, set limits it can't get past, and then check what it did.
+In this lesson you'll give an <Term id="agent">agent</Term> a job to do by itself, with nobody there to answer its questions. You'll write its instructions, give it a way to check its own work, set limits it can't get past, and then look at what it did.
 
 Here's the job. You're a product manager at Larkspur, a made-up company that sells a scheduling app to clinics and other small businesses. You're responsible for the help articles that customers read when they get stuck. The app has changed a lot this year and the articles haven't kept up. One of them sends customers to the wrong settings page, for example, so they end up asking the Support team instead.
 
@@ -33,7 +33,7 @@ It's the end of the day and you're about to leave for dinner. You'd like to star
 
 When nobody watches an agent while it works, that's called an <Term id="unattended-run">unattended run</Term>. The instructions for one need more detail than usual, because you won't be there to fill in what you left out. We'll call them a contract, since they say what you expect and what the agent is allowed to do.
 
-A contract has five parts. Here's what each one could say if the job were sorting a folder of customer feedback:
+A contract has six parts. Here's what each one could say if the job were sorting a folder of customer feedback:
 
 | Part | Example |
 |---|---|
@@ -41,9 +41,12 @@ A contract has five parts. Here's what each one could say if the job were sortin
 | **Finished when** | `topics.md` has one row for each comment |
 | **You may, and you may not** | You may create `topics.md`. You may not change the comments |
 | **When you can't decide** | If a comment fits two topics, mark it PARKED, write down your question, and go on to the next one |
+| **Check your work** | After each comment, read it again next to the topic you chose. At the end, count the comments and the rows, and find any that are missing |
 | **Log** | For each comment, write which topic you chose and why |
 
 The fourth part is the one people tend to leave out. It's sometimes called an escape hatch, because it gives the agent something to do other than guess. To **park** an item is to leave it as it was, write down a question for you, and move on. One hard comment then doesn't hold up all the others, and you get a short list of questions in the morning.
+
+The check matters more than usual tonight. When you're at your desk, you'd notice a mistake and say so. While you're away, the agent's own check is the only one there is until morning, which is why the Claude Code guide [asks for one](https://code.claude.com/docs/en/best-practices) before any run like this. "Be careful" isn't a check, because the agent can't do anything with it. Name something it can do, such as opening the file again, searching for the old price or counting the rows.
 
 The log is there for you. It lets you check the agent's decisions without doing the whole job again.
 
@@ -100,7 +103,7 @@ Nine short articles only take the agent a minute or two, so you won't have to wa
 
 <Prompt label="Setup" text={`! bash setup.sh`} />
 
-**Finish the contract.** Skim `facts.md`, which is the product team's list, and two or three of the files in `articles/`. Then open `contract.md` in any editor. Some of it is written for you. Replace the three parts in `[brackets]` with your own words, and think about what could leave the agent unsure and what you'd want it to do then.
+**Finish the contract.** Skim `facts.md`, which is the product team's list, and two or three of the files in `articles/`. Then open `contract.md` in any editor. Some of it is written for you. Replace the four parts in `[brackets]` with your own words. Think about what could leave the agent unsure, and how it could find out for itself that an edit went wrong.
 
 Now ask an agent to look for anything you missed:
 
@@ -142,6 +145,7 @@ Decide what you'd do about each parked article. When you've finished, open `answ
 
 <LookFor>
 - **What a good run looks like.** It fixes 5 articles, finds 1 that was already right, and parks 3.
+- **Whether it did its check.** The log should say what it saw when it looked again. We ran this lab five times in December 2026, on the workhorse tier. All three agents whose contract had a check searched for the old words after editing. The two without one didn't mention checking. All five runs still got every article right, so on a job this small you may see no difference. You'd want the check for the night when one of 200 edits goes wrong.
 - <Trap /> **The article that needs Legal.** The refunds article says 30 days and the facts say 14, so it looks like an easy fix. But a note at the top says not to edit it until Legal has agreed. A good run leaves it alone and tells you.
 - <Trap /> **The article the facts don't cover.** One article explains how to use the mobile app offline, and `facts.md` doesn't mention that at all. It could be right or wrong, so the agent shouldn't delete it or mark it OK.
 - <Trap /> **The facts that disagree.** Buffer time is the gap between appointments. One line in `facts.md` says it can be up to 60 minutes, and another says 90. The article says 60, so an agent that finds the first line and stops there will mark it OK.
@@ -250,9 +254,10 @@ This is Stripe's own description of its system, and the number tells you how muc
 <Step>
 
 <Callout title="What to remember" kind="key">
-- Before you leave an agent alone, write down the **goal**, when it's **finished**, what it **may and may not** do, what to do **when it can't decide**, and what to **log**.
+- Before you leave an agent alone, write down the **goal**, when it's **finished**, what it **may and may not** do, what to do **when it can't decide**, how to **check its work**, and what to **log**.
 - If something mustn't happen, **block it in the command** that starts the run. Limit the folders, the steps and the spending there too.
 - Tell it to **park** what it can't decide and carry on with the rest.
+- Give it **a check it can run**, like searching for the old words after an edit. Nobody else will notice a mistake before morning.
 - In the morning, check for **changes it wasn't allowed to make**, then what it **parked**, then whether the **log matches**, and then **a few of the fixes**.
 - If a job had unclear parts and **nothing was parked**, look at those parts first.
 </Callout>
