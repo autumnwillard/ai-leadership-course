@@ -3022,3 +3022,53 @@
   confidence: primary
   notes: 'Self-reported stories from product managers, with no measured results. Order they describe: "problem framing → early prototyping → a sharper, more informed PRD → final designs." Prototypes "show what an idea might look like or how it might work, not why a direction was chosen". PRD-first cases include strategic problems with little interface, high-risk areas, complex dependencies and mobile-first products. The alt text of Figure 4 lists prototype seduction, skipping the "why" and anchoring bias as pitfalls. Read through a page-reading tool, because the site refuses plain downloads.'
   tags: [p3]
+
+- id: tell-claude-what-it-cant-see
+  claim: 'Anthropic advises writing down for Claude only what it can''t find by itself, such as a decision made in a meeting or a process that lives in one person''s head, because current models find the rest quickly.'
+  source: https://code.claude.com/docs/en/best-practices
+  sourceTitle: 'Claude Code docs, "Best practices for Claude Code"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"What it can''t find is the information that was never in the repo". See Tell Claude what it can''t see. The page is undated, and it is about code.'
+  tags: [u4]
+
+- id: try-the-app-over-tests
+  claim: 'In November 2026, Anthropic wrote that its Claude Code team finds running the app from start to end more important than tests, because small tests can pass while the feature is broken.'
+  source: https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/
+  sourceTitle: 'Claude blog, "How the Claude Code team thinks about verification"'
+  date: "2026-11-16"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'By Addy Osmani. "Running the app end to end matters more than tests. You wouldn''t ship an iOS change without trying it in a simulator, and the same goes for Claude." Also: "it''s possible to pass them and still break the feature", about unit tests. Anthropic sells Claude Code.'
+  tags: [u4]
+
+- id: fresh-reviewer-hasnt-seen-it
+  claim: 'Anthropic suggests having work checked by someone who didn''t make it, such as a fresh subagent that hasn''t seen your conversation, and telling it what to skip, because a reviewer that is asked for problems will always find something.'
+  source: https://code.claude.com/docs/en/best-practices
+  sourceTitle: 'Claude Code docs, "Best practices for Claude Code"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"By someone who didn''t write the code", "a fresh subagent that hasn''t seen your conversation", and "A reviewer that''s asked to find problems will always find something." See Give Claude a check to run. The page is undated.'
+  tags: [u4]
+
+- id: claude-code-chrome-extension
+  claim: 'Claude Code can use your Chrome, Edge or another Chromium-based browser once you add the Claude in Chrome extension. It needs a paid Claude plan, and isn''t available on Windows Subsystem for Linux. Claude Code can offer to install the extension when a task needs a browser.'
+  source: https://code.claude.com/docs/en/chrome
+  sourceTitle: 'Claude Code docs, "Use Claude Code with Chrome"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'Start with `claude --chrome`, or turn it on with /chrome. It shares your browser''s sign-ins and can save screenshots to disk. The install prompt offers "Install extension", "Not now" and "Don''t ask again". The page doesn''t say whether it can open a file from your computer.'
+  tags: [u4]
+
+- id: edit-deny-rule-has-gaps
+  claim: 'A Claude Code rule that denies edits to a file stops its editing tools and the file commands it recognizes, but a script that opens the file itself can still change it.'
+  source: https://code.claude.com/docs/en/permissions
+  sourceTitle: 'Claude Code docs, "Configure permissions"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"`Edit` rules apply to all built-in tools that edit files." Listed among the gaps: "A subprocess that reads or writes files indirectly, like a Python or Node script that opens files itself". The page points to sandboxing for a limit on shell commands.'
+  tags: [u4]

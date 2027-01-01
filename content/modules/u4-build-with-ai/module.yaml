@@ -21,13 +21,55 @@ lessons:
   - slug: 01-make-something-youll-use
     title: "Make something you'll use"
     summary: "Turn a job you do by hand into a small working tool, try it, and change it until it fits how you work."
+    goals:
+      - text: "Tell an agent the things about your job that it can't find out by itself, and leave the rest to it."
+        practice: "Tell it what only you know"
+      - text: "Get a tool changed by saying what happened and what you wanted."
+        practice: "Say what happened and what you wanted"
+      - text: "Choose a first tool to build that's small, that you'd use often, and that does no harm if it's wrong."
+        practice: "Choose a job of your own"
+    sources:
+      - fact: tell-claude-what-it-cant-see
+        for: "What to write down for an agent, and what it can find by itself"
     minutes: 30
     objectives: [u4.make]
+    lab:
+      id: u4-1
+      title: "Build a page that writes your weekly update"
+      minutes: 15
+      where: terminal
+      whereWhy: "The agent builds a page in the folder and tries it on the files there. You open the page by double-clicking it."
+      folder: u4-1-make-a-tool
+      mode: acceptEdits
   - slug: 02-have-it-prove-it-works
     title: "Have the agent prove that it works"
     summary: "Ask for a try-out and cases where you know the answer, so you can check what was built without reading the code."
+    goals:
+      - text: "Find out if a tool gets things wrong by trying cases where you already know the answer."
+        practice: "Test the machine before you open"
+      - text: "Ask an agent to show you that what it made works, and to say what it hasn't checked."
+        practice: "Write the message that asks for proof"
+    sources:
+      - fact: try-the-app-over-tests
+        for: "Why using the finished thing tells you more than small tests"
+      - fact: ask-for-evidence
+        for: "Why to ask for a picture or a result"
+      - fact: fresh-reviewer-hasnt-seen-it
+        for: "Having an agent that didn't make it look for problems"
+      - fact: claude-code-chrome-extension
+        for: "How Claude Code can use your browser"
+      - fact: edit-deny-rule-has-gaps
+        for: "What a rule against editing a file does and doesn't stop"
     minutes: 30
     objectives: [u4.prove]
+    lab:
+      id: u4-2
+      title: "Get proof for a page that somebody else built"
+      minutes: 15
+      where: terminal
+      whereWhy: "The agent opens the page in a browser on your computer, uses it, and saves pictures you can look at."
+      folder: u4-2-prove-it
+      mode: acceptEdits
   - slug: 03-hand-over-the-whole-job
     title: "Hand over the whole job"
     summary: "Work out how much to give an agent in one go, settle what only you can decide, and come back to finished work."

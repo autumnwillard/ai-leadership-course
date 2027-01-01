@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Days available</title>
+<style>
+  :root { --ink: #1d2733; --soft: #5b6875; --line: #d9e0e7; --brand: #2456a6; --bg: #f5f7fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1rem 3rem; }
+  h1 { margin: 0; font-size: 1.75rem; }
+  .sub { margin: 0.25rem 0 1.5rem; color: var(--soft); }
+  section { margin-bottom: 1rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  h2 { margin: 0 0 0.75rem; font-size: 1.1rem; }
+  form { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem; }
+  label { display: grid; gap: 0.25rem; font-size: 0.9rem; color: var(--soft); }
+  select, input, button { min-height: 2.5rem; padding: 0.4rem 0.7rem; border: 1px solid #8a97a5; border-radius: 6px; background: #fff; color: var(--ink); font: inherit; }
+  button { border-color: var(--brand); color: var(--brand); cursor: pointer; }
+  button.main { background: var(--brand); color: #fff; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 0.5rem 0.25rem; border-bottom: 1px solid var(--line); text-align: left; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tfoot td { border-bottom: 0; font-weight: 700; }
+  ul { margin: 0.75rem 0 0; padding: 0; list-style: none; }
+  li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.4rem 0; border-top: 1px solid var(--line); }
+  #said { margin-left: 0.75rem; color: #1c7a4a; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Days available</h1>
+  <p class="sub">Monday, November 16 to Friday, November 27, 2026. Closed Thursday, November 26.</p>
+
+  <section>
+    <h2>Add time off</h2>
+    <form id="form">
+      <label>Who <select id="who"></select></label>
+      <label>First day away <input id="first" type="date" min="2026-11-16" max="2026-11-27" required></label>
+      <label>Last day away <input id="last" type="date" min="2026-11-16" max="2026-11-27" required></label>
+      <button class="main">Add</button>
+    </form>
+    <ul id="list" aria-label="Time off"></ul>
+  </section>
+
+  <section>
+    <h2>Days at work</h2>
+    <table>
+      <thead><tr><th>Person</th><th class="n">Days</th></tr></thead>
+      <tbody id="rows"></tbody>
+      <tfoot><tr><td>Team</td><td class="n" id="total"></td></tr></tfoot>
+    </table>
+    <p><button id="copy" type="button">Copy summary</button><span id="said" role="status"></span></p>
+  </section>
+</main>
+
+<script>
+const START = "2026-11-16";
+const END = "2026-11-27";
+const CLOSED = ["2026-11-26"];
+const TEAM = ["Lena", "Raj", "Wes"];
+const DAY = 24 * 60 * 60 * 1000;
+
+let timeOff = [];
+
+const toDate = (text) => new Date(text + "T00:00:00Z");
+const toText = (date) => date.toISOString().slice(0, 10);
+const nice = (text) => toDate(text).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+
+// Every day the team is at work in this period
+function workingDays() {
+  const days = [];
+  for (let d = toDate(START); d <= toDate(END); d = new Date(d.getTime() + DAY)) {
+    const weekend = d.getUTCDay() === 0 || d.getUTCDay() === 6;
+    if (!weekend && !CLOSED.includes(toText(d))) days.push(toText(d));
+  }
+  return days;
+}
+
+// How many days somebody is away
+function daysAway(entry) {
+  const away = (toDate(entry.last) - toDate(entry.first)) / DAY;
+  const closed = CLOSED.filter((day) => day >= entry.first && day < entry.last).length;
+  return away - closed;
+}
+
+function daysByPerson() {
+  const away = {};
+  for (const entry of timeOff) away[entry.who] = daysAway(entry);
+  return TEAM.map((name) => ({ name, days: workingDays().length - (away[name] || 0) }));
+}
+
+function summary() {
+  const people = daysByPerson();
+  const total = people.reduce((sum, p) => sum + p.days, 0);
+  return `Days at work, ${nice(START)} to ${nice(END)}: ` + people.map((p) => `${p.name} ${p.days}`).join(", ") + `. Team: ${total}.`;
+}
+
+function show() {
+  const people = daysByPerson();
+  document.getElementById("rows").innerHTML = people.map((p) => `<tr><td>${p.name}</td><td class="n">${p.days}</td></tr>`).join("");
+  document.getElementById("total").textContent = people.reduce((sum, p) => sum + p.days, 0);
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  timeOff.forEach((entry, i) => {
+    const li = document.createElement("li");
+    li.textContent = `${entry.who}: ${nice(entry.first)} to ${nice(entry.last)}`;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "Remove";
+    remove.onclick = () => { timeOff.splice(i, 1); show(); };
+    li.append(remove);
+    list.append(li);
+  });
+}
+
+document.getElementById("who").innerHTML = TEAM.map((name) => `<option>${name}</option>`).join("");
+
+document.getElementById("form").onsubmit = (event) => {
+  event.preventDefault();
+  timeOff.push({
+    who: document.getElementById("who").value,
+    first: document.getElementById("first").value,
+    last: document.getElementById("last").value,
+  });
+  show();
+};
+
+document.getElementById("copy").onclick = async () => {
+  await navigator.clipboard.writeText(summary());
+  document.getElementById("said").textContent = "Copied";
+};
+
+show();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+ID,Title,Status,Owner,Target date,Customer note
+LARK-401,Print the day's schedule,Done,Raj,2026-11-13,
+LARK-402,Spanish reminder texts,In progress,Lena,2026-12-04,
+LARK-403,Faster client search,Done,Wes,2026-11-06,
+LARK-404,Export invoices to accounting,In progress,Raj,2026-12-18,Brightpath won't pay their next bill until they have this
+LARK-405,Book a room with an appointment,Not started,,,
+LARK-406,Waitlist for canceled appointments,In progress,Lena,2026-11-27,
+LARK-407,"Reminders by text, email, or both",In review,Wes,2026-11-19,
+LARK-408,New sign-in page,Done,Dana,2026-11-17,
+LARK-409,Show staff time off in the calendar,Not started,Lena,2026-12-11,
+LARK-412,Bigger text in the mobile app,In progress,Dana,2026-12-09,
+LARK-413,Merge duplicate clients,Not started,,2026-12-16,Two clinics asked
+LARK-414,Import old appointment books,In progress,Lena,,
+LARK-415,Change the order of services,In progress,Wes,2026-11-25,

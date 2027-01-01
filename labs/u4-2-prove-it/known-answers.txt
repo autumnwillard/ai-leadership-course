@@ -1,0 +1,25 @@
+KNOWN ANSWERS
+Work these out yourself with the calendar below, before you ask the agent anything.
+Type your number at the end of each line, and save the file.
+
+              Mon  Tue  Wed  Thu  Fri  Sat  Sun
+   November    16   17   18   19   20   21   22
+               23   24   25   26   27
+                             closed
+
+How many days is each person at work, from November 16 to 27?
+
+1. Lena has no time off.
+   Lena:
+
+2. Raj is away from Monday the 16th to Tuesday the 17th.
+   Raj:
+
+3. Wes is away from Thursday the 19th to Monday the 23rd.
+   Wes:
+
+4. Raj is away on Monday the 16th, and again from Monday the 23rd
+   to Wednesday the 25th.
+   Raj:
+
+Each line is a new start, with nobody else's time off added.
