@@ -9,7 +9,7 @@ In this lesson you'll decide which jobs to give to a whole crew of agents, and w
 
 You lead the product team at Larkspur, a made-up company that sells a scheduling app to clinics. Gwen, the VP of Product, is meeting the other department heads at two o'clock today, and needs three things from you by then: what your competitors charge, what customers need the most help with, and a change to the app that a big clinic is waiting for.
 
-That's too much for you to do yourself in one morning, so agents will do it. You can give a job to one agent. Or you can give it to a **lead agent**, which does none of the work itself. It reads your request, splits it into parts, starts other agents and tells each of them what to do. They all work at the same time. But they never see your request. They only see what the lead wrote to them.
+It's eleven now. The first two mean reading 1,200 price quotes and 12,000 support tickets, which is more than you, or even one agent, can get through in three hours. You can give a job to one agent. Or you can give it to a **lead agent**, which does none of the work itself. It reads your request, splits it into parts, starts other agents and tells each of them what to do. They all work at the same time. But they never see your request. They only see what the lead wrote to them.
 
 <CrewToy />
 
@@ -17,27 +17,27 @@ That's too much for you to do yourself in one morning, so agents will do it. You
 
 <Step>
 
-## Why twelve agents agreed on a wrong answer
+## Why every agent agreed on a wrong answer
 
-If you ran the price job without a check, you got twelve answers that agreed with each other, and all twelve were wrong. When twelve people look something up separately and get the same answer, that's a good sign. Here it wasn't, because nobody had looked separately. The lead wrote one bad sentence, and every agent followed it. A mistake at the top gets copied into every part, and then it looks like agreement.
+If you ran the price job without a check, you got twelve stacks of prices that fitted together, and all twelve were wrong. When several people look something up separately and their answers fit, that's a good sign. Here it wasn't, because nobody had looked separately. The lead wrote one bad sentence, and every agent followed it. A mistake at the top gets copied into every part, and then it looks like agreement.
 
-That's also why the cheaper checker didn't help. It compared the work with the lead's instructions, and the work did match them. A checker only helps if it has **a different question** ("Would a clinic really pay this?") and **its own look at the original**, which here means the websites or the tickets.
+That's also why the cheaper checker didn't help. It compared the work with the lead's instructions, and the work did match them. A checker only helps if it has **a different question** ("Would a clinic really pay this?") and **its own look at the original**, which here means the quotes or the tickets.
 
 There were two places to stop the mistake:
 
-- **Early.** Let the lead have one part done first, and read it yourself next to your own request. It takes a few minutes, and nothing has to be done twice.
-- **Late.** Have a checker go back to the originals when everything is finished. It doesn't need your time, and it also finds the small mistakes that single agents make. But if the lead was wrong, you pay for the work twice.
+- **Early.** Let the lead have one part done first, and read some of it yourself next to your own request. It takes a few minutes, and nothing has to be done twice.
+- **Late.** Have a checker go back to the originals when everything is finished. A few from each part are enough. It doesn't need your time, and it also finds the small mistakes that single agents make. But if the lead was wrong, you pay for the work twice.
 
 The makers of these systems have noticed something similar about checkers. Cognition, which sells a coding agent called Devin, has a second agent review the first one's code. It says this works best when the two ["do not share any context beforehand"](https://cognition.com/blog/multi-agents-working). So don't have the lead explain to the checker why the work is fine. Give the checker your request and the originals, and let it find out.
 
 <Check
   id="l1-4.check-agree"
   objective="l1.crew"
-  question="You run a museum shop. A lead agent had eight others go through 400 supplier invoices, to find any that you've paid twice. All eight report that they found none. A ninth agent confirmed that every report is complete and follows the lead's instructions. You're surprised, because last year there were five. What do you do first?"
+  question="You do the accounts for a group of museums. A lead agent had eight others go through 20,000 supplier invoices, to find any that you've paid twice. All eight report that they found none. A ninth agent confirmed that every report is complete and follows the lead's instructions. You're surprised, because last year there were five. What do you do first?"
   options={[
     "Accept it, since eight agents and a checker have all come to the same answer",
     "Take one of last year's double payments, and see if the instructions would find it",
-    "Run all 400 again with sixteen agents, so that each one can read more carefully",
+    "Run all 20,000 again with sixteen agents, so that each one can read more carefully",
     "Ask the lead how sure it is, and have it explain how the agents did the work",
   ]}
   answer={1}
@@ -57,7 +57,7 @@ The makers of these systems have noticed something similar about checkers. Cogni
 
 The change to the app went wrong in a different way. No instruction was bad. The agent with the calendar decided that a longer appointment moves the next patient, and the agent with the reminders decided that it doesn't. Both ideas were sensible, and they didn't fit together. One agent does better here, because in the last place it still knows what it decided in the first.
 
-So before you split a job, ask what each part needs to know from the others. If the answer is "nothing", like the 12 websites, splitting is easy. If every part depends on every other one, leave it with one agent. Most jobs are somewhere in between, and then it matters where you cut. Here's one of those.
+So before you split a job, ask what each part needs to know from the others. If the answer is "nothing", like the 12 stacks of quotes, splitting is easy. If every part depends on every other one, leave it with one agent. Most jobs are somewhere in between, and then it matters where you cut. Here's one of those.
 
 <CutToy />
 
@@ -78,7 +78,7 @@ What do you get for that? It depends on the job more than on the number of agent
 - **On research, a lot.** Anthropic built a research tool where a lead sends out other agents to search. It [did 90.2% better than a single agent](https://www.anthropic.com/engineering/multi-agent-research-system) on the company's own test. The same article says that jobs where all the agents need the same context aren't a good fit, and that an early version started 50 agents for simple questions.
 - **On step-by-step planning, worse results.** Researchers from Google, MIT and elsewhere [compared one agent with several](https://arxiv.org/abs/2512.08296), and gave both the same number of tokens. On a financial analysis that splits up well, the best team did about 81% better. On a planning task where each step depends on the one before, every kind of team did worse, by 39% to 70%.
 
-Anthropic and Google both sell AI, and Anthropic earns more when you use more tokens. All of these are results on tests, so they can't tell you what will happen with your tickets. You can find that out by giving a small part of the job to one agent first. Often that's all you need.
+Anthropic and Google both sell AI, and Anthropic earns more when you use more tokens. All of these are results on tests, so they can't tell you what will happen with your tickets. You can find that out by giving a small part of the job to one agent first. Often that's all you need, because one agent is fast. If Gwen had asked about 12 competitors' websites, and not 1,200 quotes, one agent would have finished in minutes.
 
 <Check
   id="l1-4.check-fit"
@@ -105,7 +105,7 @@ Anthropic and Google both sell AI, and Anthropic earns more when you use more to
 
 ## Plan a crew for a real job
 
-Now put it together. Larkspur has 80 help articles, and the app has changed a lot this year. Sam, the support lead, thinks that about a quarter of the articles now describe buttons and menus that aren't there anymore. You'd like to know which ones by Friday, and you've decided to use a crew.
+Now put it together. Larkspur has 80 help articles, and the app has changed a lot this year. Sam, the support lead, thinks that about a quarter of the articles now describe buttons and menus that aren't there anymore. To find out, an agent has to follow each article in a test copy of the app, which is slow. You'd like to know by the end of today, and you've decided to use a crew.
 
 <WriteThenCompare
   prompt="Write what you'd send to the lead agent: what you want, how to split it, what to do first, and how it gets checked at the end."

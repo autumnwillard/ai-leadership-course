@@ -116,12 +116,12 @@ questions:
     objective: l1.crew
     lesson: 04-agents-that-run-agents
     type: single
-    scenario: "You manage a chain of campsites. You asked for the quietest places to pitch a tent, and a lead agent told ten others to go through 3,000 guest reviews and \"count the word quiet\". They're finished. While you read a few reviews yourself, you notice \"not quiet at all\" and \"we slept so well\"."
+    scenario: "You manage a chain of campsites. You asked for the quietest places to pitch a tent, and a lead agent told ten others to go through 60,000 guest reviews and \"count the word quiet\". They're finished. While you read a few reviews yourself, you notice \"not quiet at all\" and \"we slept so well\"."
     prompt: "What do you do with the result?"
     options:
       - text: "Drop the reviews you've just read from the count, and use the rest"
         why: "You found those two because you happened to look. Every agent counted the same way, so there are many more like them."
-      - text: "Fix the instruction, try it on 50 reviews, read those, and then do all 3,000 again"
+      - text: "Fix the instruction, try it on 50 reviews, read those, and then do all 60,000 again"
         correct: true
         why: "The mistake was in the instruction, so it's in every part. Trying 50 first shows you if the new one works before you pay for the rest."
       - text: "Have another agent check that each of the ten counted the word correctly in its share"

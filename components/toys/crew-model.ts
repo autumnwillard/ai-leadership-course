@@ -40,36 +40,36 @@ export const JOBS: Job[] = [
   {
     id: "prices",
     name: "Compare prices",
-    what: "Find out what 12 competitors charge. Each has its own website, and some hide the price behind a calculator. Gwen will use it to decide if you're too expensive.",
-    ask: "What would a clinic with 20 people pay each of these 12 companies, if it pays every month?",
-    said: "Write down the price on the website.",
+    what: "Find out what your competitors charge. Sales has 1,200 quotes that clinics got from them, in 12 stacks of 100, and many are several pages long. Gwen will use it to decide if you're too expensive.",
+    ask: "What would a clinic with 20 people pay each competitor, if it pays every month?",
+    said: "Write down the price on each quote.",
     fixed: "Write down the price for paying every month.",
-    look: "This is the price for paying a whole year ahead.",
-    source: "A checker goes back to the 12 websites",
+    look: "I read ten of these. They're the prices for paying a whole year ahead.",
+    source: "A checker goes back to some quotes from each stack",
     again: 1,
     then: {
-      right: "Every price is what a clinic would pay. You're in the middle, so Gwen leaves your price alone.",
-      copied: "The websites show the price for paying a year ahead, which is lower. Every agent copied it. You looked like the most expensive of all, and Gwen started to plan a price cut that you don't need.",
-      slip: "One price is wrong, because an agent read the wrong plan. You don't know that yet. The other 11 still show that you're in the middle.",
-      undone: "At two o'clock it was working on the sixth website. Gwen had 5 prices, and no idea about the other 7.",
+      right: "The prices are what a clinic would pay. You're in the middle, so Gwen leaves your price alone.",
+      copied: "The quotes show the price for paying a year ahead first, which is lower. Every agent copied it. You looked like the most expensive of all, and Gwen started to plan a price cut that you don't need.",
+      slip: "One stack has wrong prices, because an agent read the wrong plan. You don't know that yet. The other 11 still show that you're in the middle.",
+      undone: "At two o'clock it had read 700 of the 1,200 quotes. Gwen had prices for some of your competitors, and no idea about the others.",
       clash: "",
     },
   },
   {
     id: "tickets",
-    name: "Sort 600 tickets",
-    what: "Read 600 support tickets, in 12 stacks of 50, and sort them by what the customer needs. Gwen will have the biggest problem fixed first.",
-    ask: "What do customers need most help with? Sort these 600 tickets.",
+    name: "Sort 12,000 tickets",
+    what: "Read three months of support tickets, in 12 stacks of 1,000, and sort them by what the customer needs. Gwen will have the biggest problem fixed first.",
+    ask: "What do customers need most help with? Sort these 12,000 tickets.",
     said: "Sort your tickets into these six groups.",
     fixed: "Sort your tickets into these seven groups. One is the waitlist.",
-    look: "Eleven of these 50 are about the waitlist, and it has no group.",
-    source: "A checker goes back to the tickets",
+    look: "I read 50 of these. Eleven are about the waitlist, and it has no group.",
+    source: "A checker goes back to some tickets from each stack",
     again: 0.5,
     then: {
-      right: "The waitlist turned out to be the biggest problem, with 140 tickets. It'll be fixed first.",
-      copied: "The lead forgot a group for the waitlist, so every agent put those tickets under “Other”. There were 140 of them. It was your biggest problem, and Gwen never heard about it.",
-      slip: "One stack has some tickets in the wrong group. You don't know that yet. The waitlist is still far ahead, with about 140 tickets, so it'll be fixed first.",
-      undone: "At two o'clock it had sorted 250 of the 600. Nobody could say if the other 350 were about the same things.",
+      right: "The waitlist turned out to be the biggest problem, with 2,800 tickets. It'll be fixed first.",
+      copied: "The lead forgot a group for the waitlist, so every agent put those tickets under “Other”. There were 2,800 of them. It was your biggest problem, and Gwen never heard about it.",
+      slip: "One stack has some tickets in the wrong group. You don't know that yet. The waitlist is still far ahead, with about 2,800 tickets, so it'll be fixed first.",
+      undone: "At two o'clock it had sorted 7,000 of the 12,000. Nobody could say if the other 5,000 were about the same things.",
       clash: "",
     },
   },
@@ -119,8 +119,8 @@ const CLASHES: Record<Who, [number[], number[]]> = {
   twelve: [[0, 1, 3, 4, 6, 8, 9, 11], [1, 4, 8, 11]],
 };
 const SLIP = 7;
-/** What one agent gets done by two o'clock when there's a lot to read. */
-const DONE = 5;
+/** What one agent gets through in three hours. At that speed, four agents need under an hour and a half, so they can even do it all twice. */
+export const DONE = 7;
 
 export function run(id: JobId, { who, look, end }: Setup): Result {
   const job = jobOf(id);

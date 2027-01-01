@@ -52,10 +52,10 @@ for (const width of [1280, 390]) {
     await expect(t.getByRole("radio", { name: /Compare prices/ })).toHaveAccessibleName(/12 of 12 wrong, \$12/);
     await shot("crew-3-copied");
 
-    await pick(/^Sort 600 tickets/);
+    await pick(/^Sort 12,000 tickets/);
     await pick(/^One agent/);
     await run();
-    await expect(status).toContainText("sorted 250 of the 600");
+    await expect(status).toContainText("sorted 7,000 of the 12,000");
     await pick(/^Change the app/);
     await run();
     await expect(status).toContainText("The reminder still tells them 10:00");
@@ -66,18 +66,18 @@ for (const width of [1280, 390]) {
     // Your one look goes to the prices, the tickets get a checker, and one agent does the app.
     await pick(/^One agent/);
     await run();
-    await pick(/^Sort 600 tickets/);
+    await pick(/^Sort 12,000 tickets/);
     await pick(/A lead and 4 agents/);
     await pick("You read the first result");
     await run();
     await pick(/^Compare prices/);
     await pick("You read the first result");
-    await expect(t.getByText("nobody looks at “Sort 600 tickets” now")).toBeVisible();
+    await expect(t.getByText("nobody looks at “Sort 12,000 tickets” now")).toBeVisible();
     await pick(/^Nobody checks/);
     await run();
     await expect(t.getByText("You stopped this")).toBeVisible();
-    await pick(/^Sort 600 tickets/);
-    await pick(/goes back to the tickets/);
+    await pick(/^Sort 12,000 tickets/);
+    await pick(/goes back to some tickets/);
     await run();
     await expect(status).toContainText("$5 to do it again");
     await expect(t.getByRole("heading", { name: "Three good results, and money left over" })).toBeVisible();
@@ -88,7 +88,7 @@ for (const width of [1280, 390]) {
     // Without your look, the prices are done twice as well.
     await pick(/^Compare prices/);
     await pick("Nobody looks");
-    await pick(/goes back to the 12 websites/);
+    await pick(/goes back to some quotes/);
     await run();
     await expect(t.getByRole("heading", { name: "Three good results, and two of them were done twice" })).toBeVisible();
     await expect(status).toContainText("It cost $49");
