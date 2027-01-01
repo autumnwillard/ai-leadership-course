@@ -3,9 +3,14 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { CircleAlert, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { MAX_ANSWER } from "@/lib/written";
+import { editDraft, saveDraft } from "@/lib/written-store";
+import { useWrittenAnswer } from "./saved-answers";
 import "./write-then-compare.css";
 
 type Props = {
+  /** Stable and unique in the course, e.g. "p1-4.write-no". The answer is saved under it. */
+  id: string;
   /** What to write, and for whom. */
   prompt: string;
   /** What a good answer does, one short sentence each. The learner ticks the ones theirs does. */
@@ -18,14 +23,15 @@ type Props = {
 
 /**
  * Write an answer, then compare it with a model answer and tick off what yours does. Works like a
- * review card: nothing is graded or saved. The learner can also see the answer without writing.
+ * review card: nothing is graded, and the ticks aren't saved. What they write is, as they type
+ * (lib/written-store.ts). The learner can also see the answer without writing.
  */
-export function WriteThenCompare({ prompt, checklist, rows = 5, children }: Props) {
-  const [text, setText] = useState("");
+export function WriteThenCompare({ id, prompt, checklist, rows = 5, children }: Props) {
+  const { text, state } = useWrittenAnswer(id);
   const [shown, setShown] = useState<"compared" | "skipped" | null>(null);
   const [empty, setEmpty] = useState(false);
   const [ticked, setTicked] = useState<number[]>([]);
-  const id = useId();
+  const uid = useId();
   const boxRef = useRef<HTMLTextAreaElement>(null);
   const answerRef = useRef<HTMLHeadingElement>(null);
   // Focus moves only in response to the learner, never on first load.
@@ -37,13 +43,22 @@ export function WriteThenCompare({ prompt, checklist, rows = 5, children }: Prop
     focusTarget.current = null;
   }, [shown]);
 
+  // Save when they leave the page within the app, without waiting for the pause.
+  useEffect(() => () => void saveDraft(id), [id]);
+
   function compare() {
+    saveDraft(id);
     if (!text.trim()) {
       setEmpty(true);
       boxRef.current?.focus();
       return;
     }
     show("compared");
+  }
+
+  function retry() {
+    boxRef.current?.focus(); // the button goes away once it's saved
+    saveDraft(id);
   }
 
   function show(how: "compared" | "skipped") {
@@ -59,28 +74,30 @@ export function WriteThenCompare({ prompt, checklist, rows = 5, children }: Prop
   }
 
   return (
-    <section aria-labelledby={`${id}-prompt`} className="wtc">
+    <section id={id} aria-labelledby={`${uid}-prompt`} className="wtc">
       <div className="not-prose">
         <p aria-hidden className="wtc-h">
           Write, then compare
         </p>
-        <p id={`${id}-prompt`} className="wtc-q">
+        <p id={`${uid}-prompt`} className="wtc-q">
           {prompt}
         </p>
-        <label htmlFor={`${id}-box`} className="wtc-l">
-          Your answer <span>(not saved)</span>
+        <label htmlFor={`${uid}-box`} className="wtc-l">
+          Your answer
         </label>
         <textarea
           ref={boxRef}
-          id={`${id}-box`}
+          id={`${uid}-box`}
           rows={rows}
           value={text}
-          aria-describedby={`${id}-prompt`}
+          aria-describedby={`${uid}-prompt ${uid}-saved`}
           onChange={(e) => {
-            setText(e.target.value);
+            editDraft(id, e.target.value);
             setEmpty(false);
           }}
+          onBlur={() => saveDraft(id)}
         />
+        <SaveNote id={`${uid}-saved`} text={text} state={state} retry={retry} />
         <p role="status" className="wtc-empty">
           {empty && (
             <>
@@ -144,5 +161,42 @@ export function WriteThenCompare({ prompt, checklist, rows = 5, children }: Prop
         </div>
       )}
     </section>
+  );
+}
+
+const count = (n: number) => n.toLocaleString("en-US");
+
+/** Says where the text is: quietly when it's saved, and as an alert when it isn't. */
+function SaveNote({ id, text, state, retry }: { id: string; text: string; state: "saving" | "saved" | "failed"; retry: () => void }) {
+  const over = text.length > MAX_ANSWER;
+  const failed = state === "failed" && !over;
+  return (
+    <>
+      <p id={id} className="wtc-saved">
+        {!over &&
+          !failed &&
+          (text.trim() ? (state === "saving" ? "Saving…" : "Saved on this computer") : "What you write is saved on this computer.")}
+        {!over && text.length > MAX_ANSWER * 0.9 && ` · ${count(text.length)} of ${count(MAX_ANSWER)} characters`}
+      </p>
+      <div role="alert" className="wtc-unsaved">
+        {over && (
+          <p>
+            <CircleAlert aria-hidden /> This is too long to save, so your latest changes aren’t saved. Shorten it to {count(MAX_ANSWER)}{" "}
+            characters or fewer.
+          </p>
+        )}
+        {failed && (
+          <p>
+            <CircleAlert aria-hidden /> Not saved yet. Your text is still here, so keep this page open and check that the course is still running.
+          </p>
+        )}
+      </div>
+      {over && <p className="wtc-saved">It’s {count(text.length)} characters now.</p>}
+      {failed && (
+        <Button variant="ghost" size="sm" className="mt-2" onClick={retry}>
+          Try saving again
+        </Button>
+      )}
+    </>
   );
 }

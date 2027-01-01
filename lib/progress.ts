@@ -87,6 +87,25 @@ export async function getLatestAttempts(itemIds: string[]): Promise<Record<strin
   return latest;
 }
 
+/** What a page read from the saved answers, and when, so a newer save in the browser wins over it. */
+export type WrittenRead = { readAt: number; answers: Record<string, string> };
+
+/** The saved answer to each of the given "write, then compare" exercises. */
+export async function getWrittenAnswers(exerciseIds: string[]): Promise<WrittenRead> {
+  await ready();
+  const readAt = Date.now();
+  if (!exerciseIds.length) return { readAt, answers: {} };
+  const rows = await db.select().from(schema.writtenAnswers).where(inArray(schema.writtenAnswers.exerciseId, exerciseIds));
+  return { readAt, answers: Object.fromEntries(rows.map((r) => [r.exerciseId, r.answer])) };
+}
+
+/** Everything the learner has written. */
+export const getAllWrittenAnswers = cache(async () => {
+  await ready();
+  const readAt = Date.now();
+  return { readAt, rows: await db.select().from(schema.writtenAnswers).orderBy(asc(schema.writtenAnswers.updatedAt)) };
+});
+
 /**
  * Mastery for every objective in the course, computed from the attempt log on read (see
  * lib/mastery.ts for why). Lab check-backs count toward the objectives their lesson lists.

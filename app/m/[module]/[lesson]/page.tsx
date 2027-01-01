@@ -4,11 +4,12 @@ import { Suspense, type ReactNode } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getAllLessons, getOutline, getLesson, getQuiz, lessonKey, type OutlineLesson } from "@/lib/content";
-import { getLatestAttempts, getLessonProgressMap } from "@/lib/progress";
+import { getLatestAttempts, getLessonProgressMap, getWrittenAnswers } from "@/lib/progress";
 import { isCore, neighbors } from "@/lib/path";
 import { stepTitlesFromSource } from "@/lib/step-titles";
-import { collectCheckIds, splitSteps } from "@/lib/split-steps";
+import { collectCheckIds, collectExerciseIds, splitSteps } from "@/lib/split-steps";
 import { LessonLinks, LessonShell, type LessonGoal, type LessonLink } from "@/components/lesson/lesson-shell";
+import { WrittenAnswersProvider } from "@/components/lesson/saved-answers";
 import { Sources } from "@/components/lesson/sources";
 import { DeeperTag } from "@/components/course/deeper-tag";
 import { LabTag } from "@/components/course/lab-tag";
@@ -173,26 +174,29 @@ async function LessonWithProgress({
   atLastCore: boolean;
   moduleCode: string;
 }) {
-  const [progressMap, savedAnswers] = await Promise.all([
+  const [progressMap, savedAnswers, written] = await Promise.all([
     getLessonProgressMap(),
     getLatestAttempts(collectCheckIds(steps)),
+    getWrittenAnswers(collectExerciseIds(steps)),
   ]);
   const progress = progressMap[lessonKeyValue];
   return (
-    <LessonShell
-      lessonKey={lessonKeyValue}
-      steps={steps}
-      titles={titles}
-      goals={goals}
-      sources={sources}
-      header={header}
-      initialStep={progress?.step ?? 0}
-      completed={progress?.status === "completed"}
-      prev={prev}
-      next={next}
-      quiz={quiz}
-      deeper={{ code: moduleCode, atLastCore, lessons: more.filter((l) => progressMap[l.key]?.status !== "completed") }}
-      savedAnswers={savedAnswers}
-    />
+    <WrittenAnswersProvider value={written}>
+      <LessonShell
+        lessonKey={lessonKeyValue}
+        steps={steps}
+        titles={titles}
+        goals={goals}
+        sources={sources}
+        header={header}
+        initialStep={progress?.step ?? 0}
+        completed={progress?.status === "completed"}
+        prev={prev}
+        next={next}
+        quiz={quiz}
+        deeper={{ code: moduleCode, atLastCore, lessons: more.filter((l) => progressMap[l.key]?.status !== "completed") }}
+        savedAnswers={savedAnswers}
+      />
+    </WrittenAnswersProvider>
   );
 }
