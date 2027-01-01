@@ -58,7 +58,7 @@ describe("chat versions in the lessons", async () => {
 
   it.each(chats.map((c) => [c.lab.id, c] as const))("%s: its files can be pasted, and its steps don't need a terminal", (_, { lab, files, later, steps }) => {
     const read = readLabFiles("labs", lab.folder!, [...files, ...later]);
-    expect(read.length).toBeGreaterThan(0);
+    if (lab.id !== "u2-7") expect(read.length).toBeGreaterThan(0); // that one uses the learner's own work
     expect(joinFiles(read).length).toBeLessThan(15_000);
     expect(files.concat(later)).not.toContain("CLAUDE.md"); // it talks to an agent in the folder
     const prompts = [...steps!.matchAll(/text=\{`([\s\S]*?)`\}/g)].map((m) => m[1]).join("\n");

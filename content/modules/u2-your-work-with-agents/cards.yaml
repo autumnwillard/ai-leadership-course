@@ -158,3 +158,24 @@ cards:
       - "Moves June 4 to still open, and says what it's waiting for."
       - "Takes Ana's name off the bus, or asks her, because she never agreed to it."
       - "Keeps the lake and Ben's job as they are, since people did agree to those."
+
+  # 11 · Get help with email and updates
+  - id: u2.c.choir-tour
+    lesson: 11-email-and-updates
+    objective: u2.messages
+    prompt: "You lead a choir. You have to tell Maya, who has sung with you for nine years, that she won't have the solo on this summer's tour. In the spring you told her it was probably hers. Another singer suits the new program better. Maya will still sing in every concert, and you'd like her to lead the warm-ups. Two people have complained to you that she's often late. You ask an AI to help with the message. What do you put in your request?"
+    answer: "I'd say what Maya should know at the end: she doesn't have the solo, and I'd like her to lead the warm-ups. I'd give the true reason, which is the new program, and say that she's in every concert. I'd include the history, because she'll be thinking about what I told her in the spring. I'd leave out the complaints, or mark them 'for you only'. I'd add a few messages I've written, and ask for two versions with no promises or reasons of its own. Or I'd write it myself, and only ask what she might misread."
+    rubric:
+      - "Tells the AI what was said in the spring, because Maya will remember it."
+      - "Gives the true reason, and keeps the complaints out of the message."
+      - "Asks it not to add promises or reasons, or writes it and asks only what could be misread."
+
+  - id: u2.c.allotment-update
+    lesson: 11-email-and-updates
+    objective: u2.messages
+    prompt: "You look after a community garden, and you send the members an update every month. You gave an AI your rough notes and said, \"Turn these into my update.\" It wrote a page with a heading for everything, from the new bench to the lost gloves. In the middle it says that members have to renew by Friday or lose their plot. What do you change in your request?"
+    answer: "I'd say who reads it and what they should do afterward: \"This is for members, who read it on their phones. They need to know that they have to renew by Friday. Put that first. Leave out what they don't need, use only what's in the notes, and keep it under 100 words.\" I'd also ask for a list of what it left out and any note it wasn't sure about. Then I'd check the date, and look for anything I didn't write."
+    rubric:
+      - "Says who the readers are and what they have to do, and puts that first."
+      - "Sets a length, and asks it to leave things out without adding any."
+      - "Checks what was left out or added before sending it."

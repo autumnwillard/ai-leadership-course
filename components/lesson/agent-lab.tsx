@@ -183,6 +183,14 @@ const Steps = ({ children }: { children: ReactNode }) => (
 );
 
 function ChatVersion({ labsDir, folder, chat }: { labsDir: string; folder: string; chat: InChatProps }) {
+  if (!chat.files?.length)
+    return (
+      <div className="in-chat space-y-6">
+        <LabSection n={1} title="Run it">
+          <Steps>{chat.children}</Steps>
+        </LabSection>
+      </div>
+    );
   return (
     <div className="in-chat space-y-6">
       <LabSection n={1} title="Give it the files">

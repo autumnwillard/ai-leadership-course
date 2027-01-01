@@ -3,7 +3,7 @@ code: U2
 title: "Your work with agents"
 block: use
 hours: 4.25
-summary: "Use AI for the work you already do. You start by setting up a folder for one job you do every week. Then you use AI for meetings, email, customer feedback and numbers, connect it to your files, and turn your weekly job into a skill."
+summary: "Use AI for the work you already do: getting ready for meetings, writing emails and updates, summarizing feedback, looking into numbers, and opening your team's files. You learn what to tell it, how to check what matters in a few minutes, and you keep a folder set up for your own job."
 artifact: "a folder for one job you do every week, with your rules, the steps, a good example and a log of what you've had to fix, and a skill made from it"
 objectives:
   - id: u2.research
@@ -22,6 +22,8 @@ objectives:
     text: "Write down what an agent needs for a job you do every week, and improve it from what you've had to fix."
   - id: u2.meetings
     text: "Get ready for a meeting with what only you know, and send a follow-up that says only what people agreed to."
+  - id: u2.messages
+    text: "Get help with a message or an update by giving the AI what only you know, and catch what it added before you send it."
 
 lessons:
   - slug: 07-your-agent-setup
@@ -48,6 +50,7 @@ lessons:
       title: "Set up a folder for your own work"
       minutes: 15
       where: either
+      chat: true
       whereWhy: "In the terminal, the agent writes the files and reads them every time. In a chat, you keep one note and paste it in."
       folder: u2-7-agent-setup
   - slug: 10-meetings
@@ -62,8 +65,16 @@ lessons:
         practice: "Send a follow-up that matches what people said"
   - slug: 11-email-and-updates
     title: "Get help with email and updates"
-    summary: "Planned."
+    summary: "Write a message you've been putting off, answer a long thread, and turn rough notes into an update that people finish."
     minutes: 15
+    objectives: [u2.messages]
+    goals:
+      - text: "Ask an AI for a difficult message by giving it the facts and the history that only you know."
+        practice: "Write the request for a broken promise"
+      - text: "Find the promises, dates and decisions in a draft that aren't yours."
+        practice: "Answer a long thread without agreeing to things"
+      - text: "Turn rough notes into an update that starts with what the reader has to do."
+        practice: "Turn rough notes into an update people finish"
   - slug: 01-research-and-synthesis
     title: "Check an agent's summary of customer feedback"
     summary: "Have an agent summarize a pile of customer feedback and check its own quotes, then decide what counts as the same problem and who really asked for what."
