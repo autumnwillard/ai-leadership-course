@@ -83,15 +83,15 @@ The amount of AI code never changed, only the whole that it was part of. Google 
 
 ## Have an agent check a summary, then ask what's missing
 
-An agent is very good at checking sums. In this lab you'll see how far that gets you. Merrow, a made-up group of 30 small hotels, also has an AI assistant, and its owners are deciding how many seats to renew. A manager called Jude has made them a cheerful page from an export, which is a file downloaded from the assistant. You've already practiced the main part above, so if you can't run this now, go on to the next step.
+An agent is very good at checking sums, and it's good at spotting what might be missing. In this lab you'll see how far that gets you, and what it still needs from you. Merrow, a made-up group of 30 small hotels, also has an AI assistant, and its owners are deciding how many seats to renew. A manager called Jude has made them a cheerful page from an export, which is a file downloaded from the assistant. You've already practiced the main part above, so if you can't run this now, go on to the next step.
 
 <AgentLab
   id="j4-3"
-  goal="Have an agent check a summary where every number is right, find out what it couldn't know, and redraw the chart for the decision."
+  goal="Have an agent check a summary where every number is right, give it the one fact it can't find out, and redraw the chart for the decision."
   permissions="accept edits. The agent saves one chart in the lab folder. It will ask before it runs a small program to do the counting, and that's fine here"
   questions={[
-    "Which problem did the agent find by itself, and which one did it miss?",
-    "What did you find out by asking who isn't in the export?",
+    "Which problems did the agent find by itself, and what did it need somebody to tell it?",
+    "What changed once you knew how many seats Merrow pays for?",
     "How many seats would you tell the owners to renew, and what would you ask before that?",
   ]}
 >
@@ -103,7 +103,7 @@ An agent is very good at checking sums. In this lab you'll see how far that gets
   text={`Jude made summary-for-the-owners.html from usage-export.csv. The owners will use it to decide whether to renew all of our seats. Check every number in it against the export and tell me if it's right. Keep it short.`}
 />
 
-**2. Ask your own questions first.** Look at the agent's answer, and at one or two rows of `usage-export.csv`. Out of what is the 88%? Who might not be in this file at all? Write down what you'd ask Jude, and then paste Jude's reply:
+**2. Get the number it can't have.** Look for anything in the agent's answer that it couldn't check, or that it says you should ask about. Out of what is the 88%? Who might not be in this file at all? Write down what you'd ask Jude, and then paste Jude's reply:
 
 <Prompt
   label="Prompt 2: what Jude tells you"
@@ -124,18 +124,18 @@ For each of the two numbers in Jude's summary, answer these with figures from th
 <Prompt label="Your terminal" text={`node check.mjs`} />
 
 <LookFor>
-**The agent probably found the second problem.** Jude's page says that regular users finish 47% more than everybody else. The export also has last year's figures, and they show that regular users were already well ahead. Compared with themselves a year earlier, they finish 10% more. Everybody who tried the assistant, taken together, finishes about 5% more.
+**It probably saw that regular users were ahead already.** Jude's page says that regular users finish 47% more than everybody else. The export also has last year's figures, and they show that regular users were already well ahead. Compared with themselves a year earlier, they finish 10% more. Everybody who tried the assistant, taken together, finishes about 5% more.
 
-**It probably missed part of the first one.** We tried this twice, with a workhorse-tier model. Both times it told us that the 88% was correct and that 29 people hadn't used the assistant in September. It was really 213 seats out of 420, because 184 people had never opened it, and people like that have no row. One time it even suggested telling the owners that "53% of staff" used it regularly, when it was 30% of the seats.
+**It probably asked about the missing seats too.** The export only has people who have opened the assistant. We ran this five times in December 2026, on the workhorse tier, and each time the agent said that people who never opened it might be missing. In two earlier runs, it didn't notice. If yours didn't either, ask it: "Who could never have ended up in this file?"
 
-**If yours asked who was missing from the export, it did better than ours.** It still needed Jude to answer.
+**It can't tell you how many.** Jude's reply changes the answer a lot. 184 people with a seat had never opened the assistant, so the 88% was really 207 seats out of 420, or 49%. Only 30% of the seats were used regularly.
 
 **In the version for the owners,** look at the teams. Duty managers and housekeeping leads have 150 seats, and only six of those people used the assistant on four or more days.
 </LookFor>
 
 </AgentLab>
 
-The agent could compare people with last year because that was in the file. The people who never opened the assistant weren't in it, and nothing in the file said so. That's the part you add: ask how the data was collected, and who could never have ended up in it.
+The agent could compare people with last year because that was in the file. It could also tell you that somebody might be missing. But it couldn't tell you how many, because that number was never in the folder, and only a person at Merrow had it. That's the part you add: ask how the data was collected, and go and get the number.
 
 </Step>
 
@@ -177,7 +177,7 @@ Yours may end differently. You could decide not to buy the tutor at all, or keep
 - A chart can mislead you when **every number on it is right**.
 - Ask **out of what, who isn't in it, compared with what, and since when**.
 - The widest frame isn't always the fair one. **Start from what you're deciding.**
-- An agent can check the sums. **It can't see people who aren't in the file,** so ask how the data was collected.
+- An agent can check the sums, and it can tell you **who might be missing** from a file. **Only a person can tell you how many,** so ask whoever collected the data.
 - Say **what the numbers show, what they don't, and what you'd do**.
 </Callout>
 
