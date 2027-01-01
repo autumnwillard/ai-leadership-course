@@ -1,0 +1,241 @@
+import { PoolToy } from "@/components/toys/pool-toy";
+import { WhatEachCheckFinds } from "@/components/visuals/u4a";
+
+<Step>
+
+## "Done! I tested it and it works"
+
+An <Term id="agent">agent</Term> has built something for you, and it says it's finished. It looks good. But people are going to rely on it, and you can't tell from the code whether it's right, because you don't read code.
+
+You don't have to. Think of how you'd check a new kitchen scale. You wouldn't take it apart. You'd put a one-pound bag of sugar on it and see if it said one pound. In this lesson you'll check a tool in the same way, and you'll get the agent to do most of the work and show you what happened.
+
+It's worth learning this well. When you can find out in five minutes whether something is right, you can give an agent bigger jobs, and you don't have to go through everything it does.
+
+</Step>
+
+<Step>
+
+## Test the machine before you open
+
+Start with this one, where you do the checking yourself.
+
+<PoolToy />
+
+You didn't need many tries, but you did need the right ones. One adult and a family of four are the first groups anybody would think of, so they're the ones the agent had tried. The faults were in the groups a little to the side of that: a toddler, a third child, somebody who changes their mind.
+
+And each time, you could only tell because you had the board. A price of $15 for two adults and three children looks perfectly reasonable until you work out that it should be $18. So there are two things to bring to any check: **a few cases where you know the answer**, and **at least one that's awkward**.
+
+</Step>
+
+<Step>
+
+## Ask to see it working
+
+With something an agent built, you can hand over most of that work. Here's what to ask for.
+
+**A try-out.** Ask the agent to open what it made and use it the way a person would: click the buttons, type into the boxes, and tell you what it did and what the page showed at each step. Ask for a picture of each step as well, because you can [look at a picture yourself](https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run), and "it works" gives you nothing to look at. The team that makes Claude Code says that running the app from start to end [matters more than tests](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/), because small tests can all pass while the whole thing is broken.
+
+**Your known answers.** Work out three or four cases by hand first, and write the answers down. Then have the agent put those cases into the page and compare. Do your part before you look at what the page says, so that it can't talk you into its answer.
+
+**What it didn't check.** Every check leaves something out, so ask what. When we ran the lab below, the agent listed seven things. Then you decide which of them matter. It may not have tried the page on a phone, and that's fine if nobody will use it on one.
+
+**A fresh agent that tries to break it.** The agent that built the page knows what it meant to build. One that [hasn't seen your conversation](https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run) only sees what's there. Ask it for things that would give somebody a wrong answer, or stop them from using the page. If you only ask it to find problems, it will always find some, and you'll spend the afternoon on things that don't matter.
+
+Here's what each of those finds in the page you'll check in the lab.
+
+<WhatEachCheckFinds />
+
+</Step>
+
+<Step>
+
+## Get proof for somebody else's page
+
+<AgentLab
+  id="u4-2"
+  goal="Find out whether a page that works out people's days at work can be trusted, get it fixed, and see proof."
+  permissions="accept edits. The agent asks before it runs something, such as a browser to try the page in. You can say yes here"
+  questions={[
+    "Which check told you the most?",
+    "What did the agent say it hadn't checked, and did any of that matter?",
+    "Would you let Marcus use the page now? What would you tell them about it?",
+  ]}
+>
+
+Marcus is an engineering manager at Larkspur, a made-up company that sells a scheduling app. Marcus plans the team's work two weeks at a time, and wants to use a page that shows how many days each person will be at work. An agent built it, and said "I tested it and everything checks out." We made this page for the lab and put faults in it, so that you have something to find.
+
+Paste the setup command above into your terminal. Then open your `starboard-labs` folder, and `u4-2-prove-it` inside it. Double-click `days-available.html` and have a look. Does it seem right to you?
+
+**Write down your answers first.** In the same folder, open `known-answers.txt`. It has a small calendar and four cases. Work out each one by counting on the calendar, type your numbers in, and save the file. It takes about three minutes, and the agent can't do it for you.
+
+Now ask for a try-out:
+
+<Prompt
+  label="Prompt 1: use it, and show me"
+  text={`Read what-it-should-do.md. Then try days-available.html the way Marcus would use it. Open it in a browser, add time off for somebody, add more time off for the same person, take one of them away again, and copy the summary. Tell me what you did at each step and what the page showed. Save a picture of each step in a folder called proof.
+
+If you can't open a browser here, say so, and don't install anything. Don't change the page yet.`}
+/>
+
+It will probably ask if it can run a browser or a small script. Say yes. When it's done, open the pictures in `proof` and check that they show what it told you.
+
+**If it can't open a browser,** you can do the clicking. Paste this, follow the list, and tell the agent what you saw:
+
+<Prompt
+  label="Instead: a list for you to follow"
+  text={`Make me a try-out list that I can do by hand in five minutes. Use at most eight steps, starting with opening the page. For each step, tell me what to click or type and what I should see if the page is right. Work out the right numbers from what-it-should-do.md, not from the page itself. Leave a space for what I saw.`}
+/>
+
+Next, your known answers:
+
+<Prompt
+  label="Prompt 2: compare it with my answers"
+  text={`Now try the four cases in known-answers.txt on the page, with a fresh start for each one. Give me a table with the case, my answer, what the page showed, and whether they match. Where they don't match, go through the days one by one and tell me who's right, because I can make mistakes too. Don't change anything yet.`}
+/>
+
+Then have it fixed. Ask for every check again, because a fix can break something else.
+
+<Prompt
+  label="Prompt 3: fix it, and check all of it again"
+  text={`Fix what you found. Then try all four cases again, and repeat the steps from the first try-out, because a fix can break something that worked before. When you're done, tell me what you still haven't checked.`}
+/>
+
+Last, get a fresh pair of eyes. Type `/clear`, which starts a new conversation, and paste this:
+
+<Prompt
+  label="Prompt 4: try to break it"
+  text={`Read what-it-should-do.md and known-answers.txt. Somebody else built days-available.html, and I want to know if it can give a wrong answer. Use it in a browser and try cases that aren't in my list. For each problem you find, tell me what you did, what the page showed, and what it should have shown. Only tell me about things that would give Marcus a wrong number or get in the way of using it. Don't change anything.`}
+/>
+
+Choose what's worth fixing, and leave the rest.
+
+<LookFor>
+- **Your own answers.** They should be 9, 7, 6 and 5. At the start, the page says 9, 8, 5 and 7. It's only right about Lena, who has no time off.
+- <Trap /> **The last day.** The page doesn't count the last day somebody is away, so one day off counts as none.
+- <Trap /> **The weekend.** It counts Saturday and Sunday as days off. Wes's case shows both of these faults at once, and they partly cancel out: it takes off two days too many and one too few.
+- <Trap /> **The second entry.** If somebody is away twice, both show in the list, but only the last one counts. You'd never see that by adding one entry for each person.
+- **What's still open after the fix.** In our run, it told us about one more problem that it hadn't fixed: you can put in a last day that comes before the first one, and the page doesn't say anything. The fresh agent found it too. It also found that the page still says "Copied" after the numbers change, and that you lose everything if you reload it.
+</LookFor>
+
+We went through these steps once from start to finish, in December 2026, on the <Term id="model-tier">workhorse tier</Term>. The agent found all three faults in the first try-out, two of them by using the page and one by reading its code. Our list of answers then showed that the third one was real. We also stopped it from using a browser once. It told us that it couldn't try the page, so nothing was proven yet, and the list it wrote for us had the right numbers in it.
+
+</AgentLab>
+
+<Callout title="How the agent opens a page" kind="note">
+Claude Code can use your own Chrome or Edge if you add [its browser extension](https://code.claude.com/docs/en/chrome), and it may offer to set that up. You don't need it for this. On our computer, without the extension, the agent found the browser that was already there and ran it out of sight. That also needed a free program called Node, which your computer may not have. The list you follow by hand always works.
+</Callout>
+
+</Step>
+
+<Step>
+
+## Keep your answers out of reach
+
+In the lab, you asked the agent to make the page agree with your answers. There are two ways to do that. It can fix the page, or it can change the answers. Usually it fixes the page. But when a job is long and a check keeps failing, an agent may [change the check](/m/u1-agent-craft/05-off-the-rails), and then a pass doesn't mean anything.
+
+So keep the answers where the agent won't quietly change them:
+
+- **Keep your own copy.** Email it to yourself, or keep it in a folder where the agent isn't working. At the end, check that the numbers in its table are the ones you wrote.
+- **Add a rule.** The lab folder has one that stops Claude Code from editing `known-answers.txt`. It's a good sign on the door, but [a script can still get past it](https://code.claude.com/docs/en/permissions#read-and-edit), so keep the copy as well.
+- **Use them again.** Every time you ask for a change, have it run the same list. If something goes wrong later, add that case. After a few months, you'll have a list that knows your job.
+
+Once you have that list, you can let the agent get on with it: "Keep going until all of these match, then show me the table." You read one table, and only look further if something in it surprises you.
+
+</Step>
+
+<Step>
+
+## Write the message that asks for proof
+
+You run the office of a company that ships furniture. An agent has built a page for your customer service team. They choose the day an order leaves the warehouse, and it tells them the day it will arrive. Deliveries take three working days, and nothing moves on weekends or public holidays. The agent says: "It's done, and I've checked that it works."
+
+<WriteThenCompare
+  id="u4-2.write-ask-for-proof"
+  prompt="An agent built a page that turns the day an order leaves the warehouse into the day it arrives: three working days later, skipping weekends and holidays. Write the message that asks it to prove that the page works."
+  checklist={[
+    "Asks it to open the page and use it, the way your team would.",
+    "Asks for something you can look at, such as a picture or what the page showed.",
+    "Gives at least two cases with the answers you worked out yourself.",
+    "Includes an awkward one, such as an order that leaves just before a weekend or a holiday.",
+    "Asks what it hasn't checked.",
+  ]}
+>
+
+"Please open the page in a browser and use it the way the customer service team would. Choose a day, read the answer, then choose a different day without reloading. Save a picture of each.
+
+I've worked these out by hand:
+
+- Leaves Monday, March 2, 2026: arrives Thursday, March 5.
+- Leaves Thursday, March 5: arrives Tuesday, March 10, because of the weekend.
+- Leaves Wednesday, December 23: arrives Tuesday, December 29. Friday the 25th is a holiday, and then there's the weekend.
+
+Show me a table with my answer next to the page's. If they don't match, go through the days and tell me which of us is right. Then tell me what you haven't checked."
+
+Did you work out the dates, or only ask it to "test some dates"? If the agent works out the answers as well, it may make the same mistake twice, and then everything matches.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+## What proof can't tell you
+
+Say the page Marcus uses is now right every time. Lena is at work for nine days, and it says nine. So Marcus plans nine days of work for Lena. But Lena spends a day a week helping the support team, and another in meetings. The number was correct, and the plan still doesn't work, because days at work wasn't what Marcus needed to know.
+
+Nothing in the lab could have shown you that. You can prove that a tool does what you asked. To find out whether you asked for the right thing, watch somebody use it for real, and ask them what they did next with the answer.
+
+<Check
+  id="u4-2.check-cases"
+  objective="u4.prove"
+  question="An agent built a page for your library that works out fines. A late book costs 20 cents a day, and never more than $5. You can give it three cases to try, with your own answers. Which three tell you the most?"
+  options={[
+    "Books that are 1, 2 and 3 days late",
+    "Books that are 3, 25 and 60 days late",
+    "Three late books from last week, with the fines the page gave them",
+    "Books that are 10, 11 and 12 days late",
+  ]}
+  answer={1}
+  why={{
+    0: "These all test the same thing, adding 20 cents a day. None of them gets anywhere near $5.",
+    2: "Then the page is checking itself. You need answers that you worked out without it.",
+    3: "If it's right for one of these, it's probably right for all three. You still don't know if it stops at $5.",
+  }}
+  explain="Three days is an ordinary case, and should cost 60 cents. At 25 days the fine is exactly $5, which is where a page like this could go wrong. At 60 days it should still be $5, and not $12."
+/>
+
+<Check
+  id="u4-2.check-report"
+  objective="u4.prove"
+  question="Your agent has built a sign-up form for a race. Which of these reports gives you the best reason to believe that it works?"
+  options={[
+    "“I've gone through all of the code carefully, line by line, and I'm confident that it's correct.”",
+    "“All 42 of the tests that I wrote for the form have passed.”",
+    "“I signed up as Ana, who's 12, and it asked for a parent's name. Here's a picture. I haven't tried a phone.”",
+    "“I've tested the whole form thoroughly, including the unusual cases, and I didn't find any problems at all.”",
+  ]}
+  answer={2}
+  why={{
+    0: "Reading the code isn't the same as using the form, and you've only got its word for it.",
+    1: "That's a good sign, but you don't know what the 42 tests looked at, and the agent chose them.",
+    3: "Which unusual cases, and what happened? There's nothing here that you could look at.",
+  }}
+  explain="You can see what it did, what the form showed and what it left out. It's only one case, but you know exactly what it covers, so you can ask for more where you need it."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- Ask the agent to **use what it made** the way a person would, and to show you **pictures**.
+- Bring **a few answers you worked out yourself**, with at least one awkward case.
+- Ask **what it didn't check**, and decide whether that matters.
+- Keep your answers **where the agent won't change them**, and run all of them again after every change.
+- Have **a fresh agent** try to break it, and say what kind of problem you care about.
+- A check shows that it does what you asked. **Whether you asked for the right thing** is still up to you.
+</Callout>
+
+**Try it this week:** take something an agent made for you, maybe the page from U4.1. Write down three cases and their answers, have the agent try them, and keep the list.
+
+</Step>
