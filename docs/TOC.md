@@ -30,11 +30,11 @@
 >
 > ⭐ marks a **core** lesson in the Use block. The other Use lessons are optional. They come last in their module, and the app labels them "Optional". Every lesson in the other blocks is core, except that the role track a learner didn't choose is optional for them.
 >
-> **Total ≈ 30 h:** Use 11.5 · Judge 4.65 · Lead 2.1 · Engineering 3.9 · Product 6.65 · Capstones 2.5 (with slack for labs running long). **34 agent labs.**
+> **Total ≈ 33 h:** Use 14.1 · Judge 4.65 · Lead 2.1 · Engineering 3.9 · Product 6.65 · Capstones 2.5 (with slack for labs running long). **38 agent labs.**
 
 ---
 
-# Shared: Use (11.5 h)
+# Shared: Use (14.1 h)
 
 ### U0. Start here (0.6 h)
 1. ⭐ **What AI is, and what this course is for.** The basics with no background assumed: how today's AI works, chat vs. agent, what it's good and bad at, and where the course takes you.
@@ -51,8 +51,8 @@
 6. 🧪 [T] **Check the plan before the work starts.** Answer the plan's questions with what only you know, choose where the agent stops, and undo a step.
 
 ### U2. Your work with agents (4.25 h)
-1. ⭐ 🧪 [T] **Check an agent's summary of customer feedback.** Tickets, NPS comments and transcripts → catch the fabricated quote.
-2. ⭐ 🧪 [T] **Find out what's behind a number.** A usage export → catch the wrong cohort definition.
+1. ⭐ 🧪 [T] **Check an agent's summary of customer feedback.** Tickets, NPS comments and transcripts → a summary in minutes, a script that matches the quotes, and the judgment that's left for you.
+2. ⭐ 🧪 [T] **Find out what's behind a number.** A usage export → the same question with and without a rule that only you know.
 3. ⭐ 🧪 [T] **Connect an agent to your files, safely.** Connect a read-only server, then a write tool, and see exactly what you granted.
 4. ⭐ 🧪 [T] **Turn a job you repeat into a skill.** Take the corrections you keep making, write them up, and test the result in a new session.
 5. 🧪 [T/C] **Get honest criticism of your writing.** The agent as drafter, critic and editor, and how to beat sycophancy.
@@ -206,6 +206,6 @@ Two different uses of AI, kept apart on purpose: P2 is AI in the team's *own pro
 ## Reference (always available)
 - **Glossary:** ~90 terms, with hover popovers.
 - **Ask cards:** every "When your team proposes X" card in one place.
-- **Labs index:** all 34 agent labs, filterable by where, model tier and effort.
+- **Labs index:** all 38 agent labs, filterable by where, model tier and effort.
 - **Toolkit:** your artifacts and templates.
 - **Review queue:** spaced-repetition review.

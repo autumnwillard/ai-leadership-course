@@ -2,7 +2,7 @@
 
 Interactive, local-first course on using, judging and leading with AI, for product and engineering managers. See [SPEC.md](SPEC.md), the approved outline in [docs/TOC.md](docs/TOC.md), and the visual design in [docs/DESIGN.md](docs/DESIGN.md).
 
-> All 84 lessons in the outline ([docs/TOC.md](docs/TOC.md)) are written. A lesson that's added to the outline before it's written shows as "Coming later" in the app, which never counts it in your progress.
+> All 89 lessons in the outline ([docs/TOC.md](docs/TOC.md)) are written. A lesson that's added to the outline before it's written shows as "Coming later" in the app, which never counts it in your progress.
 
 ## Run it
 
