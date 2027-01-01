@@ -46,8 +46,8 @@
 5. **Find out where to start.** The diagnostic: 12 "what would you do?" scenarios. It recommends up to three modules to start with.
 
 ### U1. Agent craft (2.25 h)
-1. ⭐ 🧪 [T] **Watch an agent work.** A first real run, twice, then something only you know that changes the list. Then the picture of what happened (context window, tools, non-determinism), drawn on your own session.
-2. ⭐ 🧪 [T] **Tell an agent what you want, and how to check it.** The same question asked with and without what only you know, plus a check the agent can run itself, including "open it and use it". Restating the brief first is for long or hard-to-redo jobs.
+1. ⭐ 🧪 [T/C] **Watch an agent work.** A first real run, twice, then something only you know that changes the list. Then the picture of what happened (context window, tools, non-determinism), drawn on your own session.
+2. ⭐ 🧪 [T/C] **Tell an agent what you want, and how to check it.** The same question asked with and without what only you know, plus a check the agent can run itself, including "open it and use it". Restating the brief first is for long or hard-to-redo jobs.
 3. ⭐ 🧪 [T] **Answer an agent that stops, or stop it yourself.** Read a good stop and answer it, then interrupt, rewind and restart by changing your own mind. Spot loops, scope creep and test-gaming, and keep the check where the agent can't change it.
 4. ⭐ 🧪 [T] **Check an agent's work in ten minutes.** Read the risky changes yourself, ask for evidence, have the agent use what it made, and ask what nobody checked.
 5. 🧪 [T] **Stop repeating yourself to an agent.** Sort notes between a prompt, `CLAUDE.md` and a skill, then `CLAUDE.md` as "rules I'm tired of repeating," with outputs compared with and without it.
@@ -57,7 +57,7 @@
 1. ⭐ 🧪 [T/C] **Set up a folder for your own work.** One weekly job of the learner's own, its rules and steps in one place, and a log that shows what to add next.
 2. ⭐ **Use AI before and after a meeting.** Get ready for a real meeting, then turn the notes into decisions and actions, and check what nobody actually agreed to.
 3. ⭐ **Get help with email and updates.** Answer a long thread, write a hard message and turn rough notes into an update, in the learner's own voice.
-4. ⭐ 🧪 [T] **Check an agent's summary of customer feedback.** Tickets, NPS comments and transcripts → a summary in minutes, a script that matches the quotes, and the judgment that's left for you.
+4. ⭐ 🧪 [T/C] **Check an agent's summary of customer feedback.** Tickets, NPS comments and transcripts → a summary in minutes, a script that matches the quotes, and the judgment that's left for you.
 5. ⭐ 🧪 [T] **Find out what's behind a number.** A usage export → the same question with and without a rule that only you know.
 6. ⭐ 🧪 [T] **Connect an agent to your files, safely.** Connect a read-only server, then a write tool, and see exactly what you granted.
 7. ⭐ 🧪 [T] **Turn a job you repeat into a skill.** Take the corrections you keep making, write them up, and test the result in a new session.

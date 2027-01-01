@@ -230,7 +230,7 @@ function Continue({ m }: { m: HomeModel }) {
           )}</span>
       </div>
       {n.lab && (
-        <div className="read-row read-lab labs-only">
+        <div className={`read-row read-lab ${n.lab.chat ? "" : "labs-only"}`}>
           <span>
             Agent lab · <LabTag where={n.lab.where} />
           </span>

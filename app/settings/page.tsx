@@ -14,7 +14,7 @@ export default function SettingsPage() {
       <header className="set-head">
         <p className="set-kicker">Ship systems</p>
         <h1 className="set-title">Settings</h1>
-        <p className="set-lede">How Starboard sounds and moves on this device, whether it shows labs, which track you take, and the job you do every week. Sound and Motion are in the top bar too.</p>
+        <p className="set-lede">How Starboard sounds and moves on this device, which labs it shows, which track you take, and the job you do every week. Sound and Motion are in the top bar too.</p>
       </header>
 
       <Panel label="Display" meta="Saved in this browser">

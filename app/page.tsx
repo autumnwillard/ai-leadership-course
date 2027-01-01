@@ -144,7 +144,7 @@ function menuItems(m: HomeModel): MenuItem[] {
       href: "/labs",
       status: (
         <>
-          <span className="nolabs-only">Turned off in Settings</span>
+          <span className="nolabs-only">Chatbot versions only</span>
           <span className="labs-only gm-status-in">
             <Num>
               {m.labs.done}/{m.labs.total}

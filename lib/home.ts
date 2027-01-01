@@ -58,7 +58,7 @@ export type HomeLesson = {
   time: Time;
   moduleCode: string;
   moduleTitle: string;
-  lab?: Pick<LabMeta, "where" | "title">;
+  lab?: Pick<LabMeta, "where" | "title" | "chat">;
 };
 
 /** One lesson as the brain draws it and its card describes it. `block` is the index into `brain.blockIds`. */
@@ -205,7 +205,7 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
     time: l.time,
     moduleCode: l.module.code,
     moduleTitle: l.module.title,
-    lab: l.lesson.lab && { where: l.lesson.lab.where, title: l.lesson.lab.title },
+    lab: l.lesson.lab && { where: l.lesson.lab.where, chat: l.lesson.lab.chat, title: l.lesson.lab.title },
   });
 
   const core = corePath(lessons, progress);
@@ -244,7 +244,7 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
     const isStarted = l === started;
     const step = isStarted ? Math.min(steps, (progress[l.key]?.step ?? 0) + 1) : 0;
     const part = (min: number) => Math.round((min * (steps - step + 1)) / steps);
-    const left = isStarted ? { read: Math.max(1, part(l.time.read)), lab: part(l.time.lab) } : l.time;
+    const left = isStarted ? { read: Math.max(1, part(l.time.read)), lab: part(l.time.lab), chat: part(l.time.chat) } : l.time;
     return { ...toLesson(l), started: isStarted, step, steps, left };
   };
 

@@ -5,11 +5,13 @@ import { AgentLoop, TwoPaths } from "@/components/visuals/u1";
 
 ## What we're going to do
 
-You're going to give an <Term id="agent">agent</Term> a small job, twice. Then you'll look at what it read, and tell it something that wasn't in there. Before that, you'll look back at a job an agent has already done, so you know what to watch for.
+In U0.1 you had AI do one of your own jobs. This time the job is made up, so that you can look closely at how the work gets done: what the AI read, what it had to guess, and what only you could have told it. That's how you find out what to change when one of your own jobs comes back wrong.
+
+You're going to give AI a small job, twice. Then you'll look at what it had to work with, and tell it something that wasn't in there. Before that, you'll look back at a job that an <Term id="agent">agent</Term>, an AI that can open files and do things on a computer, has already done. That way you know what to watch for.
 
 Here's the job. You run your team's Monday planning meeting, and it starts at 10:00. In three meetings last week, people agreed to do various things, like fix a bug or call a customer back. It's up to you to bring one list of who promised what and by when, because anything that isn't on the list tends to get forgotten. The promises are scattered through three sets of notes, and going through them by hand is slow.
 
-You're going to hand that to Claude Code, an agent that can open files and do work on your computer. You use it in a terminal, which is the window where you type commands instead of clicking on things. If you've never opened one, that's fine. There's a guide just before you need it.
+You can hand that job over in two ways. One is Claude Code, an agent that opens the files on your computer by itself and shows you each step. You use it in a terminal, which is the window where you type commands instead of clicking on things. The other is any chatbot, where you paste in the notes yourself. You can choose when you get to the lab.
 
 <Predict
   id="u1-1.predict-first-move"
@@ -20,7 +22,7 @@ You're going to hand that to Claude Code, an agent that can open files and do wo
     "Asks you clarifying questions before doing anything",
     "Searches the web for a meeting-notes template",
   ]}
-  explain="It almost always reads the files first. When you send your request, the AI hasn't seen what's in them. It only knows you mentioned some notes, so it has to open them before it can do anything useful. See if you can spot this happening when you run it."
+  explain="It almost always reads the files first. When you send your request, the AI hasn't seen what's in them. It only knows you mentioned some notes, so it has to open them before it can do anything useful. If you do the lab in a terminal, you can watch it happen."
 />
 
 </Step>
@@ -37,7 +39,7 @@ It has answered, and it sounds sure about everything. This one skipped some of t
 
 <TraceToy />
 
-You can do the same with any agent. Ask what it would have had to read to know this, then look for that file in its steps. If you can't run the lab below, you've now practiced the main part of it. If you can, you'll watch those steps appear as the agent works.
+You can do the same with any agent. Ask what it would have had to read to know this, then look for that file in its steps. If you can't do the lab below, you've now practiced the main part of it. If you do it in a terminal, you'll watch those steps appear as the agent works.
 
 </Step>
 
@@ -45,8 +47,10 @@ You can do the same with any agent. Ask what it would have had to read to know t
 
 ## Try it
 
-<Callout title="First time using Claude Code?" kind="note">
-You'll need to install it, and you'll need a paid Claude plan or a Claude Console account. The [quickstart](https://code.claude.com/docs/en/quickstart) gives you one command to paste for Mac, Linux or Windows. The first time you run `claude`, it walks you through signing in. If you've never used a terminal, start with the [terminal guide](https://code.claude.com/docs/en/terminal-guide).
+<Callout title="A terminal or a chatbot?" kind="note">
+**In a chatbot,** there's nothing to install. Use the one you used in U0.1, or any other.
+
+**In a terminal,** you see more of what the agent does, and most of the later labs work that way. You'll need to install Claude Code, and you'll need a paid Claude plan or a Claude Console account. The [quickstart](https://code.claude.com/docs/en/quickstart) gives you one command to paste for Mac, Linux or Windows. The first time you run `claude`, it walks you through signing in. If you've never used a terminal, start with the [terminal guide](https://code.claude.com/docs/en/terminal-guide).
 </Callout>
 
 <AgentLab id="u1-1">
@@ -93,6 +97,42 @@ The story is set on Monday, November 2, 2026. If the agent mentions that your co
 
 This lab started in manual mode, which is why it asked before saving, so that you'd see each step. Every lab sets its own mode in the setup command. If you type plain `claude` for your own work, it will [probably start in auto mode](https://code.claude.com/docs/en/permission-modes#which-mode-a-session-starts-in) and ask you much less, because a second AI model checks its actions for you. That's fine for most everyday work, and J5.2 covers what it can miss.
 
+<InChat files={["notes/2026-10-27-planning.md", "notes/2026-10-29-eng-standup.md", "notes/2026-10-30-customer-call.md"]}>
+
+The files are notes from three meetings at Larkspur, a made-up company that sells scheduling software. We use it for examples all through the course. Put this under the notes and send it:
+
+<Prompt
+  label="Prompt 1"
+  text={`Today is Monday, November 2, 2026. I've given you the notes from three meetings. List the action items in one table with columns Action, Owner, Due, Source (which notes it came from). Only include what's actually in the notes.`}
+/>
+
+The prompt gives the date because this story is set on that Monday, and a chatbot would otherwise go by today's.
+
+When you have the list, do the whole thing again. Start another new chat, so that it can't look back at this one, and give it the same notes and the same prompt. Then compare the two lists.
+
+You can't watch a chatbot open the notes, but you know what it had in front of it, because you pasted it in. So if something in a list isn't in those notes, the chatbot guessed it. To check, pick two of the jobs, press **Read** next to the notes it names under Source, and find the line.
+
+<LookFor>
+- **Which jobs are on each list.** Marcus, the engineering manager, said that a fix for Outlook "needs a decision". Somebody else said "we should probably talk to" three customers who left. Nobody agreed to do either one. Did the chatbot count them as jobs, and did it do the same both times?
+- **Jobs that nobody took.** The notes say "someone needs to update the on-call runbook", which is the guide engineers follow when something breaks. What did it put under Owner?
+- **"By Monday".** Sam promised to send a customer something "by Monday", in a call on Friday, October 30. Did it work out the right date?
+
+We ran this eight times in December 2026 with the notes pasted in, four times on the <Term id="model-tier">workhorse tier</Term> and four on the fast one. It never made up an owner, and it got Monday right each time. Seven of the lists had nine jobs on them and one had eight, because that one left out the Outlook decision.
+</LookFor>
+
+So the list matches the notes, but the notes aren't everything you know. In this story, Raj, an engineer, stopped you this morning and said they'd update the runbook by Friday. And you know what the list is for. In a 15-minute meeting, you only want jobs that somebody has agreed to do. The chatbot can't find either of those in the notes, so tell it, in the same chat:
+
+<Prompt
+  label="Prompt 2: what only you know"
+  text={`Two things that aren't in the notes. Raj told me this morning that they'll update the on-call runbook by Friday, November 6. And this list is for my 10:00 meeting, so I only want jobs that one named person has agreed to do. Update the list. Then, under the table, write one line for each thing in the notes that you left out, and why.`}
+/>
+
+You should end up with seven jobs, each with one person's name. Raj has two of them. All eight of our lists came out with the same seven. Read the lines under the table as well, because that's where you'd notice a job you wanted to keep.
+
+**What the terminal version adds:** there, the agent finds the notes by itself, and you look back at its steps to see which ones it opened. You didn't need to do that with three short files that you chose yourself. You do when there are 300 and the agent chose, which is what the exercise before this lab was about.
+
+</InChat>
+
 </AgentLab>
 
 </Step>
@@ -101,7 +141,7 @@ This lab started in manual mode, which is why it asked before saving, so that yo
 
 ## What the agent was doing
 
-In the meetup job and in the lab, the agent was going through the same few steps again and again. It read what it had, decided on one thing to do, did it, and looked at the result. Then it started over. This is called the <Term id="agent-loop">agent loop</Term>. [Claude Code works this way](https://code.claude.com/docs/en/how-claude-code-works#the-agentic-loop), and so do other agents like it.
+In the meetup job, and in the terminal version of the lab, the agent was going through the same few steps again and again. It read what it had, decided on one thing to do, did it, and looked at the result. Then it started over. This is called the <Term id="agent-loop">agent loop</Term>. [Claude Code works this way](https://code.claude.com/docs/en/how-claude-code-works#the-agentic-loop), and so do other agents like it. If you used a chatbot, you did some of those steps for it: you found the notes, put them in front of it, and looked at the result.
 
 Step through it below using the job from the lab, making one list from three sets of meeting notes. Watch the list of what's "in the context", because that's everything the AI can see at that moment.
 
@@ -113,7 +153,7 @@ There are two new names in there:
 - <Term id="claude-md">`CLAUDE.md`</Term> is a file where you can leave instructions for the agent. It reads that file at the start of every session.
 
 <Callout title="It only knows what it has seen" kind="key">
-One of the notes in the lab was about a customer called Northwind Dental. Until the agent opened that file, it had no idea that customer existed. Everything it can see at one time is called its <Term id="context-window">context window</Term>. So when an agent does a poor job, first ask whether it had the information it needed. You can type `/context` in Claude Code to see what's in there right now.
+One of the notes in the lab was about a customer called Northwind Dental. Until the agent opened that file, or you pasted it in, the AI had no idea that customer existed. Everything it can see at one time is called its <Term id="context-window">context window</Term>. So when an agent does a poor job, first ask whether it had the information it needed. In Claude Code, you can type `/context` to see what's in there right now.
 </Callout>
 
 </Step>
@@ -122,7 +162,7 @@ One of the notes in the lab was about a customer called Northwind Dental. Until 
 
 ## Why the two lists were different
 
-In the lab, the agent gets the same files and the same instructions twice, and it still writes two lists that aren't quite the same. The wording and the order change, and sometimes a job is on one list and not on the other. That's normal. An AI has several reasonable things it could do or write at each step, and there's [some chance in which one it picks](https://platform.claude.com/docs/en/about-claude/glossary#temperature). The technical name for this is <Term id="non-determinism">non-determinism</Term>.
+In the lab, the AI gets the same files and the same instructions twice, and it still writes two lists that aren't quite the same. The wording and the order change, and sometimes a job is on one list and not on the other. That's normal. An AI has several reasonable things it could do or write at each step, and there's [some chance in which one it picks](https://platform.claude.com/docs/en/about-claude/glossary#temperature). The technical name for this is <Term id="non-determinism">non-determinism</Term>.
 
 You'll see it most where your request leaves something open. If the notes say "Raj owns the fix", both lists will probably say Raj. But you asked for "action items", and you didn't say whether a decision that nobody has made yet is one. The agent has to settle that for you, and it can settle it differently each time.
 
@@ -187,6 +227,6 @@ Here's how to use that at work:
 - Some things aren't in any file. **Tell it what only you know**, such as what the work is for.
 </Callout>
 
-**Try it this week:** pick a small job you'd normally do yourself and give it to an agent. Look at what it opened, then ask yourself what you know about the job that wasn't in any of it, and tell it that.
+**Try it this week:** the next time you do the job you chose in U0.1, stop before you send the request. Ask yourself what you know about it that isn't in anything you've given the AI, and add that. Then see what changes in the answer.
 
 </Step>

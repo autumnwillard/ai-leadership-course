@@ -4,15 +4,24 @@ import { MentionsToAccounts, QuoteTrace } from "@/components/visuals/u2a";
 
 <Step>
 
-## Did customers really say that?
+## A pile of feedback, summarized in a minute
 
-In this lesson you'll have an agent turn a pile of customer feedback into a summary you could hand to your boss, and have it check its own quotes. Then you'll do the part that's left for you: read the quotes you'll use in place, and decide which complaints are really the same problem.
+You work at Larkspur, a made-up company that sells scheduling software to clinics, salons and law firms. Next Thursday, the leadership team will choose what to build in the first three months of next year. Priya, the product manager, asks you to find out what makes it hard for customers to move an appointment, how many of them have each problem, and what they say about it in their own words.
 
-Here's the situation. You work at Larkspur, a made-up company that sells scheduling software to clinics, salons and law firms, with Priya, the product manager. Next Thursday, Priya and the leadership team will choose what to build in the first three months of next year. Jordan, from Sales, wants to build an AI assistant that moves appointments for people, and says customers keep asking for it.
+You have 20 support tickets, 17 rows of comments from a customer survey and notes from three interviews. Reading all 40 and sorting them by hand would take most people an hour or more. Here's part of what an AI gave us back, in less than half a minute:
 
-Before anyone commits to that, Priya asks you to find out what makes it hard for customers to move an appointment, and how many of them have each problem. Priya also wants a few real quotes to show the leadership team.
+> **Clients can't move their own appointments: 5 accounts**
+>
+> Cobalt Legal, Harbor Physio, Juniper Tutoring, Oakline Salons, Pinecrest Vet
+>
+> - "Solid tool but our clients hate that they have to phone us to move an appointment" (R-2270, Cobalt)
+> - "Give clients a reschedule link and I'd give you a 10" (R-2284, Pinecrest)
 
-The feedback is already in a folder: 20 support tickets, 17 rows of comments from a customer survey and notes from three interviews. The folder also has a small script, which is a short program that looks up every quote in a document and says whether those exact words are in the files.
+That's already most of an answer for Priya: the biggest problem, who has it, and what they said. The rest of the page did the same for the smaller ones. In this lesson you'll get a summary like that yourself. Then you'll spend about ten minutes on the part that's left for you, which is to read the quotes you'll use in place, and to decide which complaints are really the same problem.
+
+That second part matters this time. Jordan, from Sales, wants to build an AI assistant that moves appointments for people, and says customers keep asking for it. Before anyone commits to that, Priya wants to know if it's true.
+
+The feedback is in a folder, along with a small script. That's a short program, and this one looks up every quote in a document and says whether those exact words are in the files.
 
 <Predict
   id="u2-1.predict-quotes"
@@ -30,11 +39,11 @@ The feedback is already in a folder: 20 support tickets, 17 rows of comments fro
 
 <Step>
 
-## What the agent can do in a minute
+## How good is a summary like that?
 
-Reading a lot of feedback and pulling out what it has in common is called synthesis, and it's a good job to give an agent. We ran this one nine times in December 2026, on the workhorse tier, with small changes to the prompt. Each time the agent ranked the problems, named the customers behind each one and copied out quotes with a ticket or survey number. It also saw that only one customer had asked for an AI assistant.
+Reading a lot of feedback and pulling out what it has in common is called synthesis, and it's a good job to give an agent. We ran this one nine times in a terminal in December 2026, on the workhorse tier, with small changes to the prompt. Each time the agent ranked the problems, named the customers behind each one and copied out quotes with a ticket or survey number. It also saw that only one customer had asked for an AI assistant.
 
-We timed four of the runs, and each took about a minute. Reading 40 pieces of feedback and sorting them by hand would take most people an hour or more. Allow about ten minutes to check the result, and you still come out well ahead. (The minute is measured. The other two are our estimates.)
+We timed four of the runs, and each took about a minute. Even with ten minutes to check the result, you still come out well ahead of doing it by hand. (The minute is measured. The ten minutes, and the hour by hand, are our estimates.)
 
 None of the nine summaries had a made-up customer quote in it. In six of them our folder gave the agent the script, and it ran it. We took the script away for the other three, and each time the agent wrote a check of its own. That's a good result, but it's a small test, with one company's agent and a tidy folder. So ask for the check every time. It costs you one sentence.
 
@@ -106,23 +115,79 @@ Last, ask what the feedback leaves out, so that you can tell Priya what it can't
 />
 
 <LookFor>
-**Your own summary is probably in good shape.** In our runs, clients who can't move their own appointment came first, then Outlook showing the old time. Look at what it says about Maple Street Physio, because that's the choice you'll make in the next section. It may also warn you that the ticket file has a column called "summary", so a quote from a ticket could be the support team's wording and not the customer's. For a slide, the survey and interviews are safer.
+**Your own summary is probably in good shape.** In our runs, clients who can't move their own appointment came first, then Outlook showing the old time. Look at what it says about Maple Street Physio, because you'll make that choice yourself in a later section. It may also warn you that the ticket file has a column called "summary", so a quote from a ticket could be the support team's wording and not the customer's. For a slide, the survey and interviews are safer.
 
-**Then look at the four quotes in Theo's draft that aren't in the files.** The script marks all four `NOT FOUND`, but something different happened to each one:
+**Then see what it found in Theo's draft.** The script marks four of the seven quotes `NOT FOUND`. The next section goes through them, so finish your own review first.
+</LookFor>
+
+<InChat
+  files={["context.md", "sources/tickets.csv", "sources/nps-comments.csv", "sources/interviews/2026-10-20-cobalt-legal.md", "sources/interviews/2026-10-22-harbor-physio.md", "sources/interviews/2026-10-27-oakline-salons.md"]}
+  later={["theo-draft-synthesis.md"]}
+>
+
+`context.md` has Priya's request, and the other five files are all of the feedback. It's about four pages of text, and the **Copy all 6 files** button puts it in one paste.
+
+Put this under the files and send it. The prompt says "accounts" where we've been saying customers: a clinic or salon that uses Larkspur is one account.
+
+<Prompt
+  label="Prompt 1: the summary"
+  text={`Today is Thursday, November 5, 2026. Write a one-page summary for Priya from the files I've given you: the top themes about moving appointments, ranked by number of distinct accounts. Start with the choices you made about what counts as the same problem. For each theme give the account count, the account names, and two or three quotes copied word for word, with the ticket ID, response ID or interview after each one. If a quote answers an interviewer's question, give the question too. I'll give you Theo's draft afterward.`}
+/>
+
+Now check it. Read its list of choices, and then pick the three quotes you'd give Priya. Press **Read** next to the file each one came from, and search this page for a few words of the quote (Ctrl+F, or Cmd+F on a Mac). You're looking for those words inside the file. Once you've found them, read the lines around them.
+
+In the terminal version, a script looks up every quote for you, and that's the main thing it adds. Here you only look up the ones you'll use. Don't ask the chatbot whether its quotes are real instead, because its answer is one more thing you'd have to check.
+
+Your next summary comes from somebody else. Last week Theo, another product manager, had an agent summarize the same feedback, and Priya is planning to paste quotes from that draft into a slide deck. We wrote Theo's draft for this lab, with mistakes in it, so you can practice on something you might be handed at work.
+
+Read the draft first, and choose the quote you'd trust the most. Then copy `theo-draft-synthesis.md` into the same chat, with this under it:
+
+<Prompt
+  label="Prompt 2: review Theo's draft"
+  text={`This is a draft that somebody else made from the same files. Compare it with the files I gave you at the start.
+1. For every quote: is it word for word? Who actually said it, and in reply to what? Show me the line it came from.
+2. For every theme: how many distinct accounts, after removing duplicate rows? Which ones?
+3. Any number in the draft that comes from a single customer's estimate.`}
+/>
+
+Look up the quote you chose, and one that it says is wrong. Last, ask what the feedback leaves out, so that you can tell Priya what it can't answer.
+
+<Prompt
+  label="Prompt 3: what's missing"
+  text={`What can't this material tell Priya? List any themes the draft left out, themes that rest on one account, quotes that answer a leading question, and anything Priya's decision needs that nobody in the files talked about.`}
+/>
+
+<LookFor>
+We ran these prompts six times in December 2026 with the files pasted in, three times on the workhorse tier and three on the fast one. Each summary took about half a minute.
+
+- **Your summary is probably in good shape.** None of ours had a made-up customer quote in it, and clients who can't move their own appointment came first every time.
+- **Look at what it grouped together.** Most of ours counted five customers for the biggest problem, and one counted six, because it added Maple Street Physio. You'll make that choice yourself in a later section. Two of the fast ones put a calendar problem and a staff problem together, and then that group was as big as the first.
+- **Small mistakes do get in.** One summary said it had read 23 tickets, and there are 20. Another changed the wording of a question that Dana, the designer, asked in an interview. Both read just as smoothly as the rest.
+- **Theo's draft has four quotes that aren't in the files.** Every one of our answers found all four, and one of them listed all four and then said there were three. So go by the list and not the sentence that sums it up. The next section goes through them.
+</LookFor>
+
+</InChat>
+
+</AgentLab>
+
+</Step>
+
+<Step>
+
+## What was wrong with Theo's draft
+
+Theo's draft has seven quotes, and **four of them aren't in the files.** A search comes up empty for all four, but something different happened to each one:
 
 - **Made up.** "Honestly, if an AI assistant could handle reschedules for us, we'd pay double." The draft says this was Elise, the office manager at Cobalt Legal. Elise never said it. The real words were "I don't need a chatbot. I need the button," meaning a link that lets clients pick a new time.
 - **Said by somebody else.** "An AI assistant that reschedules for you would be useful." The draft says this was Tom, the manager at Harbor Physio. It's Priya's own question from the interview, turned into a statement.
 - **Two quotes joined into one.** The Oakline Salons quote starts with a survey comment (R-2315) and ends with part of a support ticket (T-4634).
 - **Reworded.** Brightpath Clinics wrote that staff "no longer trust the calendar". The draft has "don't trust the calendar anymore". It means the same, but quotation marks tell the reader those were the exact words.
 
-**Last, look at what the script couldn't tell you.** These use real feedback, and they still give the wrong idea:
+**A search can't find the other problems,** because these use real feedback. They still give the wrong idea:
 
-- **One customer who looks like many.** Meridian Realty did ask for an AI assistant, so the script says `FOUND`. But that comment (R-2291) is in the survey file twice, and no other customer asked for one. The draft says "9 mentions".
+- **One customer who looks like many.** Meridian Realty did ask for an AI assistant, so a search finds it. But that comment (R-2291) is in the survey file twice, and no other customer asked for one. The draft says "9 mentions".
 - **Four reports from one customer.** The draft calls the time zone bug "recurring" and "high-frequency". All four reports came from Summit Dental.
 - **One person's guess, used for everyone.** The draft says about 25% of cancellations are never rebooked "across customers". That's a guess from one customer, Pinecrest Vet, about its own clients (T-4710).
-</LookFor>
-
-</AgentLab>
 
 </Step>
 
@@ -282,7 +347,7 @@ OpenAI, for example, [may train its models on what you type into a personal acco
 <Step>
 
 <Callout title="What to remember" kind="key">
-- **Hand over the whole job, with a check.** Ask for word-for-word quotes, and have a script look up every one.
+- **Hand over the whole job, with a check.** Ask for word-for-word quotes, and have a script look up every one. In a chatbot, search for the ones you'll use.
 - **Read the quotes you'll use in place.** See who was speaking and what they were asked. Agreeing with an interviewer is different from asking for something.
 - **Count customers**, and ask for their names. Then decide for yourself what counts as the same problem.
 - Be most careful with **a summary somebody hands you**, because you don't know if anyone checked it.
@@ -290,8 +355,8 @@ OpenAI, for example, [may train its models on what you type into a personal acco
 - With real customers, **take out what the job doesn't need**, and use your work account.
 </Callout>
 
-**Start a log.** Open a note called "What AI did / what I fixed", and add one line for each job you give an agent in this module. Your first line can be a choice you changed in your summary, or what you caught in Theo's draft. In U2.1 you'll use the log to set up an agent for your own work.
+**Add to your log:** in the log you started in U2.1, write down a choice you changed in your summary, or what you caught in Theo's draft.
 
-**Try it this week:** give an agent some real feedback, like survey comments or notes from customer calls. Ask for word-for-word quotes, where each one came from, and a script that checks them against the files. Then read the ones you'll use in place.
+**Try it this week:** give an agent some real feedback, like survey comments or notes from customer calls. Ask for word-for-word quotes, where each one came from, and a script that checks them against the files, or search for a few yourself if you're in a chatbot. Then read the ones you'll use in place.
 
 </Step>

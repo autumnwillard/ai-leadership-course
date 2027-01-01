@@ -4,6 +4,7 @@ import { Step } from "@/components/lesson/step";
 import { Check } from "@/components/lesson/check";
 import { Callout } from "@/components/lesson/callout";
 import { AgentLab, Prompt, LookFor, Trap } from "@/components/lesson/agent-lab";
+import { InChat } from "@/components/lesson/in-chat";
 import { Compare, Side } from "@/components/lesson/compare";
 import { Scenario } from "@/components/lesson/scenario";
 import { WeeklyJob, YourJob } from "@/components/course/weekly-job";
@@ -24,6 +25,7 @@ const components: MDXComponents = {
   Predict: (props: ComponentProps<typeof Check>) => <Check {...props} predict />,
   Callout,
   AgentLab,
+  InChat,
   Prompt,
   LookFor,
   Trap,
