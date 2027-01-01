@@ -63,7 +63,7 @@
 5. ⭐ 🧪 [T/C] **Find out what's behind a number.** A usage export → the same question with and without a rule that only you know.
 6. ⭐ 🧪 [T] **Connect an agent to your files, safely.** Connect a read-only server, then a write tool, and see exactly what you granted.
 7. ⭐ 🧪 [T] **Turn a job you repeat into a skill.** Take the corrections you keep making, write them up, and test the result in a new session. Then make one for your own weekly job, from the U2.1 folder and its log.
-8. 🧪 [T/C] **Get honest criticism of your writing.** The agent as drafter, critic and editor, and how to beat sycophancy.
+8. 🧪 [T] **Get honest criticism of your writing.** The agent as drafter, critic and editor, and how to beat sycophancy.
 9. 🧪 [T] **Find out if a skill is helping, and fix it.** Descriptions that trigger, what to leave out, testing against no skill, and vetting other people's.
 
 *Artifact: a folder for one weekly job, with its rules, steps, a good example and a started log, and a skill made from it.*
@@ -182,7 +182,7 @@ Two different uses of AI, kept apart on purpose: P2 is AI in the team's *own pro
 ### P3. Prototyping to learn (1.7 h)
 1. **Plan with a prototype instead of a long document.** An agent makes either one in a day, so people's time to look is what's short → choose what six people see in 30 minutes, hold one or two reviews and find out what they'd have told you. Then two ways to plan the same eight weeks, and a long document cut down to one page of notes.
 2. **Decide if you need a prototype.** Start from the question → decision drill.
-3. 🧪 [T/C] **Build a prototype and test it on a colleague.** A 20-minute prototype that answers one question, plus the reflection. Not graded on code.
+3. 🧪 [T] **Build a prototype and test it on a colleague.** A 20-minute prototype that answers one question, plus the reflection. Not graded on code.
 4. **When a customer thinks your prototype is real.** Sales promised it to a customer → branching scenario, then five decisions about a prototype in front of you.
 5. **Decide if a design is good enough.** Three working versions of one screen → look at the bad days, pick one, choose what to fix first, and write feedback a designer can use.
 

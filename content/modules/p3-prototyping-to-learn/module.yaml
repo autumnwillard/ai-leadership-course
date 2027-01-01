@@ -66,8 +66,8 @@ lessons:
       id: p3-2
       title: "Build a prototype and test it on a colleague"
       minutes: 25
-      where: either
-      whereWhy: "Either works. An agent on your computer writes two HTML files that you open in a browser. In chat, attach the files in the lab folder and ask for two interactive pages."
+      where: terminal
+      whereWhy: "An agent on your computer writes two HTML files that you open in a browser. You can also attach the lab's files to a chat and ask for two interactive pages."
       folder: p3-2-build-one
       agent: any
       mode: acceptEdits

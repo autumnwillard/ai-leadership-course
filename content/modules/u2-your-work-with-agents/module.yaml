@@ -126,7 +126,7 @@ lessons:
       title: "Find out what's behind a number"
       minutes: 15
       where: either
-      whereWhy: "In a terminal, the agent counts 144 customers in a spreadsheet. In a chatbot, you paste in the counts and check its sums yourself."
+      whereWhy: "An agent on your computer counts 144 customers in a spreadsheet. In a chatbot, you paste in the counts and check its sums yourself."
       chat: true
       agent: any
       folder: u2-2-data-analysis
@@ -223,8 +223,8 @@ lessons:
       id: u2-3
       title: "Get honest criticism of your writing"
       minutes: 15
-      where: either
-      whereWhy: "Either works. In a chat, attach draft-memo.md and the three files in context/. An agent on your computer opens them itself and saves the new version next to the old one."
+      where: terminal
+      whereWhy: "An agent on your computer opens the memo and the files in context/ itself, and saves the new version next to the old one. You can also attach them to a chat."
       agent: any
       folder: u2-5-writing
   - slug: 06-make-a-skill-good

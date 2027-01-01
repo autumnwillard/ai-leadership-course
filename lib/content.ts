@@ -40,7 +40,7 @@ const LabMeta = z.object({
   elsewhere: z.string().optional(),
   /** Permission mode the setup command starts Claude Code in. Never rely on the built-in default: it changes. */
   mode: LabMode.default("manual"),
-}).refine((l) => !l.chat || (l.where === "either" && l.folder), "a lab with a chat version needs `where: either` and a folder")
+}).refine((l) => l.chat === (l.where === "either") && (!l.chat || l.folder), "`where: either` is for labs with a chat version (`chat: true`), and those need a folder")
   .refine((l) => l.agent !== "any" || !l.elsewhere, "a lab for any agent doesn't need `elsewhere`");
 
 const LessonGoal = z.object({

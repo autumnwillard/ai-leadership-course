@@ -19,14 +19,15 @@ export function LabOtherAgent({ agent, mode, folder, notes, copy, hidden }: { ag
       <summary>{any ? "Using a desktop app, or a different agent?" : "Using Claude's desktop app?"}</summary>
       <div className="lab-other-body">
         <p>
-          Use this command instead of the one above. It copies the lab folder and goes there, but it doesn&apos;t start Claude Code.
+          Paste this into a terminal instead of the command above. It copies the lab folder and goes there, but it doesn&apos;t start Claude Code.
           {any && notes && " It also saves a copy of the lab's notes as AGENTS.md, the name that many other agents look for."}
         </p>
         <CopyBlock label="Copy the folder · shell" text={copy} shell />
         <ol>
           <li>
-            {any ? "In an app, open" : "In the app, go to the Code tab, start a new session and open"} the folder <code>{folder}</code>. The{" "}
-            <code>~</code> stands for your home folder.{any && " In a terminal, you're already there, so start your agent."}
+            In Claude&apos;s app, go to the Code tab, start a new session, choose Local and open the folder <code>{folder}</code>. The{" "}
+            <code>~</code> stands for your home folder.
+            {any && " In another app, open the same folder. In a terminal, you're already there, so start your agent."}
           </li>
           <li>{SET_TO[mode]}</li>
           <li>

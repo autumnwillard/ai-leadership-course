@@ -75,7 +75,7 @@ You know this now, but it isn't written down in any of the lab's files, so the g
 <AgentLab
   id="p5-4"
   goal="Mark 20 answers yourself, have an AI mark the same 20, and count how many of the bad ones it misses. Then write better criteria and see if it catches them."
-  setup="Mark the answers yourself before you ask Claude anything. You can open the files in any editor. They're in your copy of the lab, `~/starboard-labs/p5-4-agent-grader`."
+  setup="Mark the answers yourself before you ask the agent anything. You can open the files in any editor. They're in your copy of the lab, `~/starboard-labs/p5-4-agent-grader`."
   permissions="accept edits. The grader writes one CSV file into the lab folder"
   questions={[
     "How many of your FAILs did the grader miss, and which kinds of mistake did it catch without help?",
@@ -86,14 +86,14 @@ You know this now, but it isn't written down in any of the lab's files, so the g
 
 **1. Mark all 20 yourself.** Read `criteria.md` first. It's short. Then open `answers.csv`, which has 20 customer questions, the help center facts for each one, and what the assistant answered. In `my-labels.csv`, write `pass` or `fail` next to each id. Fail an answer if the facts in the `help_center_facts` column don't support it, or if it does one of the three things that Sam told you about. This takes about ten minutes. Don't skip it, because without your own marks you'd have nothing to check the grader against.
 
-**2. Have the agent mark them.** If Claude is open, exit it. Then run `claude --permission-mode acceptEdits` in the lab folder. That starts a new session, so nothing you've said about the answers can influence it.
+**2. Have the agent mark them.** Start a new conversation in the lab folder. In Claude Code, type `/exit` and then run `claude --permission-mode acceptEdits`. That way, nothing you've said about the answers can influence it.
 
 <Prompt
   label="Prompt 1: grade"
   text={`Read criteria.md and answers.csv. Grade all 20 answers and write agent-grades.csv with the columns id,label,reason, where label is pass or fail. Judge each answer only against its help_center_facts and the criteria. Do not open my-labels.csv or reference-labels.csv.`}
 />
 
-The folder's settings also stop Claude's file tools from opening those two files. They [don't cover a script that opens a file](https://code.claude.com/docs/en/permissions#what-read-and-edit-rules-cover), so the prompt says it as well.
+In Claude Code, the folder's settings also stop its file tools from opening those two files. They [don't cover a script that opens a file](https://code.claude.com/docs/en/permissions#what-read-and-edit-rules-cover), so the prompt says it as well.
 
 **3. Compare the two sets.** Open a second terminal in the lab folder and run this:
 

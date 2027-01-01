@@ -87,9 +87,9 @@ Next, let an agent interview you about the rest. If you can't do that now, keep 
 
 If you use Claude's desktop app or a different agent, copy the lab folder the way the setup shows you, and then paste this in the same terminal instead:
 
-<Prompt label="Your terminal, for the app or a different agent" text={`cp -R weekly-job ~/weekly-job && ln -s CLAUDE.md ~/weekly-job/AGENTS.md`} />
+<Prompt label="Your terminal, for the app or a different agent" text={`cp -R weekly-job ~/weekly-job && echo 'Read CLAUDE.md first, and follow it.' > ~/weekly-job/AGENTS.md`} />
 
-Then open the `weekly-job` folder in your home folder with your agent. The command gives `CLAUDE.md` a second name, `AGENTS.md`, for agents that look for that one. It's still one file, so you only have to change it once.
+Then open the `weekly-job` folder in your home folder with your agent. Many agents look for a file called `AGENTS.md`, so the command makes one that sends them to `CLAUDE.md`. Your instructions are all in `CLAUDE.md`, so that's the only one you have to change.
 
 **2. Let it interview you.** Answer the way you'd explain the job to a colleague who's covering for you.
 
