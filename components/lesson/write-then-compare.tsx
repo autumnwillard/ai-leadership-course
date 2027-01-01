@@ -43,6 +43,15 @@ export function WriteThenCompare({ id, prompt, checklist, rows = 5, children }: 
     focusTarget.current = null;
   }, [shown]);
 
+  // A link straight to this exercise: the lesson streams in after the router has looked for the
+  // target, so go there on arrival, unless they've already scrolled.
+  const arrived = useRef(false);
+  useEffect(() => {
+    if (arrived.current) return;
+    arrived.current = true;
+    if (window.location.hash === `#${id}` && window.scrollY === 0) document.getElementById(id)?.scrollIntoView();
+  }, [id]);
+
   // Save when they leave the page within the app, without waiting for the pause.
   useEffect(() => () => void saveDraft(id), [id]);
 

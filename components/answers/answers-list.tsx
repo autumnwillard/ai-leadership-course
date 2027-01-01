@@ -113,7 +113,7 @@ function Answer({ answer: a, onDelete }: { answer: WrittenAnswer; onDelete: () =
           </CopyButton>
           {a.href && (
             <Link href={a.href} className={buttonClass("ghost", "sm")}>
-              Open in lesson<span className="sr-only">: {a.lesson}</span>
+              Open in lesson<span className="sr-only"> for {a.lesson}</span>
             </Link>
           )}
           <Button ref={deleteRef} variant="quiet" size="sm" onClick={ask}>

@@ -155,14 +155,14 @@ test("Your answers: empty, then from home, copy, open in the lesson and delete, 
   await expect(page).toHaveURL(/\/answers$/);
 
   // The link goes to the exercise itself, with the answer in it.
-  await main.getByRole("link", { name: `Open in lesson: ${NO.lesson}` }).press("Enter");
+  await main.getByRole("link", { name: `Open in lesson for ${NO.lesson}` }).press("Enter");
   await expect(box(page, NO.id)).toHaveValue("Hi Jordan,\n\nno.", NAV);
   await expect(box(page, NO.id)).toBeInViewport();
 
   // An edit made there is on the page you come back to.
   await box(page, NO.id).fill("Changed.");
   await page.goBack();
-  await expect(main.getByText("Changed.")).toBeVisible(NAV);
+  await expect(main.locator(".ans-text", { hasText: "Changed." })).toBeVisible(NAV);
 
   await del.press("Enter");
   await main.getByRole("button", { name: "Delete it" }).press("Enter");
