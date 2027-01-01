@@ -6,9 +6,11 @@ const SHOTS = process.env.SHOT_DIR;
 test.describe.configure({ timeout: 90_000 });
 
 async function clean(page: Page) {
-  await expect(page).toHaveTitle(/\S/); // Next drops it for a moment while it refreshes.
-  const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
-  expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+  // Next drops the page title for a moment while it refreshes, so scan again if that's when we looked.
+  await expect(async () => {
+    const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+  }).toPass({ timeout: 20_000 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 }
 
