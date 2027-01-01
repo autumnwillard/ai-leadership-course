@@ -1,0 +1,154 @@
+import { RoundsToy } from "@/components/toys/rounds-toy";
+import { Approaches, WhereToStop } from "@/components/visuals/approaches";
+
+<Step>
+
+## Three versions to start from
+
+An <Term id="agent">agent</Term> can make you a working tool in a few minutes. Making it good is still up to you, because you're the one who knows what the job is like on a bad day. In this lesson you'll improve a small tool over several rounds: you'll use it, say what went wrong, get a better version, and decide when to stop. You don't need the terminal.
+
+Here's the tool. On Saturday mornings you volunteer at a community garden, and you hand out a box of vegetables to each of sixteen families. They signed up with a form. Last week you ticked them off on paper, and the paper got wet. So you'd like a page on your phone that shows who's coming and lets you tick off each box as it goes out.
+
+It costs you almost nothing to have an agent make three versions, so ask for three. What you get depends on how you ask. Switch between the two requests and see.
+
+<Approaches />
+
+Seeing several ideas early helps in another way too. In a [2010 Stanford study](https://hci.stanford.edu/publications/2010/parallel-prototyping/ParallelPrototyping2010-submitted.pdf), 33 people who weren't professional designers each drew five draft ads and then a final one. Some had comments after every draft. Others drew three before they heard anything, and two more before the next comments. The second group's ads got more clicks and better ratings. The authors think that people who get comments on one draft at a time tend to keep polishing their first idea.
+
+</Step>
+
+<Step>
+
+## Make it good by Saturday
+
+Suppose you chose the plain list, because everybody knows how to use a list. The agent also added the weather and a chart. At your kitchen table, with nobody waiting, it all works.
+
+To find out if it's good, you have to use it the way you will on Saturday, with people in front of you and your phone in and out of your pocket.
+
+<RoundsToy />
+
+</Step>
+
+<Step>
+
+## Say what happened, and let the agent fix it
+
+The agent in that exercise took your words literally. A real one will make better guesses, but it's still guessing whenever your message leaves something out.
+
+"Make it cleaner" gave you a page that looked nicer and worked worse, because the agent didn't know that the egg notes were the most important thing on it. "Make the little i bigger" got you a bigger i. You'd described a fix, and it wasn't the right one, because you still had to press it with somebody waiting.
+
+The messages that worked had the same three things in them:
+
+- **What you were doing.** "I was handing over a box, with people waiting."
+- **What happened.** "I didn't see that this person is allergic to eggs, because the note was behind the little i."
+- **What should happen.** "I need to know before I hand over the box."
+
+You don't have to know how to fix it. Once the agent has those three things, it can often find a way you wouldn't have thought of, and it can also try the page the same way to see whether the problem has gone. When something already works well, add one more line: "Leave the search as it is."
+
+Now try it on a different tool.
+
+<WriteThenCompare
+  id="u4-4.write-feedback"
+  prompt="An agent made you a page that adds up what your team spends on trips. Yesterday you opened it in a meeting to answer 'How much is left for the spring?', and you had to add up four numbers by hand while everybody waited. Your first thought is 'this needs a better layout'. What do you write to the agent?"
+  rows={5}
+  checklist={[
+    "Says what you were doing when it went wrong.",
+    "Says what happened, in words that somebody else could check on the page.",
+    "Says what you need to be able to do, without telling the agent how to lay it out.",
+    "Says what to leave alone, or doesn't ask for anything unrelated.",
+  ]}
+>
+
+Here's one way to say it:
+
+> I had this open in a meeting, and somebody asked how much we have left for the spring. The page shows what we've spent on each trip, so I had to add up four numbers and take them away from the budget while people waited. I need to be able to answer that in a few seconds, for any season. The list of trips is fine as it is.
+
+"A better layout" might have got you new colors and wider columns. This tells the agent which question the page has to answer, and it can try that question itself before it hands the page back.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+## Take things out
+
+Agents often add things you didn't ask for, like the weather and the chart on your pickup page. Each one seems harmless, and it's easy to leave it because it's already made. But on a small screen, the two of them pushed the names out of sight.
+
+So every time you use the tool, ask what you didn't look at, and have the agent take it out. Check what you use first, though. The number of boxes left looked like one more decoration, and you needed it as soon as Jo shouted from the shed.
+
+If you're not sure about something, take it out and use the tool for a week. If you miss it, it takes a minute to put back.
+
+</Step>
+
+<Step>
+
+## Know when to stop
+
+You can always ask for another version, so it's hard to tell when you're finished. It helps to sort what's left by what it does to people:
+
+<WhereToStop />
+
+Another round can also make things worse. The agent changes something you were happy with, and you might not notice until Saturday. So once nobody can be hurt, and it does the job without slowing you down much, use it for real. An ordinary Saturday will tell you more than another evening at the kitchen table.
+
+Write down what you left, such as "still scrolling for names", so you can decide next week whether it bothered you.
+
+If other people will use your tool, watch one of them try it before you decide, because you already know where everything is. And when it's for customers, there's more to check. P3.5 is about judging a screen that customers will use.
+
+</Step>
+
+<Step>
+
+<Check
+  id="u4-4.check-feedback"
+  objective="u4.better"
+  question="An agent made you a page for writing down what was decided in meetings. Last week you couldn't find a decision from October, because the page only lets you scroll back through the weeks. What do you tell the agent?"
+  options={[
+    "The page is hard to use. Please improve it and make the history easier to work with",
+    "Add a search box at the top right, and a filter for each month and for each person",
+    "I needed a decision from October and gave up scrolling. I want to find one by its topic",
+    "Please give me three new versions of the page, each one with a more modern design",
+  ]}
+  answer={2}
+  why={{
+    0: "The agent doesn't know what you were trying to do, so it has to guess what 'easier' means.",
+    1: "A search box may be the answer, but you don't know yet, and the filters are extra things to look at. Say what you need first.",
+    3: "You'd get three designs, and you could still be scrolling for October in all of them.",
+  }}
+  explain="It says what you were doing, what happened and what you need. The agent can pick a way to do that, and then check it by looking for a decision from October."
+/>
+
+<Check
+  id="u4-4.check-stop"
+  objective="u4.better"
+  question="You made a page that tells three colleagues whose turn it is to answer the support phone. You've used it for two weeks. It has been right every day, and everybody checks it from their phone. You don't love the font, and there's a button you never press. What do you do?"
+  options={[
+    "Ask for three new designs, now that you know what the page is for",
+    "Have the button taken out, and then leave the page alone",
+    "Keep improving it each week, since a new version takes only a few minutes",
+    "Ask the agent what else the page could do for the team",
+  ]}
+  answer={1}
+  why={{
+    0: "The page works for the people who use it. New designs would give all four of you something to relearn.",
+    2: "Each version can also break something that works, and somebody has to check it every time.",
+    3: "It will have ideas, and each one is another thing on the page. Nobody has said that anything is missing.",
+  }}
+  explain="Nobody gets the wrong day and nobody is slowed down, so what's left is a matter of taste. Removing something you never use is a small, safe change. After that, your time is better spent on something else."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- Ask for versions with **different approaches**, and ask when each would be a bad choice.
+- Judge a tool by **using it for the real job**, on the kind of day that goes wrong.
+- Tell the agent **what you were doing, what happened and what should happen**. Let it work out the fix.
+- **Take out** what you don't use.
+- **Stop** when nobody can be hurt by it and it doesn't slow you down much. Write down what you left.
+</Callout>
+
+**Try it this week:** use something an agent made for you while you're doing the real job. Write down the first moment that annoys you, and send the agent those three sentences.
+
+</Step>

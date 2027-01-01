@@ -1,0 +1,11 @@
+label,person,from,until,returned,what for
+SH-07,Lena,2026-11-23,2026-11-27,2026-11-27,Check-in screen speed
+SH-03,Dana,2026-11-30,2026-12-02,2026-12-02,New booking colors
+SH-01,Raj,2026-12-01,2026-12-04,2026-12-07,Login bug
+SH-04,Jordan,2026-12-03,2026-12-03,2026-12-03,Demo for Oakline Salons
+SH-09,Priya,2026-12-07,2026-12-09,2026-12-09,Trying the setup steps
+SH-07,Raj,2026-12-04,2026-12-10,,Offline check-in
+SH-02,Wes,2026-12-10,2026-12-16,,Small-screen layout
+SH-05,Sam,2026-12-14,2026-12-15,,Screenshots for the help articles
+SH-04,Dana,2026-12-16,2026-12-18,,Testing the check-in screen with two clinics
+SH-08,Lena,2026-12-21,2026-12-23,,Outlook add-in

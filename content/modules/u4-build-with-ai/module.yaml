@@ -73,11 +73,43 @@ lessons:
   - slug: 03-hand-over-the-whole-job
     title: "Hand over the whole job"
     summary: "Work out how much to give an agent in one go, settle what only you can decide, and come back to finished work."
-    minutes: 32
+    goals:
+      - text: "Decide whether to hand a job over whole, have the agent stop partway, or do it yourself."
+        practice: "How much should you hand over at once?"
+      - text: "Have an agent interview you, so that the decisions only you can make are settled before it starts."
+        practice: "Hand over a whole build"
+      - text: "Write one message that hands over a whole job, with a way for the agent to check its own work."
+        practice: "Write the handover for a job of your own"
+    sources:
+      - fact: wharton-delegate-three-variables
+        for: "The three things to compare, and the two examples"
+      - fact: claude-interviews-you
+        for: "Asking the agent to interview you"
+      - fact: auto-mode-classifier
+        for: "A second model checking each action in auto mode"
+    minutes: 35
     objectives: [u4.handover]
+    lab:
+      id: u4-3
+      mode: acceptEdits
+      title: "Hand over the whole job"
+      minutes: 20
+      where: terminal
+      whereWhy: "The agent reads a folder of notes, builds a working page there and tries it in a browser while you're away."
+      folder: u4-3-test-shelf
   - slug: 04-make-it-good
     title: "Go from working to good"
     summary: "Compare three working versions, say what's wrong in a way an agent can use, and know when to stop."
+    goals:
+      - text: "Ask for versions that work in different ways, so that you have a real choice."
+        practice: "Three versions to start from"
+      - text: "Give feedback that says what you were doing, what happened and what should happen."
+        practice: "Make it good by Saturday"
+      - text: "Decide when a tool is good enough to use, and what to leave for later."
+        practice: "Make it good by Saturday"
+    sources:
+      - fact: parallel-prototyping-study
+        for: "Why it helps to see several ideas before you polish one"
     minutes: 25
     objectives: [u4.better]
   - slug: 05-put-ai-in-what-you-build
