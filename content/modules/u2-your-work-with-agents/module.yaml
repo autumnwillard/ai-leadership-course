@@ -2,7 +2,7 @@ id: u2-your-work-with-agents
 code: U2
 title: "Your work with agents"
 block: use
-hours: 4.25
+hours: 3.9
 summary: "Use AI for the work you already do: getting ready for meetings, writing emails and updates, summarizing feedback, looking into numbers, and opening your team's files. You learn what to tell it, how to check what matters in a few minutes, and you keep a folder set up for your own job."
 artifact: "a folder for one job you do every week, with your rules, the steps, a good example and a log of what you've had to fix, and a skill made from it"
 objectives:
@@ -56,7 +56,7 @@ lessons:
   - slug: 10-meetings
     title: "Use AI before and after a meeting"
     summary: "Get ready for a real meeting in five minutes, then turn your notes into a follow-up that says only what people agreed to."
-    minutes: 15
+    minutes: 20
     objectives: [u2.meetings]
     goals:
       - text: "Tell an AI what the invitation leaves out, so that it can get you ready for a real meeting in five minutes."
@@ -66,7 +66,7 @@ lessons:
   - slug: 11-email-and-updates
     title: "Get help with email and updates"
     summary: "Write a message you've been putting off, answer a long thread, and turn rough notes into an update that people finish."
-    minutes: 15
+    minutes: 20
     objectives: [u2.messages]
     goals:
       - text: "Ask an AI for a difficult message by giving it the facts and the history that only you know."

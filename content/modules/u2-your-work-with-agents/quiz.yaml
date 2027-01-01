@@ -210,7 +210,7 @@ questions:
       - text: "Tell it about the hall, the two weeks and the free tickets, and ask again"
         correct: true
         why: "Those are the facts it was missing. With them it can give the real reason and doesn't have to fill the space."
-      - text: "Ask the AI to check its own draft for anything that isn't true"
+      - text: "Ask the AI to check its own draft for anything untrue, and to take it out"
         why: "It doesn't know when you found out, or that tickets were free, so it can't tell that those lines are wrong."
     explain: "The AI wrote what emails like this usually say. Both added lines sound reasonable, and only you could know that they're wrong. Give it the facts, and then read the new draft for promises and reasons that aren't yours."
 

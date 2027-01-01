@@ -32,11 +32,11 @@
 >
 > ⭐ marks a **core** lesson in the Use block. The other Use lessons are optional. They come last in their module, and the app labels them "Optional". Every lesson in the other blocks is core, except that the role track a learner didn't choose is optional for them.
 >
-> **Total ≈ 33 h:** Use 14.1 · Judge 4.65 · Lead 2.1 · Engineering 3.9 · Product 6.65 · Capstones 2.5 (with slack for labs running long). **38 agent labs.**
+> **Total ≈ 35 h:** Use 15.2 · Judge 4.65 · Lead 2.1 · Engineering 3.9 · Product 6.65 · Capstones 2.5 (with slack for labs running long). **38 agent labs.**
 
 ---
 
-# Shared: Use (14.1 h)
+# Shared: Use (15.2 h)
 
 ### U0. Start here (0.8 h)
 1. ⭐ [C] **Do one of your own jobs.** Fifteen minutes in any chatbot, on a real job: pick one, ask for it, fix what's wrong, and time it. Then choose the weekly job to carry through the course.
@@ -53,7 +53,7 @@
 5. 🧪 [T] **Stop repeating yourself to an agent.** Sort notes between a prompt, `CLAUDE.md` and a skill, then `CLAUDE.md` as "rules I'm tired of repeating," with outputs compared with and without it.
 6. 🧪 [T] **Check the plan before the work starts.** Answer the plan's questions with what only you know, choose where the agent stops, and undo a step.
 
-### U2. Your work with agents (4.25 h)
+### U2. Your work with agents (3.9 h)
 1. ⭐ 🧪 [T/C] **Set up a folder for your own work.** One weekly job of the learner's own. An agent interviews them and writes the files (who it's for, two or three rules, the steps), they add a good example and do the job once for real, and a log shows what to add next. In a chat, it's one saved note.
 2. ⭐ **Use AI before and after a meeting.** Get ready for a real meeting, then turn the notes into decisions and actions, and check what nobody actually agreed to.
 3. ⭐ **Get help with email and updates.** Answer a long thread, write a hard message and turn rough notes into an update, in the learner's own voice.
@@ -66,7 +66,7 @@
 
 *Artifact: a folder for one weekly job, with its rules, steps, a good example and a started log, and a skill made from it.*
 
-### U3. Scaling yourself (4.4 h)
+### U3. Scaling yourself (5.5 h)
 1. ⭐ **Decide how closely to check an agent.** The trust ladder: fifty runs, three jobs, one price per mistake → watched → checked → filtered by a script → sampled. How many agents to run is a separate question (U3.3).
 2. ⭐ 🧪 [T] **Let an agent work while you're away.** A bounded unattended run (goal, finish condition, permissions, escape hatch, a check it runs itself), then a morning audit.
 3. 🧪 [T] **Run two agents at the same time.** Separate checkouts, a clash git can't see, and counting the unchecked work instead of the agents.
