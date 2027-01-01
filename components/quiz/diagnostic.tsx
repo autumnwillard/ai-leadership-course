@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { DIAGNOSTIC, getDiagnostic, getDiagnosticModules, type Diagnostic as DiagnosticData } from "@/lib/content";
-import { getDiagnosticResult } from "@/lib/progress";
+import { inTrack } from "@/lib/path";
+import { getDiagnosticResult, getTrack } from "@/lib/progress";
 import { QuizRunner } from "./quiz-runner";
 import "./quiz.css";
 import type { ModuleInfo } from "./diagnostic-recommendation";
@@ -22,12 +23,12 @@ export async function Diagnostic() {
 }
 
 async function DiagnosticWithProgress({ diagnostic, modules }: { diagnostic: DiagnosticData; modules: ModuleInfo[] }) {
-  const last = await getDiagnosticResult();
+  const [last, track] = await Promise.all([getDiagnosticResult(), getTrack()]);
   return (
     <QuizRunner
       mode="diagnostic"
       moduleId={DIAGNOSTIC.module}
-      modules={modules}
+      modules={inTrack(modules, track)}
       intro={diagnostic.intro}
       pass={diagnostic.pass}
       questions={diagnostic.questions}

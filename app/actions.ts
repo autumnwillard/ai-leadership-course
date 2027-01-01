@@ -6,6 +6,7 @@ import { db, dbReady, schema } from "@/lib/db";
 import { bumpActivity, getQuizState } from "@/lib/progress";
 import { getDiagnostic, getQuiz } from "@/lib/content";
 import { gradeQuestion, type QuizAnswer } from "@/lib/quiz";
+import { isTrackChoice, type TrackChoice } from "@/lib/path";
 import { getScenario } from "@/lib/scenario-loader";
 import { replay, scoreRun } from "@/lib/scenarios";
 import { applyReview, noteConfidentMiss } from "@/lib/review";
@@ -137,6 +138,14 @@ export async function saveLabReflection(input: {
   await dbReady();
   await db.insert(schema.labReflections).values({ ...input, at: new Date() });
   await bumpActivity();
+  refresh();
+}
+
+/** Saves which role track counts as core for this learner. */
+export async function saveTrack(track: TrackChoice) {
+  if (!isTrackChoice(track)) throw new Error(`Unknown track ${track}`);
+  await dbReady();
+  await db.insert(schema.settings).values({ key: "track", value: track }).onConflictDoUpdate({ target: schema.settings.key, set: { value: track } });
   refresh();
 }
 
