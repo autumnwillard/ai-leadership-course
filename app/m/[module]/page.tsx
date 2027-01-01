@@ -367,7 +367,7 @@ async function QuizResult({ moduleId }: { moduleId: string }) {
     <span className="mod-quiz-result" data-passed={s.passed ? "" : undefined}>
       {s.passed && <Icon name="ok" />}
       <span>
-        {s.passed ? "Passed" : "Not passed yet"}: <span className="num">{scoreText(s)}</span>
+        {s.passed ? "Passed" : "Not passed yet"}: {scoreText(s)}
       </span>
     </span>
   );

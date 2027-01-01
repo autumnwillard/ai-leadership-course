@@ -36,7 +36,7 @@ export function InstrumentDeck({ m }: { m: HomeModel }) {
             <p>
               {f.quiz ? (
                 <>
-                  <Link href={f.quiz.href}>{f.code} quiz</Link> {f.quiz.passed ? "passed" : "not passed yet"}: <b className="num">{f.quiz.score}</b>
+                  <Link href={f.quiz.href}>{f.code} quiz</Link> {f.quiz.passed ? "passed" : "not passed yet"}: <b>{f.quiz.score}</b>
                 </>
               ) : (
                 "No quiz finished yet"

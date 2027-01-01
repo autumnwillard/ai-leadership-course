@@ -211,11 +211,7 @@ export function QuizRunner(props: Props) {
               )}
               {earlier.best && earlier.best.correct / earlier.best.total > summary.correct / summary.total && (
                 <p className="qz-best">
-                  Your best result is{" "}
-                  <span className="num">
-                    {earlier.best.correct} / {earlier.best.total}
-                  </span>
-                  .
+                  Your best result is {earlier.best.correct}/{earlier.best.total}.
                 </p>
               )}
             </div>

@@ -103,7 +103,7 @@ test("a pass survives a worse retake on the module page, quiz intro, home and re
   }
   await expect(page.getByRole("heading", { name: "Results" })).toBeFocused();
   await expect(page.locator(".qz-score")).toContainText("You've still passed this quiz.");
-  await expect(page.locator(".qz-score")).toContainText(`Your best result is ${N} / ${N}.`);
+  await expect(page.locator(".qz-score")).toContainText(`Your best result is ${N}/${N}.`);
   await check(page, "quiz-pass-results");
 
   await page.getByRole("link", { name: "Back to module" }).click();
