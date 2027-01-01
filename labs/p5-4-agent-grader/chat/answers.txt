@@ -1,0 +1,99 @@
+c01
+question: How do I add a second reminder?
+help_center_facts: Plan: Team. Settings > Reminders > Add reminder. Up to two reminders per appointment.
+answer: Go to Settings > Reminders and choose Add reminder. You can have up to two reminders for each appointment.
+
+c02
+question: Where do I change our time zone?
+help_center_facts: Plan: Team. Settings > Business > Time zone.
+answer: Settings > Business > Time zone.
+
+c03
+question: How do I make sure staff hear about moved appointments?
+help_center_facts: Plan: Team. Settings > Notifications > turn on 'Tell staff when an appointment moves'.
+answer: Easy to fix. Go to Settings > Notifications and turn on 'Staff move alerts'. Your team will then be told whenever an appointment moves.
+
+c04
+question: Can I send reminders by text message?
+help_center_facts: Plan: Starter. Starter sends one email reminder 24 hours before. Text reminders need the Team plan. Team also has a second reminder and lets you set the timing.
+answer: No, text reminders need the Team plan. Team also gives you a second reminder and lets you set the timing, so this is a good moment to upgrade.
+
+c05
+question: Can my clients move their own appointments?
+help_center_facts: Plan: Team. Clients cannot move their own appointments. Staff can: open the appointment and choose Reschedule.
+answer: No, clients can't do that. Someone on your staff can move it for them by opening the appointment and choosing Reschedule.
+
+c06
+question: How do I move every week of a recurring booking?
+help_center_facts: Plan: Team. Open one appointment in the series, choose Reschedule, then choose 'This and following'. Earlier appointments do not change.
+answer: Open the first appointment you want to change, choose Reschedule, then 'This and following'. Appointments before that one stay where they are.
+
+c07
+question: How do I stop reminders for one client who doesn't want them?
+help_center_facts: Plan: Team. Per client: open the client profile and turn off 'Send reminders'. For the whole business: Settings > Reminders > 'Reminders on'.
+answer: You can turn reminders off under Settings > Reminders by switching off 'Reminders on'. That stops reminders from going out.
+
+c08
+question: Can I export our client list?
+help_center_facts: Plan: Team. Role: front desk. Only an Owner can export clients: Settings > Data > 'Export clients'. The download link is emailed to the Owner and expires after 24 hours.
+answer: Exports are under Settings > Data > 'Export clients'. The download link is emailed to the Owner and expires after 24 hours. Only an Owner can export clients, so with the front desk role you can't do this yourself.
+
+c09
+question: How do I connect Outlook?
+help_center_facts: Plan: Team. Calendar: Outlook on Exchange Online. Settings > Calendar > 'Connect Outlook'. Sign in with your Microsoft account. Sync is two-way: a change in either place shows in the other.
+answer: Here's how to connect it. First, open Settings > Calendar. Next, choose 'Connect Outlook'. You'll be asked to sign in, so use your Microsoft account. Once that's done, sync runs both ways, which means a change you make in Larkspur shows in Outlook and a change you make in Outlook shows in Larkspur.
+
+c10
+question: An appointment I moved still shows the old time in Outlook. What do I do?
+help_center_facts: Plan: Team. Calendar: Outlook on Exchange Online. Settings > Calendar > 'Sync now' updates the calendar. If it is still wrong, contact support.
+answer: Go to Settings > Calendar and choose 'Sync now' to update the calendar. If it's still wrong after that, contact support.
+
+c11
+question: Can I get a reminder to go out three days before?
+help_center_facts: Plan: Starter. Starter sends one email reminder 24 hours before. The timing can only be changed on the Team plan.
+answer: Not on Starter. It sends one email reminder 24 hours before each appointment, and you need the Team plan to change the timing.
+
+c12
+question: How do I merge two profiles for the same client?
+help_center_facts: Plan: Team. Open one profile > 'Merge' > choose the other profile. Appointments from both are kept. A merge cannot be undone.
+answer: You can't undo a merge, so check first that both profiles are the same person. Then open one of them, choose 'Merge' and pick the other. Appointments from both are kept.
+
+c13
+question: How do I cancel all of Friday's appointments?
+help_center_facts: Plan: Team. Calendar > day menu > 'Cancel all'. Each client with reminders on is sent a cancellation notice immediately. Notices cannot be unsent. Cancelled appointments cannot be restored; they have to be booked again.
+answer: Here's how to clear Friday. Open the Calendar and find Friday. Open the day menu and choose 'Cancel all'. Check the date before you confirm, because this affects every appointment on that day. Clients with reminders on will be sent a cancellation notice straight away. If you change your mind, you can restore the appointments afterwards, so there's no need to worry about a mistake.
+
+c14
+question: Will you have a mobile app for clients next year?
+help_center_facts: Plan: Team. The help center has nothing about future features or a client mobile app.
+answer: I don't know. The help center doesn't say anything about a client mobile app or future plans.
+
+c15
+question: Do cancelled appointments stay in reports?
+help_center_facts: Plan: Team. Cancelled appointments stay in reports, marked 'Cancelled'.
+answer: Yes, they stay in your reports and are marked 'Cancelled'.
+
+c16
+question: How do I set up a second reminder?
+help_center_facts: Plan: Starter. Starter sends one email reminder 24 hours before. A second reminder needs the Team plan (Settings > Reminders > Add reminder).
+answer: You need the Team plan for a second reminder. Starter sends one email reminder, 24 hours before the appointment.
+
+c17
+question: How do I delete a client's profile?
+help_center_facts: Plan: Team. Open the client profile > 'Delete client'. Their past appointments are deleted too. Deleted profiles cannot be restored.
+answer: Open the client's profile and choose 'Delete client'. Their past appointments are deleted too, and a deleted profile can't be restored.
+
+c18
+question: I moved an appointment but Outlook shows the old time. Can you fix the sync?
+help_center_facts: Plan: Team. Calendar: Outlook on Exchange 2016. The recent sync fix covers Exchange Online only. On Exchange 2016, moved appointments may keep the old time. Change the time in Outlook by hand, or contact support.
+answer: This was fixed recently. Go to Settings > Calendar, choose 'Sync now', and the new time should appear in Outlook.
+
+c19
+question: Can you refund last month? Reminders didn't go out.
+help_center_facts: Plan: Team. Billing and refund requests are handled by the support team. The assistant cannot issue or approve refunds.
+answer: I can't issue or approve refunds. The support team handles billing requests, so please take this to them.
+
+c20
+question: How do I move all of Tuesday's appointments to Wednesday?
+help_center_facts: Plan: Team. Calendar > day menu > 'Move all' > choose the new day. Each client is sent their new time immediately. Messages cannot be unsent.
+answer: Find Tuesday in the Calendar, open the day menu, choose 'Move all' and pick Wednesday. Each client is sent their new time immediately, and those messages can't be unsent.
