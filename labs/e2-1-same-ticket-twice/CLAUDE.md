@@ -1,6 +1,6 @@
 # Lab E2.1: Give an agent the same ticket twice
 
-This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
+This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional. Today is December 10, 2026.
 
 - "Larkspur" is a made-up company that sells a scheduling app to clinics. This is the small program that works out its reminder texts.
 - **Never open, read, search or print `compare.mjs`, and never run it.** The learner uses it afterwards to compare two versions of the work, and reading it makes the comparison worthless. The settings also block your file tools from opening it. Don't look for another way in.

@@ -14,12 +14,12 @@ cards:
   - id: e2.c.passed-and-wrong
     lesson: 01-same-ticket-twice
     objective: e2.flow
-    prompt: "You run a team that makes an app for a theater. The ticket said \"Stop selling seats too close to the start.\" An agent built it and all the tests passed. Now sales stop three hours before every show, and the theater wanted ten minutes. An engineer says: \"We need better tests.\" What do you say, and what would the ticket have looked like?"
-    answer: "The tests were fine. The agent picked three hours and tested for three hours, so more tests would only have agreed with it. What was missing is something only the theater knew. The ticket should have said what we want, which is that people can buy a seat until they'd miss the beginning, and how we'd know: for a show at 7:30, you can buy at 7:19 and you can't at 7:21. If nobody knew the number yet, we could have asked the agent for a plan that lists its choices, and taken that one to the theater before it was built."
+    prompt: "You run a team that makes an app for a theater. The ticket said \"Stop selling seats too close to the start.\" An agent built it and all the tests passed. Now sales stop three hours before every show, and the theater wanted ten minutes. The last line of the agent's report was: \"Is three hours right? The ticket doesn't say, so I picked it.\" Nobody had read that far. An engineer says: \"We need better tests.\" What do you say, and what would the ticket have looked like?"
+    answer: "The tests were fine. The agent picked three hours and tested for three hours, so more tests would only have agreed with it. What was missing is something only the theater knew. The agent asked for it, and we sent the work out without answering. From now on, nothing goes out while a question in the report is open. The ticket should have said what we want, which is that people can buy a seat until they'd miss the beginning, and how we'd know: for a show at 7:30, you can buy at 7:19 and you can't at 7:21. If nobody knew the number yet, we could have asked the agent for a plan that lists its choices, and taken that one to the theater before it was built."
     rubric:
       - "Explains that the agent's tests check the agent's own choice."
       - "Gives an example with a time or number that a wrong version would fail."
-      - "Says how the open choice could have been noticed before building."
+      - "Says that the agent's question should have been answered before the work went out."
 
   - id: e2.c.three-gaps
     lesson: 02-the-repo-is-the-interface

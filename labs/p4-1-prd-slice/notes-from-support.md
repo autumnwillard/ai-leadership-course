@@ -2,19 +2,18 @@
 
 **Decisions already made**
 
-- Priya, Nov 10: one notice window for every office, 24 hours. Per-office windows come later.
-- What we tell offices: "With 24 hours' notice or more, your client can move it themselves." Less than that, the client can ask and the front desk approves or declines.
+- Priya, Nov 10: every office gets the same rules. Rules for single offices come later.
+- What we tell offices: "With 24 hours' notice or more, your client can move it themselves." With less than that, the client can ask, and the front desk approves or declines.
 
 **From tickets**
 
-1. Cobalt Legal wants 48 hours. (See Priya's decision.)
-2. Summit Dental: "'A day before' is useless. A 9 am booking moved at 5 pm the previous afternoon is not a day's notice." We count the hours between now and the appointment, not dates on a calendar.
-3. Northwind Dental: a patient travelling two time zones away was shown "plenty of notice" because the page compared their local clock with the office's. Notice is real elapsed time.
-4. Harbor Physio, the weekend the clocks went back: same thing. 9:30 Saturday to 9:00 Sunday looks like 23 and a half hours on paper. It was 24 and a half, and the client should have been able to move it.
-5. Pinecrest Vet: "One owner moved the same vaccination five times." Agreed with offices: a client gets two moves of their own per appointment. After that they can still ask, and the front desk approves.
-6. Oakline Salons: "Our stylist was sick and we moved a client twice. The system then told her she was out of moves." Moves the office makes don't count.
+1. Summit Dental: "'A day before' is useless. A 9 am booking moved at 5 pm the previous afternoon is not a day's notice." We count the hours between now and the appointment, not dates on a calendar.
+2. Pinecrest Vet: "Somebody moved their Monday 9 am at 3 on Friday afternoon. Nobody is here at the weekend to phone the waitlist, so the slot stayed empty." Agreed with all offices: Saturdays and Sundays, in the office's time zone, don't count toward the 24 hours. From Friday 3 pm to Monday 9 am is 18 hours. That goes for offices that open at weekends too.
+3. Northwind Dental: a patient travelling two time zones away was shown "plenty of notice" because the page compared their local clock with the office's.
+4. Cobalt Legal went through last year's bookings. Clients who moved an appointment once nearly always came. Of those who moved it a second time, almost half never turned up. So a client can move an appointment once by themselves. After that they can still ask, and the front desk phones them before it approves.
+5. Oakline Salons: "Our stylist was sick, so we moved a client. Then the system told her she needed our approval to change the new time. We'd messed up her week!" Agreed with all offices: once the office has moved an appointment, the client can move it as often as they like, with any amount of notice. (If a client asks and the front desk approves, that counts as the client's move, not the office's.)
+6. Harbor Physio: "A client asked to move all eight of her sessions. We can't approve that with a click. We have to find eight times with her on the phone." So the page refuses to move a whole series, even one the office has moved, and tells the client to phone. Moving one session follows the same rules as any other appointment.
 7. Juniper Tutoring: a parent "rescheduled" a lesson that had already started, so it didn't show as a no-show. Once an appointment has started or passed, the page must not change it.
 8. Tidewater Yoga: a cancelled booking came back to life when the client moved it from an old email link. Cancelled is cancelled.
 9. Brightpath Clinics: a client picked a new time from a page left open overnight. The new time had already gone by.
-10. Harbor Physio: "A client moved one session and all eight in the series moved." Moving one session moves that one only. Changing the whole series is something the front desk approves.
-11. Oakline Salons: "If someone has plenty of notice and wants to jump into a gap this afternoon, great. The notice rule is about the appointment they're leaving."
+10. Oakline Salons: "If someone has plenty of notice and wants to jump into a gap this afternoon, great. The notice rule is about the appointment they're leaving."

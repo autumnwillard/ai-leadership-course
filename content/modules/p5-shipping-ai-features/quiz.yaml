@@ -1,6 +1,6 @@
 # P5 module quiz. Format: see lib/content.ts (QuizMeta) and the notes in U1's quiz.yaml.
 title: "Developing AI features quiz"
-intro: "Fifteen situations about AI in a product your customers use: what it may do, how good it is, what it costs, when to launch and whether it was worth it. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
+intro: "Sixteen situations about AI in a product your customers use: what it may do, how good it is, what it costs, when to launch and whether it was worth it. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
 pass: 0.8
 questions:
   - id: p5.q.grocery-actions
@@ -123,6 +123,23 @@ questions:
       - text: "Neither, until one of them agrees with you at least 95% of the time"
         why: "A grader could agree with you on 48 of the 50, which is 96%, and still let 2 of the bad answers through. That's more than Grader B does now."
     explain: "A grader can make two kinds of mistake, so ask what each one costs you. Here a missed bad answer reaches a customer, and a good answer marked as bad only takes up a person's time. Grader B isn't ready yet, because 10 bad answers are too few to prove that it's reliable. It's the better one to try on more answers."
+
+  - id: p5.q.nobody-told-it
+    objective: p5.eval
+    type: single
+    scenario: "You run a hotel booking site, and an AI answers guests' questions. A second AI, the grader, marks each answer pass or fail. Its rule is \"The answer is correct and helpful.\" You marked 40 answers yourself and failed 9. The grader caught all 5 that had a wrong price or date. It passed the other 4, which were correct but told guests to phone the hotel. Your hotels have asked you not to do that."
+    prompt: "What do you change first?"
+    options:
+      - text: "Move the grader to a more capable model, and run it on the 40 again"
+        why: "It already reads well, because it caught every wrong fact. A better model can't know what your hotels asked for either."
+      - text: "Add to its rules that an answer fails if it sends guests to the phone"
+        correct: true
+        why: "The grader didn't know that this matters to you. Write it down, with an example, and then test it on new answers too."
+      - text: "Pass those 4 answers after all, since everything in them is true"
+        why: "They're true, and your hotels still don't want them. Your marks should say what you'd be happy to send."
+      - text: "Stop using the grader, because it missed almost half of the bad answers"
+        why: "Look at which ones it missed. They all have the same cause, and you can fix it with one sentence."
+    explain: "When a grader misses something, ask whether it could have known. It can compare an answer with the facts by itself. What your company cares about has to be in its rules."
 
   - id: p5.q.rewritten-rule
     objective: p5.eval
