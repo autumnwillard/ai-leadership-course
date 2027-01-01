@@ -51,7 +51,8 @@ lessons:
       minutes: 15
       where: either
       chat: true
-      whereWhy: "In the terminal, the agent writes the files and reads them every time. In a chat, you keep one note and paste it in."
+      whereWhy: "An agent on your computer writes the files and reads them every time. In a chat, you keep one note and paste it in."
+      agent: any
       folder: u2-7-agent-setup
   - slug: 10-meetings
     title: "Use AI before and after a meeting"
@@ -101,7 +102,8 @@ lessons:
       title: "Check an agent's summary of customer feedback"
       minutes: 15
       where: either
-      whereWhy: "In a terminal, the agent runs a script that looks up every quote. In a chatbot, you paste the feedback in and look up the quotes you'll use."
+      whereWhy: "An agent on your computer runs a script that looks up every quote. In a chatbot, you paste the feedback in and look up the quotes you'll use."
+      agent: any
       chat: true
       folder: u2-1-research-synthesis
   - slug: 02-data-analysis
@@ -153,12 +155,16 @@ lessons:
         for: "Trusting a server, and running without anyone to ask"
       - fact: mcp-add-and-scopes
         for: "Who can use a connection"
+      - fact: mcp-add-other-agents
+        for: "Adding a connection in other agents"
     lab:
       id: u2-4
       title: "Connect an agent to your files, safely"
       minutes: 15
       where: terminal
-      whereWhy: "You add and remove the connections by typing commands, and the agent asks you each time it wants to use one."
+      whereWhy: "You add and remove the connections by typing Claude Code commands in a terminal, and the agent asks you each time it wants to use one."
+      agent: cli
+      elsewhere: "MCP is an open standard, so the same two servers can work in many agents, with the same folders and `--read-only`. You add them with another command, such as `codex mcp add` in Codex or `copilot mcp add` in GitHub Copilot CLI. Both of those save a connection for every folder you work in, so remember to remove it."
       folder: u2-3-mcp-in-practice/desk
   - slug: 05-package-it
     title: "Turn a job you repeat into a skill"
@@ -181,13 +187,17 @@ lessons:
         for: "Using the same skill in other tools"
       - fact: claude-code-which-feature
         for: "Choosing between a message, CLAUDE.md and a skill"
+      - fact: codex-chooses-skills-by-name
+        for: "How Codex finds and chooses skills"
     lab:
       id: u2-5
       mode: acceptEdits
       title: "Turn a job you repeat into a skill"
       minutes: 15
       where: terminal
-      whereWhy: "A skill is a folder of files that Claude Code loads from .claude/skills/. You write it, then test it in a fresh session in the same folder."
+      whereWhy: "A skill is a folder of files that Claude Code loads from .claude/skills/. You write it, then test it in a new session in the same folder."
+      agent: claude
+      elsewhere: "Skills follow an open standard, so a `SKILL.md` can work in many agents. Codex looks for them in `.agents/skills/`, and its command-line version chooses a skill by its name and not its description, so pick a name that says what the skill does. Change the folder in the prompt, and leave out `$ARGUMENTS`, which is Claude Code's own."
       folder: u2-4-package-it
   - slug: 03-writing
     deeper: true
@@ -212,7 +222,8 @@ lessons:
       title: "Get honest criticism of your writing"
       minutes: 15
       where: either
-      whereWhy: "Either works. In chat, attach draft-memo.md and the three files in context/. The terminal makes it easier to compare drafts and start fresh sessions."
+      whereWhy: "Either works. In a chat, attach draft-memo.md and the three files in context/. An agent on your computer opens them itself and saves the new version next to the old one."
+      agent: any
       folder: u2-5-writing
   - slug: 06-make-a-skill-good
     deeper: true
@@ -238,11 +249,15 @@ lessons:
         for: "The plugin that runs the comparisons for you"
       - fact: skills-security-audit
         for: "Reading every file before you install a skill"
+      - fact: codex-chooses-skills-by-name
+        for: "How Codex finds and chooses skills"
     lab:
       id: u2-6
       mode: acceptEdits
       title: "Find out if a skill is helping, and fix it"
       minutes: 20
       where: terminal
-      whereWhy: "You test a skill in fresh Claude Code sessions, rewrite its files, and run a script that checks the results."
+      whereWhy: "You test a skill in new Claude Code sessions, rewrite its files, and run a script that checks the results."
+      agent: claude
+      elsewhere: "Skills follow an open standard, so a `SKILL.md` can work in many agents. Codex looks for them in `.agents/skills/`, and its command-line version chooses a skill by its name and not its description, so rewriting the description may not change when it opens. Comparing the notes with and without a skill works the same way in any agent."
       folder: u2-6-better-skills

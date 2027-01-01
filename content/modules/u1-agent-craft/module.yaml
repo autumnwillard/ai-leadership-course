@@ -43,7 +43,8 @@ lessons:
       title: "Watch an agent work"
       minutes: 15
       where: either
-      whereWhy: "In a terminal, you watch the agent open the notes and take each step. In a chatbot, you paste the notes in yourself."
+      whereWhy: "An agent on your computer opens the notes itself, and you watch each step. In a chatbot, you paste the notes in yourself."
+      agent: any
       chat: true
       folder: u1-1-agent-loop
   - slug: 02-goal-a-way-to-check-it
@@ -70,7 +71,8 @@ lessons:
       title: "Tell an agent what you want, and how to check it"
       minutes: 15
       where: either
-      whereWhy: "In a terminal, the agent reads the files itself and runs a command to check its totals. In a chatbot, you paste them in and follow its sums."
+      whereWhy: "An agent on your computer reads the files itself and runs a command to check its totals. In a chatbot, you paste them in and follow its sums."
+      agent: any
       chat: true
       folder: u1-2-goal-and-check
   - slug: 05-off-the-rails
@@ -91,6 +93,8 @@ lessons:
         for: "Starting over after two failed corrections"
       - fact: checkpoints-limits
         for: "What rewinding can't undo"
+      - fact: undo-other-agents
+        for: "Going back a step in other agents"
     objectives: [u1.recover]
     lab:
       id: u1-5
@@ -98,7 +102,9 @@ lessons:
       title: "Answer an agent that stops, or stop it yourself"
       minutes: 15
       where: terminal
-      whereWhy: "The agent runs a check script and edits real files, so you can stop it, undo its edits and look at what came back."
+      whereWhy: "The agent edits real files, so that you can stop it and undo its edits. The guide to Claude's desktop app doesn't mention rewinding, so use a terminal."
+      agent: cli
+      elsewhere: "You can answer it, interrupt it and start over in any agent, but going back differs. `/undo` in GitHub Copilot CLI can restore the files too, while `/rewind` in Grok Build leaves them changed, so find out what yours does before you rely on it."
       folder: u1-3-off-the-rails
   - slug: 06-review-output-fast
     title: "Check an agent's work in ten minutes"
@@ -158,6 +164,8 @@ lessons:
       minutes: 12
       where: terminal
       whereWhy: "The lab is about a CLAUDE.md file that loads on its own when a session starts in the folder. You edit it and watch the next session change."
+      agent: claude
+      elsewhere: "The idea is the same, but many agents, such as Codex, read a file called `AGENTS.md` instead of `CLAUDE.md`. Rename the file before you start, and put your rules in it."
       folder: u1-5-context-that-persists
   - slug: 04-plan-first-then-execute
     deeper: true
@@ -187,5 +195,7 @@ lessons:
       title: "Check the plan before the work starts"
       minutes: 12
       where: terminal
-      whereWhy: "Plan mode and checkpoints are Claude Code features, and the plan has to touch real files you can rewind."
+      whereWhy: "You start in plan mode and undo a step at the end. Claude's desktop app has plan mode, but its guide doesn't mention rewinding, so use a terminal."
+      agent: cli
+      elsewhere: "Any agent can write a plan for you to correct, and many have a plan mode, such as `/plan` in Codex. Undoing a step is different in each one, so keep a copy of `help/outlook-sync.md` before you let the agent change it."
       folder: u1-6-plan-first

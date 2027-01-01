@@ -11,7 +11,7 @@ You're going to give AI a small job, twice. Then you'll look at what it had to w
 
 Here's the job. You run your team's Monday planning meeting, and it starts at 10:00. In three meetings last week, people agreed to do various things, like fix a bug or call a customer back. It's up to you to bring one list of who promised what and by when, because anything that isn't on the list tends to get forgotten. The promises are scattered through three sets of notes, and going through them by hand is slow.
 
-You can hand that job over in two ways. One is Claude Code, an agent that opens the files on your computer by itself and shows you each step. You use it in a terminal, which is the window where you type commands instead of clicking on things. The other is any chatbot, where you paste in the notes yourself. You can choose when you get to the lab.
+You can hand that job over in two ways. One is an agent that works on your computer, such as Claude Code. It opens the files by itself and shows you each step. Claude Code runs in a terminal, which is the window where you type commands instead of clicking on things, and in Claude's desktop app. The other is any chatbot, where you paste in the notes yourself. You can choose when you get to the lab.
 
 <Predict
   id="u1-1.predict-first-move"
@@ -22,7 +22,7 @@ You can hand that job over in two ways. One is Claude Code, an agent that opens 
     "Asks you clarifying questions before doing anything",
     "Searches the web for a meeting-notes template",
   ]}
-  explain="It almost always reads the files first. When you send your request, the AI hasn't seen what's in them. It only knows you mentioned some notes, so it has to open them before it can do anything useful. If you do the lab in a terminal, you can watch it happen."
+  explain="It almost always reads the files first. When you send your request, the AI hasn't seen what's in them. It only knows you mentioned some notes, so it has to open them before it can do anything useful. If you do the lab with an agent on your computer, you can watch it happen."
 />
 
 </Step>
@@ -39,7 +39,7 @@ It has answered, and it sounds sure about everything. This one skipped some of t
 
 <TraceToy />
 
-You can do the same with any agent. Ask what it would have had to read to know this, then look for that file in its steps. If you can't do the lab below, you've now practiced the main part of it. If you do it in a terminal, you'll watch those steps appear as the agent works.
+You can do the same with any agent. Ask what it would have had to read to know this, then look for that file in its steps. If you can't do the lab below, you've now practiced the main part of it. If you do it with an agent on your computer, you'll watch those steps appear as it works.
 
 </Step>
 
@@ -47,17 +47,17 @@ You can do the same with any agent. Ask what it would have had to read to know t
 
 ## Try it
 
-<Callout title="A terminal or a chatbot?" kind="note">
-**In a chatbot,** there's nothing to install. Use the one you used in U0.1, or any other.
+<Callout title="An agent or a chatbot?" kind="note">
+**With a chatbot,** there's nothing to install. Use the one you used in U0.1, or any other.
 
-**In a terminal,** you see more of what the agent does, and most of the later labs work that way. You'll need to install Claude Code, and you'll need a paid Claude plan or a Claude Console account. The [quickstart](https://code.claude.com/docs/en/quickstart) gives you one command to paste for Mac, Linux or Windows. The first time you run `claude`, it walks you through signing in. If you've never used a terminal, start with the [terminal guide](https://code.claude.com/docs/en/terminal-guide).
+**With an agent on your computer,** you see more of what it does. Most of the later labs use one too, and each lab says which agents it works with. Some work with any agent that can open files and run commands. Others need Claude Code, and a few of those need it in a terminal, so that's the one to set up if you can choose. You'll need to install it, and you'll need a paid Claude plan or a Claude Console account. The [quickstart](https://code.claude.com/docs/en/quickstart) gives you one command to paste for Mac, Linux or Windows. The first time you run `claude`, it walks you through signing in. If you've never used a terminal, start with the [terminal guide](https://code.claude.com/docs/en/terminal-guide).
 </Callout>
 
 <AgentLab id="u1-1">
 
-Paste the setup command above into your terminal. It opens Claude Code in a practice folder with notes from three meetings. They're from Larkspur, a made-up company that sells scheduling software. We use it for examples all through the course.
+The setup command above opens Claude Code in a practice folder. If you use its desktop app or a different agent, the setup shows you how to open the folder there. In the folder are notes from three meetings. They're from Larkspur, a made-up company that sells scheduling software. We use it for examples all through the course.
 
-Now paste this into Claude Code:
+Now paste this into your agent:
 
 <Prompt
   label="Prompt 1"
@@ -66,7 +66,7 @@ Now paste this into Claude Code:
 
 It will ask you before it saves the file, so say yes. Apart from that, just watch. You'll see a line on the screen each time it **reads** a file, **runs** a command or **writes** something. Those are called <Term id="tool-use">tool calls</Term>, and they're how an agent gets anything done. See if it reads all three sets of notes before it writes the list. It might open them one at a time, or use one command that prints all three.
 
-When it's finished, do the whole thing again. This time start a new session, so it can't look back at what it did before. Type `/exit` to leave, then run `claude --permission-mode manual` in the same folder and paste this:
+When it's finished, do the whole thing again. This time start a new conversation in the same folder, so it can't look back at what it did before. In Claude Code, type `/exit` to leave, then run `claude --permission-mode manual`. Then paste this:
 
 <Prompt
   label="Prompt 2: in a fresh session"
@@ -95,7 +95,7 @@ You should end up with seven jobs, each with one person's name. Raj has two of t
 
 The story is set on Monday, November 2, 2026. If the agent mentions that your computer has a different date, you can ignore that.
 
-This lab started in manual mode, which is why it asked before saving, so that you'd see each step. Every lab sets its own mode in the setup command. If you type plain `claude` for your own work, it will [probably start in auto mode](https://code.claude.com/docs/en/permission-modes#which-mode-a-session-starts-in) and ask you much less, because a second AI model checks its actions for you. That's fine for most everyday work, and J5.2 covers what it can miss.
+The setup command started Claude Code in manual mode, which is why it asked before saving, so that you'd see each step. Every lab sets its own mode there. If you type plain `claude` for your own work, it will [probably start in auto mode](https://code.claude.com/docs/en/permission-modes#which-mode-a-session-starts-in) and ask you much less, because a second AI model checks its actions for you. That's fine for most everyday work, and J5.2 covers what it can miss.
 
 <InChat files={["notes/2026-10-27-planning.md", "notes/2026-10-29-eng-standup.md", "notes/2026-10-30-customer-call.md"]}>
 

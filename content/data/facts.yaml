@@ -3257,3 +3257,33 @@
   confidence: primary
   notes: 'Claude: "Free for everyone", $0, with limited usage every 5 hours and every week. ChatGPT (https://chatgpt.com/pricing): "The free version of ChatGPT is available to everyone." Neither page is dated, and plans change often.'
   tags: [u0]
+
+- id: mcp-add-other-agents
+  claim: 'Codex and GitHub Copilot CLI each have a command that adds an MCP server, and both save it in your own settings, for every folder.'
+  source: https://learn.chatgpt.com/docs/extend/mcp
+  sourceTitle: 'ChatGPT docs, "Model Context Protocol"'
+  date: "2027-01-01"
+  checked: "2027-01-01"
+  confidence: primary
+  notes: '`codex mcp add <name> -- <command>` writes to ~/.codex/config.toml by default; a trusted project can have its own .codex/config.toml. `copilot mcp add` writes to ~/.copilot/mcp-config.json (https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference). Neither page is dated.'
+  tags: [u2]
+
+- id: codex-chooses-skills-by-name
+  claim: 'Codex looks for a project''s skills in .agents/skills, and since version 0.176.0 its command-line version lists only their names to the model by default, and not their descriptions.'
+  source: https://learn.chatgpt.com/docs/build-skills
+  sourceTitle: 'ChatGPT docs, "Build skills"'
+  date: "2027-01-01"
+  checked: "2027-01-01"
+  confidence: primary
+  notes: '"The default list includes only names and locations." "If the task appears only in a skill''s description, mention the skill explicitly or give it a name that describes the task." The page is undated.'
+  tags: [u2]
+
+- id: undo-other-agents
+  claim: 'In GitHub Copilot CLI, /undo can take back the conversation only, or the conversation and the files.'
+  source: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference
+  sourceTitle: 'GitHub Docs, "GitHub Copilot CLI command reference"'
+  date: "2027-01-01"
+  checked: "2027-01-01"
+  confidence: primary
+  notes: 'It "also restore[s] the files Copilot changed in that turn, and later discarded turns", skipping any you have edited since. Grok Build''s /rewind leaves files changed (https://docs.grok.com/build/features/sessions). Claude''s desktop app guide (https://code.claude.com/docs/en/desktop) does not mention rewinding.'
+  tags: [u1]

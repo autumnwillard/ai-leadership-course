@@ -94,7 +94,7 @@ You had told the agent twice that Ana was on the early shift, and it still didn'
   ]}
 >
 
-Paste the setup command above into your terminal. It opens Claude Code in a practice folder. The `history/` folder has notes from your last two digest sessions, including every correction you typed.
+Paste the setup command above into your terminal. It opens Claude Code in a practice folder. The `history/` folder has notes from your last two digest sessions, including every correction you typed. In Claude's desktop app, start a new session wherever a step says `/clear` or `/exit`.
 
 **Part 1: find the corrections you repeat.** Ask the agent to go through both sessions.
 
@@ -139,7 +139,7 @@ Then type `/clear` to start fresh, and run the skill by typing its name. This is
 - **It used the skill both times.** Then your description works, and you can ask for the digest in plain words.
 - **It only used the skill when you typed its name.** The instructions are fine, but the description didn't match your request. "Helps with feedback" is too vague, for example. Add the words you typed, such as "this week's feedback digest", and test it in a new session.
 - **It ran the script.** You should see it run `check-quotes.sh` before it shows you the digest. If it didn't, check that the skill says to do this every time.
-- **Notes it saved by itself.** Type `/memory` to see if Claude Code kept any of your corrections. If it did, those notes may have helped too.
+- **Notes it saved by itself.** In a terminal, type `/memory` to see if Claude Code kept any of your corrections. If it did, those notes may have helped too.
 </LookFor>
 
 </AgentLab>

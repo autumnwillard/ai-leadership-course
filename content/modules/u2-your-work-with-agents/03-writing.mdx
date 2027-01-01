@@ -93,7 +93,7 @@ If you can't run the lab now, you've still practiced checking an edited document
 
 <AgentLab
   id="u2-3"
-  setup="If you'd rather use a chat app, start a new chat and attach draft-memo.md and the three files in context/. Start another new chat, with the same files, where the steps say /clear."
+  setup="If you'd rather use a chat app, start a new chat and attach draft-memo.md and the three files in context/. Start another new chat, with the same files, where the steps say to start a new conversation."
   permissions="Manual. The agent asks before it saves the new version, so say yes to that"
   questions={[
     "What did the second answer find that the first one couldn't?",
@@ -110,7 +110,7 @@ The evidence is in the `context/` folder. One file has what customers said, one 
 
 <Prompt label="Prompt 1: the usual question" text={`Here's my memo for Thursday's planning review (draft-memo.md). Read only that file. What do you think?`} />
 
-Notice what it says is wrong, and what it can only ask you about. Then type `/clear`, which starts a new conversation, so the agent can't look back at this one.
+Notice what it says is wrong, and what it can only ask you about. Then start a new conversation, so the agent can't look back at this one. In Claude Code, type `/clear`.
 
 **Now give it the evidence and the readers.**
 
