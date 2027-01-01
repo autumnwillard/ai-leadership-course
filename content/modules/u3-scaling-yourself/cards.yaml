@@ -111,9 +111,9 @@ cards:
     lesson: 06-when-to-use-a-subagent
     objective: u3.subagents
     prompt: "A subagent is a second agent that your agent starts for one job. A teammate has told their agent to use one for everything, because they heard that it gives faster and better results. Now it takes longer to fix a typo, and the emails it drafts leave out things they'd just discussed with the agent. What do you tell them?"
-    answer: "Let the agent do quick jobs itself, because a subagent first has to find what your agent already has open. The same goes for anything that depends on what you've just talked about, because a subagent hasn't heard it. Send one when there's a lot to read for a short answer, when you have separate jobs that can run at the same time, or when you want a fresh look. It's usually no smarter than your agent, and it uses more of your allowance."
+    answer: "Let the agent do quick jobs itself, because a subagent first has to find what your agent already has open. A new subagent also hasn't heard what you've just talked about, so let the agent write those emails itself. If a long job depends on the conversation, ask for a fork, which is a subagent that has heard all of it. Send a new one when there's a lot to read for a short answer, when you have separate jobs that can run at the same time, or when you want a fresh look. It's usually no smarter than your agent, and it uses more of your allowance."
     rubric:
-      - "Keeps quick jobs, and jobs that depend on the conversation, with the main agent."
+      - "Keeps quick jobs with the main agent, and doesn't give a new subagent work that depends on the conversation."
       - "Names a good reason to send one, such as a lot of reading for a short answer."
       - "Says that a subagent costs extra and usually isn't any smarter."
 

@@ -1,5 +1,5 @@
 import { BadNightToy } from "@/components/toys/badnight-toy";
-import { ThreeLimits } from "@/components/visuals/limits";
+import { FourLimits } from "@/components/visuals/limits";
 
 <Step>
 
@@ -33,44 +33,48 @@ So for any agent, find out:
 
 1. **What could it change or delete?** Look at the tools it has and the account it uses, and not at the job you gave it. An account of its own can be limited.
 2. **Which limits have you only told it about?** "I've told it not to" is an instruction. The agent can misread it. "It has no tool for that" is a limit.
-3. **What did you install, and who has read it?** BugBee's 4,000 stars didn't tell you what was in its code. Being in an official directory doesn't either. Anthropic, for example, reviews the connectors it lists, but [doesn't check their security](https://code.claude.com/docs/en/security). For a skill, which is a folder of instructions that an agent follows, it says to [review every file first](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview), scripts included. If you can't, run it where there's nothing to steal.
-4. **How do you stop it, and how do you undo it?** Somebody else should know how, and should have tried it. To undo its work, you need a log that the tracker keeps, because the agent's own summary can be wrong.
+3. **What did you install, and who has read it?** BugBee's 4,000 stars didn't tell you what was in its code. Being in an official directory doesn't either. Anthropic reviews the connectors it lists, but [doesn't check their security](https://code.claude.com/docs/en/security). For a skill, which is a folder of instructions that an agent follows, it says to [review every file first](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview), scripts included. If you can't, run it where there's nothing to steal.
+4. **How do you stop it, and how do you undo it?** Somebody else should have tried it. To undo its work, you need a log that the tracker keeps, because the agent's own summary can be wrong.
 
 </Step>
 
 <Step>
 
-## Three kinds of limit, and what gets past each
+## Four kinds of limit, and what gets past each
 
 When you limit an agent, you usually use one of these:
 
-<ThreeLimits />
+<FourLimits />
 
 **A rule** is stronger than an instruction, because the agent isn't the one who applies it. In Claude Code, for example, permission rules are [enforced by the app and not by the model](https://code.claude.com/docs/en/permissions).
 
-**An approval** sounds like the safest of the three, but it wears people out. Anthropic says that people [say yes to 93% of the requests](https://www.anthropic.com/engineering/claude-code-auto-mode) that Claude Code shows them, and pay less attention over time. So save approvals for the few steps that you can't take back.
+**An approval** sounds like the safest of the four, but it wears people out. Anthropic says that people [say yes to 93% of the requests](https://www.anthropic.com/engineering/claude-code-auto-mode) that Claude Code shows them, and pay less attention over time. So save approvals for the few steps that you can't take back.
+
+**A second AI model** can do most of the approving for you. Claude Code calls this [auto mode](https://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode), and from version 2.1.283 it's how new sessions start in the terminal and in VS Code. For most everyday work it's a sensible way to run an agent. You aren't asked about every small step, and the second model doesn't get tired.
+
+It does get some wrong. In Anthropic's own test in March 2026, it blocked [only 0.4% of ordinary actions](https://www.anthropic.com/engineering/claude-code-auto-mode), but let through 17% of the ones where an agent had really gone too far. That's about one in six, from a small set of 52. So it's better than saying yes without reading, and worse than a person who reads each one carefully. If something must never happen, add a rule, because [Claude Code checks your rules first](https://code.claude.com/docs/en/permission-modes#how-the-classifier-evaluates-actions).
 
 **A <Term id="sandbox">sandbox</Term>** still holds when somebody gets a rule wrong. But check what's inside it. The one that's built into Claude Code covers [the commands that the agent runs](https://code.claude.com/docs/en/sandboxing), and not its tools for editing files, or its connections to other systems. To close off everything, you'd run the whole app [in a container or on a separate machine](https://code.claude.com/docs/en/sandbox-environments). Even there, if it can reach the internet, it can still leak whatever it can read.
 
-You can mix them. For the bug agent, a rule could stop the deleting, a person could send the emails, and a separate machine would keep BugBee away from Wes's passwords.
+You can mix them. For the bug agent, a rule could stop the deleting, a person could send the emails, a second model could watch the rest, and a separate machine would keep BugBee away from Wes's passwords.
 
 <Check
-  id="j5-2.check-invoices"
+  id="j5-2.check-auto"
   objective="j5.access"
-  question="You do the accounts for a chain of bakeries, and you've set up an agent that pays the suppliers. It asks you before each payment, about 70 times a day. Nothing has gone wrong in six months. Today you notice that you've stopped reading the requests. What do you change?"
+  question="You use Claude Code in auto mode to keep a theater's website up to date: dates, photos, prices. It rarely asks you anything, and it has gone well. The same folder has a command that deletes every ticket sold so far. A colleague says: 'That second model can be wrong. Go back to approving every step.' What do you do?"
   options={[
-    "Nothing, since you still see every payment and it's worked for six months",
-    "Have a colleague say yes to each payment too, in case you miss one",
-    "Have the bank cap what it can pay to known suppliers, and check the rest yourself",
-    "Tell the agent to put a warning on any payment that looks unusual to it",
+    "Stay in auto mode, and add a rule that blocks the command",
+    "Go back to approving every step, since the second model can be wrong",
+    "Stay in auto mode, and ask the agent never to run that command",
+    "Change nothing, because blocking a command like that is the second model's job",
   ]}
-  answer={2}
+  answer={0}
   why={{
-    0: "You see them, but you don't read them. Six quiet months don't show what would happen with a wrong one.",
-    1: "Then two people press yes 70 times a day. Each of you will count on the other to notice.",
-    3: "It would catch some. But a payment that the agent has got wrong will often look normal to the agent.",
+    1: "Then you'd be asked about every photo, and you'd soon say yes without reading. That's a worse guard for the one command that matters.",
+    2: "That helps, because the second model reads what you've said too. But it's still a judgment each time, and in a long session your request can get lost.",
+    3: "It probably would block it. But you can't sell those tickets again, so 'probably' isn't enough here.",
   }}
-  explain="The bank's cap works on a busy day as well as a quiet one, and you're left with a few payments that are worth reading. The cost is that a small wrong payment to a known supplier could still go through, so look over those once a month."
+  explain="Most of this work is easy to put right, so auto mode suits it. One action isn't, and you can name it, so it gets a rule that applies every time, whatever either model thinks. Better still, keep that command somewhere the agent can't reach."
 />
 
 </Step>
@@ -105,7 +109,8 @@ If your limit starts with "I'd tell it to", look for a way to get the same resul
 <Callout title="What to remember" kind="key">
 - Ask what an agent **could** break, as well as what it's meant to do. **"I've told it not to" isn't a limit.**
 - Take away the **tools and access** it doesn't need. Read what you install, or run it **where there's nothing to steal**.
-- **Rules** miss what nobody listed. **Approvals** wear people out. **Sandboxes** only limit what runs inside them.
+- **Rules** miss what nobody listed. **Approvals** wear people out. **A second model** doesn't tire, but it can misjudge. **Sandboxes** only limit what runs inside them.
+- **Auto mode** is fine for most everyday work. Add a rule for anything that must never happen.
 - Do the **few things you can't take back** yourself, and know how to **stop it and undo the rest**.
 </Callout>
 

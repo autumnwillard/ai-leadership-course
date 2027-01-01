@@ -54,7 +54,7 @@ cards:
   - id: l1.c.worth-a-crew
     lesson: 04-agents-that-run-agents
     objective: l1.crew
-    prompt: "You run a catering company with two jobs for this week. For the first, 150 suppliers' price lists have to be searched for anything with nuts in it. For the second, you need a menu for a wedding, where every dish has to suit the budget, the season and the other dishes. A friend offers to set up a lead agent with ten others for both. Which job would you give to a crew, what would you do before all ten start, and what would you do with the other job?"
+    prompt: "You run a catering company with two jobs to get done. For the first, price lists from 400 suppliers, many of them over a hundred pages long, have to be searched for anything with nuts in it by tonight. For the second, you need a menu for a wedding, where every dish has to suit the budget, the season and the other dishes. A friend offers to set up a lead agent with ten others for both. Which job would you give to a crew, what would you do before all ten start, and what would you do with the other job?"
     answer: "I'd give the price lists to the crew. There's a lot to read, and no list depends on another. Before all ten start, I'd have one agent do a single list that I've read myself, and compare the two, because if \"nuts\" leaves out almond paste, every agent would miss it. At the end, I'd have a new agent go back to some of the lists. The menu stays with one agent. Each dish changes what's left of the budget and what goes with it, so several agents would each plan dishes that don't fit together."
     rubric:
       - "Gives the price lists to the crew, because the lists don't depend on each other."

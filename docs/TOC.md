@@ -67,7 +67,7 @@
 3. 🧪 [T] **Run two agents at the same time.** Separate checkouts, a clash git can't see, and the bottleneck moving to your review.
 4. 🧪 [T] **Stop an agent from breaking a rule.** A hook that holds even when you ask to break the rule, which rules need one, then what prompts, `CLAUDE.md`, skills, hooks, MCP and subagents are each for.
 5. 🧪 [T] **Find what caused an agent's mistake, and fix it.** Find the root cause in a transcript and fix the setup, not the output.
-6. **Decide when to use a subagent.** What a subagent is, which jobs are worth sending to one, and what it costs.
+6. **Decide when to use a subagent.** What a subagent is, which jobs are worth sending to a new one or to a fork, and what it costs.
 7. 🧪 [T] **Tell a subagent what it needs to know.** A subagent starts without your conversation: write its brief, then check its report against what it read.
 8. 🧪 [T] **Build a subagent that checks your work.** A reusable, read-only reviewer, tested on work with known mistakes and on work with none.
 9. **Decide what to connect an agent to.** Connect or paste, and four things to find out before you sign in: who made it, whose account, what it can change, how to take it away.

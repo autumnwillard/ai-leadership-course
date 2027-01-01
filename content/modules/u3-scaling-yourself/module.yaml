@@ -33,6 +33,8 @@ lessons:
     sources:
       - fact: claude-code-autonomy-by-experience
         for: "People giving agents more room as they gain experience"
+      - fact: auto-mode-classifier
+        for: "A second model checking an agent's steps"
     minutes: 15
     objectives: [u3.ladder]
   - slug: 04-the-overnight-contract-small
@@ -161,15 +163,17 @@ lessons:
   - slug: 06-when-to-use-a-subagent
     deeper: true
     title: "Decide when to use a subagent"
-    summary: "Your agent can start other agents to do side jobs. Plan a morning's work, see what a subagent saves you, and find out when it only makes things slower."
+    summary: "Your agent can start other agents to do side jobs. Share out six jobs before a meeting, and find out when to send a new subagent, when to send a fork, and when to send nobody."
     goals:
-      - text: "Choose which jobs an agent should do itself and which it should send to a subagent."
-        practice: "Plan a morning's work"
+      - text: "Choose which jobs an agent should do itself, and which it should send to another agent that has or hasn't heard your conversation."
+        practice: "Get ready in fifteen minutes"
     sources:
       - fact: subagent-when-to-use
         for: "Which jobs suit a subagent"
       - fact: subagent-starts-fresh
         for: "What a subagent can and can't see"
+      - fact: subagent-fork
+        for: "The kind of subagent that has heard your conversation"
       - fact: subagent-background-default
         for: "Subagents working while you carry on"
       - fact: subagent-no-smarter
@@ -183,7 +187,7 @@ lessons:
   - slug: 07-brief-a-subagent
     deeper: true
     title: "Tell a subagent what it needs to know"
-    summary: "A subagent hasn't seen your conversation. Write the message it works from, see what it does with the gaps, and check the parts of its report that matter."
+    summary: "A new subagent hasn't seen your conversation. Write the message it works from, see what it does with the gaps, and check the parts of its report that matter."
     goals:
       - text: "Write a request that gives a subagent everything it needs from your conversation."
         practice: "Write the subagent's message"
