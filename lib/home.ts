@@ -231,8 +231,11 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
 
   const labLessons = lessons.filter((l) => l.lesson.lab);
   const labLeft = (l: OutlineLesson) => !doneLabs.has(l.lesson.lab!.id);
+  // A capstone's lab isn't next until a track is chosen.
+  const firstTrack = lessons.findIndex((l) => l.track);
+  const needsTrackFirst = (l: OutlineLesson) => unpicked && lessons.indexOf(l) > firstTrack;
   // Core labs first, then deeper ones, and those of finished lessons last.
-  const nextLab = labLessons.find((l) => isCore(l) && labLeft(l) && !isDone(l.key)) ?? labLessons.find((l) => labLeft(l) && !isDone(l.key)) ?? labLessons.find(labLeft);
+  const nextLab = labLessons.find((l) => isCore(l) && !needsTrackFirst(l) && labLeft(l) && !isDone(l.key)) ?? labLessons.find((l) => labLeft(l) && !isDone(l.key)) ?? labLessons.find(labLeft);
 
   const objectives = modules.flatMap(openOf);
   const proficientPlus = objectives.filter((o) => (mastery[o.id]?.level ?? 0) >= 3).length;

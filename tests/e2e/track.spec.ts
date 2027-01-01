@@ -127,6 +127,7 @@ test("with no choice, the shared lessons lead to choosing a track", async ({ pag
   await page.goto("/");
   const go = readout(page).getByRole("link", { name: /choose your track/i });
   await expect(go).toBeVisible(NAV);
+  await expect(page.getByRole("navigation", { name: "Main menu" }).getByRole("link", { name: /^Labs/ })).not.toContainText("CAP");
   await page.waitForLoadState("networkidle");
   await check(page, "track-home-choose", readout(page));
   await go.focus();
