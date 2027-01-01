@@ -26,7 +26,7 @@ The app never calls an AI model. Agent labs give instructions to run in your own
 ## Authoring content
 
 - `content/course.yaml`: block and module order.
-- `content/modules/<module>/module.yaml`: module metadata, objectives, lessons, and lab metadata (where, model tier, effort, folder).
+- `content/modules/<module>/module.yaml`: module metadata, objectives, lessons, and lab metadata (where, which agents it works in, model tier, effort, folder).
 - `content/modules/<module>/<lesson-slug>.mdx`: lesson body. Split into steps with `<Step>`. Components: `<Predict>`, `<Check>`, `<Callout>`, `<AgentLab id>` with `<Prompt>` and `<LookFor>`, `<InChat files>` inside it for a chat version (see `docs/LESSON-GUIDE.md`), and `<YourJob>` for something to do with the weekly job the learner picked (`lib/job.ts`).
 - `content/modules/<module>/cards.yaml`: review cards (format in `lib/content.ts`, `CardsMeta`). Each card is a situation with a model answer and a short rubric, mapped to one objective and one lesson; it joins the review queue once that lesson is completed. Keep ids stable: edits to the text keep the card's schedule, a new id starts it over, and a removed card is retired.
 - `docs/LESSON-GUIDE.md`: how lessons should feel. Read it before writing one. Toys live in `components/toys/`.

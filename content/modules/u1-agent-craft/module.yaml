@@ -2,7 +2,7 @@ id: u1-agent-craft
 code: U1
 title: "Agent craft"
 block: use
-hours: 2.25
+hours: 2.5
 summary: "How to give an agent a job, step in when it goes wrong, and check what it gives you back. You try each part yourself in a lab."
 objectives:
   - id: u1.loop

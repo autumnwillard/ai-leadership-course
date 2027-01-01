@@ -54,7 +54,7 @@ for (const width of [1280, 390])
       await page.goto(path);
       await page.waitForLoadState("networkidle");
       const lab = page.getByRole("region", { name, exact: true });
-      const terminal = lab.getByRole("radio", { name: "In a terminal" });
+      const terminal = lab.getByRole("radio", { name: "In a terminal or an app" });
       const chat = lab.getByRole("radio", { name: "In a chatbot" });
       await expect(terminal).toBeChecked({ timeout: 60_000 });
       await expect(lab.getByText("Using a desktop app, or a different agent?")).toBeVisible();

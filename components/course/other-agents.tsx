@@ -18,8 +18,8 @@ export function OtherAgents({ any, total }: { any: number; total: number }) {
         </p>
         <p>
           The labs use Claude Code&apos;s words for things. Here&apos;s what to look for in other agents, from their makers&apos; own
-          instructions in {CHECKED}. These products change often. We wrote and tested the labs in Claude Code in a terminal, so you may need to
-          adjust a step.
+          instructions in {CHECKED}. These products change often. We wrote the labs for Claude Code in a terminal and tried them there. We
+          haven&apos;t run them in the agents below, so you may need to adjust a step.
         </p>
         <div className="labs-other-grid">
           {OTHER_AGENTS.map((a) => (

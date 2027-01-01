@@ -22,21 +22,23 @@
 >
 > And again on 2026-12-31, at the owner's request, because three reviewers said the course wasn't the way to get somebody started: a new U0.1 on one of the learner's own jobs, one weekly job carried through the lessons and asked about on home, chat versions of four early labs, two everyday lessons in U2 (meetings; email and updates), and the folder lesson made core and moved to the front of U2. The two lessons on `CLAUDE.md` moved to the end of U3. Notes above use the older numbers.
 >
+> On 2027-01-01, at the owner's request, because learners have different tools: chat versions of four more labs (U1.4, U2.5, J4.3, P5.4), a label on every lab for the agents it works in, a setup for desktop apps and other agents, and a part in U1.1 on chat, desktop apps and the terminal.
+>
 > **Order:** Use → Judge → Lead, then a role track (Engineering, Product or both, which the learner chooses in U0.2), then capstones. Nothing is locked.
 >
 > **Lessons:** 10–15 min each, 20–35 with a lab, situation first. Each has one to three goals, shown at the top and again at the end. In the Use block, the hands-on mechanics *are* the skill. Each module ends with a short scenario quiz (mastery at 80%). Where there's an artifact, it is something you keep and use (a setup folder, a skill, a repo diff, an eval set, or a policy), not a memo written for the course.
 >
 > **2026-12-31:** in U0 to U3, the core lessons now come first and the optional ones last, at the owner's request, so nobody's numbers skip. Notes above use the older numbers.
 >
-> 🧪 marks an **agent lab**, where you do it in your own agent with instructions from the app. The tag shows where: **[T]** terminal (Claude Code, in a `labs/` folder), **[C]** chat, **[T/C]** either. Model tier and effort are given on the lab card only when they matter.
+> 🧪 marks an **agent lab**, where you do it in your own agent with instructions from the app. The tag shows where: **[T]** an agent on your computer, usually Claude Code in a terminal (the lab card says if an app or another agent works too), **[C]** chat, **[T/C]** either. Model tier and effort are given on the lab card only when they matter.
 >
 > ⭐ marks a **core** lesson in the Use block. The other Use lessons are optional. They come last in their module, and the app labels them "Optional". Every lesson in the other blocks is core, except that the role track a learner didn't choose is optional for them.
 >
-> **Total ≈ 35 h:** Use 15.4 · Judge 4.65 · Lead 2.1 · Engineering 3.9 · Product 6.65 · Capstones 2.5 (with slack for labs running long). **38 agent labs.**
+> **Total ≈ 35 h:** Use 15.65 · Judge 4.65 · Lead 2.1 · Engineering 3.9 · Product 6.65 · Capstones 2.5 (with slack for labs running long). **38 agent labs.**
 
 ---
 
-# Shared: Use (15.4 h)
+# Shared: Use (15.65 h)
 
 ### U0. Start here (1 h)
 1. ⭐ [C] **Do one of your own jobs.** A real job in any chatbot, in about fifteen minutes: pick one, ask for it, fix what's wrong, and time it. Then choose the weekly job to carry through the course.
@@ -45,11 +47,11 @@
 4. **Does your AI plan still hold?** What changed in the last six months, line by line in a real plan, then a timeline of models, agents, adoption and regulation.
 5. **Find out where to start.** The diagnostic: 12 "what would you do?" scenarios. It recommends up to three modules to start with.
 
-### U1. Agent craft (2.25 h)
+### U1. Agent craft (2.5 h)
 1. ⭐ 🧪 [T/C] **Watch an agent work.** Find what an agent guessed, then chat, desktop app or terminal: what each can reach, and why the labs use a terminal. A first real run, twice, then something only you know that changes the list. Then the picture of what happened (context window, tools, non-determinism), drawn on your own session.
 2. ⭐ 🧪 [T/C] **Tell an agent what you want, and how to check it.** The same question asked with and without what only you know, plus a check the agent can run itself, including "open it and use it". Restating the brief first is for long or hard-to-redo jobs.
 3. ⭐ 🧪 [T] **Answer an agent that stops, or stop it yourself.** Read a good stop and answer it, then interrupt, rewind and restart by changing your own mind. Spot loops, scope creep and test-gaming, and keep the check where the agent can't change it.
-4. ⭐ 🧪 [T] **Check an agent's work in ten minutes.** Read the risky changes yourself, ask for evidence, have the agent use what it made, and ask what nobody checked.
+4. ⭐ 🧪 [T/C] **Check an agent's work in ten minutes.** Read the risky changes yourself, ask for evidence, have the agent use what it made, and ask what nobody checked.
 5. 🧪 [T] **Stop repeating yourself to an agent.** Sort notes between a prompt, `CLAUDE.md` and a skill, then `CLAUDE.md` as "rules I'm tired of repeating," with outputs compared with and without it.
 6. 🧪 [T] **Check the plan before the work starts.** Answer the plan's questions with what only you know, choose where the agent stops, and undo a step.
 
@@ -58,7 +60,7 @@
 2. ⭐ **Use AI before and after a meeting.** Get ready for a real meeting, then turn the notes into decisions and actions, and check what nobody actually agreed to.
 3. ⭐ **Get help with email and updates.** Answer a long thread, write a hard message and turn rough notes into an update, in the learner's own voice.
 4. ⭐ 🧪 [T/C] **Check an agent's summary of customer feedback.** Tickets, NPS comments and transcripts → a summary in minutes, a script that matches the quotes, and the judgment that's left for you.
-5. ⭐ 🧪 [T] **Find out what's behind a number.** A usage export → the same question with and without a rule that only you know.
+5. ⭐ 🧪 [T/C] **Find out what's behind a number.** A usage export → the same question with and without a rule that only you know.
 6. ⭐ 🧪 [T] **Connect an agent to your files, safely.** Connect a read-only server, then a write tool, and see exactly what you granted.
 7. ⭐ 🧪 [T] **Turn a job you repeat into a skill.** Take the corrections you keep making, write them up, and test the result in a new session. Then make one for your own weekly job, from the U2.1 folder and its log.
 8. 🧪 [T/C] **Get honest criticism of your writing.** The agent as drafter, critic and editor, and how to beat sycophancy.
@@ -113,7 +115,7 @@
 ### J4. Cost and impact (1 h)
 1. **Explain why your AI bill went up.** Cost per finished piece of work, with people's time → take a doubled bill apart, choose what to change, set limits that stop accidents, and answer Finance.
 2. **Find out if AI is really helping your team.** Outcomes vs. outputs, a baseline, and a pair of numbers that pull against each other → a quarter with the number you picked, then two numbers for your own team, and the result that would change your mind.
-3. 🧪 [T] **Find what a good-looking chart leaves out.** Out of what, who isn't in it, compared with what, since when → make three true but misleading charts fair to your decision, then have an agent check a summary. It can tell you who might be missing, and only a person can tell you how many.
+3. 🧪 [T/C] **Find what a good-looking chart leaves out.** Out of what, who isn't in it, compared with what, since when → make three true but misleading charts fair to your decision, then have an agent check a summary. It can tell you who might be missing, and only a person can tell you how many.
 
 ### J5. What can go wrong with agents (0.9 h)
 1. 🧪 [T] **Keep a hidden instruction from leaking your data.** Text from outsiders, private data and a way out → run a guesthouse for a day, then try three settings on a real agent.
@@ -191,7 +193,7 @@ Two different uses of AI, kept apart on purpose: P2 is AI in the team's *own pro
 1. **Decide what an AI feature may do without asking.** Suggest → draft → act with undo → act and report, set by the cost of a mistake.
 2. **Define what a good AI answer looks like.** Rewrite vague criteria into concrete pass/fail checks, and use code where code can judge.
 3. **Read AI answers and choose what to fix first.** Twelve assistant answers → error analysis with pattern counts, then the same results split by group.
-4. 🧪 [T] **Check whether an AI can grade answers for you.** Mark 20 answers yourself, count how many bad ones an agent grader misses, then tell it what it couldn't know.
+4. 🧪 [T/C] **Check whether an AI can grade answers for you.** Mark 20 answers yourself, count how many bad ones an agent grader misses, then tell it what it couldn't know.
 5. **Find out what an AI feature costs you.** Cost per task, the heavy user problem, and price, cap or absorb.
 6. **Decide whether an AI feature is ready to launch.** Sources, "I don't know," undo, escalation, then a beta-results decision and what to watch after.
 7. **Decide if an AI feature was worth it.** Six weeks after launch: a fair comparison, a flat average that hides one group, then keep, change or take out, with a number and a day to check again.

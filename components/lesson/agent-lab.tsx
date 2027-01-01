@@ -88,7 +88,7 @@ export async function AgentLab({
             <span className="num flex items-center gap-1 text-caption text-dim">
               <Timer aria-hidden className="size-3.5" /> ~{lab.minutes} min
             </span>
-            <LabTag where={lab.where} />
+            <LabTag where={lab.where} agent={lab.agent} />
             {lab.where !== "chat" && <AgentTag agent={lab.agent} />}
           </span>
         </header>
@@ -147,6 +147,7 @@ export async function AgentLab({
                     <CopyBlock label="Setup · shell" text={cmds.start} shell />
                     <p className="mt-2 max-w-[65ch] text-caption text-dim">
                       The lab runs from a copy in <code className="font-code">~/starboard-labs</code>, which keeps your lab separate from the course files.
+                      On Windows, paste the command into Git Bash instead of PowerShell.
                     </p>
                   </>
                 )}

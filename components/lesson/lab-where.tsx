@@ -18,7 +18,7 @@ export function LabWhere() {
         <div className="seg seg-lab">
           <label>
             <input type="radio" name={name} value="terminal" checked={!inChat} onChange={() => chooseChat(false)} />
-            <span>In a terminal</span>
+            <span>In a terminal or an app</span>
           </label>
           <label>
             <input type="radio" name={name} value="chat" checked={inChat} onChange={() => chooseChat(true)} />

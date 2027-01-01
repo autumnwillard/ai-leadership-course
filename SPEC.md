@@ -102,7 +102,7 @@ An optional "Explain more" expander is available for readers who want the full p
 ### 4.5 Agent labs ("Try it with an agent")
 The app never calls an AI model and stores no API keys. Hands-on practice happens in the learner's own AI tools. The app gives precise instructions, then brings the learner back to reflect and self-check.
 
-**Default tool:** Claude Code. Labs stay model-flexible and say when another tool would work equally well.
+**Default tool:** Claude Code. Labs stay model-flexible. Each one is labelled for any agent or for Claude Code, and the second kind says what carries over (`agent` and `elsewhere` in `module.yaml`).
 
 **Each lab is an `<AgentLab>` card with:**
 | Field | Purpose |

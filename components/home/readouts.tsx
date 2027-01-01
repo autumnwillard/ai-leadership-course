@@ -232,7 +232,7 @@ function Continue({ m }: { m: HomeModel }) {
       {n.lab && (
         <div className={`read-row read-lab ${n.lab.chat ? "" : "labs-only"}`}>
           <span>
-            Agent lab · <LabTag where={n.lab.where} />
+            Agent lab · <LabTag where={n.lab.where} agent={n.lab.agent} />
           </span>
         </div>
       )}
@@ -277,7 +277,7 @@ export function readouts(m: HomeModel): Record<string, ReactNode> {
             </p>
             <p>{labNext.summary}</p>
             <div className="read-row">
-              {labNext.lab && <LabTag where={labNext.lab.where} />}
+              {labNext.lab && <LabTag where={labNext.lab.where} agent={labNext.lab.agent} />}
               <span className="num">{labNext.time.lab} min</span>
             </div>
           </>

@@ -162,7 +162,7 @@ function LabGroups({ groups, progress, optional }: { groups: Groups; progress?: 
                         <span className="labs-t">{lab.title}</span>
                         <span className="labs-meta">
                           {(lesson.deeper || optional?.has(lessonKey(module.id, lesson.slug))) && <DeeperTag />}
-                          <LabTag where={lab.where} />
+                          <LabTag where={lab.where} agent={lab.agent} />
                           {lab.where !== "chat" && <AgentTag agent={lab.agent} />}
                           <span className="num labs-min">~{lab.minutes} min</span>
                           {!lab.chat && <span className="labs-min nolabs-only">Hidden in the lesson</span>}

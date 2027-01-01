@@ -58,7 +58,7 @@ export type HomeLesson = {
   time: Time;
   moduleCode: string;
   moduleTitle: string;
-  lab?: Pick<LabMeta, "where" | "title" | "chat">;
+  lab?: Pick<LabMeta, "where" | "agent" | "title" | "chat">;
 };
 
 /** One lesson as the brain draws it and its card describes it. `block` is the index into `brain.blockIds`. */
@@ -205,7 +205,7 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
     time: l.time,
     moduleCode: l.module.code,
     moduleTitle: l.module.title,
-    lab: l.lesson.lab && { where: l.lesson.lab.where, chat: l.lesson.lab.chat, title: l.lesson.lab.title },
+    lab: l.lesson.lab && { where: l.lesson.lab.where, agent: l.lesson.lab.agent, chat: l.lesson.lab.chat, title: l.lesson.lab.title },
   });
 
   const core = corePath(lessons, progress);
