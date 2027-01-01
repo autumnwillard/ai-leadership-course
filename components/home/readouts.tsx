@@ -358,7 +358,7 @@ export function readouts(m: HomeModel): Record<string, ReactNode> {
         </p>
         <p>
           {m.focus?.quiz
-            ? `${m.focus.code} quiz ${m.focus.quiz.correct}/${m.focus.quiz.answered}${m.focus.quiz.passed ? ", passed" : ""}. `
+            ? `${m.focus.code} quiz ${m.focus.quiz.passed ? "passed" : "not passed yet"}: ${m.focus.quiz.score}. `
             : ""}
           Rhythm this week: {m.rhythm.active} of {m.rhythm.goal} active days.
         </p>

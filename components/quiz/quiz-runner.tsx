@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, useTransition, type ReactNode } fro
 import Link from "next/link";
 import { ArrowDown, ArrowUp, CircleCheck, CircleX, RotateCcw } from "lucide-react";
 import type { QuizQuestion } from "@/lib/content";
-import { gradeQuestion, initialRankOrder, shuffled, summarizeRun, type QuizAnswer } from "@/lib/quiz";
+import { gradeQuestion, initialRankOrder, shuffled, summarizeRun, type QuizAnswer, type QuizScore } from "@/lib/quiz";
 import { LEVELS, type Level } from "@/lib/mastery";
 import { recordDiagnosticAnswer, recordQuizAnswer } from "@/app/actions";
 import { Button, buttonClass } from "@/components/ui/button";
@@ -31,7 +31,11 @@ type Props = {
   objectives: { id: string; text: string }[];
   /** Current mastery per objective; refreshed by the server after every answer. */
   mastery: ObjectiveMastery;
-  lastRun?: { correct: number; total: number };
+  /** The last finished run. */
+  lastRun?: QuizScore;
+  /** Quiz only: the best finished run, and whether any of them passed. */
+  bestRun?: QuizScore;
+  passed?: boolean;
 };
 
 type Result = { value: QuizAnswer; confidence: Confidence; correct: boolean };
@@ -46,7 +50,7 @@ const LETTERS = "ABCDEFGH";
  * an option's authored index, whatever position it was shown in.
  */
 export function QuizRunner(props: Props) {
-  const { mode = "quiz", modules = [], moduleId, intro, pass, objectives, mastery, lastRun } = props;
+  const { mode = "quiz", modules = [], moduleId, intro, pass, objectives, mastery, lastRun, bestRun, passed = false } = props;
   const diagnostic = mode === "diagnostic";
   const noun = diagnostic ? "diagnostic" : "quiz";
   const [phase, setPhase] = useState<"intro" | "question" | "results">("intro");
@@ -56,6 +60,8 @@ export function QuizRunner(props: Props) {
   const [index, setIndex] = useState(0);
   const [results, setResults] = useState<Record<string, Result>>({});
   const [before, setBefore] = useState<ObjectiveMastery>(mastery);
+  // The standing before this attempt, for the results screen.
+  const [earlier, setEarlier] = useState<{ best?: QuizScore; passed: boolean }>({ passed: false });
   const headingRef = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
 
@@ -73,6 +79,7 @@ export function QuizRunner(props: Props) {
     setResults({});
     setIndex(0);
     setBefore(mastery);
+    setEarlier({ best: bestRun, passed });
     setPhase("question");
   }
 
@@ -87,6 +94,11 @@ export function QuizRunner(props: Props) {
         <h2 id="quiz-intro" ref={headingRef} tabIndex={-1} className="hud-title outline-none">
           Before you start
         </h2>
+        {passed && (
+          <p className="qz-verdict ok">
+            <CircleCheck aria-hidden /> You&apos;ve passed this quiz. If you retake it and score lower, you&apos;ll still have passed.
+          </p>
+        )}
         {intro && <p>{intro}</p>}
         <dl className="qz-stats">
           <div>
@@ -97,6 +109,14 @@ export function QuizRunner(props: Props) {
             <div>
               <dt>Pass mark</dt>
               <dd className="num">{Math.round(pass * 100)}%</dd>
+            </div>
+          )}
+          {bestRun && (
+            <div>
+              <dt>Best result</dt>
+              <dd className="num">
+                {bestRun.correct} / {bestRun.total}
+              </dd>
             </div>
           )}
           {lastRun && (
@@ -178,10 +198,20 @@ export function QuizRunner(props: Props) {
                 <p className="qz-verdict ok">
                   <CircleCheck aria-hidden /> Passed. You reached the {Math.round(pass * 100)}% mastery bar.
                 </p>
+              ) : earlier.passed ? (
+                <p className="qz-verdict ok">
+                  <CircleCheck aria-hidden /> You&apos;ve still passed this quiz. This score is under {Math.round(pass * 100)}%, but your
+                  earlier pass counts.
+                </p>
               ) : (
                 <p className="qz-verdict">
                   <RotateCcw aria-hidden /> Not yet. {Math.round(pass * 100)}% passes. Go back to the lessons for the
                   questions you missed, and retake it when you&apos;re ready.
+                </p>
+              )}
+              {earlier.best && earlier.best.correct / earlier.best.total > summary.correct / summary.total && (
+                <p className="qz-best">
+                  Your best result is {earlier.best.correct}/{earlier.best.total}.
                 </p>
               )}
             </div>

@@ -203,11 +203,7 @@ function menuItems(m: HomeModel): MenuItem[] {
         <>
           {m.focus?.quiz && (
             <>
-              {m.focus.code} quiz{" "}
-              <Num>
-                {m.focus.quiz.correct}/{m.focus.quiz.answered}
-              </Num>{" "}
-              ·{" "}
+              <Num>{m.focus.code}</Num> quiz {m.focus.quiz.passed ? "passed" : "not passed yet"} ·{" "}
             </>
           )}
           <Num>
