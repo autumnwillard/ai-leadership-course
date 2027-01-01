@@ -593,6 +593,8 @@ for (const width of [1280, 390])
     const page = await context.newPage();
     await openReady(page, { width, height: 844 });
     if (width === 390) {
+      // On a phone the menu and the track question come first, so the brain starts below the fold.
+      await brain(page).scrollIntoViewIfNeeded();
       for (const [name, pick] of [["left", leftmost], ["right", rightmost], ["top", topmost]] as const) {
         // Tap a little off-centre: a finger's reach is wider than the dot.
         let hit = false;
