@@ -142,6 +142,9 @@ export function quizQuestions<Q extends { objective?: string; lesson?: string }>
 const AWAY_DAYS = 7;
 const day = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86_400_000;
 
+/** Calendar days from one date to another, in local time: last night to this morning is 1. */
+export const daysBetween = (from: Date, to: Date) => day(to) - day(from);
+
 /** True when the learner has been here before, and the last time was a week or more ago. */
 export function isAway(seen: Date[], now: Date): boolean {
   return seen.length > 0 && day(now) - Math.max(...seen.map(day)) >= AWAY_DAYS;

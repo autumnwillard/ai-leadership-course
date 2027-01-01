@@ -101,6 +101,21 @@ export const writtenAnswers = sqliteTable("written_answers", {
   updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
 });
 
+/**
+ * Answers to home's weekly question about the learner's job (lib/job.ts). The job itself is in
+ * `settings` under `job`. `job` here is its text when they answered, so the log still makes sense
+ * after they change it.
+ */
+export const jobCheckins = sqliteTable("job_checkins", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  job: text("job").notNull(),
+  /** Whether they used AI for it that week. */
+  used: integer("used", { mode: "boolean" }).notNull(),
+  /** What they had to fix, if they said. */
+  fixed: text("fixed"),
+  at: integer("at", { mode: "timestamp_ms" }).notNull(),
+});
+
 /** Daily activity for the weekly-rhythm view. `date` is YYYY-MM-DD local. */
 export const activity = sqliteTable("activity", {
   date: text("date").primaryKey(),
