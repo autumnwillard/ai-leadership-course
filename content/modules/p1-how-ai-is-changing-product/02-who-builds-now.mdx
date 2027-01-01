@@ -6,7 +6,7 @@ import { ReviewLanes } from "@/components/visuals/reviewlanes";
 
 ## Should Theo's change go in?
 
-With an AI agent, a product manager (PM) can now change the product's code without waiting for an engineer to do it. In this lesson you'll decide which changes are fine for a PM to make that way, and who needs to check them before customers see them.
+With an AI agent, a product manager (PM) can now change the product's code without waiting for an engineer to do it. That means you can fix the small things that annoy customers yourself. In this lesson you'll decide which changes are fine to make that way, and what has to check them before customers see them.
 
 Here's the case we'll work on. You're a PM at Larkspur, a made-up company that sells a scheduling app to clinics. Your team looks after the booking screen, so you decide what changes there, together with Marcus, the engineering manager.
 
@@ -36,7 +36,7 @@ You need to tell them both what happens to this pull request. Other PMs have sta
 
 Theo is right that small problems wait a long time when engineers have bigger ones to fix, and customers run into them every day in the meantime. Lena is right that the work isn't over when the agent finishes. An engineer has to read the change, and fix it if it breaks at night. Being 30 lines long doesn't make it safe either, because one line can be enough to text the wrong person.
 
-There's some evidence that reviews are taking longer. Chen and Stratton studied several hundred companies that adopted AI agents. In [their December 2026 paper](https://fion.ac/jellyfish.pdf), each person opened 35.7% more pull requests afterwards, and it took 56.1% longer for a change to get from review into the product. The paper is early, hasn't been reviewed by other researchers and isn't about PMs in particular. But it's a good reason to ask Lena how much reviewing she has time for.
+There's some early evidence that reviews are getting slower too. At several hundred companies that adopted AI agents, it [took 56.1% longer](https://fion.ac/jellyfish.pdf) for a change to get from review into the product. The December 2026 paper hasn't been reviewed by other researchers and isn't about PMs in particular. But it's a good reason to ask Lena how much reviewing she has time for.
 
 </Step>
 
@@ -87,10 +87,14 @@ Theo's pull request has the same problem as the one with the help link and the f
 
 Sorting tells you what kind of review a change needs. It doesn't tell you whether anybody has time to do it, or who fixes the change if it breaks next month. That was Lena's question: who's going to maintain it?
 
-So before a PM's change goes in, settle two more things with the engineers:
+So settle two more things with the engineers:
 
-- **Who looks after it.** Name an engineer who has agreed to fix it if it breaks. The PM still decides whether the feature is worth keeping.
-- **How many they'll review.** Pick a number for the week, such as two changes from PMs. If a third turns up, it waits, or you agree which of the engineer's other jobs waits instead.
+- **Who looks after it.** Before a change goes in, name an engineer who has agreed to fix it if it breaks. The PM still decides whether the feature is worth keeping.
+- **Which changes don't have to wait for a person.** A lane 1 change is small, and you can put the old version back in minutes. So agree with Marcus which kinds, such as wording and help links, can go out once the automatic tests pass and a separate AI reviewer finds nothing wrong. Then have somebody read a few of them each week, picked at random, to see if the checks still work. If one should never have gone out, that kind goes back to a person.
+
+It takes a little while to set that up. Until then, agree how many PM changes Lena will review each week, so the engineers' own reviews don't fall behind. A limit like that is a stopgap. It protects Lena's time, but it also holds back fixes that customers could have had today.
+
+Lanes 2 and 3 still go to a person. Lena's time is better spent there, because those are the changes where a mistake does more harm.
 
 Try it with the filter for today's appointments, which was one of Monday's five changes. It's in lane 2, and the PM who made it, Priya, wants to ask Lena to review it.
 
@@ -168,20 +172,20 @@ Get a yes to both before you invite more PMs to do this. The same goes for agent
 <Check
   id="p1-2.check-load"
   objective="p1.build"
-  question="PMs open ten pull requests in one week. All of them are lane 1. Lena reviews them, and falls behind on the reviews the engineers need. What would you change?"
+  question="PMs open ten pull requests in one week. All of them are lane 1. Lena reviews them, and falls behind on the reviews the engineers need. It looks as if ten a week will be normal from now on. What would you change?"
   options={[
-    "Let PMs put lane 1 changes in without a review",
+    "Let PMs put any change in without a review, as long as it's short",
     "Ask Lena to spend less time on each review",
-    "Agree with Marcus how many PM changes Lena reviews each week",
-    "Stop PMs opening pull requests until Lena has caught up",
+    "Agree which lane 1 changes can go out on automatic checks, and read a few each week",
+    "Set a limit of two PM changes a week from now on, and have the rest wait",
   ]}
   answer={2}
   why={{
-    0: "Some of the ten will have mistakes in them, and nobody would have looked. A lane 1 review is already a quick one.",
+    0: "One line can be enough to charge the wrong person. What a mistake would cost decides the lane, and the length doesn't tell you that.",
     1: "Then Lena would read the risky changes less carefully too.",
-    3: "You'd lose the useful fixes as well, and the same thing would happen again when PMs start back up.",
+    3: "That helps Lena this week, so it's a fair stopgap. But if ten a week is normal, eight more fixes join the line every week.",
   }}
-  explain="Each change is small, but ten of them still take up a good part of Lena's week. With a limit, PMs have to choose the ones that matter most, and Lena knows what to expect."
+  explain="These changes are small and easy to put back, so automatic tests and an AI reviewer can check them, and customers get the fixes the same day. Somebody still reads a few each week, to find out if the checks are missing anything. Each change still needs an engineer who has agreed to fix it, and Lena has time again for the risky ones."
 />
 
 </Step>
@@ -192,7 +196,7 @@ Get a yes to both before you invite more PMs to do this. The same goes for agent
 - Sort a change by **what a mistake would cost**. A PM can ship words, and small screen changes that can be switched off. Anything you can't undo needs approval, tests, a few customers first and an engineer who's responsible for it.
 - **The riskiest part decides the lane**, so split a pull request that mixes safe and risky changes.
 - Before it goes in, name **the engineer who'll look after it**.
-- Agree **how many changes engineers will review** each week.
+- Agree **which lane 1 changes can go out on automatic checks and an AI review**, and have somebody **read a few each week**. Until that's set up, limit how many PM changes wait for an engineer.
 </Callout>
 
 **Try it this week:** find the last three small changes that somebody outside engineering asked for on your team. Choose a lane for each, then ask an engineer to do the same without seeing your answers. Talk about any where you disagree.

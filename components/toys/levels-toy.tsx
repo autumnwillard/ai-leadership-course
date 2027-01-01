@@ -14,7 +14,7 @@ const ENDS: Record<End, { name: string; tone: string; icon: HoloIconName }> = {
   extra: { name: "Extra work", tone: "amber", icon: "person" },
   undone: { name: "Noticed and undone", tone: "teal", icon: "loop" },
   caught: { name: "Caught in time", tone: "teal", icon: "eye" },
-  harmless: { name: "Harmless", tone: "teal", icon: "check" },
+  accepted: { name: "Wrong, but accepted", tone: "cyan", icon: "speech" },
 };
 
 export function LevelsToy() {
@@ -28,7 +28,7 @@ export function LevelsToy() {
       title="Let customers use it for a week"
       goal={
         <>
-          Every action starts at &ldquo;act and report&rdquo;, because Gwen wants the assistant to just do things. Try a week like that, then change the levels. <b>Can you get through a week with no mistakes that are too late to take back, and no extra work for customers?</b>
+          Every action starts at &ldquo;act and report&rdquo;, because Gwen wants the assistant to just do things. Try a week like that, then change the levels. <b>Can you get through a week with no wrong change that&apos;s too late to take back, and no extra work for customers?</b>
         </>
       }
       note="The numbers and the mistakes are invented."
@@ -99,7 +99,7 @@ export function LevelsToy() {
       <p role="status" className="levels-say">{week && <><b>Week {weeks}.</b> {summary(week)}</>}</p>
       {won && (
         <p className="toy-win">
-          <b>That&apos;s a good week.</b> The assistant still got 40 requests wrong, the same as before. But with these levels, the mistakes that could do harm were seen by somebody while there was still time to stop them or put them right.
+          <b>That&apos;s a good week.</b> The assistant still got 40 requests wrong, the same as before. But somebody saw each of the 10 wrong changes while there was still time to stop it or put it right. The other 30 were wrong answers, and asking for approval can&apos;t fix those.
         </p>
       )}
     </Toy>
