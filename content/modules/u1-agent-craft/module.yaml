@@ -35,6 +35,8 @@ lessons:
         for: "Claude Code reads CLAUDE.md at the start of every session"
       - fact: llm-output-varies
         for: "The same instructions can give a different result"
+      - fact: auto-mode-classifier
+        for: "New sessions start in auto mode, where a second model checks actions"
     objectives: [u1.loop]
     lab:
       id: u1-1

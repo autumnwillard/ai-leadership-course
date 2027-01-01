@@ -34,6 +34,20 @@ const LIMITS: { tone: Tone; name: string; what: string; past: string; art: React
     ),
   },
   {
+    tone: "violet",
+    name: "A second AI model",
+    what: "It looks at what the agent is about to do, and blocks what seems risky or goes beyond what you asked. It's as careful with the fiftieth as with the first.",
+    past: "An action that it misjudges, or one that it never sees, such as what a connector does by itself.",
+    art: (
+      <>
+        <path className="hz-l" d="M56 50H74M126 50H150" />
+        <circle className="hz-b" cx="100" cy="50" r="25" />
+        <HoloGlyph name="agent" x={100} y={50} size={34} />
+        <path className="hz-l" d="M154 34v32M162 34v32" />
+      </>
+    ),
+  },
+  {
     tone: "teal",
     name: "A sandbox",
     what: "The agent works in a closed-off space. Whatever it tries, it can only reach what's in there with it.",
@@ -49,8 +63,8 @@ const LIMITS: { tone: Tone; name: string; what: string; past: string; art: React
   },
 ];
 
-/** J5.2: a rule, a prompt and a sandbox, and what gets past each one. */
-export function ThreeLimits() {
+/** J5.2: a rule, a prompt, a second model and a sandbox, and what gets past each one. */
+export function FourLimits() {
   return (
     <HoloFigure title="Each kind of limit lets something different through">
       <ul className="hz-limits">

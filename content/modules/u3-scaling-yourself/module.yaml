@@ -33,6 +33,8 @@ lessons:
     sources:
       - fact: claude-code-autonomy-by-experience
         for: "People giving agents more room as they gain experience"
+      - fact: auto-mode-classifier
+        for: "A second model checking an agent's steps"
     minutes: 15
     objectives: [u3.ladder]
   - slug: 04-the-overnight-contract-small

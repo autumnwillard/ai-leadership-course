@@ -39,6 +39,22 @@ for (const width of [1280, 390]) {
     await press("Run the same night");
     await expect(t.getByText("didn't stop it")).toBeVisible();
 
+    // A second model stops the deleting by itself. With the other limits in place, that's enough to get through the night.
+    await press("Rewind to the afternoon before");
+    await choose(/What it can do to a bug/, /As it was/);
+    await choose(/Where it runs/, /in auto mode/);
+    await press("Run the same night");
+    await expect(t.getByText("the second model blocks it")).toBeVisible();
+    await expect(t.getByRole("heading", { name: "A stranger has Wes's passwords" })).toBeFocused();
+    await press("Rewind to the afternoon before");
+    await choose(/How it connects/, /company that makes the tracker/);
+    await choose(/What it tells customers/, /Sam in Support/);
+    await choose(/How you stop it/, /You and Lena/);
+    await press("Run the same night");
+    await expect(t.getByRole("heading", { name: "Nothing is lost, and one limit is a judgment call" })).toBeFocused();
+    await shot("judged");
+    await clean(page);
+
     // Every strong change at once takes longer than there is.
     await press("Rewind to the afternoon before");
     await choose(/What it can do to a bug/, /switch its other tools off/);

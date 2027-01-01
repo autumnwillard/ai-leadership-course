@@ -16,12 +16,21 @@ describe("run the bad night again", () => {
     expect(soft.tiles.every((t) => !t.ok)).toBe(true);
     for (const s of every) {
       if (!night(s).good) continue;
-      expect(s.change === "only" || s.change === "list" || s.account === "own").toBe(true);
+      expect(s.change === "only" || s.change === "list" || s.account === "own" || s.place === "auto").toBe(true);
       expect(s.built === "maker" || s.built === "read" || s.place === "box").toBe(true);
       expect(s.email).not.toBe(SAME);
       expect(s.stop).toBe("switch");
       expect(halves(s)).toBeLessThanOrEqual(ROOM);
     }
+  });
+
+  test("a second model stops the deleting, and not the mislabeled bugs, the emails or what happens inside BugBee", () => {
+    expect(night({ place: "auto" }).tiles.filter((t) => t.ok).map((t) => t.id)).toEqual(["deleted"]);
+    const judged = night({ place: "auto", built: "maker", email: "draft", stop: "switch" });
+    expect([judged.id, judged.good]).toEqual(["judged", true]);
+    expect(judged.still).toContain("If the second model misses it one night");
+    // With the delete tool gone as well, it's an extra pair of eyes.
+    expect(night({ ...good, place: "auto" }).id).toBe("good");
   });
 
   test("changing everything takes too long", () => {
@@ -43,7 +52,7 @@ describe("run the bad night again", () => {
   });
 
   test("every bad ending can be reached, says where to look, and guessing rarely works", () => {
-    expect(new Set(every.map((s) => night(s).id))).toEqual(new Set(["late", "good", "small", "gone", "leak", "told", "running"]));
+    expect(new Set(every.map((s) => night(s).id))).toEqual(new Set(["late", "good", "judged", "small", "gone", "leak", "told", "running"]));
     for (const s of every) { const e = night(s); if (!e.good && e.id !== "late") expect(e.fix!.length).toBeGreaterThan(0); }
     expect(every.filter((s) => night(s).good).length / every.length).toBeLessThan(0.12);
   });
