@@ -18,6 +18,8 @@
 >
 > Later the same day, at the owner's request: a new P3.1 on planning with a prototype. The other P3 lessons moved up.
 >
+> Also on 2026-12-31, at the owner's request: a new module, U4, on building with AI. The labs that waited for an agent to make a mistake were changed after we ran them on current agents and the mistakes mostly didn't happen. What's left to teach is giving an agent what only you know, handing over whole jobs, and having it prove the result.
+>
 > **Order:** Use → Judge → Lead, then a role track (Engineering, Product or both, which the learner chooses in U0.1), then capstones. Nothing is locked.
 >
 > **Lessons:** 10–15 min each, 20–35 with a lab, situation first. Each has one to three goals, shown at the top and again at the end. In the Use block, the hands-on mechanics *are* the skill. Each module ends with a short scenario quiz (mastery at 80%). Where there's an artifact, it is something you keep and use (a setup folder, a skill, a repo diff, an eval set, or a policy), not a memo written for the course.
@@ -73,6 +75,15 @@
 9. **Decide what to connect an agent to.** Connect or paste, and four things to find out before you sign in: who made it, whose account, what it can change, how to take it away.
 10. 🧪 [T] **Let an agent change things in a shared tool.** Turn off the tools it doesn't need, approve a list, try two, then do the rest. Your name is on every change.
 11. 🧪 [T] **Check what an agent did in another system.** Compare its report with the tool's own record, and find out whether it saw everything or only the first page.
+
+### U4. Build with AI (2.6 h)
+1. ⭐ 🧪 [T] **Make something you'll use.** Turn a job you do by hand into a small working tool: tell the agent what only you know, let it build the whole thing, try it, and change it until it fits.
+2. ⭐ 🧪 [T] **Have the agent prove that it works.** A try-out the way a person would use it, cases where you already know the answer, and proof you can check in a few minutes.
+3. ⭐ 🧪 [T] **Hand over the whole job.** How much to give an agent in one go, from how long it would take you, how long it takes to check and what can be undone. Settle the open decisions first, then come back to finished work.
+4. ⭐ **Go from working to good.** Compare working versions, say what's wrong in a way the agent can use, cut what doesn't help, and know when to stop.
+5. ⭐ 🧪 [T] **Put AI inside what you build.** Mark good and bad answers first, then build a step that uses AI and measure it against your marks.
+
+*Artifact: a small tool you built for your own work, with checks that show it does what you meant.*
 
 ---
 

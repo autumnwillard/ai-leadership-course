@@ -3,12 +3,13 @@ tagline: "Use it. Judge it. Lead with it."
 blocks:
   - id: use
     title: "Use"
-    summary: "Hands-on agent craft. Mostly labs."
+    summary: "Hands-on agent craft, and building things with it. Mostly labs."
     modules:
       - u0-start-here
       - u1-agent-craft
       - u2-your-work-with-agents
       - u3-scaling-yourself
+      - u4-build-with-ai
   - id: judge
     title: "Judge"
     summary: "The decisions behind AI: tools, proposals, cost, risk."

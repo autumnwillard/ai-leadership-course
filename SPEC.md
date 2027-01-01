@@ -6,7 +6,7 @@
 
 An interactive, local-first course on AI for product managers and engineering managers.
 
-**Core principle: this course is about *using* AI, not *building* AI.** Concepts are taught only as deeply as needed to make decisions and talk credibly. Most of the time goes to application: hands-on agent use first, then judgment, then leadership. We avoid the over-detailed, low-application style common in developer-focused AI material.
+**Core principle: this course is about *using* AI, including to build things with it, not about *building* AI models.** Concepts are taught only as deeply as needed to make decisions and talk credibly. Most of the time goes to application: hands-on agent use first, then judgment, then leadership. We avoid the over-detailed, low-application style common in developer-focused AI material.
 
 ### Outcomes (by the end, the learner can…)
 1. Use AI agents well in their own work: briefing, context, planning, verification, recovery, and scaling to parallel and unattended runs.
