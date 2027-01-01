@@ -2046,13 +2046,13 @@
   tags: [u3]
 
 - id: subagent-fork
-  claim: 'A fork is a subagent that inherits the whole conversation instead of starting fresh. Fork mode is on by default, so Claude can start one on its own.'
+  claim: 'A fork is a subagent that inherits the whole conversation instead of starting fresh. Its reading stays out of your conversation. Fork mode is on by default, so Claude can start one on its own, and you can start one with /subtask. It costs less than a fresh subagent for a task that needs the same context.'
   source: https://code.claude.com/docs/en/sub-agents
   sourceTitle: 'Claude Code docs, "Create custom subagents"'
-  date: "2026-12-27"
-  checked: "2026-12-27"
+  date: "2026-12-31"
+  checked: "2026-12-31"
   confidence: primary
-  notes: '"A fork is a subagent that inherits the entire conversation so far instead of starting fresh." See Fork the current conversation.'
+  notes: '"A fork is a subagent that inherits the entire conversation so far instead of starting fresh." "a fork costs less than a fresh subagent for tasks that need the same context", because it reuses the prompt cache. Its tool calls stay out of the parent and only the final result comes back. See Fork the current conversation. That a fork is a poor choice for a fresh look is our inference from Anthropic''s "a reviewer that hasn''t seen how the code was written".'
   tags: [u3]
 
 - id: claude-md-what-belongs

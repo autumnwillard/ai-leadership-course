@@ -5,7 +5,7 @@ import { OnlyTheMessage } from "@/components/visuals/handover";
 
 ## What your subagent hasn't heard
 
-When a job needs a lot of reading, your agent can start a second agent to do it and send back a report. That second agent is called a <Term id="subagent">subagent</Term>. It hasn't heard anything you've told your agent, so in this lesson you'll practice telling it what it needs to know. You'll also check its report before you use it.
+When a job needs a lot of reading, your agent can start a second agent to do it and send back a report. That second agent is called a <Term id="subagent">subagent</Term>. It usually hasn't heard anything you've told your agent, so in this lesson you'll practice telling it what it needs to know. You'll also check its report before you use it.
 
 Let's start with an example. You're a product manager at Larkspur, a made-up company that sells a scheduling app to clinics and other small businesses. The app sends their clients a reminder before each appointment. On November 2, Larkspur started paying a new company, BrightSend, to send the ones that go out as text messages. Since then, some customers have phoned Support because their clients' reminders came late or didn't come at all.
 
@@ -33,11 +33,11 @@ If the list has the wrong customers on it, Marcus will spend the meeting asking 
 
 ## What gets through to the subagent
 
-A subagent [starts without your conversation](https://code.claude.com/docs/en/sub-agents#what-loads-at-startup), and without the files your agent has already read. (U3.6 is about when to use one.)
+A new subagent [starts without your conversation](https://code.claude.com/docs/en/sub-agents#what-loads-at-startup), and without the files your agent has already read. The exception is a fork, which starts with all of it. U3.6 is about when to use each, and this lesson is about the new ones.
 
 <OnlyTheMessage />
 
-A colleague would stop by your desk if something was unclear. A subagent [doesn't have the tool for asking you questions](https://code.claude.com/docs/en/sub-agents#available-tools). It may not tell you that it wasn't sure, either, and a guess can sound just as confident as something it read.
+A colleague would stop by your desk if something was unclear. A new subagent [doesn't have the tool for asking you questions](https://code.claude.com/docs/en/sub-agents#available-tools). It may not tell you that it wasn't sure, either, and a guess can sound just as confident as something it read.
 
 You don't write the message yourself. Your agent does, based on what you've said. But you can tell it what has to be in there, and that's what you'll practice next.
 
@@ -126,7 +126,7 @@ Support's call notes are in calls/. Don't open them, because we'll send a subage
   text={`Start a new subagent, not a fork. Give it exactly this message, and don't add anything: "Find out which customers have a problem with reminders. The notes are in calls/." When it's done, show me its report just as it came back.`}
 />
 
-A fork is a special kind of subagent that has seen your conversation. You don't want one here, and there's more about them after the lab. If you're asked whether the subagent can run a command, check that it only reads the notes, and say yes.
+A fork is a special kind of subagent that has seen your conversation. You don't want one here, because you're testing the message. If you're asked whether the subagent can run a command, check that it only reads the notes, and say yes.
 
 **Look at the message it got.** Type `/tasks`, choose the subagent and press Enter. That [opens everything the subagent did](https://code.claude.com/docs/en/sub-agents#finished-subagents-in-the-panel-and-task-list). Scroll up to the start, and you'll see the message it was given. If the subagent isn't in the list, look under "Earlier in this session". Press Esc to go back.
 
@@ -172,7 +172,7 @@ So you don't need to write four parts for every small job. But your agent is sti
 There are two more things to know about what a subagent can see:
 
 - **Your `CLAUDE.md` file.** That's the file of instructions your agent reads at the start of every session. Most subagents read it too, but [two that come with Claude Code don't](https://code.claude.com/docs/en/sub-agents#what-loads-at-startup): Explore, which searches through files, and Plan, which helps to plan a change. If a rule in there matters for the job, such as "ignore the `archive/` folder", repeat it in your request.
-- **Forks.** A fork is [a subagent that starts with your whole conversation](https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation), so you don't have to explain anything. Your agent can choose to start one. That's useful when a job depends on a lot of what you've said. If you want a subagent that starts from nothing, say "not a fork".
+- **Whether it's a fork.** Your agent [can choose to start one](https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation), and then you don't have to explain anything. But a fork has also heard the ideas you dropped. If you want a subagent that starts from nothing, say "not a fork".
 
 </Step>
 
@@ -221,7 +221,7 @@ There are two more things to know about what a subagent can see:
 <Step>
 
 <Callout title="What to remember" kind="key">
-- A subagent **hasn't seen your conversation** and **can't ask you anything**. It works from the message your agent writes.
+- Unless it's a fork, a subagent **hasn't seen your conversation**, and it **can't ask you anything**. It works from the message your agent writes.
 - Say what has to be in that message: **what it's for, what you've decided, where to look, and what to send back**.
 - Pass on **what you've decided now**, and leave out the ideas you dropped.
 - Ask it to name **the source of each fact** and to list **what it couldn't decide**.

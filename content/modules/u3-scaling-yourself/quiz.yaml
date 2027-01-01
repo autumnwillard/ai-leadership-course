@@ -183,8 +183,8 @@ questions:
     objective: u3.subagents
     lesson: 06-when-to-use-a-subagent
     type: multi
-    scenario: "You manage an apartment building, and you've spent the morning with your agent on next year's repair budget. You've talked through what to fix first and why. The owners meet this afternoon to vote on it. Your agent can do the jobs that are left itself, or start a subagent, a second agent that does one job and sends back a report without having seen your conversation."
-    prompt: "Which jobs would you have it give to a subagent? Select all that apply."
+    scenario: "You manage an apartment building, and you've spent the morning with your agent on next year's repair budget. You've talked through what to fix first and why. The owners meet this afternoon to vote on it. Your agent can do the jobs that are left itself, or start a new subagent, a second agent that does one job and sends back a report without having seen your conversation."
+    prompt: "Which jobs would you have it give to a new subagent? Select all that apply."
     options:
       - text: "Changing the painting from May to June in the budget you both have open"
         why: "Your agent can change that line right away. A subagent would have to find the budget first."
