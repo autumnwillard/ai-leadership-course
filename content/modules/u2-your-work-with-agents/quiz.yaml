@@ -1,6 +1,6 @@
 # U2 module quiz. Format: see lib/content.ts (QuizMeta) and the notes in U1's quiz.yaml.
 title: "Your work with agents quiz"
-intro: "Nine situations about using an agent for everyday work, from customer feedback to a folder for your own job. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
+intro: "Eleven situations about using an agent for everyday work, from customer feedback to a folder for your own job. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
 pass: 0.8
 questions:
   - id: u2.q.residents-survey
@@ -161,3 +161,38 @@ questions:
       - text: "Nothing until the same fix has come up in a few more jobs"
         why: "You've already made the correction twice. If you wait, you'll be making it again, or a family will go to the wrong field."
     explain: "Ask two things about each fix in your log: has it happened twice, and does it matter for one kind of job or for all of them? The rain is worth keeping in the log, but it isn't a rule. If practice moves for good, that's when you'd write it down."
+
+  - id: u2.q.choir-prep
+    objective: u2.meetings
+    type: single
+    scenario: "You run a community choir. Tonight you're meeting the owner of the hall where you rehearse, and you'd like to keep paying the same rent next year. You've pasted the rental contract and the owner's email into a chatbot and asked it to get you ready. Its advice is sensible, but it would suit anybody who rents a hall. You have five minutes left."
+    prompt: "What's the best use of them?"
+    options:
+      - text: "Ask for ten more questions that the owner might bring up"
+        why: "You'd get more of the same. It's guessing from a contract and an email, and it still doesn't know anything about the two of you."
+      - text: "Tell it the owner was upset in March when you left the heating on"
+        correct: true
+        why: "It isn't in either document, and it will probably come up tonight. Now the AI can help you answer it."
+      - text: "Paste the same documents into a stronger model and compare"
+        why: "A stronger model would read the same two documents. What's missing is something that only you remember."
+      - text: "Ask it to make the advice shorter, so you can remember it"
+        why: "That's handy, but it would still be general advice. Tell it what's different about this meeting first."
+    explain: "When the advice would suit anybody, ask yourself what you know that it doesn't. Usually it's something that happened between the people in the room, or something that one of them promised."
+
+  - id: u2.q.street-party
+    objective: u2.meetings
+    type: multi
+    scenario: "You and your neighbors met to plan a street party. An AI turned the recording into a list, with the words that each line is based on. You're about to send the list to everybody."
+    prompt: "Which lines need to change first? Select all that apply."
+    options:
+      - text: "\"Mia will borrow the tables by Friday.\" Based on: Mia, \"I'll get the tables from my office. Friday at the latest.\""
+        why: "Mia offered to do it and gave a day, so this line is fine."
+      - text: "\"Omar will book the band.\" Based on: Jo, \"Omar knows a band, so he could sort that out.\""
+        correct: true
+        why: "Jo suggested Omar. Nothing here shows that Omar said yes, so ask him first, or write \"nobody yet\"."
+      - text: "\"Decided: we start at 3:00.\" Based on: Jo, \"Three o'clock?\" Mia, \"Yes.\" Omar, \"Yes, perfect.\""
+        why: "Somebody asked, and the others said yes. You can write it down as decided."
+      - text: "\"Decided: we close the street to cars.\" Based on: Mia, \"I'd love that, if the city lets us.\""
+        correct: true
+        why: "It depends on the city, and nobody has asked yet. Somebody might tell the whole street that it's settled."
+    explain: "For each decision, look for people agreeing without an \"if\". For each name, look for that person saying they'd do it. The words next to each line make this quick, as long as you read them."

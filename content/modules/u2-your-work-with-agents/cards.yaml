@@ -147,3 +147,24 @@ cards:
       - "Says that a zero means it isn't ready, whatever the total is."
       - "Takes the students' details out of the folder before using it."
       - "Knows that a rule that must never be broken needs something that can stop the agent."
+
+  # 10 · Use AI before and after a meeting
+  - id: u2.c.landlord-meeting
+    lesson: 10-meetings
+    objective: u2.meetings
+    prompt: "Tomorrow you have 20 minutes with your landlord about a kitchen that keeps leaking. You want a chatbot to help you get ready. You could paste in the lease and your emails about the leak. What else do you tell it, and what do you ask for?"
+    answer: "I'd tell it what I want to leave with: a date when somebody will fix the pipe. Then I'd add what isn't in the lease or the emails. The landlord said on the phone last winter that the pipes would be replaced, and they get defensive when I bring up the rent. I'd say that the second part is only my impression. Then I'd ask for the questions they're likely to ask me, what I should find out before tomorrow, and one sentence that asks for the date."
+    rubric:
+      - "Names a result you could tell you'd got by the end of the meeting, such as a date."
+      - "Adds something that isn't in any document, like a promise made on the phone."
+      - "Asks for likely questions, what's missing, and the one decision to get."
+
+  - id: u2.c.team-trip
+    lesson: 10-meetings
+    objective: u2.meetings
+    prompt: "You met three colleagues to plan a team trip. An AI turned your notes into this: \"Decided: we're going to the lake on June 4. Ana books the bus. Ben collects the money by Friday.\" You remember it like this. Everybody liked the lake, but Ana said June 4 only works if her project ships on time. Ana wasn't asked about the bus. Ben said, \"I'll collect the money by Friday.\" What do you change before you send it, and why?"
+    answer: "\"Ben collects the money by Friday. We're going to the lake. The date is still open: June 4 is the favorite, and it depends on Ana's project. Nobody has the bus yet. Ana, could you take it?\" The lake and Ben's job stay, because people said yes to those. June 4 had an \"if\" in it. And Ana never said she'd book the bus, so I'm asking."
+    rubric:
+      - "Moves June 4 to still open, and says what it's waiting for."
+      - "Takes Ana's name off the bus, or asks her, because she never agreed to it."
+      - "Keeps the lake and Ben's job as they are, since people did agree to those."

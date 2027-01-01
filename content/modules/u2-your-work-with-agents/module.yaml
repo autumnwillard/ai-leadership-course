@@ -20,6 +20,8 @@ objectives:
     text: "Tell whether a skill makes an agent's work better, and fix it if it doesn't."
   - id: u2.setup
     text: "Set up a folder that gives an agent what it needs for your own work, and score it on evidence."
+  - id: u2.meetings
+    text: "Get ready for a meeting with what only you know, and send a follow-up that says only what people agreed to."
 
 lessons:
   - slug: 07-your-agent-setup
@@ -52,8 +54,14 @@ lessons:
       folder: u2-7-agent-setup
   - slug: 10-meetings
     title: "Use AI before and after a meeting"
-    summary: "Planned."
+    summary: "Get ready for a real meeting in five minutes, then turn your notes into a follow-up that says only what people agreed to."
     minutes: 15
+    objectives: [u2.meetings]
+    goals:
+      - text: "Tell an AI what the invitation leaves out, so that it can get you ready for a real meeting in five minutes."
+        practice: "Write down what the invitation leaves out"
+      - text: "Tell what was decided in a meeting from what was only discussed, and find jobs given to people who never said yes."
+        practice: "Send a follow-up that matches what people said"
   - slug: 11-email-and-updates
     title: "Get help with email and updates"
     summary: "Planned."
