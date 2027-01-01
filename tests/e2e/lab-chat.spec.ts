@@ -148,7 +148,7 @@ for (const width of [1280, 390])
     await page.goto("/labs");
     await expect(page.getByText("Labs with a chatbot version show you that one")).toBeVisible(NAV);
     const row = (t: string) => page.getByRole("link", { name: new RegExp(t) });
-    await expect(row("Watch an agent work")).toContainText("Terminal, app or chat");
+    await expect(row("Watch an agent work")).toContainText("Agent or chat");
     await expect(row("Watch an agent work").getByText("Hidden in the lesson")).toHaveCount(0);
     await expect(row("Answer an agent that stops").getByText("Hidden in the lesson")).toBeVisible();
     await page.waitForLoadState("networkidle");
