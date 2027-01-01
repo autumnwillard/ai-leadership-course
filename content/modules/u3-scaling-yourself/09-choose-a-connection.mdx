@@ -5,7 +5,7 @@ import { SignInPage } from "@/components/visuals/hookup";
 
 ## When you keep copying the same things
 
-An agent can fetch information from the tools your team already uses, so you don't have to copy it into a prompt. In this lesson you'll decide which jobs are worth setting that up for, and what to find out before you sign in.
+An agent can fetch information from the tools your team already uses, so you don't have to copy it into a prompt. In this lesson you'll decide which jobs are worth setting that up for, which way in to use, and what to find out before you sign in.
 
 Let's start with an example. You're a product manager at Larkspur, a made-up company that sells a scheduling app to clinics. Every Monday you write a one-page update for Gwen, the VP of Product. Gwen uses it to decide whether your team needs help that week. An agent writes the first draft, but you have to give it three things:
 
@@ -85,15 +85,30 @@ Even a read-only connection can bring in text that somebody else wrote, such as 
 
 <Step>
 
+## If there's a command-line tool, try it first
+
+Before you add a connection, find out if the system has a command-line tool. That's a program you use by typing commands in the terminal, and Claude Code can type them for you. GitHub has one called `gh`, for example. If it's installed and you're signed in, you can ask "Which of my team's changes are still waiting for a review?", and the agent runs the commands to find out. Claude Code's guide calls this [usually the easiest way in](https://code.claude.com/docs/en/best-practices), and suggests a connection for systems that don't have one. It won't help in a chat app that can't run commands on your computer.
+
+It still gives the agent access, so you ask the same four questions. Only the places you look are different:
+
+- **Who made it?** Get it from the company that runs the system.
+- **Whose account does it use?** Yours, if you're the one who signed in.
+- **What can it see and change?** Whatever your sign-in allows. If you can merge a change into your product with `gh`, so can the agent. For GitHub, you can make [a key that covers only some projects](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) and can only read them, and have `gh` use that.
+- **How will you take it away?** Sign out of the tool. For `gh`, that's [`gh auth logout`](https://cli.github.com/manual/gh_auth_logout). If you made a key, delete it on GitHub too.
+
+</Step>
+
+<Step>
+
 ## Choose for the Monday update
 
 Now you can go back to Larkspur and the 40 connections. Here's what we'd do with the three things you copy for Gwen's update:
 
-- **The open bugs: connect.** You need them every week, they change during the day, and they're the slow part. Of the two connections for your tracker, use the one from the company that runs it. Choose read-only access and just your team, because the update doesn't need anything else.
+- **The open bugs: connect.** The tracker in this story has no command-line tool, so a connection is the way in. You need them every week, they change during the day, and they're the slow part. Of the two connections for your tracker, use the one from the company that runs it. Choose read-only access and just your team, because the update doesn't need anything else.
 - **The number of new clinics: type it in.** It changes every week, but it's one number, and you can read it off the page in a few seconds.
 - **Friday's decisions: paste them.** They're on one page, and nobody changes it after the meeting.
 
-So you need one connection out of 40. The agent can look in the tracker just before it writes, and that's how it would have found the bug in Texas. You still read the draft before it goes to Gwen, because the agent can misread a bug even when it has the latest list.
+So you need one connection out of 40. Copying 30 bugs by hand was most of the hour you spent each Monday. Setting up the connection is a one-time job, and after that you only have to ask, and then read the draft. The agent can look in the tracker just before it writes, and that's how it would have found the bug in Texas. Don't skip that reading, because the agent can misread a bug even when it has the latest list.
 
 If you later want the agent to close bugs or change them, that's a new decision. U3.10 is about how to do that safely.
 
@@ -102,22 +117,22 @@ If you later want the agent to close bugs or change them, that's a new decision.
 <Step>
 
 <Check
-  id="u3-9.check-connect"
+  id="u3-9.check-command"
   objective="u3.connect"
-  question="You lead a team of engineers, and an agent helps you with these four jobs. Which one is worth setting up a connection for?"
+  question="Every morning you ask an agent which code changes have waited more than two days for a review. They're on GitHub. Its command-line tool, gh, is already on your laptop, signed in as you, and you're allowed to merge changes into the product. What would you set up?"
   options={[
-    "Summarizing a 60-page security report that a consultant emailed you",
-    "Sorting 200 survey answers that you've already downloaded into themes",
-    "Checking each morning who's on call, on a schedule people swap all day",
-    "Turning your page of notes from yesterday's meeting into an email to the team",
+    "Let the agent use gh as it is, because it's already installed",
+    "Let the agent use gh, with a sign-in that can only read your team's projects",
+    "Add a connection to GitHub, because an agent can't use a command-line tool",
+    "Copy the list from GitHub each morning, and paste it in",
   ]}
-  answer={2}
+  answer={1}
   why={{
-    0: "It's long, but it's one file and it won't change. Give the agent the file.",
-    1: "You have all the answers in one file already, so there's nothing left to fetch.",
-    3: "That's one page, and you need it once. Pasting it takes a few seconds.",
+    0: "It would work. But the agent could also do everything you can, including merging a change, and this job only needs it to look.",
+    2: "Claude Code can run commands in your terminal, so it can use gh. A second way in would be one more thing to look after.",
+    3: "You need it every day and it keeps changing, so you'd be copying a new list each morning.",
   }}
-  explain="You need the schedule every day, and yesterday's copy could be wrong by now. With a connection, the agent sees who's on call at the moment you ask."
+  explain="The tool is already there, so there's very little to set up. What's left is the third question: what can it see and change? To list what's waiting, it only has to read."
 />
 
 <Check
@@ -164,6 +179,7 @@ If you later want the agent to close bugs or change them, that's a new decision.
 
 <Callout title="What to remember" kind="key">
 - **Connect** a system when you keep copying from it, when it changes all the time, or when the answer is spread over many places. Otherwise, **paste**.
+- If the system has a **command-line tool**, such as `gh` for GitHub, try that before you add a connection. Ask the same questions about it.
 - Before you sign in, find out **who made it, whose account it uses, what it can see and change, and how to take it away**.
 - The agent usually signs in **as you**. It can see what you can see, and your name is on its changes.
 - Being **listed or popular** doesn't mean that anyone has checked its security.

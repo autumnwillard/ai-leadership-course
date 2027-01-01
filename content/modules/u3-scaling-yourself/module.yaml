@@ -264,6 +264,12 @@ lessons:
     sources:
       - fact: mcp-when-to-connect
         for: "When a connection is worth it"
+      - fact: claude-code-cli-first
+        for: "Trying a command-line tool first"
+      - fact: github-fine-grained-tokens
+        for: "A key that only reads some projects"
+      - fact: gh-auth-logout
+        for: "Signing out of gh"
       - fact: mcp-directory-not-audited
         for: "What it means that a connection is listed"
       - fact: mcp-trust-and-injection

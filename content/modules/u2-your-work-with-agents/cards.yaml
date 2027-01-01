@@ -6,7 +6,7 @@ cards:
     lesson: 01-research-and-synthesis
     objective: u2.research
     prompt: "You work at a small theater. An agent read 60 comment cards from the audience and picked three quotes for a poster, each with a person's name under it. The poster goes to the printer tomorrow. You search the cards for each quote. The first is there, word for word, on that person's card. The second isn't there, but the person did write something similar. The third is there, but on somebody else's card. What do you do with each one?"
-    answer: "Use the first, after reading the rest of the card to make sure the person meant it the way it sounds. Replace the second with the exact words from the card, because quotation marks tell people that's what was written. Put the right name under the third, or leave it out. An agent can write a quote the way it writes any other sentence, so I'd look up every one before it's printed."
+    answer: "Use the first, after reading the rest of the card to make sure the person meant it the way it sounds. Replace the second with the exact words from the card, because quotation marks tell people that's what was written. Put the right name under the third, or leave it out. Next time I'd ask the agent to check every quote with a script first, so that I only have to read the ones we'll print."
     rubric:
       - "Replaces the reworded quote with the exact words, even though it means nearly the same."
       - "Corrects the name on the third quote, or drops it, although the words are real."
@@ -27,11 +27,11 @@ cards:
     lesson: 02-data-analysis
     objective: u2.analysis
     prompt: "You run a music school with a business partner. You both want to tell parents what share of children finished the beginner guitar course this spring. You each gave an agent the same spreadsheet. Yours says 60%, and your partner's says 75%. Your partner thinks one of the agents can't do arithmetic. How do you find out what happened, and how do you stop it from happening again?"
-    answer: "Ask both agents who they counted, who they left out and what they took \"finished\" to mean, with the number of children for each choice. One may have left out children who joined halfway through, or counted a child as finished who missed the last few lessons. Both sums could be right. Then agree on one set of rules with your partner, write it down, and tell the agent to follow it next time."
+    answer: "Ask both agents who they counted, who they left out and what they took \"finished\" to mean, with the number of children for each choice. One may have left out children who joined halfway through, or counted a child as finished who missed the last few lessons. Both sums could be right. Then agree on one set of rules with your partner, and save it in a file that both agents read. Next time, have each agent list its choices first, and say which ones it decided itself."
     rubric:
       - "Looks for a difference in who was counted before blaming the arithmetic."
       - "Asks what \"finished\" meant, and how many children each choice included or left out."
-      - "Writes the agreed rules down and tells the agent where they are."
+      - "Writes the agreed rules down where both agents can read them."
 
   - id: u2.c.buddy-program
     lesson: 02-data-analysis

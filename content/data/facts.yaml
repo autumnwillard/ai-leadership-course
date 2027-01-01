@@ -3022,3 +3022,43 @@
   confidence: primary
   notes: 'Self-reported stories from product managers, with no measured results. Order they describe: "problem framing → early prototyping → a sharper, more informed PRD → final designs." Prototypes "show what an idea might look like or how it might work, not why a direction was chosen". PRD-first cases include strategic problems with little interface, high-risk areas, complex dependencies and mobile-first products. The alt text of Figure 4 lists prototype seduction, skipping the "why" and anchoring bias as pitfalls. Read through a page-reading tool, because the site refuses plain downloads.'
   tags: [p3]
+
+- id: auto-mode-beats-approvals
+  claim: 'In August 2026, Anthropic said that Claude Code users approve 97% of permission prompts. In its test with 1,053 paid testers, people stopped a dangerous command 13.6% of the time, and auto mode blocked 89% of the same commands.'
+  source: https://claude.com/blog/auto-mode-default-in-claude-code
+  sourceTitle: 'Anthropic, "Auto mode is now the default in Claude Code for Pro, Max, Ultra, and Team plans"'
+  date: "2026-08-07"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"users approve 97% of permission prompts in Claude Code"; "The testers caught the dangerous command just 13.6% of the time (143 of 1,053), while auto mode blocked 89% of the same commands (937 of 1,053)." People blocked about 17% early in a session and about 5% after 50 or more prompts. The vendor''s own study, in a test environment and not on the testers'' own projects. Replaces the 93% figure from March 2026.'
+  tags: [u2, u3, j5]
+
+- id: claude-code-cli-first
+  claim: 'Claude Code''s guide says that if a system has a command-line tool, that is usually the easiest way in, and suggests MCP for systems without one. With gh installed and signed in, Claude can use GitHub without further explanation.'
+  source: https://code.claude.com/docs/en/best-practices
+  sourceTitle: 'Claude Code docs, "Best practices for Claude Code"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"If that system has a CLI, that''s usually the easiest way in. With `gh` installed and signed in, for example, Claude will open pull requests and read review comments without any explanation from you." "For systems without a CLI, there''s MCP." Living documentation, no date shown.'
+  tags: [u2, u3]
+
+- id: github-fine-grained-tokens
+  claim: 'A fine-grained personal access token for GitHub can be limited to chosen repositories and to chosen permissions, such as read-only.'
+  source: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
+  sourceTitle: 'GitHub Docs, "Managing your personal access tokens"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"Each token can be further limited to only access specific repositories for that user or organization." Access levels are read, write and admin. Tokens always include read-only access to public repositories. gh uses a token from the GH_TOKEN environment variable ahead of saved sign-ins (cli.github.com/manual/gh_help_environment). Living documentation, no date shown.'
+  tags: [u3]
+
+- id: gh-auth-logout
+  claim: 'gh auth logout removes the sign-in from your computer and, by default, cancels the token that gh got when you signed in. Tokens you made yourself are removed locally but not canceled.'
+  source: https://cli.github.com/manual/gh_auth_logout
+  sourceTitle: 'GitHub CLI manual, "gh auth logout"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"By default, this command revokes the selected account''s GitHub CLI OAuth token and removes its saved authentication locally." "Other token types and unrecognized token formats are removed locally, with a warning that they were not revoked." Living documentation, no date shown.'
+  tags: [u3]

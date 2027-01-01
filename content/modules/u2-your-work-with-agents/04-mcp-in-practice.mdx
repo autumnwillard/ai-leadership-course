@@ -41,7 +41,9 @@ Connecting a tool means the agent can go and look for itself. You add a small pr
 
 Each thing on that list is called a tool, and the small program is called an MCP server. <Term id="mcp">MCP</Term> is short for Model Context Protocol. It's a shared set of rules for how these programs and AI apps talk to each other, so one server can work with many different apps. You may have used one already: when an AI app offers to connect to Google Drive, Jira or Notion, there's often an MCP server behind it. "Server" can sound like a big machine somewhere else, but the ones in this lesson run on your own computer.
 
-What's on the list matters, because some servers can only read, and others can also change or delete things. For Priya's brief, the agent only has to read the team drive, but it has to save a file to the outbox.
+There's a third way in besides pasting and connecting. Some systems come with a command-line tool, a program you use by typing commands in the terminal. GitHub, where many teams keep their code, has one called `gh`. Claude Code can type commands too, so if `gh` is installed and you're signed in, it can already look things up there. Claude Code's guide says that when a system has a tool like this, it's [usually the easiest way in](https://code.claude.com/docs/en/best-practices), and it suggests MCP for systems that don't have one. The same question comes with it: what can it reach? It works with your sign-in, so the agent can do whatever that sign-in allows, and there's no list of tools to look through first. Larkspur's drive doesn't have a command-line tool, so here you'll connect it.
+
+For a connection, what's on the list matters, because some servers can only read, and others can also change or delete things. For Priya's brief, the agent only has to read the team drive, but it has to save a file to the outbox.
 
 </Step>
 
@@ -182,9 +184,9 @@ You've now used three different limits. You chose what the agent could do with t
 
 So before you connect something, ask what the job needs. Which tools, and which files? Then give the agent those and nothing else. This is called <Term id="least-privilege">least privilege</Term>. If the agent makes a mistake, or a document tricks it, there's less that can go wrong.
 
-Approving requests is the weakest of the three, because it depends on you. After you've said yes twenty times, it's easy to say yes without reading. Anthropic says that people [accept 93% of the requests](https://www.anthropic.com/engineering/claude-code-auto-mode) Claude Code shows them. The other two still work when you're tired.
+Approving requests is the weakest of the three, because it depends on you. After you've said yes twenty times, it's easy to say yes without reading. In August 2026, Anthropic said that people approve [97% of the requests](https://claude.com/blog/auto-mode-default-in-claude-code) Claude Code shows them. It also ran a test in which 1,053 paid testers were each shown one dangerous command among the ordinary ones, and only 13.6% of them stopped it. The other two limits still work when you're tired.
 
-You may see far fewer requests at work. In version 2.1.283 or later, Claude Code [starts new sessions in auto mode](https://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode) in the terminal and in VS Code. In auto mode, a second AI model checks actions before they run, and blocks the ones it judges risky. That helps, but it's a model too, so it can let something through or block something harmless. If something must never happen, use a **deny rule**, a line in the settings that Claude Code applies every time, whatever either model decides. You'll use one in U3.4. The labs in this course set their own mode, so that you see the requests each lab is about.
+You may see far fewer requests at work. In version 2.1.283 or later, Claude Code [starts new sessions in auto mode](https://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode) in the terminal and in VS Code. In auto mode, a second AI model checks actions before they run, and blocks the ones it judges risky. In the same test it stopped 89% of the dangerous commands. That's much better than people did, but Anthropic sells the product, and about one in ten still got through. So let it handle the ordinary steps, and save your own attention for the few you can't take back, like sending a file to Brightline. If something must never happen, use a **deny rule**, a line in the settings that Claude Code applies every time, whatever either model decides. You'll use one in U3.4. The labs in this course set their own mode, so that you see the requests each lab is about.
 
 </Step>
 
@@ -270,7 +272,7 @@ There are three more questions to ask when you do this at work.
 <Step>
 
 <Callout title="What to remember" kind="key">
-- Connecting a tool gives an agent **a list of things it can do** in another system. MCP is the shared standard for doing that.
+- Connecting a tool gives an agent **a list of things it can do** in another system. MCP is the shared standard for doing that. If the system has a **command-line tool**, that may be easier, and it can do whatever your sign-in allows.
 - Give it **only the tools and files the job needs,** and start with read-only.
 - **Read what it's about to save or send** before you say yes.
 - Be careful when an agent has **private information, something written by an outsider, and a way to send things out.** Take one of them away.
