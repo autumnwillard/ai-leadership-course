@@ -21,13 +21,13 @@ Your progress, and what you write in the lessons' writing exercises, are stored 
 
 ## Agent labs
 
-The app never calls an AI model. Agent labs give instructions to run in your own agent (Claude Code or chat). Terminal labs use the sample folders in `labs/`, which contain only fictional data. Each lab's setup command copies its folder to `~/starboard-labs/<folder>` (never overwriting an existing copy) and starts Claude Code there, so the session doesn't load this repo's own `CLAUDE.md`. A second "Start over" command replaces the copy with a fresh one.
+The app never calls an AI model. Agent labs give instructions to run in your own agent (Claude Code or chat). Terminal labs use the sample folders in `labs/`, which contain only fictional data. Each lab's setup command copies its folder to `~/starboard-labs/<folder>` (never overwriting an existing copy) and starts Claude Code there, so the session doesn't load this repo's own `CLAUDE.md`. A few labs also have a chat version, which works in any chatbot: the lesson shows the files it needs, to copy or download. A second "Start over" command replaces the copy with a fresh one.
 
 ## Authoring content
 
 - `content/course.yaml`: block and module order.
 - `content/modules/<module>/module.yaml`: module metadata, objectives, lessons, and lab metadata (where, model tier, effort, folder).
-- `content/modules/<module>/<lesson-slug>.mdx`: lesson body. Split into steps with `<Step>`. Components: `<Predict>`, `<Check>`, `<Callout>`, `<AgentLab id>` with `<Prompt>` and `<LookFor>`.
+- `content/modules/<module>/<lesson-slug>.mdx`: lesson body. Split into steps with `<Step>`. Components: `<Predict>`, `<Check>`, `<Callout>`, `<AgentLab id>` with `<Prompt>` and `<LookFor>`, and `<InChat files>` inside it for a chat version (see `docs/LESSON-GUIDE.md`).
 - `content/modules/<module>/cards.yaml`: review cards (format in `lib/content.ts`, `CardsMeta`). Each card is a situation with a model answer and a short rubric, mapped to one objective and one lesson; it joins the review queue once that lesson is completed. Keep ids stable: edits to the text keep the card's schedule, a new id starts it over, and a removed card is retired.
 - `docs/LESSON-GUIDE.md`: how lessons should feel. Read it before writing one. Toys live in `components/toys/`.
 - `content/data/models.yaml`: model tiers. Lessons name tiers, never specific models.
