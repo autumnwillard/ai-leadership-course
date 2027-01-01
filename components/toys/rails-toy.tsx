@@ -49,7 +49,7 @@ export function RailsToy() {
           An agent is working on your release notes. Let it go one step at a time, and when you see it going wrong, choose how to step in. <b>Can you get good notes out of all three runs, without losing any good work?</b>
         </>
       }
-      note="These runs are made up, but real agents make the same kinds of mistakes."
+      note="These runs are made up, and they go wrong more often than a real agent usually does."
     >
       <Segments
         label="Pick a run"

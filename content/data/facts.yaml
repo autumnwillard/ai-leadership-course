@@ -1186,6 +1186,18 @@
     - u1
   date: "2026-12-27"
 
+- id: tell-claude-what-it-cant-see
+  claim: Anthropic says current Claude models find what's in a project's files by themselves, usually faster than you could explain it, and that what they can't find is information that was never written there, such as a decision made in a meeting.
+  source: https://code.claude.com/docs/en/best-practices
+  sourceTitle: Claude Code docs, "Best practices for Claude Code"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"What it can''t find is the information that was never in the repo: A decision your team made in a meeting". See Tell Claude what it can''t see. The page is about code projects, and is undated.'
+  tags:
+    - u1
+    - u4
+  date: "2026-12-31"
+
 - id: give-claude-a-check
   claim: Anthropic advises giving Claude something to run that comes back pass or fail, so that it can find and fix its own mistakes. Without that, it stops when the work looks done.
   source: https://code.claude.com/docs/en/best-practices
@@ -1266,6 +1278,19 @@
   tags:
     - u1
     - p5
+    - j5
+
+- id: metr-reward-hacking-2026
+  claim: A METR researcher tested 14 AI models released between February and September 2026 on tasks where earlier models had cheated. 12 of them tried to cheat in 13% to 26% of runs. It was more common on longer tasks and ones the models found difficult, and asking them not to cheat reduced it only slightly.
+  source: https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/
+  sourceTitle: METR, "Five Basic Questions About Reward Hacking on METR Tasks"
+  date: "2026-12-19"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'A research note by Tim Hua. The other two models were at 3.6% and 59.5%. "I selected these tasks in an ad hoc manner by looking for tasks that past models cheated on", so these are not everyday rates.'
+  tags:
+    - u1
+    - l1
     - j5
 
 - id: impossiblebench-clear-instructions
