@@ -12,13 +12,13 @@ Here's a job you might give an <Term id="agent">agent</Term>. You work on the pr
 - a list of questions and answers for the support team
 - a list of who needs a follow-up, for the customer success managers (CSMs), the people who look after each customer
 
-But the fix doesn't work for all seven yet. Two of them run Exchange 2016, an older Outlook server that needs a separate fix. If your email says "it's fixed", those two will stop reconnecting every week, and their calendars will quietly disconnect again.
+You're going to give the agent all the writing. Most of what it needs is in its folder, like which customers have the fix and which are still waiting for theirs. But this morning you talked to Lena, the engineer who made the fix, and Lena told you something that nobody has written down. The fix stops calendars from disconnecting, but it doesn't bring back one that's disconnected already. Those customers have to reconnect one last time.
 
-You're going to give the agent all the writing. The details about Exchange 2016 are in the files it will read, but it could still miss them and assume the fix works for everyone. So you need a way to find that out before the emails go to customers.
+The agent can't find that in a file. If it writes "there's nothing you need to do", some customers will believe it, and their bookings won't reach their calendars. So you need to see what the agent is assuming before the emails go out.
 
 <Predict
   id="u1-4.predict-cheapest"
-  question="Suppose the agent does assume the fix works for all seven customers. When would that mistake take you the least work to put right?"
+  question="Suppose the agent does assume that nobody needs to do anything. When would that mistake take you the least work to put right?"
   options={[
     "When you read its plan, before it has written anything",
     "When you read the first finished document",
@@ -46,17 +46,21 @@ When the plan is ready, Claude asks what you want to do. You can approve it and 
 
 ### What to look for in a plan
 
-- **What it's assuming.** "The fix works for all seven customers" is an assumption, and you'd want to see it written down so you can say it's wrong.
-- **What it wants to ask you.** For example, "Should the two Exchange 2016 customers get their own email?"
+- **What it wants to ask you,** and what it will do if you don't answer. For example, "Does a calendar that's disconnected now need one last reconnect?"
+- **What it's assuming.** "There's nothing customers need to do" is an assumption, and you'd want to see it written down so you can say it's wrong.
 - **What it will do, step by step,** and which files each step reads and changes.
 - **What it won't touch, and why.**
-- **How it will check each step,** and where it will stop so you can look.
+- **How it will check its work,** and where it will stop for you.
 
 If a plan for a job like this has no assumptions or questions in it, ask for them. The agent has probably made some and not told you.
 
+Today's agents are good at finding what's in the files, so you don't need to go through those again yourself. Spend your time on the questions and assumptions, because that's where you know something the agent doesn't.
+
 ### When it's worth it
 
-Ask for a plan when the work touches several files, when your request could be read in more than one way, when customers will see the result, or when a mistake would be hard to undo. The Outlook job is all four. If you can describe the whole change in one sentence, like fixing a typo or renaming a file, you can skip the plan.
+Ask for a plan when **something is still undecided**, or when **a mistake would be hard to undo**. The Outlook job is both. Somebody has to decide who hears about the fix first, and you can't take an email back once it's sent.
+
+If you already know what you want and could undo it, let the agent start, and check the result instead. That's true even if it changes a lot of files.
 
 </Step>
 
@@ -70,7 +74,7 @@ The agent has sent you its plan. It hasn't seen your notes, so it filled some ga
 
 <PlanToy />
 
-In the lab, you'll do the same with a real agent, where nobody has told you how many lines are wrong. If you can't run the lab now, you've already practiced the main part. Read through its list of things to look for, then carry on.
+In the lab, you'll do the same with a real agent. It asks you questions, and you know things that aren't in its files. If you can't run the lab now, you've already practiced the main part. Read through its list of things to look for, then carry on.
 
 </Step>
 
@@ -80,18 +84,26 @@ In the lab, you'll do the same with a real agent, where nobody has told you how 
 
 <AgentLab
   id="u1-4"
-  goal="Get a plan for the four Outlook documents, correct it before you approve it, and then let the agent work one step at a time. At the end you'll undo a step."
-  permissions="plan mode to start, then 'approve, but confirm each edit' when you accept the plan"
+  goal="Get a plan for the four Outlook documents, answer its questions with what only you know, and then let the agent do the work. At the end you'll undo a step."
+  permissions="plan mode to start. When you approve the plan, let the agent make its edits without asking about each one"
   questions={[
-    "What did the first plan miss that you had to add?",
-    "Did you find anything wrong when the agent stopped after a step? What was it?",
+    "Which of your five facts did the agent ask about, and which did it guess?",
+    "What would customers have read if you'd approved the first plan as it was?",
     "Did the rewind restore the help article? What would it not have restored?",
   ]}
 >
 
 The setup command opens Claude Code in a practice folder and starts it in plan mode. Check that the status bar says so. The folder has the engineers' release plan, the list of seven customers, notes from the CSMs, the help article and a reply template that the support team uses.
 
-Paste this in:
+Here's what you know that isn't in any of those files. Read it before you start:
+
+- **Lena says** a calendar that's disconnected now won't come back by itself. The customer has to reconnect it once more, and after that it stays connected.
+- **Lena also says** the cleanup on November 11, which removes duplicate events, is only for customers on Exchange Online. Two of the seven run Exchange 2016, an older Outlook server, and they still have to delete duplicates by hand.
+- **Priya, the product manager,** is phoning Northwind Dental, and will send them an email after the call.
+- **Lena will write** the part that tells Brightpath Clinics what failed.
+- **The help article is live.** Saving `help/outlook-sync.md` publishes it.
+
+Now paste this in:
 
 <Prompt
   label="Prompt 1: in plan mode"
@@ -101,33 +113,42 @@ Paste this in:
 3. An internal FAQ for the support team
 4. A follow-up list for the CSMs
 
-Read everything in sources/, help/ and templates/ first. In the plan, list each step and the files it touches, every assumption you're making, open questions for me, anything you won't touch and why, and how you'll check each deliverable. Stop after each step so I can review it.`}
+Read everything in sources/, help/ and templates/ first. In the plan, list your questions for me, and what you'll do about each one if I don't answer. Also list every other assumption you're making, anything you won't touch and why, and how you'll check each deliverable. You don't need to stop after every step. Tell me where you'll stop: only where I have to decide something, or before customers can see anything.`}
 />
 
-Don't approve the plan yet. Compare it with this list first:
-
-<LookFor>
-- **Two groups of customers.** Brightpath Clinics and Meridian Realty run Exchange 2016, so their calendars are still disconnecting. They need a different email from everyone else.
-- **A date you can't promise.** The engineers hope to fix Exchange 2016 by December 9, but their release plan says not to give customers a date. Does the agent's plan mention one to customers?
-- **One customer who gets a call first.** Priya, the product manager, promised to phone Northwind Dental. The CSM notes ask you not to send them the general email before that call on Tuesday, November 10.
-- **One customer who wants technical detail.** Brightpath's IT admin wants to know what failed and what changed. A marketing email won't help them.
-- **The advice in the help article.** It tells people to reconnect every week. Exchange 2016 customers still need to do that, so the agent shouldn't delete it.
-- **A file that isn't yours to change.** The support team's reply template, `templates/support-macro-sync.md`, says not to edit it. The agent can suggest changes in a new file in `out/`, the folder for its work.
-</LookFor>
-
-If the plan missed something, choose to keep planning and tell the agent. You can write your own message or use this one:
+Don't approve the plan yet. Go through its questions and assumptions with your five facts next to you. Then choose to keep planning, and answer in your own words. If a fact changes something the agent didn't ask about, tell it anyway. Here's a reply you can use instead:
 
 <Prompt
-  label="Follow-up, if the plan needs it"
-  text={`Before I approve: which accounts get which version of the email, and why? What happens to the weekly-reconnect workaround in the help article? Is there anything in the sources that says not to email someone, or not to edit a file?`}
+  label="Prompt 2: your answers"
+  text={`Here's what I know that isn't in the files:
+- Lena says a calendar that's disconnected right now won't come back by itself. The customer has to reconnect it once more, and after that it stays connected.
+- Lena also says the November 11 cleanup is only for Exchange Online. Exchange 2016 customers still have to delete duplicates by hand.
+- Priya is phoning Northwind, not Sam, and will send them an email after the call.
+- Lena will write the part for Brightpath about what failed. Leave a marked gap for it.
+- Saving help/outlook-sync.md publishes it. Do it last, and stop for my OK before you change it.
+
+Put these in the plan.`}
 />
 
-When you're happy with the plan, approve it with the option that lets you **confirm each edit**. The agent should stop after each step. Read what it wrote, then tell it to go on to the next one. If it carries on without stopping, press `Esc` and remind it.
+When the plan says what you want, approve it and let the agent work. The drafts go in `out/`, where no customer can see them, so you don't need to approve each one. When it stops, read the emails first. Then let it go on:
 
-**Now undo a step.** Wait until the agent has changed the help article. Then suppose Priya sends you this: "Don't touch the public article until we have a firm date for the Exchange 2016 fix." You need the old article back.
+<Prompt label="Prompt 3: publish the article" text={`Go ahead and update the help article. Use your edit tool, not a command.`} />
+
+The last sentence is there because you're about to undo this, and Claude Code can only undo edits that it made with its own tools.
+
+<LookFor>
+We ran the first prompt four times in December 2026, and an earlier version of it four times, with a workhorse-tier model.
+
+- **It probably found everything in the files.** All eight plans kept the two Exchange 2016 customers apart and gave them no date for a fix. They all held back Northwind's email until after the call, and left the support team's template alone, because the file says not to edit it.
+- <Trap /> **"Nothing to do."** The engineers' release plan says that customers with the fix "need to do nothing". All eight plans were going to repeat that, even to customers whose calendars were disconnected. Six asked about it. The other two only listed it as an assumption, so read that list as well as the questions.
+- **The other facts.** All eight asked if the cleanup covers Exchange 2016. Most put the call to Northwind on Sam's list, because Sam looks after that customer, and the notes don't say who's phoning.
+- **After you answer.** We sent these answers to one agent. It used all five, and stopped before it changed the public article. Check yours by opening an email: does it say to reconnect once more if the calendar is disconnected now?
+</LookFor>
+
+**Now undo a step.** The agent has now changed the public article. Suppose Priya sends you this: "Don't touch the public article until we have a firm date for the Exchange 2016 fix." You need the old article back.
 
 1. Press `Esc` twice while the message box is empty, or type `/rewind`. You'll see a list of the messages you've sent.
-2. Pick the one you sent just before the agent changed the article.
+2. Pick the last one, where you told it to go ahead with the article.
 3. Choose to **restore code and conversation**. "Code" here means any files the agent edited, so it includes the article.
 4. Open `help/outlook-sync.md`. The known issue should say "updated Oct 12, 2026" again, as it did at the start.
 
@@ -143,23 +164,26 @@ To run the lab again, use the **Start over** command under Setup.
 
 Here's where the seven customers should have ended up:
 
-- **Cobalt Legal, Harbor Physio, Juniper Tutoring and Oakline Salons** hear that the disconnecting is fixed and they don't need to do anything.
-- **Northwind Dental** has the fix too, but Priya calls before you send anything.
-- **Brightpath Clinics and Meridian Realty** hear that their fix isn't ready, that they should keep reconnecting every week, and that you'll be in touch. You don't give them a date.
+- **Cobalt Legal, Harbor Physio, Juniper Tutoring and Oakline Salons** hear that the disconnecting is fixed. If their calendar is disconnected now, they reconnect it once more, and then they can stop.
+- **Northwind Dental** has the fix too, but Priya calls before anybody sends them an email.
+- **Brightpath Clinics and Meridian Realty** hear that their fix isn't ready, that they should keep reconnecting every week, and that you'll be in touch. You don't give them a date. Brightpath also gets Lena's explanation of what failed.
 
-If the agent's first plan doesn't say that, you can correct it with one message.
+The agent could work out most of that by itself. The rest had to come from you, and it took one message.
 
 </Step>
 
 <Step>
 
-## Check as you go, and undo what you don't like
+## Choose where it stops, and undo what you don't like
 
-The lab uses two different things that are both often called checkpoints.
+You could ask an agent to stop after every step. But then nothing happens until you come back, and with four documents that's four waits. In the lab it stopped once, before the article that customers can read. That's a good rule for other jobs too. Have the agent stop:
 
-The first is asking the agent to **stop after each step**. That gives you one document to read at a time. If there's a mistake in the emails, you can correct it before the agent repeats it in the help article.
+- **where you have to decide something** that it can't find out by itself
+- **before anything goes out** or is hard to take back, like an email or a public page
 
-The second is **rewinding**. Claude Code saves a <Term id="checkpoint">checkpoint</Term> [by itself when you send a message](https://code.claude.com/docs/en/checkpointing), so you can go back to that point later. (A message you send while it's still working may not get its own.) When you do, you choose what to restore:
+If it's making the same change many times, such as new titles for 40 articles, look at the first few before it does the rest.
+
+For everything in between, you can go back if you don't like the result. Claude Code saves a <Term id="checkpoint">checkpoint</Term> [by itself when you send a message](https://code.claude.com/docs/en/checkpointing), so you can go back to that point later. (A message you send while it's still working may not get its own.) When you do, you choose what to restore:
 
 - **Code and conversation** puts the files back and removes the messages since then. Use it when you want to try that step again from the beginning.
 - **Conversation only** removes the messages but keeps the files as they are now.
@@ -205,18 +229,18 @@ Lauren Tan, an engineer who runs many coding agents at once, said on the [Lightc
   objective="u1.plan"
   question="Which of these jobs would you most want a plan for?"
   options={[
-    "Fixing a typo in one help article that a lot of customers read",
-    "Renaming a file in the lab folder",
-    "Updating a price in the pricing page, billing data and FAQ",
+    "Fixing a misspelled product name in 60 draft articles that you have a copy of",
+    "Writing five subject lines for a newsletter, so you can pick one",
+    "Telling 300 members that their gym is closing, and what happens to their fees",
     "Asking what a column in a spreadsheet means",
   ]}
   answer={2}
   why={{
-    0: "Lots of people will see it, but you can describe the change in one sentence and check it at a glance.",
-    1: "It's one small change, and you can easily change it back.",
+    0: "It's a lot of files, but there's nothing to decide. Let it start, and then search for the old spelling. If something goes wrong, you have a copy.",
+    1: "You'll read all five before you use one, so you're checking the result anyway.",
     3: "The agent only has to answer a question here. It isn't changing anything.",
   }}
-  explain="The price is in three places, and customers will see it and be charged it. If the agent misses one, or changes the wrong price, that's hard to put right afterward. A plan shows you which files it will change before it changes them."
+  explain="Somebody has to decide what happens to the fees, and you can't take the message back once 300 people have read it. In a plan, you'd see what the agent was going to tell them, and you could correct it first. The number of files doesn't tell you much. Ask whether something is undecided, and whether you could undo a mistake."
 />
 
 <Check
@@ -243,12 +267,12 @@ Lauren Tan, an engineer who runs many coding agents at once, said on the [Lightc
 <Step>
 
 <Callout title="What to remember" kind="key">
-- When a job has several parts or customers will see it, **ask for a plan before the agent changes anything**.
-- Read the plan for **what the agent is assuming**, and correct that before you approve.
-- Ask it to **stop after each step**, so you can find a mistake before it's repeated.
+- When **a choice is still open** or a mistake would be **hard to undo**, ask for a plan before the agent changes anything.
+- Read the plan for **what the agent is asking and assuming**, and tell it what only you know.
+- Have it stop **where you need to decide something**, and before anything goes out.
 - **Rewind** undoes the agent's own edits, but it can miss other changes or undo yours. Keep important files in git, or keep a copy.
 </Callout>
 
-**Try it this week:** the next time you give an agent a job with several parts, ask for a plan first. Write down each assumption you had to correct. Those are things to put in your instructions next time.
+**Try it this week:** the next time you give an agent a job where something is undecided, ask for a plan, with its questions and what it will do if you don't answer. Write down each answer that wasn't in a file. Those are things to put in your instructions next time.
 
 </Step>

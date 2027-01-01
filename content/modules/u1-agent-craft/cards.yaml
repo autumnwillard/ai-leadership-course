@@ -70,20 +70,20 @@ cards:
     lesson: 03-context-that-persists
     objective: u1.context
     prompt: "Every Friday, in a new session, an agent drafts your team's update on a bug that makes some calendar bookings fail. For the third week in a row, you've had to tell it \"report the share of bookings that failed, not only the number\". How do you stop having to say it?"
-    answer: "Add that line to CLAUDE.md in the project folder. A new session doesn't include the corrections you typed last week, but Claude Code reads CLAUDE.md at the start of every session there. I've had to say it more than twice, and a script would have trouble telling whether the update explains the number well, so it's time to write it down."
+    answer: "Add that line to CLAUDE.md in the project folder. A new session doesn't include the conversation from last week. The agent may have saved a note about it, but I can't count on that. Claude Code reads CLAUDE.md at the start of every session there. I've had to say it more than twice, and a script would have trouble telling whether the update explains the number well, so it's time to write it down."
     rubric:
-      - "Knows that a correction typed in one session isn't there in the next."
+      - "Knows that a correction typed in one session may not reach the next."
       - "Puts the rule in CLAUDE.md, worded so you can tell if it was followed."
       - "Writes a rule down once they've had to repeat it."
 
   - id: u1.c.bloated-claude-md
     lesson: 03-context-that-persists
     objective: u1.context
-    prompt: "A teammate asks you to look over their CLAUDE.md, the instructions their agent reads at the start of every session. It has the goal for this two-week sprint, a list of the project's folders, 25 steps for releasing a new version, and \"NEVER post customer names\". Which of these would you move or take out, and where would they go?"
-    answer: "Put this sprint's goal in the prompt, because it will soon be out of date. Take out the folder list, because the agent can look that up. Make the release steps a skill, which the agent opens only when it's doing a release. Keep the rule about customer names, but add something that enforces it, such as a hook or a person who checks, because an agent can miss a written rule."
+    prompt: "A teammate asks you to look over their CLAUDE.md, the instructions their agent reads at the start of every session. It has the goal for this two-week sprint, a list of the project's folders, 25 steps for releasing a new version, \"ask me before you open any file\", which was written for a much older model, and \"NEVER post customer names\". Which of these would you move or take out, and where would they go?"
+    answer: "Put this sprint's goal in the prompt, because it will soon be out of date. Take out the folder list, because the agent can look that up. Delete the line about opening files unless there's still a reason for it, because the agent will keep stopping to ask. Make the release steps a skill, which the agent opens only when it's doing a release. Keep the rule about customer names, but add something that enforces it, such as a hook or a person who checks, because an agent can miss a written rule."
     rubric:
       - "Moves the short-lived goal to the prompt."
-      - "Takes out what the agent can look up, and makes the long steps a skill."
+      - "Takes out what the agent can look up and the old caution, and makes the long steps a skill."
       - "Adds something that enforces the rule that must never be broken."
 
   - id: u1.c.same-review-comment
@@ -101,20 +101,20 @@ cards:
     lesson: 04-plan-first-then-execute
     objective: u1.plan
     prompt: "You've asked an agent to change a price on your public pricing page, in the file billing charges from, and in the FAQ. Before it edits anything, it shows you a neat plan with nine steps. The plan doesn't mention any assumptions or questions. What do you ask before you approve it?"
-    answer: "\"What are you assuming, and what are you unsure about? What won't you touch? How will you check each step, and where will you stop so I can look?\" For example, it may be assuming that existing customers pay the new price too. If that's wrong, you want to find out now, before the mistake is in all three files."
+    answer: "\"What are you assuming, and what do you need to ask me? What will you do if I don't answer? What won't you touch, and how will you check the result?\" I'd also have it stop before the price goes live. For example, it may be assuming that existing customers pay the new price too. If that's wrong, you want to find out now, before the mistake is in all three files."
     rubric:
       - "Asks for assumptions and open questions."
-      - "Asks what the agent won't touch, and how it will check each step."
-      - "Asks it to stop along the way, so there's less to review at once."
+      - "Asks what the agent won't touch, and how it will check its work."
+      - "Has it stop before customers see or pay the new price."
 
   - id: u1.c.plan-mode-slow
     lesson: 04-plan-first-then-execute
     objective: u1.plan
     prompt: "Your team has been asking its agent for a plan before every change, and approving the plan before the agent edits any files. An engineer says this slows everyone down and wants to stop. When would you keep doing it, and when would you skip it?"
-    answer: "Keep it when a job touches several files, isn't clear yet, will be seen by customers or would be hard to undo. Reading a plan for a minute is quicker than finding the same wrong assumption in four finished documents. Skip it when you can describe the whole change in one sentence, like fixing a typo."
+    answer: "Keep it when something is still undecided, or when a mistake would be hard to undo, like an email to customers. Reading a plan for a few minutes is quicker than finding the same wrong assumption in four finished documents. Skip it when we know what we want and can go back, even if the change touches a lot of files. Then let the agent start, and check the result."
     rubric:
-      - "Keeps plans for work that's large, unclear, seen by customers or hard to undo."
-      - "Skips them for small changes that fit in one sentence."
+      - "Keeps plans for work where a choice is still open or a mistake is hard to undo."
+      - "Skips them when the choice is made and the work can be undone, whatever its size."
       - "Compares the time to read a plan with the time to fix finished work."
 
   - id: u1.c.rewind-not-git
@@ -163,10 +163,10 @@ cards:
     lesson: 06-review-output-fast
     objective: u1.review
     prompt: "An engineer on your team used an agent to update the prices on your website, and you have to approve the change before customers see it. You ask if the prices are right. The engineer says, \"Yes, the agent verified them.\" What do you ask to see?"
-    answer: "\"Can you show me the command it ran and what came back?\" Then look at the diff, which shows the lines that changed. \"Verified\" is only what the agent says it did. The output shows what was checked, and the diff shows the new prices, so you can read them yourself. Asking \"is it sure?\" would only get you another yes."
+    answer: "\"Can you show me the command it ran and what came back?\" Then look at the diff, which shows the lines that changed. \"Verified\" is only what the agent says it did. The output shows what was checked, and the diff shows the new prices, so you can read them yourself. You can also have the agent open the page, choose a plan as a customer would, and show you the total. Asking \"is it sure?\" would only get you another yes."
     rubric:
       - "Treats \"verified\" as a claim that still needs checking."
-      - "Asks for the command and its output."
+      - "Asks for the command and its output, or to see the page being used."
       - "Looks at the changed lines in the diff."
 
   - id: u1.c.ten-minutes
@@ -183,8 +183,8 @@ cards:
     lesson: 06-review-output-fast
     objective: u1.review
     prompt: "An agent has changed the price of one of your plans in several files. A script that checks prices passes, and a teammate asks you if the change can go live. What do you want to know before you say yes?"
-    answer: "What the script checks. If it only looks at that one price, it can't tell you whether a discount, the legal terms or a date in a customer email changed too. So read the diff for everything the script doesn't cover, and look for changes nobody asked for."
+    answer: "What the script checks. If it only looks at that one price, it can't tell you whether a discount, the legal terms or a date in a customer email changed too. So read the diff for everything the script doesn't cover, and look for changes nobody asked for. Then ask what nobody has checked, such as what customers on the old price will be charged, and who would know."
     rubric:
       - "Asks what the script does and doesn't check."
-      - "Reads the diff for everything else."
-      - "Looks for changes nobody asked for, especially to billing or legal terms."
+      - "Reads the diff for changes nobody asked for, especially to billing or legal terms."
+      - "Asks what nobody has checked, and who could answer it."

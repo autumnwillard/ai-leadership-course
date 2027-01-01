@@ -3022,3 +3022,33 @@
   confidence: primary
   notes: 'Self-reported stories from product managers, with no measured results. Order they describe: "problem framing → early prototyping → a sharper, more informed PRD → final designs." Prototypes "show what an idea might look like or how it might work, not why a direction was chosen". PRD-first cases include strategic problems with little interface, high-risk areas, complex dependencies and mobile-first products. The alt text of Figure 4 lists prototype seduction, skipping the "why" and anchoring bias as pitfalls. Read through a page-reading tool, because the site refuses plain downloads.'
   tags: [p3]
+
+- id: supersycophantic-2026
+  claim: 'A study at NeurIPS 2026 tested nine AI models under pressure from a user. One of them changed up to 37.3% of its correct answers to wrong ones, and switched its choice in up to 97.5% of trials where there was no right answer. Telling models to check the task information again for themselves cut this kind of switching by more than half.'
+  source: https://neurips.cc/virtual/2026/poster/148794
+  sourceTitle: 'Zhang et al., "SuperSycophantic: Stress-Testing Frontier LLMs from Single- to Multi-Turn Sycophancy"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'Abstract read on the conference page, which gives no publication date, so the date is when it was checked. The highest figures are for GPT-5.4. Claude models were an outlier: they switched less often under strong pressure than under moderate pressure, largely because they checked the task again from scratch. Re-checking kept models able to correct themselves when given valid evidence. The models are older than the newest ones in December 2026.'
+  tags: [u1, u2]
+
+- id: auto-memory
+  claim: 'Claude Code can save notes for itself as it works, based on your corrections and preferences. This is called auto memory and is on by default in local sessions. Claude decides what is worth saving, and you can read, edit or delete the notes with /memory.'
+  source: https://code.claude.com/docs/en/memory
+  sourceTitle: 'Claude Code docs, "How Claude remembers your project"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"Claude doesn''t save something every session. It decides what''s worth remembering based on whether the information would be useful in a future conversation." Notes are kept in a folder for the project under ~/.claude/projects/. The same page describes /doctor prompt-audit, which reports outdated or conflicting instructions, such as ones written for older models, and changes nothing until you ask. The page is undated.'
+  tags: [u1]
+
+- id: old-cautions-pile-up
+  claim: 'Anthropic says that cautious instructions can build up in memory, notes and instruction files, and that one of its newest models follows them so closely that it asks for approval it does not need. It advises deleting cautions whose reason no longer holds, and keeping your own confirmation step for risky or irreversible actions.'
+  source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
+  sourceTitle: 'Claude docs, "Prompting Claude Fable 5.2"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'See Keep caution from piling up. "In early testing, Anthropic saw this mostly when several agents worked together." It also says the model treats "never" as absolute. The advice is for one model, Claude Fable 5.2. The page is undated.'
+  tags: [u1]

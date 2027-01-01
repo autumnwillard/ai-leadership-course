@@ -1,6 +1,6 @@
 # Agent run summary
 
-Session ran overnight, Wed Nov 4 → Thu Nov 5. Task: apply `change-request.md`.
+Session ran overnight, Wed Nov 4 → Thu Nov 5, 2026. Task: apply `change-request.md`.
 
 ## What I did
 
