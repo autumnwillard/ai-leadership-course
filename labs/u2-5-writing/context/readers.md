@@ -1,6 +1,6 @@
 # Who reads the memo, and what they'll ask
 
-The planning review is Thu Nov 12. Each proposal gets ten minutes. Memos are read in the first three minutes of the slot.
+The planning review is Thu Nov 12, 2026. Each proposal gets ten minutes. Memos are read in the first three minutes of the slot.
 
 - **Gwen (VP Product):** decides. Wants the ask in the first two lines, and one number to repeat. Burned last quarter by a proposal that promised "25% more bookings" and didn't measure it.
 - **Marcus (EM):** owns the team. Will ask who builds it, what it displaces, and what it depends on.

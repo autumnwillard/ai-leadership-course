@@ -136,7 +136,7 @@ lessons:
   - slug: 03-writing
     deeper: true
     title: "Get honest criticism of your writing"
-    summary: "Ask an agent what's wrong with your proposal instead of what it thinks, then check that its fixes are true."
+    summary: "Give an agent your proposal, your evidence and your readers, find out what they'd object to, and check that its fixes are true."
     minutes: 28
     objectives: [u2.writing]
     goals:
@@ -147,8 +147,8 @@ lessons:
       - text: "Find the claims in an edited document that go further than your evidence."
         practice: "Make each line match your evidence"
     sources:
-      - fact: sycophancy-study
-        for: "AI models backing down when you say they're wrong"
+      - fact: supersycophantic-2026
+        for: "AI models backing down when you say they're wrong, and what helps"
       - fact: ai-summaries-overgeneralize
         for: "AI summaries claiming more than the original did"
     lab:

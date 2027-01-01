@@ -1,8 +1,8 @@
 # Engineering capacity and dependencies, Q1
 
-From Lena (Staff Eng), Nov 5:
+From Lena (Staff Eng), Nov 5, 2026:
 
-- **Raj** is on the Exchange 2016 sync fix until at least mid-December (target Wed Dec 9, not committed until the Nov 20 spike). If it slips, Raj stays on it into January.
+- **Raj** is on the Exchange 2016 sync fix until at least mid-December (target Wed Dec 9, 2026, not committed until the Nov 20 spike). If it slips, Raj stays on it into January.
 - Self-serve rescheduling is **not** a three-week job as scoped in the October brainstorm. Rough estimate: 5–7 weeks for one engineer plus design, because it needs:
   - a client-facing reschedule page (mobile first),
   - business rules (minimum notice, same practitioner only, limits per client),

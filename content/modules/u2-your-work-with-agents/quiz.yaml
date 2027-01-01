@@ -51,7 +51,7 @@ questions:
       - text: "In the same session, say who will read it, and ask what they'd object to, with the line behind each objection"
         why: "It's a good request. But the whole afternoon is still in front of the agent, including every reason you both gave for each line, so it may go easier on them."
       - text: "In a new session, ask what it thinks of the application"
-        why: "The agent hasn't seen the afternoon's work, which helps. But a question this open mostly gets you praise and a few changes to the wording."
+        why: "The agent hasn't seen the afternoon's work, which helps. But it doesn't know who will read the application, so it has to guess what matters to the city officer."
       - text: "In the same session, ask it to confirm that the application is ready to send"
         why: "Worst. You've told it the answer you're hoping for, and it helped to write the application. It will probably say yes."
     explain: "Two things help here: a request for objections from a particular reader, and a session that hasn't seen how the document was written. When you get the list, look up each line it quotes and decide if the objection is fair. Only your first and last places are scored."
