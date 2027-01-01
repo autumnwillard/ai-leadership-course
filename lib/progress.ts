@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { db, dbReady, schema } from "./db";
 import { getAllLabs, getCourse, getDiagnostic, getDiagnosticModules, getOutline, getQuiz } from "./content";
 import { quizQuestions } from "./path";
+import { quizStanding } from "./quiz";
 import { computeMastery, labEvidence, type Evidence, type MasteryResult } from "./mastery";
 import { suggestModules, type DiagnosticAnswer, type Suggestion } from "./diagnostic";
 
@@ -164,16 +165,17 @@ export async function getQuizRuns(questionIds: string[]): Promise<QuizRunSummary
 }
 
 /**
- * A module's quiz for this learner: the questions they're asked (lib/path.ts), the last run they
- * finished, and whether it passed. A pass stands when finishing a deeper lesson adds questions.
+ * A module's quiz for this learner: the questions they're asked (lib/path.ts), their last and
+ * best finished runs, and whether any of those passed (lib/quiz.ts). A pass stands after a worse
+ * retake, and when finishing a deeper lesson adds questions.
  */
 export const getQuizState = cache(async (moduleId: string) => {
   const quiz = await getQuiz(moduleId);
   if (!quiz) return undefined;
   const [outline, progress, runs] = await Promise.all([getOutline(), getLessonProgressMap(), getQuizRuns(quiz.questions.map((q) => q.id))]);
   const questions = quizQuestions(quiz.questions, outline.filter((l) => l.module.id === moduleId), progress);
-  const last = runs.find((r) => r.answered >= (r.of ?? quiz.questions.length));
-  return { quiz, questions, leftOut: quiz.questions.length - questions.length, runs, last, passed: !!last && last.correct / last.answered >= quiz.pass };
+  const finished = runs.filter((r) => r.answered >= (r.of ?? quiz.questions.length)).map((r) => ({ correct: r.correct, total: r.answered }));
+  return { quiz, questions, ...quizStanding(finished, quiz.pass) };
 });
 
 export type DiagnosticResult = {

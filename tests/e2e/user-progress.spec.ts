@@ -189,7 +189,7 @@ test("the module quiz runs end to end, and mastery shows on the module page and 
   await expect(page).toHaveURL(/\/m\/u1-agent-craft$/, NAV);
   await expect(page.locator('[data-objective="u1.brief"]:visible')).toContainText("Proficient", NAV);
   await expect(page.locator('[data-objective="u1.plan"]:visible')).toContainText("Not started");
-  await expect(page.getByRole("link", { name: /Module quiz/ })).toContainText(`Last · ${N - 1}/${N}`);
+  await expect(page.getByRole("link", { name: /Module quiz/ })).toContainText(`Passed: ${N - 1}/${N}`);
   await expectNoAxeViolations(page);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/module-mastery-dark.png`, fullPage: true });
 

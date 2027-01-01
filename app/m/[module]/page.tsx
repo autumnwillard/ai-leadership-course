@@ -16,6 +16,7 @@ import {
 } from "@/lib/progress";
 import { objectiveName } from "@/lib/home";
 import { isCore } from "@/lib/path";
+import { scoreText } from "@/lib/quiz";
 import { lessonTime, sumTime } from "@/lib/time";
 import type { MasteryResult } from "@/lib/mastery";
 import { DeeperTag } from "@/components/course/deeper-tag";
@@ -359,12 +360,15 @@ async function QuizCount({ moduleId }: { moduleId: string }) {
   );
 }
 
-async function LastQuizResult({ moduleId }: { moduleId: string }) {
-  const last = (await getQuizState(moduleId))?.last;
-  if (!last) return null;
+async function QuizResult({ moduleId }: { moduleId: string }) {
+  const s = await getQuizState(moduleId);
+  if (!s?.last) return null;
   return (
-    <span className="num mod-quiz-last">
-      Last · {last.correct}/{last.answered}
+    <span className="mod-quiz-result" data-passed={s.passed ? "" : undefined}>
+      {s.passed && <Icon name="ok" />}
+      <span>
+        {s.passed ? "Passed" : "Not passed yet"}: <span className="num">{scoreText(s)}</span>
+      </span>
     </span>
   );
 }
@@ -410,10 +414,10 @@ async function ModuleContent({
                   </Suspense>
                   {Math.round(quiz.pass * 100)}% to pass
                 </span>
+                <Suspense fallback={null}>
+                  <QuizResult moduleId={m.id} />
+                </Suspense>
               </span>
-              <Suspense fallback={null}>
-                <LastQuizResult moduleId={m.id} />
-              </Suspense>
               <Icon name="go" className="mod-quiz-go" />
             </Link>
           )}

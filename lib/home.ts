@@ -19,6 +19,7 @@ import { formatDueIn } from "./srs";
 import type { Level } from "./mastery";
 import { suggestionHref } from "./diagnostic";
 import { coreDone, corePath, currentLesson, isAway, isCore, lastOpened, openObjectives } from "./path";
+import { scoreText } from "./quiz";
 import { stepTitlesFromSource } from "./step-titles";
 import { sumTime, type Time } from "./time";
 
@@ -98,7 +99,8 @@ export type HomeModel = {
     title: string;
     href: string;
     objectives: { id: string; name: string; text: string; level: Level }[];
-    quiz: { correct: number; answered: number; passed: boolean; href: string } | null;
+    /** Null until a run is finished. `score` is from scoreText (lib/quiz.ts). */
+    quiz: { score: string; passed: boolean; href: string } | null;
   } | null;
   course: { objectives: number; proficientPlus: number };
   rhythm: { days: RhythmDay[]; active: number; goal: number; items: number };
@@ -186,8 +188,7 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
   const modules = course.blocks.flatMap((b) => b.modules).map((id) => course.moduleMap[id]);
   const focusMod = openOf(focusModule).length ? focusModule : (modules.find((m) => openOf(m).length) ?? focusModule);
   const quiz = await getQuizState(focusMod.id);
-  const run = quiz?.last ?? quiz?.runs[0];
-  const quizSummary = quiz && run ? { correct: run.correct, answered: run.answered, passed: quiz.passed, href: `/m/${focusMod.id}/quiz` } : null;
+  const quizSummary = quiz?.last ? { score: scoreText(quiz), passed: quiz.passed, href: `/m/${focusMod.id}/quiz` } : null;
 
   let finished: HomeModel["finished"];
   if (lastModuleDone) {
