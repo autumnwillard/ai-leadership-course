@@ -204,7 +204,7 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
 
 `app/page.tsx` plus `components/home/*`. The data comes from `lib/home.ts` (`getHomeModel`), one read per request over the real progress, mastery, review, diagnostic and glossary data.
 
-**Intro** (`.home-intro`, above the stage): one line on who the course is for and what they'll be able to do, and one on the core path's size and hours and how many lessons are still planned. The numbers are computed.
+**Intro** (`.home-intro`, above the stage): one line on who the course is for and what they'll be able to do, and one on the core path's size and hours and how many lessons are still planned. The numbers are computed. Someone who hasn't chosen a role track is asked there too (`TrackPicker`).
 
 **Stage** (`.home-stage`, 1280px max, a `--line-2` frame) has three columns: the game menu, the holo brain, and the readout. The brain's canvas runs 4rem under the menu's right edge. From 860 to 1200px the readout moves under the brain so the brain keeps its width. Under 860px it stacks: menu, brain (a square band, at most 26rem tall), legend, readout, deck.
 
@@ -227,6 +227,7 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
 - **New learner** (nothing opened): "Start", "First mission" U0.1 with Begin, a link to take the diagnostic, empty rings, and "No sessions yet this week".
 - **Away** (nothing opened, finished or reviewed for a week or more): "Welcome back", the step they were on by name, or the lesson they finished and the next one, then up to three due cards and a link to Review.
 - **Module complete** (the last lesson opened finished the core lessons of its module): "U1 complete · quiz next" (or "next U2.1"), with the quiz or next lesson as the primary action.
+- **Choose your track** (the shared lessons are done and no track is chosen): the main action goes to the question in the intro.
 - **Course complete** (every core lesson is done): Continue goes to review.
 - When the last module opened has unfinished optional lessons, the readout links to them in one line, below the main button.
 
@@ -322,9 +323,9 @@ Restyle these routes with the components above and the demo parts in `design/ref
 | `/m/[module]` | Module header in a `HudFrame`, module rows, objective gauges (`RingGauge`) | Hours and "N/M core lessons done" count the core path; deeper lessons are counted beside it. Rows and objectives taught only in deeper lessons say "Go deeper" |
 | `/m/[module]/[lesson]` | `08-lesson.js`, `04-lesson.css` | A HUD frame in the header band (grid texture, ticks) and an "In this lesson" rail that links to every step. Prose on `--plate`, nothing behind it. **The whole lesson is on the page and nothing is gated:** no placeholder lines, no button to get more. Each step fades in the first time it's scrolled to. The current step follows the scroll, and the furthest one is saved, so a return visit offers "Jump back in". The bar sticks to the bottom: pips and step name, **Mark complete** (always available, then "Completed · Undo") and **Next lesson**. A lesson off the core path has an "Optional" chip in its header. Previous and next, by name, close the page; from a core lesson they follow the core path, and from an optional one they go through the module in order. Below them, a closed "5 optional lessons in U2" list links the module's other optional lessons. On the last core lesson it's open and says they can be skipped. From a module's last core lesson on, the quiz is linked as well. An unwritten lesson's page says so in one sentence and links on. Check card: fieldset, [A]–[D] radio labels, a Guess/Unsure/Sure segmented radio group, and feedback as icon plus word plus explanation |
 | `/review` | `07-review.js` | Source chip, question, Show answer (charge), then Again/Hard/Good/Easy each with its real next interval, then a queue-clear state |
-| `/glossary` (Codex), `/labs`, `/m/[module]/quiz`, `/settings` | Panels, lists and chips from §5.4 | Settings also hosts Sound, Motion and "I can't run labs". The quiz asks about the core lessons, and about deeper ones once they're finished |
+| `/glossary` (Codex), `/labs`, `/m/[module]/quiz`, `/settings` | Panels, lists and chips from §5.4 | Settings also hosts the role track, Sound, Motion and "I can't run labs". The quiz asks about the core lessons, and about deeper ones once they're finished |
 
-**The core path** (`lib/path.ts`, pure and unit-tested): every written lesson is on it unless module.yaml says `deeper: true`. It decides what comes next, what counts as done, and which quiz questions are asked. Someone who left a deeper lesson unfinished is offered that one first. Nothing is locked or hidden. The rest come last in their module, under an "Optional lessons" heading on the module page and Missions, and carry the word "Optional" (`DeeperTag`) everywhere else, never color alone. `lib/path.test.ts` checks the order.
+**The core path** (`lib/path.ts`, pure and unit-tested): every written lesson is on it unless module.yaml says `deeper: true` or it's in a role track the learner didn't choose. It decides what comes next, what counts as done, and which quiz questions are asked. Someone who left a deeper lesson unfinished is offered that one first. Nothing is locked or hidden. The rest come last in their module, under an "Optional lessons" heading on the module page and Missions, and carry the word "Optional" (`DeeperTag`) everywhere else, never color alone. `lib/path.test.ts` checks the order.
 
 Keep each screen's existing behaviour, keyboard shortcuts (with the SC 2.1.4 off switch) and test hooks while restyling.
 
