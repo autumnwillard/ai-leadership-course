@@ -70,6 +70,8 @@ export async function AgentLab({
   const settings = lab.folder && path.join(labsDir, lab.folder, ".claude/settings.json");
   const hidden = settings && existsSync(settings) ? hiddenFiles(readFileSync(settings, "utf8")) : [];
   const cmds = lab.folder ? labCommands(labsDir, lab.folder, lab.mode, hidden) : undefined;
+  // Without notes (E2.2, where the learner writes them) there's nothing to save as AGENTS.md.
+  const hasNotes = !!lab.folder && existsSync(path.join(labsDir, lab.folder, "CLAUDE.md"));
   const folderCmd = cmds?.start;
   const bars = EFFORT_BARS[lab.effort];
 
@@ -153,7 +155,8 @@ export async function AgentLab({
                     agent={lab.agent}
                     mode={lab.mode}
                     folder={cmds.folder}
-                    copy={lab.agent === "any" ? cmds.copyForOthers : cmds.copy}
+                    notes={hasNotes}
+                    copy={lab.agent === "any" && hasNotes ? cmds.copyForOthers : cmds.copy}
                     hidden={hidden}
                   />
                 )}
