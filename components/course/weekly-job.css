@@ -1,0 +1,61 @@
+/* The weekly job (DESIGN.md §5.2): its form, the lessons' "Your job" card and home's weekly question. HUD tokens only. */
+.myjob { min-width: 0; color: var(--ink); }
+.myjob p { margin: 0; text-wrap: pretty; }
+/* Empty alerts and statuses take no space, but stay in the page so screen readers hear them fill. */
+.myjob :is(.myjob-body, .myjob-form) > :not(:first-child, :empty), .myjob :is(.myjob-body, .myjob-form) > :is(input, textarea) { margin-top: 0.5rem; }
+/* About the height of the form, and of a saved job in a card. */
+.myjob-wait { min-height: 14rem; }
+.myjob-wait-line { min-height: 3.875rem; }
+
+.myjob-label { display: block; font-size: 0.9375rem; font-weight: 700; color: var(--fg); }
+.myjob :is(input, textarea) {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--edge);
+  background: var(--plate);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.myjob textarea { display: block; resize: vertical; }
+.myjob :is(input, textarea):focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-color: var(--cyan); }
+.myjob :is(input, textarea)[aria-invalid] { border-color: var(--red); }
+.myjob .myjob-note { font-size: 0.9375rem; line-height: 1.5; color: var(--dim); }
+.myjob .myjob-error { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.9375rem; line-height: 1.45; color: var(--red); }
+.myjob .myjob-error svg { flex: none; width: 1rem; height: 1rem; margin-top: 0.1875rem; }
+.myjob-examples { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.myjob-examples .chip { min-height: 2.25rem; padding-inline: 0.75rem; border-color: var(--edge); white-space: normal; text-align: left; color: var(--fg); background: none; cursor: pointer; }
+.myjob-examples .chip:hover { border-color: var(--cyan); background: var(--sel-fill); }
+.myjob-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem; }
+.myjob .myjob-form > .myjob-acts { margin-top: 0.875rem; }
+
+.myjob .myjob-job { outline: none; font-size: 1.25rem; font-weight: 600; line-height: 1.35; color: var(--fg); overflow-wrap: anywhere; }
+.myjob .myjob-saved { display: flex; gap: 0.5rem; }
+.myjob-saved b { color: var(--teal); }
+.myjob-saved svg { flex: none; width: 1.125rem; height: 1.125rem; margin-top: 0.125rem; color: var(--teal); }
+.myjob a { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
+
+/* In a lesson: the job, then what to do with it. */
+.myjob-card { position: relative; min-width: 0; margin: 2rem 0; padding: 1.125rem 1.25rem 1.25rem; border: 1px solid var(--edge); background: var(--hull); color: var(--ink); }
+.myjob-card .hud-title { margin: 0 0 0.5rem; }
+.myjob-do { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.myjob-do > :first-child { margin-top: 0; }
+.myjob-do > :last-child { margin-bottom: 0; }
+
+/* On home, between the intro and the stage. */
+.myjob-home { margin: 0 0 0.875rem; padding: 0.875rem 1.25rem; border: 1px solid var(--line); background: var(--hull); }
+.myjob-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; }
+.myjob-ask > p { flex: 1 1 24rem; }
+.myjob-ask .myjob-acts { margin: 0; }
+.myjob .myjob-q { font-weight: 600; line-height: 1.5; color: var(--fg); overflow-wrap: anywhere; }
+.myjob .myjob-said { max-width: 75ch; outline: none; line-height: 1.55; color: var(--ink); }
+.myjob-home .myjob-form { max-width: 44rem; }
+.myjob-home .myjob-said + .myjob-form { margin-top: 0.75rem; }
+
+@media (max-width: 560px) {
+  .myjob-wait { min-height: 21rem; }
+  .myjob-card, .myjob-home { padding: 0.875rem 0.875rem 1rem; }
+  .myjob-ask > p { flex-basis: 100%; }
+}
