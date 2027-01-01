@@ -123,8 +123,10 @@ lessons:
       id: u2-2
       title: "Find out what's behind a number"
       minutes: 15
-      where: terminal
-      whereWhy: "The agent works from a spreadsheet of 144 customers in the lab folder, and shows you how it got each number."
+      where: either
+      whereWhy: "In a terminal, the agent counts 144 customers in a spreadsheet. In a chatbot, you paste in the counts and check its sums yourself."
+      chat: true
+      agent: any
       folder: u2-2-data-analysis
   - slug: 04-mcp-in-practice
     title: "Connect an agent to your files, safely"
