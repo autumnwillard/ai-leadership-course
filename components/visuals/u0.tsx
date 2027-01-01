@@ -5,6 +5,35 @@ import { HoloGlyph, HoloIcon, type HoloIconName } from "./icons";
 import { HoloSteps } from "./steps";
 import "./u0.css";
 
+/* --- U0.1: four jobs and three questions. Only one job passes all three. */
+
+const WEEKLY: { job: string; yes: [boolean, boolean, boolean] }[] = [
+  { job: "The Friday update to your team", yes: [true, true, true] },
+  { job: "A speech for a friend's wedding", yes: [false, true, true] },
+  { job: "A summary of the legal news, if you don't know the law", yes: [true, false, true] },
+  { job: "Paying everybody's invoices", yes: [true, true, false] },
+];
+
+export function WeeklyPick() {
+  return (
+    <HoloFigure title="The Friday update gets three yeses, so start there">
+      <table className="hz-u0-week">
+        <thead>
+          <tr><th scope="col"><span className="sr-only">Job</span></th><th scope="col">Comes back?</th><th scope="col">Can you judge it?</th><th scope="col">Easy to fix?</th></tr>
+        </thead>
+        <tbody>
+          {WEEKLY.map((w) => (
+            <tr key={w.job} className={w.yes.every(Boolean) ? "is-best" : undefined}>
+              <th scope="row">{w.job}</th>
+              {w.yes.map((ok, i) => <td key={i} data-tone={ok ? "teal" : "amber"}><HoloIcon name={ok ? "check" : "cross"} />{ok ? "Yes" : "No"}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </HoloFigure>
+  );
+}
+
 /* --- U0.2: where the words fit together */
 
 const RINGS: { name: string; text: string; tone: Tone }[] = [

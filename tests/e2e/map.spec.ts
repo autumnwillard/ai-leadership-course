@@ -72,14 +72,14 @@ test("a new learner is told where to start", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1, name: "Missions" })).toBeVisible();
   await expect(page.locator(".m-count")).toHaveText(/^0 of \d+ core lessons done$/);
   const strip = page.getByRole("region", { name: "Start with this lesson" });
-  await expect(strip).toContainText(/U0\.1\s*What AI is/);
+  await expect(strip).toContainText(/U0\.1\s*Do one of your own jobs/);
   await expect(strip).toContainText(/\d+ min/);
   await expect(strip.getByRole("link")).toHaveCount(1);
   const current = page.getByRole("article").locator("[aria-current]");
   await expect(current).toHaveCount(1);
   await expect(current).toContainText("Up next");
-  await strip.getByRole("link", { name: "Start U0.2" }).click();
-  await expect(page).toHaveURL(/\/m\/u0-start-here\/00-/, NAV);
+  await strip.getByRole("link", { name: "Start U0.1" }).click();
+  await expect(page).toHaveURL(/\/m\/u0-start-here\/04-/, NAV);
 });
 
 test("a returning learner continues the lesson in progress", async ({ page }) => {

@@ -8,6 +8,7 @@ const PAGES = [
   "/map",
   "/labs",
   "/m/u0-start-here",
+  "/m/u0-start-here/04-do-one-of-your-own-jobs",
   "/m/u0-start-here/00-what-ai-is",
   "/m/u0-start-here/01-what-changed-in-the-last-6-months",
   "/m/u0-start-here/02-diagnostic",
