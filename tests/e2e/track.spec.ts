@@ -3,7 +3,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { CORE, coreFor, WRITTEN } from "./course";
 
-// Choosing a role track (lib/path.ts): the question in U0.1, on home and in Settings, what counts
+// Choosing a role track (lib/path.ts): the question in U0.2, on home and in Settings, what counts
 // before and after the choice, and where Next goes at the ends of the shared lessons and a track.
 
 const SHOTS = process.env.SHOT_DIR;
@@ -68,7 +68,7 @@ async function check(page: Page, name: string, show?: Locator) {
   await page.setViewportSize({ width: 1280, height: 900 });
 }
 
-test("U0.1 asks by keyboard, saves the answer, and Settings can change it", async ({ page }) => {
+test("U0.2 asks by keyboard, saves the answer, and Settings can change it", async ({ page }) => {
   await page.goto(U01);
   await expect(question(page)).toBeVisible(NAV);
   await expect(question(page).getByRole("radio", { checked: true })).toHaveCount(0);

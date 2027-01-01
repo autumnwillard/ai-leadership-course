@@ -16,7 +16,7 @@ export const PEOPLE = [
   { name: "Sam", role: "Support", job: "helps customers when something goes wrong.", ask: "Customers write to me about this bug. If something changes, tell me first, so I don't hear it from them." },
 ];
 
-/** U0.2: book an appointment in the made-up company's product and hit its bug. */
+/** U0.3: book an appointment in the made-up company's product and hit its bug. */
 export function LarkspurToy() {
   const [booked, setBooked] = useState<string[]>([]);
   const failed = booked.length >= RIGGED ? booked[RIGGED - 1] : null;
@@ -60,7 +60,7 @@ export function LarkspurToy() {
   );
 }
 
-/** U0.2: the six people who ask for things in later lessons, and what each needs because of the bug. */
+/** U0.3: the six people who ask for things in later lessons, and what each needs because of the bug. */
 export function LarkspurPeople() {
   const [met, setMet] = useState<string[]>([]);
   const [now, setNow] = useState<string | null>(null);

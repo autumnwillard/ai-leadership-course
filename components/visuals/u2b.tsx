@@ -5,9 +5,9 @@ import { HoloGlyph, HoloIcon, type HoloIconName } from "./icons";
 import { HoloSteps } from "./steps";
 import "./u2b.css";
 
-// Figures for U2.4, U2.6, U2.7, J3.2 and L1.2.
+// Figures for U2.7, U2.9, U2.1, J3.2 and L1.2.
 
-/* ---------- U2.4: the parts of a SKILL.md */
+/* ---------- U2.7: the parts of a SKILL.md */
 
 const PARTS: { code: string; tone: Tone; head: string; note: ReactNode }[] = [
   { code: "---\nname: feedback-digest", tone: "azure", head: "The name", note: "Use lowercase letters, numbers and hyphens, and give the folder the same name. You can type /feedback-digest to run the skill." },
@@ -40,7 +40,7 @@ export function SkillFile() {
   );
 }
 
-/* ---------- U2.4: fix the draft every week, or fix the skill once */
+/* ---------- U2.7: fix the draft every week, or fix the skill once */
 
 const FRI = [44, 128, 212, 296];
 
@@ -106,7 +106,7 @@ export function FixItOnce() {
   );
 }
 
-/* ---------- U2.6: what the agent holds, stage by stage */
+/* ---------- U2.9: what the agent holds, stage by stage */
 
 function Item({ y, h, tone, a, b, x, pages = 1 }: { y: number; h: number; tone: Tone; a: string; b?: string; x: number; pages?: number }) {
   return (
@@ -176,7 +176,7 @@ export function SkillLoads() {
   );
 }
 
-/* ---------- U2.6: open ground, a road, a rail */
+/* ---------- U2.9: open ground, a road, a rail */
 
 const PATHS: { job: string; how: string; eg: string; tone: Tone; art: ReactNode }[] = [
   {
@@ -239,7 +239,7 @@ export function PathWidths() {
   );
 }
 
-/* ---------- U2.6: test with and without */
+/* ---------- U2.9: test with and without */
 
 function Sheet({ x, y, w = 60, lines, tone }: { x: number; y: number; w?: number; lines: number[]; tone: Tone }) {
   return (
@@ -305,7 +305,7 @@ export function WithAndWithout() {
   );
 }
 
-/* ---------- U2.7: the log feeds the folder */
+/* ---------- U2.1: the log feeds the folder */
 
 function Node({ x, y, icon, tone, a, b }: { x: number; y: number; icon: HoloIconName; tone: Tone; a: string; b: string }) {
   return (

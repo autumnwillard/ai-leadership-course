@@ -20,10 +20,44 @@ objectives:
     text: "Tell whether a skill makes an agent's work better, and fix it if it doesn't."
   - id: u2.setup
     text: "Set up a folder that gives an agent what it needs for your own work, and score it on evidence."
-  - id: u2.claude-md
-    text: "Keep a CLAUDE.md short, share it with a team, and fix rules that contradict each other."
 
 lessons:
+  - slug: 07-your-agent-setup
+    title: "Set up a folder for your own work"
+    summary: "Give an agent your rules, the steps for one job and the documents it needs, so you don't have to explain them every time."
+    goals:
+      - text: "Set up a folder that gives an agent your rules, the steps for one job, and access to documents you choose."
+        practice: "Build your folder"
+      - text: "Score that folder, pointing to the evidence for each score."
+        practice: "Build your folder"
+      - text: "Look at what you've had to correct, and decide what to write down for next time and where."
+        practice: "Use the log to decide what to add"
+    sources:
+      - fact: claude-code-auto-memory
+        for: "The notes Claude Code saves for itself"
+      - fact: claude-md-under-200-lines
+        for: "Why a long CLAUDE.md is followed less well"
+      - fact: claude-md-is-context-not-enforcement
+        for: "Why a rule that must never be missed needs a hook"
+      - fact: claude-code-which-feature
+        for: "Adding a rule, skill or connection as you need it"
+    minutes: 20
+    objectives: [u2.setup]
+    lab:
+      id: u2-7
+      title: "Set up a folder for your own work"
+      minutes: 15
+      where: terminal
+      whereWhy: "You build a folder that Claude Code starts in, with files and a connection it loads by itself."
+      folder: u2-7-agent-setup
+  - slug: 10-meetings
+    title: "Use AI before and after a meeting"
+    summary: "Planned."
+    minutes: 15
+  - slug: 11-email-and-updates
+    title: "Get help with email and updates"
+    summary: "Planned."
+    minutes: 15
   - slug: 01-research-and-synthesis
     title: "Check an agent's summary of customer feedback"
     summary: "Have an agent summarize a pile of customer feedback and check its own quotes, then decide what counts as the same problem and who really asked for what."
@@ -192,106 +226,3 @@ lessons:
       where: terminal
       whereWhy: "You test a skill in fresh Claude Code sessions, rewrite its files, and run a script that checks the results."
       folder: u2-6-better-skills
-  - slug: 07-your-agent-setup
-    deeper: true
-    title: "Set up a folder for your own work"
-    summary: "Give an agent your rules, the steps for one job and the documents it needs, so you don't have to explain them every time."
-    goals:
-      - text: "Set up a folder that gives an agent your rules, the steps for one job, and access to documents you choose."
-        practice: "Build your folder"
-      - text: "Score that folder, pointing to the evidence for each score."
-        practice: "Build your folder"
-      - text: "Look at what you've had to correct, and decide what to write down for next time and where."
-        practice: "Use the log to decide what to add"
-    sources:
-      - fact: claude-code-auto-memory
-        for: "The notes Claude Code saves for itself"
-      - fact: claude-md-under-200-lines
-        for: "Why a long CLAUDE.md is followed less well"
-      - fact: claude-md-is-context-not-enforcement
-        for: "Why a rule that must never be missed needs a hook"
-      - fact: claude-code-which-feature
-        for: "Adding a rule, skill or connection as you need it"
-    minutes: 20
-    objectives: [u2.setup]
-    lab:
-      id: u2-7
-      title: "Set up a folder for your own work"
-      minutes: 15
-      where: terminal
-      whereWhy: "You build a folder that Claude Code starts in, with files and a connection it loads by itself."
-      folder: u2-7-agent-setup
-  - slug: 08-shorten-claude-md
-    deeper: true
-    title: "Keep your CLAUDE.md short"
-    summary: "Take a file that has grown for a year, cut what isn't helping, and see whether the agent's work gets better or worse."
-    goals:
-      - text: "Decide for each line of a CLAUDE.md whether to keep it, move it or delete it."
-        practice: "Clear out a crowded file"
-      - text: "Rewrite a vague rule so that you can check whether the agent followed it."
-        practice: "Clear out a crowded file"
-    sources:
-      - fact: claude-md-loads-every-session
-        for: "The agent reading the whole file every time"
-      - fact: claude-md-under-200-lines
-        for: "Keeping the file under 200 lines"
-      - fact: claude-md-what-belongs
-        for: "What's worth a line in the file"
-      - fact: claude-md-concrete-rules
-        for: "Writing rules you can check"
-      - fact: claude-md-imports-load-too
-        for: "Why splitting the file doesn't make it lighter"
-      - fact: claude-md-path-rules
-        for: "Rules that load only for some files"
-      - fact: claude-md-doctor-trims
-        for: "Having Claude Code suggest cuts"
-      - fact: claude-md-important-wont-help
-        for: "Why writing IMPORTANT doesn't help"
-    minutes: 28
-    objectives: [u2.claude-md]
-    lab:
-      id: u2-8
-      mode: manual
-      title: "Keep your CLAUDE.md short"
-      minutes: 15
-      where: terminal
-      whereWhy: "Claude Code loads the file by itself, and you can compare its work before and after your cuts."
-      folder: u2-8-shorten
-  - slug: 09-share-claude-md
-    deeper: true
-    title: "Share rules with your team, and fix the ones that clash"
-    summary: "Put each rule where the right people's agents will read it. Then find the rules that contradict each other, fix them, and agree on how your team changes them."
-    goals:
-      - text: "Put a rule in the file that reaches the right people: the whole team, only you, or everyone at the company."
-        practice: "Set up three people's agents"
-      - text: "Find two rules that an agent can't both follow, and choose the right fix for them."
-        practice: "Find the rules that clash"
-      - text: "Decide what to do when a teammate wants to change the rules that everyone shares."
-        practice: "Agree on how the rules change"
-    sources:
-      - fact: claude-md-loads-every-session
-        for: "The places Claude Code looks for the file"
-      - fact: claude-md-local
-        for: "The file for your own notes on a project"
-      - fact: claude-code-reads-agents-md
-        for: "Using AGENTS.md instead"
-      - fact: claude-md-check-loaded
-        for: "Seeing which files an agent has read"
-      - fact: claude-md-is-context-not-enforcement
-        for: "Rules that need more than a shared file"
-      - fact: claude-md-files-combine
-        for: "All of your files being read together"
-      - fact: claude-md-conflict-either
-        for: "The agent following either of two rules that disagree"
-      - fact: claude-md-prompt-audit
-        for: "Having Claude Code look for contradictions"
-    minutes: 40
-    objectives: [u2.claude-md]
-    lab:
-      id: u2-10
-      mode: manual
-      title: "Find rules that contradict each other"
-      minutes: 15
-      where: terminal
-      whereWhy: "Claude Code loads three files of rules at once, and you can list which ones it read."
-      folder: u2-10-conflicts/customer-emails

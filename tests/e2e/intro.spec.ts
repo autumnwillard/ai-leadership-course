@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-// U0.1, the first lesson: write a sentence like a language model, by keyboard and mouse, then the
+// U0.2, the first lesson: write a sentence like a language model, by keyboard and mouse, then the
 // figures, on a desktop and a phone, with axe.
 
 const SHOTS = process.env.SHOT_DIR;

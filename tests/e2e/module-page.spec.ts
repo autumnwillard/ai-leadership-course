@@ -69,11 +69,11 @@ test("module page: progress, current lesson, keyboard and axe", async ({ page })
   await expect(rows.nth(2)).not.toHaveAttribute("aria-current");
   // The optional lessons come after the four core ones, under their own heading.
   await expect(main.getByRole("heading", { name: "Optional lessons" })).toBeVisible();
-  await expect(rows.nth(3)).toContainText("U2.4");
-  await expect(main.locator(".mod-opt ~ .mod-rows .mod-row-code").first()).toHaveText("U2.5");
+  await expect(rows.nth(3)).toContainText("U2.7");
+  await expect(main.locator(".mod-opt ~ .mod-rows .mod-row-code").first()).toHaveText("U2.8");
 
   // Keyboard: the primary action, then each lesson in order.
-  const go = main.getByRole("link", { name: "Continue U2.2" });
+  const go = main.getByRole("link", { name: "Continue U2.5" });
   await go.focus();
   await expect(go).toBeFocused();
   const n = await rows.count();

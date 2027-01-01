@@ -12,7 +12,7 @@ function Scene({ h, label, children }: { h: number; label: string; children: Rea
   );
 }
 
-/* --- U2.1 */
+/* --- U2.4 */
 
 function QuoteBox({ y, tone, children }: { y: number; tone: Tone; children: string }) {
   return (
@@ -114,7 +114,7 @@ export function MentionsToAccounts() {
   );
 }
 
-/* --- U2.2 */
+/* --- U2.5 */
 
 /** The plausible range behind the lab's +3 points. One unit is one percentage point. */
 export function PlausibleRange() {
@@ -139,7 +139,7 @@ export function PlausibleRange() {
   );
 }
 
-/* --- U2.5 */
+/* --- U2.8 */
 
 const FILES = [54, 106, 158];
 
@@ -229,7 +229,7 @@ export function PushbackLines() {
   );
 }
 
-/* --- U2.3 */
+/* --- U2.6 */
 
 function Gate({ tone, title, art, children }: { tone: Tone; title: string; art: ReactNode; children: ReactNode }) {
   return (

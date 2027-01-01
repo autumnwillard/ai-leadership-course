@@ -1,4 +1,4 @@
-/** "Check five quotes" (U2.1). Three short interviews you can only read by searching, and a summary with five quotes in it. */
+/** "Check five quotes" (U2.4). Three short interviews you can only read by searching, and a summary with five quotes in it. */
 export type Mark = "exact" | "changed" | "missing";
 export type Pair = { q: string; a: string };
 export type Interview = { who: string; pairs: Pair[] };

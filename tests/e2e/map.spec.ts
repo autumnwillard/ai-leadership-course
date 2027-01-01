@@ -78,7 +78,7 @@ test("a new learner is told where to start", async ({ page }) => {
   const current = page.getByRole("article").locator("[aria-current]");
   await expect(current).toHaveCount(1);
   await expect(current).toContainText("Up next");
-  await strip.getByRole("link", { name: "Start U0.1" }).click();
+  await strip.getByRole("link", { name: "Start U0.2" }).click();
   await expect(page).toHaveURL(/\/m\/u0-start-here\/00-/, NAV);
 });
 

@@ -1,4 +1,4 @@
-/** The three things that let private data get out (U2.3), on Priya's brief for Brightline. */
+/** The three things that let private data get out (U2.6), on Priya's brief for Brightline. */
 export type Switches = { reads: boolean; outsider: boolean; sends: boolean };
 
 export const ALL_ON: Switches = { reads: true, outsider: true, sends: true };

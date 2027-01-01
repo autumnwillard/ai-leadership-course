@@ -1,6 +1,6 @@
 # U2 module quiz. Format: see lib/content.ts (QuizMeta) and the notes in U1's quiz.yaml.
 title: "Your work with agents quiz"
-intro: "Twelve situations about using an agent for everyday work, from customer feedback to a shared CLAUDE.md. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
+intro: "Nine situations about using an agent for everyday work, from customer feedback to a folder for your own job. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
 pass: 0.8
 questions:
   - id: u2.q.residents-survey
@@ -161,60 +161,3 @@ questions:
       - text: "Nothing until the same fix has come up in a few more jobs"
         why: "You've already made the correction twice. If you wait, you'll be making it again, or a family will go to the wrong field."
     explain: "Ask two things about each fix in your log: has it happened twice, and does it matter for one kind of job or for all of them? The rain is worth keeping in the log, but it isn't a rule. If practice moves for good, that's when you'd write it down."
-
-  - id: u2.q.steps-crowd-file
-    objective: u2.claude-md
-    lesson: 08-shorten-claude-md
-    type: single
-    scenario: "You own a bike repair shop, and an agent helps you answer customers. It reads the shop's CLAUDE.md at the start of every session. Half of that file is the 24 steps for counting your stock, which you do twice a year. Lately the agent has missed a rule that matters: don't give a price until we've looked at the bike. You want the file to be shorter, and you want the agent to find the stock steps by itself when you need them."
-    prompt: "What do you do with the 24 steps?"
-    options:
-      - text: "Put them in stock-count.md, and add the line @stock-count.md to CLAUDE.md"
-        why: "The file looks shorter to you. But the agent reads a file linked with @ at the start too, so it has just as much to read."
-      - text: "Leave them in, but move them below the rules about customers"
-        why: "The agent still reads all 24 steps each time it answers a customer. The file is as long as before."
-      - text: "Delete them, and explain the count to the agent again when it's time"
-        why: "That makes the file shorter, but you'd have to remember 24 steps that are already written down and still right."
-      - text: "Make them a skill, with a description that says it's for the stock count"
-        correct: true
-        why: "The agent opens a skill only for that kind of job. The rest of the year, it doesn't have to read the steps."
-    explain: "The steps are worth keeping, but most jobs don't need them. When you move something out of CLAUDE.md, ask when the agent will read it in its new place. Then test both jobs in new sessions: answer a customer, and start a stock count."
-
-  - id: u2.q.shared-file-lines
-    objective: u2.claude-md
-    lesson: 09-share-claude-md
-    type: multi
-    scenario: "You coordinate a food bank. You and six volunteers each use an agent to write messages to the families you deliver to, and you all work in one shared folder. You're writing its CLAUDE.md, the file of instructions that everyone's agent will read. Anyone who can open the folder can read the file, and new volunteers join every month."
-    prompt: "Which of these lines belong in the shared file? Select all that apply."
-    options:
-      - text: "Never promise an exact delivery time, because traffic changes the route."
-        correct: true
-        why: "You'd ask any new volunteer to do this. If one agent promises 3:00, a family may stay home from work for it."
-      - text: "Explain spreadsheets to me one step at a time."
-        why: "That's how you like to work. In a shared file, \"me\" is whoever is using the agent, so six other people would get it too."
-      - text: "The storeroom door code is 4471, in case a driver asks for it."
-        why: "Everyone who can open the folder could read the code. Write down who to ask for it."
-      - text: "Write every message in both English and Spanish."
-        correct: true
-        why: "Families need this whoever is writing, so every volunteer's agent should have the rule."
-      - text: "Check anything Lee sends you, because Lee is careless with addresses."
-        why: "Lee can read this, and so can each new volunteer. If addresses need checking, make it a rule for everyone's."
-    explain: "For each line, ask whether you'd want a new volunteer to do it, and whether you'd be happy for everyone in the folder to read it. The line about spreadsheets can go in the file on your own computer, where only your agent will see it."
-
-  - id: u2.q.old-rule-clash
-    objective: u2.claude-md
-    lesson: 09-share-claude-md
-    type: single
-    scenario: "You run a landscaping company, and an agent writes your price quotes. Some of them say the price is good for 30 days, and others say 14. You find the reason in your instruction files. The company's CLAUDE.md says \"Quotes are good for 30 days\", and the one in the quotes folder says \"Quotes are good for 14 days\". You changed it to 14 last spring, when plant prices started moving faster, and nobody updated the company's file. You look after both files."
-    prompt: "What's the best fix?"
-    options:
-      - text: "Add a line to the quotes folder's file saying that its rules come first"
-        why: "This may help, but the agent would still read the 30-day rule, so you couldn't count on getting 14."
-      - text: "Delete the 30-day line from the company's CLAUDE.md, so that only 14 is left"
-        correct: true
-        why: "That rule is out of date. Without it, the agent has only one number to use."
-      - text: "Put the 14-day rule in capitals, so that the agent knows it matters more"
-        why: "The agent would still have two rules that disagree, and it could follow either one."
-      - text: "Leave both files alone, since the more specific one wins"
-        why: "Neither file wins. The agent reads both together, which is why you've been getting both numbers."
-    explain: "The files can show you that two rules disagree, but they can't tell you which is right. You knew because you made the change. After you delete the line, ask for the same quote a few times in new sessions, because you sometimes got 14 before the fix too."

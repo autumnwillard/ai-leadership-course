@@ -8,4 +8,4 @@ A folder you start Claude Code in for your own day-to-day work. It holds:
 - `ai-log.md`: what AI did, and what you fixed.
 - `rubric.md`: how to tell whether it's ready.
 
-Copy this folder somewhere outside the course, for example `~/agent-setup`, then follow lesson U2.7. Keep real customer data, secrets and tokens out of it.
+Copy this folder somewhere outside the course, for example `~/agent-setup`, then follow lesson U2.1. Keep real customer data, secrets and tokens out of it.

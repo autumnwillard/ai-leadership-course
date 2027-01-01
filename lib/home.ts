@@ -47,7 +47,7 @@ import { sumTime, type Time } from "./time";
 export type HomeLesson = {
   key: string;
   href: string;
-  /** "U2.5" */
+  /** "U2.8" */
   code: string;
   title: string;
   summary: string;

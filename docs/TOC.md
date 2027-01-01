@@ -20,7 +20,9 @@
 >
 > Also on 2026-12-31, at the owner's request: a new module, U4, on building with AI. The labs that waited for an agent to make a mistake were changed after we ran them on current agents and the mistakes mostly didn't happen. What's left to teach is giving an agent what only you know, handing over whole jobs, and having it prove the result.
 >
-> **Order:** Use → Judge → Lead, then a role track (Engineering, Product or both, which the learner chooses in U0.1), then capstones. Nothing is locked.
+> And again on 2026-12-31, at the owner's request, because three reviewers said the course wasn't the way to get somebody started: a new U0.1 on one of the learner's own jobs, one weekly job carried through the lessons and asked about on home, chat versions of three early labs, two everyday lessons in U2 (meetings; email and updates), and the folder lesson made core and moved to the front of U2. The two lessons on `CLAUDE.md` moved to the end of U3. Notes above use the older numbers.
+>
+> **Order:** Use → Judge → Lead, then a role track (Engineering, Product or both, which the learner chooses in U0.2), then capstones. Nothing is locked.
 >
 > **Lessons:** 10–15 min each, 20–35 with a lab, situation first. Each has one to three goals, shown at the top and again at the end. In the Use block, the hands-on mechanics *are* the skill. Each module ends with a short scenario quiz (mastery at 80%). Where there's an artifact, it is something you keep and use (a setup folder, a skill, a repo diff, an eval set, or a policy), not a memo written for the course.
 >
@@ -37,10 +39,11 @@
 # Shared: Use (14.1 h)
 
 ### U0. Start here (0.6 h)
-1. ⭐ **What AI is, and what this course is for.** The basics with no background assumed: how today's AI works, chat vs. agent, what it's good and bad at, and where the course takes you.
-2. ⭐ **Meet Larkspur, the company in the examples.** Try the made-up company's product, hit its bug and meet the people. Five minutes.
-3. **Does your AI plan still hold?** What changed in the last six months, line by line in a real plan, then a timeline of models, agents, adoption and regulation.
-4. **Find out where to start.** The diagnostic: 12 "what would you do?" scenarios. It recommends up to three modules to start with.
+1. ⭐ [C] **Do one of your own jobs.** Fifteen minutes in any chatbot, on a real job: pick one, ask for it, fix what's wrong, and time it. Then choose the weekly job to carry through the course.
+2. ⭐ **What AI is, and what this course is for.** The basics with no background assumed: how today's AI works, chat vs. agent, what it's good and bad at, and where the course takes you.
+3. ⭐ **Meet Larkspur, the company in the examples.** Try the made-up company's product, hit its bug and meet the people. Five minutes.
+4. **Does your AI plan still hold?** What changed in the last six months, line by line in a real plan, then a timeline of models, agents, adoption and regulation.
+5. **Find out where to start.** The diagnostic: 12 "what would you do?" scenarios. It recommends up to three modules to start with.
 
 ### U1. Agent craft (2.25 h)
 1. ⭐ 🧪 [T] **Watch an agent work.** A first real run, twice, then something only you know that changes the list. Then the picture of what happened (context window, tools, non-determinism), drawn on your own session.
@@ -51,15 +54,15 @@
 6. 🧪 [T] **Check the plan before the work starts.** Answer the plan's questions with what only you know, choose where the agent stops, and undo a step.
 
 ### U2. Your work with agents (4.25 h)
-1. ⭐ 🧪 [T] **Check an agent's summary of customer feedback.** Tickets, NPS comments and transcripts → a summary in minutes, a script that matches the quotes, and the judgment that's left for you.
-2. ⭐ 🧪 [T] **Find out what's behind a number.** A usage export → the same question with and without a rule that only you know.
-3. ⭐ 🧪 [T] **Connect an agent to your files, safely.** Connect a read-only server, then a write tool, and see exactly what you granted.
-4. ⭐ 🧪 [T] **Turn a job you repeat into a skill.** Take the corrections you keep making, write them up, and test the result in a new session.
-5. 🧪 [T/C] **Get honest criticism of your writing.** The agent as drafter, critic and editor, and how to beat sycophancy.
-6. 🧪 [T] **Find out if a skill is helping, and fix it.** Descriptions that trigger, what to leave out, testing against no skill, and vetting other people's.
-7. 🧪 [T] **Set up a folder for your own work.** Your rules, a skill and a connection in one folder, scored on evidence, and a log that shows what to add next.
-8. 🧪 [T] **Keep your CLAUDE.md short.** One question for every line, what to delete, reword or move to a skill, and the same job run before and after.
-9. 🧪 [T] **Share rules with your team, and fix the ones that clash.** Which file reaches whom, what to do when two rules disagree and neither wins, and how a team agrees on changes.
+1. ⭐ 🧪 [T/C] **Set up a folder for your own work.** One weekly job of the learner's own, its rules and steps in one place, and a log that shows what to add next.
+2. ⭐ **Use AI before and after a meeting.** Get ready for a real meeting, then turn the notes into decisions and actions, and check what nobody actually agreed to.
+3. ⭐ **Get help with email and updates.** Answer a long thread, write a hard message and turn rough notes into an update, in the learner's own voice.
+4. ⭐ 🧪 [T] **Check an agent's summary of customer feedback.** Tickets, NPS comments and transcripts → a summary in minutes, a script that matches the quotes, and the judgment that's left for you.
+5. ⭐ 🧪 [T] **Find out what's behind a number.** A usage export → the same question with and without a rule that only you know.
+6. ⭐ 🧪 [T] **Connect an agent to your files, safely.** Connect a read-only server, then a write tool, and see exactly what you granted.
+7. ⭐ 🧪 [T] **Turn a job you repeat into a skill.** Take the corrections you keep making, write them up, and test the result in a new session.
+8. 🧪 [T/C] **Get honest criticism of your writing.** The agent as drafter, critic and editor, and how to beat sycophancy.
+9. 🧪 [T] **Find out if a skill is helping, and fix it.** Descriptions that trigger, what to leave out, testing against no skill, and vetting other people's.
 
 *Artifact: your personal agent setup: a folder with a `CLAUDE.md`, one skill, one MCP connection, and a started "what AI did / what I fixed" log.*
 
@@ -75,6 +78,8 @@
 9. **Decide what to connect an agent to.** Connect or paste, and four things to find out before you sign in: who made it, whose account, what it can change, how to take it away.
 10. 🧪 [T] **Let an agent change things in a shared tool.** Turn off the tools it doesn't need, approve a list, try two, then do the rest. Your name is on every change.
 11. 🧪 [T] **Check what an agent did in another system.** Compare its report with the tool's own record, and find out whether it saw everything or only the first page.
+12. 🧪 [T] **Keep your CLAUDE.md short.** One question for every line, what to delete, reword or move to a skill, and the same job run before and after.
+13. 🧪 [T] **Share rules with your team, and fix the ones that clash.** Which file reaches whom, what to do when two rules disagree and neither wins, and how a team agrees on changes.
 
 ### U4. Build with AI (2.6 h)
 1. ⭐ 🧪 [T] **Make something you'll use.** Turn a job you do by hand into a small working tool: tell the agent what only you know, let it build the whole thing, try it, and change it until it fits.

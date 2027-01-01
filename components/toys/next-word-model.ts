@@ -1,4 +1,4 @@
-/** "What comes next?" (U0.1). A tiny hand-made stand-in for a language model: at each point, a few pieces it might write next and how likely each is. */
+/** "What comes next?" (U0.2). A tiny hand-made stand-in for a language model: at each point, a few pieces it might write next and how likely each is. */
 export const PROMPT = "The capital of Australia is";
 
 export type Verdict = "true" | "false" | "opinion";

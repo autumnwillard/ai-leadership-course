@@ -1,4 +1,4 @@
-/* Figure for U2.8 (docs/VISUALS.md): places down the side, jobs across, lit where the agent reads. */
+/* Figure for U3.12 (docs/VISUALS.md): places down the side, jobs across, lit where the agent reads. */
 .hz-prune { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0.25rem 0.5rem; }
 .hz-prune thead th { font-size: 0.875rem; font-weight: 400; color: var(--dim); text-align: center; }
 .hz-prune th:first-child { width: 40%; text-align: left; }

@@ -1,4 +1,4 @@
-# Lab U2.7: Set up a folder for your own work
+# Lab U2.1: Set up a folder for your own work
 
 This folder holds a template from the AI Leadership Course. The learner copies `my-agent-setup/` out of here and fills it in for their own work.
 

@@ -11,8 +11,6 @@ const LESSONS = [
   "05-package-it",
   "06-make-a-skill-good",
   "07-your-agent-setup",
-  "08-shorten-claude-md",
-  "09-share-claude-md",
 ];
 
 const SHOTS = process.env.SHOT_DIR;

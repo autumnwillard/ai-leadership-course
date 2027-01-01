@@ -1,4 +1,4 @@
-/* "Put each rule where the right agents read it" (U2.9): rules on shelves. HUD tokens only. */
+/* "Put each rule where the right agents read it" (U3.13): rules on shelves. HUD tokens only. */
 .shelf-how { margin: 0 0 0.625rem; }
 .shelf-case { display: grid; gap: 0.625rem; }
 .shelf-case > li { --t: var(--azure); --tg: rgb(90 162 255 / 0.35); display: grid; min-width: 0; border: 1px solid var(--line); border-bottom: 3px solid var(--t); background: var(--void); box-shadow: 0 8px 16px -12px var(--t); }

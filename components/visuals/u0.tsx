@@ -5,7 +5,7 @@ import { HoloGlyph, HoloIcon, type HoloIconName } from "./icons";
 import { HoloSteps } from "./steps";
 import "./u0.css";
 
-/* --- U0.1: where the words fit together */
+/* --- U0.2: where the words fit together */
 
 const RINGS: { name: string; text: string; tone: Tone }[] = [
   { name: "Artificial intelligence", text: "The widest name. It covers any software that does something we'd normally need to think about, even playing chess.", tone: "azure" },
@@ -44,7 +44,7 @@ export function WordsNest() {
   );
 }
 
-/* --- U0.1: chatbot and agent */
+/* --- U0.2: chatbot and agent */
 
 const C = { x: 206, y: 122, r: 88 };
 const at = (deg: number, r = C.r) => [C.x + r * Math.cos((deg * Math.PI) / 180), C.y + r * Math.sin((deg * Math.PI) / 180)].map((n) => n.toFixed(1));
@@ -112,7 +112,7 @@ export function ChatOrAgent() {
   );
 }
 
-/* --- U0.1: four requests about one contract. They all read well; only two had what the AI needed. */
+/* --- U0.2: four requests about one contract. They all read well; only two had what the AI needed. */
 
 const ASKS: { ask: string; ok: boolean; why: string }[] = [
   { ask: "“Explain section 3 in plain words.”", ok: true, why: "Section 3 is in the pages you gave it." },
@@ -140,7 +140,7 @@ export function SameContract() {
   );
 }
 
-/* --- U0.1: the route through the course. Counts come from the content folder, so they stay true as lessons are added. */
+/* --- U0.2: the route through the course. Counts come from the content folder, so they stay true as lessons are added. */
 
 const STOPS: { id: string; name: string; icon: HoloIconName; x: number; y: number; end?: boolean; text: string }[] = [
   { id: "use", name: "Use", icon: "tools", x: 62, y: 50, text: "Give an agent real work from your job, and check what it gives you back." },
@@ -210,7 +210,7 @@ export async function CourseRoute() {
   );
 }
 
-/* --- U0.2: one booking in 50 goes missing */
+/* --- U0.3: one booking in 50 goes missing */
 
 const LOST = 33;
 const cell = (i: number) => ({ x: (i % 5) * 22, y: Math.floor(i / 5) * 16 });

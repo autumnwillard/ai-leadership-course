@@ -6,6 +6,7 @@ import { Callout } from "@/components/lesson/callout";
 import { AgentLab, Prompt, LookFor, Trap } from "@/components/lesson/agent-lab";
 import { Compare, Side } from "@/components/lesson/compare";
 import { Scenario } from "@/components/lesson/scenario";
+import { WeeklyJob, YourJob } from "@/components/course/weekly-job";
 import { Term } from "@/components/glossary/term";
 import { Timeline } from "@/components/lesson/timeline";
 import { WriteThenCompare } from "@/components/lesson/write-then-compare";
@@ -33,6 +34,8 @@ const components: MDXComponents = {
   Term,
   Timeline,
   Diagnostic,
+  WeeklyJob,
+  YourJob,
   LarkspurToy,
   NotesToy,
   QueueToy,

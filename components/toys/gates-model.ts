@@ -1,4 +1,4 @@
-/** "Let an agent book the museum" (U2.3). Set what an agent may reach and do, run one job, and read the message before it goes. */
+/** "Let an agent book the museum" (U2.6). Set what an agent may reach and do, run one job, and read the message before it goes. */
 export type FolderId = "plan" | "form" | "contacts";
 export type Send = "off" | "ask" | "auto";
 export type Settings = { folders: readonly FolderId[]; write: boolean; everyone: boolean; send: Send };

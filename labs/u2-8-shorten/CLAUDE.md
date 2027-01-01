@@ -1,4 +1,4 @@
-# Lab U2.8: Keep your CLAUDE.md short
+# Lab U3.12: Keep your CLAUDE.md short
 
 This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional. Only read and write files inside this folder. (Leave these lines in. The exercise starts below them.)
 

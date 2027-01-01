@@ -1,4 +1,4 @@
-/** "Clear out the theater's file" (U2.8). Decide what happens to each line of a crowded CLAUDE.md, then see three jobs done from it. */
+/** "Clear out the theater's file" (U3.12). Decide what happens to each line of a crowded CLAUDE.md, then see three jobs done from it. */
 export type LineId = "folders" | "good" | "nora" | "price" | "short" | "lights" | "seats" | "steps";
 /** Any other value is the index of a rewording. */
 export type Fate = "keep" | "delete" | "skill" | number;

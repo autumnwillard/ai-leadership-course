@@ -27,7 +27,7 @@ export function DisplayPrefs() {
   return <SwitchList rows={rows} />;
 }
 
-/** "I can't run labs", on /settings and in U0.1. */
+/** "I can't run labs", on /settings and in U0.2. */
 export function LabsPref() {
   const p = useHudPrefs();
   return (

@@ -1,4 +1,4 @@
-/* "What do you save for next week?" (U2.4): a stack of notes, and the page the agent writes from them. HUD tokens only. */
+/* "What do you save for next week?" (U2.7): a stack of notes, and the page the agent writes from them. HUD tokens only. */
 .keepers { display: grid; gap: 1.25rem; }
 .keepers > * { min-width: 0; }
 .keepers-cards { display: grid; gap: 0.75rem; align-content: start; }

@@ -10,6 +10,10 @@ objectives:
   - id: u0.sowhat
     text: "Turn a new launch or rule into a planning decision: test it on your own work, budget for it, or put its date in the plan."
 lessons:
+  - slug: 04-do-one-of-your-own-jobs
+    title: "Do one of your own jobs"
+    summary: "Planned."
+    minutes: 15
   - slug: 00-what-ai-is
     title: "What AI is, and what this course is for"
     summary: "The big picture in ten minutes: how today's AI works, what makes something an agent, and what you'll be able to do by the end."

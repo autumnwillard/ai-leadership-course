@@ -1,4 +1,4 @@
-/** "Put each rule where the right agents read it" (U2.9): put five rules in the files where the right people's agents read them. */
+/** "Put each rule where the right agents read it" (U3.13): put five rules in the files where the right people's agents read them. */
 export type RuleId = "greeting" | "amounts" | "names" | "spanish" | "notes";
 export type PlaceId = "company" | "team" | "mine" | "here";
 export type JobId = "youMail" | "youBudget" | "noor" | "ines";

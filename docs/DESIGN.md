@@ -159,7 +159,7 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
 |---|---|---|---|
 | Menu, HUD, headings | **Jura** (300–700) | `--font-display`, `font-display` | Menu items 24–31px uppercase at 0.06em (0.09em and 600 when selected). Panel titles 13px uppercase at 0.14em. h1–h3 at 600 |
 | Wide display | **Saira** with the `wdth` axis | `--font-wide`, `font-wide` | Brand at `font-stretch: 125%`, 300, tracking 0.32em. Screen titles at 118%, 300, 26–34px. Big readouts (`readout`) at 112% |
-| Data | **Kode Mono** (400–600) | `--font-mono`, `font-mono`, `num` | Codes (U2.5), counts (9/84), minutes, intervals. Always tabular. Never sentences |
+| Data | **Kode Mono** (400–600) | `--font-mono`, `font-mono`, `num` | Codes (U2.8), counts (9/84), minutes, intervals. Always tabular. Never sentences |
 | Reading and UI copy | **Atkinson Hyperlegible Next** (+ italic) | `--font-sans` | Lesson prose 18px/1.65 (17px under 560px), measure ≤68ch. UI copy 14–16px |
 | Code and prompts | **JetBrains Mono** | `--font-code` | `code`, `pre`, `samp`. Prompts are long text and need a code face, not Kode Mono |
 
@@ -197,7 +197,7 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
 - **One row from 760px up.** The crumbs give way first: the current page ellipsizes, and under 1088px its ancestors too (full text in `title`). Under 1088px the toggles also drop their switch glyph and show "on" as a solid cyan fill, and under 1024px the rail hides.
 - **Small screens:** under 760px the crumbs and Back take a second row (hidden on home) and the Esc hint hides. Under 560px the toggles are icon-only (the word stays as the accessible name) and the due chip shows its icon and count ("Review: 3 due" stays the name).
 - **Settings** (`/settings`) hosts the same Sound and Motion as labelled `role="switch"` rows; both share `useHudPrefs()` in `hud-toggles.tsx`, so they stay in sync.
-- **"I can't run labs"** (`LabsPref`, in Settings and in U0.1's "What you'll need") is stored in `localStorage["sb-labs"]` and applied as `html[data-labs="off"]` by the same script. The server can't know it, so both versions are in the markup, and `.labs-only` / `.nolabs-only` show one. Use those classes for anything that mentions lab time. `LabGate` replaces each lab with a one-line note and a "Show the lab" button.
+- **"I can't run labs"** (`LabsPref`, in Settings and in U0.2's "What you'll need") is stored in `localStorage["sb-labs"]` and applied as `html[data-labs="off"]` by the same script. The server can't know it, so both versions are in the markup, and `.labs-only` / `.nolabs-only` show one. Use those classes for anything that mentions lab time. `LabGate` replaces each lab with a one-line note and a "Show the lab" button.
 - **Skip link** to `#main` is kept, and so is the Settings link.
 
 ### 5.2 Home (`/`)
@@ -211,7 +211,7 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
 **Game menu** (`GameMenu`, a client island):
 
 - Real links, in this order: **Continue** (or **Start** for a new learner) to the next lesson, **Missions** `/map`, **Labs** `/labs`, **Review** `/review`, **Your answers** `/answers`, **Codex** `/glossary`, **Progress** `#deck` (it scrolls to and focuses the deck until `/progress` exists).
-- Each item has a label (Jura, `text-menu`, uppercase) and one status line of real data ("U2.2 Find out what's behind a number · step 2 of 6", "9/34 core lessons · 2 deeper", "3 due" chip). Missions is the only place on home that gives the lesson count.
+- Each item has a label (Jura, `text-menu`, uppercase) and one status line of real data ("U2.5 Find out what's behind a number · step 2 of 6", "9/34 core lessons · 2 deeper", "3 due" chip). Missions is the only place on home that gives the lesson count.
 - **Selection:** hover and focus both select. The bracket (`.gm-sel`) is measured from the item's box and slides with `transform` over 340ms `--ease-hud`. It doesn't animate its first placement. The selected label turns cyan, 600 weight, 0.09em, with `glow-text`.
 - **Keys:** ArrowUp and ArrowDown move focus and wrap; Home and End jump. Enter and click **charge** the item, then navigate. Modified clicks (new tab) are left to the browser.
 - **Focus indicator:** the standard 2px cyan ring, inset (`outline-offset: -2px`, because the item clips its charge layer), plus an underlined label. Hover can move the bracket elsewhere, so the ring is what marks keyboard focus.
@@ -224,9 +224,9 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
 
 **States** (what comes next is decided in `lib/path.ts`, see §5.6):
 
-- **New learner** (nothing opened): "Start", "First mission" U0.1 with Begin, a link to take the diagnostic, empty rings, and "No sessions yet this week".
+- **New learner** (nothing opened): "Start", "First mission" U0.2 with Begin, a link to take the diagnostic, empty rings, and "No sessions yet this week".
 - **Away** (nothing opened, finished or reviewed for a week or more): "Welcome back", the step they were on by name, or the lesson they finished and the next one, then up to three due cards and a link to Review.
-- **Module complete** (the last lesson opened finished the core lessons of its module): "U1 complete · quiz next" (or "next U2.1"), with the quiz or next lesson as the primary action.
+- **Module complete** (the last lesson opened finished the core lessons of its module): "U1 complete · quiz next" (or "next U2.4"), with the quiz or next lesson as the primary action.
 - **Choose your track** (the shared lessons are done and no track is chosen): the main action goes to the question in the intro.
 - **Course complete** (every core lesson is done): Continue goes to review.
 - When the last module opened has unfinished optional lessons, the readout links to them in one line, below the main button.

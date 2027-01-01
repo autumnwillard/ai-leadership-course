@@ -62,7 +62,7 @@ async function expectNoAxeViolations(page: Page) {
 
 test("a brand-new learner gets a Start command, the first lesson and empty instruments", async ({ page }) => {
   await open(page);
-  await expect(item(page, "Start")).toContainText("U0.1");
+  await expect(item(page, "Start")).toContainText("U0.2");
   await expect(readout(page).getByRole("heading", { name: "First mission" })).toBeVisible();
   await expect(readout(page).getByRole("link", { name: /Begin/ })).toHaveAttribute("href", `/m/${U0[0]}`);
   await expect(readout(page).getByRole("link", { name: "Take the diagnostic" })).toBeVisible();

@@ -225,7 +225,7 @@ export async function getAllLessons() {
 export type OutlineLesson = {
   /** "<module>/<slug>" */
   key: string;
-  /** "U2.5" */
+  /** "U2.8" */
   code: string;
   href: string;
   module: ModuleMeta;

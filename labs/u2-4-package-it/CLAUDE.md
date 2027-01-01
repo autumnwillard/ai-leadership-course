@@ -1,4 +1,4 @@
-# Lab U2.4: Turn a job you repeat into a skill
+# Lab U2.7: Turn a job you repeat into a skill
 
 This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
 

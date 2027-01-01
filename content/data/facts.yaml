@@ -9,7 +9,7 @@
 # Background and corrections: docs/research/fact-check.md
 
 # ---------------------------------------------------------------------------
-# U0.3 timeline: models, agents, adoption and regulation (May–Nov 2026)
+# U0.4 timeline: models, agents, adoption and regulation (May–Nov 2026)
 # ---------------------------------------------------------------------------
 
 - id: anthropic-merge-volume-may-sep
@@ -2485,7 +2485,7 @@
   tags: [e3]
 
 # ---------------------------------------------------------------------------
-# What AI companies do with what you paste (U2.1)
+# What AI companies do with what you paste (U2.4)
 # ---------------------------------------------------------------------------
 
 - id: openai-personal-and-business-training
