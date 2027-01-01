@@ -3,43 +3,41 @@ import { WhoChecks } from "@/components/visuals/u1";
 
 <Step>
 
-## How many customers have this problem?
+## Who would the fix help?
 
-In this lesson you'll ask an agent the same question twice. The first time you'll use one sentence, and the second time you'll give it proper instructions. Then you'll compare both answers with the right one, so you can see what the instructions changed.
+In this lesson you'll ask an agent the same question twice. The first time you'll use one sentence. The second time you'll add something that only you know, and a check the agent can run on its own work. Then you'll compare the two answers.
 
 Here's the question. You work at Larkspur, a made-up company that sells a scheduling app to clinics and other small businesses. Many of them also use Outlook, and appointments booked in Larkspur are supposed to show up in their Outlook calendars. For some customers they don't. One dental office has double-booked patients twice because of it.
 
-The team has to choose what to do first, and it's meeting on Thursday to decide. It can fix the Outlook problem now, which means the new calendar setup screens come out about three weeks late. Or it can release the new screens first and fix Outlook afterward. If only one or two small customers are affected, the fix can probably wait. If it's a lot of customers, or big ones whose contracts are about to end, waiting could mean losing them.
+The team has to choose what to do first, and it's meeting tomorrow to decide. It can fix the Outlook problem now, which means the new calendar setup screens come out about three weeks late. Or it can release the new screens first and fix Outlook afterward. So Priya, the product manager, asks you how many customers have the Outlook problem and how much they pay. If it's a lot of them, or big ones whose contracts are about to end, waiting could mean losing them.
 
-So Priya, the product manager, asks you to find out how many customers have the Outlook problem and how much they pay. You have a folder with 14 support tickets, some notes from the sales and support teams, and comments from customers who cancelled.
-
-You ask an agent to "summarize the customer feedback about sync problems". ("Sync" is short for keeping the two calendars matched up.) A minute later you get a neat page that begins "14 customers reported sync problems."
+You have a folder with 14 support tickets, some notes from the sales and support teams, and comments from customers who cancelled. You know one more thing. At lunch, Lena, the engineer who worked out the fix, told you that it only helps customers who use Microsoft 365, the online version of Outlook. Two customers, Brightpath Clinics and Meridian Realty, run an older mail server of their own. The fix won't work there, and nobody has a date for one that will. None of that is written down yet.
 
 <Predict
   id="u1-2.predict-count"
-  question="The page says 14 customers reported sync problems, and the file has 14 support tickets in it. What's most likely going on?"
+  question="You ask an agent to 'summarize the customer feedback about sync problems' in the folder, so that the team can decide. What's most likely to be wrong with its answer?"
   options={[
-    "14 customers have the Outlook problem you were asked about",
-    "It counted every ticket, including some about other problems",
-    "It made the number up",
-    "It's right, because it read the files before it counted",
+    "It will count tickets, so customers who wrote twice count twice",
+    "It will make up a number, because one sentence isn't enough",
+    "It will count correctly, and not know who the fix helps",
+    "It will only read some of the files before it answers",
   ]}
-  explain="It probably counted every ticket. One customer can send in several tickets, and some of these might be about a different calendar or a problem that's already fixed. You asked about 'sync problems', so the agent had to decide for itself what to include. It can read every file correctly and still answer a different question from the one Priya asked."
+  explain="It will probably count correctly. Everything it needs for that is in the folder, and today's agents are good at finding it. What Lena told you isn't in the folder, so the agent can't know that the fix leaves two customers out. It may notice that something is missing and say so, but you're the one who has the answer."
 />
 
 </Step>
 
 <Step>
 
-## Say what you want, and how to check it
+## Say what only you know
 
-To get the right number, you have to tell the agent what Priya needs. Instructions like that are called a <Term id="brief">brief</Term>. Think of what you'd tell a new colleague before they started on this. You'd cover five things:
+The instructions you give an agent are called a <Term id="brief">brief</Term>. You can leave out a lot, because the agent can [look up what's in the files](https://code.claude.com/docs/en/best-practices#tell-claude-what-it-cant-see) by itself. Use the space for what it can't look up:
 
-1. **The goal.** Who is going to read this, and what will they use it for? Here, Priya and Marcus, the engineering manager, will use it on Thursday to decide what to fix first.
-2. **What counts.** Which things should be included? Here, that's customers with an Outlook problem that hasn't been fixed yet. If a customer sent three tickets, they count once.
-3. **What to give you.** A table of customers, for example, with what each one pays and when their contract renews.
-4. **How to check it.** What would show that the answer is right? You could ask for the ticket numbers behind every total, so that you can look them up.
-5. **The limits.** What should it leave alone, or be careful with? One salesperson wrote down a guess about how many customers are affected, and you don't want that guess reported as a fact.
+1. **What it's for.** Who is going to read this, and what will they use it for? Here, Priya and Marcus, the engineering manager, will use it tomorrow to decide what to fix first.
+2. **What isn't in the files.** What did somebody tell you, or what have you already decided? Here, it's what Lena said at lunch.
+3. **What counts.** Which things should be included? Here, that's customers with an Outlook problem that hasn't been fixed yet. If a customer sent three tickets, they count once.
+4. **What to give you, and any limits.** A table of customers, for example, with what each one pays. One salesperson wrote down a guess about how many customers are affected, and you don't want that guess reported as a fact.
+5. **How to check it.** What could the agent do to find out if the answer is right, before it tells you it's done?
 
 Here's the difference it makes to the request:
 
@@ -51,24 +49,18 @@ Summarize the customer feedback about sync problems.
 </Side>
 <Side label="With a brief" tone="better">
 
-- **Goal:** Priya and Marcus decide on Thursday whether to fix Outlook sync first.
+- **What it's for:** Priya and Marcus decide tomorrow whether to fix Outlook sync first.
+- **What isn't in the files:** the fix doesn't work for Brightpath or Meridian, and there's no date for one that does.
 - **What counts:** Outlook problems that are still open. Count customers, not tickets.
-- **What to give me:** a table of customers with what they pay per year and their renewal date, then totals.
-- **How to check it:** show the ticket numbers behind every total. List what you left out.
-- **Limits:** treat opinions from sales as opinions.
+- **What to give me:** who the fix helps and who it doesn't, with what they pay. Treat opinions from sales as opinions.
+- **How to check it:** add the totals up again from the ticket list, and make sure all 14 tickets are accounted for.
 
 </Side>
 </Compare>
 
-It's easy to forget number four, because it feels like something you do afterward. But if you put it in the brief, the agent can [check its own work and fix some of the mistakes](https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run) before you see it.
+If you can't think of anything for number two, ask yourself what you'd tell a colleague on the way to their desk. It's often a decision from a meeting, a promise somebody made, or the reason you're asking.
 
-<WhoChecks />
-
-Engineers often have automatic tests that tell an agent whether its code works. You can give it something to check against for other kinds of work too:
-
-- **A total that has to match a list.** If it says seven customers, there should be seven names in the table.
-- **A source for every claim.** That could be a ticket number, or a file and a line in it.
-- **A list of what it left out, and why.** If it skipped something it shouldn't have, you'll see it there.
+Sometimes you won't know enough to write a brief at all. In that case, [ask the agent to interview you](https://code.claude.com/docs/en/best-practices#brainstorm-with-claude-first): "Ask me questions until you know enough, then write a brief for this." After that, start a new session and use the brief it wrote.
 
 </Step>
 
@@ -78,11 +70,53 @@ Engineers often have automatic tests that tell an agent whether its code works. 
 
 Before you use a brief on Priya's question, practice on a smaller one. You look after an apartment building, and an electrician is coming tomorrow to replace every smoke alarm that's broken or missing. You have to order the new ones tonight. If you order too few, somebody goes on sleeping without a working alarm. If you order too many, you've paid for alarms you can't return.
 
-All week, tenants have been sending you messages, and you've saved them in a folder. You ask an agent how many alarms you need. It gives you a number straight away, whatever your request says, so it's up to you to find out if it's the right one.
+All week, tenants have been sending you messages, and you've saved them in a folder. This morning you also found two spare alarms in a cupboard, and you put them up in apartments 1 and 4. You haven't written that down anywhere.
+
+You ask an agent how many alarms you need. This one takes your request very literally, and a real one would work out more by itself. That lets you see what each part of the request does.
 
 <BriefToy />
 
-Asking for a double-checked number doesn't change it, because the agent goes over the same wrong count again. What helps is saying exactly what to count, and asking for the messages behind the number so that you can look some up. If you can't run the lab below, you've now practiced the main part of it. In the lab you'll write that kind of request for Priya's question.
+Asking for a double-checked number can catch a slip in the adding up. It can't help if the agent is counting the wrong thing, because then it counts the wrong thing twice. What helps is saying what to count, adding what only you know, and asking for the messages behind the number so that you can look some up. If you can't run the lab below, you've now practiced the main part of it.
+
+</Step>
+
+<Step>
+
+## Give it a check it can run
+
+It's easy to forget the last part of the brief, because checking feels like something you do afterward. But an agent stops when the work looks finished to it. If you give it a check it can run, it can [find its own mistakes and fix them](https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run) before you see them.
+
+<WhoChecks />
+
+Engineers often have automatic tests for this. You can give an agent something to check for other kinds of work too:
+
+- **A total that has to match.** Have it add the numbers up again from the original list, and show you what came out.
+- **Nothing lost.** If 14 tickets went in, all 14 should be in the table or on a list of what was left out, with the reason.
+- **A source for every claim.** That could be a ticket number, or a file and a line in it.
+- **A try-out.** If it made something you can open, like a web page, a form or a spreadsheet, have it open the thing and use it the way a person would. Then have it tell you what happened at each step, with a picture of the screen.
+
+The try-out finds problems that the others can't. A sign-up form can have every question you asked for and still lose the answers when somebody presses Send. An agent that only reads over what it made may not notice. One that fills in the form and looks for the answers will. It may need a browser it can control, so ask it how it plans to open the page. Module U4 goes further into building things and having the agent prove they work.
+
+A check like this covers the facts. It can't tell you whether you asked the right question, or whether what Lena told you is true, so that part is still yours.
+
+<Check
+  id="u1-2.check-tryout"
+  objective="u1.brief"
+  question="An agent is building you a web page where neighbors can sign up for a street party and say what food they'll bring. You'll send the link to 60 people tonight. Which line would you add to your request?"
+  options={[
+    "Be extra careful, because 60 people will see this page tonight.",
+    "Sign up as two test neighbors, then show me the saved list.",
+    "Read through all of your code again before you say you're done.",
+    "Tell me how confident you are that the page works, from 1 to 10.",
+  ]}
+  answer={1}
+  why={{
+    0: "It tells the agent that this matters, but it gives it nothing to do about it.",
+    2: "That can catch some mistakes. But the page could look right in the code and still not save anything when somebody uses it.",
+    3: "A number out of ten is the agent's opinion of its own work. You'd still be the first person to try the page.",
+  }}
+  explain="Now the agent has to use the page the way your neighbors will. If the second sign-up replaces the first one, or nothing gets saved, it finds out and can fix it. You can look at the saved list yourself in a few seconds. Ask it to remove the two test neighbors afterward."
+/>
 
 </Step>
 
@@ -92,10 +126,11 @@ Asking for a double-checked number doesn't change it, because the agent goes ove
 
 <AgentLab
   id="u1-2"
+  permissions="Manual (the agent asks before it changes files or runs most commands)"
   questions={[
-    "What did the first version get wrong, or decide without telling you?",
-    "When the agent repeated the brief back, did you have to correct anything?",
-    "Which part of the brief made the biggest difference?",
+    "What did the first answer recommend, and would you have agreed with it?",
+    "What did the sentence about Lena change?",
+    "What did the agent's check show you, and what couldn't it check?",
   ]}
 >
 
@@ -108,43 +143,37 @@ Start with the short request. The agent will ask before it saves a file, so say 
   text={`Summarize the customer feedback about sync problems in feedback/ so we can decide whether to fix sync before the redesign. Save it as summary-1.md.`}
 />
 
-Read `summary-1.md`, and write down how many customers it says are affected. Don't correct anything. Then type `/clear`, which starts a new conversation, so the agent can't look back at this one.
+Read `summary-1.md`. Write down how many customers it says are affected, and what it thinks the team should do. Then type `/clear`, which starts a new conversation, so the agent can't look back at this one.
 
-Now paste the brief. It's long, but it covers the same five things you just read about. It says "accounts" where we've been saying customers. ARR is short for annual recurring revenue, which is what a customer pays per year, and "churned" customers are the ones who cancelled. The last paragraph asks the agent to repeat the brief back to you before it starts.
+Now paste the brief. Before you send it, **replace the line in square brackets with what Lena told you**, in your own words. It's in the first step of this lesson if you need to look.
 
 <Prompt
-  label="Prompt 2: the brief, restated first"
-  text={`Goal: Priya and Marcus decide on Thursday whether to fix Outlook sync before shipping the sync redesign (see context.md). Write impact.md so they can make that call in two minutes.
+  label="Prompt 2: the brief, with what you know"
+  text={`Goal: Priya and Marcus decide tomorrow whether to fix Outlook sync before shipping the sync redesign (see context.md). Write impact.md so they can make that call in two minutes.
 
-What counts: only Outlook sync problems that are still open, plus churned customers who said Outlook sync was a reason. Count accounts, not tickets. Treat sales opinions as opinions, not data.
+What isn't in the files: [what Lena told me at lunch]
 
-Output: a table of affected accounts (account, plan, ARR, renewal date, ticket IDs), then totals for accounts and ARR, renewals in the next 90 days (today is Nov 5, 2026), churned ARR, and three bullets on what this means for the decision.
+What counts: Outlook sync problems that are still open. Count customers, not tickets. Show separately who the three-week fix helps and who it doesn't.
 
-Check before you say done: every number must trace to ticket IDs or survey entries. Show how you got each total, and list what you excluded and why.
+Output: first, the choices you made: what you counted, what you left out, and anything you had to guess. Then a table of customers (plan, dollars a year, renewal date, ticket IDs), totals for each group, and three bullets on what this means for the decision. Treat opinions from sales as opinions.
 
-Before you start, restate this brief in your own words: the goal, what counts, what done looks like, how you'll check it, and any assumptions you're making. Then wait for me to say go.`}
+Check: before you say you're done, run a command that adds the totals up again straight from tickets.csv, and check that all 14 tickets are either in the table or on the list of what you left out. Show me what the command printed.`}
 />
 
-Read what it says back. If it has misunderstood something, tell it in a sentence. When you're happy with it, send this:
-
-<Prompt label="Prompt 3" text={`Go.`} />
-
-When it's done, pick two customers from the table in `impact.md` and look up their ticket numbers in `feedback/tickets.csv`. Is each ticket about Outlook, and is it still open?
+It will ask before it runs the command for the check, so say yes to that too. When it's done, read its choices first. Then pick two customers from the table in `impact.md` and look up their ticket numbers in `feedback/tickets.csv`. Is each ticket about Outlook, and is it still open?
 
 <LookFor>
-**The right answer is 7 customers, who pay $166,800 a year between them.** Two of them renew in the next 90 days: Northwind Dental on December 15 and Brightpath Clinics on January 15. Two more customers, Lakeview and Redwood, already left because of Outlook. They paid $9,600 a year. Did either version get there?
+- **The count was probably right both times.** Seven customers have an open Outlook problem, and they pay $166,800 a year between them.
+- **The split is what changed.** The fix helps five of them, who pay $46,800 a year. It doesn't help Brightpath or Meridian, who pay $120,000. If your second answer doesn't say that, check what you wrote about Lena.
+- **The advice should change with it.** Brightpath is the biggest customer, and its contract renews on January 15. The first answer probably used that as a reason to fix Outlook first. The second one should say that fixing it first won't help Brightpath.
+- **What it had to guess.** You named the two customers that the fix doesn't help. Did the agent tell you it was assuming that the other five are on Microsoft 365? That isn't in the files either, so it's a good question for Lena.
 
-If a number is off, one of these is probably why:
-
-- **It counted tickets.** There are 14 tickets, but some customers sent more than one. Northwind sent three.
-- **It included other problems.** Two tickets are about Google Calendar. One Outlook ticket was already solved, because the customer had turned off Larkspur's access to their calendar and reconnecting fixed it.
-- **It counted a customer who left over Zoom.** Elm Street Dental wrote "sync" in their comments, but they meant that Zoom links weren't being added to their bookings.
-- **It reported a guess as a fact.** Jordan, in Sales, wrote "I think half our customers have this problem". Nothing else in the folder backs that up.
+We ran each request three times in December 2026, on the workhorse tier. All six answers counted seven customers and $166,800. All three short ones said to fix Outlook first, as long as the fix covered the customers most likely to leave. All three with the brief split it into $46,800 and $120,000, and said that Brightpath needs a plan of its own.
 </LookFor>
 
-**Now write a brief yourself.** Sam, in Support, asks you: "Who should I phone before their contract comes up?" Sam only has time for customers who still have a calendar problem, with Outlook or Google, and whose contract renews by the end of March 2027.
+**Now write a brief yourself.** Sam, in Support, asks you: "Who should I phone before their contract comes up?" Sam only has time for customers who still have a calendar problem, with Outlook or Google, and whose contract renews by the end of March 2027. Sam also mentions that they spoke to Oakline Salons this morning, so that one's done.
 
-Type `/clear`, then write the request in your own words. Use the five parts, and ask the agent to repeat it back before it starts. You should end up with four customers: Northwind Dental, Brightpath Clinics, Oakline Salons and Harbor Physio. If Pinecrest Vet is on your list, the agent included a problem that's already fixed, so see what you could add to your brief to prevent that.
+Type `/clear`, then write the request in your own words, with a check the agent can run. You should end up with three customers: Northwind Dental, Brightpath Clinics and Harbor Physio. If Oakline Salons is there too, see whether you passed on what Sam told you. If Pinecrest Vet is, the agent included a problem that's already fixed.
 
 </AgentLab>
 
@@ -152,15 +181,15 @@ Type `/clear`, then write the request in your own words. Use the five parts, and
 
 <Step>
 
-## Why you ask it to repeat the brief back
+## When to have it repeat the brief back
 
-There are 14 tickets in Priya's folder. Eleven are about an Outlook problem that's still open, and those eleven come from seven customers. An agent could give you any of those numbers, and each one is a correct count of something. Only the seven tells Priya how many customers are waiting for a fix.
+There are 14 tickets in Priya's folder. Eleven are about an Outlook problem that's still open, and those eleven come from seven customers. All of those numbers are a correct count of something, so the agent has to choose, and so does anybody else who does this job. You want to hear about those choices.
 
-That's why the brief in the lab asks the agent to repeat everything back before it starts. It has to make small decisions about what to count, and you usually don't hear about them. When it says them first, you can catch the ones you disagree with. It might tell you "I'll count each ticket as a customer", and you can fix that with one sentence. If you only find out at the end, you have to go back through the whole document to see what else is wrong.
+That's why the brief in the lab asks for them **at the top of the result**. If the agent counted tickets and you wanted customers, you see it in the first few lines, and you can ask for the other number. For a job that takes a few minutes, that's all you need.
 
-If the agent does misunderstand, look at your brief too. It might be unclear, and you'll want to fix that before you use it again.
+If the job will take a long time, or would be hard to redo, ask for the choices before it starts: "Tell me what you're going to do, what you'll count and what you're assuming. Then wait for me to say go." Say you want an agent to sort three years of customer emails into groups, and that takes it two hours. You'd rather find out first that it was going to skip the ones with attachments. On a short job this only slows you down, because nothing happens until you come back and answer.
 
-Sometimes you won't know enough to write a brief at all. In that case, [ask the agent to interview you](https://code.claude.com/docs/en/best-practices#brainstorm-with-claude-first): "Ask me questions until you know enough, then write a brief for this." After that, start a new session and use the brief it wrote.
+Either way, if the agent misunderstood, look at your brief too. It might be unclear, and you'll want to fix that before you use it again.
 
 </Step>
 
@@ -168,65 +197,27 @@ Sometimes you won't know enough to write a brief at all. In that case, [ask the 
 
 ## What you can tell Priya
 
-You can now go into Thursday's meeting with an answer. Seven customers are waiting for the Outlook fix, and they pay $166,800 a year. About half of that is one customer, Brightpath, whose contract renews in January. In the sales notes, Sam from Support says Brightpath will start looking at other companies if the problem isn't sorted by then. That's a good reason to fix Outlook first. Priya and Marcus still have to make the decision, but now they know what waiting could cost.
+You can now go into tomorrow's meeting with an answer. Seven customers have the Outlook problem, and they pay $166,800 a year. Fixing it first would help five of them, who pay $46,800. The most urgent of those is Northwind Dental, a small customer whose contract renews on December 15. Brightpath pays more than the other six together, and it would still have the problem after the three weeks, so the team needs to talk about Brightpath separately.
 
-If anyone asks where the numbers came from, you can show them the tickets.
-
-<Check
-  id="u1-2.check-attendance"
-  objective="u1.brief"
-  question="Your team ran five training sessions this year, and some people came to more than one. You have a sign-in sheet for each. You're about to ask an agent, 'How many people came to our training?' Which sentence would help the most if you added it?"
-  options={[
-    "Be thorough and accurate, and double-check everything before you finish.",
-    "Count each person once, and list the sessions they came to.",
-    "Make it suitable for an executive audience.",
-    "Use your best reasoning on this, and take your time.",
-  ]}
-  answer={1}
-  why={{
-    0: "This sounds helpful, but it doesn't say what to count. The agent could carefully double-check the number of names on the sheets, and still count some people twice.",
-    2: "That might change the length and the tone. The number could still be wrong.",
-    3: "Thinking for longer won't tell it whether you wanted names on a sheet or different people. Only you know that.",
-  }}
-  explain="It tells the agent what to count, and it gives you a way to check the total, because you can look up a few names on the sheets."
-/>
+Priya and Marcus still have to make the decision. Without what you knew, they'd probably have delayed the new screens to keep a customer that the fix doesn't help.
 
 <Check
-  id="u1-2.check-invoices"
+  id="u1-2.check-only-you"
   objective="u1.brief"
-  question="You want to send one reminder to each customer who is late paying you, so you ask an agent for a list. Before it starts, it says: 'I'll list every unpaid invoice, including ones that aren't due yet, with a row for each invoice.' What do you do?"
+  question="You run a choir of 40 people. An agent has the sign-up sheet, with everyone's email address and voice part, and you ask it to write this week's email about Saturday's concert. Which of these would help the most if you added it?"
   options={[
-    "Tell it to go. It read your request and will sort out the details",
-    "Let it finish, then fix the list yourself",
-    "Correct both points, then tell it to go",
-    "Switch to a stronger model and send the request again",
+    "There are 40 people on the sign-up sheet, and each one has a voice part.",
+    "Write it clearly, in a friendly tone, and check it for any mistakes.",
+    "The hall rang today. We can't get in until 6:30, so come at 6:45.",
+    "An email about a concert should give the date, the time and the place.",
   ]}
   answer={2}
   why={{
-    0: "It just told you what it's going to do, and two parts of that are wrong. If you say go, you'll get the wrong list.",
-    1: "You'd have to go through every row of the finished list. It's much quicker to correct it now.",
-    3: "You already know what it misunderstood, so you can just tell it. A different model might misunderstand the same thing.",
+    0: "That's on the sheet, so the agent can see it without your help.",
+    1: "It would probably do this anyway. And it can't find a mistake about the time if nobody has told it the time changed.",
+    3: "It knows what belongs in an email like this. What it doesn't have is the new time.",
   }}
-  explain="You could write: 'Only invoices that are past their due date, and one row for each customer, however many they owe.' Then add the same thing to your request, so it's clear next time."
-/>
-
-<Check
-  id="u1-2.check-receipts"
-  objective="u1.brief"
-  question="You asked an agent to go through a folder of receipts and add up what your team spent on travel this year. It gives you a table with a receipt number on every row, and says 'Verified: $4,310 from 31 receipts.' What's a quick way to decide whether to trust that?"
-  options={[
-    "Trust it, because it says it checked",
-    "Add up all the receipts yourself in a spreadsheet",
-    "Open a few of the receipts it lists",
-    "Run the same request again and see if the totals match",
-  ]}
-  answer={2}
-  why={{
-    0: "An agent can say it checked something and still be wrong. The table is there so that you can look for yourself.",
-    1: "That would work, but it takes about as long as doing the job without the agent.",
-    3: "It could make the same mistake both times, so two matching totals don't tell you much.",
-  }}
-  explain="Pick a few rows and open those receipts. Are they for travel, are they from this year, and are the amounts right? If all of that holds up, you have a good reason to trust the rest. If something is wrong, check everything before you use it."
+  explain="The phone call isn't in any file, so the agent can't find it, and 40 people would arrive too early. Before you send a request, ask yourself what has happened or been decided that isn't written down."
 />
 
 </Step>
@@ -234,13 +225,13 @@ If anyone asks where the numbers came from, you can show them the tickets.
 <Step>
 
 <Callout title="What to remember" kind="key">
-- Tell the agent **what the work is for**, **what counts**, **what to give you** and **any limits**.
-- Tell it **how to check the result**, so it can fix some mistakes before you see them.
-- Ask it to **repeat the brief back** before it starts. It's easier to fix a misunderstanding then.
-- If it misunderstood, **fix the brief** too, so you can use it again.
+- The agent can read the files. **Tell it what isn't in them**: what the work is for, what's been decided, and what somebody told you.
+- Give it **a check it can run**. If it made something you can open, have it **open it and use it**.
+- Ask it to **list the choices it made** at the top of the result. If the job is long or hard to redo, have it repeat the brief back before it starts.
+- Look up **a few of the items** behind any number you're going to use.
 </Callout>
 
-**Try it this week:** think of a job you'd normally hand over in one sentence. Write a brief for it with the five parts, ask the agent to repeat it back, and see what it had misunderstood.
+**Try it this week:** think of a job you'd normally hand over in one sentence. Add one thing that isn't written down anywhere, and one check the agent can run. Then look at the choices it lists, and see which ones you'd have made differently.
 
 If you notice you're putting the same line in every brief, you can save it in a file that the agent reads each time. U1.5, an optional lesson, shows you how.
 

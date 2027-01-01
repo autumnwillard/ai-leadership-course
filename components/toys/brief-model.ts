@@ -3,9 +3,11 @@ export type Unit = "messages" | "apartments" | "alarms";
 export type Scope = "any" | "smoke" | "broken";
 export type Unclear = "silent" | "judge" | "ask";
 export type Proof = "number" | "double" | "show";
-export type Request = { unit: Unit; scope: Scope; unclear: Unclear; proof: Proof };
+/** Whether you pass on what only you know: you've already replaced two of the alarms. */
+export type Known = "silent" | "vague" | "told";
+export type Request = { unit: Unit; scope: Scope; unclear: Unclear; known: Known; proof: Proof };
 
-export const FIRST_TRY: Request = { unit: "messages", scope: "any", unclear: "silent", proof: "number" };
+export const FIRST_TRY: Request = { unit: "messages", scope: "any", unclear: "silent", known: "silent", proof: "number" };
 
 type Kind = "broken" | "unclear" | "fixed" | "other";
 export type Message = { id: number; apt: number; day: string; kind: Kind; /** It has the word "alarm" in it. */ word: boolean; rooms?: string[]; text: string };
@@ -26,12 +28,15 @@ export const MESSAGES: Message[] = [
   { id: 12, apt: 12, day: "Fri", kind: "broken", word: true, text: "We just moved in. There's a bracket on the ceiling, but the smoke alarm is missing." },
 ];
 
+/** You put the two spare alarms up here this morning. No message says so. */
+export const REPLACED = [1, 4];
+
 /** One counted thing. There are always as many of these as the agent's number says. */
 export type Item = { key: string; label: string; messages: Message[] };
 export type Result = { total: number; counted: Item[]; ask: Item[]; out: Item[] };
 
 export function run(r: Request): Result {
-  const inScope = (m: Message) => (r.scope === "any" ? m.word : r.scope === "smoke" ? m.kind !== "other" : m.kind === "broken" || m.kind === "unclear");
+  const inScope = (m: Message) => !(r.known === "told" && REPLACED.includes(m.apt)) && (r.scope === "any" ? m.word : r.scope === "smoke" ? m.kind !== "other" : m.kind === "broken" || m.kind === "unclear");
   const toAsk = (m: Message) => r.unclear === "ask" && m.kind === "unclear";
   const one = (m: Message): Item => ({ key: `m${m.id}`, label: `Apt ${m.apt}, ${m.day}`, messages: [m] });
   const inn = MESSAGES.filter((m) => inScope(m) && !toAsk(m));
@@ -45,8 +50,8 @@ export function run(r: Request): Result {
   return { total: counted.length, counted, ask: MESSAGES.filter((m) => inScope(m) && toAsk(m)).map(one), out: MESSAGES.filter((m) => !inScope(m)).map(one) };
 }
 
-/** How many alarms are known to be broken. */
-export const NEEDED = MESSAGES.filter((m, i) => m.kind === "broken" && MESSAGES.findIndex((x) => x.apt === m.apt) === i).reduce((n, m) => n + (m.rooms?.length ?? 1), 0);
+/** How many alarms are known to be broken, and that you haven't replaced yet. */
+export const NEEDED = MESSAGES.filter((m, i) => m.kind === "broken" && !REPLACED.includes(m.apt) && MESSAGES.findIndex((x) => x.apt === m.apt) === i).reduce((n, m) => n + (m.rooms?.length ?? 1), 0);
 /** How many of the counted messages you have to have read before you order. */
 export const LOOKUPS = 2;
 
@@ -69,9 +74,10 @@ export function order(r: Request, opened: readonly number[]): Verdict {
   if (fixed) return { win: false, look: [fixed.key], say: `${many} Open the message from apartment ${fixed.messages[0].apt}. Do they still need a new alarm?` };
   const unclear = bad("unclear");
   if (unclear) return { win: false, look: [unclear.key], say: `The agent counted apartment ${unclear.messages[0].apt} without telling you it wasn't sure. Open their message. Can you tell if that alarm is broken?` };
-  if (r.unit === "messages") return { win: false, look: ["m1", "m6"], say: `${many} Open the two messages from apartment 1. How many alarms are they about?` };
-  if (r.unit === "apartments") return { win: false, look: ["a3"], say: "That's too few, so somebody's alarm stays broken. Open the message from apartment 3. How many alarms do they need?" };
-  if (counted.flatMap((i) => i.messages).filter((m) => opened.includes(m.id)).length < LOOKUPS)
+  if (r.unit === "messages" && r.known !== "told") return { win: false, look: ["m1", "m6"], say: `${many} Open the two messages from apartment 1. How many alarms are they about?` };
+  if (r.known !== "told") return { win: false, look: [`a${REPLACED[0]}`], say: `${many} Open the message from apartment ${REPLACED[0]}. ${r.known === "vague" ? "You put a new alarm up there this morning, but no message says so, and you didn't say which apartments you meant." : "You put a new alarm up there this morning. How would the agent know?"}` };
+  if (r.unit !== "alarms") return { win: false, look: [r.unit === "messages" ? "m5" : "a3"], say: "That's too few, so somebody's alarm stays broken. Open the message from apartment 3. How many alarms do they need?" };
+  if (new Set(counted.flatMap((i) => i.messages).filter((m) => opened.includes(m.id))).size < LOOKUPS)
     return { win: false, say: `It's the right number, but you ordered without looking anything up, so you couldn't have known. Open at least ${LOOKUPS} of the messages it counted, then order.` };
   return { win: true, say: `All ${total} alarms get fitted tomorrow, with none left over. You also know to ask apartments 11 and 2 what's going on with theirs.` };
 }

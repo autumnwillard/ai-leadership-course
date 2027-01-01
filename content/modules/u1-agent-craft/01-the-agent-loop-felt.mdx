@@ -5,7 +5,7 @@ import { AgentLoop, TwoPaths } from "@/components/visuals/u1";
 
 ## What we're going to do
 
-You're going to give an <Term id="agent">agent</Term> a small job, twice. Before that, you'll look back at a job an agent has already done, so you know what to watch for.
+You're going to give an <Term id="agent">agent</Term> a small job, twice. Then you'll look at what it read, and tell it something that wasn't in there. Before that, you'll look back at a job an agent has already done, so you know what to watch for.
 
 Here's the job. You run your team's Monday planning meeting, and it starts at 10:00. In three meetings last week, people agreed to do various things, like fix a bug or call a customer back. It's up to you to bring one list of who promised what and by when, because anything that isn't on the list tends to get forgotten. The promises are scattered through three sets of notes, and going through them by hand is slow.
 
@@ -33,7 +33,7 @@ Agents keep a list of the steps they take, and it shows which files they opened.
 
 Say you're running a one-day meetup on Friday for 24 people. You've rented a hall, booked a bus and ordered lunch, and all the paperwork is in one folder. Tonight you're sending everybody the plan. You asked an agent to go through the folder first and confirm the bus, the food and the hall, because a mistake could leave somebody with a lunch they can't eat.
 
-It has answered, and it sounds sure about everything. Look at the steps it took and at what it saw in each file. Then find the statements that nothing it read backs up.
+It has answered, and it sounds sure about everything. This one skipped some of the files, which is worse than you'll usually see, so there's something to find. Look at the steps it took and at what it saw in each file. Then find the statements that nothing it read backs up.
 
 <TraceToy />
 
@@ -60,7 +60,7 @@ Now paste this into Claude Code:
   text={`Read the meeting notes in notes/ and write action-items.md: one table with columns Action, Owner, Due, Source file. Only include what's actually in the notes.`}
 />
 
-It will ask you before it saves the file, so say yes. Apart from that, just watch. You'll see a line on the screen each time it **reads** a file, **runs** a command or **writes** something. Those are called <Term id="tool-use">tool calls</Term>, and they're how an agent gets anything done. See if it reads all three sets of notes before it writes the list.
+It will ask you before it saves the file, so say yes. Apart from that, just watch. You'll see a line on the screen each time it **reads** a file, **runs** a command or **writes** something. Those are called <Term id="tool-use">tool calls</Term>, and they're how an agent gets anything done. See if it reads all three sets of notes before it writes the list. It might open them one at a time, or use one command that prints all three.
 
 When it's finished, do the whole thing again. This time start a new session, so it can't look back at what it did before. Type `/exit` to leave, then run `claude --permission-mode manual` in the same folder and paste this:
 
@@ -72,11 +72,24 @@ When it's finished, do the whole thing again. This time start a new session, so 
 Now open `action-items.md` and `action-items-2.md` and compare them.
 
 <LookFor>
-- **Jobs that nobody took.** The notes say things like "someone needs to update the on-call runbook". Did the agent leave the owner blank, point out that there wasn't one, or pick somebody?
-- **"By Monday".** Sam promised to send a customer something "by Monday", in a call on Friday, October 30. Did the agent work out the actual date, and did it get it right?
-- **A promise that shouldn't have been made.** Priya, the product manager, told a customer that an AI assistant was "on the roadmap". The notes say it isn't, formally. Did that end up in your list? There's no right answer here, but it's worth noticing that the agent decided for you.
-- **Anything that changed between the two lists.** You gave it the same files and the same instructions both times.
+- **What it read.** Scroll up to its steps. Did it open all three sets of notes, both times?
+- **Which jobs are on each list.** Marcus, the engineering manager, said that a fix for Outlook "needs a decision". Somebody else said "we should probably talk to" three customers who left. Nobody agreed to do either one. Did the agent count them as jobs, and did it do the same both times?
+- **Jobs that nobody took.** The notes say "someone needs to update the on-call runbook", which is the guide engineers follow when something breaks. What did the agent put under Owner?
+- **"By Monday".** Sam promised to send a customer something "by Monday", in a call on Friday, October 30. Did the agent work out the right date?
+
+We ran this six times in December 2026 with an agent on the <Term id="model-tier">workhorse tier</Term>. It never made up an owner, and it got Monday right each time. Five of the lists had nine jobs on them and one had eight, because that one left out the Outlook decision.
 </LookFor>
+
+So the list matches the notes, but the notes aren't everything you know. In this story, Raj, an engineer, stopped you this morning and said they'd update the runbook by Friday. And you know what the list is for. In a 15-minute meeting, you only want jobs that somebody has agreed to do. The agent can't find either of those in the folder, however well it reads, so tell it:
+
+<Prompt
+  label="Prompt 3: what only you know"
+  text={`Two things that aren't in the notes. Raj told me this morning that they'll update the on-call runbook by Friday, November 6. And this list is for my 10:00 meeting, so I only want jobs that one named person has agreed to do. Update the list. Then, under the table, write one line for each thing in the notes that you left out, and why.`}
+/>
+
+You should end up with seven jobs, each with one person's name. Raj has two of them. We sent this after two of our runs, and both lists came out with the same seven. Read the lines under the table as well, because that's where you'd notice a job you wanted to keep.
+
+The story is set on Monday, November 2, 2026. If the agent mentions that your computer has a different date, you can ignore that.
 
 This lab started in manual mode, which is why it asked before saving, so that you'd see each step. Every lab sets its own mode in the setup command. If you type plain `claude` for your own work, it will [probably start in auto mode](https://code.claude.com/docs/en/permission-modes#which-mode-a-session-starts-in) and ask you much less, because a second AI model checks its actions for you. That's fine for most everyday work, and J5.2 covers what it can miss.
 
@@ -109,38 +122,39 @@ One of the notes in the lab was about a customer called Northwind Dental. Until 
 
 ## Why the two lists were different
 
-In the lab, the agent gets the same files and the same instructions twice, and it usually still writes two different lists. That's normal. An AI has several reasonable things it could do or write at each step, and there's [some chance in which one it picks](https://platform.claude.com/docs/en/about-claude/glossary#temperature). The technical name for this is <Term id="non-determinism">non-determinism</Term>.
+In the lab, the agent gets the same files and the same instructions twice, and it still writes two lists that aren't quite the same. The wording and the order change, and sometimes a job is on one list and not on the other. That's normal. An AI has several reasonable things it could do or write at each step, and there's [some chance in which one it picks](https://platform.claude.com/docs/en/about-claude/glossary#temperature). The technical name for this is <Term id="non-determinism">non-determinism</Term>.
 
-You'll see it most where the notes are unclear. If the notes say "Raj owns the fix", both lists will probably say Raj. If they say "someone needs to", the agent has to decide what to do about that, and it can decide differently each time.
+You'll see it most where your request leaves something open. If the notes say "Raj owns the fix", both lists will probably say Raj. But you asked for "action items", and you didn't say whether a decision that nobody has made yet is one. The agent has to settle that for you, and it can settle it differently each time.
 
 <TwoPaths />
 
 Here's how to use that at work:
 
 - **Don't judge an agent on one good run.** When somebody shows you a demo that worked, ask how many times they've tried it and how often it went wrong.
-- **When the results keep changing, check your instructions first.** Here you could add "If the notes don't name an owner, write UNASSIGNED". Now the agent doesn't have to guess. The next lesson is about writing instructions like that.
+- **When the results keep changing, look for what you haven't told it.** In the lab, one sentence about what the list was for settled which jobs belonged on it. The next lesson is about writing requests like that.
+- **When something is missing, look at what it read first.** If it skipped a file, send it back. If it read everything, the missing part is probably something you know, so tell it.
 
 </Step>
 
 <Step>
 
 <Check
-  id="u1-1.check-deadline"
+  id="u1-1.check-wishes"
   objective="u1.loop"
-  question="A customer writes that they need a new report 'before the summer'. You ask an agent to list the customer's requests with a deadline for each, and you run it twice. The first list says June 1. The second leaves the deadline blank. What's the best way to look at this?"
+  question="A customer sends you a long email about your product. You ask an agent to list their requests, and you run it twice. It reads the whole email both times. The first list has eight requests and the second has six. The two extra ones come from sentences like 'it would be lovely if it came in green'. What's the best way to look at this?"
   options={[
-    "The first list is better: it worked out a sensible date for you",
-    "The agent is broken; switch to a stronger model",
-    "The email is unclear, and the first list made up a date",
-    "The second list is wrong, because every request needs a deadline",
+    "The longer list is better, because it's more complete",
+    "The agent missed two requests, so have it read the email again",
+    "You haven't said whether a wish counts as a request",
+    "The agent isn't reliable, so switch to a stronger model",
   ]}
   answer={2}
   why={{
-    0: "June 1 is a sensible guess, but the customer never said it. That makes it a hard mistake to catch, because it looks right.",
-    1: "A stronger model still can't find a date that isn't in the email. Tell the agent what to do when there's no date.",
-    3: "Leaving it blank is accurate, because the customer didn't give a date. You can ask them for one.",
+    0: "It's only better if you want wishes on the list. The agent can't know that, and you do.",
+    1: "It read those sentences both times. It decided differently about whether they belonged on the list.",
+    3: "A stronger model would have to make the same choice, because your request doesn't settle it either.",
   }}
-  explain="The email doesn't give a date, so any date the agent puts there is made up. It had to do something with that gap, and it did something different each time. You can fix this by telling it what you want when a date is missing."
+  explain="Both lists are a fair reading of what you asked. Tell it what the list is for, such as 'only things they need before they'll renew, with the wishes listed separately', and the two lists will have much less room to differ."
 />
 
 <Check
@@ -168,11 +182,11 @@ Here's how to use that at work:
 
 <Callout title="What to remember" kind="key">
 - An agent works in a **loop**: it reads, decides, acts and looks at the result, then goes again.
-- It only knows **what it has seen** in this session.
-- The same request can give you **a different result** next time.
-- If something is unclear, the agent will guess. **Tell it what to do** in that situation.
+- It only knows **what it has seen** in this session, and you can look back at what that was.
+- The same request can give you **a different result** next time, mostly where you left something open.
+- Some things aren't in any file. **Tell it what only you know**, such as what the work is for.
 </Callout>
 
-**Try it this week:** pick a small job you'd normally do yourself and give it to an agent. Watch what it opens along the way, and see if any of it surprises you.
+**Try it this week:** pick a small job you'd normally do yourself and give it to an agent. Look at what it opened, then ask yourself what you know about the job that wasn't in any of it, and tell it that.
 
 </Step>

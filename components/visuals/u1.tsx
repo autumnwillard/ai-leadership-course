@@ -120,8 +120,8 @@ const split = (...ix: number[]) => path(0, ...ix).split("L").slice(1).join("L");
 export function TwoPaths() {
   const edges = [ROWS[0], ...ROWS.slice(1)].flatMap((row, r) => (r === 0 ? row.map((p) => [TOP, p]) : ROWS[r - 1].flatMap((p, i) => [[p, row[i]], [p, row[i + 1]]])));
   return (
-    <HoloFigure title="Same prompt, same files, different path" caption="Each dot is a choice. At “someone needs to…”, one run filled in a name and the other left it blank.">
-      <svg viewBox="0 0 320 292" className="hz-u1-cap" role="img" aria-label="One prompt branches into many possible paths. Run 1 and run 2 start together, split at the second choice, and end with different lists. For the note 'someone needs to', run 1 filled in a name and run 2 left it blank.">
+    <HoloFigure title="Same prompt, same files, different path" caption="Each dot is a choice. At “needs a decision on Outlook”, one run called it a job and the other left it out.">
+      <svg viewBox="0 0 320 292" className="hz-u1-cap" role="img" aria-label="One prompt branches into many possible paths. Run 1 and run 2 start together, split at the second choice, and end with different lists. For the note 'needs a decision on Outlook', run 1 called it a job and run 2 left it out.">
         {edges.map(([a, b], i) => (
           <path key={i} className="hz-q" d={`M${a.join(" ")}L${b.join(" ")}`} opacity="0.65" />
         ))}
@@ -134,14 +134,14 @@ export function TwoPaths() {
           <Tip x={220} y={236} turn={90} />
           <rect className="hz-b" x={168} y={238} width={144} height={50} />
           <text className="hz-t is-k" x={180} y={259}>Run 2</text>
-          <text className="hz-t" x={180} y={278}>Owner: blank</text>
+          <text className="hz-t" x={180} y={278}>Outlook: left out</text>
         </g>
         <g data-tone="amber">
           <path className="hz-l hz-g" d={`M${split(0, 0, 1)}V232`} strokeWidth="2.5" strokeDasharray="7 4" />
           <Tip x={100} y={236} turn={90} />
           <rect className="hz-b" x={8} y={238} width={144} height={50} />
           <text className="hz-t is-k" x={20} y={259}>Run 1</text>
-          <text className="hz-t" x={20} y={278}>Owner: a name</text>
+          <text className="hz-t" x={20} y={278}>Outlook: a job</text>
         </g>
         <g data-tone="cyan">
           <rect className="hz-b hz-g" x={98} y={14} width={124} height={34} rx="17" />
@@ -402,7 +402,7 @@ export function WaysBack() {
             <HoloGlyph name="flag" x={185} y={17} size={36} />
           </svg>
           <p>
-            <b>Interrupt</b> when it&apos;s about to do something wrong, but the work so far is fine. Press <kbd>Esc</kbd>, then type what you want instead. Everything it has done so far stays.
+            <b>Interrupt</b> when you want to stop what it&apos;s doing, but the work so far is fine. Press <kbd>Esc</kbd>, then type what you want instead. Everything it has done so far stays.
           </p>
         </li>
         <li data-tone="cyan">
@@ -417,7 +417,7 @@ export function WaysBack() {
             <HoloGlyph name="flag" x={181} y={58} size={36} />
           </svg>
           <p>
-            <b>Rewind</b> when it has already made a bad edit. Press <kbd>Esc</kbd> twice while the message box is empty, or type <kbd>/rewind</kbd>. Then choose the message to go back to, and restore the files, the conversation or both.
+            <b>Rewind</b> when it has already made an edit you don&apos;t want. Press <kbd>Esc</kbd> twice while the message box is empty, or type <kbd>/rewind</kbd>. Then choose the message to go back to, and restore the files, the conversation or both.
           </p>
         </li>
         <li data-tone="cyan">

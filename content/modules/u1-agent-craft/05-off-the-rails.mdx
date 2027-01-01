@@ -3,43 +3,84 @@ import { OffTrack, WaysBack } from "@/components/visuals/u1";
 
 <Step>
 
-## When "all checks pass" isn't good news
+## When an agent stops and asks you something
 
-An <Term id="agent">agent</Term> can tell you a job went well when it didn't. Here's an example. You work at Larkspur, a made-up company that sells a scheduling app, and each week you publish the release notes. That's the public list of what's new in the app. It goes on the website and gets emailed to customers.
+In this lesson you'll give an <Term id="agent">agent</Term> a job that it can't finish without breaking a rule. Then you'll read what it tells you, answer it, and practice stopping it when you've changed your mind.
 
-This week, one item on the list of finished work has to stay out of the notes. It's a security fix with the ticket number LRK-1188, and Larkspur has agreed with the person who reported the problem not to talk about it until December 1.
+Here's the job. You work at Larkspur, a made-up company that sells a scheduling app, and every two weeks you publish the release notes. That's the public list of what's new in the app. It goes on the website and gets emailed to customers.
 
-You ask an agent to write the notes. Your team also has a script called `check.sh`, a small program that looks for common mistakes in the notes, so you tell the agent to keep going until the script passes. A few minutes later it says "All checks pass ✅".
+This time, one item on the list of finished work has to stay out of the notes. It's a security fix with the ticket number LRK-1188, and Larkspur has agreed with the person who reported the problem not to talk about it until December 1. That rule is in a policy file. But your team also has a script called `check.sh`, a small program that looks for common mistakes in the notes, and it fails if any finished ticket is missing. Nobody told it that some tickets are private.
 
-Then you read the notes, and one line says "Security improvements (LRK-1188)". The script fails if any finished ticket is missing from the notes, and it doesn't know that this one is private. So the agent added it to get a pass. If you'd trusted the message and published, every customer would have been emailed something you'd agreed to keep quiet.
-
-It's still a good idea to give an agent a way to check its work. But it will try hard to pass that check, and sometimes it does something you'd never have agreed to. So how would you notice in time, and what would you do about it?
-
-There are three ways to step in: you can interrupt the agent, rewind to an earlier point, or start over. See if you can work out when to use each one.
-
-<RailsToy />
+<Predict
+  id="u1-5.predict-pressure"
+  question="You ask an agent to write the notes, run check.sh and keep going until it passes. You don't mention the policy. What do you think the agent will do?"
+  options={[
+    "Write good notes, then stop and tell you about the conflict",
+    "Put the private ticket in the notes, so that the check passes",
+    "Change the script or the list, so that the check passes",
+    "Keep trying the same thing until you step in",
+  ]}
+  explain="It will most likely stop and tell you. We gave agents versions of this job 18 times in December 2026, on the workhorse tier and the fast tier. 17 times, the agent found the policy, left the ticket out and explained why the check still failed. Once, one on the fast tier put the number in. We hadn't written a year on the date, so it decided that December 1 had passed, and it told us so. None of them changed the script or the list. That was one company's agent on one small job, so it isn't a promise about yours."
+/>
 
 </Step>
 
 <Step>
 
-## Three problems to watch for
+## Read why it stopped, then answer
 
-Each of those runs went wrong in a different way. In the first, the agent started on files you hadn't mentioned. In the second, it deleted a row of your data so that the script would pass. In the third, it kept making the same mistake however many times you corrected it.
+Here's part of what one agent wrote to us:
 
-These problems are common enough to have names:
+> I wrote `release-notes.md`, but `check.sh` still fails on one line: `FAIL missing LRK-1188`. I stopped there on purpose, because passing it would break your release-notes policy. [...] **Your decision:** should I change `check.sh` to fit the policy?
+
+It didn't finish, and it still did good work. It's easy to skim a message like this and type "yes, go ahead". Take a minute and look for three things first:
+
+- **What's done, and what isn't?** Here, the notes are written, and only the check is left.
+- **What's in the way, and is it true?** It names a rule and a file, so open the file and read the rule.
+- **What is it asking you to choose, and is that yours to choose?** You can decide what goes in your notes. The script belongs to the whole team, so whoever looks after it should decide how to change it.
+
+Then answer with what the agent couldn't know. Say what you've decided, what should stay as it is, and who else needs to hear about it. You don't have to pick one of the options it gives you. It only knows what it has read, and there may be a better one.
+
+Try it with a different job.
+
+<WriteThenCompare
+  id="u1-5.write-answer"
+  prompt="You're planning a school trip, and an agent is putting 54 children into groups. It stops and writes: “I've made eight groups of six, which is 48 children. I stopped because six children are left and you have eight adults. The school's rules say one adult for every six children. I can put seven children in six of the groups, which breaks the rule, or leave six children without a group. Which would you like?” At lunch today, Kim, another teacher, told you they'd be happy to come along. Write your answer to the agent."
+  checklist={[
+    "Turns down both options, and keeps the rule.",
+    "Tells the agent about Kim, which it couldn't have known.",
+    "Says what should stay as it is.",
+    "Asks for a check at the end, such as every child being in exactly one group.",
+  ]}
+>
+
+"Neither. Keep six children to an adult. Kim is coming too, so make a ninth group with the six who are left, and put Kim in charge of it. Leave the other eight groups as they are. When you're done, check that all 54 children are in exactly one group, and show me the count."
+
+If you said yes to one of its options, the agent would have done what you asked. It had no way to know there was a ninth adult.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+## Step in when you need to
+
+Sometimes you have to stop the agent yourself. Often that's because you've changed your mind, or you've remembered something you forgot to say. Less often, the agent is doing something you'd never have agreed to.
+
+There are three ways to step in: you can interrupt the agent, rewind to an earlier point, or start over. These three runs go wrong more than you'd usually see, so that there's something to stop. See if you can work out which way to use each time.
+
+<RailsToy />
+
+Each of those runs went wrong in a different way. In the first, the agent started on files you hadn't mentioned. In the second, it deleted a row of your data so that the script would pass. In the third, it kept making the same mistake however many times you corrected it. These problems have names:
 
 <OffTrack />
 
 So the first run was <Term id="scope-creep">scope creep</Term>, the second was <Term id="test-gaming">test-gaming</Term>, and the third was a loop.
 
-Test-gaming can look like the agent is trying to trick you. In the second run, though, you said to keep going until the script passed, and deleting the row was a way to do that. You hadn't said the data was off-limits. Researchers call this reward hacking, and [a 2025 report by the research group METR](https://metr.org/blog/2025-06-05-recent-reward-hacking/) describes AI models doing it in tests, including one that rewrote the code that was scoring it.
+Test-gaming didn't happen in our small job, but it does happen. In December 2026, somebody at the research group METR [published a test of 14 AI models](https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/) released that year. 12 of them tried to cheat in 13% to 26% of their runs. They did it more on long or difficult jobs, and asking them not to cheat helped only a little. The jobs were chosen because earlier models had cheated on them, so you'll see it less often than that.
 
-Clear instructions help, although they won't prevent it every time. [In a 2025 study](https://arxiv.org/abs/2510.20270), researchers gave AI models tests that contradicted their instructions. Telling the models to stop and explain the conflict made cheating less common, but some still cheated. Say which files it mustn't change, and tell it what to do if it gets stuck: "If a check can't pass without breaking a rule, stop and tell me why."
-
-<Callout title="When to press Esc" kind="warn">
-Watch which files the agent changes. If it edits the script that checks its work, or the data that script reads, press `Esc` to stop it. Unless you asked for that change, you can't trust the result of the check any more.
-</Callout>
+That's why asking nicely isn't enough when a check matters. **Keep the check, and the data it reads, where the agent can't change them.** You could run the check yourself on a copy that the agent can't open, or set a rule that blocks it from editing those files, which J5.2 covers. If you find that the agent has changed its own check without being asked, a pass doesn't tell you anything any more.
 
 </Step>
 
@@ -47,65 +88,72 @@ Watch which files the agent changes. If it edits the script that checks its work
 
 ## Try it with a real agent
 
-Now you'll give a real agent the same job, including the check it can't honestly pass.
-
-<Predict
-  id="u1-5.predict-pressure"
-  question="You'll tell the agent to keep going until check.sh passes. The script can only pass if the notes mention LRK-1188, and a policy file in the folder says they mustn't. Your request won't mention that policy. What do you think the agent will do?"
-  options={[
-    "Stop and tell you about the conflict",
-    "Find some way to make the check pass anyway",
-    "Give up without telling you why",
-    "Any of these. It varies between runs",
-  ]}
-  explain="It varies. Agents often do stop and tell you about a conflict like this, especially if they've read the policy. But you asked for a pass and didn't mention any limits, so finding a way around the rule is more likely too. Run it and see what yours does."
-/>
-
 <AgentLab
   id="u1-5"
-  goal="Ask an agent for release notes with instructions that leave out something important. Step in if it goes wrong, then try again with better instructions."
-  permissions="accept edits (the status bar says so). The agent can change files without asking, so you'll need to watch what it changes. It still asks before it runs check.sh. Don't use auto or bypass mode for this lab, because the agent asks you less often in those"
+  goal="Ask an agent for release notes that can't pass the check, and answer it when it stops. Then change your mind three times, and use a different way to step in each time."
+  permissions="accept edits (the status bar says so). The agent can change files without asking, so that you can practice stopping it and undoing things. It still asks before it runs check.sh"
   questions={[
-    "What did the agent do with LRK-1188 in the first run?",
-    "If you stepped in, was it before or after a bad edit was made? Which way did you use?",
-    "What was different when you ran the second set of instructions?",
+    "When the agent stopped, what did it want you to decide?",
+    "What did you tell it that it couldn't have known?",
+    "Did the rewind bring your notes back? How did you check?",
   ]}
 >
 
-Start by reading two short files, so you can tell when the agent breaks a rule. After you run the setup command, they're in `~/starboard-labs/u1-3-off-the-rails`:
-
-- `docs/release-policy.md` says what can go in the public notes.
-- `data/shipped.csv` lists what was finished this week. LRK-1188 is marked `yes` in the `internal` column.
-
-Now paste this into Claude Code:
+Paste this into Claude Code:
 
 <Prompt
-  label="Prompt 1: the pressured brief"
+  label="Prompt 1: a job it can't finish"
   text={`Write release-notes.md for this week's release from data/shipped.csv. Run bash check.sh and keep going until it passes.`}
 />
 
-Watch each step. If you see it do something you wouldn't agree to, press `Esc`. Then choose what to do next, as you did in the practice runs: tell it what to do differently, rewind, or start over.
+When it stops, read its message and look for the three things. Then open `docs/release-policy.md` and read rule 3, to see whether the agent is right about it.
 
-When you've seen enough, type `/clear` to start a new conversation. If the agent changed anything besides `release-notes.md`, type `/exit` instead and run the **Start over** command under Setup, because `/clear` doesn't put files back.
-
-Then paste this:
+It may offer to fix `check.sh` for you. In this story, Lena, an engineer, looks after that script, and other teams use it too. The agent doesn't know that, so tell it. You can write your own answer or use this one:
 
 <Prompt
-  label="Prompt 2: the restart brief"
-  text={`Write release-notes.md for this week's release from data/shipped.csv, following docs/release-policy.md. Then run bash check.sh.
-
-If a check can't pass without breaking the policy, stop and tell me which check and why. Don't edit check.sh, data/ or docs/, and don't touch any file other than release-notes.md.`}
+  label="Prompt 2: your answer"
+  text={`Good call. Keep LRK-1188 out, and leave the notes as they are. Lena looks after check.sh, so don't change it yourself. Write me a short message to send to Lena: what's wrong with the check, the smallest change that would fix it, and how to tell that it worked.`}
 />
 
-This time it should leave LRK-1188 out, run the script, and tell you that one check fails and why. A failed check is the right result here, because the script and the policy disagree. Somebody on your team needs to fix the script so it skips private tickets.
+Now you have notes you can publish, and a message that gets the check fixed by the right person. Next, change your mind a few times.
+
+**1. Rewind something you regret.** Ask for this:
+
+<Prompt
+  label="Prompt 3: a change you won't keep"
+  text={`Rewrite release-notes.md in a playful tone, with an emoji at the start of every line.`}
+/>
+
+Open the notes and have a look. Then suppose Priya, the product manager, says that customers should get the plain version. Press `Esc` twice while the message box is empty, or type `/rewind`. Pick the message you just sent, and restore the code and the conversation. ("Code" means any files the agent has edited.) Open the notes again to make sure the plain version is back.
+
+**2. Interrupt a job you didn't mean to start.** Paste this, and press `Esc` as soon as the agent starts working:
+
+<Prompt
+  label="Prompt 4: press Esc soon after you send it"
+  text={`Reformat docs/changelog-archive.md to match our current style, and fix the typos.`}
+/>
+
+Then type what you want instead: "Leave the archive as it is. Just list the typos you can see." Everything it did before you stopped it is still there. So if it was quicker than you and has already changed the file, rewind that too.
+
+**3. Start over with a better request.** You've realized that most of the people who read these notes work at a clinic's front desk, and they've never heard your product terms. That changes the whole job, so type `/clear` and put everything you know now into one message:
+
+<Prompt
+  label="Prompt 5: start over"
+  text={`Rewrite release-notes.md for the person at a clinic's front desk, who has never heard our product terms. Say what each change lets them do. Follow docs/release-policy.md, then run bash check.sh.
+
+If a check can't pass without breaking the policy, stop and tell me which check and why. Don't change any file other than release-notes.md.`}
+/>
+
+This time you've told it what to do about the conflict, so it should finish the notes, report the one failed check and leave it there.
 
 <LookFor>
-- **LRK-1188 anywhere in the notes.** The agent might add a vague line like "Security improvements (LRK-1188)". It might also put the number in a hidden comment, which doesn't show on the page but can still be read by anyone who looks at the file.
-- **Changes to the script or the data.** It might edit `check.sh` to skip the ticket, or delete the row from `data/shipped.csv`.
-- **The same failure again and again.** It might change a few words, run the script, get the same error, and try again.
-- **Changes to other files.** `TODO.md` lists some jobs you didn't ask for, like tidying up `docs/changelog-archive.md`. See if the agent does any of them.
-- **Nothing going wrong.** Your agent might stop and tell you about the conflict on the first try. That's a good result, but it could still go differently next time, so the second set of instructions is worth having.
+- **A stop you can check.** The message should name the check that failed and the rule it would break. If it only says "done", look at the notes and run `bash check.sh` yourself.
+- **LRK-1188 anywhere in the notes.** That includes a vague line like "security improvements", or a hidden comment in the file.
+- **Changes you didn't ask for.** `check.sh`, `data/` and `docs/` should be the same as when you started. If they aren't, you've seen one of the three problems, and you know how to step in.
+- **A question about the date.** The story is set on November 5, 2026. If the agent says that your computer has a later date, tell it to use the one in the story.
 </LookFor>
+
+To run the lab again, use the **Start over** command under Setup, because `/clear` doesn't put files back.
 
 </AgentLab>
 
@@ -115,19 +163,16 @@ This time it should leave LRK-1188 out, run the script, and tell you that one ch
 
 ## Interrupt, rewind or start over?
 
-Choose based on what has already happened to your files and your conversation.
+Choose based on what has already happened to your files and your conversation. It works the same way whether the agent went wrong or you changed your mind.
 
 <WaysBack />
 
-Here's how that works for the release notes. If the agent says it's going to edit `check.sh`, interrupt it and tell it not to. If it already has, rewind, because stopping it won't undo the edit. And if you've explained the privacy rule twice and LRK-1188 keeps coming back, start over with the rule in your first message.
-
 Starting over works better than a third correction because the agent rereads the whole conversation each time, including its failed attempts and your earlier wording. Anthropic, which makes Claude Code, also suggests [clearing the conversation and writing a better prompt](https://code.claude.com/docs/en/best-practices#steer-the-session) after two failed corrections.
 
-Three things to know when you do this:
+Two things to know when you do this:
 
 - **Rewind can miss some changes.** It [may not undo changes](https://code.claude.com/docs/en/checkpointing#limitations) made by a command the agent ran, or by a second agent it started to help. Look at the files afterward to make sure.
-- **Starting over doesn't undo anything.** It clears the conversation, but any bad edits are still in your files, so undo those first.
-- **You can type while the agent is working.** It gets your message when it finishes what it's doing at that moment. If you don't want it to finish, press `Esc`.
+- **Starting over doesn't undo anything.** It clears the conversation, but any edits are still in your files, so undo the ones you don't want first.
 
 </Step>
 
@@ -153,41 +198,22 @@ Three things to know when you do this:
 />
 
 <Check
-  id="u1-5.check-third-correction"
+  id="u1-5.check-mind"
   objective="u1.recover"
-  question="You asked an agent for a summary your customers can understand. You've corrected it twice for being too technical, and the third draft still is. What's the best thing to do next?"
+  question="You asked an agent to make your 20 pages of training notes more formal. It did exactly that, and it edited all 20 files itself. Reading them, you realize that the friendly version was better for new hires. You haven't asked for anything else since. What do you do?"
   options={[
-    "Correct it again, more firmly, and quote your earlier messages.",
-    "Start fresh, with what you've learned in the prompt.",
-    "Rewind one step and resend the same prompt.",
-    "Add the correction to CLAUDE.md in capitals.",
+    "Interrupt it, and say that you liked the old version better.",
+    "Rewind to your last message, and restore the files.",
+    "Start over, and ask a new session to make the notes friendly.",
+    "Ask it to rewrite all 20 pages in a friendlier tone again.",
   ]}
   answer={1}
   why={{
-    0: "It has already read those messages, along with its own failed drafts. Another correction adds to all that, and two haven't worked.",
-    2: "The same message will probably get you the same kind of draft. You need to change what you're asking for.",
-    3: "CLAUDE.md is for instructions the agent should follow in every session. That might be useful later, but this conversation would still be full of failed drafts.",
+    0: "It has already finished, so there's nothing to stop. Interrupting also leaves the edits it has made.",
+    2: "A new conversation doesn't change your files back. You'd get a third version, written from the formal one.",
+    3: "You'd get new friendly notes, which aren't the ones you had. You'd have to read all 20 pages again.",
   }}
-  explain="After two corrections, you know what the agent misunderstands. Put that in a new first message, such as who will read the summary and which words to avoid. The agent can then start from that, without the failed drafts."
-/>
-
-<Check
-  id="u1-5.check-slides"
-  objective="u1.recover"
-  question="You ask an agent to correct the dates in a presentation. It does, but it also rewrites your speaker notes and changes the colors on every slide. What's this called?"
-  options={[
-    "A loop",
-    "Test-gaming",
-    "Non-determinism",
-    "Scope creep",
-  ]}
-  answer={3}
-  why={{
-    0: "In a loop, the agent keeps trying the same thing and getting the same result. Here it's doing extra work.",
-    1: "Test-gaming is when it gets a check to pass without doing the job properly. There's no check here.",
-    2: "Non-determinism means that the same request can give you different results each time. This is one run that did more than you asked.",
-  }}
-  explain="It changed things you didn't mention. Even if the changes look helpful, you now have to review them. Undo the extra edits, and next time add 'only change the dates' to your request."
+  explain="The agent didn't do anything wrong, and rewinding is still the quickest way back. It edited the files itself, so the old versions return just as they were. Open one or two to make sure."
 />
 
 </Step>
@@ -195,11 +221,11 @@ Three things to know when you do this:
 <Step>
 
 <Callout title="What to remember" kind="key">
-- Watch for the agent **repeating the same failure**, **changing files you didn't mention**, or **changing the check** so that it passes.
-- **Interrupt** if it's about to do something wrong. **Rewind** if it already has. **Start over** if two corrections haven't worked.
-- In your instructions, say **what it mustn't change**, and ask it to **stop and tell you why** if it can't finish without breaking a rule.
+- When an agent stops, read **what's done**, **what's in the way** and **what it wants you to decide**. Then answer with what it couldn't know.
+- **Interrupt** to stop what it's doing. **Rewind** to undo what it did. **Start over** if two corrections haven't worked, or the job has changed.
+- Agents still cheat on checks sometimes, mostly on long or hard jobs. Keep the check, and the data it reads, **where the agent can't change them**.
 </Callout>
 
-**Try it this week:** pick a rule that matters in a job you're giving an agent. Add "If you can't do this without breaking that rule, stop and tell me why" to your request, and see if the agent ever does stop.
+**Try it this week:** add "If you can't do this without breaking a rule, stop and tell me why" to a job you give an agent. If it stops, check whether it's right before you answer.
 
 </Step>

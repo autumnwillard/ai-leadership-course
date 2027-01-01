@@ -327,7 +327,7 @@ terms:
     long: >-
       A brief turns "do X" into "do X, for this reason, within these limits, and here is how we'll know it's right."
       Ambiguity in the brief becomes variance in the output, so a better brief usually beats a stronger model.
-      A useful habit is asking the agent to restate the brief before it starts, which catches misunderstandings early.
+      Spend most of it on what the agent can't look up, and ask it to list the choices it made. For a long job, have it restate the brief before it starts.
     related: [prompt, acceptance-criteria, non-determinism]
     lessons: [u1-agent-craft/02-goal-a-way-to-check-it, p4-specs-agents-can-execute/01-write-a-prd-slice-with-acceptance-checks]
 

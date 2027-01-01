@@ -54,10 +54,17 @@ for (const width of [1280, 390]) {
     await pick("(don't mention this)", 1);
     await expect(main).toHaveText("Order 6 alarms");
 
+    // No message says that two of those have been replaced.
+    await main.press("Enter");
+    await expect(status).toContainText("How would the agent know?");
+    await shot("untold");
+    await pick("some have been replaced already", 1);
+    await expect(main).toHaveText("Order 4 alarms");
+
     // The right number still has to be checked.
     await main.press("Enter");
     await expect(status).toContainText("without looking anything up");
-    await t.getByRole("button", { name: "Apt 1" }).first().press("Enter");
+    await t.getByRole("button", { name: "Apt 9" }).press("Enter");
     await t.getByRole("button", { name: "Apt 3, bedroom" }).press("Enter");
     await main.press("Enter");
     await expect(status).toContainText("That worked.");
