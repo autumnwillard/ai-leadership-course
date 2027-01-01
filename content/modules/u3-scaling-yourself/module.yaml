@@ -39,15 +39,17 @@ lessons:
     objectives: [u3.ladder]
   - slug: 04-the-overnight-contract-small
     title: "Let an agent work while you're away"
-    summary: "Write instructions that cover what it would have asked you, set limits it can't break, and check the results in the morning."
+    summary: "Write instructions that cover what it would have asked you, give it a way to check its own work, set limits it can't break, and look at the results in the morning."
     goals:
-      - text: "Write instructions for a job an agent does alone, including what to do when it can't decide."
+      - text: "Write instructions for a job an agent does alone, including how it checks its work and what to do when it can't decide."
         practice: "Leave an agent alone for one night"
       - text: "Tell which of your rules an agent could still break, and which ones it can't."
         practice: "Leave an agent alone for one night"
       - text: "Check work an agent did alone by opening the items most likely to be wrong."
         practice: "Leave an agent alone for one night"
     sources:
+      - fact: unattended-run-five-questions
+        for: "Why the agent needs a way to check its own work"
       - fact: dontask-mode
         for: "Refusing anything that would need your permission"
       - fact: deny-rule-file-coverage
@@ -77,7 +79,7 @@ lessons:
         practice: "Share out six jobs between two agents"
       - text: "Read two finished pieces of work side by side and find where they contradict each other."
         practice: "Share out six jobs between two agents"
-      - text: "Decide how many agents to run, using how long you take to check their work."
+      - text: "Decide whether to start another agent, from how much finished work nobody has checked."
         practice: "Decide how many agents to run"
     sources:
       - fact: worktree-location-and-branch
@@ -86,6 +88,8 @@ lessons:
         for: "What Git warns you about, and what it can't see"
       - fact: agents-prs-vs-issues-2026
         for: "More code changes, and a longer wait for review"
+      - fact: checks-let-you-run-more-agents
+        for: "Why checks let you run more agents"
     minutes: 28
     objectives: [u3.parallel]
     lab:
@@ -137,7 +141,7 @@ lessons:
     title: "Find what caused an agent's mistake, and fix it"
     summary: "Read back through a session that went badly, find the files behind each mistake, and change them so it doesn't happen again."
     goals:
-      - text: "Trace an agent's mistake back to the wrong line, or the missing instruction, that caused it."
+      - text: "Trace an agent's mistake, or a job it keeps stopping on, back to the line or the gap that caused it."
         practice: "Follow a mistake back to its cause"
       - text: "Fix that cause, then test the fix by making the same request in a new session."
         practice: "Follow a mistake back to its cause"
@@ -150,7 +154,11 @@ lessons:
         for: "Why a long CLAUDE.md is harder to follow"
       - fact: instructions-lost-in-compaction
         for: "Instructions that disappear when a session is summarized"
-    minutes: 23
+      - fact: old-cautions-pile-up
+        for: "How old cautions make an agent ask for approval it doesn't need"
+      - fact: anthropic-overcaution-2026-12
+        for: "One of the newest models being too careful"
+    minutes: 25
     objectives: [u3.debug]
     lab:
       id: u3-5
