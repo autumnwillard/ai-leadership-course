@@ -68,7 +68,7 @@ sources:
 
 ## Labs that also work in a chatbot
 
-Many readers can't install anything at work, so give a lab a chat version when its point survives without a terminal. Put `<InChat files={["context.md", "sources/tickets.csv"]}>` last inside the `<AgentLab>`, and set `where: either`, a `whereWhy` that covers both, and `chat: true` in `module.yaml`. U1.1, U1.2 and U2.4 are the examples.
+Many readers can't install anything at work, so give a lab a chat version when its point survives without a terminal. Put `<InChat files={["context.md", "sources/tickets.csv"]}>` last inside the `<AgentLab>`, and set `where: either`, a `whereWhy` that covers both, and `chat: true` in `module.yaml`. U1.1, U1.2, U1.4, U2.4 and P5.4 are good examples.
 
 - **Any chatbot.** Don't count on attachments, web search, a paid plan or running code. Every step has to work by pasting.
 - **List only the files it needs**, by their path in the lab's folder. The page shows them to read, copy or download, and nothing else in `labs/` reaches the browser. Use `later={["draft.md"]}` for a file that belongs to a later step. Keep the total under about four pages, and if there's more, choose the part that carries the point and say so.
@@ -78,6 +78,16 @@ Many readers can't install anything at work, so give a lab a chat version when i
 - **Run every prompt with the files pasted in**, several times on two tiers, before you keep it.
 
 Everything outside `<InChat>` belongs to the terminal version. Text that both kinds of reader need, like what was wrong with a draft, goes in the lesson after the lab.
+
+## Labs for people with a different agent
+
+Every lab says in `module.yaml` which agents it works in, and the card and `/labs` show it:
+
+- **`agent: any`:** every step works in any agent that opens files and runs commands. Write "your agent" and "start a new conversation in the same folder", and give the Claude Code command as the example. The card adds a setup that copies the folder and saves `CLAUDE.md` as `AGENTS.md`. Try the prompts in a copy with only `AGENTS.md`, and no `.claude/`.
+- **`agent: claude`:** the lab is about something Claude Code loads or does, such as skills or hooks. It works in a terminal or in Claude's desktop app.
+- **`agent: cli`:** it only works in Claude Code in a terminal, for example because a script runs `claude -p`.
+
+The last two need `elsewhere`, a sentence or two after "If you use a different agent:" on what carries over. Check product details in the maker's own docs. Don't say that a lab works in another product unless somebody ran it there. The names for things in other agents are in `lib/other-agents.ts`.
 
 ## Analogies
 

@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { labCommands } from "./lab-commands";
+import { hiddenFiles, labCommands } from "./lab-commands";
 
 const dirs: string[] = [];
 afterEach(() => dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })));
@@ -67,5 +67,25 @@ describe("labCommands", () => {
   it("rejects folders that could escape the labs directory", () => {
     expect(() => labCommands("/x", "../etc")).toThrow();
     expect(() => labCommands("/x", "a b")).toThrow();
+  });
+
+  it("copies without starting an agent, and leaves other agents the lab's notes", () => {
+    const { home, labs, run } = setup();
+    writeFileSync(path.join(labs, "u9-lab", "CLAUDE.md"), "# The lab\n");
+    const copy = path.join(home, "starboard-labs", "u9-lab");
+    const cmds = labCommands(labs, "u9-lab", "manual", ["it's/answers.csv"]);
+    expect(run(`${cmds.copy} && pwd`)).toBe(copy);
+    expect(existsSync(path.join(copy, "AGENTS.md"))).toBe(false);
+    writeFileSync(path.join(copy, "notes.md"), "edited");
+    run(cmds.copyForOthers);
+    expect(readFileSync(path.join(copy, "AGENTS.md"), "utf8")).toMatch(/^# The lab\n- Do not open or search it's\/answers\.csv\./);
+    expect(readFileSync(path.join(copy, "notes.md"), "utf8")).toBe("edited");
+    expect(cmds.copy + cmds.copyForOthers).not.toContain("claude ");
+  });
+
+  it("finds the files a lab's settings keep the agent out of", () => {
+    const deny = ["Bash", "mcp__*", "Read(/answers.md)", "Edit(/answers.md)", "Read(/.first/**)"];
+    expect(hiddenFiles(JSON.stringify({ permissions: { deny } }))).toEqual(["answers.md", ".first"]);
+    expect(hiddenFiles("{}")).toEqual([]);
   });
 });

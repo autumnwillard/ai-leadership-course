@@ -28,6 +28,8 @@ const ART = {
   tools: <path d="M29 7a10 10 0 0 0-9 14L6 35l7 7 14-14a10 10 0 0 0 14-9l-7 4-6-2-2-6 7-6c-1-1-3-2-4-2z" />,
   door: <><path d="M12 42V6h24v36M6 42h36" /><path d="M12 6l15 6v35l-15-5z" /><path className="f" d="M21 26h3v4h-3z" /></>,
   copies: <><rect x="16" y="6" width="26" height="26" rx="2" /><path d="M16 14H8a2 2 0 0 0-2 2v24a2 2 0 0 0 2 2h24a2 2 0 0 0 2-2v-8" /><path d="M22 15h14M22 23h9" /></>,
+  window: <><rect x="6" y="8" width="36" height="32" rx="2" /><path d="M6 16h36M17 16v24M23 24h13M23 31h9" /><path className="f" d="M10 11h2v2h-2zM15 11h2v2h-2z" /></>,
+  terminal: <><rect x="6" y="8" width="36" height="32" rx="2" /><path d="M13 17l7 6-7 6M23 30h11" /></>,
 } satisfies Record<string, ReactNode>;
 
 export type HoloIconName = keyof typeof ART;

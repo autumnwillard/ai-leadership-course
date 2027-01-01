@@ -5,7 +5,8 @@ import { getAllLabs, getOutline, isLessonWritten, lessonKey } from "@/lib/conten
 import { getLabOutcomes, getLessonProgressMap, getTrack } from "@/lib/progress";
 import { forTrack, isOptional } from "@/lib/path";
 import { DeeperTag } from "@/components/course/deeper-tag";
-import { LabTag } from "@/components/course/lab-tag";
+import { AgentTag, LabTag } from "@/components/course/lab-tag";
+import { OtherAgents } from "@/components/course/other-agents";
 import { HudFrame, TickRail } from "@/components/ui/panel";
 import { Icon } from "@/components/ui/icon";
 import "./labs.css";
@@ -67,8 +68,8 @@ export default async function LabsPage() {
         <div className="labs-id">
           <h1 className="labs-title">Agent labs</h1>
           <p className="labs-summary">
-            Hands-on labs you run in your own agent, or a few of them in any chatbot. Each one says where to run it, and calls out model tier and
-            effort only when they matter.
+            Hands-on labs you run with an AI agent on your computer, or some of them in any chatbot. We use Claude Code, and{" "}
+            <a href="#other-agents">many of them work in other agents too</a>. Each one says where to run it.
           </p>
           <p className="labs-summary nolabs-only">
             You said you can&apos;t run a terminal. Labs with a chatbot version show you that one, and lessons hide the others. You can change that in <Link href="/settings">Settings</Link>.
@@ -95,6 +96,7 @@ export default async function LabsPage() {
       <Suspense fallback={<LabGroups groups={groups} />}>
         <LabGroupsWithProgress labs={labs} groups={groups} />
       </Suspense>
+      <OtherAgents any={labs.filter((l) => l.lab.agent === "any").length} total={labs.length} />
       {planned > 0 && (
         <p className="labs-later">
           <span className="num">{planned}</span> more labs are coming later, with lessons that aren&apos;t written yet.
@@ -160,7 +162,8 @@ function LabGroups({ groups, progress, optional }: { groups: Groups; progress?: 
                         <span className="labs-t">{lab.title}</span>
                         <span className="labs-meta">
                           {(lesson.deeper || optional?.has(lessonKey(module.id, lesson.slug))) && <DeeperTag />}
-                          <LabTag where={lab.where} />
+                          <LabTag where={lab.where} agent={lab.agent} />
+                          {lab.where !== "chat" && <AgentTag agent={lab.agent} />}
                           <span className="num labs-min">~{lab.minutes} min</span>
                           {!lab.chat && <span className="labs-min nolabs-only">Hidden in the lesson</span>}
                         </span>

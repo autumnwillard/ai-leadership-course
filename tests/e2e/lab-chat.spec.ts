@@ -9,6 +9,8 @@ const LABS = [
   { path: "/m/u1-agent-craft/01-the-agent-loop-felt", name: "Watch an agent work", folder: "u1-1-agent-loop", files: ["notes/2026-10-27-planning.md", "notes/2026-10-29-eng-standup.md", "notes/2026-10-30-customer-call.md"] },
   { path: "/m/u1-agent-craft/02-goal-a-way-to-check-it", name: "Tell an agent what you want, and how to check it", folder: "u1-2-goal-and-check", files: ["context.md", "feedback/tickets.csv", "feedback/exit-survey.md", "feedback/sales-notes.md"] },
   { path: "/m/u2-your-work-with-agents/01-research-and-synthesis", name: "Check an agent's summary of customer feedback", folder: "u2-1-research-synthesis", files: ["context.md", "sources/tickets.csv", "sources/nps-comments.csv", "sources/interviews/2026-10-20-cobalt-legal.md", "sources/interviews/2026-10-22-harbor-physio.md", "sources/interviews/2026-10-27-oakline-salons.md"] },
+  { path: "/m/u1-agent-craft/06-review-output-fast", name: "Check an agent's work in ten minutes", folder: "u1-4-review-output-fast", files: ["baseline/change-request.md", "before-and-after.txt", "agent-summary.md"] },
+  { path: "/m/u2-your-work-with-agents/02-data-analysis", name: "Find out what's behind a number", folder: "u2-2-data-analysis", files: ["slack.md", "week-4-counts.md", "docs/release-note-onboarding-checklist.md", "docs/metric-definitions.md"] },
 ];
 const TERMINAL_ONLY = "/m/u1-agent-craft/05-off-the-rails";
 
@@ -47,7 +49,7 @@ for (const width of [1280, 390])
       await page.goto(path);
       await page.waitForLoadState("networkidle");
       const lab = page.getByRole("region", { name, exact: true });
-      const terminal = lab.getByRole("radio", { name: "In a terminal" });
+      const terminal = lab.getByRole("radio", { name: "In a terminal or an app" });
       const chat = lab.getByRole("radio", { name: "In a chatbot" });
       const setup = lab.getByRole("region", { name: "Setup · shell" });
       const all = lab.getByRole("button", { name: /^Copy all \d+ files$/ });
@@ -98,7 +100,7 @@ for (const width of [1280, 390])
       await expect(all).toBeVisible(NAV);
       await expect(setup).toBeHidden();
       const fill = (label: string) => lab.locator(".lab-where span", { hasText: label }).evaluate((e) => getComputedStyle(e).backgroundColor);
-      expect(await fill("In a terminal")).toBe("rgba(0, 0, 0, 0)");
+      expect(await fill("In a terminal or an app")).toBe("rgba(0, 0, 0, 0)");
       expect(await fill("In a chatbot")).not.toBe("rgba(0, 0, 0, 0)");
       await page.unroute(/\.js(\?|$)/);
       await page.reload();
@@ -131,7 +133,7 @@ for (const width of [1280, 390])
     const lab = page.getByRole("region", { name, exact: true });
     await expect(lab.getByRole("button", { name: "Copy all 3 files" })).toBeVisible(NAV);
     await expect(lab.getByText("If you can't use a chatbot either, skip the lab.")).toBeVisible();
-    await expect(lab.getByRole("radio", { name: "In a terminal" })).toBeHidden();
+    await expect(lab.getByRole("radio", { name: "In a terminal or an app" })).toBeHidden();
     await expect(lab.getByRole("region", { name: "Setup · shell" })).toBeHidden();
     await expect(page.locator(".lsn-meta").filter({ visible: true })).toContainText("min lab", { useInnerText: true });
     await page.waitForLoadState("networkidle");
@@ -146,7 +148,7 @@ for (const width of [1280, 390])
     await page.goto("/labs");
     await expect(page.getByText("Labs with a chatbot version show you that one")).toBeVisible(NAV);
     const row = (t: string) => page.getByRole("link", { name: new RegExp(t) });
-    await expect(row("Watch an agent work")).toContainText("Terminal or chat");
+    await expect(row("Watch an agent work")).toContainText("Agent or chat");
     await expect(row("Watch an agent work").getByText("Hidden in the lesson")).toHaveCount(0);
     await expect(row("Answer an agent that stops").getByText("Hidden in the lesson")).toBeVisible();
     await page.waitForLoadState("networkidle");

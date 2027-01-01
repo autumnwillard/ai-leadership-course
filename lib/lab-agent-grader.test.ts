@@ -31,7 +31,13 @@ it("gives the lesson's 80% for a grader that catches only the wrong facts", () =
 });
 
 it("doesn't tell the grader what Sam said", () => {
-  for (const file of ["criteria.md", "CLAUDE.md", "answers.csv"]) expect(read(file)).not.toMatch(/\bSam\b|before the steps|yes or no|sell\b/i);
+  for (const file of ["criteria.md", "CLAUDE.md", "answers.csv", "chat/answers.txt"]) expect(read(file)).not.toMatch(/\bSam\b|before the steps|yes or no|sell\b/i);
   expect(read("CLAUDE.md")).toContain("Today is November 20, 2026.");
   expect(JSON.parse(read(".claude/settings.json")).permissions.deny).toEqual(["Read(/reference-labels.csv)", "Read(/my-labels.csv)"]);
+});
+
+it("gives the chat version the same 20 answers, and nothing else", () => {
+  const cases = read("chat/answers.txt").trim().split("\n\n").map((c) => c.match(/^(c\d\d)\nquestion: (.+)\nhelp_center_facts: (.+)\nanswer: (.+)$/)?.slice(1));
+  const quoted = (f: string) => (/[",]/.test(f) ? `"${f.replaceAll('"', '""')}"` : f);
+  expect(cases.map((c) => c?.map(quoted).join(","))).toEqual(read("answers.csv").trim().split("\n").slice(1));
 });

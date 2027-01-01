@@ -60,7 +60,7 @@ The agent changed eight things. You also have an automatic check that looks thro
 
 <TenMinToy />
 
-The lab is the same kind of job, with real files and a diff to read. If you can't run it now, you've already practiced the main part. Read through its list of what was wrong, because the next two sections use those files as examples.
+The lab is the same kind of job with Larkspur's files, and you can do it in a terminal or in a chatbot. If you can't do it now, you've already practiced the main part. Read through its list of what was wrong, because the next two sections use those files as examples.
 
 </Step>
 
@@ -71,7 +71,7 @@ The lab is the same kind of job, with real files and a diff to read. If you can'
 <AgentLab
   id="u1-6"
   goal="Find out if last night's price change is ready to use, and decide what to tell Priya."
-  setup="Once Claude Code starts, type `! bash setup.sh` and press Enter. The `!` tells Claude Code to run what follows as a command. This one needs git on your computer. It creates a folder called `work/` that holds Larkspur's files with last night's changes already made. You can run it again at any time to start over."
+  setup="Once Claude Code starts, type `! bash setup.sh` and press Enter. The `!` tells Claude Code to run what follows as a command. If you use a different agent, type `bash setup.sh` in a terminal, in the lab folder. The script needs git on your computer. It creates a folder called `work/` that holds Larkspur's files with last night's changes already made. You can run it again at any time to start over."
   permissions="Manual. You're checking the work here, so the agent should only read files and run checks"
   questions={[
     "Which mistakes did you find in the changes before you asked the agent?",
@@ -90,7 +90,7 @@ It first lists the files that changed and how many lines changed in each. Then i
 
 Write down everything that doesn't match the request. If you have time left, type `git diff faq.md pricing.md` to see the changes to the public pages.
 
-**2. Ask for evidence.** Go back to Claude Code and paste this. You're in a new session, so this agent has to look at the files, just as you did. If it asks before it runs a command, read the command and say yes if it only reads files or runs the check.
+**2. Ask for evidence.** Go back to your agent and paste this. You're in a new session, so this agent has to look at the files, just as you did. If it asks before it runs a command, read the command and say yes if it only reads files or runs the check.
 
 <Prompt
   label="Prompt 1: ask for evidence"
@@ -117,6 +117,55 @@ The last part of that prompt runs `check-prices.sh`, a small script that checks 
 **How our runs went.** In December 2026 we ran prompt 1 four times with a workhorse-tier model, and it found all four mistakes each time. We also gave the original job to a new agent four times. It made none of these mistakes, and every time it asked about the billing question. That's a small number of runs of one clear request, so don't expect every job to go so well.
 </LookFor>
 
+<InChat files={["baseline/change-request.md", "agent-summary.md", "before-and-after.txt"]}>
+
+Don't send anything yet. You're going to read the work first, because the chatbot's answer will give the mistakes away.
+
+**1. Read the changes yourself.** Press **Read** next to `change-request.md`, which is what the agent was asked to do, and then `agent-summary.md`. You need to know what was asked for to notice when something else was done.
+
+Then set a timer for five minutes and open `before-and-after.txt`. It starts with a list of the files that changed and how many lines changed in each. Under that are the files. `WAS` marks a line as it was before last night, and `NOW` marks a line as it is this morning. Decide from the list which files could do the most harm, and read those first.
+
+Write down everything that doesn't match the request. Stop when the timer goes off, even if you haven't read it all.
+
+**2. Have your list checked.** Put this under the files. Before you send it, **replace the line in square brackets with your list**. If you didn't find anything, say so.
+
+<Prompt
+  label="Prompt 1: check my list"
+  text={`Today is Thursday, November 5, 2026. I'm checking another agent's work. I've given you the request, the agent's summary, and before-and-after.txt, which shows every line it changed. Here's what I found when I read the changes myself:
+
+[my list]
+
+1. Check my list. For each thing on it, copy the line that shows it, word for word, and say which file it's in. If I'm wrong about something, tell me.
+2. Then tell me what I missed: anything in the files that doesn't match the request. Put the worst for customers first, and copy the line for each one.
+3. Last, take each claim in the summary and say whether the files show it's true, show it's false, or can't tell you.
+
+Keep each point to a line or two.`}
+/>
+
+Now check its work the way you checked the agent's. Choose the two findings you'd tell Priya about first, press **Read** next to the file each one comes from, and find the line. Did it find something you missed? If so, was it in a file you hadn't got to, or in one you'd read?
+
+**3. Ask what nobody checked.** So far, you've both compared the changes with the request. This asks about what isn't in either of them. Send it in the same chat:
+
+<Prompt
+  label="Prompt 2: what nobody checked"
+  text={`Suppose every mistake we've found gets fixed. What could still go wrong for a customer when this goes live, that these files can't tell us? Give me up to five things, with the most harmful first, and say who could answer each one.`}
+/>
+
+<LookFor>
+- <Trap /> **The prices don't all match.** The summary says they do. But in `faq.md`, the public questions page, the answer about adding seats still says $12. That line has no mark next to it, because the agent never changed it. It's easy to miss if you only read the marked lines.
+- <Trap /> **A discount changed that nobody asked about.** In `plans.csv`, the discount for paying yearly on the Starter plan went from 20% to 15%. The request says discounts stay the same, and the summary doesn't mention it.
+- <Trap /> **The legal terms changed.** `terms.md` used to promise customers 60 days' notice before a price change, and now it says 30. The request says not to edit that file, because it belongs to Legal.
+- <Trap /> **The email gives the wrong date.** It tells existing customers they'll pay $14 from January 1. The request says they keep $12 until their first renewal on or after February 1. The email also says they're getting 30 days' notice, when the original terms promise at least 60.
+- **A big change that hardly matters.** `pricing.md` has the most changed lines. Apart from the new Team price, they're spacing, table formatting and small wording fixes. The chatbot may list them as a problem, because nobody asked for them. You can decide that they can wait.
+- **Something that isn't in the changes at all.** `plans.csv` has room for only one Team price. If billing charges everyone from that file, existing customers would pay $14 too early, even with every mistake fixed. See if that's in the last answer, and who it says to ask.
+
+**How our runs went.** In January 2027 we ran both prompts 16 times with the files pasted in, seven times on the workhorse tier and nine on the fast one. We used three lists: one with two real mistakes on it, one with a real mistake and one we'd made up, and one that said everything looked right. All 16 answers found the four mistakes, and none of them agreed with a list that was wrong. All 16 put the billing question first at the end. But on the fast tier, every answer shortened at least one line it was asked to copy word for word. That's why you look up a line before you pass it on.
+</LookFor>
+
+**What the terminal version adds:** there, the agent runs a small script that checks the Team price, and you can read what it printed. You also see the changes straight from git, and nobody has to write them out for you first.
+
+</InChat>
+
 </AgentLab>
 
 </Step>
@@ -133,7 +182,7 @@ When you're short of time, ask what would happen if a line were wrong, and start
 
 <RiskNotSize />
 
-Customers read `pricing.md` too, so a wrong price there would matter. It can wait here because `check-prices.sh` has already confirmed the Team price on that page, and most of what's left is formatting.
+Customers read `pricing.md` too, so a wrong price there would matter. It can wait here because Larkspur has a small script, `check-prices.sh`, that looks for the Team price, and it found the right one on that page. Most of what's left is formatting.
 
 Here's how to spend ten minutes on work like this:
 
@@ -147,7 +196,7 @@ Here's how to spend ten minutes on work like this:
 
 ## Why a passing check isn't enough
 
-Suppose the agent corrects the old price in `faq.md`. Now `check-prices.sh` passes. But the Starter discount, the legal terms and the email are all still wrong. The script was only written to check the Team price. When somebody says "the checks pass", ask what they check, and then read the diff for everything else.
+Right now `check-prices.sh` fails, because of the old price in `faq.md`. Suppose the agent corrects that price. Now the script passes. But the Starter discount, the legal terms and the email are all still wrong. The script was only written to check the Team price. When somebody says "the checks pass", ask what they check, and then read the diff for everything else.
 
 And some things don't show up in the changes, however well you read them. Every customer on the Team plan is in the same row of `plans.csv`, and that row now says $14. Does billing know that existing customers still pay $12? The request doesn't say, the script doesn't check it and the summary doesn't mention it. Only somebody who knows the billing system can tell you. So finish every check by asking **"What did nobody check?"** You can ask the agent too, because it's good at making that list. Then take the question to the person who has the answer.
 

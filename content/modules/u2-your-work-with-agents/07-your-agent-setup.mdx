@@ -23,7 +23,7 @@ Your folder needs the same kinds of things as the food bank's. It's a normal fol
 
 <FolderParts />
 
-One of them has a special name. Claude Code reads a file called <Term id="claude-md">`CLAUDE.md`</Term> [at the start of every session](https://code.claude.com/docs/en/memory) in that folder, so that's where the most important things go. It also tells the agent to read the steps and the example before it starts.
+One of them has a special name. Claude Code reads a file called <Term id="claude-md">`CLAUDE.md`</Term> [at the start of every session](https://code.claude.com/docs/en/memory) in that folder, so that's where the most important things go. Many other agents look for a file called `AGENTS.md` instead. It also tells the agent to read the steps and the example before it starts.
 
 We tried this in December 2026 with that manager's summary, on the workhorse and the fast tier of models. We asked for it six times with a folder like this one and six times without, always in a new session. Without the folder, all six summaries named engineers, which the manager never does. They were also between 187 and 251 words long, and the manager wants 120 at most. With the folder, none of them named anybody, and all six began by saying whether the director had to act. They were between 88 and 128 words long, so two of them still went a little over.
 
@@ -81,9 +81,15 @@ Next, let an agent interview you about the rest. If you can't do that now, keep 
   ]}
 >
 
-**1. Copy the folder.** Paste the setup command above into your terminal. It opens Claude Code in the lab folder, which has an empty `weekly-job` folder in it. You'll want to keep yours after the course, so type `/exit` and make a copy in your home folder. (If you already have a `weekly-job` folder there, use another name.)
+**1. Copy the folder.** The setup command above opens Claude Code in the lab folder, which has an empty `weekly-job` folder in it. You'll want to keep yours after the course, so type `/exit` and make a copy in your home folder. (If you already have a `weekly-job` folder there, use another name.)
 
 <Prompt label="Your terminal" text={`cp -R weekly-job ~/weekly-job && cd ~/weekly-job && claude --permission-mode manual`} />
+
+If you use Claude's desktop app or a different agent, copy the lab folder the way the setup shows you, and then paste this in the same terminal instead:
+
+<Prompt label="Your terminal, for the app or a different agent" text={`cp -R weekly-job ~/weekly-job && echo 'Read CLAUDE.md first, and follow it.' > ~/weekly-job/AGENTS.md`} />
+
+Then open the `weekly-job` folder in your home folder with your agent. Many agents look for a file called `AGENTS.md`, so the command makes one that sends them to `CLAUDE.md`. Your instructions are all in `CLAUDE.md`, so that's the only one you have to change.
 
 **2. Let it interview you.** Answer the way you'd explain the job to a colleague who's covering for you.
 
@@ -107,7 +113,7 @@ Then fill in CLAUDE.md and steps.md, in my words. Write two or three rules that 
 
 **4. Add one good example.** Open `example.md` and paste in one you were happy with. Take out names, prices and anything else that's private. The agent only needs it for the layout and the tone.
 
-**5. Do this week's job.** Type `/exit`, then run `claude --permission-mode manual` in the same folder. That starts a session that has only seen your files. Paste what you start from under this request:
+**5. Do this week's job.** Start a new conversation in the same folder, so that the agent has only seen your files. In Claude Code, type `/exit`, then run `claude --permission-mode manual`. Paste what you start from under this request:
 
 <Prompt
   label="Prompt 2: in a new session"

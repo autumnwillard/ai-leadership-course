@@ -76,6 +76,7 @@ lessons:
       where: terminal
       whereWhy: "The agent reads the messages from a file and writes its choices to another. Then you run a script that compares them with yours."
       folder: p2-3-intake-loop
+      agent: any
       mode: acceptEdits
   - slug: 04-run-it-as-a-team
     title: "Keep checking an agent's work"

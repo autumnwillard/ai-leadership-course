@@ -1,9 +1,10 @@
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { Children, isValidElement, type ReactNode } from "react";
 import { Cpu, FlaskConical, Gauge, ListChecks, MonitorSmartphone, ShieldCheck, Timer, TriangleExclamationPoint } from "lucide-react";
 import { getAllLabs, getTiers, type LabMeta } from "@/lib/content";
-import { LabTag } from "@/components/course/lab-tag";
-import { labCommands } from "@/lib/lab-commands";
+import { AgentTag, LabTag } from "@/components/course/lab-tag";
+import { hiddenFiles, labCommands } from "@/lib/lab-commands";
 import { readLabFiles } from "@/lib/lab-files";
 import { CopyBlock } from "./copy-block";
 import { CheckBack } from "./check-back";
@@ -11,14 +12,17 @@ import { InChat, type InChatProps } from "./in-chat";
 import { InlineText } from "./inline-text";
 import { LabFiles } from "./lab-files";
 import { LabGate } from "./lab-gate";
+import { LabOtherAgent } from "./lab-other-agent";
 import { LabWhere } from "./lab-where";
 import "./blocks.css";
 
-const WHERE_VALUE: Record<LabMeta["where"], string> = {
-  terminal: "Terminal (Claude Code)",
-  chat: "Chat",
-  either: "Terminal or chat",
+const AGENT_VALUE: Record<LabMeta["agent"], string> = {
+  any: "Any agent on your computer",
+  claude: "Claude Code, in a terminal or the app",
+  cli: "Claude Code in a terminal",
 };
+
+const whereValue = ({ where, agent }: LabMeta) => (where === "chat" ? "Chat" : AGENT_VALUE[agent] + (where === "either" ? ", or a chatbot" : ""));
 
 const EFFORT_BARS: Record<LabMeta["effort"], number> = { any: 0, low: 1, medium: 2, high: 3, max: 3 };
 
@@ -63,7 +67,11 @@ export async function AgentLab({
   const labsDir = path.join(process.cwd(), "labs");
   const { chat, steps } = splitChat(children);
   if (!!chat !== lab.chat) throw new Error(`Lab "${id}": set \`chat: true\` in module.yaml when it has an <InChat>, and only then`);
-  const cmds = lab.folder ? labCommands(labsDir, lab.folder, lab.mode) : undefined;
+  const settings = lab.folder && path.join(labsDir, lab.folder, ".claude/settings.json");
+  const hidden = settings && existsSync(settings) ? hiddenFiles(readFileSync(settings, "utf8")) : [];
+  const cmds = lab.folder ? labCommands(labsDir, lab.folder, lab.mode, hidden) : undefined;
+  // Without notes (E2.2, where the learner writes them) there's nothing to save as AGENTS.md.
+  const hasNotes = !!lab.folder && existsSync(path.join(labsDir, lab.folder, "CLAUDE.md"));
   const folderCmd = cmds?.start;
   const bars = EFFORT_BARS[lab.effort];
 
@@ -80,7 +88,8 @@ export async function AgentLab({
             <span className="num flex items-center gap-1 text-caption text-dim">
               <Timer aria-hidden className="size-3.5" /> ~{lab.minutes} min
             </span>
-            <LabTag where={lab.where} />
+            <LabTag where={lab.where} agent={lab.agent} />
+            {lab.where !== "chat" && <AgentTag agent={lab.agent} />}
           </span>
         </header>
 
@@ -97,7 +106,7 @@ export async function AgentLab({
           <div>
             <p className="lab-sec-h mb-2">Mission parameters</p>
             <dl className="lab-params">
-              <Param icon={<MonitorSmartphone aria-hidden className="size-3.5" />} term="Where" value={WHERE_VALUE[lab.where]} why={lab.whereWhy} />
+              <Param icon={<MonitorSmartphone aria-hidden className="size-3.5" />} term="Where" value={whereValue(lab)} why={lab.whereWhy} />
               <Param
                 icon={<Cpu aria-hidden className="size-3.5" />}
                 term="Model"
@@ -138,8 +147,24 @@ export async function AgentLab({
                     <CopyBlock label="Setup · shell" text={cmds.start} shell />
                     <p className="mt-2 max-w-[65ch] text-caption text-dim">
                       The lab runs from a copy in <code className="font-code">~/starboard-labs</code>, which keeps your lab separate from the course files.
+                      On Windows, paste the command into Git Bash instead of PowerShell.
                     </p>
                   </>
+                )}
+                {cmds && lab.agent !== "cli" && (
+                  <LabOtherAgent
+                    agent={lab.agent}
+                    mode={lab.mode}
+                    folder={cmds.folder}
+                    notes={hasNotes}
+                    copy={lab.agent === "any" && hasNotes ? cmds.copyForOthers : cmds.copy}
+                    hidden={hidden}
+                  />
+                )}
+                {lab.elsewhere && (
+                  <p className="mt-3 max-w-[65ch] text-ui text-dim">
+                    <b className="text-fg">If you use a different agent:</b> <InlineText>{lab.elsewhere}</InlineText>
+                  </p>
                 )}
                 {setup && (
                   <div className="mt-2 max-w-[65ch] [&_code]:bg-plate [&_code]:px-1 [&_code]:font-code [&_code]:text-[0.9em]">

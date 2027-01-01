@@ -83,14 +83,14 @@ The amount of AI code never changed, only the whole that it was part of. Google 
 
 ## Have an agent check a summary, then ask what's missing
 
-An agent is very good at checking sums, and it's good at spotting what might be missing. In this lab you'll see how far that gets you, and what it still needs from you. Merrow, a made-up group of 30 small hotels, also has an AI assistant, and its owners are deciding how many seats to renew. A manager called Jude has made them a cheerful page from an export, which is a file downloaded from the assistant. You've already practiced the main part above, so if you can't run this now, go on to the next step.
+An AI is very good at checking sums, and it's good at spotting what might be missing. In this lab you'll see how far that gets you, and what it still needs from you. Merrow, a made-up group of 30 small hotels, also has an AI assistant, and its owners are deciding how many seats to renew. A manager called Jude has made them a cheerful page from an export, which is a file downloaded from the assistant. You've already practiced the main part above, so if you can't run this now, go on to the next step.
 
 <AgentLab
   id="j4-3"
-  goal="Have an agent check a summary where every number is right, give it the one fact it can't find out, and redraw the chart for the decision."
+  goal="Find out what's missing from a summary where every number is right, give the AI the one fact it can't find out, and show the owners the numbers they need."
   permissions="accept edits. The agent saves one chart in the lab folder. It will ask before it runs a small program to do the counting, and that's fine here"
   questions={[
-    "Which problems did the agent find by itself, and what did it need somebody to tell it?",
+    "Which problems did the AI find by itself, and what did it need somebody to tell it?",
     "What changed once you knew how many seats Merrow pays for?",
     "How many seats would you tell the owners to renew, and what would you ask before that?",
   ]}
@@ -133,9 +133,64 @@ For each of the two numbers in Jude's summary, answer these with figures from th
 **In the version for the owners,** look at the teams. Duty managers and housekeeping leads have 150 seats, and only six of those people used the assistant on four or more days.
 </LookFor>
 
+<InChat files={["chat/summary-for-the-owners.txt", "chat/usage-counts.txt"]} later={["usage-export.csv"]}>
+
+The first file is Jude's page as plain text. The second is our count of what's in the export, in two small tables. We didn't leave the export out because a chatbot can't add it up. We pasted all 236 rows into six new chats, and the totals were right every time. But you couldn't have told, unless you added up 236 rows yourself. With the small tables, you can check every sum the chatbot shows you.
+
+**1. Check Jude's numbers yourself.** Press **Read** next to both files and get a calculator. In September, 81 + 126 people used the assistant, out of 236. Regular users finished 5,544 requests between 126 people. Everybody else finished 895 + 2,405 requests between 29 + 81 people. You should get Jude's 88%, 44 and 30, so there's no mistake to find.
+
+**2. Write down what's missing, before you ask.** Take Jude's two numbers, the 88% and the 47%, and ask the four questions about them: out of what, who isn't in it, compared with what, and since when? Write a few words for each. Some of the answers are in the tables. For the rest, write down what you'd ask Jude.
+
+**3. Now ask the chatbot.** Paste the two files, put this under them and send it:
+
+<Prompt
+  label="Prompt 1: what does it leave out?"
+  text={`Jude made summary-for-the-owners.txt. The owners of Merrow will use it to decide whether to renew all of our seats for the assistant. I've checked its numbers against usage-counts.txt, and they're right. So don't check them again. Tell me what the summary leaves out that could change the owners' decision, in two short lists:
+1. What you can work out from these two files. Write out each sum so I can follow it.
+2. What nobody can work out from these files. For each one, give me the question I should ask Jude.`}
+/>
+
+Compare its two lists with what you wrote. Did it ask about people who aren't in the export at all? Did you? Add anything that's only on your list to what you'd ask Jude.
+
+**4. Pass on Jude's reply,** in the same chat:
+
+<Prompt
+  label="Prompt 2: what Jude tells you"
+  text={`I asked Jude about the export. It only has a row for people who have opened the assistant at least once since March. Merrow pays for 420 seats, at $25 a month each: 170 at the front desk, 60 in reservations, 40 in events, 90 for duty managers and 60 for housekeeping leads.
+
+Make one table with a row for each team and a last row for everybody. The columns are: seats we pay for, never opened it, opened it but not in September, used it on 1 to 3 days, used it on 4 or more days. The last four columns must add up to the seats in every row.`}
+/>
+
+Check the table before you use it. In each row, the last four numbers should add up to the seats. Then work out two numbers for yourself. What percentage of all the seats did somebody use in September? And how many percent more requests did everybody in the export finish than a year earlier? For that one, divide 8,844 by 8,450.
+
+**5. Ask for a version the owners can decide from.**
+
+<Prompt
+  label="Prompt 3: one page for the owners"
+  text={`Write something short that the owners can read in place of Jude's summary. They're deciding how many seats to pay for next year. Put the table first. Under it, write three short sentences: what the numbers show, what they don't show, and what you'd find out before deciding.`}
+/>
+
+Read the three sentences as if you were one of the owners, and look for each claim in the files or in Jude's reply. Then decide how many seats you'd renew.
+
+<LookFor>
+**The first missing thing is in the tables.** A year earlier, regular users already finished 40 requests a week, and everybody else finished 31. So most of the gap on Jude's page was there before the assistant. Compared with themselves, regular users finish 10% more, and everybody in the export, taken together, finishes about 5% more.
+
+**The second one isn't.** 184 people with a seat had never opened the assistant, so Jude's 88% was really 207 seats out of 420, or 49%. Only 126 seats, or 30%, were used regularly. Duty managers and housekeeping leads have 150 seats, and six of those people were regular users.
+
+**Your chatbot may not have asked about those people.** We ran this 22 times in January 2027, half on the <Term id="model-tier">workhorse tier</Term> and half on the fast one. Every run found that regular users were ahead already. On the workhorse tier, ten of the 11 asked if the export left out people who had never opened the assistant. On the fast tier, none of them did. Most of those asked how many seats Merrow pays for, and some took the 236 people to be all the seats. Once they had Jude's reply, all 22 got every number in the table right.
+
+**Check the sentences as well as the table.** Two answers on the fast tier told the owners to find out what a seat costs, which Jude had just said. Another called last year's figures estimates, and nothing in the files says so. If yours has something like that, take it out.
+</LookFor>
+
+**If you'd like to check our counting too,** press **Read** next to `usage-export.csv` and find the 18 housekeeping leads. Two of them used the assistant on four or more days, as the second table says. You don't need to paste that file.
+
+**What the terminal version adds:** there, the agent counts the 236 rows with a small program that you can read and run again, draws the chart for you, and a script checks your three numbers.
+
+</InChat>
+
 </AgentLab>
 
-The agent could compare people with last year because that was in the file. It could also tell you that somebody might be missing. But it couldn't tell you how many, because that number was never in the folder, and only a person at Merrow had it. That's the part you add: ask how the data was collected, and go and get the number.
+The AI could compare people with last year because that was in the file. It could also tell you that somebody might be missing, though it doesn't always. But it couldn't tell you how many, because that number wasn't in anything it had been given, and only a person at Merrow had it. That's the part you add: ask how the data was collected, and go and get the number.
 
 </Step>
 
@@ -177,7 +232,7 @@ Yours may end differently. You could decide not to buy the tutor at all, or keep
 - A chart can mislead you when **every number on it is right**.
 - Ask **out of what, who isn't in it, compared with what, and since when**.
 - The widest frame isn't always the fair one. **Start from what you're deciding.**
-- An agent can check the sums, and it can tell you **who might be missing** from a file. **Only a person can tell you how many,** so ask whoever collected the data.
+- An AI can check the sums, and it can often tell you **who might be missing** from a file. **Only a person can tell you how many,** so ask whoever collected the data.
 - Say **what the numbers show, what they don't, and what you'd do**.
 </Callout>
 

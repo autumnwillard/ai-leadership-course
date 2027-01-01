@@ -115,7 +115,7 @@ async function LessonContent({ params }: { params: Params }) {
             <LessonTime time={time} />
           </span>
         )}
-        {written && lesson.lab && <LabTag where={lesson.lab.where} />}
+        {written && lesson.lab && <LabTag where={lesson.lab.where} agent={lesson.lab.agent} />}
       </p>
     </>
   );

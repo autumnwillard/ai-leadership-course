@@ -15,7 +15,7 @@ Today Gwen, the VP of Product, wrote to the team: "Hearing the new onboarding ch
 
 The board oversees the company, and it might use that number to decide where Larkspur spends its money. Theo, the product manager who looks after the usage data, would normally check it but is away until Monday. So Priya asks you to have an agent work it out from a spreadsheet with one row for each new customer.
 
-The folder also has the team's written rules for this number: which customers to count, and how to group them. But you know something that isn't written anywhere. In their fourth week, customers who saw the checklist get a reminder email. Clicking the link in it opens Larkspur, and the spreadsheet counts that click as a day of use. So last week you, Theo and Priya agreed that one day isn't enough. A customer has stayed if they used Larkspur on **two or more days** that week.
+The team also has written rules for this number: which customers to count, and how to group them. But you know something that isn't written anywhere. In their fourth week, customers who saw the checklist get a reminder email. Clicking the link in it opens Larkspur, and the spreadsheet counts that click as a day of use. So last week you, Theo and Priya agreed that one day isn't enough. A customer has stayed if they used Larkspur on **two or more days** that week.
 
 <Predict
   id="u2-2.predict-wrong"
@@ -41,9 +41,9 @@ The folder also has the team's written rules for this number: which customers to
 2. **What counts as staying?** Is it enough to open Larkspur once in week four, or does it take two days? And if somebody signed up last week, they haven't had a week four yet. Do you leave them out, or count them as gone?
 3. **Which groups do you compare?** You could compare customers who signed up before and after the checklist launched. Or you could compare customers who saw it with customers who didn't. A group of customers you follow like this is called a <Term id="cohort">cohort</Term>.
 
-An agent looks for the answers in the files it can read. If your team has written its rules down and they're in the folder, it will usually find them and use them. If they aren't there, it has to pick something, and it will often take the plainest meaning of the words. "Still using Larkspur" becomes "opened it at least once".
+An agent looks for the answers in the files it can read. If your team has written its rules down and you've given them to the agent, it will usually find them and use them. If it doesn't have them, it has to pick something, and it will often take the plainest meaning of the words. "Still using Larkspur" becomes "opened it at least once".
 
-So ask it to **put its choices at the top**, with how many customers each one included or left out, and whether it came from a file or the agent decided it. Then you only have to check the ones it decided.
+So ask it to **put its choices at the top**, with how many customers each one included or left out, and whether it came from a file or the agent decided it. Then you can start with the ones it decided. If it says a choice came from a file and the number depends on it, open the file and look, because it can be wrong about that too.
 
 </Step>
 
@@ -62,7 +62,7 @@ So ask it to **put its choices at the top**, with how many customers each one in
   ]}
 >
 
-Paste the setup command above into your terminal. It opens Claude Code in a practice folder. The spreadsheet is `usage-export.csv`, and `docs/` has the team's written rules. The prompts say "accounts" where we've been saying customers.
+The setup command above opens Claude Code in a practice folder. If you use its desktop app or a different agent, the setup shows you how to open the folder there. The spreadsheet is `usage-export.csv`, and `docs/` has the team's written rules. The prompts say "accounts" where we've been saying customers.
 
 **First, ask without mentioning the two-day rule.**
 
@@ -80,7 +80,7 @@ Read the choices before you read the result. Find the ones that the agent decide
   text={`Here's something that isn't in the files. In week four, customers who saw the checklist get a reminder email, and clicking the link in it opens Larkspur. The export counts that click as an active day. So last week Theo, Priya and I agreed that a customer has stayed only if they were active on two or more days that week. Add that rule and the reason to docs/metric-definitions.md. Then redo results.md, and tell me what changed.`}
 />
 
-**Last, see if the next session finds it.** Type `/clear` to start a new conversation, and delete the old results so that the agent can't copy them:
+**Last, see if the next session finds it.** Type `/clear` to start a new conversation, or start one the way your agent does it. Then delete the old results so that the agent can't copy them. The `!` tells Claude Code to run what follows as a command. With a different agent, leave it out and run the rest in a terminal, in the lab folder:
 
 <Prompt label="Delete the old results" text={`! rm results.md`} />
 
@@ -104,6 +104,79 @@ One day as "staying" should be listed as **its own decision**. It may also have 
 **In every version it should tell you not to send this to the board,** because there are so few customers. You'll see why below.
 </LookFor>
 
+<InChat files={["slack.md", "docs/release-note-onboarding-checklist.md", "week-4-counts.md", "docs/metric-definitions.md"]}>
+
+`slack.md` has Gwen's message. The release note says who saw the checklist, and `metric-definitions.md` has the team's written rules. The prompts say "accounts" where we've been saying customers.
+
+`week-4-counts.md` is the spreadsheet already counted up. The spreadsheet has a row for each of 144 customers, and you could paste all of it into a chatbot. We tried that seven times. Six answers were right. The other one counted 31 customers where there are 30, and said 8 points when it should have said 10. Nothing in it looked wrong, and to find the mistake you'd have to count the rows yourself. With the counts, every sum is short enough to check on paper.
+
+**First, ask without mentioning the two-day rule.** Put this under the files and send it:
+
+<Prompt
+  label="Prompt 1: the question, with the choices first"
+  text={`Today is Thursday, November 5, 2026. Using the files I've given you, did the onboarding checklist move week-4 retention, and by how much?
+
+Start with the choices you made: who you counted, what counted as staying, and which groups you compared. For each one, say how many accounts it included and left out, and whether you got it from a file or decided it yourself.
+
+Then show me the sum for each group: which groups in week-4-counts.md you used, and the numbers you added up.
+
+Then give the result, and a reply to Priya in five lines or fewer.`}
+/>
+
+Read the choices before you read the result, and write down the number of points. Then check two things yourself.
+
+**One of the sums.** Press **Read** next to `week-4-counts.md` and find group 3, the customers who saw the checklist. Take the accounts with no week 4 yet away from all the accounts. Then add up the ones who stayed. Do you get the same two numbers?
+
+**What counted as staying.** How many days did it decide on, and where does it say that came from? Press **Read** next to `metric-definitions.md` and find the line that starts with "Retained". Does it give a number of days?
+
+**Then tell it what only you know.** Before you send this, **replace the part in square brackets** with the two-day rule and the reason for it, in your own words. They're in the first step of this lesson if you need to look.
+
+<Prompt
+  label="Prompt 2: the rule that isn't in the files"
+  text={`Here's something that isn't in the files: [the rule we agreed last week, and why]
+
+Work out the result again with that rule. Show me the sum for each group, and tell me what changed. Then rewrite the "Retained" line from metric-definitions.md so that it has the rule and the reason in it. Put the new line in a code block, so I can copy it and use it next time.`}
+/>
+
+Copy the new line it gives you and read it. Would somebody who has never heard of the reminder email understand the reason? If it says who agreed to the rule, are those the right people? Fix anything that's wrong or left blank, because this is the part you keep.
+
+**Last, see if a new chat gets it right.** A chatbot can't save the rule in your team's file, so you bring it along. Start a new chat and give it the same four files. Put this under them, with **your line in place of the square brackets**:
+
+<Prompt
+  label="Prompt 3: the same question, with the rule written down"
+  text={`Today is Thursday, November 5, 2026. The "Retained" line in metric-definitions.md was out of date. This is the new one:
+
+[the line you copied]
+
+Using the files I've given you, did the onboarding checklist move week-4 retention, and by how much?
+
+Start with the choices you made: who you counted, what counted as staying, and which groups you compared. For each one, say how many accounts it included and left out, and whether you got it from a file or decided it yourself.
+
+Then show me the sum for each group: which groups in week-4-counts.md you used, and the numbers you added up.
+
+Then give the result, and a reply to Priya in five lines or fewer.`}
+/>
+
+<LookFor>
+**The first time, it probably says 10 points.** That's 30 of the 60 customers who didn't see the checklist (50%), and 18 of the 30 who did (60%). For the checklist group, the sums are 56 − 26 = 30 and 2 + 5 + 0 + 2 + 3 + 4 + 2 = 18. It should count only customers who signed up by themselves, leave out the ones who haven't had a fourth week, and compare customers who saw the checklist with customers who didn't. Those three rules are all in `metric-definitions.md`.
+
+**The number of days isn't in any file.** The "Retained" line says "still using Larkspur in their fourth week", and doesn't say how many days that takes. So one day was the chatbot's own decision, whatever it told you. If it said that one day came from the file, you've found a mistake that only shows when you open the file.
+
+**With your rule, it's 3 points.** Two of the customers who saw the checklist had used Larkspur on just one day. Without them it's 16 of 30 (53%), against the same 50%. If you got something else, check that it left out the "1 day" line as well as the "0 days" one.
+
+**It may find a hole in your rule.** Somebody who clicks the email on Monday and opens Larkspur once on Thursday still counts as two days. It can only notice that if you gave it the reason. Theo could ask for those clicks to be left out of the spreadsheet.
+
+**The new chat should say two days and 3 points,** without hearing the story from you. It only knows what's in the line you pasted, so if it asks why, or gets it wrong, look at how the line is written.
+
+**In every version it should tell you not to give the board this number as it is,** because there are so few customers. You'll see why below.
+
+**How our runs went.** In January 2027 we went through these steps ten times, five on the workhorse tier and five on the fast one. Every answer got 10 points the first time and 3 with the rule. In the new chat, nine said 3 and one gave both numbers. All five on the workhorse tier said that one day was at least partly their own decision. On the fast tier, two of the five said it came from the file. The fast tier also got small things wrong in the line it wrote for us to keep. One said that Gwen had agreed to the rule, and she hadn't. Another left blanks for the names and the date. That's the one where the new chat gave both numbers, because it couldn't tell if anybody had agreed to the rule.
+</LookFor>
+
+**What the terminal version adds:** there, the agent counts the 144 rows itself with a small program, and saves your rule in the team's file, where the next session finds it without your help.
+
+</InChat>
+
 </AgentLab>
 
 </Step>
@@ -126,7 +199,7 @@ This explains a lot of arguments about numbers at work, and it happens to expert
 
 ## Write down what only you know
 
-We ran prompt 1 from the lab eight times in December 2026, on the workhorse tier. In four runs the two-day rule was in the team's file, and in the other four it wasn't. The prompt was the same each time and never mentioned it.
+We ran prompt 1 from the terminal version of the lab eight times in December 2026, on the workhorse tier. In four runs the two-day rule was in the team's file, and in the other four it wasn't. The prompt was the same each time and never mentioned it.
 
 | | Rule not written down | Rule in the team's file |
 |---|---|---|
@@ -138,7 +211,7 @@ The 12 came from one customer whose fourth week ended on the day of the export, 
 
 Even without the rule, the agent noticed that the answer depended on this choice, and all four times it showed that two days would give a much smaller number. It also said that the groups were too small to tell the board anything. What it couldn't do was say which choice was right, because that depends on an email it had never heard of.
 
-Each run took about a minute, and doing the same work by hand could easily take an hour. So the time you save is real, and you can spend a few minutes of it on two things. Read the choices the agent made, because you may know something about one of them. And when you do, put the rule **in the file, with the reason**, instead of only saying it in the conversation. Then it's there for your next session, and for anybody else who uses the folder.
+Each run took about a minute, and doing the same work by hand could easily take an hour. So the time you save is real, and you can spend a few minutes of it on two things. Read the choices the agent made, because you may know something about one of them. And when you do, put the rule **in the file, with the reason**, instead of only saying it in the conversation. Then it's there for your next session, and for anybody else who uses the folder. If you work in a chatbot, keep the line in a note and paste it in with the question.
 
 Try it with a different number.
 

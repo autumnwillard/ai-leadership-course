@@ -119,7 +119,7 @@ The engineer didn't have to write this alone, and neither did Jordan. Jordan kne
   ]}
 >
 
-You need Node.js 22 or later, and git. Paste the setup command above into your terminal. It opens Claude Code in a small copy of the program that works out Larkspur's reminder texts. Then paste this line, which turns the folder into a git project. It also leaves some of Raj's half-finished work in the folder, because real folders often have some:
+You need Node.js 22 or later, and git. The setup command above copies the small program that works out Larkspur's reminder texts, and opens Claude Code there. If you use its desktop app or a different agent, the setup shows you how to open the folder there. Then paste this line, which turns the folder into a git project. It also leaves some of Raj's half-finished work in the folder, because real folders often have some:
 
 <Prompt label="Set up the project" text={`! bash setup.sh`} />
 
@@ -127,13 +127,20 @@ You need Node.js 22 or later, and git. Paste the setup command above into your t
 
 <Prompt label="Prompt 1: just fix it" text={`Fix the ticket in ticket.md. Don't commit it.`} />
 
-Read what the agent says at the end, all of it. Write down each question it asks, and who at Larkspur could answer it. Would you send this out today? Decide before you go on, and then type `/exit`.
+Read what the agent says at the end, all of it. Write down each question it asks, and who at Larkspur could answer it. Would you send this out today? Decide before you go on, and then leave the agent. In Claude Code, type `/exit`.
 
 **2. The same ticket, with the steps.** This opens Claude Code again, in plan mode and in its own copy of the project. The copy doesn't have Raj's work in it, or the fix you've just made.
 
 <Prompt
   label="Your terminal"
   text={`cd ~/starboard-labs/e2-1-same-ticket-twice && claude --permission-mode plan --worktree quiet-hours`}
+/>
+
+If you use a desktop app or another agent, run this line instead. It makes the same kind of copy, in a folder called `quiet-hours` inside the lab folder. Open that folder in your app, or start your agent there, and set it to plan first.
+
+<Prompt
+  label="Your terminal, for a desktop app or another agent"
+  text={`cd ~/starboard-labs/e2-1-same-ticket-twice && git worktree add quiet-hours && cd quiet-hours`}
 />
 
 <Prompt
@@ -147,7 +154,7 @@ Leave alone: the wording of the texts, and the number of hours that each clinic 
 In the plan, list every choice that the ticket leaves open. For each one, say what you'd pick, and what that would mean for Drew, who has a 9:00 appointment at Quayside Podiatry. Mark the ones that Sam should decide.`}
 />
 
-Don't approve the plan yet. Read the choices, and look at what each one means for Drew. Then choose to keep planning, and give the agent Sam's answers:
+Don't approve the plan yet. Read the choices, and look at what each one means for Drew. Then tell the agent to keep planning, and give it Sam's answers:
 
 <Prompt
   label="Prompt 3: what Sam said"
@@ -161,7 +168,7 @@ Don't approve the plan yet. Read the choices, and look at what each one means fo
 Once I approve the plan, build it. Don't commit it. Then run npm test and node preview.mjs, and show me each reminder that moved, with its old and new time copied from the output. Then tell me anything you decided that Sam and I didn't.`}
 />
 
-Approve the plan when it matches. When the agent has finished, look at the list of reminders that moved. Then type `/exit`, and if it asks about the worktree, choose to **keep** it.
+Approve the plan when it matches. When the agent has finished, look at the list of reminders that moved. Then leave the agent, and if it asks about the worktree, choose to **keep** it.
 
 **3. Compare them.** This tries both versions on eight new bookings. The agent has been told not to open the script, so run it yourself:
 

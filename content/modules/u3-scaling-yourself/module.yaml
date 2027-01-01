@@ -70,6 +70,8 @@ lessons:
       title: "Let an agent work while you're away"
       minutes: 20
       where: terminal
+      agent: cli
+      elsewhere: "Written instructions, limits and a check in the morning are just as useful with another agent that can work alone. Codex, for example, has `codex exec`, which can only read files until you allow more. This lab's script uses Claude Code's own limits, so it only works there."
       whereWhy: "The run happens with nobody at the keyboard, so its limits have to be set on the command line."
       folder: u3-2-overnight
   - slug: 02-two-agents-at-once
@@ -100,6 +102,8 @@ lessons:
       title: "Run two agents at the same time"
       minutes: 15
       where: terminal
+      agent: cli
+      elsewhere: "Sharing out the jobs and reading the results together is the same in any agent that can give each job its own copy of the folder. The desktop apps for Claude and ChatGPT both offer that as Worktree when you start a session, but the copies may not get the names that this lab's commands use."
       whereWhy: "Each agent works in its own copy of a folder, and you put the results together yourself."
       folder: u3-3-two-agents
   - slug: 03-hooks
@@ -136,7 +140,9 @@ lessons:
       title: "Stop an agent from breaking a rule"
       minutes: 12
       where: terminal
-      whereWhy: "Hooks are a Claude Code feature that runs on your machine, before the agent's action goes through."
+      agent: claude
+      elsewhere: "Some others have hooks too. Codex looks for a project's hooks in `.codex/hooks.json`, and a hook there can also stop a change before it's made. It doesn't use the settings that this lab installs in `.claude/`, so you'd have to write your own."
+      whereWhy: "You install a hook in Claude Code's settings. It runs on your computer, before the agent's action goes through."
       folder: u3-4-hooks
   - slug: 05-debug-a-bad-session
     deeper: true
@@ -168,6 +174,8 @@ lessons:
       title: "Find what caused an agent's mistake, and fix it"
       minutes: 12
       where: terminal
+      agent: claude
+      elsewhere: "Tracing a mistake back to a file works with any agent. Before the second run, save a copy of your corrected `setup/CLAUDE.md` as `setup/AGENTS.md`, the name that many other agents look for, and then start yours inside `setup/`."
       whereWhy: "You change the setup files, then rerun the same brief in a fresh session to see if the cause is gone."
       folder: u3-5-debug-session
   - slug: 06-when-to-use-a-subagent
@@ -212,6 +220,8 @@ lessons:
         for: "What to put in a subagent's instructions"
       - fact: subagent-transcript
         for: "Opening a subagent's work to see its message"
+      - fact: desktop-background-tasks
+        for: "Opening a subagent's work in the desktop app"
       - fact: subagent-background-default
         for: "Permission questions that come from a subagent"
       - fact: subagent-claude-md
@@ -226,6 +236,8 @@ lessons:
       title: "Tell a subagent what it needs to know"
       minutes: 15
       where: terminal
+      agent: claude
+      elsewhere: "Some others can start subagents too. In Codex, you ask for one in the same way, and you can open its work from the conversation. The four parts of a good message are the same, but the forks and the `/tasks` command in this lab are Claude Code's."
       whereWhy: "Claude Code starts the subagent, and you can open its work to see what it was told and what it read."
       folder: u3-7-brief-a-subagent
   - slug: 08-build-a-reviewer
@@ -260,6 +272,8 @@ lessons:
       title: "Build a subagent that checks your work"
       minutes: 15
       where: terminal
+      agent: claude
+      elsewhere: "The instructions in prompt 4 are just as good for a reviewer in another agent. Codex keeps its own in `.codex/agents/`, in a different file format. A reviewer there has the same permissions as the agent that starts it, so set that one to read-only if the reviewer mustn't change your files."
       whereWhy: "The reviewer is a small file that Claude Code reads from your project folder."
       folder: u3-8-reviewer
   - slug: 09-choose-a-connection
@@ -316,6 +330,8 @@ lessons:
       title: "Let an agent change things in a shared tool"
       minutes: 15
       where: terminal
+      agent: claude
+      elsewhere: "Asking for a list first and trying two before the rest is the same in any agent. The connection and the rule against deleting go in your agent's own settings. In Codex, that's `.codex/config.toml`, and the setting for turning off a tool is `disabled_tools`."
       whereWhy: "Claude Code connects to a practice issue tracker that runs on your computer, so nothing real can change."
       folder: u3-10-shared-tracker
   - slug: 11-check-a-connected-agent
@@ -344,6 +360,8 @@ lessons:
       title: "Check what an agent did in another system"
       minutes: 15
       where: terminal
+      agent: claude
+      elsewhere: "Comparing the report with the record is the same for any agent and any tool. Here, the practice tracker and the files your agent should leave alone are set up in Claude Code's settings. Another agent needs the connection added in its own settings, such as `.codex/config.toml` for Codex."
       whereWhy: "Claude Code reads and changes a practice issue tracker on your computer, and you can open its record of every change."
       folder: u3-11-check-the-record
   - slug: 08-shorten-claude-md
@@ -380,6 +398,8 @@ lessons:
       title: "Keep your CLAUDE.md short"
       minutes: 15
       where: terminal
+      agent: claude
+      elsewhere: "The question to ask of each line is the same for `AGENTS.md`, the notes file that Codex and many others read. Codex looks for a project's skills in `.agents/skills/`, so the newsletter steps would go there."
       whereWhy: "Claude Code loads the file by itself, and you can compare its work before and after your cuts."
       folder: u2-8-shorten
   - slug: 09-share-claude-md
@@ -418,5 +438,7 @@ lessons:
       title: "Find rules that contradict each other"
       minutes: 15
       where: terminal
+      agent: claude
+      elsewhere: "Codex also reads several files together, from the project's top folder down to yours, but they're called `AGENTS.md`. Its guide says that the file closest to you overrides the others. It's still worth finding rules that clash, because you may not want the closest one to win."
       whereWhy: "Claude Code loads three files of rules at once, and you can list which ones it read."
       folder: u2-10-conflicts/customer-emails

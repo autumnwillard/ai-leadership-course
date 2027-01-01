@@ -198,7 +198,7 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
 - **Small screens:** under 760px the crumbs and Back take a second row (hidden on home) and the Esc hint hides. Under 560px the toggles are icon-only (the word stays as the accessible name) and the due chip shows its icon and count ("Review: 3 due" stays the name).
 - **Settings** (`/settings`) hosts the same Sound and Motion as labelled `role="switch"` rows; both share `useHudPrefs()` in `hud-toggles.tsx`, so they stay in sync.
 - **"I can't run a terminal"** (`LabsPref`, in Settings and in U0.2's "What you'll need") is stored in `localStorage["sb-labs"]` and applied as `html[data-labs="off"]` by the same script. The server can't know it, so both versions are in the markup, and `.labs-only` / `.nolabs-only` show one. Use those classes for anything that mentions lab time. Labs with a chat version show that one and still count in the times. `LabGate` replaces each of the others with a one-line note and a "Show the lab" button.
-- **"In a terminal" / "In a chatbot"** (`LabWhere`, radios at the top of a lab that has an `<InChat>`) is stored in `localStorage["sb-lab-in"]` and applied as `html[data-lab-in="chat"]` by the same script. Both versions are in the markup, and `.in-terminal` / `.in-chat` show one.
+- **"In a terminal or an app" / "In a chatbot"** (`LabWhere`, radios at the top of a lab that has an `<InChat>`) is stored in `localStorage["sb-lab-in"]` and applied as `html[data-lab-in="chat"]` by the same script. Both versions are in the markup, and `.in-terminal` / `.in-chat` show one.
 - **Skip link** to `#main` is kept, and so is the Settings link.
 
 ### 5.2 Home (`/`)

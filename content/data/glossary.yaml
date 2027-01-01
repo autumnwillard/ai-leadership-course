@@ -42,6 +42,30 @@ terms:
     related: [agent, agent-loop, permission-mode, compaction]
     lessons: [e1-piloting-coding-agents/02-designing-a-fair-bake-off]
 
+  - id: terminal
+    term: Terminal
+    aliases: [command line, CLI, command prompt]
+    category: agents
+    short: "A window where you type commands and press Enter, instead of clicking. An agent started there works in the folder you're in."
+    long: >-
+      Your computer already has one, though it looks a little different on Mac, Windows and Linux.
+      It's handy for agents because one command can be copied, shared, or started by another program with nobody watching.
+      A common misconception is that the AI is smarter there; an agent in a desktop app can use the same model and do most of the same work.
+    related: [desktop-app, agent, headless-run]
+    lessons: [u1-agent-craft/01-the-agent-loop-felt]
+
+  - id: desktop-app
+    term: Desktop app (AI)
+    aliases: [desktop client]
+    category: agents
+    short: "A program you install and open in its own window. Some are only a chat, and some have an agent that works in your folders."
+    long: >-
+      What matters is what the app can reach, so look for a way to choose a folder on your computer.
+      It suits people who want to click, see changes as they happen and skip the terminal.
+      A common misconception is that installing the app gives the AI access to your files; the ones with an agent usually ask you to choose a folder first.
+    related: [terminal, agent, permission-mode]
+    lessons: [u1-agent-craft/01-the-agent-loop-felt]
+
   - id: tool-use
     term: Tool use
     aliases: [tool call, function calling, tools]

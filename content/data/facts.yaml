@@ -2070,6 +2070,16 @@
   notes: 'See Know what subagents cost ("it would otherwise ride along for the rest of the session") and the table of older advice near the end of the page.'
   tags: [u3]
 
+- id: desktop-background-tasks
+  claim: "In the Code tab of Claude's desktop app, the Background tasks pane lists the session's subagents, and clicking one shows its output."
+  source: https://code.claude.com/docs/en/desktop
+  sourceTitle: 'Claude Code docs, "Desktop application"'
+  date: "2027-01-01"
+  checked: "2027-01-01"
+  confidence: primary
+  notes: 'See Watch background tasks. The page says output, and does not say whether the message the subagent was given is shown.'
+  tags: [u3]
+
 - id: subagent-transcript
   claim: 'In the terminal, you can type /tasks and press Enter on a subagent to open its transcript, including after it has finished.'
   source: https://code.claude.com/docs/en/sub-agents
@@ -3257,3 +3267,83 @@
   confidence: primary
   notes: 'Claude: "Free for everyone", $0, with limited usage every 5 hours and every week. ChatGPT (https://chatgpt.com/pricing): "The free version of ChatGPT is available to everyone." Neither page is dated, and plans change often.'
   tags: [u0]
+
+- id: mcp-add-other-agents
+  claim: 'Codex and GitHub Copilot CLI each have a command that adds an MCP server, and both save it in your own settings, for every folder.'
+  source: https://learn.chatgpt.com/docs/extend/mcp
+  sourceTitle: 'ChatGPT docs, "Model Context Protocol"'
+  date: "2027-01-01"
+  checked: "2027-01-01"
+  confidence: primary
+  notes: '`codex mcp add <name> -- <command>` writes to ~/.codex/config.toml by default; a trusted project can have its own .codex/config.toml. `copilot mcp add` writes to ~/.copilot/mcp-config.json (https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference). Neither page is dated.'
+  tags: [u2]
+
+- id: codex-chooses-skills-by-name
+  claim: 'Codex looks for a project''s skills in .agents/skills, and since version 0.176.0 its command-line version lists only their names to the model by default, and not their descriptions.'
+  source: https://learn.chatgpt.com/docs/build-skills
+  sourceTitle: 'ChatGPT docs, "Build skills"'
+  date: "2027-01-01"
+  checked: "2027-01-01"
+  confidence: primary
+  notes: '"The default list includes only names and locations." "If the task appears only in a skill''s description, mention the skill explicitly or give it a name that describes the task." The page is undated.'
+  tags: [u2]
+
+- id: undo-other-agents
+  claim: 'In GitHub Copilot CLI, /undo can take back the conversation only, or the conversation and the files.'
+  source: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference
+  sourceTitle: 'GitHub Docs, "GitHub Copilot CLI command reference"'
+  date: "2027-01-01"
+  checked: "2027-01-01"
+  confidence: primary
+  notes: 'It "also restore[s] the files Copilot changed in that turn, and later discarded turns", skipping any you have edited since. Grok Build''s /rewind leaves files changed (https://docs.grok.com/build/features/sessions). Claude''s desktop app guide (https://code.claude.com/docs/en/desktop) does not mention rewinding.'
+  tags: [u1]
+
+- id: claude-same-engine-everywhere
+  claim: 'Claude Code runs on the same underlying engine in a terminal, in the desktop app and elsewhere, and the desktop app lets you use it without a terminal.'
+  source: https://code.claude.com/docs/en/platforms
+  sourceTitle: 'Claude Code docs, "Platforms and integrations"'
+  date: "2027-01-01"
+  checked: "2027-01-01"
+  confidence: primary
+  notes: '"Claude Code runs the same underlying engine everywhere, but each surface is tuned for a different way of working." "If you''d rather not use a terminal, Desktop gives you the same engine with a graphical interface." The page is undated.'
+  tags: [u1]
+
+- id: claude-desktop-local-folders
+  claim: 'Claude''s combined chat and Cowork can read, organize and create files in a folder on your computer, once you give it access in the desktop app. It reaches them only while the desktop app is open.'
+  source: https://claude.com/docs/cowork/overview
+  sourceTitle: 'Claude docs, "Claude Cowork and chat in one conversation"'
+  date: "2027-01-01"
+  checked: "2027-01-01"
+  confidence: primary
+  notes: '"in Claude Desktop, give Claude access to a folder on your computer so it can read, organize, and create files there." "Claude reaches your local files, the built-in browser, and computer use only while Claude Desktop is open." Paid plans; being rolled out, so some accounts still have Chat and Cowork as separate options.'
+  tags: [u1]
+
+- id: claude-desktop-no-scripting
+  claim: 'Claude Code in the desktop app is interactive only. Running it from a script with --print isn''t available there, and there''s no per-session version of --allowedTools.'
+  source: https://code.claude.com/docs/en/desktop#coming-from-the-cli
+  sourceTitle: 'Claude Code docs, "Use Claude Code Desktop"'
+  date: "2027-01-01"
+  checked: "2027-01-01"
+  confidence: primary
+  notes: '"Not available. Desktop is interactive only." The app does have its own scheduled tasks. It can show HTML, PDF and video files in a pane beside the conversation. A spending limit (--max-budget-usd) works in print mode only, per the CLI reference.'
+  tags: [u1]
+
+- id: claude-desktop-needs-plan
+  claim: 'Claude Code in the desktop app needs a Pro, Max, Ultra, Team or Enterprise plan. It''s in the Code tab, and you choose a folder on your computer to start.'
+  source: https://code.claude.com/docs/en/desktop-quickstart
+  sourceTitle: 'Claude Code docs, "Get started with the desktop app"'
+  date: "2027-01-01"
+  checked: "2027-01-01"
+  confidence: primary
+  notes: 'For macOS, Windows and Linux (beta). The page links to an exception for Console API keys and third-party providers.'
+  tags: [u1]
+
+- id: claude-code-asks-to-trust-folder
+  claim: 'Claude Code asks whether you trust a folder when you start it in one you haven''t trusted before.'
+  source: https://code.claude.com/docs/en/security
+  sourceTitle: 'Claude Code docs, "Security"'
+  date: "2027-01-01"
+  checked: "2027-01-01"
+  confidence: primary
+  notes: '"In an interactive session, Claude Code shows the workspace trust dialog when you start it in a folder you haven''t trusted." Sessions with -p don''t show it.'
+  tags: [u1]

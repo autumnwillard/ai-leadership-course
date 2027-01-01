@@ -12,7 +12,7 @@ git init -q -b main .
 git config user.name "Larkspur Lab"
 git config user.email "lab@larkspur.example.com"
 git config commit.gpgsign false
-echo ".claude/worktrees/" > .gitignore
+printf '.claude/worktrees/\nquiet-hours/\n' > .gitignore
 git add .
 git commit -q -m "Reminder times before LARK-418"
 

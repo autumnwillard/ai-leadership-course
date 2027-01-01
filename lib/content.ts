@@ -31,9 +31,17 @@ const LabMeta = z.object({
   folder: z.string().optional(),
   /** The lesson has a chat version of it too (`<InChat>`), so "I can't run a terminal" doesn't hide it. */
   chat: z.boolean().default(false),
+  /**
+   * Which agents can do it. `any`: one that can open files and run commands. `claude`: it's about something
+   * Claude Code loads or does (the terminal or its desktop app). `cli`: only Claude Code in a terminal.
+   */
+  agent: z.enum(["any", "claude", "cli"]).default("claude"),
+  /** For `claude` and `cli`: which part of the idea holds in other agents, in a sentence or two. */
+  elsewhere: z.string().optional(),
   /** Permission mode the setup command starts Claude Code in. Never rely on the built-in default: it changes. */
   mode: LabMode.default("manual"),
-}).refine((l) => !l.chat || (l.where === "either" && l.folder), "a lab with a chat version needs `where: either` and a folder");
+}).refine((l) => l.chat === (l.where === "either") && (!l.chat || l.folder), "`where: either` is for labs with a chat version (`chat: true`), and those need a folder")
+  .refine((l) => l.agent !== "any" || !l.elsewhere, "a lab for any agent doesn't need `elsewhere`");
 
 const LessonGoal = z.object({
   /** Finishes "After this lesson you can…", starting with a verb someone could watch you do. */

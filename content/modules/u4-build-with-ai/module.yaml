@@ -38,6 +38,7 @@ lessons:
       title: "Build a page that writes your weekly update"
       minutes: 15
       where: terminal
+      agent: any
       whereWhy: "The agent builds a page in the folder and tries it on the files there. You open the page by double-clicking it."
       folder: u4-1-make-a-tool
       mode: acceptEdits
@@ -67,6 +68,7 @@ lessons:
       title: "Get proof for a page that somebody else built"
       minutes: 15
       where: terminal
+      agent: any
       whereWhy: "The agent opens the page in a browser on your computer, uses it, and saves pictures you can look at."
       folder: u4-2-prove-it
       mode: acceptEdits
@@ -95,6 +97,7 @@ lessons:
       title: "Hand over the whole job"
       minutes: 20
       where: terminal
+      agent: any
       whereWhy: "The agent reads a folder of notes, builds a working page there and tries it in a browser while you're away."
       folder: u4-3-test-shelf
   - slug: 04-make-it-good
@@ -138,6 +141,8 @@ lessons:
       title: "Build a tool that finds your promises"
       minutes: 20
       where: terminal
-      whereWhy: "The agent builds a small program in the lab folder, and the program asks Claude about one message at a time."
+      agent: cli
+      elsewhere: "Marking examples first and scoring against them is the same whatever you build with. The AI step in this lab runs the `claude` command, so it needs Claude Code. Programs can use other agents in a similar way, for example with `codex exec`."
+      whereWhy: "The agent builds a small program in the lab folder, and the program runs Claude Code once for each message."
       folder: u4-5-promise-finder
       mode: acceptEdits

@@ -1,0 +1,23 @@
+Merrow runs 30 small hotels. In March 2026 it bought an AI assistant that helps staff answer guests' questions and sort out bookings.
+
+These numbers were counted from usage-export.csv, a file downloaded from the assistant's admin page on October 1, 2026. It has one row for each person: their team, the day they first opened the assistant, how many days they used it in September 2026, and how many requests from guests they finished in a typical week in September 2025 (before Merrow had the assistant) and in September 2026.
+
+Table 1: everybody in the export, by how many days they used the assistant in September 2026
+
+days_used,people,requests_a_week_sep_2025,requests_a_week_sep_2026
+no days,29,927,895
+1 to 3 days,81,2483,2405
+4 or more days,126,5040,5544
+everybody,236,8450,8844
+
+The requests are added up for the whole group. Divide by the number of people to get the requests for each person.
+
+Table 2: the same people, by team
+
+team,people,no_days,1_to_3_days,4_or_more_days
+Front desk,112,11,31,70
+Reservations,52,3,11,38
+Events,28,3,13,12
+Duty managers,26,7,15,4
+Housekeeping leads,18,5,11,2
+everybody,236,29,81,126

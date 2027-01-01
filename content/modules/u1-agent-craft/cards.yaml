@@ -34,6 +34,16 @@ cards:
       - "Tells the agent what the list is for, or what counts as a task."
       - "Adds anything they know that isn't in the notes."
 
+  - id: u1.c.which-place
+    lesson: 01-the-agent-loop-felt
+    objective: u1.loop
+    prompt: "A colleague has 60 customer letters in a folder and wants the old phone number in them replaced. They've been pasting the letters into a chat one at a time, and they're on letter nine. They've heard that a terminal is \"the powerful one\", but they've never used one. What do you suggest?"
+    answer: "Use an agent, because it can open the folder, change each letter and then check that the old number is gone from all 60. In a chat, they have to carry every letter in and out. It doesn't have to be in a terminal. If they have a desktop app with an agent in it, that can do the same job, and the AI isn't smarter in a terminal. They should check first that their app does have an agent and can open a folder."
+    rubric:
+      - "Suggests an agent that can reach the folder, so nobody has to carry 60 letters."
+      - "Says that an agent in a desktop app or a terminal would do, and doesn't call the terminal smarter."
+      - "Notes that not every desktop app can open a folder."
+
   # 02 · Tell an agent what you want, and how to check it
   - id: u1.c.numbers-dont-match
     lesson: 02-goal-a-way-to-check-it

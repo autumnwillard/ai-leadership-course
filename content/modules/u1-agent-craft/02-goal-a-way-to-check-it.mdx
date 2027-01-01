@@ -134,7 +134,7 @@ A check like this covers the facts. It can't tell you whether you asked the righ
   ]}
 >
 
-Paste the setup command above into your terminal. It opens Claude Code in a practice folder. If you haven't installed it yet, U1.1 shows you how. The tickets, the comments from customers who cancelled and the sales notes are in `feedback/`, and `context.md` explains the decision the team has to make.
+The setup command above opens Claude Code in a practice folder. If you use its desktop app or a different agent, the setup shows you how to open the folder there. If you haven't installed Claude Code yet, U1.1 shows you how. The tickets, the comments from customers who cancelled and the sales notes are in `feedback/`, and `context.md` explains the decision the team has to make.
 
 Start with the short request. The agent will ask before it saves a file, so say yes.
 
@@ -143,7 +143,7 @@ Start with the short request. The agent will ask before it saves a file, so say 
   text={`Summarize the customer feedback about sync problems in feedback/ so we can decide whether to fix sync before the redesign. Save it as summary-1.md.`}
 />
 
-Read `summary-1.md`. Write down how many customers it says are affected, and what it thinks the team should do. Then type `/clear`, which starts a new conversation, so the agent can't look back at this one.
+Read `summary-1.md`. Write down how many customers it says are affected, and what it thinks the team should do. Then start a new conversation, so the agent can't look back at this one. In Claude Code, type `/clear`.
 
 Now paste the brief. Before you send it, **replace the line in square brackets with what Lena told you**, in your own words. It's in the first step of this lesson if you need to look.
 
@@ -173,7 +173,7 @@ We ran each request three times in December 2026, on the workhorse tier. All six
 
 **Now write a brief yourself.** Sam, in Support, asks you: "Who should I phone before their contract comes up?" Sam only has time for customers who still have a calendar problem, with Outlook or Google, and whose contract renews by the end of March 2027. Sam also mentions that they spoke to Oakline Salons this morning, so that one's done.
 
-Type `/clear`, then write the request in your own words, with a check the agent can run. You should end up with three customers: Northwind Dental, Brightpath Clinics and Harbor Physio. If Oakline Salons is there too, see whether you passed on what Sam told you. If Pinecrest Vet is, the agent included a problem that's already fixed.
+Start another new conversation, then write the request in your own words, with a check the agent can run. You should end up with three customers: Northwind Dental, Brightpath Clinics and Harbor Physio. If Oakline Salons is there too, see whether you passed on what Sam told you. If Pinecrest Vet is, the agent included a problem that's already fixed.
 
 <InChat files={["context.md", "feedback/tickets.csv", "feedback/exit-survey.md", "feedback/sales-notes.md"]}>
 

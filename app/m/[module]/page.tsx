@@ -281,7 +281,7 @@ function LessonList({ m, rows, deeper }: { m: ModuleMeta; rows: Row[]; deeper: b
                 {!written && (
                   <span className="chip mod-unwritten">Coming later</span>
                 )}
-                {written && l.lab && <LabTag where={l.lab.where} />}
+                {written && l.lab && <LabTag where={l.lab.where} agent={l.lab.agent} />}
                 {written && (
                   <span className="mod-min">
                     <LessonTime time={lessonTime(l)} />
