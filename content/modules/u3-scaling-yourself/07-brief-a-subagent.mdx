@@ -128,7 +128,7 @@ Support's call notes are in calls/. Don't open them, because we'll send a subage
 
 A fork is a special kind of subagent that has seen your conversation. You don't want one here, because you're testing the message. If you're asked whether the subagent can run a command, check that it only reads the notes, and say yes.
 
-**Look at the message it got.** Type `/tasks`, choose the subagent and press Enter. That [opens everything the subagent did](https://code.claude.com/docs/en/sub-agents#finished-subagents-in-the-panel-and-task-list). Scroll up to the start, and you'll see the message it was given. If the subagent isn't in the list, look under "Earlier in this session". Press Esc to go back.
+**Look at the message it got.** Type `/tasks`, choose the subagent and press Enter. That [opens everything the subagent did](https://code.claude.com/docs/en/sub-agents#finished-subagents-in-the-panel-and-task-list). Scroll up to the start, and you'll see the message it was given. If the subagent isn't in the list, look under "Earlier in this session". Press Esc to go back. In the desktop app, open the [Background tasks pane](https://code.claude.com/docs/en/desktop#watch-background-tasks) and click the subagent. If you can't see the message there, ask your agent to show you word for word what it sent.
 
 Compare the report with the rules in prompt 1. Which customers would you take off before Marcus sees it?
 
@@ -144,7 +144,7 @@ Compare the report with the rules in prompt 1. Which customers would you take of
 When it's done, show me its report just as it came back.`}
 />
 
-Open this subagent with `/tasks` too, and read its message. Is everything you've decided in there? Did your agent add something you didn't say?
+Open this subagent in the same way, and read its message. Is everything you've decided in there? Did your agent add something you didn't say?
 
 **Check three findings.** Pick three from the second report and open the files they name. They're short, and any text editor will do. If you're not sure which ones to pick, try a customer whose call was mostly about something else, one that the subagent couldn't decide about, and one that called more than once.
 

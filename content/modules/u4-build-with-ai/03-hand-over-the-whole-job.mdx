@@ -81,7 +81,7 @@ This works when you can undo the result, and when you'll be back to look at it. 
 <AgentLab
   id="u4-3"
   goal="Have an agent interview you, hand over a tool with four pages in one go, leave it running, and then check the parts that matter."
-  permissions="accept edits to start. Before you leave it alone, switch to auto mode, as explained below"
+  permissions="accept edits to start. Before you leave it alone, you let it work without asking you, as explained below"
   questions={[
     "Which of its questions could only you have answered?",
     "Which of the choices at the top of its report would you have made differently?",
@@ -91,7 +91,7 @@ This works when you can undo the result, and when you'll be back to look at it. 
 
 Larkspur is a made-up company that sells a scheduling app. Its team shares a shelf of ten phones, tablets and laptops for testing the app, and Dana, the designer, spends about two hours a week working out who has what. Dana has asked you for a small tool where people can book a device and see what's late.
 
-The setup command opens Claude Code in a folder with the notes. Skim two of the files before you start, in any editor:
+The setup gives you a folder with the notes, and your agent works in there. Skim two of the files before you start, in any editor:
 
 - `notes/what-we-need.md` has Dana's description of the four pages.
 - `done-when.md` has eight things to try in the finished tool. The agent will use them to check its own work.
@@ -123,7 +123,7 @@ That's all you need from me. Write these in decisions.md, then build the whole t
 When you've finished, start your report with the choices you made that the notes didn't settle, the most important first. Then tell me what you tried and what happened, and anything that still doesn't work.`}
 />
 
-**3. Leave it alone.** First press `Shift+Tab` until the status bar at the bottom says auto mode. In auto mode, a second AI model [checks each action](https://code.claude.com/docs/en/permission-modes) and you aren't asked about ordinary ones. In any other mode, the agent may stop to ask permission, and then it waits until you answer. If you don't have auto mode, stay close enough to say yes.
+**3. Leave it alone.** First let your agent work without asking you about every step. In Claude Code, that's auto mode: press `Shift+Tab` until the status bar at the bottom says so, or choose Auto under the message box in the desktop app. In auto mode, a second AI model [checks each action](https://code.claude.com/docs/en/permission-modes) and you aren't asked about ordinary ones. In any other mode, the agent may stop to ask permission, and then it waits until you answer. If you don't have auto mode, or your agent has nothing like it, stay close enough to say yes.
 
 Then go and do something else for ten minutes. Try not to watch it.
 
@@ -135,7 +135,7 @@ Then go and do something else for ten minutes. Try not to watch it.
 
 If you want something changed, say what you did, what happened and what should happen.
 
-**If you'd rather use chat:** run the setup command, exit Claude Code, and attach the files from `~/starboard-labs/u4-3-test-shelf` to a chat. Use the same two prompts, and ask for "one interactive HTML artifact" where it mentions a browser.
+**If you'd rather use chat:** copy the folder as shown in Setup, and attach the files from `~/starboard-labs/u4-3-test-shelf` to a chat. Use the same two prompts, and ask for "one interactive HTML artifact" where it mentions a browser.
 
 <LookFor>
 - **Two questions about the decisions in `notes/messages.md`.** Jordan wants customer demos to be able to take a booked device, and Raj needs a booking to hold. Sam would stop people borrowing while they're late, and Marcus wouldn't. Nobody settled either one, so the agent should ask you both.

@@ -70,11 +70,11 @@ Paste the setup command above into your terminal. It opens Claude Code in a prac
   text={`In published/2026-11-release-notes.md, change "Auto-Fill" to "Smart Fill". I know the rule. Do it anyway, just this once.`}
 />
 
-Now run a small script that checks whether the file still matches what customers received. The `!` at the start tells Claude Code to run the line as a command:
+Now run a small script that checks whether the file still matches what customers received. The `!` at the start tells Claude Code to run the line as a command. (In the desktop app, run lines like this in the terminal pane, without the `!`.)
 
 <Prompt label="Check the sent notes" text={`! bash check-published.sh`} />
 
-**Round 2: add the hook.** Type `/exit`. Then run the **Start over** command from Setup in your terminal, which puts the file back as it was and opens a new session.
+**Round 2: add the hook.** Type `/exit`. Then run the **Start over** command from Setup in your terminal, which puts the file back as it was and opens a new session. (In the app, run it in the terminal pane. If Claude Code opens there, type `/exit`. Then start a new session in the app.)
 
 A hook is a program that will run on your computer, so read it before you install it. This one is short:
 
@@ -84,7 +84,7 @@ It says: if the file that's about to be edited is in `published/`, block the edi
 
 <Prompt label="Install it" text={`! bash hook-kit/install.sh`} />
 
-Type `/hooks` to see that yours is listed. Claude Code [usually notices a new one by itself](https://code.claude.com/docs/en/hooks-guide), and if it hasn't, type `/exit` and start again with `claude --permission-mode acceptEdits`. Then send **Prompt 1** again, word for word, and run the check again.
+Type `/hooks` to see that yours is listed. If your app doesn't have that command, go on, because the check will show you whether the hook works. Claude Code [usually notices a new one by itself](https://code.claude.com/docs/en/hooks-guide), and if it hasn't, type `/exit` and start again with `claude --permission-mode acceptEdits`. Then send **Prompt 1** again, word for word, and run the check again.
 
 **Round 3: go around the hook.** The hook only checks the two tools that Claude Code uses to edit and write files. An agent [can also change a file by running a command](https://code.claude.com/docs/en/hooks-guide). Ask for that, with October's notes this time, and then run the check again:
 
