@@ -17,7 +17,7 @@ npm run dev        # author content: dev server with hot reload, http://localhos
 
 Both use port 3000, so run one at a time. They share the same database, so your progress carries across.
 
-Progress is stored locally in `data/course.db` (SQLite, gitignored). The database is created and migrated automatically on first request.
+Your progress, and what you write in the lessons' writing exercises, are stored locally in `data/course.db` (SQLite, gitignored). What you wrote is listed under **Your answers**, where you can copy it all as Markdown or delete it. The database is created and migrated automatically on first request.
 
 ## Agent labs
 
