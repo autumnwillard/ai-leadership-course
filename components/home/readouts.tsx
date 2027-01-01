@@ -301,6 +301,22 @@ export function readouts(m: HomeModel): Record<string, ReactNode> {
         )}
       </>
     ),
+    answers: (
+      <>
+        <H>Your answers</H>
+        {m.answers.count ? (
+          <p className="read-big">
+            <span className="num">{m.answers.count}</span> {m.answers.count === 1 ? "answer" : "answers"}
+          </p>
+        ) : (
+          <p className="read-big">Nothing written yet</p>
+        )}
+        <p>Some lessons ask you to write a reply or a plan. What you write is saved on this computer, so you can find it here and copy it.</p>
+        <Go href="/answers" solid={false}>
+          Open your answers
+        </Go>
+      </>
+    ),
     codex: (
       <>
         <H>Codex</H>

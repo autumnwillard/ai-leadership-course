@@ -6,6 +6,7 @@ import path from "node:path";
 import { getCourse, getOutline, type LabMeta, type OutlineLesson } from "./content";
 import { getGlossary } from "./glossary";
 import {
+  getAllWrittenAnswers,
   getCompletedLabIds,
   getDiagnosticResult,
   getLessonProgressMap,
@@ -84,6 +85,8 @@ export type HomeModel = {
   blocks: { id: string; title: string; done: number; total: number }[];
   labs: { done: number; total: number; next: HomeLesson | null };
   review: { due: number; eligible: number; nextDueIn: string | null; upNext: { prompt: string; from: string; missed: boolean }[] };
+  /** What they've written in lessons (/answers). */
+  answers: { count: number };
   codex: { terms: number };
   diagnostic: {
     taken: boolean;
@@ -115,6 +118,8 @@ export type HomeModel = {
     /** The block of the focus module (the Progress highlight). */
     focusBlock: string | null;
     due: string[];
+    /** Lessons they've written an answer in. */
+    answered: string[];
     /** Lessons that use glossary terms (<Term>): the Codex highlight. */
     terms: string[];
   };
@@ -141,7 +146,7 @@ async function lessonSteps(moduleId: string, slug: string): Promise<{ steps: num
 export const getHomeModel = cache(async (): Promise<HomeModel> => {
   await connection(); // per-request data; read the clock only after this
   const now = new Date();
-  const [course, outline, progress, doneLabs, activity, mastery, review, diagnostic, glossary] = await Promise.all([
+  const [course, outline, progress, doneLabs, activity, mastery, review, diagnostic, glossary, written] = await Promise.all([
     getCourse(),
     getOutline(),
     getLessonProgressMap(),
@@ -151,6 +156,7 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
     getReviewSummary(),
     getDiagnosticResult(),
     getGlossary(),
+    getAllWrittenAnswers(),
   ]);
 
   const lessons = outline.filter((l) => l.written);
@@ -258,6 +264,7 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
       nextDueIn: review.nextDue ? formatDueIn(review.nextDue) : null,
       upNext: review.upNext.map((c) => ({ prompt: c.prompt, from: lessonLabel.get(c.lessonKey) ?? "", missed: c.missed })),
     },
+    answers: { count: written.rows.length },
     codex: { terms: glossary.entries.length },
     diagnostic: {
       taken: !!diagnostic,
@@ -309,6 +316,7 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
       currentBlock: nextLesson ? blockId(nextLesson.module.id) : null,
       focusBlock: blockId(focusMod.id),
       due: review.dueLessons,
+      answered: written.rows.map((r) => r.lessonKey),
       terms: [...new Set(glossary.entries.flatMap((e) => e.lessons))],
     },
   };

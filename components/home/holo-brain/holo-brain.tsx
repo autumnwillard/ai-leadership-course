@@ -58,6 +58,8 @@ function resolveHighlight(hl: string | undefined, brain: HomeModel["brain"]): { 
       return keys("labs", brain.lessons.filter((l) => l.written && l.lab).map((l) => l.key));
     case "review":
       return keys("review", brain.due);
+    case "answers":
+      return keys("answers", brain.answered);
     case "codex":
       return keys("codex", brain.terms);
     default:
