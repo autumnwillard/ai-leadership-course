@@ -219,7 +219,7 @@ function Spread({ caught }: { caught: boolean }) {
     >
       <g data-tone="red">
         <rect className={`hz-b ${caught ? "" : "hz-g"}`} x={35} y={8} width={210} height={36} rx="18" />
-        <text className="hz-t" x={140} y={31} textAnchor="middle">“It&apos;s fixed for everyone”</text>
+        <text className="hz-t" x={140} y={31} textAnchor="middle">“There&apos;s nothing to do”</text>
         <path className="hz-l" d={caught ? "M140 44V53" : "M140 44V126"} />
       </g>
       {caught && (
@@ -247,7 +247,7 @@ function Spread({ caught }: { caught: boolean }) {
 
 export function CatchItEarly() {
   return (
-    <HoloFigure title="One wrong assumption, caught late or early" caption="The four documents are the emails, the help article, the support answers and the follow-up list. The mistake is thinking that all seven customers have the fix. Two of them don't yet.">
+    <HoloFigure title="One wrong assumption, caught late or early" caption="The four documents are the emails, the help article, the support answers and the follow-up list. The mistake is telling customers that there's nothing to do, when some need to reconnect one last time.">
       <div className="hz-row">
         <div className="hz-u1-side">
           <Spread caught={false} />

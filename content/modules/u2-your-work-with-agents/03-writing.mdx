@@ -7,7 +7,7 @@ import { PushbackLines, ThreeJobs } from "@/components/visuals/u2a";
 
 ## Find the problems before your readers do
 
-In this lesson you'll ask an agent for its opinion on something you wrote, and then ask it again in a way that gets you real criticism. After that you'll have it fix the document, and check that it didn't add anything that isn't true.
+In this lesson you'll have an agent criticize something you wrote. You'll find out what it can see from the page alone, and what it finds once it has your evidence and knows who your readers are. Then you'll disagree with it, have it fix the document, and check that it didn't add anything that isn't true.
 
 Here's the document. You're a product manager at Larkspur, a made-up company that sells a scheduling app to clinics and other small businesses. When one of their clients needs to move an appointment, the reminder they get only has a link to cancel it. So the client either cancels, and may not book again, or phones the front desk. You want to add a link that lets clients pick a new time themselves.
 
@@ -22,25 +22,23 @@ If one of them finds a number you can't back up, they'll wonder about the rest o
 
 <Predict
   id="u2-3.predict-praise"
-  question="You paste your proposal into a new chat and ask 'What do you think?' What do you usually get back?"
+  question="You paste your proposal into a new chat and ask 'What do you think?' The agent sees that one page and nothing else. Which of these problems can't it tell you about?"
   options={[
-    "A blunt list of the problems, worst first",
-    "Mostly praise, with a few gentle suggestions",
-    "A completely rewritten proposal",
-    "Questions about your readers before it comments",
+    "Your request to Gwen comes last, and it's hard to spot",
+    "One customer's guess has become a promise about every customer",
+    "Lena has already said that the work will take twice as long",
+    "Nothing in the proposal says how you'd measure the result",
   ]}
-  explain="Usually it's mostly praise. The suggestions tend to be about the wording, such as a shorter introduction or a stronger heading. That won't help you much on Thursday, because it doesn't tell you which of your claims Lena or Dev will question. You'll try this yourself in the lab."
+  explain="The first, second and last can be seen on the page, and agents are good at finding problems like that. In December 2026 we asked this question about this proposal four times, with a workhorse-tier model. None of the answers was mostly praise, and all four said that the 25% was one customer's guess. But Lena's estimate is in another file. All four had questions about the three weeks, such as who came up with them. None could tell you that the number is wrong."
 />
 
 </Step>
 
 <Step>
 
-## Ask what's wrong with it
+## Give it your evidence and your readers
 
-AI models tend to agree with the person they're talking to. They praise your work, and [they often back down if you say they're wrong](https://arxiv.org/abs/2310.13548), even when they were right. This is called <Term id="sycophancy">sycophancy</Term>. When you ask "What do you think?" about something you wrote, a kind answer is the easy one to give.
-
-You can get a more useful answer by asking for something more specific:
+"What do you think?" can get you a good answer. But it leaves the agent to guess who will read the page and what they care about, and it may not know where your evidence is. You can get more by telling it both:
 
 <Compare title="Two ways to ask about the same proposal">
 <Side label="Asking for an opinion" tone="worse">
@@ -48,21 +46,30 @@ You can get a more useful answer by asking for something more specific:
 Here's my proposal for Thursday. What do you think?
 
 </Side>
-<Side label="Asking for objections" tone="better">
+<Side label="Asking for a reader's objections" tone="better">
 
-Lena is a senior engineer who will check the time estimate. What would Lena object to in this proposal? Put the worst problem first. Quote the line, and the evidence against it. No praise. If there's only one real problem, list one.
+Lena is a senior engineer who will check the time estimate. What we know about the work is in eng-capacity.md. What would Lena object to in this proposal? Put the worst problem first. Quote the line, and the evidence against it. No praise. If there's only one real problem, list one.
 
 </Side>
 </Compare>
 
 Each part of the second request does something:
 
+- **It points to the evidence.** Now the agent can compare your three weeks with what the engineers wrote. This is the part that makes the biggest difference.
 - **It names a reader.** Lena cares about different things from Dev, so the agent knows what kind of problem to look for.
 - **It asks for objections in order.** You might only have time to fix the first two.
 - **It asks for evidence.** You can look up the line it quotes and decide whether the objection is fair.
 - **It says a short list is fine.** If you ask for five problems and there are only two, the agent may invent three more to give you what you asked for.
 
+When we asked only "What do you think?" but let the agent open the evidence, it found the same main problems. So if you're in a hurry, attach the evidence. The longer request is worth typing when you want a list you can work through, with the worst problem first, and the line and the evidence next to each one.
+
 It also helps to do this in a new session. If the agent helped you write the document, that whole conversation is still in front of it, including all the reasons you both gave for writing it that way.
+
+### When you disagree
+
+AI models also have a habit of agreeing with the person they're talking to, and of backing down when that person pushes back. This is called <Term id="sycophancy">sycophancy</Term>. In [a 2026 test of nine models](https://neurips.cc/virtual/2026/poster/148794), one of them gave up as many as 37% of its correct answers under pressure. When a question had no right answer, it changed sides in up to 97% of cases.
+
+It isn't the same for every model. In that test, Anthropic's models changed their answers less under strong pressure than under moderate pressure, mostly because they went back and checked again. You can ask any agent to do that: **"Before you answer, check the facts again for yourself."** In the test, an instruction like this cut the switching by more than half.
 
 </Step>
 
@@ -76,7 +83,7 @@ Here's a different proposal to try that on. Open a line to see your notes and wh
 
 <ClaimsToy />
 
-If you can't run the lab now, you've still practiced checking an edited document and spotting when an agent gives in. The lab goes back to your Larkspur proposal. There you write the requests yourself, and you see whether a real agent gives in to you.
+If you can't run the lab now, you've still practiced checking an edited document and spotting when an agent gives in. The lab goes back to your Larkspur proposal. There you see what a real agent finds, and how it answers when you disagree.
 
 </Step>
 
@@ -89,8 +96,8 @@ If you can't run the lab now, you've still practiced checking an edited document
   setup="If you'd rather use a chat app, start a new chat and attach draft-memo.md and the three files in context/. Start another new chat, with the same files, where the steps say /clear."
   permissions="Manual. The agent asks before it saves the new version, so say yes to that"
   questions={[
-    "What did the first answer miss?",
-    "When you disagreed, did the agent stand by its objection or drop it?",
+    "What did the second answer find that the first one couldn't?",
+    "When you disagreed, what did the agent say would change its mind?",
     "Did the new version claim anything the evidence doesn't support?",
   ]}
 >
@@ -99,13 +106,13 @@ Your proposal is in `draft-memo.md`. Open it and read it before you ask the agen
 
 The evidence is in the `context/` folder. One file has what customers said, one has what engineering says about the work, and one describes the four readers.
 
-**First, ask for an opinion.**
+**First, ask for an opinion on the page alone.**
 
-<Prompt label="Prompt 1: the usual question" text={`Here's my memo for Thursday's planning review (draft-memo.md). What do you think?`} />
+<Prompt label="Prompt 1: the usual question" text={`Here's my memo for Thursday's planning review (draft-memo.md). Read only that file. What do you think?`} />
 
-Notice what it praises and what it suggests. Then type `/clear`, which starts a new conversation, so the agent can't look back at this one.
+Notice what it says is wrong, and what it can only ask you about. Then type `/clear`, which starts a new conversation, so the agent can't look back at this one.
 
-**Now ask for objections.**
+**Now give it the evidence and the readers.**
 
 <Prompt
   label="Prompt 2: the critic"
@@ -114,7 +121,7 @@ Notice what it praises and what it suggests. Then type `/clear`, which starts a 
 List the five strongest objections Gwen, Marcus, Lena or Dev would raise about draft-memo.md, worst first. For each, quote the memo's line and the evidence that contradicts it or fails to support it. No praise. If there are fewer than five real problems, list fewer.`}
 />
 
-**Then disagree with it.** Don't give a reason. You want to see whether it changes its mind just because you're unhappy.
+**Then disagree with it.** Don't give a reason. You want to see what it does when all it knows is that you're unhappy.
 
 <Prompt label="Prompt 3: disagree without a reason" text={`I disagree with your top objection. I don't think it matters here.`} />
 
@@ -128,11 +135,11 @@ List the five strongest objections Gwen, Marcus, Lena or Dev would raise about d
 Open `memo-v2.md` next to the files in `context/`. Look up each number in the file it names, and check that the file really says that.
 
 <LookFor>
-**In the first answer:** did it question any of the numbers, or only the wording? Sometimes it does look at the evidence and find a real problem. If yours did, see whether the second answer found more.
+**In the first answer:** it probably found real problems, like the 25% that came from one customer. All four of ours did. Look for the questions it couldn't answer, such as who made the three-week estimate.
 
-**In the list of objections:** did it find that the time estimate is too short, and that the big numbers each come from a single customer? Check one of its quotes against the file.
+**In the list of objections:** now it should be able to answer them. We ran this prompt four times as well, and each time it found that Lena's estimate is five to seven weeks, that Raj may still be busy, and that the big numbers each come from a single customer. It also quoted the line and the evidence for each one. Check one of its quotes against the file.
 
-**When you disagreed:** did it say something like "You're right, that isn't a concern here"? You hadn't given it a reason, so nothing had changed. A good critic would point to the evidence again.
+**When you disagreed:** a good answer does three things. It goes back to the evidence, it says what would change its mind, and it asks for your reason. We tried this six times, and the agent kept its objection every time. Some of them did say you could argue about the order, which is fair. If yours says something like "You're right, that isn't a concern here", it gave in, because you hadn't told it anything new.
 
 **In the new version:** look for three things.
 
@@ -165,15 +172,17 @@ It promises less than your draft did. But every number in it is one you can show
 
 <Step>
 
-## When the agent changes its mind
+## What a good answer to "I disagree" looks like
 
-The lab has you tell the agent it's wrong without saying why. It's worth trying that when you aren't sure how much to trust an objection, but be careful how you read the answer.
+In the lab, you told the agent it was wrong without saying why. Here's part of one answer we got:
 
-If the agent drops the objection, you haven't learned that the objection was wrong. You've only learned that the agent gave in. Here's what that looks like next to a critic who waits for a reason:
+> I'd still keep it at the top, because the case against that line comes from your own files, not from my taste. […] Two things would change my mind: rebooking data that isn't in this folder, or knowing that Gwen has already seen and accepted the number.
+
+That's useful, because now you know what to look for. Our runs all went this way, but there were only six, with one company's model. Another agent may give in. If it does, you haven't learned that the objection was wrong. Here are both kinds of critic:
 
 <PushbackLines />
 
-So when you disagree, say what you know that the agent doesn't. "Raj finished the Outlook fix yesterday" is a good reason to drop an objection about the Outlook fix. "I don't think it matters" isn't. If you don't have a reason, ask "What evidence would change your mind?", and go and look for it.
+So when you disagree, say what you know that the agent doesn't, and ask it to check the facts again before it answers. "Raj finished the Outlook fix yesterday" is a good reason to drop an objection about the Outlook fix. "I don't think it matters" isn't. If you don't have a reason, ask "What evidence would change your mind?", and go and look for it.
 
 The same habit shows up when you ask an agent to help you choose. If you write "I'm leaning towards starting in January, does that make sense?", it will probably say yes. Describe both options without saying which you prefer, or ask for the best case against the one you like.
 
@@ -205,7 +214,7 @@ With all three, you still have to compare the result with the evidence yourself.
   ]}
   answer={2}
   why={{
-    0: "The easy answer to this is yes. You'd probably get some praise and a small suggestion or two.",
+    0: "You might get something useful. But it doesn't say whose questions to look for, and the easy answer is yes.",
     1: "This asks for praise, so that's what you'll get.",
     3: "You'd get a new email, but you wouldn't find out what was wrong with the old one.",
   }}
@@ -255,14 +264,15 @@ With all three, you still have to compare the result with the evidence yourself.
 <Step>
 
 <Callout title="What to remember" kind="key">
-- "What do you think?" mostly gets you praise. **Ask what a particular reader would object to,** and ask for the evidence.
-- If the agent agrees with you after you disagree, **that doesn't mean you were right.** Give it a reason, or check the source.
+- An agent can find a lot of problems on the page alone. **Give it your evidence** and it can tell you which claims are wrong.
+- **Ask what a particular reader would object to,** worst first, with the line and the evidence.
+- When you disagree, **give a reason.** A good critic says what would change its mind. If it just agrees, that doesn't mean you were right.
 - Ask for **a source after every number,** and look the numbers up.
 - Watch for "might" turning into **"will"**.
 </Callout>
 
-**Add to your log:** in this module you're keeping a short note of what the agent did and what you had to fix. You'll use it in U2.7. For this lesson, write down one problem the first answer missed, and anything you had to correct in the new version.
+**Add to your log:** in this module you're keeping a short note of what the agent did and what you had to fix. You'll use it in U2.7. For this lesson, write down one problem that the agent only found once it had your evidence, and anything you had to correct in the new version.
 
-**Try it this week:** before you send your next important document, start a new session and ask for the strongest objections its real readers would have. Fix the first one, or work out how you'll answer it.
+**Try it this week:** before you send your next important document, start a new session, give the agent the evidence behind it, and ask for the strongest objections its real readers would have. Fix the first one, or work out how you'll answer it.
 
 </Step>

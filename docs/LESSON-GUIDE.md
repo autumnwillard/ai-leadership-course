@@ -76,7 +76,7 @@ sources:
 | Idea | We say |
 |---|---|
 | Briefing an agent | A brilliant new hire who doesn't know how you work |
-| Every session starts fresh | The new hire forgets everything overnight |
+| Every session starts fresh | The new hire forgets most of what you said yesterday, so you leave them notes |
 | Context window | How much they can hold in their head at once |
 | `CLAUDE.md`, skill, hook | A note they read every morning, a how-to they look up, a locked door |
 | Giving it more freedom | Teaching someone to drive |

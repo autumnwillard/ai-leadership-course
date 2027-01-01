@@ -1,6 +1,6 @@
 # Q1 proposal: self-serve rescheduling
 
-*Draft for Q1 planning, Thu Nov 12. Readers: Gwen (VP Product), Marcus (EM), Lena (Staff Eng), Dev (Finance).*
+*Draft for Q1 planning, Thu Nov 12, 2026. Readers: Gwen (VP Product), Marcus (EM), Lena (Staff Eng), Dev (Finance).*
 
 ## Background
 

@@ -422,8 +422,8 @@ terms:
     category: models
     short: A model's tendency to agree with you, praise your work, or change a correct answer when you push back.
     long: >-
-      It makes models weak critics by default: "is this good?" tends to get "yes."
-      Ask for specific criticism, give the model a role with permission to disagree, or ask it to argue the other side.
+      It can make a model a weak critic, and how much varies from one model to another.
+      Ask for specific criticism, give it the evidence, and have it check the facts again for itself before it answers you.
       When a model agrees with you after you pushed back, that agreement is not evidence you were right.
     related: [hallucination, llm-as-judge]
     lessons: [u2-your-work-with-agents/03-writing]

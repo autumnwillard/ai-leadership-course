@@ -6,7 +6,7 @@ Say you're running a project at Larkspur, a made-up company that sells a schedul
 
 And every Friday you correct the same things. It starts with small talk when people want to know if the fix is on track. It says something will happen "next Friday", and nobody is sure which Friday that is. It also names the customers who are having trouble. That's the serious one, because people from outside the company can read these updates too.
 
-You corrected all of this last week, so why is it doing it again? Because each time you start a new session, the agent starts fresh. It can't see what you told it last Friday. Anthropic compares its AI to [a brilliant new employee](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) who doesn't know how you work. Now imagine that person also forgets everything overnight. You'd leave them notes.
+You corrected all of this last week, so why is it doing it again? Because each time you start a new session, the agent starts fresh. It can't see last Friday's conversation. It can [save a few notes for itself](https://code.claude.com/docs/en/memory#auto-memory), but it decides what goes in them, and it may not have written this down. Anthropic compares its AI to [a brilliant new employee](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) who doesn't know how you work. Now imagine that this person also forgets most of what you said yesterday. You'd leave them notes.
 
 Try that here. You have five notes to give the agent and three jobs for it to do: two Friday updates, and then the release notes, which tell customers what changed once the fix is out.
 
@@ -20,7 +20,7 @@ Try that here. You have five notes to give the agent and three jobs for it to do
 
 In the exercise, each note worked best in one of three places. Here's what they are in real life.
 
-**Say it in your message.** If you want to thank Raj this week, just type it. The agent will have forgotten by the next session, and that's what you want, because you don't want to thank Raj every Friday.
+**Say it in your message.** If you want to thank Raj this week, just type it. The agent usually won't carry it into the next session, and that's what you want, because you don't want to thank Raj every Friday. If Raj does turn up again, the agent may have saved a note about it. Type `/memory` to find the note and delete it.
 
 **Put it in `CLAUDE.md`.** This is a plain text file that you keep in your project folder. Claude Code [reads it at the start of every session](https://code.claude.com/docs/en/memory), so it's a good place for "never name customers", which is true for updates and for release notes. Some other AI tools use a file called `AGENTS.md` for the same thing, and Claude Code usually [reads that one](https://code.claude.com/docs/en/memory#agents-md) if there's no `CLAUDE.md`.
 
@@ -34,7 +34,7 @@ When you have a new note and you're not sure where it goes, ask these questions 
     {
       ask: "Do you only need to say it once?",
       hint: "“Thank Raj in this week's update.”",
-      yes: { title: "Just say it", text: "Type it in your message. The agent won't remember it next time, and that's fine.", icon: "speech", tone: "azure" },
+      yes: { title: "Just say it", text: "Type it in your message. The agent usually won't carry it into the next session, and that's fine.", icon: "speech", tone: "azure" },
     },
     {
       ask: "Should it always apply when you work on this project?",
@@ -50,7 +50,7 @@ When you have a new note and you're not sure where it goes, ask these questions 
   otherwise={{ title: "Leave it out", text: "The more notes there are, the easier it is to miss an important one.", icon: "cross", tone: "amber" }}
 />
 
-Of course, unlike a new hire, the agent won't learn how you like things by working next to you. If you want it to do something every time, write it down.
+The notes that the agent saves for itself can help too, but don't rely on them for a rule that matters. The agent chooses what to save, and the notes stay on your computer, so your teammates' agents never see them. If you want something done every time, write it down yourself.
 
 </Step>
 
@@ -133,6 +133,7 @@ It's tempting to put everything in `CLAUDE.md`. But the agent reads the whole fi
 - **Then ask whether a script could catch it.** A script can find "next Friday" or a customer's name in an update every time, so have the agent write one and run it on each draft. If a script couldn't judge it, such as whether the update explains the numbers well, write the rule down.
 - **Write rules you could check.** You can look at an update and see whether it "reports the failure rate next to last week's". You can't do that with "be accurate".
 - **Leave out what the agent can see for itself,** such as which files are in the folder.
+- **Clear out old cautions.** Perhaps you once wrote "never change a file without asking me", because an older model made a mess. Anthropic says that one of its newest models [follows lines like that so closely](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#keep-caution-from-piling-up) that it keeps stopping to ask when it doesn't need to. So when you change models, or the agent keeps stopping, read through your rules and delete the ones you no longer need. Keep the ones about things you can't undo. In Claude Code, `/doctor prompt-audit` [looks for outdated rules](https://code.claude.com/docs/en/memory#audit-your-instruction-files) and suggests changes for you to approve.
 
 U2.8 shows you how to shorten a file that has already grown too long.
 
@@ -197,11 +198,12 @@ The agent will usually follow what's in the file, but [nothing forces it to](htt
 <Step>
 
 <Callout title="What to remember" kind="key">
-- An agent **starts fresh** in every new session, so your corrections don't carry over unless they're written down.
+- An agent **starts fresh** in every new session. It may save some notes for itself, but it chooses what goes in them, so write down the corrections that matter.
 - If you only need it once, **say it in your message**.
 - If it should always apply, put it in **`CLAUDE.md`**.
 - If it's how to do one kind of job, make it a **skill**.
 - If it must never go wrong, **add a check that can stop it**.
+- When the agent keeps stopping to ask, **look for an old caution** you can delete.
 </Callout>
 
 **Try it this week:** when you catch yourself typing a correction for the second time, ask whether a script could catch it. If it could, have the agent write one and run it on the next draft. If it couldn't, add the rule to `CLAUDE.md`, start a new session and see if the agent follows it.
