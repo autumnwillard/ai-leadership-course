@@ -166,7 +166,8 @@
 .qz-pct { font-family: var(--font-wide); font-stretch: 112%; font-weight: 300; font-size: 1.75rem; color: var(--cyan); }
 .qz-verdict { margin: 0; display: flex; align-items: flex-start; gap: 0.5rem; font-weight: 700; font-size: 1rem; line-height: 1.5; color: var(--fg); max-width: 60ch; }
 .qz-verdict svg { width: 1.125rem; height: 1.125rem; flex: none; margin-top: 0.1875rem; }
-.qz-verdict.ok { color: var(--teal); }
+.qz-verdict.ok, .qz-intro p.qz-verdict.ok { color: var(--teal); }
+.qz-best { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--fg); }
 .qz-lede { margin: 0; max-width: 62ch; font-size: 1.0625rem; line-height: 1.6; color: var(--ink); }
 .qz-lede b { color: var(--fg); font-weight: 700; }
 /* Per-objective rows: a table, laid out as HUD rows. */

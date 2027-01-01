@@ -1,7 +1,7 @@
 # E3 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
 title: "Review, quality and security quiz"
 intro: "Ten situations about keeping up with more code changes than people can read. For each one, pick what you'd do and say how sure you are. You need eight right to pass, and you can retake it any time."
-pass: 0.75
+pass: 0.8
 questions:
   - id: e3.q.form-dates
     objective: e3.rules

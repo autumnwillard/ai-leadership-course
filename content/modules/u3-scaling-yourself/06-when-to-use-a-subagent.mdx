@@ -5,7 +5,7 @@ import { WhoReports } from "@/components/visuals/errands";
 
 ## What a subagent is
 
-An agent doesn't have to do every job itself. It can start another agent to do one for it. In this lesson you'll decide which jobs are worth sending away like that, and which your agent should do itself. You'll plan a morning's work, watch it play out, and see what was ready in time.
+An agent doesn't have to do every job itself. It can start another agent to do one for it. In this lesson you'll decide which jobs are worth sending away like that, and which your agent should do itself. You'll share out six jobs, watch them play out, and see what was ready in time.
 
 Let's start with an example. You're a product manager at Larkspur, a made-up company that sells a scheduling app to clinics. You're planning a new feature with your agent, and you want to know how many clinics have complained about empty slots, the gaps left in a clinic's day when a client cancels. The answer is one number. But to get it, somebody has to read 400 support tickets.
 
@@ -15,24 +15,26 @@ That second agent is called a <Term id="subagent">subagent</Term>: an agent that
 
 Two things about subagents matter for the rest of this lesson:
 
-- **It starts fresh.** A subagent [can't see your conversation](https://code.claude.com/docs/en/sub-agents#what-loads-at-startup), or the files your agent has already read. Your agent writes it a message about the job, and it works from that.
+- **It usually starts fresh.** A new subagent [can't see your conversation](https://code.claude.com/docs/en/sub-agents#what-loads-at-startup), or the files your agent has already read. Your agent writes it a message about the job, and it works from that.
 - **Its reading stays with it.** The 400 tickets don't end up in your conversation. Only the report does.
 
-Claude Code [starts subagents by itself](https://code.claude.com/docs/en/sub-agents#built-in-subagents) when it thinks one would suit the job, and you can also ask for one. So it's useful to know when it's a good idea.
+There's also a second kind, called a **fork**. A fork is a subagent that [starts with your whole conversation](https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation), so it knows everything you and your agent have said so far. Its reading stays with it too.
+
+Claude Code can [start either kind by itself](https://code.claude.com/docs/en/best-practices#know-what-subagents-cost) when it thinks one would suit the job, and you can also ask for one. So it's useful to know when each is a good idea.
 
 </Step>
 
 <Step>
 
-## Plan a morning's work
+## Get ready in fifteen minutes
 
-It's now 10 am. You've been talking to your agent about that new feature, a waitlist. It will be a list of clients who want an earlier appointment, so that a clinic can fill the gap when somebody cancels. The two of you agreed to try it with ten clinics first.
+You've spent the morning with your agent on that new feature, a waitlist. It will be a list of clients who want an earlier appointment, so that a clinic can fill the gap when somebody cancels. The two of you agreed to try it with ten clinics first, and talked about which clinics would suit it.
 
-At noon you're showing the plan to Gwen, the VP of Product, who decides whether your team builds it. You and your agent have six jobs to finish before then.
+At noon you're showing the plan to Gwen, the VP of Product, who decides whether your team builds it. Six jobs are left.
 
 <ErrandsToy />
 
-If you kept everything, your agent was still reading at noon. If you sent everything, all the subagents had finished by noon, but three of the jobs had gone wrong. The tickets, the call notes and the other apps were worth sending, because each one was a lot of reading for a short answer, and none of them needed anything from your conversation.
+Each choice was right for something. The tickets and the other apps were a lot of reading for a short answer, and a new subagent could do them from one sentence. Picking the clinics was a lot of reading too, but it depended on what you'd agreed, so it needed a fork. The last check was the opposite: it went better with somebody who hadn't heard your reasons.
 
 </Step>
 
@@ -40,25 +42,25 @@ If you kept everything, your agent was still reading at noon. If you sent everyt
 
 ## Decide which jobs to send
 
-You can ask the same questions about your own jobs. The examples are from the morning you just planned.
+You can ask the same questions about your own jobs. The examples are from the jobs you just shared out.
 
 <DecisionFlow
   title="Keep the job unless there's a good reason to send it"
   steps={[
-    { ask: "Does it depend on what you've just talked about?", hint: "Like writing up the plan you agreed", yes: { title: "Do it here", text: "A subagent hasn't heard any of it.", icon: "speech", tone: "cyan" } },
     { ask: "Will you want to keep changing it as you go?", hint: "Like the opening for your meeting", yes: { title: "Do it here", text: "A subagent goes away and comes back once.", icon: "loop", tone: "cyan" } },
-    { ask: "Is it quick?", hint: "Like fixing the link in Sam's invite", yes: { title: "Do it here", text: "Getting a subagent started takes longer.", icon: "clock", tone: "cyan" } },
-    { ask: "Is it a lot of reading for a short answer?", hint: "Like counting the clinics in 400 tickets", yes: { title: "Send a subagent", text: "You get the answer without all the reading.", icon: "send", tone: "violet" } },
+    { ask: "Is it quick?", hint: "Like fixing the link in Sam's invite", yes: { title: "Do it here", text: "Your agent is done before it could explain the job.", icon: "clock", tone: "cyan" } },
+    { ask: "Does it depend on what you've just talked about?", hint: "Like picking clinics that fit what you agreed", yes: { title: "Send a fork", text: "It has heard all of it, and the reading stays out of your conversation.", icon: "speech", tone: "azure" } },
+    { ask: "Is it a lot of reading, or does it need a fresh look?", hint: "Like the 400 tickets, or checking your plan", yes: { title: "Send a new subagent", text: "It can work from a short message.", icon: "send", tone: "violet" } },
   ]}
-  otherwise={{ title: "Do it here", text: "Unless it's one of the two cases below.", icon: "agent", tone: "cyan" }}
+  otherwise={{ title: "Do it here", text: "Your agent already has what it needs.", icon: "agent", tone: "cyan" }}
 />
 
-This is close to [what Anthropic suggests](https://code.claude.com/docs/en/sub-agents#choose-between-subagents-and-main-conversation), the company that makes Claude Code. There are two more good reasons to send a subagent:
+This is close to [what Anthropic suggests](https://code.claude.com/docs/en/sub-agents#choose-between-subagents-and-main-conversation), the company that makes Claude Code. Two things are easy to miss:
 
-- **You have several separate jobs.** Subagents can work at the same time, so three long jobs take about as long as the longest one. That only works if none of them needs another one's result.
-- **You want somebody who hasn't seen how you got there.** Say your agent helped you write the plan for Gwen, and now you want it checked for mistakes. Your agent has already heard all your reasons, so it may not question them. A subagent hasn't. You'll build one for this in U3.8.
+- **Separate jobs can run at the same time.** Three long jobs then take about as long as the longest one. That only works if none of them needs another one's result.
+- **A fork isn't a fresh look.** It has heard all your reasons, so it may not question them, and neither may your agent. To have your own work checked, ask for a new subagent. You'll build one for this in U3.8.
 
-Sometimes a job depends on your conversation, but it's also a lot of reading. Then you can still send a subagent, as long as the message it gets includes what you've already decided. U3.7 is about how to do that.
+If a job only depends on two or three things you've decided, a new subagent can do it as well, as long as those are in its message. U3.7 is about how to write one.
 
 </Step>
 
@@ -68,8 +70,8 @@ Sometimes a job depends on your conversation, but it's also a lot of reading. Th
 
 Every subagent costs something, even when it's worth sending:
 
-- **It uses more of your allowance.** A subagent does its own work with the AI, and [that counts toward the same usage limit](https://code.claude.com/docs/en/best-practices#know-what-subagents-cost) as your conversation. Some of it goes on finding out things that your agent already knew.
-- **It can be slower.** That's the same reason. If your agent has a file open, it can change a line right away, but a subagent has to find the file first.
+- **It uses more of your allowance.** A subagent does its own work with the AI, and [that counts toward the same usage limit](https://code.claude.com/docs/en/best-practices#know-what-subagents-cost) as your conversation. A new subagent spends some of it on finding out things that your agent already knew. A fork doesn't have to, so [it costs less when the job needs your conversation](https://code.claude.com/docs/en/sub-agents#how-forks-differ-from-other-subagents). When the job doesn't, the fork carries all of that along for nothing.
+- **It can be slower.** If your agent has a file open, it can change a line right away, but a new subagent has to find the file first.
 - **It won't give you a smarter answer.** It's normally the same AI model as your agent, or a smaller one. If your agent gets something wrong because the job is too hard for it, a subagent will probably get it wrong too.
 
 You may also have read that you should use subagents so that your agent doesn't run out of room for everything it has read. That mattered more in the past. Anthropic now says that [running out is rarely the problem](https://code.claude.com/docs/en/best-practices). But whatever your agent reads does stay in your conversation until the session ends. If you won't need those 400 tickets again, that's still a reason to have a subagent read them.
@@ -87,18 +89,18 @@ You don't need a special command. Say in your message that you want one, and wha
   text={`Use a subagent to read everything in tickets/ and count the clinics that complain about empty slots after a cancellation. I want the number and the list of ticket IDs, not the tickets themselves.`}
 />
 
-If you have several separate jobs, ask for a subagent for each one:
+If you have several separate jobs, ask for a subagent for each one. And when a job needs what you've talked about, ask for a fork, or type [`/subtask`](https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation) and then the job:
 
 <Prompt
-  label="Example: three subagents at once"
-  text={`Use three subagents at the same time: one for the tickets in tickets/, one for the call notes in calls/, and one for the help pages listed in other-apps.md. Each should tell me who has asked for a waitlist or already has one, in ten lines or fewer, and say which file or page that came from.`}
+  label="Example: a fork"
+  text={`/subtask Read the call notes in calls/ and pick the ten clinics that best fit what we agreed this morning. Give me one line for each, with the reason and the file it came from.`}
 />
 
 It's worth asking for a short report. The report goes into your conversation, so three long ones would fill it with the reading you were trying to keep out.
 
 While subagents work, [you can keep talking to your agent](https://code.claude.com/docs/en/sub-agents#run-subagents-in-foreground-or-background). If one of them needs your permission to do something, the question appears in your conversation with the subagent's name on it.
 
-If your agent sends a subagent and you'd rather it didn't, tell it: "Do this yourself, without a subagent."
+If you'd rather it didn't send one, tell it: "Do this yourself, without a subagent." If you want a fresh look, say "a new subagent, not a fork".
 
 </Step>
 
@@ -110,7 +112,7 @@ In U3.3 you run two agents at once, each in its own window. Subagents can also w
 
 <WhoReports />
 
-Use subagents when the results are all for one piece of work, like the three long reads for your meeting with Gwen. Your agent collects the reports and uses them. Start a second agent yourself when the job is separate, and you want to follow it, correct it and check it on its own.
+Use subagents when the results are all for one piece of work, like the long reads for your meeting with Gwen. Your agent collects the reports and uses them. Start a second agent yourself when the job is separate, and you want to follow it, correct it and check it on its own.
 
 Either way, you're still the one who checks the work. When your agent passes on "41 clinics", neither of you has read those tickets, so open a few before you repeat the number to Gwen.
 
@@ -119,22 +121,22 @@ Either way, you're still the one who checks the work. When your agent passes on 
 <Step>
 
 <Check
-  id="u3-6.check-send"
+  id="u3-6.check-fork"
   objective="u3.subagents"
-  question="You and your agent have spent half an hour on the agenda for a team offsite. Four things are left to do. Which one would you have it give to a subagent?"
+  question="You and your agent have spent half an hour talking about what kind of day your team offsite should be. Four things are left to do. Which one would you send a fork for?"
   options={[
     "Moving lunch from 12:00 to 12:30 in the agenda you both have open",
-    "Reading the reviews of 25 venues to find the ones with step-free access",
-    "Writing the invitation, with the reasons for the offsite that you've just talked through",
+    "Going through 140 sign-up forms to count who needs a vegetarian lunch",
+    "Reading the reviews of 25 venues to find three that suit the day you've described",
     "Coming up with a name for the day, by trying ideas until one makes you smile",
   ]}
-  answer={1}
+  answer={2}
   why={{
-    0: "Your agent can change that line right away. A subagent would have to find the agenda first.",
-    2: "The subagent hasn't heard those reasons. Your agent has, so it can start writing now.",
-    3: "You'll want to react to each idea and ask for another. A subagent would go away and come back with one list.",
+    0: "Your agent can change that line right away, so there's no reason to send anybody.",
+    1: "That's worth sending, but the job fits in one sentence. A new subagent can do it without your half hour of talk.",
+    3: "You'll want to react to each idea and ask for another. A fork would go away and come back with one list.",
   }}
-  explain="The reviews are a lot of reading, and all you need back is a short list. You can also describe the job in one sentence, because it doesn't depend on anything else you've said about the offsite."
+  explain="There's a lot to read, and what makes a venue right is spread over half an hour of conversation. A fork has heard all of it. You could also send a new subagent, but then you'd have to be sure that everything that matters is in its message."
 />
 
 <Check
@@ -161,10 +163,11 @@ Either way, you're still the one who checks the work. When your agent passes on 
 <Step>
 
 <Callout title="What to remember" kind="key">
-- A **subagent** is an agent that your agent starts for one job. It can't see your conversation, and only its report comes back.
-- Send one for **a lot of reading with a short answer**, for **separate jobs** that can run at the same time, or for **a fresh look**.
-- Keep a job if it's **quick**, if it **depends on what you've just discussed**, or if you'll **keep changing it**.
-- A subagent **uses more of your allowance**, can be **slower**, and **won't give you a smarter answer**.
+- A **subagent** is an agent that your agent starts for one job. Only its report comes back.
+- A **new subagent** hasn't heard your conversation. Send one for **a lot of reading with a short answer**, or for **a fresh look**.
+- A **fork** has heard all of it. Send one when a long job **depends on what you've discussed**.
+- Keep a job if it's **quick**, or if you'll **keep changing it**.
+- Both **use more of your allowance**, and neither **gives you a smarter answer**.
 </Callout>
 
 **Try it this week:** the next time you ask an agent to read a lot of files for one answer, ask it to use a subagent and to list the files the answer came from. Then open two of them and see if you agree.

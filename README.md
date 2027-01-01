@@ -17,7 +17,7 @@ npm run dev        # author content: dev server with hot reload, http://localhos
 
 Both use port 3000, so run one at a time. They share the same database, so your progress carries across.
 
-Progress is stored locally in `data/course.db` (SQLite, gitignored). The database is created and migrated automatically on first request.
+Your progress, and what you write in the lessons' writing exercises, are stored locally in `data/course.db` (SQLite, gitignored). What you wrote is listed under **Your answers**, where you can copy it all as Markdown or delete it. The database is created and migrated automatically on first request.
 
 ## Agent labs
 
@@ -34,7 +34,7 @@ The app never calls an AI model. Agent labs give instructions to run in your own
 
 Lessons without an `.mdx` file show as "Coming later". Totals and progress count written lessons only.
 
-**The core path.** A lesson with `deeper: true` in `module.yaml` is optional. The app lists it after the core ones as "Optional", leaves it out of progress and of "Next lesson", and asks its quiz questions only after the learner finishes it. If several lessons teach a question's objective, name the right one with `lesson: <slug>` in `quiz.yaml`. The rules are in `lib/path.ts`.
+**The core path.** A lesson with `deeper: true` in `module.yaml` is optional. The app lists it after the core ones as "Optional", leaves it out of progress and of "Next lesson", and asks its quiz questions only after the learner finishes it. If several lessons teach a question's objective, name the right one with `lesson: <slug>` in `quiz.yaml`. The `engineering` and `product` blocks in `course.yaml` are role tracks: the learner chooses one or both, and the other one counts as optional. The choice is saved in the `settings` table under `track`. The rules are in `lib/path.ts`.
 
 ## Checks
 

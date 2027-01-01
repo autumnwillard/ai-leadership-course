@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
 import type { ModuleMeta, QuizQuestion } from "./content";
-import { gradeQuestion, initialRankOrder, lessonToRevisit, shuffled, summarizeRun } from "./quiz";
+import { gradeQuestion, initialRankOrder, lessonToRevisit, quizIntro, quizStanding, scoreText, shuffled, summarizeRun } from "./quiz";
 
 const base = { objective: "o1", prompt: "?", explain: "." };
 const single: QuizQuestion = {
@@ -117,5 +117,56 @@ describe("lessonToRevisit", () => {
         expect(mod.lessons.find((l) => l.slug === slug)!.objectives, q.id).toContain(q.objective);
       }
     }
+  });
+});
+
+describe("a learner's standing on a quiz", () => {
+  const run = (correct: number, total = 10) => ({ correct, total });
+
+  it("keeps a pass after a worse retake", () => {
+    const s = quizStanding([run(3), run(9), run(5)], 0.8); // most recent first
+    expect(s).toEqual({ last: run(3), best: run(9), passed: true });
+    expect(scoreText(s)).toBe("best 9/10, last 3/10");
+  });
+
+  it("isn't a pass until one run reaches the mark", () => {
+    expect(quizStanding([run(6), run(7)], 0.8)).toEqual({ last: run(6), best: run(7), passed: false });
+    expect(quizStanding([run(8)], 0.8).passed).toBe(true);
+    expect(quizStanding([], 0.8)).toEqual({ last: undefined, best: undefined, passed: false });
+    expect(scoreText(quizStanding([], 0.8))).toBe("");
+  });
+
+  it("compares runs of different lengths by share, and says one score when the last is the best", () => {
+    expect(quizStanding([run(8, 10), run(6, 6)], 0.8).best).toEqual(run(6, 6));
+    expect(scoreText(quizStanding([run(8, 10), run(4, 5)], 0.8))).toBe("8/10");
+  });
+});
+
+describe("quiz intros", () => {
+  const root = join(process.cwd(), "content/modules");
+  const ids = readdirSync(root).filter((d) => existsSync(join(root, d, "quiz.yaml")));
+  const quizzes = ids.map((id) => [id, parse(readFileSync(join(root, id, "quiz.yaml"), "utf8")) as { intro: string; pass: number; questions: QuizQuestion[] }] as const);
+  const WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split(" ");
+  const number = (s: string) => (/^\d+$/.test(s) ? Number(s) : WORDS.indexOf(s.toLowerCase()));
+
+  it.each(quizzes)("%s: the pass mark is 80%, and the intro's numbers match the quiz", (_, { intro, pass, questions }) => {
+    expect(pass).toBe(0.8);
+    const total = questions.length;
+    const toPass = Array.from({ length: total }, (_, i) => i + 1).find((n) => n / total >= pass);
+
+    expect(number(intro.match(/^(\S+) situations /)?.[1] ?? "")).toBe(total);
+
+    const need = intro.match(/You need (?:(\d+)%|all but (\S+) right|all (\S+) right|(\S+) right) to pass/);
+    expect(need, "says what it takes to pass, in a form this test can read").not.toBeNull();
+    const [, percent, allBut, all, right] = need!;
+    if (percent) expect(Number(percent)).toBe(pass * 100);
+    else if (allBut) expect(total - number(allBut)).toBe(toPass);
+    else expect([number(all ?? right), all ? total : toPass]).toEqual([toPass, toPass]);
+  });
+
+  it("names no number of questions when some are left out", () => {
+    const quiz = { intro: "Ten situations.", pass: 0.8, questions: Array(10).fill(0) };
+    expect(quizIntro(quiz, 10)).toBe("Ten situations.");
+    expect(quizIntro(quiz, 6)).toMatch(/^These situations .* You need 80% to pass/);
   });
 });

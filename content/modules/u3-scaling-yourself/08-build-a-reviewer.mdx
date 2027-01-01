@@ -11,7 +11,7 @@ Let's start with an example. You're a product manager at Larkspur, a made-up com
 
 You could ask the agent that helped you write the notes to check them. But suppose you told it on Monday that a feature was nearly ready. On Friday that's still in its conversation, so it may not question the line that says the feature is out. You might not either.
 
-So you ask it to send a subagent instead. A subagent [starts without your conversation](https://code.claude.com/docs/en/sub-agents#what-loads-at-startup), so all it has to go on is the notes and the list. That doesn't make it smarter than your agent. It helps because [it hasn't seen your reasoning](https://code.claude.com/docs/en/best-practices). (U3.6 covers what else subagents are good for.)
+So you ask it to send a new subagent instead, and not a fork, which would have heard all of that too. A new subagent [starts without your conversation](https://code.claude.com/docs/en/sub-agents#what-loads-at-startup), so all it has to go on is the notes and the list. That doesn't make it smarter than your agent. It helps because [it hasn't seen your reasoning](https://code.claude.com/docs/en/best-practices). (U3.6 covers what else subagents are good for.)
 
 You'll want the same check next month, and the month after. When you keep asking for the same subagent, you can save it as a file, so that you don't have to explain the job each time. A subagent that checks work is usually called a **reviewer**.
 

@@ -1,11 +1,21 @@
+import { createClient } from "@libsql/client";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 // The "write, then compare" exercises: the answer stays hidden until you write or choose to skip,
-// focus follows what you did, and the block works by keyboard and on a phone.
+// focus follows what you did, and the block works by keyboard and on a phone. Saving has its own
+// spec (written-answers.spec.ts); this one starts and ends with nothing written.
 const SHOTS = process.env.SHOT_DIR;
 const NAV = { timeout: 60_000 };
 test.describe.configure({ timeout: 180_000 });
+
+async function clear() {
+  const db = createClient({ url: "file:data/test.db", timeout: 5000 });
+  await db.execute("DELETE FROM written_answers").catch(() => {}); // no table before the first request
+  db.close();
+}
+test.beforeAll(clear);
+test.afterAll(clear);
 
 const EXERCISES = [
   { path: "/m/j1-concepts-that-drive-decisions/01-tiers-effort-and-the-costqualityspeed-dial", hidden: "I'd move this job to setting B", points: 3 },
@@ -37,7 +47,7 @@ for (const [i, { path, hidden, points }] of EXERCISES.entries()) {
   test(`${path.split("/").slice(2).join("/")}: write, compare and tick, by keyboard`, async ({ page }) => {
     await page.goto(path);
     const block = page.locator(".wtc");
-    const box = block.getByRole("textbox", { name: "Your answer (not saved)" });
+    const box = block.getByRole("textbox", { name: "Your answer" });
     await expect(box).toBeVisible(NAV);
     await expect(page.getByText(hidden)).toHaveCount(0);
     await expectNoAxeViolations(page);
@@ -51,6 +61,7 @@ for (const [i, { path, hidden, points }] of EXERCISES.entries()) {
 
     await page.keyboard.type("I'd check every one for now.");
     await expect(block.getByRole("status")).toBeEmpty();
+    await expect(block.getByText("Saved on this computer")).toBeVisible();
     await page.keyboard.press("Tab");
     await page.keyboard.press("Enter");
     await expect(block.getByRole("heading", { name: "One good answer" })).toBeFocused();
@@ -67,6 +78,7 @@ for (const [i, { path, hidden, points }] of EXERCISES.entries()) {
 
     await block.getByRole("button", { name: "Hide it and try again" }).click();
     await expect(box).toBeFocused();
+    await expect(box).toHaveValue("I'd check every one for now.");
     await expect(page.getByText(hidden)).toHaveCount(0);
   });
 

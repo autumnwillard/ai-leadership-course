@@ -125,3 +125,5 @@ main:has(> .map) { max-width: var(--container-stage); }
   .m-row-meta { grid-column: 3; justify-content: flex-start; }
   .m-min { min-width: 0; }
 }
+
+.m-track { margin: 0 0 0.75rem; color: var(--dim); }

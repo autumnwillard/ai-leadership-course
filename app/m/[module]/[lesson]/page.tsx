@@ -4,13 +4,15 @@ import { Suspense, type ReactNode } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getAllLessons, getOutline, getLesson, getQuiz, lessonKey, type OutlineLesson } from "@/lib/content";
-import { getLatestAttempts, getLessonProgressMap } from "@/lib/progress";
-import { isCore, neighbors } from "@/lib/path";
+import { getLatestAttempts, getLessonProgressMap, getTrack, getWrittenAnswers } from "@/lib/progress";
+import { forTrack, neighbors } from "@/lib/path";
 import { stepTitlesFromSource } from "@/lib/step-titles";
-import { collectCheckIds, splitSteps } from "@/lib/split-steps";
+import { collectCheckIds, collectExerciseIds, splitSteps } from "@/lib/split-steps";
 import { LessonLinks, LessonShell, type LessonGoal, type LessonLink } from "@/components/lesson/lesson-shell";
+import { WrittenAnswersProvider } from "@/components/lesson/saved-answers";
 import { Sources } from "@/components/lesson/sources";
 import { DeeperTag } from "@/components/course/deeper-tag";
+import { OtherTrackTag } from "@/components/course/other-track-tag";
 import { LabTag } from "@/components/course/lab-tag";
 import { LessonTime } from "@/components/course/lesson-time";
 import "@/components/lesson/lesson.css";
@@ -38,6 +40,23 @@ export default function LessonPage({ params }: { params: Params }) {
   );
 }
 
+/** Previous, next and the module's optional lessons for this learner (lib/path.ts), which depend on their track. */
+async function getAround(key: string) {
+  const [outline, track] = await Promise.all([getOutline(), getTrack()]);
+  const link = (x?: OutlineLesson): LessonLink | undefined => x && { href: x.href, title: `${x.code} ${x.lesson.title}` };
+  const near = neighbors(forTrack(outline, track), key);
+  return {
+    prev: link(near.prev),
+    next: near.chooseTrack ? { href: "/#track", title: "Choose your track", after: ": choose a track" } : link(near.next),
+    more: near.deeper.map((x) => ({ key: x.key, ...link(x)! })),
+  };
+}
+
+async function PlannedLinks({ lessonKeyValue }: { lessonKeyValue: string }) {
+  const { prev, next } = await getAround(lessonKeyValue);
+  return <LessonLinks prev={prev} next={next} />;
+}
+
 async function LessonContent({ params }: { params: Params }) {
   const { module: moduleId, lesson: slug } = await params;
   const found = await getLesson(moduleId, slug);
@@ -46,14 +65,9 @@ async function LessonContent({ params }: { params: Params }) {
 
   const all = await getOutline();
   const pos = all.findIndex((x) => x.key === lessonKey(m.id, slug));
-  const { time, written, deeper } = all[pos];
-  const link = (x?: OutlineLesson): LessonLink | undefined => x && { href: x.href, title: `${x.code} ${x.lesson.title}` };
-  // lib/path.ts decides previous and next. The module's deeper lessons are offered beside them, openly from its last core lesson.
-  const near = neighbors(all, all[pos].key);
-  const prev = link(near.prev);
-  const next = link(near.next);
-  const more = near.deeper.map((x) => ({ key: x.key, ...link(x)! }));
-  const lastCore = all.findLastIndex((x) => x.module.id === m.id && isCore(x));
+  const { time, written, deeper, track } = all[pos];
+  // The module's own last core lesson, whether or not its track is on this learner's path.
+  const lastCore = all.findLastIndex((x) => x.module.id === m.id && x.written && !x.deeper);
   const atLastCore = pos === lastCore;
   const hasQuiz = lastCore >= 0 && pos >= lastCore && !!(await getQuiz(m.id));
   const quiz = hasQuiz ? { href: `/m/${m.id}/quiz`, title: `Check what you kept from ${m.code}` } : undefined;
@@ -91,6 +105,11 @@ async function LessonContent({ params }: { params: Params }) {
           Lesson <span className="num">{index + 1}</span> of <span className="num">{m.lessons.length}</span>
         </span>
         {deeper && <DeeperTag />}
+        {!deeper && track && (
+          <Suspense fallback={null}>
+            <OtherTrackTag track={track} />
+          </Suspense>
+        )}
         {written && (
           <span className="chip text-dim">
             <LessonTime time={time} />
@@ -121,10 +140,7 @@ async function LessonContent({ params }: { params: Params }) {
             goals={goals}
             sources={<Sources refs={lesson.sources} />}
             header={titleBlock}
-            prev={prev}
-            next={next}
             quiz={quiz}
-            more={more}
             atLastCore={atLastCore}
             moduleCode={m.code}
           />
@@ -136,7 +152,9 @@ async function LessonContent({ params }: { params: Params }) {
             <div className="lsn-plate lsn-todo">
               <p className="hud-title">Coming later</p>
               <p className="mt-2 text-prose text-ink">This lesson is planned but not written yet, so there&apos;s nothing to do here for now.</p>
-              <LessonLinks prev={prev} next={next} />
+              <Suspense fallback={null}>
+                <PlannedLinks lessonKeyValue={all[pos].key} />
+              </Suspense>
             </div>
           </div>
         </>
@@ -152,10 +170,7 @@ async function LessonWithProgress({
   goals,
   sources,
   header,
-  prev,
-  next,
   quiz,
-  more,
   atLastCore,
   moduleCode,
 }: {
@@ -165,34 +180,34 @@ async function LessonWithProgress({
   goals: LessonGoal[];
   sources: ReactNode;
   header: ReactNode;
-  prev?: LessonLink;
-  next?: LessonLink;
   quiz?: LessonLink;
-  /** The module's other deeper lessons. */
-  more: (LessonLink & { key: string })[];
   atLastCore: boolean;
   moduleCode: string;
 }) {
-  const [progressMap, savedAnswers] = await Promise.all([
+  const [progressMap, savedAnswers, written, { prev, next, more }] = await Promise.all([
     getLessonProgressMap(),
     getLatestAttempts(collectCheckIds(steps)),
+    getWrittenAnswers(collectExerciseIds(steps)),
+    getAround(lessonKeyValue),
   ]);
   const progress = progressMap[lessonKeyValue];
   return (
-    <LessonShell
-      lessonKey={lessonKeyValue}
-      steps={steps}
-      titles={titles}
-      goals={goals}
-      sources={sources}
-      header={header}
-      initialStep={progress?.step ?? 0}
-      completed={progress?.status === "completed"}
-      prev={prev}
-      next={next}
-      quiz={quiz}
-      deeper={{ code: moduleCode, atLastCore, lessons: more.filter((l) => progressMap[l.key]?.status !== "completed") }}
-      savedAnswers={savedAnswers}
-    />
+    <WrittenAnswersProvider value={written}>
+      <LessonShell
+        lessonKey={lessonKeyValue}
+        steps={steps}
+        titles={titles}
+        goals={goals}
+        sources={sources}
+        header={header}
+        initialStep={progress?.step ?? 0}
+        completed={progress?.status === "completed"}
+        prev={prev}
+        next={next}
+        quiz={quiz}
+        deeper={{ code: moduleCode, atLastCore, lessons: more.filter((l) => progressMap[l.key]?.status !== "completed") }}
+        savedAnswers={savedAnswers}
+      />
+    </WrittenAnswersProvider>
   );
 }

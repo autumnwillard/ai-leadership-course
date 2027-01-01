@@ -18,7 +18,7 @@
 >
 > Later the same day, at the owner's request: a new P3.1 on planning with a prototype. The other P3 lessons moved up.
 >
-> **Order:** Use → Judge → Lead, then the two role tracks, then capstones. Nothing is locked.
+> **Order:** Use → Judge → Lead, then a role track (Engineering, Product or both, which the learner chooses in U0.1), then capstones. Nothing is locked.
 >
 > **Lessons:** 10–15 min each, 20–35 with a lab, situation first. Each has one to three goals, shown at the top and again at the end. In the Use block, the hands-on mechanics *are* the skill. Each module ends with a short scenario quiz (mastery at 80%). Where there's an artifact, it is something you keep and use (a setup folder, a skill, a repo diff, an eval set, or a policy), not a memo written for the course.
 >
@@ -26,7 +26,7 @@
 >
 > 🧪 marks an **agent lab**, where you do it in your own agent with instructions from the app. The tag shows where: **[T]** terminal (Claude Code, in a `labs/` folder), **[C]** chat, **[T/C]** either. Model tier and effort are given on the lab card only when they matter.
 >
-> ⭐ marks a **core** lesson in the Use block. The other Use lessons are optional. They come last in their module, and the app labels them "Optional". Every lesson in the other blocks is core.
+> ⭐ marks a **core** lesson in the Use block. The other Use lessons are optional. They come last in their module, and the app labels them "Optional". Every lesson in the other blocks is core, except that the role track a learner didn't choose is optional for them.
 >
 > **Total ≈ 30 h:** Use 11.5 · Judge 4.65 · Lead 2.1 · Engineering 3.9 · Product 6.45 · Capstones 2.5 (with slack for labs running long). **34 agent labs.**
 
@@ -67,7 +67,7 @@
 3. 🧪 [T] **Run two agents at the same time.** Separate checkouts, a clash git can't see, and the bottleneck moving to your review.
 4. 🧪 [T] **Stop an agent from breaking a rule.** A hook that holds even when you ask to break the rule, which rules need one, then what prompts, `CLAUDE.md`, skills, hooks, MCP and subagents are each for.
 5. 🧪 [T] **Find what caused an agent's mistake, and fix it.** Find the root cause in a transcript and fix the setup, not the output.
-6. **Decide when to use a subagent.** What a subagent is, which jobs are worth sending to one, and what it costs.
+6. **Decide when to use a subagent.** What a subagent is, which jobs are worth sending to a new one or to a fork, and what it costs.
 7. 🧪 [T] **Tell a subagent what it needs to know.** A subagent starts without your conversation: write its brief, then check its report against what it read.
 8. 🧪 [T] **Build a subagent that checks your work.** A reusable, read-only reviewer, tested on work with known mistakes and on work with none.
 9. **Decide what to connect an agent to.** Connect or paste, and four things to find out before you sign in: who made it, whose account, what it can change, how to take it away.

@@ -659,6 +659,26 @@
   notes: '"A classifier model reviews actions before they run and blocks the ones it judges risky." Auto mode pauses and returns to prompting after 3 consecutive or 20 total blocks. Blocked by default includes curl | bash, force push and production deploys.'
   tags: [u3, j5]
 
+- id: auto-mode-miss-rate
+  claim: 'In Anthropic''s own test, published in March 2026, the model that checks actions in auto mode blocked 0.4% of ordinary actions, and let through 17% of 52 real ones where the agent had gone beyond what the user allowed.'
+  source: https://www.anthropic.com/engineering/claude-code-auto-mode
+  sourceTitle: Anthropic, "How we built Claude Code auto mode"
+  date: "2026-03-25"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"Real overeager n=52", full pipeline 17% false negatives; real traffic n=10,000, 0.4% false positives. "If you are manually approving every action carefully, it''s arguably a regression". "It is not a drop-in replacement for careful human review on high-stakes infrastructure." The classifier then ran on an older model, so the rate may have changed.'
+  tags: [j5]
+
+- id: auto-mode-rules-first
+  claim: 'In auto mode, Claude Code applies your allow, ask and deny rules before the classifier. A limit you only state in the conversation is read by the classifier, and can be lost when the conversation is compacted, so a deny rule is the one to rely on.'
+  source: https://code.claude.com/docs/en/permission-modes
+  sourceTitle: 'Claude Code docs, "Permission modes"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"Actions matching your allow, ask, or deny rules resolve immediately", with some exceptions that all add a check to allow or ask rules. "Boundaries are not stored as rules... To keep the boundary from being lost, add a deny rule instead." A Bash rule matches the command as written, so another way of writing it can get past.'
+  tags: [j5]
+
 - id: checkpoints-rewind
   claim: 'Claude Code saves a checkpoint before each prompt you send; press Esc twice or run /rewind to restore code, conversation or both to an earlier point.'
   source: https://code.claude.com/docs/en/checkpointing
@@ -2026,13 +2046,13 @@
   tags: [u3]
 
 - id: subagent-fork
-  claim: 'A fork is a subagent that inherits the whole conversation instead of starting fresh. Fork mode is on by default, so Claude can start one on its own.'
+  claim: 'A fork is a subagent that inherits the whole conversation instead of starting fresh. Its reading stays out of your conversation. Fork mode is on by default, so Claude can start one on its own, and you can start one with /subtask. It costs less than a fresh subagent for a task that needs the same context.'
   source: https://code.claude.com/docs/en/sub-agents
   sourceTitle: 'Claude Code docs, "Create custom subagents"'
-  date: "2026-12-27"
-  checked: "2026-12-27"
+  date: "2026-12-31"
+  checked: "2026-12-31"
   confidence: primary
-  notes: '"A fork is a subagent that inherits the entire conversation so far instead of starting fresh." See Fork the current conversation.'
+  notes: '"A fork is a subagent that inherits the entire conversation so far instead of starting fresh." "a fork costs less than a fresh subagent for tasks that need the same context", because it reuses the prompt cache. Its tool calls stay out of the parent and only the final result comes back. See Fork the current conversation. That a fork is a poor choice for a fresh look is our inference from Anthropic''s "a reviewer that hasn''t seen how the code was written".'
   tags: [u3]
 
 - id: claude-md-what-belongs

@@ -98,7 +98,7 @@ terms:
     long: >-
       Subagents keep a long exploration or review from flooding the main session's context with file reads.
       They are useful for research and checking work, but each one costs tokens, and you only see its summary unless you look at its transcript.
-      It hasn't seen your conversation, only the message the main agent writes for it. That makes it a useful fresh reviewer, but it's usually the same model or a smaller one, so don't expect a smarter answer.
+      A new subagent hasn't seen your conversation, only the message the main agent writes for it, which makes it a useful fresh reviewer. A fork is a subagent that starts with the whole conversation, for long jobs that depend on it. Either way it's usually the same model or a smaller one, so don't expect a smarter answer.
     related: [context-window, parallel-agents, cost-per-task]
     lessons: [u3-scaling-yourself/06-when-to-use-a-subagent, u3-scaling-yourself/07-brief-a-subagent, u3-scaling-yourself/08-build-a-reviewer]
 

@@ -57,6 +57,7 @@ const PAGES = [
   "/m/j2-tools-vendors-and-hype/04-your-personal-eval-set",
   "/m/l1-leading-adoption/01-where-ai-should-change-the-work",
   "/m/l1-leading-adoption/03-share-a-good-setup",
+  "/answers",
   "/glossary",
   "/review",
   "/settings",

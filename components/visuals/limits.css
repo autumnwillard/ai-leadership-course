@@ -1,4 +1,4 @@
-/* Figure for J5.2 (docs/VISUALS.md): three limits, each with a small scene. */
+/* Figure for J5.2 (docs/VISUALS.md): four limits, each with a small scene. */
 .hz-limits { display: grid; gap: 0.875rem; }
 .hz-limits > li { display: grid; gap: 0.75rem 1.25rem; align-items: center; }
 .hz-limits svg { display: block; width: 100%; max-width: 12rem; margin: 0 auto; }

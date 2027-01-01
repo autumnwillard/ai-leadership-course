@@ -46,9 +46,11 @@ You can do the same with an agent: give it a little more room, see how that goes
 
 <TrustLadder />
 
-Your digest is on rung 2, because the agent writes it alone and you read each one. Jordan wants to move it to rung 4, and skip the part about reading some of the results.
+If you use Claude Code, you may never stand on rung 1. New sessions usually [start in auto mode](https://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode), where a second AI model checks the steps, and blocks the ones that look risky. That puts you on rung 2. The second model can tell that saving the digest is harmless, but not that a number in it is wrong, so you still read the result.
 
-Many people seem to do this without a ladder in front of them. When Anthropic [looked at how people use Claude Code](https://www.anthropic.com/research/measuring-agent-autonomy), new users let it work without approving each step in about 20% of sessions. Among experienced users it was over 40%.
+Your digest is on rung 2 too, because the agent writes it alone and you read each one. Jordan wants to move it to rung 4, and skip the part about reading some of the results.
+
+Many people climb without a ladder in front of them. When Anthropic [looked at how people use Claude Code](https://www.anthropic.com/research/measuring-agent-autonomy), new users let it work without approving each step in about 20% of sessions. Among experienced users it was over 40%.
 
 Each job has its own place on the ladder, even when the same agent does them all. You could let it sort tickets on rung 4 and still read every customer email on rung 2. Some jobs should stay on a low rung for good, because a mistake would always be hard to undo.
 
@@ -70,6 +72,7 @@ Before you check a job less, ask these four questions about it.
 4. **Who would notice a mistake, and how soon?** If the answer is "a customer, eventually", keep checking.
 
 <WriteThenCompare
+  id="u3-1.write-trust"
   prompt="Answer the four questions for the digest. Then write what you'd say to Jordan, who asked why you don't just let it post."
   checklist={[
     "Says how many digests you've seen, and what you had to fix.",

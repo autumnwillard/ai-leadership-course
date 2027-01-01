@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ALLOWED, BUDGET, JOBS, morning, run, START, type End, type JobId, type Setup, type Setups, type Who } from "./crew-model";
+import { AGENTS, ALLOWED, BUDGET, DONE, JOBS, morning, PARTS, run, START, type End, type JobId, type Setup, type Setups, type Who } from "./crew-model";
 
 const WHO: Who[] = ["one", "four", "twelve"], END: End[] = ["none", "made", "source"];
 const every: Setup[] = WHO.flatMap((who) => [false, true].flatMap((look) => END.map((end) => ({ who, look, end }))));
@@ -59,6 +59,13 @@ describe("crew", () => {
     // Nothing is both the cheapest and free of mistakes.
     expect(Math.min(...good.map((m) => morning(m).spent))).toBe(34);
     expect(Math.min(...good.filter((m) => morning(m).wrong === 0).map((m) => morning(m).spent))).toBe(46);
+  });
+
+  it("is a real race: one agent can't finish the reading, and four can, even if they have to do it twice", () => {
+    for (const id of ["prices", "tickets"] as JobId[]) expect(run(id, { who: "one", look: false, end: "source" }).worst).toBe("undone");
+    const byOne = PARTS / DONE; // in mornings
+    expect(byOne).toBeGreaterThan(1.5);
+    expect((2 * byOne) / AGENTS.four).toBeLessThan(1);
   });
 
   it("always has a sentence for what happened", () => {

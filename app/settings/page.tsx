@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Panel } from "@/components/ui/panel";
+import { TrackQuestion } from "@/components/course/track-question";
 import { DisplayPrefs, LabsPref } from "@/components/shell/display-prefs";
 
 export const metadata: Metadata = { title: "Settings" };
@@ -11,11 +13,15 @@ export default function SettingsPage() {
       <header className="set-head">
         <p className="set-kicker">Ship systems</p>
         <h1 className="set-title">Settings</h1>
-        <p className="set-lede">How Starboard sounds and moves on this device, and whether it shows labs. Sound and Motion are in the top bar too.</p>
+        <p className="set-lede">How Starboard sounds and moves on this device, whether it shows labs, and which track you take. Sound and Motion are in the top bar too.</p>
       </header>
 
       <Panel label="Display" meta="Saved in this browser">
         <DisplayPrefs />
+      </Panel>
+
+      <Panel label="Your track" meta="Saved with your progress">
+        <TrackQuestion inSettings />
       </Panel>
 
       <Panel label="Labs" meta="Saved in this browser">
@@ -44,8 +50,9 @@ export default function SettingsPage() {
 
       <Panel label="Progress">
         <p className="set-note">
-          Your progress is saved on this computer, in the course&rsquo;s own folder. You can&rsquo;t export it or move it to
-          another computer yet.
+          Your progress and what you write in lessons are saved on this computer, in the course&rsquo;s own folder. You can&rsquo;t
+          move them to another computer yet, but you can copy everything you&rsquo;ve written from{" "}
+          <Link href="/answers">Your answers</Link>.
         </p>
       </Panel>
     </div>

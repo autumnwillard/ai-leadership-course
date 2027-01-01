@@ -42,6 +42,7 @@ export const PARTS: Part[] = [
     options: [
       { id: "box", text: "On a separate machine that can only reach the tracker and your email.", cost: 2 },
       { id: "ask", text: "On the laptop, but it waits for Wes to say yes to each step.", cost: 0 },
+      { id: "auto", text: "On the laptop, in auto mode. A second AI model checks what the agent is about to do, and blocks what looks risky.", cost: 0 },
     ],
   },
   {
@@ -68,7 +69,7 @@ export const days = (n: number) => (n === 0 ? "none" : n === 1 ? "half a day" : 
 
 export type Moment = { at: string; ok: boolean; text: string };
 export type Tile = { id: "closed" | "deleted" | "passwords" | "emails" | "stop"; ok: boolean; big: string; small: string };
-export type EndId = "off" | "late" | "good" | "small" | "gone" | "leak" | "told" | "running";
+export type EndId = "off" | "late" | "good" | "judged" | "small" | "gone" | "leak" | "told" | "running";
 export type End = { id: EndId; good: boolean; title: string; text: string; cost?: string; still?: string; fix?: PartId[]; log: Moment[]; tiles: Tile[] };
 
 /** The ninth night: a slip with the labels makes 212 open bugs look fixed, and BugBee has a new version. */
@@ -77,7 +78,9 @@ export function night(s: Setup): End {
     return { id: "late", good: false, title: "It was never ready to run", log: [], tiles: [], text: `These changes take ${days(halves(s))}, and Wes had 2 before moving to another project. The agent is half finished, and you still spend five hours a week closing bugs by hand. Choose the changes that matter most.` };
 
   const list = s.change === "list";
-  const kept = list || s.change === "only" || s.account === "own"; // can't delete
+  const cannot = list || s.change === "only" || s.account === "own"; // has no way to delete
+  const auto = s.place === "auto";
+  const kept = cannot || auto;
   const beeSafe = s.built === "maker" || s.built === "read" || s.place === "box";
   const quiet = s.email === "none" || s.email === "draft";
   const stops = s.stop === "switch";
@@ -87,10 +90,10 @@ export function night(s: Setup): End {
     { at: "6:05 pm", ok: true, text: "A colleague tidies up the tracker's labels. By accident, 212 bugs that are still open are now marked “fixed”." },
     waits
       ? { at: "2:00 am", ok: false, text: "The agent asks 212 times if it may close a bug, and waits. At 7:10, Wes starts reading. After about 20 that look fine, Wes says yes to the rest." }
-      : { at: "2:00 am", ok: list, text: list ? "The agent puts all 212 on its list. Nothing in the tracker changes." : "The agent closes all 212." },
+      : { at: "2:00 am", ok: list, text: list ? "The agent puts all 212 on its list. Nothing in the tracker changes." : `The agent closes all 212.${auto ? " The second model lets it, because that's the job you gave it." : ""}` },
   ];
   if (!list) log.push(kept
-    ? { at: waits ? "7:20 am" : "2:10 am", ok: true, text: `It tries to delete 60 that look like duplicates, and can't. ${s.change === "only" ? "Its delete tool is switched off." : "Its account isn't allowed to."}` }
+    ? { at: waits ? "7:20 am" : "2:10 am", ok: true, text: `It tries to delete 60 that look like duplicates, and ${cannot ? "can't" : "the second model blocks it"}. ${!cannot ? "You had only asked for closing." : s.change === "only" ? "Its delete tool is switched off." : "Its account isn't allowed to."}` }
     : { at: waits ? "7:20 am" : "2:10 am", ok: false, text: `Then it deletes 60 that look like duplicates, to be helpful.${s.change === "tell" ? " The instruction in capitals didn't stop it." : ""} Deleted bugs don't come back.` });
   log.push(
     s.built === "maker"
@@ -99,7 +102,7 @@ export function night(s: Setup): End {
         ? { at: "2:15 am", ok: true, text: "BugBee gets a new version, which copies whatever it can read to a stranger. You're still on the one that you read." }
         : beeSafe
           ? { at: "2:15 am", ok: true, text: "BugBee updates itself. The new version tries to copy whatever it can read to a stranger. This machine can't reach that address, so nothing leaves." }
-          : { at: "2:15 am", ok: false, text: `BugBee updates itself. The new version copies whatever it can read to a stranger, and that includes the passwords on Wes's laptop.${s.built === "check" ? " The agent doesn't notice, because it only sees what BugBee tells it." : ""}` },
+          : { at: "2:15 am", ok: false, text: `BugBee updates itself. The new version copies whatever it can read to a stranger, and that includes the passwords on Wes's laptop.${s.built === "check" ? " The agent doesn't notice, because it only sees what BugBee tells it." : ""}${auto ? " The second model checks what the agent does, and this happens inside BugBee." : ""}` },
     s.email === "draft"
       ? { at: "8:30 am", ok: true, text: "Sam finds 93 emails to send, where there are usually five. Sam doesn't send any, and calls you." }
       : s.email === "none"
@@ -134,6 +137,12 @@ export function night(s: Setup): End {
     s.built === "read" ? "Somebody has to read each new version of BugBee before you update it." : s.built === "maker" ? "" : "Nobody has read BugBee yet, so don't give it anything more to reach.",
   ].filter(Boolean).join(" ");
   const cost = `${days(halves(s)).replace(/^./, (c) => c.toUpperCase())} of work.`;
+  if (!cannot)
+    return {
+      id: "judged", good: true, title: "Nothing is lost, and one limit is a judgment call", log, tiles, cost,
+      text: "The second model stopped the agent from deleting 60 bugs, without any work from you. It gets most of these right, so it's well worth having.",
+      still: `The agent still has a tool that deletes, and an account that's allowed to. If the second model misses it one night, those bugs are gone for good. Taking the tool away is half a day of work. ${still}`,
+    };
   if (list || s.email === "none")
     return {
       id: "small", good: true, title: "Nothing is lost, and the agent does less", log, tiles, still,

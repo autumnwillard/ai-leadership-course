@@ -1,7 +1,9 @@
 /**
  * Turns diagnostic answers into a short list of suggestions. Pure and client-safe: the results
- * screen and the stored result (home, course map, module page) use the same rules.
+ * screen and the stored result (home, course map, module page) use the same rules. Both pass only
+ * the modules on the learner's path: `inTrack` in lib/path.ts leaves out the track they didn't choose.
  */
+import type { Track } from "./path";
 
 export type DiagnosticAnswer = { correct: boolean; confidence: "guess" | "unsure" | "sure" | null };
 
@@ -12,6 +14,8 @@ export type DiagnosticModule = {
   written: boolean;
   /** Has a quiz, so a learner who did well can check whether they already know it. */
   quiz: boolean;
+  /** Its role track, if it's in one. */
+  track?: Track;
 };
 
 /** start: do the module · quiz: you may know it, so take its quiz first. */

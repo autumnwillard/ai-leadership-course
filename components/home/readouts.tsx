@@ -85,6 +85,8 @@ const Cards = ({ cards }: { cards: HomeModel["review"]["upNext"] }) => (
   </ul>
 );
 
+const ChooseTrack = () => <Go href="#track">Choose your track</Go>;
+
 /** After a week or more away: where they were, the one thing to do next, and up to three cards due. */
 function WelcomeBack({ m, at }: { m: HomeModel; at: NonNullable<HomeModel["away"]> }) {
   const quiz = m.finished?.quizHref && !m.finished.quizPassed ? m.finished : null;
@@ -110,6 +112,8 @@ function WelcomeBack({ m, at }: { m: HomeModel; at: NonNullable<HomeModel["away"
         <Go href={quiz.quizHref!}>Take the {quiz.code} quiz</Go>
       ) : m.next ? (
         <Go href={m.next.href}>Next: {m.next.code}</Go>
+      ) : m.chooseTrack ? (
+        <ChooseTrack />
       ) : (
         <Go href="/review">Open review</Go>
       )}
@@ -162,7 +166,14 @@ function Continue({ m }: { m: HomeModel }) {
           <Go href={m.finished.quizHref}>Take the {m.finished.code} quiz</Go>
         ) : n ? (
           <Go href={n.href}>Next: {n.code}</Go>
+        ) : m.chooseTrack ? (
+          <ChooseTrack />
         ) : null}
+        {m.chooseTrack && m.finished.quizHref && !m.finished.quizPassed && (
+          <p className="read-note">
+            Or <a href="#track">choose your track</a>. Your next lessons come from it.
+          </p>
+        )}
         {n && m.finished.quizHref && !m.finished.quizPassed && (
           <p className="read-note">
             Or go on to{" "}
@@ -172,6 +183,15 @@ function Continue({ m }: { m: HomeModel }) {
           </p>
         )}
         <Optional m={m} />
+      </>
+    );
+  if (!n && m.chooseTrack)
+    return (
+      <>
+        <H>Next step</H>
+        <p className="read-big">Choose your track</p>
+        <p>You’ve done the lessons everyone takes. The next ones come from the track you choose.</p>
+        <ChooseTrack />
       </>
     );
   if (!n) return null;
@@ -238,7 +258,7 @@ export function readouts(m: HomeModel): Record<string, ReactNode> {
             <li key={b.id}>
               <span>{b.title}</span>
               <span className="num">{b.total > 0 && `${b.done}/${b.total}`}</span>
-              <span className="read-w">{b.total === 0 ? "coming later" : b.done === 0 ? "not started" : b.done === b.total ? "done" : "in progress"}</span>
+              <span className="read-w">{b.total === 0 ? "coming later" : b.off === "other" ? "optional" : b.off ? "not chosen yet" : b.done === 0 ? "not started" : b.done === b.total ? "done" : "in progress"}</span>
             </li>
           ))}
         </ul>
@@ -301,6 +321,22 @@ export function readouts(m: HomeModel): Record<string, ReactNode> {
         )}
       </>
     ),
+    answers: (
+      <>
+        <H>Your answers</H>
+        {m.answers.count ? (
+          <p className="read-big">
+            <span className="num">{m.answers.count}</span> {m.answers.count === 1 ? "answer" : "answers"}
+          </p>
+        ) : (
+          <p className="read-big">Nothing written yet</p>
+        )}
+        <p>Some lessons ask you to write a reply or a plan. What you write is saved on this computer, so you can find it here and copy it.</p>
+        <Go href="/answers" solid={false}>
+          Open your answers
+        </Go>
+      </>
+    ),
     codex: (
       <>
         <H>Codex</H>
@@ -322,7 +358,7 @@ export function readouts(m: HomeModel): Record<string, ReactNode> {
         </p>
         <p>
           {m.focus?.quiz
-            ? `${m.focus.code} quiz ${m.focus.quiz.correct}/${m.focus.quiz.answered}${m.focus.quiz.passed ? ", passed" : ""}. `
+            ? `${m.focus.code} quiz ${m.focus.quiz.passed ? "passed" : "not passed yet"}: ${m.focus.quiz.score}. `
             : ""}
           Rhythm this week: {m.rhythm.active} of {m.rhythm.goal} active days.
         </p>

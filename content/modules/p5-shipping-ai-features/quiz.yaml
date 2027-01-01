@@ -228,7 +228,7 @@ questions:
         why: "Without it, you'd expect about 1,600 calls, as in the other ten. They had 1,500, so the difference is about 100."
       - text: "Nobody can tell until all 20 of the libraries have had it for a while"
         why: "Then you'd have nothing left to compare with. The ten without it are the reason you can answer now."
-    explain: "The libraries without the assistant show what would have happened anyway. The next question is whether 100 calls a month is worth what the assistant costs. It's also worth looking at each library, because one with lots of events might account for most of the difference."
+    explain: "The libraries without the assistant show what would have happened anyway. The next question is whether the assistant is worth its bill and the time somebody spends on it. Count anything else it changed too, such as more people coming to events. It's also worth looking at each library, because one busy library might account for most of the difference."
 
   - id: p5.q.care-home-notes
     objective: p5.worth
@@ -241,7 +241,7 @@ questions:
         why: "It missed the goal overall, and you should say so. But small homes would lose something that saves their carers a third of the time."
       - text: "Keep it in small homes, give large ones notice, and set a day to check again"
         correct: true
-        why: "You pay where it helps and stop where it doesn't. The day gives you a chance to see if other small homes get the same result."
+        why: "You pay where it helps and stop where it doesn't. Check that the time saved is worth the bill and the upkeep. The day gives you a chance to see if other small homes get the same result."
       - text: "Keep it everywhere for now, and decide when you have more months of data"
         why: "You have an answer for large homes, and a good reason for it. Without a day to decide, you'd just go on paying."
       - text: "Keep it everywhere, and judge it by how many carers say that they enjoy using it"

@@ -86,6 +86,21 @@ export const labReflections = sqliteTable("lab_reflections", {
   at: integer("at", { mode: "timestamp_ms" }).notNull(),
 });
 
+/**
+ * What the learner wrote in a lesson's "write, then compare" exercise: one row per exercise,
+ * updated in place. `prompt` is the question as it was when they last changed their answer, so
+ * the answer still makes sense if the lesson changes or goes away.
+ */
+export const writtenAnswers = sqliteTable("written_answers", {
+  /** The exercise's `id`, e.g. "p1-4.write-no". */
+  exerciseId: text("exercise_id").primaryKey(),
+  /** "<module>/<slug>" */
+  lessonKey: text("lesson_key").notNull(),
+  prompt: text("prompt").notNull(),
+  answer: text("answer").notNull(),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
+});
+
 /** Daily activity for the weekly-rhythm view. `date` is YYYY-MM-DD local. */
 export const activity = sqliteTable("activity", {
   date: text("date").primaryKey(),

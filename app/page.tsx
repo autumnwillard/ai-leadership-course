@@ -6,6 +6,7 @@ import { HoloBrain } from "@/components/home/holo-brain/holo-brain";
 import { BootSequence } from "@/components/home/boot-sequence";
 import { InstrumentDeck } from "@/components/home/instrument-deck";
 import { readouts } from "@/components/home/readouts";
+import { TrackPicker } from "@/components/course/track-picker";
 import { LabTag } from "@/components/course/lab-tag";
 import { TotalTime } from "@/components/course/lesson-time";
 import { Icon } from "@/components/ui/icon";
@@ -43,7 +44,8 @@ async function HomeStage() {
           do the same.
         </p>
         <p>
-          The core path is <Num>{m.total}</Num> lessons, about <TotalTime time={m.time} long />.
+          The core path is <Num>{m.total}</Num> lessons, about <TotalTime time={m.time} long />
+          {m.track ? "." : ", plus the track you choose."}
           {m.planned > 0 && (
             <>
               {" "}
@@ -51,6 +53,7 @@ async function HomeStage() {
             </>
           )}
         </p>
+        <TrackPicker track={m.track} untilChosen />
       </div>
       <div className="home-stage">
         <HoloBrain brain={m.brain} id="brain" />
@@ -74,7 +77,7 @@ function menuItems(m: HomeModel): MenuItem[] {
         ? {
             key: "continue",
             label: "Continue",
-            href: quizNext ? m.finished.quizHref! : (n?.href ?? "/map"),
+            href: quizNext ? m.finished.quizHref! : (n?.href ?? (m.chooseTrack ? "#track" : "/map")),
             status: (
               <>
                 <Num>{m.finished.code}</Num> complete ·{" "}
@@ -84,6 +87,8 @@ function menuItems(m: HomeModel): MenuItem[] {
                   <>
                     next <Num>{n.code}</Num>
                   </>
+                ) : m.chooseTrack ? (
+                  "choose your track"
                 ) : (
                   "well done"
                 )}
@@ -93,7 +98,7 @@ function menuItems(m: HomeModel): MenuItem[] {
         : {
             key: "continue",
             label: m.state === "new" ? "Start" : "Continue",
-            href: n?.href ?? "/map",
+            href: n?.href ?? (m.chooseTrack ? "#track" : "/map"),
             status: n ? (
               <span>
                 <Num>{n.code}</Num> {n.title}
@@ -104,6 +109,8 @@ function menuItems(m: HomeModel): MenuItem[] {
                   </>
                 )}
               </span>
+            ) : m.chooseTrack ? (
+              "Choose your track"
             ) : (
               "Open the course map"
             ),
@@ -167,6 +174,18 @@ function menuItems(m: HomeModel): MenuItem[] {
       ),
     },
     {
+      key: "answers",
+      label: "Your answers",
+      href: "/answers",
+      status: m.answers.count ? (
+        <>
+          <Num>{m.answers.count}</Num> saved
+        </>
+      ) : (
+        "What you write in lessons"
+      ),
+    },
+    {
       key: "codex",
       label: "Codex",
       href: "/glossary",
@@ -184,11 +203,7 @@ function menuItems(m: HomeModel): MenuItem[] {
         <>
           {m.focus?.quiz && (
             <>
-              {m.focus.code} quiz{" "}
-              <Num>
-                {m.focus.quiz.correct}/{m.focus.quiz.answered}
-              </Num>{" "}
-              ·{" "}
+              <Num>{m.focus.code}</Num> quiz {m.focus.quiz.passed ? "passed" : "not passed yet"} ·{" "}
             </>
           )}
           <Num>

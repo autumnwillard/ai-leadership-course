@@ -4,12 +4,14 @@ import { refresh } from "next/cache";
 import { and, eq } from "drizzle-orm";
 import { db, dbReady, schema } from "@/lib/db";
 import { bumpActivity, getQuizState } from "@/lib/progress";
-import { getDiagnostic, getQuiz } from "@/lib/content";
+import { getDiagnostic, getQuiz, getWritingExercises } from "@/lib/content";
 import { gradeQuestion, type QuizAnswer } from "@/lib/quiz";
+import { isTrackChoice, type TrackChoice } from "@/lib/path";
 import { getScenario } from "@/lib/scenario-loader";
 import { replay, scoreRun } from "@/lib/scenarios";
 import { applyReview, noteConfidentMiss } from "@/lib/review";
 import type { Grade } from "@/lib/srs";
+import { MAX_ANSWER } from "@/lib/written";
 
 export async function saveLessonStep(lessonKey: string, step: number, completed: boolean) {
   await dbReady();
@@ -140,6 +142,14 @@ export async function saveLabReflection(input: {
   refresh();
 }
 
+/** Saves which role track counts as core for this learner. */
+export async function saveTrack(track: TrackChoice) {
+  if (!isTrackChoice(track)) throw new Error(`Unknown track ${track}`);
+  await dbReady();
+  await db.insert(schema.settings).values({ key: "track", value: track }).onConflictDoUpdate({ target: schema.settings.key, set: { value: track } });
+  refresh();
+}
+
 /** Saves where the learner is in a scenario so it can be resumed. An empty path restarts it. */
 export async function saveScenarioProgress(input: { scenarioId: string; run: string; picks: string[] }) {
   const { scenario } = await getScenario(input.scenarioId);
@@ -179,4 +189,37 @@ export async function finishScenario(input: { scenarioId: string; run: string; p
   await bumpActivity();
   refresh();
   return score;
+}
+
+/**
+ * Saves what the learner wrote in a "write, then compare" exercise, replacing what was there.
+ * An emptied box removes the row. It doesn't `refresh()`: this runs while they type, and the
+ * lesson already shows the text. `at` is when it was saved.
+ */
+export async function saveWrittenAnswer(input: { id: string; text: string }): Promise<{ ok: true; at: number } | { ok: false }> {
+  const { id, text } = input;
+  if (typeof id !== "string" || typeof text !== "string" || text.length > MAX_ANSWER) return { ok: false };
+  const exercise = (await getWritingExercises()).find((e) => e.id === id);
+  if (!exercise) return { ok: false };
+  await dbReady();
+  const updatedAt = new Date();
+  if (!text.trim()) {
+    await db.delete(schema.writtenAnswers).where(eq(schema.writtenAnswers.exerciseId, id));
+  } else {
+    const row = { lessonKey: exercise.lessonKey, prompt: exercise.prompt, answer: text, updatedAt };
+    await db
+      .insert(schema.writtenAnswers)
+      .values({ exerciseId: id, ...row })
+      .onConflictDoUpdate({ target: schema.writtenAnswers.exerciseId, set: row });
+  }
+  return { ok: true, at: updatedAt.getTime() };
+}
+
+/** Deletes one written answer for good. Works for exercises that are no longer in the course. */
+export async function deleteWrittenAnswer(id: string) {
+  if (typeof id !== "string") throw new Error("Invalid exercise id");
+  await dbReady();
+  await db.delete(schema.writtenAnswers).where(eq(schema.writtenAnswers.exerciseId, id));
+  refresh();
+  return { at: Date.now() };
 }

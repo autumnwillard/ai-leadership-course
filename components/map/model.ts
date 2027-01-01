@@ -1,6 +1,6 @@
 import type { Course, OutlineLesson } from "@/lib/content";
 import { diagMark, type DiagMark } from "@/components/course/diagnostic-badge";
-import { corePath, currentLesson, type PathProgress } from "@/lib/path";
+import { corePath, currentLesson, forTrack, isOptional, trackUnpicked, type OffTrack, type PathProgress, type TrackChoice } from "@/lib/path";
 import { sumTime, type Time } from "@/lib/time";
 import type { DiagnosticResult } from "@/lib/progress";
 
@@ -22,7 +22,7 @@ export type MapLesson = {
   lab?: "terminal" | "chat" | "either";
   /** False while the lesson is only an outline entry. */
   written: boolean;
-  /** Off the core path. */
+  /** Marked optional in module.yaml. */
   deeper: boolean;
 };
 
@@ -31,6 +31,8 @@ export type MapModule = {
   code: string;
   title: string;
   href: string;
+  /** A track that isn't on this learner's core path. Its counts are its own lessons, and aren't in the course's. */
+  off?: OffTrack;
   /** Of its core lessons, like every count here (lib/path.ts). */
   time: Time;
   done: number;
@@ -44,7 +46,7 @@ export type MapModule = {
   diag?: DiagMark;
 };
 
-export type MapBlock = { id: string; title: string; summary: string; done: number; total: number; modules: MapModule[] };
+export type MapBlock = { id: string; title: string; summary: string; done: number; total: number; off?: OffTrack; modules: MapModule[] };
 
 export type MapModel = {
   blocks: MapBlock[];
@@ -55,15 +57,27 @@ export type MapModel = {
   time: Time;
   /** The lesson to pick up, as on home: `currentLesson` in lib/path.ts. */
   current: MapLesson | null;
+  /** They haven't chosen a track, so none is counted. */
+  unpicked: boolean;
+  /** The shared lessons are done, and choosing a track comes next. */
+  chooseTrack: boolean;
 };
 
-export function buildMapModel(course: Course, outline: OutlineLesson[], progress: PathProgress, diagnostic: DiagnosticResult | undefined): MapModel {
+export function buildMapModel(
+  course: Course,
+  all: OutlineLesson[],
+  track: TrackChoice | null,
+  progress: PathProgress,
+  diagnostic: DiagnosticResult | undefined,
+): MapModel {
+  const outline = forTrack(all, track);
   const onPath = new Set(corePath(outline, progress).map((l) => l.key));
   const blocks = course.blocks.map((b): MapBlock => {
     const modules = b.modules.map((id): MapModule => {
       const m = course.moduleMap[id];
-      const lessons = outline
-        .filter((l) => l.module.id === id)
+      const own = outline.filter((l) => l.module.id === id);
+      const off = own[0]?.off;
+      const lessons = own
         .map(({ key, code, href, lesson, time, written, deeper }): MapLesson => {
           const status = progress[key]?.status;
           return {
@@ -78,12 +92,13 @@ export function buildMapModel(course: Course, outline: OutlineLesson[], progress
             deeper,
           };
         });
-      const core = lessons.filter((l) => onPath.has(l.key));
+      const core = lessons.filter((l) => (off ? l.written && !l.deeper : onPath.has(l.key)));
       return {
         id: m.id,
         code: m.code,
         title: m.title,
         href: `/m/${m.id}`,
+        off,
         time: sumTime(core.map((l) => l.time)),
         done: core.filter((l) => l.state === "done").length,
         total: core.length,
@@ -99,21 +114,25 @@ export function buildMapModel(course: Course, outline: OutlineLesson[], progress
       summary: b.summary,
       done: modules.reduce((t, m) => t + m.done, 0),
       total: modules.reduce((t, m) => t + m.total, 0),
+      off: modules[0]?.off,
       modules,
     };
   });
 
   const lessons = blocks.flatMap((b) => b.modules.flatMap((m) => m.lessons));
   const core = lessons.filter((l) => onPath.has(l.key));
-  const deeper = lessons.filter((l) => l.deeper);
+  const optional = outline.filter((l) => l.written && isOptional(l));
   const current = currentLesson(outline, progress);
+  const unpicked = trackUnpicked(outline);
   return {
     blocks,
     done: core.filter((l) => l.state === "done").length,
     total: core.length,
-    deeper: { done: deeper.filter((l) => l.state === "done").length, total: deeper.length },
+    deeper: { done: optional.filter((l) => progress[l.key]?.status === "completed").length, total: optional.length },
     planned: lessons.filter((l) => !l.written).length,
     time: sumTime(core.map((l) => l.time)),
     current: lessons.find((l) => l.key === current?.key) ?? null,
+    unpicked,
+    chooseTrack: unpicked && !current,
   };
 }

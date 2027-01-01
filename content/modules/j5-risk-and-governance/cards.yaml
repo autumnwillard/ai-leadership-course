@@ -35,11 +35,11 @@ cards:
   - id: j5.c.which-limit
     lesson: 02-permissions-and-sandboxing-you-should-demand
     objective: j5.access
-    prompt: "A colleague is setting up an agent that tidies old files on your charity's computers. They say it's safe for three reasons: it has a rule against deleting anything in the donors' folder, it asks before each deletion, and it runs in a sandbox. What does each of those protect you from, and what would you ask about each one?"
-    answer: "The rule holds every time, but only for that folder. I'd ask which other files we'd miss, and add those. Asking first depends on somebody reading each question. I'd ask how many there are in a day, and if it's more than a few, I'd have it move files to an archive and let it do that without asking. The sandbox keeps it away from whatever isn't inside. So I'd ask what is inside, whether it can reach the internet, and whether everything the agent does runs in there or only some of it."
+    prompt: "A colleague is setting up an agent that tidies old files on your charity's computers. They say it's safe for three reasons: it has a rule against deleting anything in the donors' folder, it runs in auto mode, where a second AI model checks what it's about to do, and it runs in a sandbox. What does each of those protect you from, and what would you ask about each one?"
+    answer: "The rule holds every time, but only for that folder. I'd ask which other files we'd miss, and add those. The second model is a good guard for everyday steps, and it doesn't get tired. But it can misjudge, so I'd ask what happens if it lets a wrong deletion through. I'd have the agent move files to an archive, so that we can get them back. The sandbox keeps it away from whatever isn't inside. So I'd ask what is inside, whether it can reach the internet, and whether everything the agent does runs in there or only some of it."
     rubric:
       - "Rule: holds every time, but only for what's listed."
-      - "Approval: depends on a person's attention, so ask how many there are."
+      - "Second model: catches a lot without tiring, but can misjudge, so make a mistake easy to undo."
       - "Sandbox: ask what's inside it, and what still runs outside."
 
   # 03 · Notice when nobody understands the work

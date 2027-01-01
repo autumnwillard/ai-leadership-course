@@ -72,6 +72,32 @@ export function lessonToRevisit(q: QuizQuestion, m: ModuleMeta): { href: string;
   return { href: `/m/${m.id}/${lesson.slug}`, title: `${m.code}.${m.lessons.indexOf(lesson) + 1} ${lesson.title}` };
 }
 
+export type QuizScore = { correct: number; total: number };
+export type QuizStanding<R extends QuizScore = QuizScore> = { last?: R; best?: R; passed: boolean };
+
+/**
+ * Where a learner stands on a quiz, from their finished runs, most recent first. One run at the pass
+ * mark is enough: a lower score later doesn't undo it. When two runs tie for best, the later one is it.
+ */
+export function quizStanding<R extends QuizScore>(finished: R[], pass: number): QuizStanding<R> {
+  const share = (r: R) => r.correct / r.total;
+  const best = finished.reduce<R | undefined>((a, r) => (a && share(a) >= share(r) ? a : r), undefined);
+  return { last: finished[0], best, passed: !!best && share(best) >= pass };
+}
+
+/** "best 5/6, last 2/6", or just "5/6" when the last run is the best one. Empty without a finished run. */
+export function scoreText({ last, best }: QuizStanding): string {
+  if (!last || !best) return "";
+  const score = (r: QuizScore) => `${r.correct}/${r.total}`;
+  return best === last ? score(last) : `best ${score(best)}, last ${score(last)}`;
+}
+
+/** The authored intro names the whole quiz's numbers, so it only fits when every question is asked. */
+export function quizIntro(quiz: { intro?: string; pass: number; questions: unknown[] }, asked: number): string | undefined {
+  if (asked === quiz.questions.length) return quiz.intro;
+  return `These situations are about the core lessons, and any optional lessons you've finished. For each one, pick what you'd do and say how sure you are. You need ${Math.round(quiz.pass * 100)}% to pass, and you can retake it any time.`;
+}
+
 export type ObjectiveScore = { objective: string; correct: number; total: number };
 
 /** Score and per-objective breakdown for one run through a quiz. */

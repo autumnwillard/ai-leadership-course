@@ -4,7 +4,8 @@ import { and, asc, desc, eq, inArray, isNotNull, sql } from "drizzle-orm";
 import { connection } from "next/server";
 import { db, dbReady, schema } from "./db";
 import { getAllLabs, getCourse, getDiagnostic, getDiagnosticModules, getOutline, getQuiz } from "./content";
-import { quizQuestions } from "./path";
+import { inTrack, isTrackChoice, quizQuestions, type TrackChoice } from "./path";
+import { quizStanding } from "./quiz";
 import { computeMastery, labEvidence, type Evidence, type MasteryResult } from "./mastery";
 import { suggestModules, type DiagnosticAnswer, type Suggestion } from "./diagnostic";
 
@@ -87,6 +88,25 @@ export async function getLatestAttempts(itemIds: string[]): Promise<Record<strin
   return latest;
 }
 
+/** What a page read from the saved answers, and when, so a newer save in the browser wins over it. */
+export type WrittenRead = { readAt: number; answers: Record<string, string> };
+
+/** The saved answer to each of the given "write, then compare" exercises. */
+export async function getWrittenAnswers(exerciseIds: string[]): Promise<WrittenRead> {
+  await ready();
+  const readAt = Date.now();
+  if (!exerciseIds.length) return { readAt, answers: {} };
+  const rows = await db.select().from(schema.writtenAnswers).where(inArray(schema.writtenAnswers.exerciseId, exerciseIds));
+  return { readAt, answers: Object.fromEntries(rows.map((r) => [r.exerciseId, r.answer])) };
+}
+
+/** Everything the learner has written. */
+export const getAllWrittenAnswers = cache(async () => {
+  await ready();
+  const readAt = Date.now();
+  return { readAt, rows: await db.select().from(schema.writtenAnswers).orderBy(asc(schema.writtenAnswers.updatedAt)) };
+});
+
 /**
  * Mastery for every objective in the course, computed from the attempt log on read (see
  * lib/mastery.ts for why). Lab check-backs count toward the objectives their lesson lists.
@@ -164,16 +184,17 @@ export async function getQuizRuns(questionIds: string[]): Promise<QuizRunSummary
 }
 
 /**
- * A module's quiz for this learner: the questions they're asked (lib/path.ts), the last run they
- * finished, and whether it passed. A pass stands when finishing a deeper lesson adds questions.
+ * A module's quiz for this learner: the questions they're asked (lib/path.ts), their last and
+ * best finished runs, and whether any of those passed (lib/quiz.ts). A pass stands after a worse
+ * retake, and when finishing a deeper lesson adds questions.
  */
 export const getQuizState = cache(async (moduleId: string) => {
   const quiz = await getQuiz(moduleId);
   if (!quiz) return undefined;
   const [outline, progress, runs] = await Promise.all([getOutline(), getLessonProgressMap(), getQuizRuns(quiz.questions.map((q) => q.id))]);
   const questions = quizQuestions(quiz.questions, outline.filter((l) => l.module.id === moduleId), progress);
-  const last = runs.find((r) => r.answered >= (r.of ?? quiz.questions.length));
-  return { quiz, questions, leftOut: quiz.questions.length - questions.length, runs, last, passed: !!last && last.correct / last.answered >= quiz.pass };
+  const finished = runs.filter((r) => r.answered >= (r.of ?? quiz.questions.length)).map((r) => ({ correct: r.correct, total: r.answered }));
+  return { quiz, questions, ...quizStanding(finished, quiz.pass) };
 });
 
 export type DiagnosticResult = {
@@ -192,7 +213,7 @@ export type DiagnosticResult = {
  */
 export const getDiagnosticResult = cache(async (): Promise<DiagnosticResult | undefined> => {
   await ready();
-  const [diagnostic, modules] = await Promise.all([getDiagnostic(), getDiagnosticModules()]);
+  const [diagnostic, modules, track] = await Promise.all([getDiagnostic(), getDiagnosticModules(), getTrack()]);
   if (!diagnostic) return undefined;
   const ids = diagnostic.questions.map((q) => q.id);
   const rows = await db
@@ -219,7 +240,7 @@ export const getDiagnosticResult = cache(async (): Promise<DiagnosticResult | un
     at: latest.at,
     correct: Object.values(latest.answers).filter((a) => a.correct).length,
     total: ids.length,
-    suggestions: suggestModules(diagnostic.questions, latest.answers, modules),
+    suggestions: suggestModules(diagnostic.questions, latest.answers, inTrack(modules, track)),
   };
 });
 
@@ -242,3 +263,10 @@ export async function getScenarioProgress(id: string): Promise<ScenarioProgress 
   const v = row?.value as Partial<ScenarioProgress> | undefined;
   return v && typeof v.run === "string" && Array.isArray(v.picks) ? { run: v.run, picks: v.picks.map(String) } : null;
 }
+
+/** The role track the learner chose (`settings` key `track`), or null before they have. Cached per request. */
+export const getTrack = cache(async (): Promise<TrackChoice | null> => {
+  await ready();
+  const [row] = await db.select().from(schema.settings).where(eq(schema.settings.key, "track"));
+  return isTrackChoice(row?.value) ? row.value : null;
+});

@@ -13,6 +13,7 @@ const SECTIONS: Record<string, string> = {
   map: "Missions",
   labs: "Labs",
   review: "Review",
+  answers: "Your answers",
   glossary: "Codex",
   settings: "Settings",
   progress: "Progress",

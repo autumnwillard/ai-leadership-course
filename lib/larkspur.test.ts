@@ -32,8 +32,30 @@ test("P5.5's accounts add up to every customer, seat and dollar", () => {
 test("P5.7 uses the same bill, tickets and customers", () => {
   const { how_to_with, how_to_without, cost_of_a_ticket } = facts.six_weeks;
   const text = lesson("p5", "07");
-  for (const said of [`${num(facts.customers.total)} customers`, `$${num(facts.help_assistant.bill)}`, `${num(facts.messages.support_tickets_a_month)} requests a month`, `to ${how_to_with}`, `difference of ${how_to_without - how_to_with} tickets`, `about $${cost_of_a_ticket}.`])
+  for (const said of [`${num(facts.customers.total)} customers`, `$${num(facts.help_assistant.bill)}`, `${num(facts.messages.support_tickets_a_month)} requests a month`, `to ${how_to_with}`, `difference of ${how_to_without - how_to_with} tickets`, `at $${cost_of_a_ticket} each`])
     expect(text).toContain(said);
+});
+
+test("P5.7 counts the new customers, the upkeep and what's left the same way everywhere", () => {
+  const { new_customers, finished, left_per_seat, first_year, upkeep, change, cost_of_a_ticket } = facts.six_weeks;
+  // Without the assistant, as many give up during setup as anywhere else in the course.
+  const { sign_ups, give_up_in_setup } = facts.self_serve_a_month;
+  expect(1 - finished.without / new_customers).toBeCloseTo(give_up_in_setup / sign_ups);
+  const seats = facts.customers.seats / facts.customers.total;
+  expect(first_year).toBe(seats * left_per_seat * 12);
+  for (const a of ACCOUNTS) expect(a.left + a.bill / a.n).toBe(a.seats * left_per_seat);
+  // A day a week costs `upkeep` a month, so three weeks of five days is about `change`.
+  expect(Math.round(((upkeep * 12) / 52) * 15 / 1000) * 1000).toBe(change);
+  const more = ((finished.with - finished.without) * 2) / 3;
+  const tickets = new_customers * 2 * cost_of_a_ticket;
+  const left = tickets + more * first_year - 1440 - upkeep;
+  const text = lesson("p5", "07");
+  for (const said of [`${finished.with} of the ${new_customers} had finished, against ${finished.without} of the ${new_customers}`, `$${first_year}`, `$${num(tickets)}`, `${more} more customers who finish setup`, `$${num(more * first_year)}`, `−$${num(upkeep)}`, `**$${num(left)}**`, `$${num(more * first_year - left)} a month short`, `$${num(change)} of an engineer's time`, `${Math.round((finished.with / new_customers) * 100)}% of new customers finish setup instead of ${Math.round((finished.without / new_customers) * 100)}%`])
+    expect(text).toContain(said);
+  // The goal in the model answer still pays for itself.
+  const joined = (new_customers * 2) / 3;
+  const extra = joined * 0.75 - joined * (finished.without / new_customers);
+  expect(tickets + extra * first_year - 1440 - upkeep).toBeGreaterThan(0);
 });
 
 test("the plans cost the same in every lab", () => {
