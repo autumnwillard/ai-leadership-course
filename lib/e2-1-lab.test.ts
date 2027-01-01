@@ -45,6 +45,22 @@ it("leaves Raj's unfinished work in the folder, but not in a separate copy", () 
   expect(run(copy(), "node", "preview.mjs")).not.toContain("undefined");
 });
 
+it("finds a copy made for a desktop app or another agent, and keeps it out of the comparison's file list", () => {
+  const other = mkdtempSync(path.join(tmpdir(), "lab-e2-1-other-"));
+  try {
+    cpSync("labs/e2-1-same-ticket-twice", other, { recursive: true });
+    run(other, "bash", "setup.sh");
+    run(other, "git", "worktree", "add", "-q", "quiet-hours");
+    fix(path.join(other, "quiet-hours"), "17:00");
+    const out = run(other, "node", "compare.mjs");
+    expect(out).not.toContain("Not there yet.");
+    expect(out.split("\nWith the steps\n")[1]).toContain("8 am to 5 pm): 0");
+    expect(out.split("\nWith the steps\n")[0]).toContain("Files changed: src/reminders.mjs\n");
+  } finally {
+    rmSync(other, { recursive: true, force: true });
+  }
+});
+
 it("shows what the quick version got wrong, and that the other one is what Sam wants", () => {
   fix(dir, "20:00");
   fix(copy(), "17:00");

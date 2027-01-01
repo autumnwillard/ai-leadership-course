@@ -12,7 +12,7 @@ const SET_TO: Record<LabMeta["mode"], string> = {
  * The setup for somebody who isn't using Claude Code in a terminal: copy the folder, then open it in an app
  * or start another agent there. Labs that only work in a terminal don't get it (`agent: cli` in module.yaml).
  */
-export function LabOtherAgent({ agent, mode, folder, copy, hidden }: { agent: "any" | "claude"; mode: LabMeta["mode"]; folder: string; copy: string; hidden: string[] }) {
+export function LabOtherAgent({ agent, mode, folder, notes, copy, hidden }: { agent: "any" | "claude"; mode: LabMeta["mode"]; folder: string; notes: boolean; copy: string; hidden: string[] }) {
   const any = agent === "any";
   return (
     <details className="lab-other">
@@ -20,7 +20,7 @@ export function LabOtherAgent({ agent, mode, folder, copy, hidden }: { agent: "a
       <div className="lab-other-body">
         <p>
           Use this command instead of the one above. It copies the lab folder and goes there, but it doesn&apos;t start Claude Code.
-          {any && " It also saves a copy of the lab's notes as AGENTS.md, the name that many other agents look for."}
+          {any && notes && " It also saves a copy of the lab's notes as AGENTS.md, the name that many other agents look for."}
         </p>
         <CopyBlock label="Copy the folder · shell" text={copy} shell />
         <ol>
@@ -32,6 +32,16 @@ export function LabOtherAgent({ agent, mode, folder, copy, hidden }: { agent: "a
           <li>
             Follow the steps below. When one tells you to leave and run <code>claude</code> again, start a new {any ? "conversation" : "session"} in
             the same folder. When one gives you a command to type, use a terminal{!any && " or the app's terminal pane"}.
+            {any && (
+              <>
+                {" "}
+                If it starts with <code>!</code>, leave that out. Your agent won&apos;t see the result unless you paste it in.
+              </>
+            )}
+          </li>
+          <li>
+            To start over, close the {any ? "conversation" : "session"}, delete the folder <code>{folder.split("/").slice(0, 3).join("/")}</code> and use this
+            command again. The one under “Start over” opens Claude Code in a terminal.
           </li>
         </ol>
         {any && hidden.length > 0 && (

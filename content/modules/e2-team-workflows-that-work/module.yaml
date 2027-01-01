@@ -41,6 +41,7 @@ lessons:
       where: terminal
       whereWhy: "The agent changes a small program and runs it, and the second time it works in a separate copy of the folder."
       folder: e2-1-same-ticket-twice
+      agent: any
       mode: acceptEdits
   - slug: 02-the-repo-is-the-interface
     title: "Put what agents need to know in the code"
@@ -66,6 +67,7 @@ lessons:
       where: terminal
       whereWhy: "The agent changes a small program and runs it, and you see what each thing you add to the folder changes."
       folder: e2-2-first-try/reminders
+      agent: any
       mode: acceptEdits
   - slug: 03-task-fit-at-team-scale
     title: "Plan two weeks of work for people and agents"

@@ -44,7 +44,7 @@ A routine like this, which takes in new messages and sends them to the right pla
 
 The `needs-human` queue is for messages that a person should read before anything else happens. That queue, together with the yes or no for "sure", lets the agent ask for help when it needs to. Without them, you'd have no idea which of its choices to look at first.
 
-The agent isn't supposed to see your answers, because then it could copy them and the score would mean nothing. The folder has a `CLAUDE.md` file, which the agent reads at the start of every session, and it says not to open the answer files. An agent can still miss an instruction, so keep an eye on which files it opens.
+The agent isn't supposed to see your answers, because then it could copy them and the score would mean nothing. The folder has a `CLAUDE.md` file, which Claude Code reads at the start of every session, and it says not to open the answer files. (If you use another agent, the setup saves the same notes as `AGENTS.md`.) An agent can still miss an instruction, so keep an eye on which files it opens.
 
 </Step>
 
@@ -88,7 +88,7 @@ Now ask the agent to sort them:
   text={`Route every item in week-45.csv using routing-rules.md and write routes.csv in the format the rules describe. Don't change any other file.`}
 />
 
-When it's done, compare its choices with yours. The `!` at the start tells Claude Code to run this as a command. The agent sees the result too, and you'll need that in a moment.
+When it's done, compare its choices with yours. In Claude Code, the `!` at the start runs this as a command, and the agent sees the result too. In another agent, run it in a terminal without the `!`, and paste the result into your conversation. The next prompt is about it.
 
 <Prompt label="Score it" text={`! bash score-routes.sh`} />
 
@@ -109,7 +109,7 @@ Next, have the agent suggest better rules:
 
 Read what it suggests, and ask for changes until you'd be happy for your whole team to follow these rules. Then let it save them.
 
-To find out whether the new rules are any good, you need messages the agent hasn't seen, and an agent that doesn't remember this conversation. It has just read your answers for the first week, so type `/exit`, then run `claude --permission-mode acceptEdits` in the same folder. There are ten new messages in `week-46.csv`.
+To find out whether the new rules are any good, you need messages the agent hasn't seen, and an agent that doesn't remember this conversation. It has just read your answers for the first week, so start a new conversation in the same folder. In Claude Code, type `/exit`, then run `claude --permission-mode acceptEdits`. There are ten new messages in `week-46.csv`.
 
 <Prompt label="Prompt 3: new batch, fresh session" text={`Route every item in week-46.csv using routing-rules.md and write routes-46.csv in the same format. Don't change any other file.`} />
 
@@ -119,12 +119,12 @@ Last, save the whole job so you don't have to explain it again next week. You ca
 
 <Prompt
   label="Prompt 4: make it a skill"
-  text={`Create a skill at .claude/skills/route-feedback/. SKILL.md: name route-feedback, and a description that says it routes customer feedback into team queues, to be used when asked to route or triage a feedback file. Copy routing-rules.md into the skill folder and point to it. The steps take the input and output file names from $ARGUMENTS. Before finishing, check that every input id appears exactly once, every route is one of the five queues, and list the needs-human and unsure items first in your reply.`}
+  text={`Create a skill called route-feedback, in the folder where you look for this project's skills. In SKILL.md, give it the name route-feedback, and a description that says it routes customer feedback into team queues, to be used when asked to route or triage a feedback file. Copy routing-rules.md into the skill folder and point to it. The steps take the names of the input and output files from my request. Before finishing, check that every input id appears exactly once, every route is one of the five queues, and list the needs-human and unsure items first in your reply.`}
 />
 
-Claude Code will probably ask you before it saves this, because `.claude` is [one of the folders it protects](https://code.claude.com/docs/en/permission-modes). Say yes, then open the new `SKILL.md` and read it. You now have two copies of your rules, one in the skill and the original. From here on, only change the one in the skill, because that's the one the agent will use.
+In Claude Code, that folder is `.claude/skills/`. It will probably ask you before it saves this, because `.claude` is [one of the folders it protects](https://code.claude.com/docs/en/permission-modes). Other agents [use other folders](/labs#other-agents). Say yes, then open the new `SKILL.md` and read it. You now have two copies of your rules, one in the skill and the original. From here on, only change the one in the skill, because that's the one the agent will use.
 
-Then try it out. Start one more new session and ask in your own words: "Triage week-46.csv into routes-check.csv." (Triage means sorting things by who should deal with them.) Did the agent say it was using the route-feedback skill?
+Then try it out. Start one more new conversation and ask in your own words: "Triage week-46.csv into routes-check.csv." (Triage means sorting things by who should deal with them.) Did the agent say it was using the route-feedback skill?
 
 <LookFor>
 These notes give away the answers, so score both weeks before you read them.

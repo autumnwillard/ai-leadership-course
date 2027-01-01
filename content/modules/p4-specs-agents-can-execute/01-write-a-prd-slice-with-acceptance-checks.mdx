@@ -159,7 +159,7 @@ Now see how close it came. Open a second terminal, so that the agent doesn't see
 
 <Prompt label="Your terminal" text={`cd ~/starboard-labs/p4-1-prd-slice && node check.mjs hidden-cases.json --score`} />
 
-Write the number down. Then type `/exit` and paste the **Start over** command from the Setup section above. It gives you a fresh copy of the folder and opens Claude Code in it again, so the next build doesn't start from these guesses.
+Write the number down. Then leave the agent (in Claude Code, type `/exit`) and **start over**, the way the Setup section above describes. You get a fresh copy of the folder and a new conversation, so the next build doesn't start from these guesses.
 
 **Round 2: write the rules yourself (15 minutes)**
 
@@ -176,7 +176,7 @@ Now ask the agent to turn your table into tests:
 
 Compare `cases.json` with your table. If the agent had to guess at a row, something is missing from it, so fix that row in `slice.md` and run Prompt 2 again.
 
-Then type `/clear`. That starts a fresh session, so the agent can't rely on anything from your conversation. Ask it to build:
+Then start a new conversation, so that the agent can't rely on anything from this one. In Claude Code, type `/clear`. Ask it to build:
 
 <Prompt
   label="Prompt 3: build from your slice"
@@ -191,7 +191,7 @@ Compare the number with round 1. It's the same agent, so the difference comes fr
 
 **Round 3: fix one rule**
 
-If all 16 passed, your rules said everything they needed to, and you're done. Otherwise, pick one case that failed. In `slice.md`, find the sentence that caused it, or work out which sentence is missing. Fix that, and add an example for it to your table. Then run Prompt 2 again to update `cases.json`, type `/clear`, and run Prompt 3 again.
+If all 16 passed, your rules said everything they needed to, and you're done. Otherwise, pick one case that failed. In `slice.md`, find the sentence that caused it, or work out which sentence is missing. Fix that, and add an example for it to your table. Then run Prompt 2 again to update `cases.json`, start a new conversation, and run Prompt 3 again.
 
 Don't ask the agent to "fix the failing case", and don't change the code yourself. That would get this version right, but `slice.md` would still be wrong, and the next person or agent who builds from it would make the same mistake.
 

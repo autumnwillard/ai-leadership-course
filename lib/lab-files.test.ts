@@ -50,10 +50,10 @@ describe("chat versions in the lessons", async () => {
   });
   const chats = labs.filter((l) => l.steps);
 
-  it("a lab that needs Claude Code says what carries over, and one for any agent has notes to copy", () => {
+  it("a lab that needs Claude Code says what carries over, and one for any agent has notes to copy or has you write them", () => {
     for (const { lab } of labs) {
       if (lab.agent !== "any") expect(lab.elsewhere, lab.id).toBeTruthy();
-      else if (lab.folder) expect(existsSync(`labs/${lab.folder}/CLAUDE.md`), lab.id).toBe(true);
+      else if (lab.folder && lab.id !== "e2-2") expect(existsSync(`labs/${lab.folder}/CLAUDE.md`), lab.id).toBe(true);
     }
   });
 

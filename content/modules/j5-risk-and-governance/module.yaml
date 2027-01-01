@@ -40,6 +40,8 @@ lessons:
       where: terminal
       whereWhy: "The settings that limit the agent are in a script that starts Claude Code, and you check the files it leaves behind."
       folder: j5-1-planted-instruction
+      agent: cli
+      elsewhere: "The script starts Claude Code, with options that only it has. Other agents have limits too, often called permissions or a sandbox. Take one of the three things away there, then ask for something private yourself and see if it can get out."
   - slug: 02-permissions-and-sandboxing-you-should-demand
     title: "Limit what an agent can break"
     summary: "An agent with too much access has a very bad night. Rewind, change what it can reach, and run the same night again."

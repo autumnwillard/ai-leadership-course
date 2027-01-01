@@ -75,7 +75,7 @@ In the lab you'll do the same with the appointment page, and this time the agent
   ]}
 >
 
-Paste the setup command above into your terminal. It opens Claude Code in a practice folder with three files. Have a quick look at each of them first:
+Paste the setup command above into your terminal. It makes a practice folder with three files, and opens Claude Code there. Have a quick look at each of them first:
 
 - `question.md` has the question you're testing.
 - `customer-notes.md` has what customers and colleagues have said about it. They don't all agree.
@@ -118,7 +118,7 @@ Write down exactly what they say. Then make a new file in the lab folder called 
   text={`Here are my notes from the test: [paste them]. Read learned.md. Which statements claim more than these notes support? Don't edit the file.`}
 />
 
-**If you'd rather use chat:** run the setup command, exit Claude Code, and attach the three files from `~/starboard-labs/p3-2-build-one` to a chat. Use prompts 1 and 2, but ask for "two interactive HTML artifacts" where it names the two files. The agent may not be able to try them itself there, so do that in the preview. Never attach real customer data.
+**If you'd rather use chat:** run the setup command, leave the agent, and attach the three files from `~/starboard-labs/p3-2-build-one` to a chat. Use prompts 1 and 2, but where it names the two files, ask for "two interactive HTML artifacts" in Claude, or "two interactive HTML pages" in another chatbot. The agent may not be able to try them itself there, so do that in the preview. Never attach real customer data.
 
 <LookFor>
 - **Whether the two cases come out right.** The page should treat "now" as November 17, 2 pm. The knee assessment (November 18, 11:30 am) is 21.5 hours away, so it needs approval. The massage (November 18, 4 pm) is 26 hours away, so it moves straight away. The other two appointments are 140 and 308 hours away, so they move straight away too.
