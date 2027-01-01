@@ -36,7 +36,7 @@ export function LabsPref() {
         {
           id: "labs",
           label: "I can’t run a terminal",
-          hint: "Shows the chatbot version of a lab, if it has one. Other labs are hidden behind a short note, and their time is left out of the times you see. You can still open any of them.",
+          hint: "Leave this off if you can use an agent in a desktop app, because most labs work there. Turn it on to see the chatbot version of a lab, if it has one. Other labs are hidden behind a short note, and their time is left out of the times you see. You can still open any of them.",
           on: p.noLabs,
           toggle: p.toggleLabs,
         },

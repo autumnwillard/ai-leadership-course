@@ -46,7 +46,7 @@
 5. **Find out where to start.** The diagnostic: 12 "what would you do?" scenarios. It recommends up to three modules to start with.
 
 ### U1. Agent craft (2.25 h)
-1. ⭐ 🧪 [T/C] **Watch an agent work.** A first real run, twice, then something only you know that changes the list. Then the picture of what happened (context window, tools, non-determinism), drawn on your own session.
+1. ⭐ 🧪 [T/C] **Watch an agent work.** Find what an agent guessed, then chat, desktop app or terminal: what each can reach, and why the labs use a terminal. A first real run, twice, then something only you know that changes the list. Then the picture of what happened (context window, tools, non-determinism), drawn on your own session.
 2. ⭐ 🧪 [T/C] **Tell an agent what you want, and how to check it.** The same question asked with and without what only you know, plus a check the agent can run itself, including "open it and use it". Restating the brief first is for long or hard-to-redo jobs.
 3. ⭐ 🧪 [T] **Answer an agent that stops, or stop it yourself.** Read a good stop and answer it, then interrupt, rewind and restart by changing your own mind. Spot loops, scope creep and test-gaming, and keep the check where the agent can't change it.
 4. ⭐ 🧪 [T] **Check an agent's work in ten minutes.** Read the risky changes yourself, ask for evidence, have the agent use what it made, and ask what nobody checked.

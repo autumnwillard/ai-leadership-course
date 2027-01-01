@@ -3297,3 +3297,53 @@
   confidence: primary
   notes: 'It "also restore[s] the files Copilot changed in that turn, and later discarded turns", skipping any you have edited since. Grok Build''s /rewind leaves files changed (https://docs.grok.com/build/features/sessions). Claude''s desktop app guide (https://code.claude.com/docs/en/desktop) does not mention rewinding.'
   tags: [u1]
+
+- id: claude-same-engine-everywhere
+  claim: 'Claude Code runs on the same underlying engine in a terminal, in the desktop app and elsewhere, and the desktop app lets you use it without a terminal.'
+  source: https://code.claude.com/docs/en/platforms
+  sourceTitle: 'Claude Code docs, "Platforms and integrations"'
+  date: "2027-01-01"
+  checked: "2027-01-01"
+  confidence: primary
+  notes: '"Claude Code runs the same underlying engine everywhere, but each surface is tuned for a different way of working." "If you''d rather not use a terminal, Desktop gives you the same engine with a graphical interface." The page is undated.'
+  tags: [u1]
+
+- id: claude-desktop-local-folders
+  claim: 'Claude''s combined chat and Cowork can read, organize and create files in a folder on your computer, once you give it access in the desktop app. It reaches them only while the desktop app is open.'
+  source: https://claude.com/docs/cowork/overview
+  sourceTitle: 'Claude docs, "Claude Cowork and chat in one conversation"'
+  date: "2027-01-01"
+  checked: "2027-01-01"
+  confidence: primary
+  notes: '"in Claude Desktop, give Claude access to a folder on your computer so it can read, organize, and create files there." "Claude reaches your local files, the built-in browser, and computer use only while Claude Desktop is open." Paid plans; being rolled out, so some accounts still have Chat and Cowork as separate options.'
+  tags: [u1]
+
+- id: claude-desktop-no-scripting
+  claim: 'Claude Code in the desktop app is interactive only. Running it from a script with --print isn''t available there, and there''s no per-session version of --allowedTools.'
+  source: https://code.claude.com/docs/en/desktop#coming-from-the-cli
+  sourceTitle: 'Claude Code docs, "Use Claude Code Desktop"'
+  date: "2027-01-01"
+  checked: "2027-01-01"
+  confidence: primary
+  notes: '"Not available. Desktop is interactive only." The app does have its own scheduled tasks. It can show HTML, PDF and video files in a pane beside the conversation. A spending limit (--max-budget-usd) works in print mode only, per the CLI reference.'
+  tags: [u1]
+
+- id: claude-desktop-needs-plan
+  claim: 'Claude Code in the desktop app needs a Pro, Max, Ultra, Team or Enterprise plan. It''s in the Code tab, and you choose a folder on your computer to start.'
+  source: https://code.claude.com/docs/en/desktop-quickstart
+  sourceTitle: 'Claude Code docs, "Get started with the desktop app"'
+  date: "2027-01-01"
+  checked: "2027-01-01"
+  confidence: primary
+  notes: 'For macOS, Windows and Linux (beta). The page links to an exception for Console API keys and third-party providers.'
+  tags: [u1]
+
+- id: claude-code-asks-to-trust-folder
+  claim: 'Claude Code asks whether you trust a folder when you start it in one you haven''t trusted before.'
+  source: https://code.claude.com/docs/en/security
+  sourceTitle: 'Claude Code docs, "Security"'
+  date: "2027-01-01"
+  checked: "2027-01-01"
+  confidence: primary
+  notes: '"In an interactive session, Claude Code shows the workspace trust dialog when you start it in a folder you haven''t trusted." Sessions with -p don''t show it.'
+  tags: [u1]
