@@ -1,6 +1,6 @@
 # Days available
 
-Marcus plans the team's work two weeks at a time. Before the planning meeting, he needs to know how many days each person will be at work.
+Marcus plans the team's work two weeks at a time. Before the planning meeting, Marcus needs to know how many days each person will be at work.
 
 It covers Monday, November 16 to Friday, November 27, 2026, for Lena, Raj and Wes.
 

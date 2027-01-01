@@ -63,7 +63,7 @@ export function WhatEachCheckFinds() {
         { label: "“I tested it, and everything checks out”", text: "You can't see what it tried, or what happened. The page has faults in it, and this sentence doesn't show you any of them." },
         { label: "A try-out", text: "The agent adds time off for Raj twice, the way Marcus would. Both entries are in the list, but the number only changes for one." },
         { label: "Answers you already know", text: "You worked out that Wes has 6 days left. The page says 5, because it counted Saturday and Sunday as days off. Without your answer, 5 looks fine." },
-        { label: "A fresh agent that tries to break it", text: "It puts the last day before the first one. The page accepts that, and doesn't take any days away. It wasn't in your answers, because you'd never do it on purpose." },
+        { label: "A fresh agent that tries to break it", text: "It puts the last day before the first one. The page accepts that, and doesn't say that anything is wrong. It wasn't in your answers, because you'd never do it on purpose." },
         { label: "What's left for you", text: "The page is right now. But is this the number Marcus needs for planning? None of these checks can tell you that." },
       ]}
     >

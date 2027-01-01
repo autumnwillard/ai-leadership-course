@@ -1,4 +1,4 @@
-# Lab J2.4: Keep your own test for new AI tools
+# Lab J2.2: Keep your own test for new AI tools
 
 This folder is a practice sandbox for the AI Leadership Course. The learner is building a small set of their own work tasks, to compare AI tools and model tiers with.
 

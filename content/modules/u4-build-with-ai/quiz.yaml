@@ -163,7 +163,7 @@ questions:
       - text: "Make a start on the first screen, and I'll tell you what to do next when I'm back"
         why: "It will finish that in a few minutes, and then the rest of your afternoon is lost."
       - text: "Write me a detailed plan for the page with every screen, button and message in it"
-        why: "You'd have a long plan to read, and the decisions that are yours would be buried somewhere in it."
+        why: "You asked for every screen and button, and not for its questions. You'd have a lot to read, and could easily miss the decisions that are yours."
       - text: "Read the files, then ask me what only I can decide, and say what you'd do otherwise"
         correct: true
         why: "You find out what's undecided while you're still there to answer, and you only have to think about the answers you'd change."
@@ -178,7 +178,7 @@ questions:
     options:
       - text: "The page looks a bit dated. Could you give it a fresh, modern design?"
         why: "You'd get a new look, and the late tasks could be just as hard to see."
-      - text: "Make the late tasks red, 18 pixels high and in bold, and move them to the left"
+      - text: "Add a filter at the top with a button for late tasks, and a second one for each person"
         why: "This might help. But you've done the designing yourself, and the agent doesn't know what it's for, so it can't tell you about a better way."
       - text: "I read out the wrong task as late. I need to see what's late and whose it is"
         correct: true

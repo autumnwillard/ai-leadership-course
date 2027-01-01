@@ -43,7 +43,7 @@ Five of those tickets were easy, because they were right or wrong. The other thr
 
 That's why it's worth asking a colleague to mark the same examples without seeing yours. Where you differ, talk about **why**, and write down what you decide as a rule that covers messages you haven't seen yet. If you can't agree, one person has to choose. A rule like "use good judgment" puts you back where you started.
 
-Large companies do this too. Vanessa Lee, a VP of Product at Shopify, says that two product managers there [grade the same conversation with its AI assistant, to check that they agree](https://productschool.com/resources/product-podcast/vanessa-lee-shopify-transforming-saas-ai-native). The grades are used to make an AI judge, and the engineers test what they build against it. (Shopify sells the assistant.) With ten examples you don't need a judge. You can count.
+Shopify, which sells software for online stores, does this too. Vanessa Lee, a VP of Product there, says that two product managers [grade the same conversation with its AI assistant, to check that they agree](https://productschool.com/resources/product-podcast/vanessa-lee-shopify-transforming-saas-ai-native). [P5.4](/m/p5-shipping-ai-features/04-a-20-case-eval-with-an-agent-grader) shows what you can do with grades like those. With ten examples, you can just count.
 
 <Check
   id="u4-5.check-disagree"
@@ -87,7 +87,7 @@ Now you'll do it with a real AI step. You're a product manager at <Term id="lark
 <AgentLab
   id="u4-5"
   goal="Mark 12 messages, settle what counts as a promise, have an agent build a tool with one AI step, and make it better."
-  setup="When Claude opens, also open a second terminal in the same folder, `~/starboard-labs/u4-5-promise-finder`. You'll run the marking and the scoring there."
+  setup="When Claude opens, also open a second terminal in the same folder, `~/starboard-labs/u4-5-promise-finder`. You'll run the marking and the scoring there. They need Node, which you also need for this course."
   permissions="accept edits. Claude writes the tool without asking, and asks before it runs it. Say yes when the command starts with node promises.mjs"
   questions={[
     "Which message did you and Marcus disagree about, and what did you decide?",
@@ -147,9 +147,13 @@ What I know and hadn't told you:
 
 Score it once more, the same way as in step 5.
 
-**7. Test it on new messages.** Mark eight more yourself, run the tool on them, and score that:
+**7. Test it on new messages.** Mark eight more yourself first:
 
-<Prompt label="Your terminal" text={`node marks.mjs new\nnode promises.mjs new-messages.csv new-found.csv\nnode marks.mjs score new`} />
+<Prompt label="Your terminal" text={`node marks.mjs new`} />
+
+When you've marked all eight, run the tool and score it:
+
+<Prompt label="Your terminal" text={`node promises.mjs new-messages.csv new-found.csv\nnode marks.mjs score new`} />
 
 <LookFor>
 - **What the agent asked you.** It may point out that your rules don't settle "I'll put it on the list". That's a good question, and only you can answer it.
