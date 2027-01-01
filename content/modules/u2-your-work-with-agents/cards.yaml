@@ -131,19 +131,9 @@ cards:
   - id: u2.c.first-setup
     lesson: 07-your-agent-setup
     objective: u2.setup
-    prompt: "You manage the buildings at a college. Every Monday, an agent helps you write an update on repairs. You're setting up a folder so that it has what it needs each time. A friend offers you theirs: a CLAUDE.md with 180 lines of rules, eight skills, and a connection that can read and change everything on the shared drive. So far, you've had to tell your agent twice to use the buildings' full names, and you keep pasting in the repair log. What do you put in your folder?"
-    answer: "Start with what I've already needed. That's one rule in CLAUDE.md, \"Use each building's full name\", one skill with the steps for the Monday update, and a connection that can only read the folder with the repair log. My friend's rules and skills fit their job, and the agent would have to read all 180 lines every time. I'll keep a log of what I fix, and add something when I've made the same correction twice."
+    prompt: "You manage the buildings at a college. Every Monday, an agent helps you write an update on repairs for the heads of department. You want to set up a folder, so that you don't have to explain the job each time. A friend offers you theirs, with 180 lines of rules for their own work. So far, you've had to tell the agent twice to use the buildings' full names. Last week you also told it to leave out the library, which was closed. What do you put in your folder, and what do you do after next Monday's update?"
+    answer: "I'd say what the job is and who reads it: the heads of department, who need to know what's being repaired near them. Then one rule, \"Use each building's full name\", because I've corrected that twice. I'd add my steps, and one good update with the private details taken out. The library stays out, because it was only closed last week, and so do my friend's rules, which are about a different job. After next Monday's update, I'll write down what I had to fix. If it's the same thing a second time, I'll change a rule or a step."
     rubric:
-      - "Starts with the rule and the job they've already needed, and leaves out the friend's extras."
-      - "Limits the connection to reading the one folder the job needs."
-      - "Plans to add more when the same correction comes up twice."
-
-  - id: u2.c.eight-with-a-zero
-    lesson: 07-your-agent-setup
-    objective: u2.setup
-    prompt: "A colleague at your language school has set up a folder for their agent, and wants to start using it today. They've scored it from 0 to 2 on each of five things. It got 2 for the rules, the skill, the connection and the log. It got 0 for safety, because it has a spreadsheet with students' names and phone numbers. \"It's ready,\" they say. \"You need 8 out of 10, and I've got 8.\" What do you tell them?"
-    answer: "It isn't ready yet, because it needs 8 points and no zeros. The good scores don't make up for having students' phone numbers in there. Take the spreadsheet out first, and use made-up students if the agent needs an example. If there's something the agent must never do, such as sending out a phone number, a line in CLAUDE.md isn't enough, because it can miss one. Make a note that it needs a permission rule or a hook, which can stop the agent."
-    rubric:
-      - "Says that a zero means it isn't ready, whatever the total is."
-      - "Takes the students' details out of the folder before using it."
-      - "Knows that a rule that must never be broken needs something that can stop the agent."
+      - "Says what the job is and who reads it, and adds the steps and a good example."
+      - "Keeps the rule about names, and leaves out the library and the friend's rules."
+      - "Keeps a log, and changes the folder when the same fix comes up twice."

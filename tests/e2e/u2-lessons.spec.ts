@@ -51,11 +51,11 @@ for (const slug of LESSONS) {
     expect(total).toBeGreaterThanOrEqual(3);
 
     // Every lesson opens with a prediction or a toy, and has graded checks. All have a lab.
-    const hasToy = slug === "06-make-a-skill-good";
+    const hasToy = ["06-make-a-skill-good", "07-your-agent-setup"].includes(slug);
     await expect(page.getByRole("button", { name: "Lock in prediction" })).toHaveCount(hasToy ? 0 : 1);
     const graded = page.locator("fieldset", { has: page.getByRole("button", { name: "Check answer" }) });
     const nChecks = await graded.count();
-    expect(nChecks).toBeGreaterThanOrEqual(2);
+    expect(nChecks).toBeGreaterThanOrEqual(slug === "07-your-agent-setup" ? 1 : 2);
     await expect(page.getByRole("region", { name: /Setup · shell/ })).toBeVisible();
     await expect(page.getByRole("region", { name: /Setup · shell/ })).toContainText("~/starboard-labs/");
     await expect(page.getByRole("region", { name: /Start over · shell/ })).toContainText("rm -rf ~/starboard-labs/");

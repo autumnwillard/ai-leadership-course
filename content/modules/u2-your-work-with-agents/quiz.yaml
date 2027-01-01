@@ -148,16 +148,16 @@ questions:
   - id: u2.q.setup-log
     objective: u2.setup
     type: single
-    scenario: "You run a youth soccer club, and an agent works in a folder you've set up for it. The folder has a CLAUDE.md, which the agent reads for every job, and a skill with the steps for writing match reports. You also keep a log of what you've had to fix. In a match report, you changed \"Field 2\" to \"the field behind the school\", because new families don't know the numbers. You made the same change in an email about sign-ups. In another email, you moved Tuesday's practice to Thursday because of rain."
-    prompt: "What would you add to the folder?"
+    scenario: "You run a youth soccer club, and an agent writes your message to the families every week. It works from a folder with your rules, the steps and a message that went well. You also keep a log of what you've had to fix. Two weeks ago you changed \"Field 2\" to \"the field behind the school\", because new families don't know the numbers. Last week you did that again, and you also moved Tuesday's practice to Thursday because of rain."
+    prompt: "What would you change in the folder?"
     options:
-      - text: "A line in CLAUDE.md: \"Say where a field is. Don't use its number.\""
+      - text: "Add a rule: \"Say where a field is. Don't use its number.\""
         correct: true
-        why: "You've fixed this twice, in two kinds of writing. In CLAUDE.md, it applies to both of them and to whatever you write next."
-      - text: "A step in the match report skill that says to describe where each field is"
-        why: "That fixes the match reports. The next sign-up email could still send new families looking for Field 2."
-      - text: "Two lines in CLAUDE.md, one about field numbers and one about Thursday practice"
+        why: "You've fixed this twice, and it will matter every week. With the rule in the folder, the agent reads it before it writes the next message."
+      - text: "Nothing, but mention the fields when you ask for next week's message"
+        why: "That works for one week, if you remember. The week after, new families could be looking for Field 2 again."
+      - text: "Add two rules, one about field numbers and one about Thursday practice"
         why: "Practice only moved because of this week's rain. Next week, the agent could tell families to come on the wrong day."
-      - text: "Nothing until the same fix has come up in a few more jobs"
+      - text: "Nothing yet, until the same fix comes up again"
         why: "You've already made the correction twice. If you wait, you'll be making it again, or a family will go to the wrong field."
-    explain: "Ask two things about each fix in your log: has it happened twice, and does it matter for one kind of job or for all of them? The rain is worth keeping in the log, but it isn't a rule. If practice moves for good, that's when you'd write it down."
+    explain: "Ask two things about each fix in your log: has it happened twice, and will it still be true next week? The rain is worth keeping in the log, but it isn't a rule. If practice moves for good, that's when you'd write it down."

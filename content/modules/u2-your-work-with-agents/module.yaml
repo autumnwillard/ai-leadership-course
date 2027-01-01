@@ -3,8 +3,8 @@ code: U2
 title: "Your work with agents"
 block: use
 hours: 4.25
-summary: "Use an agent for the work you already do: summarizing feedback, looking into numbers, writing, and opening your team's files. You learn what to tell an agent, how to check what matters in a few minutes, and you finish with a folder set up for your own job."
-artifact: "a folder for your own work, with your rules, the steps for one job, one connection to your documents, and a log of what you've had to fix"
+summary: "Use AI for the work you already do. You start by setting up a folder for one job you do every week. Then you use AI for meetings, email, customer feedback and numbers, connect it to your files, and turn your weekly job into a skill."
+artifact: "a folder for one job you do every week, with your rules, the steps, a good example and a log of what you've had to fix, and a skill made from it"
 objectives:
   - id: u2.research
     text: "Have an agent summarize customer feedback, then check every quote and count against the original."
@@ -19,36 +19,34 @@ objectives:
   - id: u2.skill-quality
     text: "Tell whether a skill makes an agent's work better, and fix it if it doesn't."
   - id: u2.setup
-    text: "Set up a folder that gives an agent what it needs for your own work, and score it on evidence."
+    text: "Write down what an agent needs for a job you do every week, and improve it from what you've had to fix."
 
 lessons:
   - slug: 07-your-agent-setup
     title: "Set up a folder for your own work"
-    summary: "Give an agent your rules, the steps for one job and the documents it needs, so you don't have to explain them every time."
+    summary: "Write down one job you do every week, so that an AI can help with it and you don't have to explain it again each time."
     goals:
-      - text: "Set up a folder that gives an agent your rules, the steps for one job, and access to documents you choose."
-        practice: "Build your folder"
-      - text: "Score that folder, pointing to the evidence for each score."
-        practice: "Build your folder"
-      - text: "Look at what you've had to correct, and decide what to write down for next time and where."
-        practice: "Use the log to decide what to add"
+      - text: "Write down what an agent needs to know about a job you do every week, and do the job with it."
+        practice: "Set up the folder for your job"
+      - text: "Decide from what you've had to fix what to write down for next time, and what to leave out."
+        practice: "Make next week easier than this week"
     sources:
+      - fact: claude-md-loads-every-session
+        for: "Each session starting fresh, and the file it reads first"
       - fact: claude-code-auto-memory
         for: "The notes Claude Code saves for itself"
-      - fact: claude-md-under-200-lines
-        for: "Why a long CLAUDE.md is followed less well"
-      - fact: claude-md-is-context-not-enforcement
-        for: "Why a rule that must never be missed needs a hook"
       - fact: claude-code-which-feature
-        for: "Adding a rule, skill or connection as you need it"
-    minutes: 20
+        for: "Adding to your setup after the same mistake twice"
+      - fact: claude-md-is-context-not-enforcement
+        for: "Why you still check that your rules were followed"
+    minutes: 25
     objectives: [u2.setup]
     lab:
       id: u2-7
       title: "Set up a folder for your own work"
       minutes: 15
-      where: terminal
-      whereWhy: "You build a folder that Claude Code starts in, with files and a connection it loads by itself."
+      where: either
+      whereWhy: "In the terminal, the agent writes the files and reads them every time. In a chat, you keep one note and paste it in."
       folder: u2-7-agent-setup
   - slug: 10-meetings
     title: "Use AI before and after a meeting"
@@ -144,14 +142,16 @@ lessons:
       folder: u2-3-mcp-in-practice/desk
   - slug: 05-package-it
     title: "Turn a job you repeat into a skill"
-    summary: "Take the corrections you keep giving an agent, write them down as a skill, and test whether the next result is better."
-    minutes: 28
+    summary: "Take the corrections you keep giving an agent, write them down as a skill, and test whether the next result is better. Then make one for your own weekly job."
+    minutes: 30
     objectives: [u2.skill]
     goals:
       - text: "Go through what you corrected the last two times, and separate what's always true from what was only for that week."
         practice: "Decide which corrections to keep"
       - text: "Write instructions for a job you repeat, and test that an agent finds and follows them when you ask in plain words."
         practice: "Decide which corrections to keep"
+      - text: "Turn a job of your own into a skill, from the steps you wrote down and the things you've had to fix."
+        practice: "Make one for your own job"
     sources:
       - fact: claude-code-auto-memory
         for: "The notes Claude Code saves for itself"
