@@ -6,9 +6,11 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
+// `claude --worktree` and `git worktree add`, in that order.
+const copies = [".claude/worktrees/quiet-hours", "quiet-hours"].map((dir) => path.join(here, dir));
 const VERSIONS = [
   { name: "Just fix it", dir: here },
-  { name: "With the steps", dir: path.join(here, ".claude/worktrees/quiet-hours") },
+  { name: "With the steps", dir: copies.find(existsSync) ?? copies[0] },
 ];
 
 const clinic = (id, hoursBefore) => ({ id, name: `Clinic ${id}`, shortName: `Clinic ${id}`, hoursBefore });

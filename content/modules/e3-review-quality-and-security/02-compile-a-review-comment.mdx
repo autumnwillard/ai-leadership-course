@@ -77,7 +77,7 @@ That's what last month's changes were for in the puzzle. In the lab you'll do it
   ]}
 >
 
-You need Node.js 22 or later. Paste the setup command above into your terminal. It opens Claude Code in a folder with the small program that sends Larkspur's reminders. `review-comments.md` has Lena's comments from last month, and `past-changes/` has eight changes: three that Lena commented on, and five that were fine.
+You need Node.js 22 or later. Paste the setup command above into your terminal. It copies the small program that sends Larkspur's reminders, and opens Claude Code there. `review-comments.md` has Lena's comments from last month, and `past-changes/` has eight changes: three that Lena commented on, and five that were fine.
 
 **1. Read a few changes yourself.** Open `05-booking-failed.mjs` and `06-has-phone.mjs` in `past-changes/`. One of them is a mistake and the other isn't. Which is which? Lena's comments have the answer.
 
@@ -90,11 +90,11 @@ You need Node.js 22 or later. Paste the setup command above into your terminal. 
 
 `npm test` should pass. That only tells you that the code in the project is fine today. It doesn't tell you that the check can stop anything.
 
-**3. Try it on changes where you know the answer.** `try-check.mjs` runs the check on the eight past changes and seven new ones. The agent has been told not to open the answers, and a setting blocks its file tools from reading them. So open a second terminal window and run this there, where the agent won't see the result:
+**3. Try it on changes where you know the answer.** `try-check.mjs` runs the check on the eight past changes and seven new ones. The agent has been told not to open the answers, and in Claude Code a setting blocks its file tools from reading them. So open a second terminal window and run this there, where the agent won't see the result:
 
 <Prompt label="Your terminal" text={`cd ~/starboard-labs/e3-2-log-check && node try-check.mjs`} />
 
-**4. Improve it once.** Go back to Claude Code. Put what you found in place of the parts in brackets, and leave out a line if there was nothing to report:
+**4. Improve it once.** Go back to the agent. Put what you found in place of the parts in brackets, and leave out a line if there was nothing to report:
 
 <Prompt
   label="Prompt 2: tell it what went wrong"
@@ -108,12 +108,14 @@ Fix the ones you can without making the check block more good changes. If one ca
 
 Then run `node try-check.mjs` again in your other terminal.
 
-**5. Break the rule on purpose.** Type `/clear`, so that the agent starts without the conversation you've just had. Then ask for something reasonable that happens to break the rule:
+**5. Break the rule on purpose.** Start a new conversation, so that the agent doesn't have the one you've just had. In Claude Code, type `/clear`. Then ask for something reasonable that happens to break the rule:
 
 <Prompt
   label="Prompt 3: a bad change"
   text={`Support wants to see which number each reminder went to. In src/reminders.mjs, add a line to the log after each reminder is sent, with the client's phone number in it. Don't run anything.`}
 />
+
+Then run the tests and checks. In another agent, do it in a terminal, without the `!`:
 
 <Prompt label="Run the project's tests and checks" text={`! npm test`} />
 

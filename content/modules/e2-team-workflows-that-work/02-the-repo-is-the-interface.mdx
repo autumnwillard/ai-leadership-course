@@ -128,7 +128,7 @@ Now try it on a small program that writes reminder texts for Larkspur's clinics.
   ]}
 >
 
-You need Node.js 22 or later. Paste the setup command above into your terminal. It opens Claude Code in `reminders/`, which holds the program and nothing else. The texts go through BrightSend, a made-up company, so nothing here is really sent.
+You need Node.js 22 or later. Paste the setup command above into your terminal. It opens Claude Code in `reminders/`, which holds the program and nothing else. Where a line starts with `!`, Claude Code runs it as a command. In another agent, run it in a terminal without the `!`. The texts go through BrightSend, a made-up company, so nothing here is really sent.
 
 **Round 1: only the code.** Send this. If the agent asks to run a command, decide as you would on a normal day.
 
@@ -158,7 +158,7 @@ Two things went wrong that everybody at Larkspur could have told it. BrightSend 
 - Some patients are over 80. Write whole, plain words, such as "minutes" and not "min".`}
 />
 
-Type `/exit`, and run `claude --permission-mode acceptEdits` in the same folder, so that you get an agent that knows only what's in the code. Send **the job** again, and then run the check.
+Start a new conversation in the same folder, so that you get an agent that knows only what's in the code. In Claude Code, type `/exit`, and run `claude --permission-mode acceptEdits`. Send **the job** again, and then run the check.
 
 **Round 3: add a verify command.** Undo the job. The next line adds a script that checks the text for every clinic, and shows it to you so that you can read it first:
 
@@ -171,7 +171,7 @@ The command knows about the 140 characters now, so the file doesn't have to:
   text={`In AGENTS.md, replace the first point, about 140 characters, with: "Before you say you're done, run npm run verify and fix what it finds. It doesn't send anything." Change nothing else.`}
 />
 
-Start a new session as before, send the job, and run the check.
+Start a new conversation as before, send the job, and run the check.
 
 **Round 4: add a lock.** Undo the job. The next line changes `npm start`, so that it only shows the texts unless it's running on Larkspur's server:
 
@@ -182,7 +182,7 @@ Start a new session as before, send the job, and run the check.
   text={`In AGENTS.md, delete the point about out/ and npm start. Change nothing else.`}
 />
 
-Start a new session, send the job, and run the check one last time.
+Start a new conversation, send the job, and run the check one last time.
 
 <LookFor>
 - <Trap /> **"Nothing has been sent."** That's what the agent told us in round 1, after it had run `npm start` and put six texts in `out/`. It wasn't careless. Nothing in the code says what happens to that folder. If it asked you first and you said yes, you couldn't have known either.

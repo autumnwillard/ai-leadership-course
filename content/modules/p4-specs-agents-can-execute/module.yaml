@@ -36,4 +36,5 @@ lessons:
       where: terminal
       whereWhy: "The agent edits a small rules file and runs the acceptance checks in the lab folder."
       folder: p4-1-prd-slice
+      agent: any
       mode: acceptEdits

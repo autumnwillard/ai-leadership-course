@@ -57,4 +57,6 @@ lessons:
       whereWhy: "Claude helps you write the tasks, and a small script in the lab folder runs them on both tiers and hides which is which."
       tierWhy: "The script compares the fast tier with the workhorse tier. Any model can help you write the tasks."
       folder: j2-4-eval-set
+      agent: cli
+      elsewhere: "The script starts Claude Code for every answer, so you need that installed. The method works with any tool. Paste each task in twice, have a colleague put the answers in one document without names, and judge them from your lists."
       mode: acceptEdits

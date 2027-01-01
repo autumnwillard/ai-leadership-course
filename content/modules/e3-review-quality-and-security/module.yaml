@@ -72,6 +72,7 @@ lessons:
       where: terminal
       whereWhy: "The agent writes a script and runs the project's tests in the lab folder."
       folder: e3-2-log-check
+      agent: any
       mode: acceptEdits
   - slug: 03-risk-classified-review-lanes
     title: "Decide which code changes a person has to read"
