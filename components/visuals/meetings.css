@@ -1,0 +1,15 @@
+/* U2.2: what you tell the AI beside what it gives back, and four remarks beside the list each belongs on. */
+.hz-prep-pick { margin-bottom: 1rem; }
+.hz-prep { display: grid; gap: 0.875rem; }
+.hz-prep p { margin-top: 0.25rem; }
+.hz-prep ul { display: grid; gap: 0.75rem; }
+.hz-prep-new { padding-left: 0.75rem; border-left: 2px solid var(--t); animation: hz-prep-in var(--dur-slow) var(--ease-hud); }
+.hz-prep .hz-prep-new { margin-top: 0.75rem; }
+@keyframes hz-prep-in { from { opacity: 0; transform: translateX(-8px); } }
+@media (min-width: 44rem) { .hz-prep { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; } }
+.hz-yeses { display: grid; gap: 1rem; }
+.hz-yeses li { display: grid; gap: 0.375rem; }
+.hz-yeses li > p { font-weight: 600; color: var(--fg); }
+.hz-yeses small { display: block; margin-top: 0.125rem; font-size: 0.9375rem; font-weight: 400; color: var(--dim); }
+.hz-yeses li > span { display: none; font-size: 1.25rem; color: var(--dim); }
+@media (min-width: 40rem) { .hz-yeses li { grid-template-columns: minmax(0, 1fr) 1.5rem minmax(0, 1fr); align-items: center; gap: 0.75rem; } .hz-yeses li > span { display: block; text-align: center; } }
