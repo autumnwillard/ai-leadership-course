@@ -1,4 +1,6 @@
 import { TraceToy } from "@/components/toys/trace-toy";
+import { PlacesToy } from "@/components/toys/places-toy";
+import { ThreePlaces } from "@/components/visuals/places";
 import { AgentLoop, TwoPaths } from "@/components/visuals/u1";
 
 <Step>
@@ -11,7 +13,7 @@ You're going to give AI a small job, twice. Then you'll look at what it had to w
 
 Here's the job. You run your team's Monday planning meeting, and it starts at 10:00. In three meetings last week, people agreed to do various things, like fix a bug or call a customer back. It's up to you to bring one list of who promised what and by when, because anything that isn't on the list tends to get forgotten. The promises are scattered through three sets of notes, and going through them by hand is slow.
 
-You can hand that job over in two ways. One is Claude Code, an agent that opens the files on your computer by itself and shows you each step. You use it in a terminal, which is the window where you type commands instead of clicking on things. The other is any chatbot, where you paste in the notes yourself. You can choose when you get to the lab.
+You can hand that job to a chatbot and paste in the notes yourself, or to an agent that opens the files on your computer and shows you each step. You can choose when you get to the lab, and there's a part before it that helps you decide.
 
 <Predict
   id="u1-1.predict-first-move"
@@ -22,7 +24,7 @@ You can hand that job over in two ways. One is Claude Code, an agent that opens 
     "Asks you clarifying questions before doing anything",
     "Searches the web for a meeting-notes template",
   ]}
-  explain="It almost always reads the files first. When you send your request, the AI hasn't seen what's in them. It only knows you mentioned some notes, so it has to open them before it can do anything useful. If you do the lab in a terminal, you can watch it happen."
+  explain="It almost always reads the files first. When you send your request, the AI hasn't seen what's in them. It only knows you mentioned some notes, so it has to open them before it can do anything useful. If you do the lab with an agent, you can watch it happen."
 />
 
 </Step>
@@ -39,7 +41,50 @@ It has answered, and it sounds sure about everything. This one skipped some of t
 
 <TraceToy />
 
-You can do the same with any agent. Ask what it would have had to read to know this, then look for that file in its steps. If you can't do the lab below, you've now practiced the main part of it. If you do it in a terminal, you'll watch those steps appear as the agent works.
+You can do the same with any agent. Ask what it would have had to read to know this, then look for that file in its steps. If you can't do the lab below, you've now practiced the main part of it. If you do it with an agent, you'll watch those steps appear as it works.
+
+</Step>
+
+<Step>
+
+## Chat, desktop app or terminal?
+
+So far you may have used AI only in a chat. For the labs in this course you'll mostly use an agent, and we start ours in a terminal. Plenty of people have never opened one, so here's what each of these is.
+
+Say your street is making a cookbook to raise money for the playground. Your neighbors have sent you 45 recipes, and they're in a folder on your computer, one file each. Some use cups and some use grams, and you want them all to match.
+
+**A chat** on the web or your phone works with what you give it. You paste in a recipe, and then you copy the answer and put it back in the file. That's quick for one recipe. For 45, you do a lot of carrying, even if you attach several at a time, and it's up to you to notice if you missed one.
+
+**A desktop app** is a program that you install and open in its own window, like a calendar or a music player. Some AI apps have an agent in them. You choose the folder and say what you want, and the agent opens each recipe, changes it and saves it. Having the app doesn't mean that it can touch your files, though. Some are only a chat in a window, and the ones with an agent usually need you to choose a folder first.
+
+**A <Term id="terminal">terminal</Term>** is a window where you type a command and press Enter, instead of clicking on things. Your computer already has one. You go to the recipe folder, type the agent's name, and it starts working there. It can do the same job on the recipes as an agent in an app.
+
+<ThreePlaces />
+
+The AI behind all three can be the same, so moving to a terminal doesn't make it any smarter. Claude Code, for example, [runs on the same engine](https://code.claude.com/docs/en/platforms) in its app and in a terminal. The lines between the three are blurry, and they keep moving. Claude's chat can now [work in a folder on your computer](https://claude.com/docs/cowork/overview) too, but only when you use it in the desktop app. So when you meet a new tool, ask what it can reach, and what you'd still have to carry.
+
+<PlacesToy />
+
+### Why we use an agent, and why in a terminal
+
+A chat is enough for a job like the one in U0.1. It's less help when a job has lots of files, when you want the AI to check its own work, or when you'll do the same thing again next week. That's why most of the labs use an agent. We start it in a terminal for a few practical reasons:
+
+- **You paste one command and you're ready.** It copies the lab's folder and starts the agent there, with the right setting for how often it asks you first. Everybody begins from the same place.
+- **Some later labs need it.** In those, a small program starts the agent with nobody watching, or sets a limit on what it can spend. [Claude's desktop app can't be started that way](https://code.claude.com/docs/en/desktop#coming-from-the-cli).
+- **Written instructions last longer.** A command you can copy stays the same when an app moves or renames its buttons.
+
+You can still choose an app. Most labs also work in Claude's desktop app or in another agent, and the card at the top of each lab says which. You'd paste a command or two to copy the lab's folder, and do the rest in the app.
+
+### What you'll see the first time
+
+A terminal opens as a nearly empty window, with a bit of text and a cursor. Nothing is wrong. It's waiting for you to type. Here's what else is normal:
+
+- **You paste a command and press Enter.** On a Mac, paste with Cmd+V. On Linux, it's usually Ctrl+Shift+V.
+- **Some commands say nothing when they work.** If you can type again and there's no error, it's done.
+- **Claude Code asks a few things first.** It has you sign in, and it [asks if you trust the folder](https://code.claude.com/docs/en/security) you've started it in. For a lab folder, say yes. After that, you write to it in ordinary sentences, as you would in a chat.
+- **You can stop.** Press Esc to interrupt the agent, and type `/exit` to leave. The files it has already saved stay where they are.
+
+**On Windows,** the lab commands won't run in PowerShell, the terminal you'll probably find first. Install [Git for Windows](https://code.claude.com/docs/en/terminal-guide#windows) and paste them into Git Bash, a terminal that comes with it.
 
 </Step>
 
@@ -47,10 +92,12 @@ You can do the same with any agent. Ask what it would have had to read to know t
 
 ## Try it
 
-<Callout title="A terminal or a chatbot?" kind="note">
+<Callout title="Choose where to do this lab" kind="note">
 **In a chatbot,** there's nothing to install. Use the one you used in U0.1, or any other.
 
-**In a terminal,** you see more of what the agent does, and most of the later labs work that way. You'll need to install Claude Code, and you'll need a paid Claude plan or a Claude Console account. The [quickstart](https://code.claude.com/docs/en/quickstart) gives you one command to paste for Mac, Linux or Windows. The first time you run `claude`, it walks you through signing in. If you've never used a terminal, start with the [terminal guide](https://code.claude.com/docs/en/terminal-guide).
+**In a terminal,** you install Claude Code with one command from the [quickstart](https://code.claude.com/docs/en/quickstart). You'll need a paid Claude plan or a Claude Console account. If you've never used a terminal, the [terminal guide](https://code.claude.com/docs/en/terminal-guide) shows you how to open one.
+
+**In Claude's desktop app,** you [need a paid Claude plan](https://code.claude.com/docs/en/desktop-quickstart). Choose "In a terminal" on the card below. Then open the line about the desktop app, just under the setup command, and follow that instead.
 </Callout>
 
 <AgentLab id="u1-1">
@@ -141,7 +188,7 @@ You should end up with seven jobs, each with one person's name. Raj has two of t
 
 ## What the agent was doing
 
-In the meetup job, and in the terminal version of the lab, the agent was going through the same few steps again and again. It read what it had, decided on one thing to do, did it, and looked at the result. Then it started over. This is called the <Term id="agent-loop">agent loop</Term>. [Claude Code works this way](https://code.claude.com/docs/en/how-claude-code-works#the-agentic-loop), and so do other agents like it. If you used a chatbot, you did some of those steps for it: you found the notes, put them in front of it, and looked at the result.
+In the meetup job, and in the lab if you used Claude Code, the agent was going through the same few steps again and again. It read what it had, decided on one thing to do, did it, and looked at the result. Then it started over. This is called the <Term id="agent-loop">agent loop</Term>. [Claude Code works this way](https://code.claude.com/docs/en/how-claude-code-works#the-agentic-loop), and so do other agents like it. If you used a chatbot, you did some of those steps for it: you found the notes, put them in front of it, and looked at the result.
 
 Step through it below using the job from the lab, making one list from three sets of meeting notes. Watch the list of what's "in the context", because that's everything the AI can see at that moment.
 

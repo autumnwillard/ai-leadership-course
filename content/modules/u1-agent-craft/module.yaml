@@ -22,13 +22,25 @@ lessons:
   - slug: 01-the-agent-loop-felt
     title: "Watch an agent work"
     summary: "Give an agent a small job twice, look at what it read, and tell it something that only you know."
-    minutes: 23
+    minutes: 31
     goals:
       - text: "Look back at the steps an agent took, and tell whether it opened the files it needed."
         practice: "Find what the agent guessed"
       - text: "Find what an agent guessed, and send it back to the file that has the answer."
         practice: "Find what the agent guessed"
+      - text: "Choose between a chat, a desktop app and a terminal for a job, by what the AI has to reach."
+        practice: "Chat, desktop app or terminal?"
     sources:
+      - fact: claude-same-engine-everywhere
+        for: "Claude Code being the same in its app and in a terminal"
+      - fact: claude-desktop-local-folders
+        for: "Claude's chat working in a folder on your computer, from the desktop app"
+      - fact: claude-desktop-no-scripting
+        for: "What Claude's desktop app can't do that a command can"
+      - fact: claude-desktop-needs-plan
+        for: "What you need to use Claude Code in the desktop app"
+      - fact: claude-code-asks-to-trust-folder
+        for: "Claude Code asking if you trust a folder"
       - fact: agentic-loop-and-harness
         for: "The agent loop, the harness and what's in the context window"
       - fact: claude-md-loads-every-session
