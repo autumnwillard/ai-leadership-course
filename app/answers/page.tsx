@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCourse, getOutline, getWritingExercises } from "@/lib/content";
-import { getAllWrittenAnswers } from "@/lib/progress";
+import { getAllWrittenAnswers, getJobCheckins } from "@/lib/progress";
 import type { AnswerGroup } from "@/lib/written";
 import { AnswersList } from "@/components/answers/answers-list";
 import "@/components/answers/answers.css";
@@ -18,7 +18,7 @@ export default function AnswersPage() {
           Your answers
         </h1>
         <p className="ans-lede">
-          Everything you’ve written in the lessons, so you can come back to it or use it at work. It’s saved on this computer, in the course’s own
+          Everything you’ve written in the lessons and about your weekly job, so you can come back to it or use it at work. It’s saved on this computer, in the course’s own
           folder.
         </p>
       </header>
@@ -30,8 +30,9 @@ export default function AnswersPage() {
 }
 
 async function Answers() {
-  const [{ readAt, rows }, exercises, outline, course] = await Promise.all([
+  const [{ readAt, rows }, checkins, exercises, outline, course] = await Promise.all([
     getAllWrittenAnswers(),
+    getJobCheckins(),
     getWritingExercises(),
     getOutline(),
     getCourse(),
@@ -65,10 +66,12 @@ async function Answers() {
     });
   }
 
+  const log = checkins.map(({ id, job, used, fixed, at }) => ({ id, job, used, fixed, date: changed.format(at) }));
+
   const first = exercises[0];
   const firstLesson = first && lessons.get(first.lessonKey);
   return (
-    <AnswersList groups={[...groups.values()]} readAt={readAt}>
+    <AnswersList groups={[...groups.values()]} log={log} readAt={readAt}>
       <h2 className="hud-title">Nothing here yet</h2>
       <p>
         Some lessons ask you to write something, like a reply to a boss or a plan for your team. What you write there is saved as you type, and shows

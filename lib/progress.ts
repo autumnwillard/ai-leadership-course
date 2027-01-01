@@ -7,6 +7,7 @@ import { getAllLabs, getCourse, getDiagnostic, getDiagnosticModules, getOutline,
 import { inTrack, isTrackChoice, quizQuestions, type TrackChoice } from "./path";
 import { quizStanding } from "./quiz";
 import { computeMastery, labEvidence, type Evidence, type MasteryResult } from "./mastery";
+import { isSavedJob, type SavedJob } from "./job";
 import { suggestModules, type DiagnosticAnswer, type Suggestion } from "./diagnostic";
 
 /** Progress reads are per-request: opt out of prerendering, then make sure the DB is migrated. */
@@ -269,4 +270,24 @@ export const getTrack = cache(async (): Promise<TrackChoice | null> => {
   await ready();
   const [row] = await db.select().from(schema.settings).where(eq(schema.settings.key, "track"));
   return isTrackChoice(row?.value) ? row.value : null;
+});
+
+/** The job they do every week (`settings` key `job`), or null. Cached per request. */
+export const getJob = cache(async (): Promise<SavedJob | null> => {
+  await ready();
+  const [row] = await db.select().from(schema.settings).where(eq(schema.settings.key, "job"));
+  return isSavedJob(row?.value) ? row.value : null;
+});
+
+/** Whether home may offer to pick a job (`settings` key `job-offer`; see `showOffer` in lib/job.ts). */
+export async function getJobOffer() {
+  await ready();
+  const [row] = await db.select().from(schema.settings).where(eq(schema.settings.key, "job-offer"));
+  return row?.value ?? null;
+}
+
+/** Every answer to home's weekly question, newest first. Cached per request. */
+export const getJobCheckins = cache(async () => {
+  await ready();
+  return db.select().from(schema.jobCheckins).orderBy(desc(schema.jobCheckins.at), desc(schema.jobCheckins.id));
 });

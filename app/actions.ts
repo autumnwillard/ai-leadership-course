@@ -3,7 +3,8 @@
 import { refresh } from "next/cache";
 import { and, eq } from "drizzle-orm";
 import { db, dbReady, schema } from "@/lib/db";
-import { bumpActivity, getQuizState } from "@/lib/progress";
+import { bumpActivity, getJob, getJobCheckins, getQuizState } from "@/lib/progress";
+import { answeredLately, cleanFix, cleanJob } from "@/lib/job";
 import { getDiagnostic, getQuiz, getWritingExercises } from "@/lib/content";
 import { gradeQuestion, type QuizAnswer } from "@/lib/quiz";
 import { isTrackChoice, type TrackChoice } from "@/lib/path";
@@ -222,4 +223,75 @@ export async function deleteWrittenAnswer(id: string) {
   await db.delete(schema.writtenAnswers).where(eq(schema.writtenAnswers.exerciseId, id));
   refresh();
   return { at: Date.now() };
+}
+
+const setSetting = (key: string, value: unknown) =>
+  db.insert(schema.settings).values({ key, value }).onConflictDoUpdate({ target: schema.settings.key, set: { value } });
+
+/** Saves the job they do every week. Saving the same text again doesn't restart the weekly question. */
+export async function saveJob(input: string) {
+  const text = cleanJob(input);
+  if (!text) throw new Error("Invalid job");
+  await dbReady();
+  if ((await getJob())?.text !== text) await setSetting("job", { text, since: Date.now() });
+  refresh();
+}
+
+/** Forgets the job. What they've answered about it stays on /answers, and home doesn't offer to pick another. */
+export async function removeJob() {
+  await dbReady();
+  await setSetting("job-offer", "dismissed");
+  await db.delete(schema.settings).where(eq(schema.settings.key, "job"));
+  refresh();
+}
+
+/** Hides home's offer to pick a job, for good. */
+export async function dismissJobOffer() {
+  await dbReady();
+  await setSetting("job-offer", "dismissed");
+  refresh();
+}
+
+/**
+ * Records this week's answer about their job. A second answer in the same week (another tab)
+ * replaces the first one. Returns the answer's id, for `saveJobFix`.
+ */
+export async function answerJob(used: boolean) {
+  if (typeof used !== "boolean") throw new Error("Invalid answer");
+  const [job, [last]] = await Promise.all([getJob(), getJobCheckins()]);
+  if (!job) throw new Error("No job to answer about");
+  const at = new Date();
+  let id: number;
+  if (last && answeredLately(last.at, at)) {
+    id = last.id;
+    await db
+      .update(schema.jobCheckins)
+      .set({ used, fixed: used ? last.fixed : null })
+      .where(eq(schema.jobCheckins.id, id));
+  } else {
+    [{ id }] = await db.insert(schema.jobCheckins).values({ job: job.text, used, at }).returning({ id: schema.jobCheckins.id });
+  }
+  if (used && !(last?.id === id && last.used)) await bumpActivity();
+  refresh();
+  return { id };
+}
+
+/** Adds what they had to fix to an answer of yes. */
+export async function saveJobFix(input: { id: number; fixed: string }) {
+  const fixed = cleanFix(input.fixed);
+  if (!Number.isInteger(input.id) || !fixed) throw new Error("Invalid note");
+  await dbReady();
+  await db
+    .update(schema.jobCheckins)
+    .set({ fixed })
+    .where(and(eq(schema.jobCheckins.id, input.id), eq(schema.jobCheckins.used, true)));
+  refresh();
+}
+
+/** Deletes one answer about their job for good. */
+export async function deleteJobCheckin(id: number) {
+  if (!Number.isInteger(id)) throw new Error("Invalid answer id");
+  await dbReady();
+  await db.delete(schema.jobCheckins).where(eq(schema.jobCheckins.id, id));
+  refresh();
 }

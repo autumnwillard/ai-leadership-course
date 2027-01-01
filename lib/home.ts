@@ -9,6 +9,9 @@ import {
   getAllWrittenAnswers,
   getCompletedLabIds,
   getDiagnosticResult,
+  getJob,
+  getJobCheckins,
+  getJobOffer,
   getLessonProgressMap,
   getMasteryMap,
   getQuizState,
@@ -18,6 +21,7 @@ import {
 import { getReviewSummary } from "./review";
 import { RHYTHM_GOAL, weekDays, type RhythmDay } from "./rhythm";
 import { formatDueIn } from "./srs";
+import { helpLesson, isJobDue, JOB_LESSON, showOffer } from "./job";
 import type { Level } from "./mastery";
 import { suggestionHref } from "./diagnostic";
 import {
@@ -107,6 +111,11 @@ export type HomeModel = {
   review: { due: number; eligible: number; nextDueIn: string | null; upNext: { prompt: string; from: string; missed: boolean }[] };
   /** What they've written in lessons (/answers). */
   answers: { count: number };
+  /**
+   * The weekly job. `due`: ask about it now. `offer`: offer to pick one. `lastId`: their latest answer.
+   * `help`: a lesson that makes it easier, for after "not this week".
+   */
+  job: { text: string | null; due: boolean; offer: boolean; lastId: number | null; help: { title: string; href: string } };
   codex: { terms: number };
   diagnostic: {
     taken: boolean;
@@ -167,7 +176,7 @@ async function lessonSteps(moduleId: string, slug: string): Promise<{ steps: num
 export const getHomeModel = cache(async (): Promise<HomeModel> => {
   await connection(); // per-request data; read the clock only after this
   const now = new Date();
-  const [course, allLessons, progress, doneLabs, activity, mastery, review, diagnostic, glossary, written, track] = await Promise.all([
+  const [course, allLessons, progress, doneLabs, activity, mastery, review, diagnostic, glossary, written, track, job, checkins, jobOffer] = await Promise.all([
     getCourse(),
     getOutline(),
     getLessonProgressMap(),
@@ -179,6 +188,9 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
     getGlossary(),
     getAllWrittenAnswers(),
     getTrack(),
+    getJob(),
+    getJobCheckins(),
+    getJobOffer(),
   ]);
 
   const outline = forTrack(allLessons, track);
@@ -249,6 +261,7 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
 
   const lessonLabel = new Map(lessons.map((l) => [l.key, l.code]));
   const days = weekDays(activity, now);
+  const help = lessons.find((l) => l.key === helpLesson(isDone))!;
 
   const blockOf = (moduleId: string) => course.blocks.findIndex((b) => b.modules.includes(moduleId));
   const blockId = (moduleId: string) => course.blocks[blockOf(moduleId)]?.id ?? null;
@@ -295,6 +308,13 @@ export const getHomeModel = cache(async (): Promise<HomeModel> => {
       upNext: review.upNext.map((c) => ({ prompt: c.prompt, from: lessonLabel.get(c.lessonKey) ?? "", missed: c.missed })),
     },
     answers: { count: written.rows.length },
+    job: {
+      text: job?.text ?? null,
+      due: isJobDue(job, checkins[0]?.at, now),
+      offer: !job && showOffer(jobOffer, progress[JOB_LESSON]?.status),
+      lastId: checkins[0]?.id ?? null,
+      help: { title: `${help.code} ${help.lesson.title}`, href: help.href },
+    },
     codex: { terms: glossary.entries.length },
     diagnostic: {
       taken: !!diagnostic,

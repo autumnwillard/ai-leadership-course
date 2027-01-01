@@ -23,6 +23,8 @@
 }
 .set-lede { margin: 0; max-width: 60ch; color: var(--dim); line-height: 1.55; }
 
+.set-job { scroll-margin-top: 6rem; }
+
 /* Rows: label and hint on the left, the control on the right; 1px rules between. */
 .set-list { list-style: none; margin: 0; padding: 0; }
 .set-row {

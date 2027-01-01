@@ -206,6 +206,13 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
 
 **Intro** (`.home-intro`, above the stage): one line on who the course is for and what they'll be able to do, and one on the core path's size and hours and how many lessons are still planned. The numbers are computed. Someone who hasn't chosen a role track is asked there too (`TrackPicker`).
 
+**Weekly job** (`JobStrip`, one `--line` strip between the intro and the stage; rules in `lib/job.ts`). Most days it isn't there. It shows one of two things:
+
+- **The question,** "Did you use AI for “…” this week?" with Yes, Not this week and Change job. It starts three calendar days after they pick or change the job, and comes back a week after each answer, also once the course is finished. Yes counts as activity and offers an optional "What did you have to fix?". Not this week gets a kind reply and a link to U1.2, or to U2.1 once U1.2 is done.
+- **The offer** to pick a job, in one line, for someone who has none: learners who started before it existed (marked by migration 0005), or who finished U0.1 without picking. "No thanks" hides it for good, and so does removing the job in Settings.
+
+Each reply replaces the buttons in place and takes the focus.
+
 **Stage** (`.home-stage`, 1280px max, a `--line-2` frame) has three columns: the game menu, the holo brain, and the readout. The brain's canvas runs 4rem under the menu's right edge. From 860 to 1200px the readout moves under the brain so the brain keeps its width. Under 860px it stacks: menu, brain (a square band, at most 26rem tall), legend, readout, deck.
 
 **Game menu** (`GameMenu`, a client island):
@@ -306,9 +313,11 @@ Existing course components (`LabTag`, `LessonStatus`, `MasteryIndicator`, `Diagn
 
 **The charge** (`lib/charge.ts`): the control's `::before` (a gradient to `--cyan`) scales X from 0 to 1 over 420ms, then the action runs. Under reduced motion or Motion off it fills instantly. `.btn` and `.gm-item` have the layer; add `is-charging` through `charge(el, then)`.
 
+**The weekly job** (`components/course/weekly-job.tsx`): `<WeeklyJob />` is the field with four examples to tap, then the saved job with Change and Remove. `<YourJob>` is the lessons' card: the job and a link to change it in Settings, or the same field when there's none, and always its children below a rule.
+
 ### 5.5 Weekly rhythm
 
-`lib/rhythm.ts`. Data is the `activity` table: one row per local day, counting learning actions (steps completed, checks answered, labs reflected on, cards reviewed). The goal is `RHYTHM_GOAL = 4` active days.
+`lib/rhythm.ts`. Data is the `activity` table: one row per local day, counting learning actions (steps completed, checks answered, labs reflected on, cards reviewed, and a yes to the weekly question about their job). The goal is `RHYTHM_GOAL = 4` active days.
 
 - **Waveform:** a flat baseline. Each active day gets an ECG-like spike sized by its count, labelled with the count. Quiet past days get a small ripple. The trace and its fill end at today; days still to come are a dashed `--flt` baseline, not recorded zeros. Day labels run Mon–Sun, with today bold cyan and marked by a dashed line.
 - **The rider dot follows the trace.** Its CSS `offset-path` is a prefix of the trace's own path data (`--wave-path`, from Monday to today's peak, or today's ripple on a quiet day), so it climbs and drops with each spike. It rides over 85% of a 5s loop, then holds on today. With reduced motion or Motion off it has no animation and rests on today (`offset-distance: 100%`).
@@ -324,8 +333,8 @@ Restyle these routes with the components above and the demo parts in `design/ref
 | `/m/[module]` | Module header in a `HudFrame`, module rows, objective gauges (`RingGauge`) | Hours and "N/M core lessons done" count the core path; deeper lessons are counted beside it. Rows and objectives taught only in deeper lessons say "Go deeper" |
 | `/m/[module]/[lesson]` | `08-lesson.js`, `04-lesson.css` | A HUD frame in the header band (grid texture, ticks) and an "In this lesson" rail that links to every step. Prose on `--plate`, nothing behind it. **The whole lesson is on the page and nothing is gated:** no placeholder lines, no button to get more. Each step fades in the first time it's scrolled to. The current step follows the scroll, and the furthest one is saved, so a return visit offers "Jump back in". The bar sticks to the bottom: pips and step name, **Mark complete** (always available, then "Completed · Undo") and **Next lesson**. A lesson off the core path has an "Optional" chip in its header. Previous and next, by name, close the page; from a core lesson they follow the core path, and from an optional one they go through the module in order. Below them, a closed "5 optional lessons in U2" list links the module's other optional lessons. On the last core lesson it's open and says they can be skipped. From a module's last core lesson on, the quiz is linked as well. An unwritten lesson's page says so in one sentence and links on. Check card: fieldset, [A]–[D] radio labels, a Guess/Unsure/Sure segmented radio group, and feedback as icon plus word plus explanation |
 | `/review` | `07-review.js` | Source chip, question, Show answer (charge), then Again/Hard/Good/Easy each with its real next interval, then a queue-clear state |
-| `/answers` (Your answers) | One panel per module, in course order, then answers whose lesson is gone | Each answer has its lesson, the prompt as it was, the text on `--plate`, and when it last changed, then Copy, Open in lesson and Delete. Delete asks first, in place, with focus on "Keep it"; Esc keeps it too. "Copy all as Markdown" sits above the panels. The empty state says where answers come from and links to the first exercise |
-| `/glossary` (Codex), `/labs`, `/m/[module]/quiz`, `/settings` | Panels, lists and chips from §5.4 | Settings also hosts the role track, Sound, Motion and "I can't run labs". The quiz asks about the core lessons, and about deeper ones once they're finished. One finished run at 80% is a pass, and a worse retake never undoes it: every quiz status says passed or not, with the best and last scores (`quizStanding` in `lib/quiz.ts`) |
+| `/answers` (Your answers) | The weekly job's log, then one panel per module, in course order, then answers whose lesson is gone | Each answer has its lesson, the prompt as it was, the text on `--plate`, and when it last changed, then Copy, Open in lesson and Delete. Delete asks first, in place, with focus on "Keep it"; Esc keeps it too. The log is compact: date, used AI or not, the job, what they fixed, and Delete. "Copy all as Markdown" sits above the panels and covers both. The empty state says where answers come from and links to the first exercise |
+| `/glossary` (Codex), `/labs`, `/m/[module]/quiz`, `/settings` | Panels, lists and chips from §5.4 | Settings also hosts the role track, the weekly job, Sound, Motion and "I can't run labs". The quiz asks about the core lessons, and about deeper ones once they're finished. One finished run at 80% is a pass, and a worse retake never undoes it: every quiz status says passed or not, with the best and last scores (`quizStanding` in `lib/quiz.ts`) |
 
 **The core path** (`lib/path.ts`, pure and unit-tested): every written lesson is on it unless module.yaml says `deeper: true` or it's in a role track the learner didn't choose. It decides what comes next, what counts as done, and which quiz questions are asked. Someone who left a deeper lesson unfinished is offered that one first. Nothing is locked or hidden. The rest come last in their module, under an "Optional lessons" heading on the module page and Missions, and carry the word "Optional" (`DeeperTag`) everywhere else, never color alone. `lib/path.test.ts` checks the order.
 
@@ -417,6 +426,6 @@ Colour and opacity changes that carry state stay. JS checks `motionOK()` from `l
 | `app/layout.tsx` | Fonts, `PREFS_SCRIPT`, `SvgDefs`, skip link, top bar |
 | `components/shell/` | `site-header.tsx`, `crumbs.tsx`, `hud-toggles.tsx` |
 | `components/ui/` | `button.tsx`, `panel.tsx`, `instruments.tsx`, `icon.tsx`, `svg-defs.tsx`, `charge-link.tsx` |
-| `components/home/` | `game-menu.tsx`, `readouts.tsx`, `holo-brain/` (§5.3), `instrument-deck.tsx`, `boot-sequence.tsx`, `home.css` |
-| `lib/` | `home.ts` (home data), `path.ts` (the core path), `rhythm.ts`, `prefs.ts`, `sound.ts`, `charge.ts` |
+| `components/home/` | `game-menu.tsx`, `readouts.tsx`, `job-strip.tsx`, `holo-brain/` (§5.3), `instrument-deck.tsx`, `boot-sequence.tsx`, `home.css` |
+| `lib/` | `home.ts` (home data), `path.ts` (the core path), `job.ts` (the weekly job), `rhythm.ts`, `prefs.ts`, `sound.ts`, `charge.ts` |
 | `docs/design/reference/` | The round-5 demo sources and SPEC-NOTES (reference only) |

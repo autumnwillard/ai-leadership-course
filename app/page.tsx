@@ -4,6 +4,7 @@ import { getHomeModel, type HomeModel } from "@/lib/home";
 import { GameMenu, type MenuItem } from "@/components/home/game-menu";
 import { HoloBrain } from "@/components/home/holo-brain/holo-brain";
 import { BootSequence } from "@/components/home/boot-sequence";
+import { JobStrip } from "@/components/home/job-strip";
 import { InstrumentDeck } from "@/components/home/instrument-deck";
 import { readouts } from "@/components/home/readouts";
 import { TrackPicker } from "@/components/course/track-picker";
@@ -55,6 +56,7 @@ async function HomeStage() {
         </p>
         <TrackPicker track={m.track} untilChosen />
       </div>
+      <JobStrip {...m.job} />
       <div className="home-stage">
         <HoloBrain brain={m.brain} id="brain" />
         <GameMenu items={menuItems(m)} readouts={readouts(m)} netId="brain" />

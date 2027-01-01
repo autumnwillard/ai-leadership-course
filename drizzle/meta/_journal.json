@@ -36,6 +36,13 @@
       "when": 1798777668751,
       "tag": "0004_move_claude_md_lessons",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1798777946182,
+      "tag": "0005_weekly_job",
+      "breakpoints": true
     }
   ]
 }
