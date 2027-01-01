@@ -349,6 +349,23 @@
   .lab-hd { padding: 0.625rem 1rem; }
 }
 
-/* "I can't run labs" (html[data-labs="off"]): the note replaces the lab until it's asked for. */
+/* A lab with two versions: the choice, and the files for a chatbot. The chosen segment follows the
+   html attribute as well as :checked, so it's right before the page hydrates. */
+.lab-where { min-width: 0; padding: 0; border: 0; }
+.lab-where legend { margin-bottom: 0.5rem; padding: 0; font-weight: 600; font-size: var(--text-ui); color: var(--fg); }
+html[data-lab-in="chat"] .lab-where input[value="terminal"] + span { background: none; color: var(--fg); font-weight: 400; }
+html[data-lab-in="chat"] .lab-where input[value="chat"] + span { background: var(--azure); color: var(--on-cyan); font-weight: 700; }
+.lab-where-note { max-width: 65ch; font-size: var(--text-ui); color: var(--dim); }
+.lab-files > p { margin: 1rem 0 0; font-size: var(--text-ui); color: var(--dim); }
+.lab-files ul { margin: 0.75rem 0 0; padding: 0; list-style: none; border: 1px solid var(--line); }
+.lab-files li + li { border-top: 1px solid var(--line); }
+.lab-file { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; padding: 0.25rem 0.25rem 0.25rem 0.875rem; }
+.lab-file-n { min-width: 0; font-family: var(--font-code); font-size: 0.875rem; color: var(--fg); overflow-wrap: anywhere; }
+.lab-file-b { display: flex; flex-wrap: wrap; }
+@media (max-width: 35rem) { .lab-file-n { padding-top: 0.5rem; width: 100%; } .lab-file-b { margin-left: -0.75rem; } .lab-file-b svg { display: none; } }
+.lab-files pre { margin: 0; padding: 0.875rem; border-top: 1px solid var(--line-2); background: var(--plate); font-family: var(--font-code); font-size: 0.8125rem; line-height: 1.6; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.lab-files pre[hidden] { display: none; }
+
+/* "I can't run a terminal" (html[data-labs="off"]): the note replaces the lab until it's asked for. */
 html[data-labs="off"] .lab-gate:not([data-shown]) > .lab-gated { display: none; }
 .lab-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin: 1.5rem 0; padding: 0.75rem 1rem; border: 1px dashed var(--edge); font-size: var(--text-ui); color: var(--dim); }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { labsOff, setLabsOff, setMotion, setSoundPref, soundPref, systemReducedMotion } from "@/lib/prefs";
+import { labInChat, labsOff, setLabInChat, setLabsOff, setMotion, setSoundPref, soundPref, systemReducedMotion } from "@/lib/prefs";
 import { setSoundEnabled, sfx } from "@/lib/sound";
 
 /** Preferences change through these toggles only; one event keeps every reader in sync. */
@@ -21,17 +21,23 @@ const motionSnapshot = () =>
   systemReducedMotion() ? "system-off" : document.documentElement.dataset.motion === "off" ? "off" : "on";
 
 /**
- * Sound, Motion and "I can't run labs": state plus the actions that flip them. Shared by the top bar and /settings so
- * both stay in sync through one window event.
+ * Sound, Motion and the two lab choices: state plus the actions that change them. Shared by the top bar, /settings and
+ * the labs, so they all stay in sync through one window event.
  */
 export function useHudPrefs() {
   const motion = useSyncExternalStore(subscribe, motionSnapshot, () => "on");
   const sound = useSyncExternalStore(subscribe, soundPref, () => false);
   const noLabs = useSyncExternalStore(subscribe, labsOff, () => false);
+  const inChat = useSyncExternalStore(subscribe, labInChat, () => false);
   return {
     sound,
     motion,
     noLabs,
+    inChat,
+    chooseChat(chat: boolean) {
+      setLabInChat(chat);
+      notify();
+    },
     toggleLabs() {
       setLabsOff(!noLabs);
       notify();

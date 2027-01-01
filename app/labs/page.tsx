@@ -67,11 +67,11 @@ export default async function LabsPage() {
         <div className="labs-id">
           <h1 className="labs-title">Agent labs</h1>
           <p className="labs-summary">
-            Hands-on labs you run in your own agent. Each one says where to run it, and calls out model tier and
+            Hands-on labs you run in your own agent, or a few of them in any chatbot. Each one says where to run it, and calls out model tier and
             effort only when they matter.
           </p>
           <p className="labs-summary nolabs-only">
-            You said you can&apos;t run labs, so lessons hide them. You can change that in <Link href="/settings">Settings</Link>.
+            You said you can&apos;t run a terminal. Labs with a chatbot version show you that one, and lessons hide the others. You can change that in <Link href="/settings">Settings</Link>.
           </p>
           <ul className="labs-stats">
             <li>
@@ -162,6 +162,7 @@ function LabGroups({ groups, progress, optional }: { groups: Groups; progress?: 
                           {(lesson.deeper || optional?.has(lessonKey(module.id, lesson.slug))) && <DeeperTag />}
                           <LabTag where={lab.where} />
                           <span className="num labs-min">~{lab.minutes} min</span>
+                          {!lab.chat && <span className="labs-min nolabs-only">Hidden in the lesson</span>}
                         </span>
                       </span>
                       <span className="labs-st">

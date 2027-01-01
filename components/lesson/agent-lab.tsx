@@ -1,13 +1,17 @@
 import path from "node:path";
-import type { ReactNode } from "react";
+import { Children, isValidElement, type ReactNode } from "react";
 import { Cpu, FlaskConical, Gauge, ListChecks, MonitorSmartphone, ShieldCheck, Timer, TriangleExclamationPoint } from "lucide-react";
 import { getAllLabs, getTiers, type LabMeta } from "@/lib/content";
 import { LabTag } from "@/components/course/lab-tag";
 import { labCommands } from "@/lib/lab-commands";
+import { readLabFiles } from "@/lib/lab-files";
 import { CopyBlock } from "./copy-block";
 import { CheckBack } from "./check-back";
+import { InChat, type InChatProps } from "./in-chat";
 import { InlineText } from "./inline-text";
+import { LabFiles } from "./lab-files";
 import { LabGate } from "./lab-gate";
+import { LabWhere } from "./lab-where";
 import "./blocks.css";
 
 const WHERE_VALUE: Record<LabMeta["where"], string> = {
@@ -27,7 +31,8 @@ const DEFAULT_QUESTIONS = [
 /**
  * The "Try it with an agent" card (SPEC §4.5, DESIGN §5.6). Lab metadata (where,
  * tier, effort, folder) lives in module.yaml; prompts and what-to-look-for come
- * from MDX children.
+ * from MDX children. A lab with an `<InChat>` among its children has two versions, and the learner
+ * chooses one (lab-where.tsx).
  */
 export async function AgentLab({
   id,
@@ -55,12 +60,14 @@ export async function AgentLab({
   if (!entry) throw new Error(`<AgentLab id="${id}"> has no matching lab in any module.yaml`);
   const { lab, module } = entry;
   const tier = tiers[lab.tier];
-  const cmds = lab.folder ? labCommands(path.join(process.cwd(), "labs"), lab.folder, lab.mode) : undefined;
+  const labsDir = path.join(process.cwd(), "labs");
+  const { chat, steps } = splitChat(children);
+  if (!!chat !== lab.chat) throw new Error(`Lab "${id}": set \`chat: true\` in module.yaml when it has an <InChat>, and only then`);
+  const cmds = lab.folder ? labCommands(labsDir, lab.folder, lab.mode) : undefined;
   const folderCmd = cmds?.start;
   const bars = EFFORT_BARS[lab.effort];
 
-  return (
-    <LabGate minutes={lab.minutes}>
+  const card = (
       <section
         aria-labelledby={`lab-${id}`}
         className="not-prose lab hud-ticks"
@@ -84,6 +91,8 @@ export async function AgentLab({
             </h3>
             {goal && <p className="mt-1 text-dim">{goal}</p>}
           </div>
+
+          {chat && <LabWhere />}
 
           <div>
             <p className="lab-sec-h mb-2">Mission parameters</p>
@@ -112,46 +121,82 @@ export async function AgentLab({
             <ShieldCheck aria-hidden className="mt-0.5 size-4 shrink-0" />
             <span>
               {privacy}
-              {lab.where !== "chat" && <> Permission mode: {permissions}.{cmds && " The setup command starts in the right mode."}</>}
+              {lab.where !== "chat" && (
+                <span className={chat && "in-terminal"}>
+                  {" "}
+                  Permission mode: {permissions}.{cmds && " The setup command starts in the right mode."}
+                </span>
+              )}
             </span>
           </p>
 
-          {(folderCmd || setup) && (
-            <LabSection n={1} title="Setup">
-              {cmds && (
-                <>
-                  <CopyBlock label="Setup · shell" text={cmds.start} shell />
-                  <p className="mt-2 max-w-[65ch] text-caption text-dim">
-                    The lab runs from a copy in <code className="font-code">~/starboard-labs</code>, which keeps your lab separate from the course files.
-                  </p>
-                </>
-              )}
-              {setup && (
-                <div className="mt-2 max-w-[65ch] [&_code]:bg-plate [&_code]:px-1 [&_code]:font-code [&_code]:text-[0.9em]">
-                  <InlineText>{setup}</InlineText>
-                </div>
-              )}
-              {cmds && (
-                <div className="mt-4">
-                  <p className="mb-2 max-w-[65ch] text-caption text-dim">
-                    Start over: deletes your lab copy and copies a fresh one. This discards your changes to the lab copy.
-                  </p>
-                  <CopyBlock label="Start over · shell" text={cmds.reset} shell />
-                </div>
-              )}
-            </LabSection>
-          )}
+          <div className={chat ? "in-terminal space-y-6" : "space-y-6"}>
+            {(folderCmd || setup) && (
+              <LabSection n={1} title="Setup">
+                {cmds && (
+                  <>
+                    <CopyBlock label="Setup · shell" text={cmds.start} shell />
+                    <p className="mt-2 max-w-[65ch] text-caption text-dim">
+                      The lab runs from a copy in <code className="font-code">~/starboard-labs</code>, which keeps your lab separate from the course files.
+                    </p>
+                  </>
+                )}
+                {setup && (
+                  <div className="mt-2 max-w-[65ch] [&_code]:bg-plate [&_code]:px-1 [&_code]:font-code [&_code]:text-[0.9em]">
+                    <InlineText>{setup}</InlineText>
+                  </div>
+                )}
+                {cmds && (
+                  <div className="mt-4">
+                    <p className="mb-2 max-w-[65ch] text-caption text-dim">
+                      Start over: deletes your lab copy and copies a fresh one. This discards your changes to the lab copy.
+                    </p>
+                    <CopyBlock label="Start over · shell" text={cmds.reset} shell />
+                  </div>
+                )}
+              </LabSection>
+            )}
 
-          <LabSection n={folderCmd || setup ? 2 : 1} title="Run it">
-            <div className="space-y-3 text-ink [&>p]:max-w-[65ch] [&_code]:bg-plate [&_code]:px-1 [&_code]:font-code [&_code]:text-[0.9em]">
-              {children}
-            </div>
-          </LabSection>
+            <LabSection n={folderCmd || setup ? 2 : 1} title="Run it">
+              <Steps>{steps}</Steps>
+            </LabSection>
+          </div>
+
+          {chat && <ChatVersion labsDir={labsDir} folder={lab.folder!} chat={chat} />}
 
           <CheckBack labId={id} questions={questions} />
         </div>
       </section>
-    </LabGate>
+  );
+  return chat ? card : <LabGate minutes={lab.minutes}>{card}</LabGate>;
+}
+
+/** Takes the chat version out of a lab's children. */
+function splitChat(children: ReactNode) {
+  const all = Children.toArray(children);
+  const chat = all.find((c) => isValidElement<InChatProps>(c) && c.type === InChat);
+  return { chat: isValidElement<InChatProps>(chat) ? chat.props : undefined, steps: chat ? all.filter((c) => c !== chat) : children };
+}
+
+const Steps = ({ children }: { children: ReactNode }) => (
+  <div className="space-y-3 text-ink [&>p]:max-w-[65ch] [&_code]:bg-plate [&_code]:px-1 [&_code]:font-code [&_code]:text-[0.9em]">{children}</div>
+);
+
+function ChatVersion({ labsDir, folder, chat }: { labsDir: string; folder: string; chat: InChatProps }) {
+  return (
+    <div className="in-chat space-y-6">
+      <LabSection n={1} title="Give it the files">
+        <p className="mb-3 max-w-[65ch] text-ink">
+          Start a new chat in any chatbot. It can&apos;t open a folder on your computer, so copy the text below and paste it into the
+          message box. If your chatbot takes attachments, you can download the files and attach them instead. Don&apos;t send it yet.
+          The prompt goes in the same message.
+        </p>
+        <LabFiles files={readLabFiles(labsDir, folder, chat.files)} later={readLabFiles(labsDir, folder, chat.later ?? [])} />
+      </LabSection>
+      <LabSection n={2} title="Run it">
+        <Steps>{chat.children}</Steps>
+      </LabSection>
+    </div>
   );
 }
 

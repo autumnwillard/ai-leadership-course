@@ -83,8 +83,9 @@ lessons:
       id: u2-1
       title: "Check an agent's summary of customer feedback"
       minutes: 15
-      where: terminal
-      whereWhy: "The agent reads the feedback in the lab folder, and runs a script that looks for its quotes in those files."
+      where: either
+      whereWhy: "In a terminal, the agent runs a script that looks up every quote. In a chatbot, you paste the feedback in and look up the quotes you'll use."
+      chat: true
       folder: u2-1-research-synthesis
   - slug: 02-data-analysis
     title: "Find out what's behind a number"
