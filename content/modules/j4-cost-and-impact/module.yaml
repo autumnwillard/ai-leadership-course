@@ -73,7 +73,9 @@ lessons:
       id: j4-3
       title: "Check a summary where every number is right"
       minutes: 15
-      where: terminal
-      whereWhy: "The agent works from an export of 236 people in the lab folder and saves a chart there. You run a script that checks your own numbers."
+      where: either
+      whereWhy: "In a terminal, the agent counts an export of 236 people and saves a chart, and a script checks your numbers. In a chatbot, you paste in two small tables and check the sums yourself."
+      chat: true
+      agent: any
       folder: j4-3-left-out
       mode: acceptEdits
