@@ -9,6 +9,8 @@ const LABS = [
   { path: "/m/u1-agent-craft/01-the-agent-loop-felt", name: "Watch an agent work", folder: "u1-1-agent-loop", files: ["notes/2026-10-27-planning.md", "notes/2026-10-29-eng-standup.md", "notes/2026-10-30-customer-call.md"] },
   { path: "/m/u1-agent-craft/02-goal-a-way-to-check-it", name: "Tell an agent what you want, and how to check it", folder: "u1-2-goal-and-check", files: ["context.md", "feedback/tickets.csv", "feedback/exit-survey.md", "feedback/sales-notes.md"] },
   { path: "/m/u2-your-work-with-agents/01-research-and-synthesis", name: "Check an agent's summary of customer feedback", folder: "u2-1-research-synthesis", files: ["context.md", "sources/tickets.csv", "sources/nps-comments.csv", "sources/interviews/2026-10-20-cobalt-legal.md", "sources/interviews/2026-10-22-harbor-physio.md", "sources/interviews/2026-10-27-oakline-salons.md"] },
+  { path: "/m/u1-agent-craft/06-review-output-fast", name: "Check an agent's work in ten minutes", folder: "u1-4-review-output-fast", files: ["baseline/change-request.md", "before-and-after.txt", "agent-summary.md"] },
+  { path: "/m/u2-your-work-with-agents/02-data-analysis", name: "Find out what's behind a number", folder: "u2-2-data-analysis", files: ["slack.md", "week-4-counts.md", "docs/release-note-onboarding-checklist.md", "docs/metric-definitions.md"] },
 ];
 const TERMINAL_ONLY = "/m/u1-agent-craft/05-off-the-rails";
 
