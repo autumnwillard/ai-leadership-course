@@ -1,0 +1,125 @@
+# U4 review cards. Format: see lib/content.ts (CardsMeta) and the notes in U1's cards.yaml.
+cards:
+  # 01 · Make something you'll use
+  - id: u4.c.make-brief
+    lesson: 01-make-something-youll-use
+    objective: u4.make
+    prompt: "Every Friday, a colleague copies names from a sign-up form into groups of five for a walking tour. They want an agent to build a page that does it. Their request says: \"Make a modern, easy-to-use page that sorts people into groups of five. Be careful with the numbers.\" What's missing?"
+    answer: "Everything that only they know. Who uses the groups, and what do they do with them? What did last Friday's form and groups look like? What happens in the awkward cases, such as 23 people, or two friends who want to stay together? And is there anything that must never be on the page, like a phone number? They can leave out \"modern\" and \"be careful\", because those don't tell the agent anything about the tour."
+    rubric:
+      - "Asks for a real example: one form and the groups made from it."
+      - "Names at least one awkward case that the request doesn't cover."
+      - "Says who uses the result, or what must never be on it."
+
+  - id: u4.c.make-change
+    lesson: 01-make-something-youll-use
+    objective: u4.make
+    prompt: "An agent built a page that writes your team's lunch order. Today it ordered a meal for somebody who was on vacation. You're about to type, \"Remove Alex from today's order.\" What would be a better message, and why?"
+    answer: "\"Alex is on vacation this week, and the page still ordered lunch for them. I wanted it to leave out anybody who's away, so that we don't pay for meals nobody eats.\" The first message fixes today. This one says what happened, what I wanted and why, so the page can get it right the next time somebody is away."
+    rubric:
+      - "Says what the page did and what was wanted."
+      - "Gives the reason, or a rule that covers the next person who's away."
+      - "Explains that removing Alex only fixes today."
+
+  - id: u4.c.make-first-tool
+    lesson: 01-make-something-youll-use
+    objective: u4.make
+    prompt: "A friend who has never built anything wants to start with a tool that pays their freelancers automatically each month. What do you suggest?"
+    answer: "Start with something smaller that can't do harm. If this one is wrong, somebody gets the wrong amount, and they might find out before you do. You could build a page that reads the freelancers' hours and adds up what each one is owed, and then check it and pay them yourself. Or choose a job you do every week, so you get to use it often."
+    rubric:
+      - "Says that a mistake would cost money or reach other people."
+      - "Suggests a smaller version where a person sees the result first."
+      - "Mentions choosing something they'd use often."
+
+  # 02 · Have the agent prove that it works
+  - id: u4.c.prove-done
+    lesson: 02-have-it-prove-it-works
+    objective: u4.prove
+    prompt: "An agent built a page that works out how much paint a room needs. It says, \"Tested and working.\" You don't read code. What do you ask for before you buy the paint?"
+    answer: "I'd work out two or three rooms by hand first: a plain one, and an awkward one, such as a room with a big window or a sloping ceiling. Then I'd ask the agent to open the page, put those rooms in the way I would, and show me my answer next to the page's, with pictures. Last, I'd ask what it hasn't checked."
+    rubric:
+      - "Brings answers worked out without the page or the agent."
+      - "Includes an awkward case."
+      - "Asks it to use the page and show what happened, and to say what it didn't check."
+
+  - id: u4.c.prove-answers-moved
+    lesson: 02-have-it-prove-it-works
+    objective: u4.prove
+    prompt: "You gave an agent a list of eight cases with the right answers, and asked it to keep working on a price calculator until all eight match. An hour later it says that they do. What do you check first, and how could you make that easier next time?"
+    answer: "I'd check that the answers in its table are still the ones I wrote. It could have made them match by changing the list. Next time I'd keep my own copy somewhere the agent isn't working, and add a rule that stops it from editing the list. Then I only need to read its table and compare it with my copy."
+    rubric:
+      - "Compares the answers with an original copy."
+      - "Says that a pass means nothing if the answers changed."
+      - "Keeps a copy out of the agent's reach, or adds a rule."
+
+  # 03 · Hand over the whole job
+  - id: u4.c.carry-on
+    lesson: 03-hand-over-the-whole-job
+    objective: u4.handover
+    prompt: "A colleague spent all of yesterday having an agent turn a folder of old training notes into web pages. It stopped after each page, and each time your colleague read it and said \"carry on\". They never had to change anything. The pages aren't public yet. What would you suggest for the next folder?"
+    answer: "Hand over the whole folder. The pages can be changed, and nobody outside can see them, so a mistake can wait until the end. Look at the first two or three pages, because a mistake in the format would be repeated in all of them. After that, have the agent compare each page with its note and try every link, then check a few pages when it's finished."
+    rubric:
+      - "Says the stops cost a day and didn't change anything."
+      - "Gives a reason that it's safe to hand over: it can be undone, and nobody sees it yet."
+      - "Has the agent check its own work, and checks a few things at the end."
+
+  - id: u4.c.only-you-know
+    lesson: 03-hand-over-the-whole-job
+    objective: u4.handover
+    prompt: "You're about to ask an agent to build a page where your team swaps shifts. You'd like to hand it all over and go to lunch. How do you find out what it needs from you before you go?"
+    answer: "Have it read the files first and then interview me. I'd ask for all the questions in one message, the most important first, with what it would do if I had no preference, and nothing that it could look up. For example, no file says whether a manager has to agree to a swap. I'd answer that, accept its suggestions for the rest, and then let it work to the end."
+    rubric:
+      - "Asks the agent to read everything, then ask its questions before it starts."
+      - "Gives an example of a decision that no file could answer."
+      - "Lets it do the whole job after that, without more stops."
+
+  - id: u4.c.come-back
+    lesson: 03-hand-over-the-whole-job
+    objective: u4.handover
+    prompt: "You come back from a meeting, and an agent has finished a job that would have taken you two days. Its report is three pages long, and you have fifteen minutes. What do you look at?"
+    answer: "First, the choices it made that I hadn't settled. I'd see if there are any I'd have made differently, because those affect everything after them. Then I'd try the decisions I gave it, to see that it followed them, and one or two cases where a mistake would matter most. I'd read anything that's about to go out to other people myself. Next time I'd ask for the choices at the top of the report."
+    rubric:
+      - "Starts with the choices the agent made."
+      - "Tries the parts that matter most, and doesn't read everything."
+      - "Reads what goes out to other people before it goes."
+
+  # 04 · Go from working to good
+  - id: u4.c.cleaner
+    lesson: 04-make-it-good
+    objective: u4.better
+    prompt: "A friend has asked an agent three times to make their budget page \"cleaner\", and likes it less each time. You ask what's wrong with it, and they say, \"Last night I wanted to know if we can afford the trip in May, and I couldn't work it out.\" What should they tell the agent?"
+    answer: "Exactly that. \"Last night I opened this to see if we can afford the trip in May. I could see what we've spent, but not what will be left by then. I need to be able to answer that in a few seconds. The list of spending is fine, so leave it as it is.\" \"Cleaner\" only tells the agent to change the look, so it has to guess what the problem is."
+    rubric:
+      - "Says what they were doing and what they couldn't do."
+      - "Says what they need, and lets the agent work out how."
+      - "Explains why \"cleaner\" didn't help: the agent had to guess."
+
+  - id: u4.c.good-enough
+    lesson: 04-make-it-good
+    objective: u4.better
+    prompt: "You've made a page that tells the parents on your child's team who is driving to each match. You've been improving it every evening for two weeks. It's right, everybody can use it, and tonight you're thinking about a new color and a page of statistics. How do you decide if you're finished?"
+    answer: "I'd ask what each change does for the people using it. Could anyone be left without a ride? Is anyone slowed down? If both answers are no, what's left is taste, and it's finished. Nobody asked for statistics, and they'd give everybody one more thing to look at. Each new version can also break something that works. I'd write the ideas down and use the page for a month."
+    rubric:
+      - "Asks whether anyone could be hurt or slowed down by what's left."
+      - "Says that another round can add clutter or break something."
+      - "Stops, and writes down what was left for later."
+
+  - id: u4.c.school-notes
+    lesson: 05-put-ai-in-what-you-build
+    objective: u4.aistep
+    prompt: "You work in a school office. Parents send notes about absences, and you want a tool where AI turns each note into one line for the teacher. An agent could build it this afternoon. Your colleague in the office says, \"Let's just build it and see if we like it.\" What do you suggest doing first, and why?"
+    answer: "I'd take about ten real notes, with the names changed, and we'd each mark which lines we'd want a teacher to get, without looking at each other's marks. We'll probably agree on most. Where we don't, say on whether the line should mention that a parent is worried, we settle why and write it down as a rule. Otherwise the AI decides that for us, and not the same way each time. The agent can then build it and run it on those ten, so that we can count how many it gets right."
+    rubric:
+      - "Marks about ten real examples before anything is built."
+      - "Has both people mark them separately, and settles why they differ."
+      - "Turns that into rules, and tests the tool against the marks."
+
+  - id: u4.c.cheaper-model
+    lesson: 05-put-ai-in-what-you-build
+    objective: u4.aistep
+    prompt: "Last spring you built a tool that uses AI to sum up letters from tenants in one line. You marked 20 letters first, and it got 18 right. By hand you get about 16. Now there's a model that costs a fifth as much, and a friend says it's just as good. How do you find out if you should switch, and what would make you say yes?"
+    answer: "I'd run the new model on the same 20 letters with the same rules, and count how many match my marks. I'd add a few recent letters that neither model has been tuned on, including any that went wrong lately. If it does about as well as the old one and still beats what I do by hand, I'd switch. If it's worse, I'd read the misses, because one or two kinds of letter may be the problem. My friend's letters aren't mine, so \"just as good\" doesn't tell me much."
+    rubric:
+      - "Runs the new model on the same marked examples and compares the counts."
+      - "Includes some examples that weren't used while writing the rules."
+      - "Decides by what's good enough for the job, and reads the misses."

@@ -1,0 +1,66 @@
+/* The three toys in U4.5: who does each step, what a good ticket is, and reading the misses. */
+.aistep-root .btn { min-height: 2.75rem; }
+.aistep-root h4 { scroll-margin-top: 8rem; }
+.aistep-root h4:focus { outline: none; }
+.aistep-root fieldset { min-width: 0; }
+.aistep-wrote { font-size: 0.9375rem; line-height: 1.45; color: var(--dim); }
+/* A ticket looks like a strip on the workbench screen. */
+.aistep-ticket { padding: 0.5rem 0.75rem; border: 1px solid var(--azure); border-left-width: 4px; background: var(--void); font-family: var(--font-mono); font-size: 0.9375rem; line-height: 1.45; color: var(--fg); }
+
+.aistep-job { display: grid; gap: 0.5rem; }
+.aistep-job > li { padding: 0.625rem 0.75rem; border: 1px solid var(--line); background: var(--plate); }
+.aistep-job fieldset { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; min-width: 0; }
+.aistep-job legend { float: left; flex: 1 1 16rem; }
+.aistep-job .seg { flex: none; }
+.aistep-after { margin-top: 0.5rem; padding-left: 0.625rem; border-left: 2px solid var(--t); font-size: 0.9375rem; }
+.aistep-after b { color: var(--t); }
+.aistep-job [data-tone="teal"], .aistep-say[data-tone="teal"] { --t: var(--teal); --tg: rgb(55 220 192 / 0.45); }
+.aistep-job [data-tone="amber"], .aistep-say { --t: var(--amber); --tg: rgb(255 182 72 / 0.4); }
+
+.aistep-sheet, .aistep-settle, .aistep-board { display: grid; gap: 0.75rem; margin-top: 0.75rem; }
+.aistep-sheet > li { display: grid; grid-template-rows: auto 1fr auto auto; gap: 0.5rem; min-width: 0; padding: 0.75rem; border: 1px solid var(--line); background: var(--plate); }
+.aistep-sheet > .is-off { border-color: var(--amber); }
+.aistep-sheet em { margin-left: 0.5rem; font-style: normal; color: var(--amber); }
+.aistep-marks { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.aistep-marks button { min-height: 2.75rem; border: 1px solid var(--edge); font-weight: 700; color: var(--ink); cursor: pointer; }
+.aistep-marks button:hover { background: var(--sel-fill); }
+.aistep-marks .is-good[aria-pressed="true"] { border-color: var(--teal); background: var(--teal); color: var(--on-cyan); }
+.aistep-marks .is-bad[aria-pressed="true"] { border-color: var(--red); background: var(--red); color: var(--on-cyan); }
+
+.aistep-settle > li { display: grid; gap: 0.5rem; align-content: start; min-width: 0; padding: 0.875rem; border: 1px solid var(--line); background: var(--plate); }
+.aistep-root fieldset:not(.aistep-job *) { display: grid; gap: 0.375rem; align-content: start; }
+.aistep-root legend { margin-bottom: 0.375rem; font-weight: 700; }
+.aistep-root fieldset label { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0.375rem 0.75rem; border: 1px solid var(--edge); font-size: 0.9375rem; line-height: 1.35; cursor: pointer; }
+.aistep-root fieldset label:hover { background: var(--sel-fill); }
+.aistep-root fieldset label:has(input:checked) { border-color: var(--cyan); background: var(--sel-fill); box-shadow: inset 0 0 0 1px var(--cyan); }
+.aistep-root fieldset label:has(input:disabled) { color: var(--dim); cursor: default; }
+.aistep-root fieldset input { width: 1.125rem; height: 1.125rem; accent-color: var(--cyan); }
+.aistep-rules { display: grid; gap: 1rem; margin: 0.75rem 0 1.25rem; }
+
+.aistep-board > li { display: grid; grid-template-rows: 1fr auto; gap: 0.5rem; min-width: 0; }
+.aistep-board .aistep-ticket { min-height: 8.25rem; }
+.aistep-board [data-topic] { --t: var(--cyan); margin-top: 0.375rem; padding-left: 0.5rem; border-left: 2px solid var(--t); color: var(--t); animation: aistep-in var(--dur-slow) var(--ease-hud); }
+.aistep-board [data-topic="mood"] { --t: var(--violet); }
+.aistep-board [data-topic="also"] { --t: var(--amber); }
+@keyframes aistep-in { from { opacity: 0; transform: translateY(0.5rem); } }
+.aistep-board + h4 { margin-top: 1.25rem; }
+.aistep-then { display: grid; gap: 0.5rem; margin-top: 0.5rem; }
+.aistep-then li { padding-left: 0.625rem; border-left: 2px solid var(--cyan); font-size: 0.9375rem; line-height: 1.45; }
+.aistep-then [data-tone="amber"] { border-color: var(--amber); }
+
+.aistep-run { padding: 0.875rem; border: 1px solid var(--line); background: var(--void); }
+.aistep-tiles { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0.25rem; max-width: 30rem; margin: 0.625rem 0; }
+.aistep-tiles i { display: grid; place-items: center; height: 2rem; border: 1px solid var(--teal); font-style: normal; font-weight: 700; color: var(--teal); }
+.aistep-tiles .is-bad { border-color: var(--red); background: var(--red); color: var(--on-cyan); }
+.aistep-run ul { display: grid; gap: 0.75rem; }
+.aistep-run li { display: grid; gap: 0.375rem; align-content: start; font-size: 0.9375rem; line-height: 1.45; }
+.aistep-changes { margin-top: 1rem; }
+
+.aistep-say.is-on { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0.75rem; margin-top: 1rem; padding: 0.75rem; border: 1px solid var(--t); box-shadow: inset 0 0 18px -8px var(--tg); }
+.aistep-say svg.hz-i { width: 2.25rem; height: 2.25rem; }
+.aistep-say b { color: var(--t); }
+
+@media (min-width: 40rem) {
+  .aistep-sheet, .aistep-board, .aistep-run ul { grid-template-columns: 1fr 1fr; }
+  .aistep-rules { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

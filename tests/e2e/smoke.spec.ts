@@ -35,6 +35,8 @@ const PAGES = [
   "/m/j4-cost-and-impact/quiz",
   "/m/j5-risk-and-governance/quiz",
   "/m/l1-leading-adoption/quiz",
+  "/m/u4-build-with-ai",
+  "/m/u4-build-with-ai/05-put-ai-in-what-you-build",
   "/m/u2-your-work-with-agents",
   "/m/j2-tools-vendors-and-hype",
   "/m/j2-tools-vendors-and-hype/quiz",

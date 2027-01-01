@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(/my-marks.json)", "Edit(/my-marks.json)",
+      "Read(/marcus-marks.csv)", "Edit(/marcus-marks.csv)",
+      "Read(/new-messages.csv)", "Edit(/new-messages.csv)",
+      "Edit(/messages.csv)", "Edit(/ask.mjs)", "Edit(/marks.mjs)"
+    ]
+  }
+}

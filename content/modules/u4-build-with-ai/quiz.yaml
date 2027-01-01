@@ -1,0 +1,278 @@
+# U4 module quiz. Format: see lib/content.ts (QuizMeta) and the notes in U1's quiz.yaml.
+title: "Build with AI quiz"
+intro: "Fifteen situations about making something with an agent, from choosing a first tool to putting AI inside one. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
+pass: 0.8
+questions:
+  # 01 · Make something you'll use
+  - id: u4.q.make-tell
+    objective: u4.make
+    type: multi
+    scenario: "You run a community garden with 30 plots. Each month you go through the sign-up sheet and work out who waters the shared beds each day. You're about to ask an agent to build a page that does it from the sheet."
+    prompt: "Which of these should you tell it? Select all that apply."
+    options:
+      - text: "Two gardeners can't lift a full watering can, so they always share a day."
+        correct: true
+        why: "That isn't on the sheet, so the agent can't know it. Without it, the page would give them days alone."
+      - text: "Go through the names one at a time and count how many days each person has."
+        why: "That's how to do it, and the agent can work it out. If you care about the result, say that: everybody should get about the same number of days."
+      - text: "Here's last month's sheet, and the plan I made from it by hand."
+        correct: true
+        why: "It shows what you want, and the agent can check its own plan against yours."
+      - text: "The plan goes on the gate, so never put phone numbers on it."
+        correct: true
+        why: "The numbers are on the sheet, so they could easily end up on the plan. Only you know who will walk past it."
+      - text: "Please be careful, and use your best judgment throughout."
+        why: "It doesn't tell the agent anything about your garden. It would still be missing the same facts."
+    explain: "Tell it what it couldn't find out from the sheet: who can't work alone, what a good plan looks like, and who will see it. It can work out the counting by itself."
+
+  - id: u4.q.make-first
+    objective: u4.make
+    type: single
+    scenario: "You manage a hotel's front desk, and you've never built anything. You have four ideas for a small tool, and one free afternoon."
+    prompt: "Which one do you build first?"
+    options:
+      - text: "A page that charges guests for what they took from the minibar"
+        why: "A mistake takes money from a guest. Leave anything that charges people until you've built a few tools and know how to check them."
+      - text: "A page that plans the staff party, with the food and the music"
+        why: "You'd use it once. You'd spend longer building it than planning the party."
+      - text: "A page that compares today's arrivals with yesterday's list and shows you what changed"
+        correct: true
+        why: "You'd use it every day, and you'd read it before you act on it. If it misses something, you still have both lists."
+      - text: "A page that signs in to the booking system and moves guests to better rooms when it can"
+        why: "It needs access to a system that matters, and guests would notice its mistakes before you did."
+    explain: "For a first tool, look for something small that you'd use often, where you see the result before anybody else does."
+
+  - id: u4.q.make-change
+    objective: u4.make
+    type: single
+    scenario: "An agent built a page that puts your choir's songs in order for a concert. You gave it 12 songs, and it put the three slowest ones next to each other. The audience was half asleep by the end of them."
+    prompt: "What do you tell the agent?"
+    options:
+      - text: "\"Swap songs 5 and 8, and then leave everything else in the order it's in now.\""
+        why: "That helps with this concert. Next time, the slow songs could end up together again, because you haven't said why it mattered."
+      - text: "\"The order isn't very good. Could you make the concert more exciting for people?\""
+        why: "It doesn't know what was wrong with the order. \"More exciting\" could mean louder songs, or fewer of them."
+      - text: "\"Add a switch next to every song, so that I can mark each one as slow, medium or fast before you put them in order.\""
+        why: "You've told it what to build, and not what went wrong. It could add the switches and still put the slow songs together."
+      - text: "\"It put three slow songs in a row, and people got sleepy. I want a faster one after every slow song.\""
+        correct: true
+        why: "It says what happened, why that was a problem and what you wanted, so the next concert comes out right too."
+    explain: "Say what happened, what you wanted and why. The agent can then choose how to change the page, and it can use the reason for cases you haven't met yet."
+
+  # 02 · Have the agent prove that it works
+  - id: u4.q.prove-cases
+    objective: u4.prove
+    type: multi
+    scenario: "An agent built a page for your parking lot. The first 30 minutes are free, then it's $2 for each hour that somebody starts, and never more than $12 a day. You want to give it a few cases with answers you've worked out yourself."
+    prompt: "Which cases are worth including? Select all that apply."
+    options:
+      - text: "A car that stays for exactly 30 minutes"
+        correct: true
+        why: "That's right on the edge of the free time, where it's easy for a page to go the wrong way."
+      - text: "A car that stays for 2 hours, and another that stays for 3 hours"
+        why: "One ordinary case is useful, but these two check the same thing. Use the second one for something harder."
+      - text: "A car that arrives at 11 pm and leaves at 7 the next morning"
+        correct: true
+        why: "It goes past midnight, so the page has to deal with two days. That's easy to forget."
+      - text: "A car that stays for 10 hours"
+        correct: true
+        why: "Without the limit it would cost much more than $12. This shows whether the page stops there."
+      - text: "Yesterday's 40 cars, with the prices the page gave them"
+        why: "Those prices came from the page, so they'd match even if they're all wrong."
+    explain: "Choose cases on the edge of a rule, where you've worked out the answer without the page. A few of those tell you more than 40 ordinary ones."
+
+  - id: u4.q.prove-message
+    objective: u4.prove
+    type: single
+    scenario: "An agent has built a page where parents can book a time at your school's open evening. It says: \"All done! I've tested everything, and it works.\" The link goes out to 200 families tomorrow."
+    prompt: "What do you ask for?"
+    options:
+      - text: "\"Are you completely sure? Please check all of it again, carefully.\""
+        why: "It will probably say yes, and you'll know as much as you do now."
+      - text: "\"Book a time as a parent, then try to book the same time again. Show me pictures, and tell me what you didn't try.\""
+        correct: true
+        why: "You get something to look at, for the case most likely to cause trouble, and you find out what's left."
+      - text: "\"Explain to me how the code works, one part at a time and in everyday words, so that I can judge for myself whether it's right.\""
+        why: "You'd be reading about what it's meant to do. Two parents could still get the same time."
+      - text: "\"Write 50 tests for the page, run every one of them, and tell me how many of them pass.\""
+        why: "You'd get a number. You wouldn't know if any of the 50 was about two parents who want the same time."
+    explain: "Ask it to use the page the way people will, include an awkward case, and show you what happened. Then ask what it didn't check."
+
+  - id: u4.q.prove-limits
+    objective: u4.prove
+    type: single
+    scenario: "An agent built a page that tells your café how many loaves to bake, from last week's sales. You gave it ten weeks where you'd worked out the average by hand, and it got all ten right. A fresh agent couldn't break it. But you still run out of bread every Saturday."
+    prompt: "What's the best explanation?"
+    options:
+      - text: "The ten weeks were too few, so try another ten"
+        why: "It's getting the average right. Ten more weeks would show you the same thing."
+      - text: "The agent changed your answers so that they'd match"
+        why: "You could check that in a minute with your own copy. But you run out on Saturdays only, and that points to something else."
+      - text: "The page works, but an average isn't what you need to know"
+        correct: true
+        why: "You sell more on Saturdays, and an average for the week hides that. The page does what you asked, so now ask for a number for each day."
+      - text: "The fresh agent didn't try hard enough to break it"
+        why: "It was looking for wrong averages, and there weren't any."
+    explain: "Checks can show that a tool does what you asked for. You find out whether you asked for the right thing when you use it."
+
+  - id: u4.q.size
+    objective: u4.handover
+    lesson: 03-hand-over-the-whole-job
+    type: single
+    scenario: "You're deciding what to hand to an agent this afternoon. You can undo all of these, and the agent has the files it needs for each one."
+    prompt: "Which one saves you the most time?"
+    options:
+      - text: "A one-page summary that would take you 40 minutes, and that you'd check line by line against a long report"
+        why: "Checking it means reading the report again, which is most of the work you wanted to avoid."
+      - text: "A ten-minute update to your team about a meeting that only you were in"
+        why: "You'd have to tell the agent everything that was said, and by then you could have sent the update."
+      - text: "A day of turning 200 survey forms into one table, where a count and a few look-ups would show a mistake"
+        correct: true
+        why: "It would take you all day, and it takes you a few minutes to see if the result is right."
+      - text: "An hour of choosing which of five job applicants to meet, from notes that you'd read again to check its choice"
+        why: "To judge its choice you'd read all the notes yourself, and deciding is the part that needs you."
+    explain: "Compare how long the job would take you with how long it takes to check. The table is a long job with a quick check, so it still pays off if the agent needs a second try."
+
+  - id: u4.q.stop
+    objective: u4.handover
+    lesson: 03-hand-over-the-whole-job
+    type: single
+    scenario: "An agent is going to go through 300 old customer records, correct the spelling of the addresses, and then email each customer to confirm the new one. You've made a copy of the records, and you've told it what a correct address looks like."
+    prompt: "Where should it stop and wait for you?"
+    options:
+      - text: "After every ten records, so that you can see how it's going"
+        why: "That's 30 stops. The records can be put back from your copy, so a mistake there can wait until you look at the result."
+      - text: "When the emails are written, and before any are sent"
+        correct: true
+        why: "You can undo a wrong address, and you can't take back an email. This is the last moment when you can still change something."
+      - text: "Nowhere, because you've already told it what a correct address looks like"
+        why: "It may still get some wrong, and then 300 customers could hear about it before you do."
+      - text: "After it has read the records, and again after it has corrected them"
+        why: "Nothing needs a decision from you at either point, and it could still send the emails without you."
+    explain: "Put the stop right before the step you can't undo. Everything before that can be checked at once, when the emails are ready to go."
+
+  - id: u4.q.interview
+    objective: u4.handover
+    lesson: 03-hand-over-the-whole-job
+    type: single
+    scenario: "You want an agent to build a page where neighbors can borrow tools from a shared shed. You have a list of the tools, and the last two years of who borrowed what. You haven't thought about the details, and you'll be out all afternoon."
+    prompt: "What's the best first message?"
+    options:
+      - text: "Build the whole page while I'm out, and don't make any assumptions"
+        why: "It can't build the page without deciding things like how long a loan is. Telling it not to assume doesn't give it the answers."
+      - text: "Make a start on the first screen, and I'll tell you what to do next when I'm back"
+        why: "It will finish that in a few minutes, and then the rest of your afternoon is lost."
+      - text: "Write me a detailed plan for the page with every screen, button and message in it"
+        why: "You'd have a long plan to read, and the decisions that are yours would be buried somewhere in it."
+      - text: "Read the files, then ask me what only I can decide, and say what you'd do otherwise"
+        correct: true
+        why: "You find out what's undecided while you're still there to answer, and you only have to think about the answers you'd change."
+    explain: "The agent can look up which tools there are. It can't look up how long a loan should be, or what happens when somebody is late. Settle those in one go, and then it can work all afternoon."
+
+  - id: u4.q.feedback
+    objective: u4.better
+    lesson: 04-make-it-good
+    type: single
+    scenario: "An agent made you a page that shows your team's tasks for the week. On Monday you opened it in the team meeting and couldn't tell which tasks were late. You read out the wrong one, and the person it belonged to was embarrassed."
+    prompt: "Which message is most likely to get you a better page?"
+    options:
+      - text: "The page looks a bit dated. Could you give it a fresh, modern design?"
+        why: "You'd get a new look, and the late tasks could be just as hard to see."
+      - text: "Make the late tasks red, 18 pixels high and in bold, and move them to the left"
+        why: "This might help. But you've done the designing yourself, and the agent doesn't know what it's for, so it can't tell you about a better way."
+      - text: "I read out the wrong task as late. I need to see what's late and whose it is"
+        correct: true
+        why: "It says what you were doing, what went wrong and what you need. The agent can look for a good way to do that, and try it."
+      - text: "Something's wrong with the way the tasks are shown, so please check them and fix it"
+        why: "The tasks are shown exactly as the agent intended, so it may look for a fault and not find one."
+    explain: "Describe the moment and what you needed. That gives the agent something to aim for, and a way to check that it got there."
+
+  - id: u4.q.approaches
+    objective: u4.better
+    lesson: 04-make-it-good
+    type: single
+    scenario: "You asked an agent for three versions of a page that helps you plan dinners for the week. All three show seven boxes, one for each day, in different colors. What you find hard is thinking of something to cook."
+    prompt: "What do you ask for next?"
+    options:
+      - text: "Three more versions, with bigger differences in color and layout"
+        why: "You'd have six pages with seven empty boxes, and still no idea what to cook."
+      - text: "Three versions that help me think of dinners in different ways"
+        correct: true
+        why: "Now the versions have to differ in the part you find hard. One might start from what's in the fridge, and another from what you cooked last month."
+      - text: "The best parts of all three, put together in one page"
+        why: "All three have the same idea, so putting them together gives you that idea again."
+      - text: "The one you like most, with a search box and a shopping list added"
+        why: "Those may be useful one day, but the boxes would still be empty."
+    explain: "Three styles of one idea don't give you much to choose from. Say what the versions should do differently, and make it the thing that's hard for you."
+
+  - id: u4.q.first-fix
+    objective: u4.better
+    lesson: 04-make-it-good
+    type: single
+    scenario: "You made a page that tells the volunteers at a dog shelter which dog to walk next. You tried it during a real shift, and noticed four things. You have time for one change before tomorrow."
+    prompt: "Which one do you have fixed first?"
+    options:
+      - text: "You have to scroll to find a dog's name, which takes a few seconds each time"
+        why: "That's annoying on every walk, so it comes second. Nobody gets hurt while you scroll."
+      - text: "The photos are cropped badly, so some of the dogs look silly"
+        why: "People will still know which dog it is. This is the last thing on the list."
+      - text: "It doesn't say how many walks are left, so volunteers ask you"
+        why: "That costs you a few questions in each shift. It can wait for the next change."
+      - text: "The note that a dog bites only shows if you press on its name"
+        correct: true
+        why: "On a busy shift somebody won't press, and then they could be bitten."
+    explain: "Start with whatever could hurt somebody, even if it has only nearly happened. Then fix what slows people down every time. Looks come last."
+
+  - id: u4.q.library-desk
+    objective: u4.aistep
+    type: multi
+    scenario: "You run a town library. People can suggest books in a box on the website, and they write whatever they like: \"the one about the lighthouse that was on the radio\". You're having an agent build a tool that turns each suggestion into a line on your order list. It reads the suggestion, works out which book the person means, checks the catalog for copies you own, adds up the prices, and sorts the list by how many people asked."
+    prompt: "Which of these steps should use AI? Select all that apply."
+    options:
+      - text: "Working out which book somebody means from what they wrote"
+        correct: true
+        why: "People describe books in endless ways, so there's no exact rule for this. You can also see quickly if the guess is wrong."
+      - text: "Checking if the library already has a copy"
+        why: "Once you know the title, it's in the catalog or it isn't. A program looks that up and gets it right every time."
+      - text: "Adding up what the books on the list will cost"
+        why: "There's one right total. A program gets it every time, and AI could slip on one without anybody noticing."
+      - text: "Noticing when a message isn't a suggestion, like \"your heating is broken\""
+        correct: true
+        why: "It takes reading to tell a complaint from a title. \"The Cold House\" could be either one."
+      - text: "Sorting the list by how many people asked for each book"
+        why: "Counting and sorting have an exact rule, so leave them to a program."
+    explain: "AI is for the two steps where somebody has to understand what a person meant. For the rest, you could write down an exact rule, so an ordinary program is right every time and costs nothing to run."
+
+  - id: u4.q.trail-reports
+    objective: u4.aistep
+    type: single
+    scenario: "You look after the trails in a park, and hikers send in reports. You want a tool where AI decides which reports are urgent. You and a ranger each mark the same twelve old reports. You agree on ten. The other two say that a bridge \"feels a bit bouncy\". You marked them as urgent, and the ranger didn't. Nothing has been built yet."
+    prompt: "What do you do next?"
+    options:
+      - text: "Count ten out of twelve as close enough, and have the tool built"
+        why: "The tool would still have to do something with a bouncy bridge, and neither of you would know what. You'd find out after a hiker did."
+      - text: "Tell the AI to use its best judgment when a report isn't clear"
+        why: "The reports are clear. What's missing is your decision, so the AI would make it for you, and not always the same way."
+      - text: "Ask the ranger why, and agree on a rule for reports about bridges"
+        correct: true
+        why: "The ranger may know that those bridges are built to move, or you may know about one that failed. Either way, you get a rule that covers the next bridge too."
+      - text: "Ask three more rangers to mark them, and go with what most of them say"
+        why: "You'd know which answer is more popular, and you still wouldn't know why. The next report about a bridge would start the same argument."
+    explain: "You both read the same words and wanted different things to happen. That's a decision for people to make, and it's much easier before the tool exists. Write it as a rule, such as \"Anything that moves under a hiker's feet is urgent\", so that it also covers reports you haven't seen."
+
+  - id: u4.q.recipe-step
+    objective: u4.aistep
+    type: single
+    scenario: "You write a cooking newsletter. You've built a tool that reads recipes from readers and uses AI to write the shopping list. You marked ten lists yourself, and the first version got six right. In the four misses, it wrote \"1 cup of stock\" without saying which kind, and each time the reader had only written \"stock\". Your readers all know that you mean vegetable stock, because the newsletter is vegetarian."
+    prompt: "What do you change?"
+    options:
+      - text: "Move to a stronger model, because this one isn't reading closely enough"
+        why: "It read the recipe correctly. The word \"vegetable\" isn't in there, so a stronger model would have to guess too."
+      - text: "Tell it that the newsletter is vegetarian, and run it on new recipes too"
+        correct: true
+        why: "That's the fact it was missing. It also helps with \"sausages\" and \"gelatin\", and the new recipes show whether it really does."
+      - text: "Add the four correct shopping lists to its instructions as the right answers"
+        why: "Those four would come out right. The next recipe that says \"bouillon\" or \"sausages\" would go wrong in the same way."
+      - text: "Tell it to double-check every ingredient before it writes the list"
+        why: "It can check as often as it likes. Nothing in the recipe tells it which stock you mean."
+    explain: "Read each miss and ask if the AI needed to know something, or needed to be told what you want. Here it lacked one fact that everybody around you knows. Then test on recipes it hasn't seen, because you chose the change while you were looking at these ten."
