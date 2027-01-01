@@ -65,12 +65,59 @@ The AI behind all three can be the same, so moving to a terminal doesn't make it
 
 <PlacesToy />
 
-### Why we use an agent, and why in a terminal
+</Step>
 
-A chat is enough for a job like the one in U0.1. It's less help when a job has lots of files, when you want the AI to check its own work, or when you'll do the same thing again next week. That's why most of the labs use an agent. We start it in a terminal for a few practical reasons:
+<Step>
+
+## Why do people choose the terminal?
+
+If an app can do the same job, why do so many people who work with agents have a terminal open? Does it let them do more?
+
+For most jobs, it doesn't. The agent reads the same files, runs the same commands and does the same work in both. There are a few things that only the terminal can do, though, and a few that are nicer in an app. This is how Claude Code compared in January 2027:
+
+| What you want | Terminal | Desktop app |
+|---|---|---|
+| Work on the files in a folder, and use the tools you've connected | Yes | Yes |
+| Do a job at a set time, like every morning | Yes | Yes |
+| Let another program start the agent and use its answer | Yes | No |
+| Stop a run when it has spent a set amount | Yes, when it runs by itself | No |
+| See a page or a document next to the conversation | No, you open it yourself | Yes |
+| Keep several jobs going | A window for each one | All in one window |
+
+**The third row is the biggest difference.** You start a terminal agent with a typed command, and a program can use that same command. Say customers write to you through a form. Each time a message arrives, a small program could start the agent, have it choose a topic for the message, and put the topic in a spreadsheet. Nobody has to be there. Teams do the same to have an agent read every code change before a person does. The app [waits for you to type](https://code.claude.com/docs/en/desktop#coming-from-the-cli), so it can't be one step in something bigger.
+
+The other reasons are smaller:
+
+- **Engineers are often there already.** They use a terminal to run and test their software, so the agent is right beside that work.
+- **Some new features come only to the terminal.** One is [a team of agents](https://code.claude.com/docs/en/agent-teams) that share a to-do list. It's still an experiment, and you don't need it for this course.
+- **Some people just like it.** They'd sooner type than click. That's a good reason for them, but it doesn't have to be yours.
+
+So if you work with an agent yourself, one job at a time, the app is a fine choice and you aren't missing much. Try the terminal when you want something other than you to start the agent. You can also use both, because they [share the same settings and notes](https://code.claude.com/docs/en/platforms).
+
+<Check
+  id="u1-1.check-why-terminal"
+  question="A colleague does all their work with an agent in a desktop app, and asks you if they should switch to the terminal. Which of these would be a good reason to?"
+  options={[
+    "They want the agent to read 200 survey answers that are saved in a folder.",
+    "They want better answers, because the AI in a terminal is a more powerful one.",
+    "They want each new bug report sorted when it comes in, with nobody at the computer.",
+    "They want to look at their slides beside the conversation while the agent edits them.",
+  ]}
+  answer={2}
+  why={{
+    0: "The app's agent can do that too. They choose the folder, and it opens the files itself.",
+    1: "It can be the same AI in both, so the answers don't get better because of the window they're in.",
+    3: "That's a reason to stay. An app can show the slides next to the conversation, and a terminal mostly shows text.",
+  }}
+  explain="The program that collects the reports has to start the agent, and for that it needs a command. For the other work, they can keep using the app."
+/>
+
+### Why the labs use an agent, and why in a terminal
+
+A chat is enough for a job like the one in U0.1. It's less help when a job has lots of files, when you want the AI to check its own work, or when you'll do the same thing again next week. That's why most of the labs use an agent. We start it in a terminal for three reasons:
 
 - **You paste one command and you're ready.** It copies the lab's folder and starts the agent there, with the right setting for how often it asks you first. Everybody begins from the same place.
-- **Some later labs need it.** In those, a small program starts the agent with nobody watching, or sets a limit on what it can spend. [Claude's desktop app can't be started that way](https://code.claude.com/docs/en/desktop#coming-from-the-cli).
+- **Some later labs need it.** In those, a small program starts the agent, or there's a limit on what it can spend.
 - **Written instructions last longer.** A command you can copy stays the same when an app moves or renames its buttons.
 
 You can still choose an app. Most labs also work in Claude's desktop app or in another agent, and the card at the top of each lab says which. You'd paste a command or two to copy the lab's folder, and do the rest in the app.

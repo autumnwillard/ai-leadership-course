@@ -27,7 +27,7 @@ lessons:
   - slug: 00-what-ai-is
     title: "What AI is, and what this course is for"
     summary: "The big picture in ten minutes: how today's AI works, what makes something an agent, and what you'll be able to do by the end."
-    minutes: 10
+    minutes: 11
     goals:
       - text: "Tell which of an AI's answers are probably guesses, by asking whether it had what it needed."
         practice: "When to double-check it"
@@ -38,6 +38,10 @@ lessons:
         for: "Language models learn to predict the next word"
       - fact: llm-output-varies
         for: "The same question can get different answers"
+      - fact: claude-code-needs-paid-account
+        for: "What you need to use Claude Code"
+      - fact: model-apis-resend-conversation
+        for: "An agent sending the work so far with every step"
       - fact: hallucination-guessing
         for: "Why AI guesses when it doesn't know"
       - fact: hallucination-despite-source
