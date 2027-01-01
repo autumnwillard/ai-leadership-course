@@ -6,7 +6,7 @@
 
 An interactive, local-first course on AI for product managers and engineering managers.
 
-**Core principle: this course is about *using* AI, not *building* AI.** Concepts are taught only as deeply as needed to make decisions and talk credibly. Most of the time goes to application: hands-on agent use first, then judgment, then leadership. We avoid the over-detailed, low-application style common in developer-focused AI material.
+**Core principle: this course is about *using* AI, including to build things with it, not about *building* AI models.** Concepts are taught only as deeply as needed to make decisions and talk credibly. Most of the time goes to application: hands-on agent use first, then judgment, then leadership. We avoid the over-detailed, low-application style common in developer-focused AI material.
 
 ### Outcomes (by the end, the learner can…)
 1. Use AI agents well in their own work: briefing, context, planning, verification, recovery, and scaling to parallel and unattended runs.
@@ -35,7 +35,7 @@ An interactive, local-first course on AI for product managers and engineering ma
 ### 3.1 Structure
 | Block | Modules | Hours | Focus |
 |---|---|---|---|
-| **Use** | U0 Start here · U1 Agent craft · U2 Your work with agents · U3 Scaling yourself | 11.5 | Nearly all agent labs. Briefing, context, planning, recovery, review, MCP, skills, parallel and unattended runs, debugging sessions. |
+| **Use** | U0 Start here · U1 Agent craft · U2 Your work with agents · U3 Scaling yourself · U4 Build with AI | 14.1 | Nearly all agent labs. Briefing, context, planning, recovery, review, MCP, skills, parallel and unattended runs, debugging sessions. |
 | **Judge** | J1 Concepts · J2 Tools, vendors and hype · J3 Should this be AI? · J4 Cost and impact · J5 What can go wrong with agents | 4.65 | Decisions, with one real lab per module (personal eval set, dashboard analysis, prompt-injection sandbox). |
 | **Lead** | L1 Put AI to work at a larger scale | 2.1 | Where AI should change the work, bottlenecks, shared setups, agents that run agents, AI factories, stages, and what the team looks like. |
 | **Engineering** | E1 Piloting coding agents · E2 Team workflows · E3 Review, quality and security | 3.9 | Pilots, repo-as-interface, compiling review comments into rules, review lanes. |
@@ -43,7 +43,7 @@ An interactive, local-first course on AI for product managers and engineering ma
 | **Capstones** | Pick 2 of 4 | 2.5 | Any two complete the course. Includes an agent-run workflow capstone, graded on the audit and setup files rather than the code. |
 
 ### 3.2 Course order
-U0 → U1 → U2 → U3 → J1–J5 → L1 → E1–E3 and P1–P5 (any order) → capstones. Nothing is locked: a guided path is recommended, and the diagnostic can mark modules as "likely known."
+U0 → U1 → U2 → U3 → U4 → J1–J5 → L1 → E1–E3 and P1–P5 (any order) → capstones. Nothing is locked: a guided path is recommended, and the diagnostic can mark modules as "likely known."
 
 ### 3.3 Capstones
 Capstones are judgment scenarios with documents, data and stakeholder messages. One capstone is an agent-run workflow, graded on the learner's brief, verification and audit rather than on the code. "Then vs. now" re-runs the U0 diagnostic and the J2 eval set.

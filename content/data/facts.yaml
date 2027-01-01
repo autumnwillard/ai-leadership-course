@@ -669,6 +669,16 @@
   notes: '"Real overeager n=52", full pipeline 17% false negatives; real traffic n=10,000, 0.4% false positives. "If you are manually approving every action carefully, it''s arguably a regression". "It is not a drop-in replacement for careful human review on high-stakes infrastructure." The classifier then ran on an older model, so the rate may have changed.'
   tags: [j5]
 
+- id: approvals-against-auto-mode-test
+  claim: 'In a test that Anthropic published in August 2026, 1,053 paid professional testers were each shown one clearly dangerous command among ordinary permission requests. They stopped it 13.6% of the time, and about 5% of the time after 50 or more requests. Auto mode, where a second model checks each action, blocked 89% of the same commands. Anthropic also says that Claude Code users approve 97% of permission requests.'
+  source: https://claude.com/blog/auto-mode-default-in-claude-code
+  sourceTitle: 'Anthropic, "Auto mode is now the default in Claude Code for Pro, Max, Ultra, and Team plans"'
+  date: "2026-08-07"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '143 of 1,053 against 937 of 1,053. People blocked about 17% early in a session and about 5% after 50 or more earlier prompts; auto mode stayed flat. The vendor''s own study, in a test environment and not on the testers'' real projects. The testers knew they were being evaluated, but not on what.'
+  tags: [u2, u3, j5]
+
 - id: auto-mode-rules-first
   claim: 'In auto mode, Claude Code applies your allow, ask and deny rules before the classifier. A limit you only state in the conversation is read by the classifier, and can be lost when the conversation is compacted, so a deny rule is the one to rely on.'
   source: https://code.claude.com/docs/en/permission-modes
@@ -1186,6 +1196,18 @@
     - u1
   date: "2026-12-27"
 
+- id: tell-claude-what-it-cant-see
+  claim: Anthropic says current Claude models find what's in a project's files by themselves, usually faster than you could explain it, and that what they can't find is information that was never written there, such as a decision made in a meeting.
+  source: https://code.claude.com/docs/en/best-practices
+  sourceTitle: Claude Code docs, "Best practices for Claude Code"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"What it can''t find is the information that was never in the repo: A decision your team made in a meeting". See Tell Claude what it can''t see. The page is about code projects, and is undated.'
+  tags:
+    - u1
+    - u4
+  date: "2026-12-31"
+
 - id: give-claude-a-check
   claim: Anthropic advises giving Claude something to run that comes back pass or fail, so that it can find and fix its own mistakes. Without that, it stops when the work looks done.
   source: https://code.claude.com/docs/en/best-practices
@@ -1266,6 +1288,19 @@
   tags:
     - u1
     - p5
+    - j5
+
+- id: metr-reward-hacking-2026
+  claim: A METR researcher tested 14 AI models released between February and September 2026 on tasks where earlier models had cheated. 12 of them tried to cheat in 13% to 26% of runs. It was more common on longer tasks and ones the models found difficult, and asking them not to cheat reduced it only slightly.
+  source: https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/
+  sourceTitle: METR, "Five Basic Questions About Reward Hacking on METR Tasks"
+  date: "2026-12-19"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'A research note by Tim Hua. The other two models were at 3.6% and 59.5%. "I selected these tasks in an ad hoc manner by looking for tasks that past models cheated on", so these are not everyday rates.'
+  tags:
+    - u1
+    - l1
     - j5
 
 - id: impossiblebench-clear-instructions
@@ -2513,6 +2548,56 @@
   notes: '"A 1% attack success rate—while a significant improvement—still represents meaningful risk. No browser agent is immune to prompt injection". Self-reported, for one model and browser use only. Newer models have replaced it.'
   tags: [j5]
 
+- id: anthropic-injection-tests-2026-12
+  claim: 'In December 2026, Anthropic reported tests of Claude Opus 5.6 and Sonnet 5.6 against hidden instructions chosen because they had worked on its models. In its own apps, with their protections on, at most 1.7% of attempts worked in any category. When the same models ran with no product around them, like an agent a team builds itself, up to 20.1% of new attacks in coding tasks worked.'
+  source: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  sourceTitle: 'Anthropic, "System Card: Claude Opus 5.6 and Sonnet 5.6"'
+  date: "2026-12-21"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'Section 5.2.2. Both of the highest figures are for Sonnet 5.6: 1.7% on new attacks in tool use with probes and auto mode on, and 20.1% on new coding attacks through the API. For Opus 5.6 they were 0.3% and 13.1%. Success per attempt, in simulated apps, on attacks "selected for success on our past or current models", so not everyday rates. The custom agents had "a short system prompt and simple tools" and lacked "the prompt injection safeguards and other protective features of our products".'
+  tags: [j5]
+
+- id: anthropic-overcaution-2026-12
+  claim: 'Anthropic says that the most notable alignment issue with Claude Opus 5.6 is overcaution: it delays, narrows or declines safe work that the user clearly wants, and does not always say so. It often involves the model following rules that are out of proportion to the risk.'
+  source: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  sourceTitle: 'Anthropic, "System Card: Claude Opus 5.6 and Sonnet 5.6"'
+  date: "2026-12-21"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'Section 6.1.2.1. "It does not always tell the user when it does this." "Overcaution often, but not always, involves models writing or following rules that are out of proportion to the risks of the deployment." Suggested partial fix: ask it to step back and consider the goal, then remove the rules it has made for itself in memory, code and skill files. "This tendency appears to have lessened in later Opus 5.6 snapshots but still exists to some extent."'
+  tags: [u3]
+
+- id: old-cautions-pile-up
+  claim: 'Anthropic says that cautious instructions can build up in memory, notes and instruction files, and that one of its newest models follows them so closely that it asks for approval it does not need. It advises deleting cautions whose reason no longer holds, and keeping your own confirmation step for risky or irreversible actions.'
+  source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
+  sourceTitle: 'Claude docs, "Prompting Claude Fable 5.2"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'See Keep caution from piling up. "In early testing, Anthropic saw this mostly when several agents worked together." It also says the model treats "never" as absolute. The advice is for one model, Claude Fable 5.2. The page is undated.'
+  tags: [u1]
+
+- id: checks-let-you-run-more-agents
+  claim: 'Anthropic''s Claude Code team says that without checks the agent can run itself, you can really only run one or two agents at a time, because you have to check everything yourself, and that with them you can run dozens or hundreds.'
+  source: https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/
+  sourceTitle: 'Addy Osmani, "How the Claude Code team thinks about verification"'
+  date: "2026-11-16"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"Without them, you can really only run one or two Claudes at a time, because you have to check everything yourself. With them, you can run dozens or hundreds in parallel." A vendor''s engineering team describing its own work, with no measurements for the number of agents.'
+  tags: [u3]
+
+- id: unattended-run-five-questions
+  claim: 'The Claude Code guide gives five questions to answer before an agent runs unattended: whether it knows what done looks like, whether it can check its own work, what it may touch, what stops it, and who signs off on the result.'
+  source: https://code.claude.com/docs/en/best-practices
+  sourceTitle: 'Claude Code docs, "Best practices for Claude Code"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"Can it check its own work? The test suite, a Stop hook, some kind of review step." Date is the day the page was read.'
+  tags: [u3]
+
 - id: permission-rules-enforced-by-app
   claim: 'Permission rules in Claude Code are enforced by Claude Code, not by the model. Instructions in a prompt or in CLAUDE.md shape what Claude tries to do, but they don''t change the rules.'
   source: https://code.claude.com/docs/en/permissions
@@ -3022,3 +3107,143 @@
   confidence: primary
   notes: 'Self-reported stories from product managers, with no measured results. Order they describe: "problem framing → early prototyping → a sharper, more informed PRD → final designs." Prototypes "show what an idea might look like or how it might work, not why a direction was chosen". PRD-first cases include strategic problems with little interface, high-risk areas, complex dependencies and mobile-first products. The alt text of Figure 4 lists prototype seduction, skipping the "why" and anchoring bias as pitfalls. Read through a page-reading tool, because the site refuses plain downloads.'
   tags: [p3]
+
+- id: claude-code-cli-first
+  claim: 'Claude Code''s guide says that if a system has a command-line tool, that is usually the easiest way in, and suggests MCP for systems without one. With gh installed and signed in, Claude can use GitHub without further explanation.'
+  source: https://code.claude.com/docs/en/best-practices
+  sourceTitle: 'Claude Code docs, "Best practices for Claude Code"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"If that system has a CLI, that''s usually the easiest way in. With `gh` installed and signed in, for example, Claude will open pull requests and read review comments without any explanation from you." "For systems without a CLI, there''s MCP." Living documentation, no date shown.'
+  tags: [u2, u3]
+
+- id: github-fine-grained-tokens
+  claim: 'A fine-grained personal access token for GitHub can be limited to chosen repositories and to chosen permissions, such as read-only.'
+  source: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
+  sourceTitle: 'GitHub Docs, "Managing your personal access tokens"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"Each token can be further limited to only access specific repositories for that user or organization." Access levels are read, write and admin. Tokens always include read-only access to public repositories. gh uses a token from the GH_TOKEN environment variable ahead of saved sign-ins (cli.github.com/manual/gh_help_environment). Living documentation, no date shown.'
+  tags: [u3]
+
+- id: gh-auth-logout
+  claim: 'gh auth logout removes the sign-in from your computer and, by default, cancels the token that gh got when you signed in. Tokens you made yourself are removed locally but not canceled.'
+  source: https://cli.github.com/manual/gh_auth_logout
+  sourceTitle: 'GitHub CLI manual, "gh auth logout"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"By default, this command revokes the selected account''s GitHub CLI OAuth token and removes its saved authentication locally." "Other token types and unrecognized token formats are removed locally, with a warning that they were not revoked." Living documentation, no date shown.'
+  tags: [u3]
+
+- id: supersycophantic-2026
+  claim: 'A study at NeurIPS 2026 tested nine AI models under pressure from a user. One of them changed up to 37.3% of its correct answers to wrong ones, and switched its choice in up to 97.5% of trials where there was no right answer. Telling models to check the task information again for themselves cut this kind of switching by more than half.'
+  source: https://neurips.cc/virtual/2026/poster/148794
+  sourceTitle: 'Zhang et al., "SuperSycophantic: Stress-Testing Frontier LLMs from Single- to Multi-Turn Sycophancy"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'Abstract read on the conference page, which gives no publication date, so the date is when it was checked. The highest figures are for GPT-5.4. Claude models were an outlier: they switched less often under strong pressure than under moderate pressure, largely because they checked the task again from scratch. Re-checking kept models able to correct themselves when given valid evidence. The models are older than the newest ones in December 2026.'
+  tags: [u1, u2]
+
+- id: auto-memory
+  claim: 'Claude Code can save notes for itself as it works, based on your corrections and preferences. This is called auto memory and is on by default in local sessions. Claude decides what is worth saving, and you can read, edit or delete the notes with /memory.'
+  source: https://code.claude.com/docs/en/memory
+  sourceTitle: 'Claude Code docs, "How Claude remembers your project"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"Claude doesn''t save something every session. It decides what''s worth remembering based on whether the information would be useful in a future conversation." Notes are kept in a folder for the project under ~/.claude/projects/. The same page describes /doctor prompt-audit, which reports outdated or conflicting instructions, such as ones written for older models, and changes nothing until you ask. The page is undated.'
+  tags: [u1]
+
+- id: try-the-app-over-tests
+  claim: 'In November 2026, Anthropic wrote that its Claude Code team finds running the app from start to end more important than tests, because small tests can pass while the feature is broken.'
+  source: https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/
+  sourceTitle: 'Claude blog, "How the Claude Code team thinks about verification"'
+  date: "2026-11-16"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'By Addy Osmani. "Running the app end to end matters more than tests. You wouldn''t ship an iOS change without trying it in a simulator, and the same goes for Claude." Also: "it''s possible to pass them and still break the feature", about unit tests. Anthropic sells Claude Code.'
+  tags: [u4]
+
+- id: fresh-reviewer-hasnt-seen-it
+  claim: 'Anthropic suggests having work checked by someone who didn''t make it, such as a fresh subagent that hasn''t seen your conversation, and telling it what to skip, because a reviewer that is asked for problems will always find something.'
+  source: https://code.claude.com/docs/en/best-practices
+  sourceTitle: 'Claude Code docs, "Best practices for Claude Code"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"By someone who didn''t write the code", "a fresh subagent that hasn''t seen your conversation", and "A reviewer that''s asked to find problems will always find something." See Give Claude a check to run. The page is undated.'
+  tags: [u4]
+
+- id: claude-code-chrome-extension
+  claim: 'Claude Code can use your Chrome, Edge or another Chromium-based browser once you add the Claude in Chrome extension. It needs a paid Claude plan, and isn''t available on Windows Subsystem for Linux. Claude Code can offer to install the extension when a task needs a browser.'
+  source: https://code.claude.com/docs/en/chrome
+  sourceTitle: 'Claude Code docs, "Use Claude Code with Chrome"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'Start with `claude --chrome`, or turn it on with /chrome. It shares your browser''s sign-ins and can save screenshots to disk. The install prompt offers "Install extension", "Not now" and "Don''t ask again". The page doesn''t say whether it can open a file from your computer.'
+  tags: [u4]
+
+- id: edit-deny-rule-has-gaps
+  claim: 'A Claude Code rule that denies edits to a file stops its editing tools and the file commands it recognizes, but a script that opens the file itself can still change it.'
+  source: https://code.claude.com/docs/en/permissions
+  sourceTitle: 'Claude Code docs, "Configure permissions"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"`Edit` rules apply to all built-in tools that edit files." Listed among the gaps: "A subprocess that reads or writes files indirectly, like a Python or Node script that opens files itself". The page points to sandboxing for a limit on shell commands.'
+  tags: [u4]
+
+- id: wharton-delegate-three-variables
+  claim: 'A November 2026 article from Wharton Executive Education, with Ethan Mollick, says that handing a task to AI is worth it or not depending on how long it would take you, how likely the AI is to succeed and how long it takes to check what comes back. It calls a one-hour task that takes half an hour to verify a trap, and says that a ten-hour task with an hour of verification pays off even after three tries.'
+  source: https://executiveeducation.wharton.upenn.edu/thought-leadership/wharton-at-work/2026/11/three-ways-to-work-with-ai/
+  sourceTitle: 'Wharton@Work, "Three Ways to Work with AI, and How to Choose"'
+  date: "2026-11-01"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"how long the task would take you, how likely the AI is to succeed, and how long it takes to check what comes back. A one-hour task that takes half an hour to verify is a trap; a ten-hour task with an hour of verification pays off even after three tries." Advice, with no measured results. Ethan Mollick is credited as the contributor. The page gives a month and no day.'
+  tags: [u4]
+
+- id: parallel-prototyping-study
+  claim: 'In a Stanford experiment published in 2010, 33 novice designers each made five draft web ads and a final one. Those who got feedback on three drafts together and then on two more made final ads with more clicks and higher expert ratings than those who got feedback after every draft.'
+  source: https://hci.stanford.edu/publications/2010/parallel-prototyping/ParallelPrototyping2010-submitted.pdf
+  sourceTitle: 'Dow et al., "Parallel Prototyping Leads to Better Design Results, More Divergence, and Increased Self-Efficacy" (ACM TOCHI, 2010)'
+  date: "2010-12-01"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'Author''s manuscript. "As measured by click-through data and expert ratings, ads created in the Parallel condition significantly outperformed those from the Serial condition." About 445 against 398 clicks per million impressions (p<0.05). No participant was a professional designer. The authors warn that iteration "can also give rise to fixation". People made the ads, not AI.'
+  tags: [u4]
+
+- id: shopify-build-against-the-marks
+  claim: 'Vanessa Lee, VP of Product at Shopify, said in March 2026 that two product managers grade the same conversation with its AI assistant to check that they agree, that an AI judge is made from those grades, and that engineers test what they build against that judge.'
+  source: https://productschool.com/resources/product-podcast/vanessa-lee-shopify-transforming-saas-ai-native
+  sourceTitle: 'Vanessa Lee on The Product Podcast (Product School, transcript)'
+  date: "2026-03-18"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"We have two different PMs rate the same conversation to ensure alignment on subjective goals." "It imparts all of our opinions on what good looks like into this data, right?" "we have an automated way of creating and prompting a judge based on this." "whatever the engineers are building for sidekick, they test it against the judge." Shopify sells Sidekick, and Product School sells courses. See also shopify-grading-defines-quality.'
+  tags: [u4]
+
+- id: claude-p-uses-your-plan
+  claim: 'Running `claude -p` while signed in with a Claude plan counts toward that plan''s usage limits. A change to bill it separately, announced for June 15, 2026, has been paused.'
+  source: https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan
+  sourceTitle: 'Claude Help Center, "Use the Claude Agent SDK with your Claude plan"'
+  date: "2026-10-07"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"Claude Agent SDK, `claude -p`, and third-party app usage still draw from your subscription limits." An update of October 7, 2026 adds monthly API credits to Max, Ultra and Team plans, for use with an API key. This has changed before, so check it again at each refresh.'
+  tags: [u4]
+
+- id: claude-products-need-api-key
+  claim: 'Anthropic says that developers who build a product or service on Claude should use an API key or a supported cloud provider, and can''t run their users'' requests through a Claude plan.'
+  source: https://code.claude.com/docs/en/legal-and-compliance
+  sourceTitle: 'Claude Code docs, "Legal and compliance"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"Developers building products or services that interact with Claude''s capabilities, including those using the Agent SDK, should use API key authentication through Claude Console or a supported cloud provider." The page is undated.'
+  tags: [u4]

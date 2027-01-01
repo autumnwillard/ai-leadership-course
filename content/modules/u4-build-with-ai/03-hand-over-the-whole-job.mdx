@@ -1,0 +1,260 @@
+import { WholeJobToy } from "@/components/toys/wholejob-toy";
+import { CheckingPays } from "@/components/visuals/wholejob";
+
+<Step>
+
+## How much should you hand over at once?
+
+Many people give an <Term id="agent">agent</Term> one small step at a time. They ask for an outline, read it, ask for the first section, read that, and so on. It feels careful. But the agent finishes each step in a few minutes and then waits for you, so you can't get on with anything else, and a job that should have been off your desk takes up your whole day.
+
+The opposite can go wrong too. If you hand over a big job with a question in it that only you can answer, the agent has to pick an answer, and then it builds everything else on top of that.
+
+In this lesson you'll learn to decide how much to hand over in one go, and what to settle first. Then you'll hand over a whole job in the lab, leave it, and come back to finished work.
+
+Start with four jobs to practice on. The first plan for each one has the agent come back to you after every part. Try it that way once, see what it costs you, and then change the plan.
+
+<WholeJobToy />
+
+</Step>
+
+<Step>
+
+## Do the sum before you hand it over
+
+The four jobs needed four different plans. The how-to pages could go as one piece. The booking page could too, once you'd answered one question. The emails had to stop before they went out. And the letter wasn't worth handing over at all.
+
+You can usually work this out before you start. An article from Wharton, a US business school, written with the professor Ethan Mollick, suggests comparing [three things](https://executiveeducation.wharton.upenn.edu/thought-leadership/wharton-at-work/2026/11/three-ways-to-work-with-ai/):
+
+- **How long the job would take you.** The how-to pages were four hours of copying. The letter was 20 minutes.
+- **How likely the agent is to get it right.** That depends a lot on whether it has what it needs. It had all 40 how-to notes, but it had never heard your phone call with Ana.
+- **How long it takes you to check the result.** You could check the pages with a few searches. To check the letter you had to read every word and remember what you'd promised.
+
+The article gives two examples. A one-hour job that takes half an hour to check is a trap. A ten-hour job that takes an hour to check is worth it, even if the agent needs three tries.
+
+<CheckingPays />
+
+So bigger jobs are often better ones to hand over, as long as they're quick to check. You can also make the checking shorter, by giving the agent a way to check its own work. If it can open the page, make a booking and see what happens, it will find many of its own mistakes before you come back.
+
+</Step>
+
+<Step>
+
+## Settle what only you can decide
+
+On the studio booking page, one thing was missing: who gets the studio when two teachers want the same hour. If the agent reached the booking form without an answer, it had to pick one. That wasn't careless. Nobody had ever written the rule down, so there was nothing for it to find.
+
+You may not notice a gap like that yourself, because you've always settled it in person. So ask the agent to look for it. Before it starts, have it read everything and interview you. Claude Code's guide [suggests the same](https://code.claude.com/docs/en/best-practices) for when you don't yet know exactly what you want. This works for most jobs:
+
+<Prompt
+  label="Have it interview you"
+  text={`Read everything in this folder first, and don't start the work yet. Then interview me. Ask about the decisions that the files leave open and that would change what you make. Put all your questions in one message, the most important first, and tell me what you'd do for each one if I have no preference. Don't ask me anything you can find in the files or sensibly decide yourself.`}
+/>
+
+The last two sentences save you time. You can answer "go with yours" to most of it, and spend your thinking on the one or two questions where your answer is different.
+
+After one round of questions like this, you can carry on in the same session. If it took a long conversation, have the agent write a brief and start a new session with it, as in [U1.2](/m/u1-agent-craft/02-goal-a-way-to-check-it).
+
+You can also ask for a plan, which U1.6 covers. Either one helps when something is undecided, as long as the plan lists the agent's questions. An interview is quicker to answer. A plan also shows you each step before it happens, which is worth reading when a mistake would be hard to undo. If the job is easy to undo and your decisions are settled, you can skip the plan.
+
+</Step>
+
+<Step>
+
+## Choose where it has to stop
+
+Once the questions are settled, each extra stop has to be worth the interruption. There are three places where one usually is:
+
+- **Before something goes out.** That includes sending, publishing, paying, and deleting something you can't get back. Ask for it to be finished and ready, and do the last step yourself.
+- **Where you can't decide until you've seen something.** You may not know which of two layouts you want until they're both on the screen. Have the agent stop there and show you.
+- **After the first few, when it's doing the same thing many times.** If it's rewriting 200 product descriptions, look at three. If those are right, it can do the rest.
+
+Everywhere else, let it carry on. A mistake in the middle of the how-to pages would have been just as easy to fix at the end.
+
+This works when you can undo the result, and when you'll be back to look at it. If the agent will be changing your real files, work on a copy. If it will run all night, or you want to be certain it can't touch something, you also need limits that it can't get past. U3.2 shows you how to set those, and U3.1 helps you decide how closely to check.
+
+</Step>
+
+<Step>
+
+## Hand over a whole build
+
+<AgentLab
+  id="u4-3"
+  goal="Have an agent interview you, hand over a tool with four pages in one go, leave it running, and then check the parts that matter."
+  permissions="accept edits to start. Before you leave it alone, switch to auto mode, as explained below"
+  questions={[
+    "Which of its questions could only you have answered?",
+    "Which of the choices at the top of its report would you have made differently?",
+    "How long did the whole job take you, not counting the time you were away?",
+  ]}
+>
+
+Larkspur is a made-up company that sells a scheduling app. Its team shares a shelf of ten phones, tablets and laptops for testing the app, and Dana, the designer, spends about two hours a week working out who has what. Dana has asked you for a small tool where people can book a device and see what's late.
+
+The setup command opens Claude Code in a folder with the notes. Skim two of the files before you start, in any editor:
+
+- `notes/what-we-need.md` has Dana's description of the four pages.
+- `done-when.md` has eight things to try in the finished tool. The agent will use them to check its own work.
+
+**1. Let it interview you.** Don't read the rest of the notes. See whether the agent can find what's missing.
+
+<Prompt
+  label="Prompt 1: the interview"
+  text={`I want to hand you this whole job and leave you to it. Read everything in this folder first, and don't build anything yet.
+
+Then interview me. Ask about the decisions that the notes leave open and that would change what you build. Put all your questions in one message, the most important first, and tell me what you'd do for each one if I have no preference. Don't ask me anything you can find in the files or sensibly decide yourself.`}
+/>
+
+Answer in your own words. There's no right answer, because these are decisions about how the team should work. For at least one question, choose something different from what the agent suggests. That way you can see whether your answer makes it into the tool.
+
+**2. Hand it over.** Put your answers at the top of this message:
+
+<Prompt
+  label="Prompt 2: the whole job"
+  text={`Here are my answers:
+
+[your answers, and "everything else: as you suggested"]
+
+That's all you need from me. Write these in decisions.md, then build the whole tool and work through to the end without checking in with me. I won't be here to answer.
+
+- Try every case in done-when.md, and one case for each of my answers, in a browser, the way a person would. Fix what fails and try it again. If you can't open a browser here, say so, and tell me what you checked instead.
+- Write the message that tells everybody about the tool in announcement.md. Don't send anything.
+
+When you've finished, start your report with the choices you made that the notes didn't settle, the most important first. Then tell me what you tried and what happened, and anything that still doesn't work.`}
+/>
+
+**3. Leave it alone.** First press `Shift+Tab` until the status bar at the bottom says auto mode. In auto mode, a second AI model [checks each action](https://code.claude.com/docs/en/permission-modes) and you aren't asked about ordinary ones. In any other mode, the agent may stop to ask permission, and then it waits until you answer. If you don't have auto mode, stay close enough to say yes.
+
+Then go and do something else for ten minutes. Try not to watch it.
+
+**4. Come back and check.** Read the choices at the top of its report first. Then open `index.html` by double-clicking it, and try these:
+
+- the decision where you chose something different from the agent
+- cases 4 and 5 in `done-when.md`, which are the two bookings on either side of the five-day limit
+- `announcement.md`, which twelve colleagues would act on
+
+If you want something changed, say what you did, what happened and what should happen.
+
+**If you'd rather use chat:** run the setup command, exit Claude Code, and attach the files from `~/starboard-labs/u4-3-test-shelf` to a chat. Use the same two prompts, and ask for "one interactive HTML artifact" where it mentions a browser.
+
+<LookFor>
+- **Two questions about the decisions in `notes/messages.md`.** Jordan wants customer demos to be able to take a booked device, and Raj needs a booking to hold. Sam would stop people borrowing while they're late, and Marcus wouldn't. Nobody settled either one, so the agent should ask you both.
+- **Your answer in the finished tool.** Try it as a colleague would. If you said that a late person can't borrow, try to book something as Raj, who has had SH-07 since December 4.
+- **Choices that your answers opened up.** If you said that demos can take a device, what happens when somebody already has it on their desk?
+- **The date.** The folder says that today is December 14, 2026, so the tool may be fixed to that day. The agent should tell you, because it would have to change before anyone used it.
+- **A test that wasn't a test.** "I opened the page and booked SH-09" is one. "The code handles this" isn't.
+- **Saying yes to everything.** If you accept all its suggestions without reading them, you've left the decisions to the agent after all.
+</LookFor>
+
+</AgentLab>
+
+</Step>
+
+<Step>
+
+## Come back to finished work
+
+We ran this lab in December 2026 with an everyday (workhorse) model. That's a small number of runs, with one company's agent, so treat it as a few examples.
+
+- **The interview found both open decisions, in all four runs.** They were the questions we'd left for it. In the first two runs it also found a mistake of ours. Our notes said that 25 people would use the page on their own laptops, and that bookings would be saved in each person's browser. The agent pointed out that nobody would see anyone else's bookings. We changed the notes.
+- **We handed over the build twice after an interview, and three times without one.** Each run took between 4 and 10 minutes and didn't come back with questions. All five said that they had opened the page in a browser and passed the eight cases. We tried the two date cases in all five ourselves, and they were right.
+- **Without the interview, it decided for us.** All three times, the first booking won and nothing happened to people who were late. It listed both choices near the top of its report. So we could have found them, but only after everything had been built that way.
+
+Those lists of choices were the most useful part of the report. In one run, we'd said that a customer demo could take a booked device. The agent put this first:
+
+> A demo can take a device somebody already has with them. Your answer didn't exclude it, so the same notice applies. This is what upset Raj in October, so check that you meant it.
+
+We hadn't thought of that. It's a good example of why you read the choices before you try the tool. New ones come up while the agent works, and some of them are yours to make.
+
+So when you come back, go in this order. Read the choices, and change any you'd have made differently. Try what you decided, and the cases where a mistake would matter most. Then read anything that other people will act on, such as the message to your colleagues. You don't need to read the code, or test everything the agent has already tested.
+
+</Step>
+
+<Step>
+
+## Write the handover for a job of your own
+
+<WriteThenCompare
+  id="u4-3.write-handover"
+  prompt="Here's a job to hand over. Your team has 120 photos from a year of events, in one folder with names like IMG_4471. You want them sorted into a folder for each event, with names people can search for, and a page where anyone can look through them. Some of the photos show customers. Write the message you'd send the agent."
+  rows={8}
+  checklist={[
+    "Says what the finished result is, so the agent can do the whole job.",
+    "Has it ask about the open decisions first, or settles them (for example, which photos of customers can be shown).",
+    "Gives it a way to check its own work, such as counting the photos at the end.",
+    "Protects what can't be undone: it works on copies, and doesn't share the page.",
+    "Asks for the choices it made at the top of the report.",
+  ]}
+>
+
+Here's one that would work:
+
+> Sort the 120 photos in `events/` into one folder for each event, give each photo a name that says what's in it, and make one page where people can look through them. Work on a copy, and leave the originals as they are.
+>
+> Before you start, look through the photos and ask me about anything you can't settle, all in one message. I already know I want to decide which photos of customers we can show.
+>
+> After that, work to the end without me. Check that all 120 photos are in a folder, that none is in there twice, and that every picture on the page opens. Don't publish the page or share it with anyone.
+>
+> Start your report with the choices you made, then list any photos you weren't sure about.
+
+There are only two times you have to be there. You answer its questions at the beginning, and you look at the page before anyone else sees it.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+<Check
+  id="u4-3.check-size"
+  objective="u4.handover"
+  question="You want to move 90 recipes from old documents onto your café's website. Each one has to be in the same format, and the site lets you keep pages hidden until you're ready. An agent can read the documents and compare each page with the original. How do you hand this over?"
+  options={[
+    "One recipe at a time, and read each one before you ask for the next",
+    "All of it at once, and have the pages go live as soon as each one is finished",
+    "Have it do three, look at those, then let it do the rest as hidden pages",
+    "Ask for a detailed plan, and approve each of the 90 pages as it goes",
+  ]}
+  answer={2}
+  why={{
+    0: "The agent would be waiting for you 89 times, and the recipes are all the same kind of work.",
+    1: "Customers could be cooking from a wrong page before you've looked at any of them.",
+    3: "You'd still be approving 90 pages. A plan helps when something is undecided, and this format is already settled.",
+  }}
+  explain="It's the same change many times, so a mistake in the format would be repeated 90 times. Three pages will show you that. After that, the agent can check its own work, and nothing is public until you say so."
+/>
+
+<Check
+  id="u4-3.check-open"
+  objective="u4.handover"
+  question="An agent is going to build a page where your team asks for days off. You know that two people in the same role sometimes ask for the same week, and your team has never agreed what to do then. You have an afternoon of meetings ahead. What do you do before you leave?"
+  options={[
+    "Tell it to use its best judgment, and read its list of choices when you get back",
+    "Have it build the page in small steps, and answer its questions between meetings",
+    "Leave this one until tomorrow, when you can watch it work",
+    "Decide what happens when two people want the same week, tell it, and then let it run",
+  ]}
+  answer={3}
+  why={{
+    0: "You'd find out what it chose, but only after it had built the page around that.",
+    1: "It would spend most of the afternoon waiting for you, and you'd spend your meetings looking at your laptop.",
+    2: "There's only one thing it needs from you, and you can settle that in a few minutes.",
+  }}
+  explain="Everything else can be checked and changed when you come back. This one question changes how the page works, and no file has the answer. If you can't decide alone, ask your team now and have the agent build the parts that don't depend on it."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- Compare **how long the job would take you**, **how likely the agent is to get it right** and **how long it takes to check**.
+- If you can undo it and the agent can check it, **hand over the whole job**.
+- Have it **interview you first**, so that the decisions only you can make are settled before it starts.
+- Make it stop **before anything goes out**, and **where you have to see something** to decide.
+- When you come back, read **the choices it made** first, then try the parts that matter.
+</Callout>
+
+**Try it this week:** pick a job you've been feeding to an agent in small steps. Have it interview you, give it the rest in one message, and go and do something else.
+
+</Step>

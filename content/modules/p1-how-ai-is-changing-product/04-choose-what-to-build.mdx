@@ -1,11 +1,11 @@
-import { BetsToy } from "@/components/toys/bets-toy";
+import { BetsToy, NextBetsToy } from "@/components/toys/bets-toy";
 import { DemoAndRest } from "@/components/visuals/demo";
 
 <Step>
 
 ## Plan three months of work
 
-In this lesson you'll decide what a team should build when it can't build everything, and then see how your choices turn out.
+In this lesson you'll decide what a team should build when it can't build everything, and see how your choices turn out. Then you'll plan again three months later, when you know more.
 
 You're a product manager at Larkspur, a made-up company that sells a scheduling app to clinics, salons and other businesses that take appointments. It's the middle of December, and Marcus, the engineering manager, needs to know what the engineers should work on from January to March.
 
@@ -27,47 +27,109 @@ Jordan's demo works, so it can feel as if the assistant is nearly finished. Here
 
 <DemoAndRest />
 
-The agent made the first day faster, and it helps with the coding in the other thirty. But somebody still has to decide what the assistant should do, check that it does it, and help customers when it doesn't. After that, somebody has to look after it for as long as customers use it.
+The agent made the first day faster, and it helps with the coding in the other thirty. But somebody still has to decide what the assistant should do, check that it does it, and look after it for as long as customers use it.
 
-So "we can build it quickly" tells you what the first day costs. To find out what the whole thing costs, **ask what won't get done if you say yes**. Six weeks on the assistant is six weeks that don't go to the page six customers asked for. When somebody brings you an idea, put the two next to each other and ask which one they'd choose.
-
-Some teams give each idea points for its value and its effort, and build whatever scores highest. That can help you compare notes, but somebody made up those points, so the score can't make the decision for you. Loredana Crisan is the chief design officer at Figma, which sells design software. Asked how they decide which feedback to act on, [they said](https://www.itsnicethat.com/features/in-house-figma-loredana-crisan-creative-industry-080726): "Prioritisation is always an art that we pretend is a science."
+To find out what the whole thing costs, **ask what won't get done if you say yes**. Six weeks on the assistant is six weeks that don't go to the page for moving appointments. When somebody brings you an idea, put the two next to each other and ask which one they'd choose.
 
 </Step>
 
 <Step>
 
-## Write down what would change your mind
+## Tell Jordan no
 
-In the exercise, a one-week trial showed that a smaller page for moving appointments was enough. That trial was worth a week because its result could change what you did next. The trial of the new setup told you much less, because you'd already seen the setup lose your answers.
+In all three good quarters, you turned down Jordan's assistant. Jordan has shown the demo to people and is proud of it, so you need to tell them yourself, soon and clearly. If you only say "not right now", Jordan will ask again every month, and may tell the customer that it's coming.
 
-So before you start a trial, or a big piece of work, write down three things:
+A good no is short. It gives the decision first, then the real reason, and then what would change your answer. Make that last part something Jordan could really go and find out.
 
-1. **What you believe.** "If we let clients move their own appointments, a lot of them will."
-2. **What result would change your mind.** "If clients make fewer than 20 of the next 80 moves themselves, we won't build it."
-3. **When you'll look.** "On January 29, after two weeks with two customers."
+<WriteThenCompare
+  id="p1-4.write-no"
+  prompt="Write to Jordan. Say that you won't build the AI assistant this quarter, why, and what would change your mind. Keep it to six sentences or so."
+  checklist={[
+    "Says no in the first or second sentence, without “maybe” or “not yet”.",
+    "Gives the real reason, including what the team is doing with the time.",
+    "Says something true and kind about the idea or the demo.",
+    "Names something Jordan could bring you that would change your answer.",
+  ]}
+>
 
-Write the number down before you see any results. Once people have spent weeks on something, almost any result can look promising. If you agreed on 20 beforehand and you got 9, it's much harder to talk yourself into carrying on.
+"Hi Jordan, I've decided that we won't build the assistant this quarter. The demo is really good, and it shows how easy moving an appointment could be. But it would take six of our twelve weeks, and we haven't seen a customer use it for real work. Five have asked for a simple page where their clients can move an appointment, and it would probably help a sixth, so we're building that.
 
-You won't always have enough customers for a number like that to prove anything. It still helps, because everyone knows what you were hoping to see.
+I'd look at it again if a few customers tried it for a month and kept using it. We don't need the AI for that, because somebody here could answer the texts by hand. Until then, could you tell the customer who asked that it isn't planned, so they aren't waiting for it?"
+
+If you gave the time to the setup instead, say that, and give the reason you chose it. Jordan may still disagree with you. That's fine, as long as they know what you decided and why.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+## Plan the next three months
+
+Now it's the end of March. Suppose the new setup and the page for moving appointments are both live, and Brightpath has stayed.
+
+Jordan took your answer seriously and found three customers who wanted to try the assistant. For all of March, their clients could text to move an appointment, and somebody in Support read each text and moved the appointment by hand. That person has to go back to their own job now, so the trial is over.
+
+Marcus has another 12 weeks of work to give out. Your list has changed too, so look at each idea again before you decide.
+
+<NextBetsToy />
+
+</Step>
+
+<Step>
+
+## Look at what people did with it
+
+Fourteen customers asked for colors, and three asked for the assistant. If you'd gone by those numbers, or kept to your answer from December, you'd have said no again, and two customers would have left.
+
+Saying no in December was right, because nobody had used the assistant for real work yet. By March, three customers had used it every day, and clients who used to miss their appointments were moving them. Meanwhile, three of the four who tried the colors had stopped using them within two weeks.
+
+People rarely ask for something they've never seen. Nobody was going to ask you to read the texts that arrive at night, because they didn't know you could. So when an idea is new, a short list of requests doesn't tell you much. **Let a few people use it, by hand if you have to, and see whether they come back.** Then ask what it costs to wait. For the colors, waiting cost very little. For the assistant, two customers had a date.
+
+That was a reason to build something, but not all of it. The AI got 88 of the 90 simple texts right and only 30 of the 50 harder ones. So the good version did the simple ones, asked the client to say yes before it moved anything, and left the rest to a person. It could be live in time to learn from it.
+
+You could still have been wrong about it. So before you start a bet like this, write down three things:
+
+1. **What you believe.** "Clients will move their own appointments by text."
+2. **What result would change your mind.** "If it moves fewer than 60 in June, we'll stop."
+3. **When you'll look.** "On June 30, after a month with three customers."
+
+Once people have spent weeks on something, almost any result can look promising. If you agreed on 60 beforehand and you got 25, it's much harder to talk yourself into carrying on.
+
+<WriteThenCompare
+  id="p1-4.write-yes"
+  prompt="It's the end of March. Write to Gwen, the VP of Product at Larkspur, who remembers that you turned down the AI assistant in December. Say what you want to build now, what has changed, and what result on what date would make you stop."
+  checklist={[
+    "Says what you'll build, and what you're leaving out for now.",
+    "Gives something customers did as the reason, and not only that they asked.",
+    "Says what waiting would cost.",
+    "Names a result and a date that would make you stop.",
+  ]}
+>
+
+"Hi Gwen, I'd like to build a small version of the assistant now. In December nobody had used it for real work. In March, three customers used a hand-run version every day, and it moved 90 appointments, mostly for clients who texted after closing. Two of the three will go to another company if we don't have something by the end of May.
+
+It will only do simple moves, and the front desk gets everything else, because the AI isn't good enough at the harder ones yet. It takes six weeks, so the double reminders have to wait until June. If it moves fewer than 60 appointments in June, or moves one without the client's yes, we'll stop on June 30."
+
+</WriteThenCompare>
 
 <Check
   id="p1-4.check-bar"
   objective="p1.choose"
-  question="You're in charge of a gym's app. You think members would go to more classes if the app suggested one every morning. Before you build it, you'll send the suggestions by hand to 100 members for three weeks. Which sentence should you write down first?"
+  question="You're in charge of a gym's app. Two of your 4,000 members have asked it to suggest classes, and 300 have asked for a dark background. For three weeks, you sent suggestions by hand to 100 members who had stopped coming. Each week about 35 of them booked a suggested class, and the same people kept coming back. What do you do about the suggestions?"
   options={[
-    "“We'll see how the three weeks go, and then decide together”",
-    "“If fewer than 20 of them book a suggested class, we won't build it”",
-    "“We believe members will love getting a suggestion every morning”",
-    "“We'll stop early if any of the members complain about the messages”",
+    "Leave them for now, because 150 times as many members want the dark background",
+    "Build them for all 4,000 members, because the three weeks have proved that they work",
+    "Build a simple version for members who've stopped coming, and agree now what you need to see by when",
+    "Ask all 4,000 members in a survey whether they'd like to get suggestions",
   ]}
-  answer={1}
+  answer={2}
   why={{
-    0: "In three weeks you'll have worked hard on this, and you'll want it to have gone well. Without a number, you'll probably find a reason to go ahead.",
-    2: "That's what you hope, and it's worth writing down. But it doesn't say what you'd have to see to drop the idea.",
-    3: "One complaint is a reason to look at the wording. It doesn't tell you whether people go to more classes.",
+    0: "Requests tell you what people have thought of. These members had stopped coming, and with a suggestion about a third of them came back each week.",
+    1: "You know it helped 100 members who had stopped coming. You don't know yet what it does for the ones who already come, or if a computer's suggestions work as well as yours.",
+    3: "You already know what 100 people did. What people say in a survey would tell you less than that.",
   }}
-  explain="It names a result you could really get, and says what you'd do about it. You could argue about whether 20 is the right number, and before you start is the best time to have that argument."
+  explain="Members who had stopped coming started to book again, and kept doing it. That's a better reason to build than a long list of requests. A simple version for the same kind of member costs less than the whole thing, and a number and a date tell you whether to go on."
 />
 
 </Step>
@@ -76,9 +138,9 @@ You won't always have enough customers for a number like that to prove anything.
 
 ## Stop something that's half built
 
-If you paid for the Outlook fix in January, you had a hard choice in February. The fix was half built. But Brightpath, the biggest customer that needed it, was going to change servers in March, so finishing it would have helped for about two weeks. Stopping meant that three weeks of good work wouldn't be used.
+A good bet can also stop being one while you're building it. If you paid for the Outlook fix in January, you had a hard choice in February. The fix was half built. But Brightpath, the biggest customer that needed it, was going to change servers in March, so finishing it would have helped for about two weeks. Stopping meant that three weeks of good work wouldn't be used.
 
-Those three weeks are gone whether you stop or carry on, so they can't help you decide. Ask this instead: **if nobody had started this, would we start it today, for the time it still needs?** For the fix, that's three more weeks of work for two weeks of use, so the answer is no. If the answer is yes, carry on, even if it's running late.
+Those three weeks are gone whether you stop or carry on, so they can't help you decide. Ask this instead: **if nobody had started this, would we start it today, for the time it still needs?** For the fix, that's three more weeks of work for two weeks of use, so the answer is no.
 
 It's hard to say this to people who have worked on something for weeks. Vanessa Lee is the VP of Product at Shopify, which sells software for online stores. Lee [calls it "courage as a service"](https://productschool.com/resources/product-podcast/vanessa-lee-shopify-transforming-saas-ai-native), and says product managers are the ones who have to tell a team: "We worked on this for three months, but I don't think it's the right thing. We have to change course and throw away that work."
 
@@ -86,7 +148,7 @@ When you're the one who has to say it:
 
 - **Say what changed.** "Brightpath is moving to a new server in March." If starting was a fair decision at the time, say that too.
 - **Make it a clear stop.** If you call it a pause when you don't plan to go back, people keep a little time aside for it.
-- **Keep what's useful.** Have somebody spend an hour writing down what you learned, and switch off anything customers can still see.
+- **Keep what's useful,** and have somebody write down what you learned.
 - **Tell the people who were waiting,** and tell the team what they'll do next.
 
 <Check
@@ -112,42 +174,14 @@ When you're the one who has to say it:
 
 <Step>
 
-## Tell Jordan no
-
-In all three good quarters, you turned down Jordan's assistant. Jordan has shown the demo to people and is proud of it, so you need to tell them yourself, soon and clearly. If you only say "not right now", Jordan will ask again every month, and may tell the customer that it's coming.
-
-A good no is short. It gives the decision first, then the real reason, and then what would change your answer. Make that last part something Jordan could really go and find out.
-
-<WriteThenCompare
-  id="p1-4.write-no"
-  prompt="Write to Jordan. Say that you won't build the AI assistant this quarter, why, and what would change your mind. Keep it to six sentences or so."
-  checklist={[
-    "Says no in the first or second sentence, without “maybe” or “not yet”.",
-    "Gives the real reason, including what the team is doing with the time.",
-    "Says something true and kind about the idea or the demo.",
-    "Names something Jordan could bring you that would change your answer.",
-  ]}
->
-
-"Hi Jordan, I've decided that we won't build the assistant this quarter. The demo is really good, and it shows how easy moving an appointment could be. But it would take six of our twelve weeks, and one customer has asked for it. Six have asked for a simple page where their clients can move an appointment, so we're building that.
-
-I'd look at it again if three more customers told us they'd try the assistant for a month with their real calendars. If you hear that from anybody, please put them in touch with me. Until then, could you tell the customer who asked that it isn't planned, so they aren't waiting for it?"
-
-If you gave the time to the setup instead, say that, and give the reason you chose it. Jordan may still disagree with you. That's fine, as long as they know what you decided and why.
-
-</WriteThenCompare>
-
-</Step>
-
-<Step>
-
 <Callout title="What to remember" kind="key">
 - A quick demo shows what the first day costs. **Ask what won't get done** if you say yes to the rest.
-- Before you start, write down **what you believe, what result would change your mind, and when you'll look**.
+- **What people did counts for more than how many asked.** When a few people keep using something, work out what waiting would cost.
+- Then build **the smallest version that helps them**, and agree beforehand **what result, by what date**, would make you stop.
 - To decide whether to stop, ask: **if nobody had started this, would we start it today?**
 - When you say no, give **the decision, the real reason and what would change it**.
 </Callout>
 
-**Try it this week:** pick one thing your team is halfway through. Write down what it still needs and who it's for, then ask your team whether you'd start it today. If the answer is no, decide who you have to tell.
+**Try it this week:** pick one idea that you've turned down. Ask what would have to be true for you to say yes, and whether a few people could try it by hand next week to find out.
 
 </Step>

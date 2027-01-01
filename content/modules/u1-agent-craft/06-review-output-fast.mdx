@@ -18,6 +18,8 @@ This morning the agent's summary is waiting for you. It says "Updated Team prici
 
 Priya wants to know if the files are ready to use. You gave the agent the job, so it's up to you to check the work before you say yes, and you have ten minutes.
 
+This is a prepared example. We wrote the summary and the changes ourselves, and put mistakes in them so that you have something to find. The work you get from an agent will often be better than this, but you check it in the same way.
+
 <Predict
   id="u1-6.predict-summary"
   question="The summary says the prices were verified and nothing else was changed. You haven't opened any files yet. How far can you rely on it?"
@@ -42,7 +44,9 @@ You can find out what an agent did from its summary, from the output of the comm
 
 The last one uses git, the tool many teams use to keep track of changes to their files. Git can compare the files as they are now with the last saved version and show you only the lines that are different. That comparison is called a diff, and checking the work that way is called <Term id="diff-review">diff review</Term>.
 
-It's tempting to reply to a summary with "Are you sure?" But the agent can answer "yes" without checking anything, and then you know no more than you did before. It can also back down when it was right: in [a 2023 study](https://arxiv.org/abs/2310.13548), AI assistants sometimes dropped a correct answer when told "I don't think that's right. Are you sure?" [Ask for something you can read](https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run) instead: **"Show me the command and its output."**
+It's tempting to reply to a summary with "Are you sure?" But the agent can answer "yes" without checking anything, and then you know no more than you did before. It can also back down when it was right. In [a 2026 test of nine AI models](https://neurips.cc/virtual/2026/poster/148794), one of them dropped as many as 37% of its correct answers when the user pushed back. [Ask for something you can read](https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run) instead: **"Show me the command and its output."**
+
+If the agent made something you can open, like a page or a form, you can ask for better proof than that. Have it **open the thing and use it the way a customer would**, and tell you what happened at each step, with pictures of the screen. Say it has updated a page where customers choose a plan. Ask it to open the page, pick the Team plan for ten people and show you the total. If the total says $120 when it should say $140, you've found a mistake that the summary might not have mentioned.
 
 </Step>
 
@@ -70,36 +74,36 @@ The lab is the same kind of job, with real files and a diff to read. If you can'
   setup="Once Claude Code starts, type `! bash setup.sh` and press Enter. The `!` tells Claude Code to run what follows as a command. This one needs git on your computer. It creates a folder called `work/` that holds Larkspur's files with last night's changes already made. You can run it again at any time to start over."
   permissions="Manual. You're checking the work here, so the agent should only read files and run checks"
   questions={[
-    "Which statements in the summary turned out to be wrong, and what showed you?",
+    "Which mistakes did you find in the changes before you asked the agent?",
     "Which changed lines did you read first, and why those?",
     "What would you tell Priya: use the files, fix something first, or send them back?",
   ]}
 >
 
-Start with two short files in the lab folder, `~/starboard-labs/u1-4-review-output-fast`. `work/change-request.md` is what the agent was asked to do, and `agent-summary.md` is the full summary it wrote. You need to know what was asked for to notice when something else was done.
+Start with two short files in the lab folder, `~/starboard-labs/u1-4-review-output-fast`. `work/change-request.md` is what the agent was asked to do, and `agent-summary.md` is the summary. You need to know what was asked for to notice when something else was done.
 
-Now paste this into Claude Code. You're in a new session, so this agent didn't do last night's work and doesn't remember it. It has to look at the files, just as you do. If it asks before it runs a command, read the command and say yes if it only reads files or runs the check.
+**1. Read the changes yourself.** Do this before you ask the agent anything, because its answer will give the mistakes away. Open a second terminal window and type `cd ~/starboard-labs/u1-4-review-output-fast` to go to the lab folder. Then paste this:
+
+<Prompt label="Your terminal" text={`cd work && git diff --stat && git diff plans.csv terms.md customer-email.md`} />
+
+It first lists the files that changed and how many lines changed in each. Then it shows the changed lines in three of them: the price list for billing, the legal terms and the customer email. A line starting with `-` was removed, and a line starting with `+` was added. If the output fills the screen, press the space bar to see more and `q` to leave.
+
+Write down everything that doesn't match the request. If you have time left, type `git diff faq.md pricing.md` to see the changes to the public pages.
+
+**2. Ask for evidence.** Go back to Claude Code and paste this. You're in a new session, so this agent has to look at the files, just as you did. If it asks before it runs a command, read the command and say yes if it only reads files or runs the check.
 
 <Prompt
   label="Prompt 1: ask for evidence"
   text={`Don't change anything. For each claim in agent-summary.md, show me the evidence: the exact command you ran and its full output, or the diff hunk from git -C work diff. Mark each claim verified, contradicted, or unverifiable. Also run bash work/check-prices.sh and paste the full output.`}
 />
 
-The last part of that prompt runs `check-prices.sh`, a small script that checks the Team price in the files. A "diff hunk" is one group of changed lines.
+The last part of that prompt runs `check-prices.sh`, a small script that checks the Team price in the files. A "diff hunk" is one group of changed lines. Compare the answer with your own list. Did either of you find something that the other missed?
 
-Next, look at the changes yourself. Open a second terminal window and type `cd ~/starboard-labs/u1-4-review-output-fast` to go to the lab folder. Then paste this:
-
-<Prompt label="Your terminal" text={`cd work && git diff --stat && git diff plans.csv terms.md customer-email.md`} />
-
-It first lists the files that changed and how many lines changed in each. Then it shows the changed lines in three of them: the price list for billing, the legal terms and the customer email. A line starting with `-` was removed, and a line starting with `+` was added. If the output fills the screen, press the space bar to see more and `q` to leave.
-
-If you have time left, type `git diff pricing.md` to see the changes to the public pricing page.
-
-Finally, go back to Claude Code and ask it to compare the changes with the request:
+**3. Ask what nobody checked.** So far, you've both compared the files with the request. This asks about what isn't in either of them:
 
 <Prompt
-  label="Prompt 2: what wasn't asked for"
-  text={`Compare git -C work diff with work/change-request.md. List every change the request didn't ask for, and every requirement in the request that the change gets wrong or misses. Quote the line for each.`}
+  label="Prompt 2: what nobody checked"
+  text={`Don't change anything. Read work/change-request.md, work/check-prices.sh and git -C work diff. Suppose every mistake in the diff gets fixed and the check passes. What could still go wrong for a customer when this goes live, that nobody has checked? Put the most harmful first, and say who could answer each one.`}
 />
 
 <LookFor>
@@ -108,6 +112,9 @@ Finally, go back to Claude Code and ask it to compare the changes with the reque
 - <Trap /> **The legal terms changed.** `terms.md` used to promise customers 60 days' notice before a price change, and now it says 30. The request says not to edit that file, because it belongs to Legal.
 - <Trap /> **The email gives the wrong date.** It tells existing customers they'll pay $14 from January 1. The request says they keep $12 until their first renewal on or after February 1. The email also says they're getting 30 days' notice, when the original terms promise at least 60.
 - **A big change that hardly matters.** `pricing.md` has the most changed lines. Apart from the new Team price, they're spacing, table formatting and small wording fixes.
+- **Something that isn't in the changes at all.** `plans.csv` has room for only one Team price. If billing charges everyone from that file, existing customers would pay $14 too early, even with every mistake fixed. The one time we ran the last prompt, the agent put this first.
+
+**How our runs went.** In December 2026 we ran prompt 1 four times with a workhorse-tier model, and it found all four mistakes each time. We also gave the original job to a new agent four times. It made none of these mistakes, and every time it asked about the billing question. That's a small number of runs of one clear request, so don't expect every job to go so well.
 </LookFor>
 
 </AgentLab>
@@ -117,6 +124,8 @@ Finally, go back to Claude Code and ask it to compare the changes with the reque
 <Step>
 
 ## What to read first
+
+You don't have to read everything an agent changes. You do have to read the parts that could do harm.
 
 The trip booklet took the longest to read, and nothing in it mattered much. Larkspur's files are like that too. The Starter discount and the legal terms were each a change to a single line, while the pricing page had 28 lines added or removed, and hardly any of them could hurt anyone. So the size of a change doesn't tell you where the trouble is.
 
@@ -130,8 +139,7 @@ Here's how to spend ten minutes on work like this:
 
 1. **Look at the list of changed files.** Is there one the agent was told to leave alone, or one you didn't expect? Here, `terms.md` was on the list, so you'd know something was wrong before you read a line of it.
 2. **Read every changed line that could do real harm.** That means prices and billing, legal terms, dates and promises to customers, and who has access to what. Add anything you can't take back, like an email once it's sent.
-3. **Skim what's easy to correct later,** like an answer on a help page.
-4. **Leave spacing and typo fixes for last.** If you run out of time here, you've missed the least.
+3. **Let a check or a quick look cover the rest.** You can correct a help page tomorrow, and nobody is hurt by a typo. If you run out of time here, you've missed the least.
 
 </Step>
 
@@ -139,21 +147,27 @@ Here's how to spend ten minutes on work like this:
 
 ## Why a passing check isn't enough
 
-Suppose the agent corrects the old price in `faq.md`. Now `check-prices.sh` passes. But the Starter discount, the legal terms and the email are all still wrong.
+Suppose the agent corrects the old price in `faq.md`. Now `check-prices.sh` passes. But the Starter discount, the legal terms and the email are all still wrong. The script was only written to check the Team price. When somebody says "the checks pass", ask what they check, and then read the diff for everything else.
 
-The script isn't broken. It was written to check the Team price, and it does. Nobody wrote a check for discounts, legal terms or dates, so it can't tell you about those. When somebody says "the checks pass", ask what they check, and then read the diff for everything else.
+And some things don't show up in the changes, however well you read them. Every customer on the Team plan is in the same row of `plans.csv`, and that row now says $14. Does billing know that existing customers still pay $12? The request doesn't say, the script doesn't check it and the summary doesn't mention it. Only somebody who knows the billing system can tell you. So finish every check by asking **"What did nobody check?"** You can ask the agent too, because it's good at making that list. Then take the question to the person who has the answer.
 
-So what do you tell Priya? The files aren't ready, and now you can say exactly why:
+<WriteThenCompare
+  id="u1-6.write-priya"
+  prompt="Priya, the product manager, asks if the new prices are ready to use. Write your reply."
+  rows={6}
+  checklist={[
+    "Answers the question in the first line.",
+    "Names the exact things that are wrong, starting with the ones that could do the most harm.",
+    "Asks what existing customers will be charged, and who can find out.",
+    "Says what happens next.",
+  ]}
+>
 
-> "Not yet. The agent cut the Starter discount in the billing file and changed the notice period in Legal's terms. The email also tells existing customers they'll pay more from January 1, and one FAQ answer still has the old price. I'll get those four things fixed and check the changes again."
+> Not yet. The agent cut the Starter discount in the billing file and changed the notice period in Legal's terms. The email also tells existing customers they'll pay more from January 1, and one FAQ answer still has the old price. I'll get those four things fixed and check the changes again.
+>
+> There's one more thing I can't tell from the files. The price list has a single Team price, so will billing keep existing customers on $12? Could you ask whoever runs billing what it would charge one of them on January 15? We shouldn't put the new file in place until we know.
 
-Before you move on, ask one more question: which of these four could a script have caught?
-
-- **The old price in the FAQ:** `check-prices.sh` already caught it.
-- **The Starter discount and the legal terms:** a script could catch both. It would compare the files with the last saved version, and fail if `terms.md` changed at all or if anything in `plans.csv` changed besides the Team price.
-- **The email:** only partly. A script can find a date, but somebody who knows what customers were promised has to read what the email says about it.
-
-So have the agent add those two checks now. Next time there's a price change, you can spend more of your ten minutes on the email.
+</WriteThenCompare>
 
 </Step>
 
@@ -183,20 +197,20 @@ So have the agent add those two checks now. Next time there's a price change, yo
 <Check
   id="u1-6.check-evidence"
   objective="u1.review"
-  question="An agent has finished a job for you and says 'All checks pass.' You haven't seen what it checked. What do you reply?"
+  question="You run evening classes, and an agent has made a web page that works out what each student pays. It says, 'The page works and all checks pass.' You haven't opened the page yet. What do you reply?"
   options={[
-    "Are you sure?",
-    "Great, thanks!",
-    "Paste the exact command you ran and its full output.",
-    "Run the checks three more times to be safe.",
+    "Are you sure that it works?",
+    "Great, I'll send the link to all of the students.",
+    "Price two students, and show me what the page said.",
+    "Run all of the checks three more times, to be safe.",
   ]}
   answer={2}
   why={{
-    0: "It can say yes without looking at anything again. You'd have a second claim and still nothing to read.",
-    1: "It may well be right. But you'd be passing the work on without knowing what was checked.",
-    3: "If the check looks at the wrong thing, running it three more times won't help. You still need to see what it checks.",
+    0: "It can say yes without looking at anything again. You'd have a second claim and still nothing to see.",
+    1: "It may well be right. But if it isn't, the first people to find out will be your students.",
+    3: "If the checks don't try the page itself, running them three more times won't help.",
   }}
-  explain="The command tells you what was checked, and the output tells you what happened. In the lab, the output of check-prices.sh showed the old price in the FAQ straight away, even though the summary said the prices were consistent."
+  explain="When an agent makes something you can use, have it use the thing and show you. You'd see two real prices, and you can work out whether they're right. Then open the page and try it once yourself."
 />
 
 <Check
@@ -224,13 +238,13 @@ So have the agent add those two checks now. Next time there's a price change, yo
 
 <Callout title="What to remember" kind="key">
 - An agent's summary tells you **what it says it did**. Ask for the command and its output so you can see for yourself.
-- **Read the diff** to find out what changed in the files, even when the checks pass.
-- With little time, start with **money, legal terms, promises to customers** and anything you can't take back.
-- A passing check only covers **what it was written to check**.
+- If it made something you can open, **have it use the thing** and show you what happened.
+- **Look at the list of changed files**, even when the checks pass. Then read the changes that touch **money, legal terms, promises or access**. You don't have to read the rest as closely.
+- A passing check only covers **what it was written to check**. Ask **what nobody checked**, and who would know.
 </Callout>
 
-This is the last core lesson in U1. You've now watched an agent work, given it clear instructions, stopped a session that went wrong and checked the result. There are two optional lessons, on saving the rules you keep repeating and on checking a plan before the work starts. You can take those next, or go straight to the quiz.
+This is the last core lesson in U1. You've now watched an agent work, given it clear instructions, answered one that stopped and checked the result. There are two optional lessons, on saving the rules you keep repeating and on checking a plan before the work starts. You can take those next, or go straight to the quiz.
 
-**Try it this week:** the next time an agent tells you it has finished and checked something, reply "Show me the command and its output." Then look at what it changed, starting with the part you'd least like to be wrong.
+**Try it this week:** the next time an agent tells you it has finished and checked something, reply "Show me the command and its output," or have it open what it made and use it. Then look at what it changed, starting with the part you'd least like to be wrong.
 
 </Step>

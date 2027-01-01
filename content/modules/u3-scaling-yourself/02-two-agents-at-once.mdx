@@ -199,9 +199,9 @@ This happens to whole companies too. In [an early paper from December 2026](http
 
 If you did the lab, look at the times you wrote down. Suppose you'd started a third agent on a third article at the same moment. Were you still reading when the first two had finished? Then the third article would only have waited in line behind them, and you'd have been tempted to rush all three.
 
-So start with two. Add a third when you've properly read everything the first two made and you're sitting there waiting. If you catch yourself skimming, run fewer.
+So before you start another agent, don't count the agents. Look at how much finished work is waiting that nobody has checked. If there's any, a new agent only makes that pile bigger. If there's none, and you're sitting there waiting, start one. When you have to read everything yourself, two agents are usually plenty.
 
-To go further than that, reduce what you need to read. Have a script check the links, and compare the prices and dates with a list you trust. Let work go through when a mistake would do little harm and is easy to fix. Then spend your time on what could do real harm.
+To run more, add checks. The team that makes Claude Code, at Anthropic, says that without them [you can only run one or two agents at a time](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/), and that with them you can run dozens. They're engineers with a lot of tests, and they sell the product, but you can do the same on a small scale. Have each agent try every link, and compare the prices and dates with a list you trust, before it tells you it's finished. Then you can spend your reading time on what could do real harm, as you did at the school fair. You only read the two pieces that were going out that night.
 
 <Callout title="These aren't subagents" kind="note">
 You may have seen an agent start another agent, to look something up for example. That's called a <Term id="subagent">subagent</Term>, and it reports back to the agent that started it. In this lesson you started both agents yourself, so both of them report to you. U3.6 is about when a subagent is worth using.
@@ -257,7 +257,7 @@ You may have seen an agent start another agent, to look something up for example
     "Add a fifth agent to review the other four, and stop reading",
     "Ask the agents for shorter summaries, and approve those",
     "Work longer hours until you've caught up",
-    "Run fewer for now, and cut down on what needs reading",
+    "Start nothing new until you've caught up, and add checks",
   ]}
   answer={3}
   why={{
@@ -265,7 +265,7 @@ You may have seen an agent start another agent, to look something up for example
     1: "Then you'd be approving the summary. If the agent made a mistake it didn't notice, the summary won't mention it.",
     2: "Four agents will fill up your list again tomorrow.",
   }}
-  explain="Four agents are making more than you can read. Go back to the two you only glanced at, and run fewer until you can keep up. To run more later, have a script check the links and facts, let low-risk work through, and read what could do harm."
+  explain="Four isn't always too many. The trouble is that work is piling up unchecked. Go back to the two you only glanced at, and start nothing new until the pile is gone. Then give the agents checks they can run themselves, such as comparing every price with a list, so that you only have to read what could do harm."
 />
 
 </Step>
@@ -276,7 +276,7 @@ You may have seen an agent start another agent, to look something up for example
 - Give each agent **its own copy** of the folder with `claude --worktree <name>`.
 - Run two jobs together only if **neither one uses something the other is changing**.
 - Git warns you when two agents change the same lines. It **can't tell you that two articles disagree**, so read them together.
-- **Start with two agents.** To run more, reduce what needs reading: let a script check what it can, and read what could do harm.
+- **Count the unchecked work, not the agents.** If you have to read it all yourself, two agents are usually plenty. To run more, give them checks they can run, and read what could do harm.
 </Callout>
 
 **Try it this week:** choose two of your own jobs that don't depend on each other and give them to two agents at once. Write down when you started, when both agents finished, and when you finished checking.

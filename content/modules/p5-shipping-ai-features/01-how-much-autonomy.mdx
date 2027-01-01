@@ -13,7 +13,7 @@ Your team is working on an AI help assistant for the app. A customer types a que
 
 Gwen, the VP of Product, reads your plan and asks, "Why make people click through settings themselves? Let it just make the change." Marcus, the engineering manager, says the team could build that, and it would save customers some time.
 
-But the assistant is sometimes wrong. Today a wrong answer is only words on a screen, and the customer can ignore it. If it can make changes, a wrong answer could move a clinic's reminders or cancel its appointments. So before Marcus's team starts, you need to tell them what the assistant may do by itself.
+But the assistant is sometimes wrong. Today a wrong answer can send a customer to the wrong setting, but the customer still makes every change. If the assistant makes changes too, a mistake could move a clinic's reminders or cancel its appointments before anyone has looked. So before Marcus's team starts, you need to tell them what the assistant may do by itself.
 
 <Predict
   id="p5-1.predict-default"
@@ -56,6 +56,8 @@ Now choose a level for six things a customer might ask the assistant to do. For 
 Suppose a few hundred customers use the assistant for a week, and it gets 1 request in 20 wrong. You can't stop it from making those mistakes. But the levels you choose decide who sees each one, and whether there's still time to do something about it.
 
 <LevelsToy />
+
+In your best week, 30 wrong answers still reached customers. They aren't harmless, because some people will follow them, and most won't tell you. But it's still right to let the assistant answer without approval. The customer is asking because they don't know, so they can't spot a wrong answer by approving it, and you can't read 600 a week before they're sent. What lowers that number is testing: collect real questions, mark the answers, and fix what goes wrong most. You'll do that later in this module.
 
 </Step>
 

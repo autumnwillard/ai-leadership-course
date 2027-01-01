@@ -16,7 +16,7 @@ const LANES: Lane[] = [
     rows: [
       ["Such as", "A help link, or the wording of a button"],
       ["If it's wrong", "People are confused for a while"],
-      ["Who checks it", "An engineer reads what changed"],
+      ["Who checks it", "An engineer reads what changed, or automatic checks and an AI reviewer do, once you've agreed on that"],
       ["Who ships it", "The PM can"],
     ],
   },

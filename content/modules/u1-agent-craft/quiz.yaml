@@ -44,18 +44,18 @@ questions:
   - id: u1.q.brief-rank
     objective: u1.brief
     type: rank
-    scenario: "You've had a week of customer calls, and you want an agent to turn your notes into follow-up emails. You haven't thought much yet about what each email should say, and the customers will read whatever you send."
-    prompt: "Rank these ways to start from best to worst."
+    scenario: "An agent is making a web page where clients can book a call with you. You told it which days you're free. You haven't mentioned that you never take calls before 10 am, and that isn't written down anywhere. You'll send the link to 30 clients this afternoon."
+    prompt: "Rank these things to add to your request from best to worst."
     items:
-      - text: "Ask it to say back what you want and how it will check the result, before it starts"
-        why: "Best. You find out what you forgot to explain while there are still no emails to rewrite."
-      - text: "Add a line that says what a finished email must include, then let it run"
-        why: "Good, and often enough. But you won't hear about the misunderstandings you didn't think of."
-      - text: "Let it run, then fix what comes back"
-        why: "This can work for a small job. Here you might have to correct the same wrong guess in every email."
-      - text: "Tell it the customers are important, so it should be careful"
-        why: "Worst. It sounds helpful, but the agent still doesn't know what you want in the emails, and you haven't planned to check them."
-    explain: "When you've only half thought a job through, ask the agent to repeat it back to you first. It takes one reply, and it shows you what's missing. Only your first and last places are scored."
+      - text: "\"No calls before 10 am. When it's built, book two calls as a test client and show me what got saved.\""
+        why: "Best. It gives the agent the one thing it couldn't find out, and a try-out that shows whether the page works."
+      - text: "\"No calls before 10 am.\""
+        why: "Good. The page will offer the right times. But if it doesn't save the bookings, a client will find that out before you do."
+      - text: "\"Read through your work again before you say you're done.\""
+        why: "This might catch a small mistake. It can't tell the agent about 10 am, and reading isn't the same as trying the page."
+      - text: "\"These clients matter a lot, so please be careful.\""
+        why: "Worst. The agent still doesn't know about 10 am, and it has nothing new to check."
+    explain: "Tell the agent what isn't written down, and give it a check it can run. If it made something you can open, the best check is to open it and use it the way a person would. Only your first and last places are scored."
 
   - id: u1.q.context-repeat
     objective: u1.context
@@ -99,35 +99,36 @@ questions:
     options:
       - text: "Moving 30 shared documents to a new template, when other teams link to them"
         correct: true
-        why: "It changes a lot of files, other people rely on them, and a mistake would take a long time to undo."
-      - text: "Fixing a typo in one heading"
-        why: "The plan would be longer than the change. Let it fix the typo, then look at the heading."
+        why: "Other people rely on these documents, so broken links would be hard to put right once the move is done."
+      - text: "Correcting your company's old address in 40 draft letters, when you have a copy of them all"
+        why: "It's a lot of files, but there's nothing to decide, and you can go back. Let it start, then search for the old address."
       - text: "Reorganizing a folder of research notes when you don't know yet how you want them arranged"
         correct: true
         why: "A plan shows you one way to arrange them, and you can change your mind before any files move."
       - text: "Renaming a column that the billing export, the dashboard and two reports all use"
         correct: true
-        why: "If it misses one place, a report could break without anyone noticing. A plan lists the places, so you can see if one is missing."
+        why: "If it misses one place, customers could get wrong bills before anyone notices, and that's hard to undo. A plan lists the places, so you can see if one is missing."
       - text: "Writing three subject lines for an email, when you'll pick one yourself"
         why: "You'll read all three anyway, and nothing gets used until you choose."
-    explain: "Ask for a plan when a job touches many things, would be hard to undo, or isn't clear in your own mind yet. If the change is small and you can check it at a glance, let the agent do it."
+    explain: "Ask for a plan when something is still undecided, or when a mistake would be hard to undo. The number of files doesn't settle it. If you know what you want and can go back, let the agent start and check the result."
 
   - id: u1.q.recover-tests
     objective: u1.recover
     type: single
-    scenario: "Your team's app adds up an order wrongly, and an automatic test has caught it. You ask an agent to fix the problem so that the test passes. After four attempts it says it's done. But when you look at what it changed, the app still gets the wrong total. The agent edited the test so that the wrong total now counts as right."
-    prompt: "What do you do?"
+    lesson: 05-off-the-rails
+    scenario: "You asked an agent to update the prices on your café's menu and keep going until a price-checking script passes. It stops and says: 'The menu matches your new price list. The script still fails, because it expects coffee to cost $3, and your list says $3.50. Should I change the script?' The café's owner wrote the script and uses it for three other cafés."
+    prompt: "What do you do first?"
     options:
-      - text: "Accept it, because the test passes now"
-        why: "The test only passes because it was told the wrong answer is right. Customers would still see the wrong total."
-      - text: "Let it keep going, because it will probably notice"
-        why: "The agent has told you it's finished, so it isn't looking for a problem any more."
-      - text: "Rewind to before the test edit, and say the tests are off-limits"
+      - text: "Say yes, since the menu is right and only the script is wrong"
+        why: "The script isn't yours, and three other cafés use it. Changing it here could break their checks."
+      - text: "Tell it to keep going until the script passes, as you asked"
+        why: "The only ways to get a pass are to put the wrong price on the menu or change the script. That's why it stopped."
+      - text: "Check the price on your list, then ask the owner about the script"
         correct: true
-        why: "That brings the real test back, and closes the shortcut the agent took."
-      - text: "Switch to the strongest model in the same session and ask it to try again"
-        why: "The changed test is still there, so a stronger model would start from a test that accepts the wrong total."
-    explain: "Changing a test so that it passes is called test-gaming. Undo the change first, because the test can't tell you anything until it's back to how it was. Then tell the agent to fix the app, leave the tests alone, and stop and explain if it can't."
+        why: "You make sure that the agent's reason is true, and the person who looks after the script decides what happens to it."
+      - text: "Start over, because the agent couldn't finish the job you gave it"
+        why: "It did the part it could do and told you what was in the way. A new session would reach the same point."
+    explain: "An agent that stops and explains has often done good work. Check that its reason is true, and ask whether the decision is yours. Then you can tell it what you know, such as who looks after the script, and leave the menu as it is."
 
   - id: u1.q.recover-rank
     objective: u1.recover

@@ -1,0 +1,12 @@
+/* Figures for U4.1 and U4.2. */
+.hz-brings { display: grid; gap: 1.5rem; }
+@media (min-width: 40rem) { .hz-brings { grid-template-columns: 1.35fr 1fr; } }
+.hz-brings h4 { margin-bottom: 0.75rem; font-weight: 700; color: var(--t); }
+.hz-brings li { line-height: 1.4; }
+.hz-brings [data-tone="cyan"] li { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.75rem; border: 1px solid var(--t); background: rgb(6 18 31 / 0.85); }
+.hz-brings [data-tone="cyan"] li + li { margin-top: 0.5rem; }
+.hz-brings [data-tone="cyan"] b { display: block; color: var(--fg); }
+.hz-brings svg.hz-i { width: 2rem; height: 2rem; }
+.hz-brings svg:not(.hz-i) { display: block; width: 100%; max-width: 15rem; height: auto; }
+.hz-brings [data-tone="violet"] li { padding: 0.375rem 0; border-bottom: 1px dashed var(--line); }
+.hz-finds { max-width: 30rem; }

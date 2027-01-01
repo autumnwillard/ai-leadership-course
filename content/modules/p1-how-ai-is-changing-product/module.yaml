@@ -12,7 +12,7 @@ objectives:
   - id: p1.sources
     text: "Decide how far to trust advice about AI, from the evidence, its date and what the author sells."
   - id: p1.choose
-    text: "Choose what to build, what to try first and what to turn down, and stop something half built when it's no longer worth finishing."
+    text: "Choose what to build, what to try first and what to turn down, change your answer when the evidence does, and stop something half built when it's no longer worth finishing."
 lessons:
   - slug: 01-what-got-cheap-what-got-scarce
     title: "What AI speeds up, and what it doesn't"
@@ -37,7 +37,7 @@ lessons:
         practice: "Sort five more changes"
       - text: "Split a change that mixes safe and risky parts, so the safe part doesn't have to wait."
         practice: "Sort five more changes"
-      - text: "Ask an engineer for the two things a PM's change needs from them: time to review it, and someone to fix it later."
+      - text: "Agree with engineers who looks after a PM's change, and which small ones can go out without waiting for a person."
         practice: "Agree who does the work"
     sources:
       - fact: agents-prs-vs-issues-2026
@@ -77,18 +77,16 @@ lessons:
     objectives: [p1.sources]
   - slug: 04-choose-what-to-build
     title: "Choose what's worth building"
-    summary: "You have four good ideas and time for about half of them. Plan three months of work, and change the plan as you learn."
+    summary: "You have four good ideas and time for about half of them. Plan three months of work, then plan three more when you know which ideas people really use."
     goals:
-      - text: "Give out a team's limited time between things to build, things to try first and things to turn down, and say what each choice costs."
-        practice: "Plan three months of work"
+      - text: "Turn down a good idea that isn't worth a team's time yet, with the real reason and what would change your answer."
+        practice: "Tell Jordan no"
+      - text: "Say yes to an AI idea from what people did when they tried it, then plan the smallest version and the date you'll decide whether to go on."
+        practice: "Plan the next three months"
       - text: "Decide whether to finish something half built, from what it still needs and who it would still help."
         practice: "Stop something that's half built"
-      - text: "Tell somebody no in a few sentences, with the real reason and what would change your answer."
-        practice: "Tell Jordan no"
     sources:
-      - fact: crisan-prioritizing-is-an-art
-        for: "Why a score can't choose for you"
       - fact: lee-courage-as-a-service
         for: "Telling a team to throw work away"
-    minutes: 20
+    minutes: 25
     objectives: [p1.choose]

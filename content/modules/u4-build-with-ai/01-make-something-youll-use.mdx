@@ -1,0 +1,223 @@
+import { FridgeToy, RepairToy } from "@/components/toys/fridge-toy";
+import { WhoBringsWhat } from "@/components/visuals/u4a";
+
+<Step>
+
+## What you're going to make
+
+You're going to take a job you do by hand every week and have an <Term id="agent">agent</Term> turn it into a small page that does it for you. You don't write any code, and it doesn't matter if you've never built anything.
+
+We'll practice on this job. You lead a team at Larkspur, a made-up company that sells a scheduling app. Every Monday, you download the list of what your team is working on, put it next to last week's list, and look for what changed: which dates moved, what got finished, what's new. Then you write that up for Gwen, the VP of Product, who reads it on a phone before the 10 o'clock meeting. It isn't hard, but it takes half an hour, and it's easy to miss a date.
+
+By the end of the lab you'll have a page where you choose the two files and it writes the update. It works on other people's lists too, so you can use it on your own.
+
+It used to make sense to ask whether a job like this was worth an engineer's time, and usually it wasn't. Now you can build something for a job that only you have.
+
+</Step>
+
+<Step>
+
+## Tell it what only you know
+
+Before you build, try this smaller example. The agent has already made a working page, and you can see it straight away. Tell it something, and the page changes.
+
+<FridgeToy />
+
+The agent had all the bills, and it split them correctly. What it didn't know was who has the big room, who was away, and that guests can read your fridge. It's the same with tools for work. The agent knows a lot about building pages, and nothing about your Monday unless you tell it.
+
+Anthropic gives the same advice to people who use its coding agent: write down [what the agent can't find out by itself](https://code.claude.com/docs/en/best-practices#tell-claude-what-it-cant-see), like something your team decided in a meeting. For a tool of your own, that usually comes down to four things.
+
+<WhoBringsWhat />
+
+- **Who uses it, and for what.** "Gwen reads it on a phone in under a minute" tells the agent how long the update can be, and you didn't have to choose a word count.
+- **A real example of what goes in and what comes out.** Last week's two lists and the update you wrote from them will show it things you wouldn't think to mention, like how you write a date. The agent can also check its work against them.
+- **The awkward cases.** Think about the last few times you did the job. When did you have to stop and think?
+- **What it must never do.** Say it even if it seems obvious.
+
+If you can't think of the awkward cases, ask the agent to help: "Before you build this, ask me about anything you'd have to guess."
+
+Then let it build the whole thing. You may feel safer asking for one piece at a time, but you can't try half a page. With something this small, it's quicker to see it finished and say what you'd change.
+
+</Step>
+
+<Step>
+
+## Say what happened and what you wanted
+
+Your page won't be quite right the first time, because you'll only notice some things when you use it. So use it at once, on something real. Back at the house, it's July, and something has happened that nobody thought of.
+
+<RepairToy />
+
+You don't have to know what to change in the page. Say **what you did**, **what it gave you**, and **what you wanted and why**. The reason matters most, because it lets the agent get the next case right as well.
+
+If you can't run the lab, you've now practiced the main part of it, and you can go on to "Choose a job of your own".
+
+</Step>
+
+<Step>
+
+## Build the page
+
+<AgentLab
+  id="u4-1"
+  goal="Have an agent build a page that compares two lists and writes your weekly update, use it on this week's files, and get one thing changed."
+  permissions="accept edits. The agent makes the page in this folder without asking. It may ask before it runs something to try the page, and you can say yes here"
+  questions={[
+    "What did you only notice once you used the page?",
+    "What did the agent decide for you, and would you have decided the same?",
+    "What would you have to tell it before it could do this for your own list?",
+  ]}
+>
+
+Paste the setup command above into your terminal. If you haven't installed Claude Code yet, U1.1 shows you how. The folder has three lists from the team's tracker, one for each Monday, and `update-2026-11-09.md`, which you wrote by hand last week. Open that one first, so you know what you're asking for.
+
+Then paste this. Look for the four things in it as you read.
+
+<Prompt
+  label="Prompt 1: everything it needs, in one go"
+  text={`Build me a page called whats-changed.html that I can open by double-clicking. It replaces a job I do by hand every Monday.
+
+Who it's for: I use the page, then paste what it writes into a message to Gwen, our VP. Gwen reads it on a phone in under a minute.
+
+What it does: I give it last week's export from our tracker and this week's, and it writes the update. update-2026-11-09.md is one I wrote by hand from 2026-11-02.csv and 2026-11-09.csv, so those two files should give you the same thing.
+
+The awkward parts:
+- People reword the titles, so match things up by ID.
+- If something had a date and now it doesn't, that's the news Gwen needs most. Put it first.
+- If something was in last week's file and isn't in this week's, it was either finished or dropped, and the file can't tell you which. Put it under "I need to ask about these".
+- Other teams name their columns differently, so let me choose which column is which.
+
+What it must never do: put anything from the Customer note column in the update, or send anything over the internet.
+
+How you build it is up to you. Build the whole thing, try it with the two files from my example, and compare the result with mine. Then tell me briefly what you tried and what you decided for me.`}
+/>
+
+It took about three minutes each time we ran it. When it's finished, read what it decided for you, because that's where it had to guess.
+
+**Now use it for real.** It's Monday, November 16, and Gwen is waiting. Open your `starboard-labs` folder, then `u4-1-make-a-tool`, and double-click `whats-changed.html`. Choose `2026-11-09.csv` as last week and `2026-11-16.csv` as this week, and read the update as if you were Gwen.
+
+Is there anything you'd change before you sent it? If so, tell the agent in your own words: what you did, what it gave you, and what you wanted. If nothing bothers you, here's something that bothered us:
+
+<Prompt
+  label="Prompt 2: what happened, and what you wanted"
+  text={`I used the page with the files for November 9 and November 16. "Change the order of services" is one day late, and it got as much space as "Export invoices to accounting", which is three weeks late. Gwen doesn't do anything about a day or two. I wanted everything that's less than three days late together in one line at the end of the update. Change that, then check that my November 9 example still comes out the same.`}
+/>
+
+Reload the page, choose the files again, and see if you'd send it now.
+
+<LookFor>
+- **Last week's update.** Choose the files for November 2 and November 9. You should get the update you wrote by hand. We ran this lab twice on the <Term id="model-tier">workhorse tier</Term> in December 2026, and it came out word for word both times.
+- **The news that matters most.** For November 16, "Book a room with an appointment" has lost its date, so it should come first.
+- **The one that's gone.** "Undo a canceled appointment" isn't in this week's list. The page should say you need to ask about it, and not that it's finished.
+- **The one with a new name.** "Larger text on phones" is now called "Bigger text in the mobile app". Nothing else about it changed, so it shouldn't be in the update as new.
+- **What must never be there.** Brightpath, a customer, won't pay its next bill until it gets the invoice export. That's in the Customer note column, and it shouldn't be anywhere in the update.
+- **What it decided.** Both of our pages added a heading for dates that moved earlier, because our example didn't have one. Did yours?
+</LookFor>
+
+**Keep the page.** Copy `whats-changed.html` to somewhere outside the lab folder, because **Start over** deletes what's in there. If your team's tracker can export a list as a CSV file, download one today and another next Monday, and choose them in the page. You'll have to tell it which column is which. It doesn't need an agent any more, or the internet.
+
+</AgentLab>
+
+</Step>
+
+<Step>
+
+## Choose a job of your own
+
+Now choose something you do by hand. Small is good for a first one, because you'll finish it today. And if it's something you do every week, you'll soon know if it saves you time.
+
+<DecisionFlow
+  title="Three reasons to choose a different job first"
+  steps={[
+    { ask: "Would a mistake reach a customer, or cost money?", hint: "Sending invoices, for example", yes: { title: "Not your first one", text: "Start with something you read before anybody else does.", icon: "warning", tone: "amber" } },
+    { ask: "Do you do it less than once a month?", hint: "The yearly offsite budget", yes: { title: "Do it by hand", text: "You'd forget how the tool works in between.", icon: "person", tone: "azure" } },
+    { ask: "Does it have to sign in to something?", hint: "Updating tickets in your tracker", yes: { title: "Leave that part out", text: "Download a file and give the page that.", icon: "folder", tone: "azure" } },
+  ]}
+  otherwise={{ title: "A good first tool", text: "You'll use it soon, and if it's wrong, you'll notice and nothing bad happens.", icon: "check", tone: "teal" }}
+/>
+
+Comparing two lists, turning one kind of list into another and adding up something from a file are all good ones. Write yours down now. You can paste what you write straight into an agent.
+
+<WriteThenCompare
+  id="u4-1.write-own-tool"
+  prompt="Choose a job you do by hand most weeks. Write what you'd tell an agent so that it could build a page that does it for you."
+  checklist={[
+    "Says who uses it, and what they do with the result.",
+    "Points to a real example: what goes in, and what should come out.",
+    "Names at least one awkward case, and says what to do about it.",
+    "Says one thing the page must never do.",
+    "Leaves it to the agent how to build it.",
+  ]}
+>
+
+"Build me a page I can open by double-clicking. Every Thursday I work out who still has to send me their hours, so that I can remind them before payroll closes at 4.
+
+I paste in two lists: everybody on the team, and the names of people who've sent their hours. It gives me the names that are missing, ready to paste into a message. Here are last Thursday's two lists and the five names I ended up with.
+
+Some people sign with a short name, so Alex and Alexandra could be the same person. Don't decide that yourself. Show me the pairs you aren't sure about. People on leave don't send hours, and they have 'leave' after their name in the first list.
+
+Never show how many times somebody has been late. Build the whole thing, try it with my example, and tell me what you decided for me."
+
+Yours can be shorter. If you left out the awkward case, look at the last time you did this job. There's nearly always something you did without thinking about it.
+
+</WriteThenCompare>
+
+To build it, make a new folder, put your example in it, start `claude` there, and paste what you wrote. What you show an agent leaves your computer, so take out names and details that your company wouldn't want you to share.
+
+</Step>
+
+<Step>
+
+<Check
+  id="u4-1.check-first-tool"
+  objective="u4.make"
+  question="You manage a small theater, and you want to build your first tool this afternoon. Which of these is the best one to start with?"
+  options={[
+    "A page that refunds people when a show is canceled",
+    "A page that works out next year's budget from this year's",
+    "A page that turns Friday's sign-up list into a rota you read and print",
+    "A page that answers customers' emails while you're at home",
+  ]}
+  answer={2}
+  why={{
+    0: "If it's wrong, somebody gets the wrong amount of money, and you might not hear about it. Leave this until you've built a few things.",
+    1: "You'd use it once a year, so it would take longer to build and check than it saves you.",
+    3: "Customers would see its mistakes before you did, and it would have to sign in to your email.",
+  }}
+  explain="You need the rota every week, and you read it before you print it. So if the page puts somebody in the wrong place, you'll see it, and nobody has been told yet."
+/>
+
+<Check
+  id="u4-1.check-feedback"
+  objective="u4.make"
+  question="An agent built a page that makes your shopping list from the week's recipes. You used it, and came home with three bags of onions, because three recipes each had an onion in them. What do you tell the agent?"
+  options={[
+    "“The shopping list doesn't work properly. Please look at it again and fix it.”",
+    "“Three recipes each used one onion, and it listed three bags. I wanted it to add up what we need, and then tell me how many to buy.”",
+    "“Put a number next to each thing on the list, and a box where I can type how many of them I'd like to buy.”",
+    "“Take two of the onions off this week's list, and remember that I only ever need to buy one bag.”",
+  ]}
+  answer={1}
+  why={{
+    0: "It can't see your three bags. As far as it knows, the list did what you asked.",
+    2: "That could work, but now you do the adding up yourself, which is the job you wanted the page to do.",
+    3: "That fixes the onions this week. Next week it'll be three bags of carrots.",
+  }}
+  explain="It says what the page did, what you wanted, and enough about why that the agent can get the carrots right as well."
+/>
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- Start with a job that's **small**, that you do **every week**, and that **does no harm if it's wrong**.
+- Tell the agent **what only you know**: who uses it, a real example, the awkward cases, and what it must never do.
+- Leave **how to build it** to the agent, and let it build the whole thing.
+- **Use it on something real** right away. That's how you find out what you forgot to say.
+- To change it, say **what happened, what you wanted and why**.
+</Callout>
+
+**Try it this week:** build the tool you wrote down, and use it for the next time you do that job. The next lesson shows you how to find out whether you can trust what it tells you.
+
+</Step>

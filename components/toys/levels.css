@@ -1,6 +1,7 @@
 /* "Let customers use it for a week" (P5.1): each action is a track from the customer's side to the assistant's. HUD tokens only. */
 .levels, .levels-bar { --t: var(--flt); --tg: transparent; }
 .levels [data-tone="teal"], .levels-bar [data-tone="teal"] { --t: var(--teal); --tg: rgb(55 220 192 / 0.45); }
+.levels [data-tone="cyan"] { --t: var(--cyan); --tg: var(--glow-2); }
 .levels [data-tone="amber"], .levels-bar [data-tone="amber"] { --t: var(--amber); --tg: rgb(255 182 72 / 0.4); }
 .levels [data-tone="red"], .levels-bar [data-tone="red"] { --t: var(--red); --tg: rgb(255 133 149 / 0.45); }
 

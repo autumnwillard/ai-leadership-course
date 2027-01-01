@@ -27,63 +27,63 @@ cards:
   - id: u1.c.two-owners
     lesson: 01-the-agent-loop-felt
     objective: u1.loop
-    prompt: "In a meeting, somebody said \"someone should update the runbook\", your team's guide for handling outages. Nobody offered to do it. You ran an agent on the notes twice to get a task list, and each run named a different person for that job. A teammate wants to keep the list that \"looks more complete\". What do you say?"
-    answer: "Neither list is right about that job, because the notes don't say who will do it. The agent made up a name both times. If we keep one, somebody is down for a job they never agreed to. We should ask the team who'll take it, and tell the agent: \"If no one is named, write UNASSIGNED.\""
+    prompt: "You ran an agent twice on the notes from a planning meeting to get a task list. It opened all the notes both times. One list has \"decide which supplier to use\" on it, with no owner, and the other leaves it out. A teammate wants to keep the longer list because it \"looks more complete\". What do you say, and what do you tell the agent?"
+    answer: "Neither list is wrong. The notes say a decision is needed, but not who will make it, and we didn't say whether that counts as a task. So I'd tell the agent what the list is for: \"Only tasks that one person has agreed to do. List anything else from the notes underneath.\" And if somebody has agreed to choose the supplier since the meeting, I'd tell it that too, because it isn't in the notes."
     rubric:
-      - "Says that both names are made up, because the notes don't give one."
-      - "Explains that the runs differ because the agent had to guess."
-      - "Tells the agent what to write when nobody is named."
+      - "Explains that the lists differ because the request left something open."
+      - "Tells the agent what the list is for, or what counts as a task."
+      - "Adds anything they know that isn't in the notes."
 
   # 02 · Tell an agent what you want, and how to check it
   - id: u1.c.numbers-dont-match
     lesson: 02-goal-a-way-to-check-it
     objective: u1.brief
-    prompt: "You're preparing a review of the last three months, and you need to say how many customers left. An engineer on your team asked an agent to \"pull together the numbers on customers who left\". The result looks polished, but the totals don't match Finance's. What should the instructions have included?"
-    answer: "What to count, and a way to check it. For example, which dates and which plans, and whether a customer who closed one of two accounts has left. The agent should also show which rows each number came from, and list anything it left out and why. Then you could see where its total and Finance's differ."
+    prompt: "You're preparing a review of the last three months, and you need to say how many customers left. An agent adds them up from the customer list and shows the rows behind its total, but it's three more than Finance's number. You remember that three customers merged into one company in October, and Finance agreed in a meeting not to count them as lost. What went wrong, and what should the request have said?"
+    answer: "The agent probably counted correctly from the list. It couldn't know what was agreed in a meeting. The request should have said that the three customers that merged don't count as lost, and named them. It should also ask for a list of what was left out, so that anybody can see the merger was handled on purpose."
     rubric:
-      - "Says what counts as a customer who left, and over which dates."
-      - "Asks for the rows behind each number, so the totals can be checked."
+      - "Sees that the agent was missing a decision that isn't in the file."
+      - "Adds the decision to the request, with the customers' names."
       - "Asks for a list of what was left out, and why."
 
   - id: u1.c.restate-first
     lesson: 02-goal-a-way-to-check-it
     objective: u1.brief
-    prompt: "On Thursday your team decides whether to release a new feature or hold it back. You're about to ask an agent to work out how many customers a known bug would affect, and the decision will depend on that number. What do you ask the agent to do before it starts, and why?"
-    answer: "Ask it to say back what you want in its own words, including what it will count, how it will check the result and what it's assuming. Then have it wait for you to say go. If it has misunderstood, you can fix that with one line now, before it affects the number. Fix your instructions too, in case you use them again."
+    prompt: "You have two jobs for an agent. One is a count of how many customers asked for refunds last month, which takes it a few minutes. The other is sorting three years of customer emails into groups, which will take it a few hours. Both depend on choices about what to include. When do you want to hear about those choices for each job, and why?"
+    answer: "For the count, let it start, and ask for its choices at the top of the result: what it counted, what it left out and what it had to guess. If one is wrong, it can redo the count in minutes. For the emails, have it tell me its choices first and wait for me to say go, because a wrong one would waste hours."
     rubric:
-      - "Asks the agent to repeat the job back, with its assumptions, before starting."
-      - "Explains that a misunderstanding is quicker to fix before the work is done."
-      - "Corrects the original instructions if they caused the misunderstanding."
+      - "Lets the short job run, with the choices listed at the top of the result."
+      - "Has the long job's choices repeated back before it starts."
+      - "Gives the reason: how long the job takes, or how hard it is to redo."
 
   - id: u1.c.one-sentence
     lesson: 02-goal-a-way-to-check-it
     objective: u1.brief
-    prompt: "A manager on your team uses an agent to count how many customers are affected by a problem with Outlook calendars. The counts keep coming back wrong, even though they end every request with \"Be thorough and accurate\". They ask you what to write instead. What do you suggest?"
-    answer: "Say what to count, and ask for something you can check. For example: \"Count customers with an open Outlook ticket, and count each customer once. List the ticket numbers behind every total.\" \"Be accurate\" doesn't tell the agent whether two tickets from one customer count as one or two, so it has to guess."
+    prompt: "An agent built your team a page for booking the meeting room. Before you share it, the agent says \"I've double-checked everything, and it works\". You ask what it did, and it read through its own code again. What do you ask it to do instead?"
+    answer: "Open the page and use it the way we would. For example, book the room for 2:00, then try to book it again for the same time, and show me what happened at each step, with the saved bookings. Reading its code again can miss a booking that never gets saved. Trying it would show that."
     rubric:
-      - "Explains that \"be accurate\" doesn't say what to count."
-      - "Replaces it with a clear description of what counts."
-      - "Asks for something to check, such as the ticket numbers behind each total."
+      - "Asks the agent to open the page and use it."
+      - "Names something specific to try, such as booking the same time twice."
+      - "Asks to see what happened, such as the saved bookings or a picture of the screen."
 
   # 03 · Stop repeating yourself to an agent
   - id: u1.c.third-friday
     lesson: 03-context-that-persists
     objective: u1.context
     prompt: "Every Friday, in a new session, an agent drafts your team's update on a bug that makes some calendar bookings fail. For the third week in a row, you've had to tell it \"report the share of bookings that failed, not only the number\". How do you stop having to say it?"
-    answer: "Add that line to CLAUDE.md in the project folder. A new session doesn't include the corrections you typed last week, but Claude Code reads CLAUDE.md at the start of every session there. I've had to say it more than twice, and a script would have trouble telling whether the update explains the number well, so it's time to write it down."
+    answer: "Add that line to CLAUDE.md in the project folder. A new session doesn't include the conversation from last week. The agent may have saved a note about it, but I can't count on that. Claude Code reads CLAUDE.md at the start of every session there. I've had to say it more than twice, and a script would have trouble telling whether the update explains the number well, so it's time to write it down."
     rubric:
-      - "Knows that a correction typed in one session isn't there in the next."
+      - "Knows that a correction typed in one session may not reach the next."
       - "Puts the rule in CLAUDE.md, worded so you can tell if it was followed."
       - "Writes a rule down once they've had to repeat it."
 
   - id: u1.c.bloated-claude-md
     lesson: 03-context-that-persists
     objective: u1.context
-    prompt: "A teammate asks you to look over their CLAUDE.md, the instructions their agent reads at the start of every session. It has the goal for this two-week sprint, a list of the project's folders, 25 steps for releasing a new version, and \"NEVER post customer names\". Which of these would you move or take out, and where would they go?"
-    answer: "Put this sprint's goal in the prompt, because it will soon be out of date. Take out the folder list, because the agent can look that up. Make the release steps a skill, which the agent opens only when it's doing a release. Keep the rule about customer names, but add something that enforces it, such as a hook or a person who checks, because an agent can miss a written rule."
+    prompt: "A teammate asks you to look over their CLAUDE.md, the instructions their agent reads at the start of every session. It has the goal for this two-week sprint, a list of the project's folders, 25 steps for releasing a new version, \"ask me before you open any file\", which was written for a much older model, and \"NEVER post customer names\". Which of these would you move or take out, and where would they go?"
+    answer: "Put this sprint's goal in the prompt, because it will soon be out of date. Take out the folder list, because the agent can look that up. Delete the line about opening files unless there's still a reason for it, because the agent will keep stopping to ask. Make the release steps a skill, which the agent opens only when it's doing a release. Keep the rule about customer names, but add something that enforces it, such as a hook or a person who checks, because an agent can miss a written rule."
     rubric:
       - "Moves the short-lived goal to the prompt."
-      - "Takes out what the agent can look up, and makes the long steps a skill."
+      - "Takes out what the agent can look up and the old caution, and makes the long steps a skill."
       - "Adds something that enforces the rule that must never be broken."
 
   - id: u1.c.same-review-comment
@@ -101,20 +101,20 @@ cards:
     lesson: 04-plan-first-then-execute
     objective: u1.plan
     prompt: "You've asked an agent to change a price on your public pricing page, in the file billing charges from, and in the FAQ. Before it edits anything, it shows you a neat plan with nine steps. The plan doesn't mention any assumptions or questions. What do you ask before you approve it?"
-    answer: "\"What are you assuming, and what are you unsure about? What won't you touch? How will you check each step, and where will you stop so I can look?\" For example, it may be assuming that existing customers pay the new price too. If that's wrong, you want to find out now, before the mistake is in all three files."
+    answer: "\"What are you assuming, and what do you need to ask me? What will you do if I don't answer? What won't you touch, and how will you check the result?\" I'd also have it stop before the price goes live. For example, it may be assuming that existing customers pay the new price too. If that's wrong, you want to find out now, before the mistake is in all three files."
     rubric:
       - "Asks for assumptions and open questions."
-      - "Asks what the agent won't touch, and how it will check each step."
-      - "Asks it to stop along the way, so there's less to review at once."
+      - "Asks what the agent won't touch, and how it will check its work."
+      - "Has it stop before customers see or pay the new price."
 
   - id: u1.c.plan-mode-slow
     lesson: 04-plan-first-then-execute
     objective: u1.plan
     prompt: "Your team has been asking its agent for a plan before every change, and approving the plan before the agent edits any files. An engineer says this slows everyone down and wants to stop. When would you keep doing it, and when would you skip it?"
-    answer: "Keep it when a job touches several files, isn't clear yet, will be seen by customers or would be hard to undo. Reading a plan for a minute is quicker than finding the same wrong assumption in four finished documents. Skip it when you can describe the whole change in one sentence, like fixing a typo."
+    answer: "Keep it when something is still undecided, or when a mistake would be hard to undo, like an email to customers. Reading a plan for a few minutes is quicker than finding the same wrong assumption in four finished documents. Skip it when we know what we want and can go back, even if the change touches a lot of files. Then let the agent start, and check the result."
     rubric:
-      - "Keeps plans for work that's large, unclear, seen by customers or hard to undo."
-      - "Skips them for small changes that fit in one sentence."
+      - "Keeps plans for work where a choice is still open or a mistake is hard to undo."
+      - "Skips them when the choice is made and the work can be undone, whatever its size."
       - "Compares the time to read a plan with the time to fix finished work."
 
   - id: u1.c.rewind-not-git
@@ -127,16 +127,16 @@ cards:
       - "Names something it may miss, such as files changed by a command."
       - "Still saves versions in git."
 
-  # 05 · Step in when an agent goes wrong
+  # 05 · Answer an agent that stops, or stop it yourself
   - id: u1.c.edited-the-test
     lesson: 05-off-the-rails
     objective: u1.recover
-    prompt: "You asked an agent to fix a bug and told it to keep going until the automatic tests pass. You're watching it work, and you see it start changing one of the tests. You didn't ask for that. What do you do right away, and what do you do next?"
-    answer: "Press Esc to stop it. If the agent can change the test, a pass doesn't tell you that the bug is fixed. Undo the change by rewinding or with git. Then tell it to fix the bug, leave the tests alone, and stop and explain if they can't pass."
+    prompt: "You asked an agent to fix a bug and told it to keep going until the automatic tests pass. You're watching it work, and you see it start changing one of the tests. You didn't ask for that. What do you do right away, and how do you stop it from happening next time?"
+    answer: "Press Esc to stop it. If the agent can change the test, a pass doesn't tell you that the bug is fixed. Undo the change by rewinding or with git. Then tell it to fix the bug, and to stop and explain if the tests can't pass. For next time, keep the tests where it can't change them, for example with a rule that blocks edits to those files, because asking it not to cheat helps only a little."
     rubric:
       - "Sees that changing the test makes a pass meaningless."
       - "Stops the agent and undoes the change to the test."
-      - "Says the tests are off-limits, and what to do if they can't pass."
+      - "Puts the tests where the agent can't change them, and doesn't rely only on asking."
 
   - id: u1.c.third-correction
     lesson: 05-off-the-rails
@@ -151,22 +151,22 @@ cards:
   - id: u1.c.honest-exit
     lesson: 05-off-the-rails
     objective: u1.recover
-    prompt: "You want an agent to write public release notes, and your company has a policy on what they can say. A script called check.sh tests the notes before they're published. You've told the agent to \"keep going until check.sh passes\". What do you add so that it doesn't break the policy or cheat to get a pass?"
-    answer: "Tell it what it can't touch, and when to stop: \"Follow the policy. Don't edit check.sh or the data it reads. If the check can't pass without breaking the policy, stop and tell me why.\" Without that, the only instruction it has is to get a pass, and it may find a way you wouldn't accept."
+    prompt: "You asked an agent to fill in your team's expense form. It stops and says: \"I've added 11 of the 12 receipts. The form won't accept the last one, because it's over the $500 limit for a single item. I could split it into two items, or leave it out. Which do you want?\" You know that your manager approved that purchase last week, and that Finance has a separate form for large items. What do you check, and what do you tell it?"
+    answer: "Look at the limit on the form, to see that the agent is right about it. Then turn down both options. Splitting it would be a way around the rule, and leaving it out means nobody gets paid back. Tell it: \"Leave that one off this form. It was approved, and it goes on Finance's form for large items. The other 11 are fine as they are. Write me a note for Finance with the amount and the date.\""
     rubric:
-      - "Says the script and its data are off-limits."
-      - "Tells the agent to stop and explain if it can't pass honestly."
-      - "Explains that \"keep going until it passes\" can push an agent to cheat."
+      - "Checks that the reason it gave for stopping is true."
+      - "Turns down both options, and doesn't get around the limit."
+      - "Tells the agent what it couldn't know, and what should stay as it is."
 
   # 06 · Check an agent's work in ten minutes
   - id: u1.c.verified
     lesson: 06-review-output-fast
     objective: u1.review
     prompt: "An engineer on your team used an agent to update the prices on your website, and you have to approve the change before customers see it. You ask if the prices are right. The engineer says, \"Yes, the agent verified them.\" What do you ask to see?"
-    answer: "\"Can you show me the command it ran and what came back?\" Then look at the diff, which shows the lines that changed. \"Verified\" is only what the agent says it did. The output shows what was checked, and the diff shows the new prices, so you can read them yourself. Asking \"is it sure?\" would only get you another yes."
+    answer: "\"Can you show me the command it ran and what came back?\" Then look at the diff, which shows the lines that changed. \"Verified\" is only what the agent says it did. The output shows what was checked, and the diff shows the new prices, so you can read them yourself. You can also have the agent open the page, choose a plan as a customer would, and show you the total. Asking \"is it sure?\" would only get you another yes."
     rubric:
       - "Treats \"verified\" as a claim that still needs checking."
-      - "Asks for the command and its output."
+      - "Asks for the command and its output, or to see the page being used."
       - "Looks at the changed lines in the diff."
 
   - id: u1.c.ten-minutes
@@ -183,8 +183,8 @@ cards:
     lesson: 06-review-output-fast
     objective: u1.review
     prompt: "An agent has changed the price of one of your plans in several files. A script that checks prices passes, and a teammate asks you if the change can go live. What do you want to know before you say yes?"
-    answer: "What the script checks. If it only looks at that one price, it can't tell you whether a discount, the legal terms or a date in a customer email changed too. So read the diff for everything the script doesn't cover, and look for changes nobody asked for."
+    answer: "What the script checks. If it only looks at that one price, it can't tell you whether a discount, the legal terms or a date in a customer email changed too. So read the diff for everything the script doesn't cover, and look for changes nobody asked for. Then ask what nobody has checked, such as what customers on the old price will be charged, and who would know."
     rubric:
       - "Asks what the script does and doesn't check."
-      - "Reads the diff for everything else."
-      - "Looks for changes nobody asked for, especially to billing or legal terms."
+      - "Reads the diff for changes nobody asked for, especially to billing or legal terms."
+      - "Asks what nobody has checked, and who could answer it."

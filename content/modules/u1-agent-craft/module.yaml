@@ -8,20 +8,20 @@ objectives:
   - id: u1.loop
     text: "Look back at what an agent did, step by step, and tell what it had read when it did it."
   - id: u1.brief
-    text: "Tell an agent what you want, along with a way to check that it got there."
+    text: "Tell an agent what you want and what only you know, along with a check it can run."
   - id: u1.context
     text: "Write down the rules you keep repeating, so an agent reads them at the start of every session."
   - id: u1.plan
     text: "Get a plan from an agent and correct it before a bigger job starts."
   - id: u1.recover
-    text: "Notice when an agent is going wrong, and choose whether to interrupt it, rewind it or start over."
+    text: "Answer an agent that stops with a question, and choose when to interrupt it, rewind it or start over."
   - id: u1.review
     text: "Check an agent's work quickly by comparing what it says it did with what it changed."
 
 lessons:
   - slug: 01-the-agent-loop-felt
     title: "Watch an agent work"
-    summary: "Give an agent a small job, watch what it does, and find out why it does it differently the second time."
+    summary: "Give an agent a small job twice, look at what it read, and tell it something that only you know."
     minutes: 23
     goals:
       - text: "Look back at the steps an agent took, and tell whether it opened the files it needed."
@@ -47,16 +47,18 @@ lessons:
       folder: u1-1-agent-loop
   - slug: 02-goal-a-way-to-check-it
     title: "Tell an agent what you want, and how to check it"
-    summary: "Ask an agent the same question with one sentence and then with clear instructions, and see which one gets the number right."
+    summary: "Ask an agent the same question twice. The second time, add what only you know and a check it can run, and see how the answer changes."
     minutes: 28
     goals:
-      - text: "Write a request that tells an agent what to count and how to check its answer."
+      - text: "Write a request that tells an agent what to count, and what you know that isn't in any file."
         practice: "Write a request that gets the right number"
-      - text: "Catch a misunderstanding early, by having the agent repeat your request back before it starts."
-        practice: "Try it both ways"
+      - text: "Choose a check that an agent can run on its own work before it tells you it's done."
+        practice: "Give it a check it can run"
       - text: "Decide whether to trust a total by looking up a few of the items behind it."
         practice: "Write a request that gets the right number"
     sources:
+      - fact: tell-claude-what-it-cant-see
+        for: "An agent can look up what's in the files, and needs you for the rest"
       - fact: give-claude-a-check
         for: "An agent with a check can fix its own mistakes"
       - fact: claude-interviews-you
@@ -70,19 +72,19 @@ lessons:
       whereWhy: "The agent reads a CSV and notes in the lab folder and writes its summary there, so you can check its numbers against the files."
       folder: u1-2-goal-and-check
   - slug: 05-off-the-rails
-    title: "Step in when an agent goes wrong"
-    summary: "Learn three common ways an agent goes wrong, and when to interrupt it, rewind or start over."
-    minutes: 20
+    title: "Answer an agent that stops, or stop it yourself"
+    summary: "Read what an agent tells you when it can't go on, answer it, and practice interrupting, rewinding and starting over."
+    minutes: 25
     goals:
+      - text: "Work out why an agent has stopped, and answer with what it couldn't have known."
+        practice: "Read why it stopped, then answer"
       - text: "Choose whether to interrupt an agent, rewind it or start over, from what it has just done."
-        practice: "When \"all checks pass\" isn't good news"
+        practice: "Step in when you need to"
       - text: "Spot when an agent is doing work you didn't ask for, cheating a check or repeating the same mistake."
-        practice: "When \"all checks pass\" isn't good news"
+        practice: "Step in when you need to"
     sources:
-      - fact: metr-reward-hacking-2025
-        for: "Models tampering with the check that scores them"
-      - fact: impossiblebench-clear-instructions
-        for: "Clearer instructions reduce cheating but don't always stop it"
+      - fact: metr-reward-hacking-2026
+        for: "How often 2026 models cheated on tasks chosen to bring it out"
       - fact: two-corrections-then-clear
         for: "Starting over after two failed corrections"
       - fact: checkpoints-limits
@@ -91,10 +93,10 @@ lessons:
     lab:
       id: u1-5
       mode: acceptEdits
-      title: "Step in when an agent goes wrong"
-      minutes: 10
+      title: "Answer an agent that stops, or stop it yourself"
+      minutes: 15
       where: terminal
-      whereWhy: "The agent runs a check script and edits files, which is where loops, scope creep and test-gaming show up."
+      whereWhy: "The agent runs a check script and edits real files, so you can stop it, undo its edits and look at what came back."
       folder: u1-3-off-the-rails
   - slug: 06-review-output-fast
     title: "Check an agent's work in ten minutes"
@@ -109,8 +111,8 @@ lessons:
         practice: "Try it on other work"
     sources:
       - fact: ask-for-evidence
-        for: "Asking for the command and its output"
-      - fact: sycophancy-are-you-sure
+        for: "Asking for the command and its output, or a picture of the screen"
+      - fact: supersycophantic-2026
         for: "Why \"Are you sure?\" is a poor check"
     objectives: [u1.review]
     lab:
@@ -135,6 +137,10 @@ lessons:
         for: "Comparing the agent to a brilliant new hire"
       - fact: claude-md-loads-every-session
         for: "Where CLAUDE.md files go, and who gets them"
+      - fact: auto-memory
+        for: "Notes the agent saves for itself, and checking for outdated rules"
+      - fact: old-cautions-pile-up
+        for: "Old cautions that make an agent stop and ask too often"
       - fact: claude-code-which-feature
         for: "When to use CLAUDE.md, a skill or a hook"
       - fact: claude-md-under-200-lines
@@ -154,10 +160,10 @@ lessons:
   - slug: 04-plan-first-then-execute
     deeper: true
     title: "Check the plan before the work starts"
-    summary: "Get a plan from an agent, correct what it got wrong, then let it work one step at a time and practice undoing a step."
+    summary: "Get a plan from an agent, answer its questions with what only you know, then let it work and practice undoing a step."
     minutes: 23
     goals:
-      - text: "Read an agent's plan and correct what it's assuming before it starts work."
+      - text: "Read an agent's plan, and correct what it's assuming with facts that only you have."
         practice: "Correct a plan before it's used"
       - text: "Decide which jobs are worth asking for a plan first."
         practice: "Try it on other jobs"

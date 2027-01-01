@@ -3,7 +3,7 @@ code: U2
 title: "Your work with agents"
 block: use
 hours: 4.25
-summary: "Use an agent for the work you already do: summarizing feedback, looking into numbers, writing, and opening your team's files. Most labs have a mistake hidden in them for you to catch, and you finish with a folder set up for your own job."
+summary: "Use an agent for the work you already do: summarizing feedback, looking into numbers, writing, and opening your team's files. You learn what to tell an agent, how to check what matters in a few minutes, and you finish with a folder set up for your own job."
 artifact: "a folder for your own work, with your rules, the steps for one job, one connection to your documents, and a log of what you've had to fix"
 objectives:
   - id: u2.research
@@ -26,12 +26,12 @@ objectives:
 lessons:
   - slug: 01-research-and-synthesis
     title: "Check an agent's summary of customer feedback"
-    summary: "Have an agent summarize a pile of customer feedback, then find the quotes that nobody said and count how many customers have each problem."
+    summary: "Have an agent summarize a pile of customer feedback and check its own quotes, then decide what counts as the same problem and who really asked for what."
     minutes: 28
     goals:
-      - text: "Find the quotes in an agent's summary that were changed or made up, by searching for each one in the original files."
+      - text: "Check the quotes in a summary against the original files, and read the ones you'll use in place."
         practice: "Check five quotes yourself"
-      - text: "Work out how many customers have a problem when the same ones have reported it several times."
+      - text: "Work out how many customers have a problem, and decide which complaints count as the same one."
         practice: "How many customers is that?"
       - text: "Tell whether a customer asked for something, or just agreed when an interviewer suggested it."
         practice: "What were they asked?"
@@ -50,14 +50,14 @@ lessons:
       title: "Check an agent's summary of customer feedback"
       minutes: 15
       where: terminal
-      whereWhy: "The agent reads the feedback in the lab folder, and you run a script that looks for its quotes in those files."
+      whereWhy: "The agent reads the feedback in the lab folder, and runs a script that looks for its quotes in those files."
       folder: u2-1-research-synthesis
   - slug: 02-data-analysis
     title: "Find out what's behind a number"
-    summary: "Ask an agent if a change helped customers stay, and find out how the same spreadsheet can say 10 points or 3."
+    summary: "Ask an agent if a change helped customers stay, and see how one rule that nobody wrote down turns 3 points into 10."
     minutes: 25
     goals:
-      - text: "Get an agent to show you who it counted and who it left out before you use its number."
+      - text: "Have an agent list the choices behind its number, and give it the rule that only you know."
         practice: "Try it"
       - text: "Explain why two people can get different answers from the same spreadsheet."
         practice: "Get three different answers yourself"
@@ -91,8 +91,10 @@ lessons:
         for: "The server used in the lab, and its tools"
       - fact: willison-lethal-trifecta
         for: "The three things that let private data get out"
-      - fact: claude-code-approval-fatigue
-        for: "How often people say yes to requests"
+      - fact: approvals-against-auto-mode-test
+        for: "How often people say yes to requests, and how often they stop a dangerous one"
+      - fact: claude-code-cli-first
+        for: "Using a command-line tool when there is one"
       - fact: auto-mode-classifier
         for: "How auto mode decides, and that it can be wrong"
       - fact: mcp-trust-and-injection
@@ -136,7 +138,7 @@ lessons:
   - slug: 03-writing
     deeper: true
     title: "Get honest criticism of your writing"
-    summary: "Ask an agent what's wrong with your proposal instead of what it thinks, then check that its fixes are true."
+    summary: "Give an agent your proposal, your evidence and your readers, find out what they'd object to, and check that its fixes are true."
     minutes: 28
     objectives: [u2.writing]
     goals:
@@ -147,8 +149,8 @@ lessons:
       - text: "Find the claims in an edited document that go further than your evidence."
         practice: "Make each line match your evidence"
     sources:
-      - fact: sycophancy-study
-        for: "AI models backing down when you say they're wrong"
+      - fact: supersycophantic-2026
+        for: "AI models backing down when you say they're wrong, and what helps"
       - fact: ai-summaries-overgeneralize
         for: "AI summaries claiming more than the original did"
     lab:

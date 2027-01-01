@@ -29,10 +29,10 @@ for (const width of [1280, 390])
       await firstPress(() => press(t, "radio", "Everyone"), () => expect(t.getByRole("status")).not.toHaveText(before, { timeout: 500 }));
       for (const who of ["Everyone", "Self-serve only"])
         for (const split of ["Launch date", "Saw the checklist"])
-          for (const blanks of ["Count as gone", "Leave out"]) {
+          for (const days of ["One day of use", "Two or more"]) {
             await press(t, "radio", who);
             await press(t, "radio", split);
-            await press(t, "radio", blanks);
+            await press(t, "radio", days);
           }
       await expect(t.getByRole("status")).toContainText("up 3 points");
       await expect(t.getByRole("status")).toContainText("the team’s rules");

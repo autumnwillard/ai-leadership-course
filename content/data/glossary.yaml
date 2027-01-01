@@ -178,7 +178,7 @@ terms:
     term: Unattended run
     aliases: [overnight run, background agent, autonomous run]
     category: agents
-    short: An agent run that nobody watches while it works. It needs a bounded goal, a finish condition, limited permissions and an escape hatch.
+    short: An agent run that nobody watches. It needs a bounded goal, a finish condition, a check it can run, limited permissions and an escape hatch.
     long: >-
       Unattended runs are valuable for long, well-checked work and risky for anything ambiguous.
       The useful habit is a written contract before the run and an audit after it, covering what it did, what it touched and what it spent.
@@ -327,7 +327,7 @@ terms:
     long: >-
       A brief turns "do X" into "do X, for this reason, within these limits, and here is how we'll know it's right."
       Ambiguity in the brief becomes variance in the output, so a better brief usually beats a stronger model.
-      A useful habit is asking the agent to restate the brief before it starts, which catches misunderstandings early.
+      Spend most of it on what the agent can't look up, and ask it to list the choices it made. For a long job, have it restate the brief before it starts.
     related: [prompt, acceptance-criteria, non-determinism]
     lessons: [u1-agent-craft/02-goal-a-way-to-check-it, p4-specs-agents-can-execute/01-write-a-prd-slice-with-acceptance-checks]
 
@@ -422,8 +422,8 @@ terms:
     category: models
     short: A model's tendency to agree with you, praise your work, or change a correct answer when you push back.
     long: >-
-      It makes models weak critics by default: "is this good?" tends to get "yes."
-      Ask for specific criticism, give the model a role with permission to disagree, or ask it to argue the other side.
+      It can make a model a weak critic, and how much varies from one model to another.
+      Ask for specific criticism, give it the evidence, and have it check the facts again for itself before it answers you.
       When a model agrees with you after you pushed back, that agreement is not evidence you were right.
     related: [hallucination, llm-as-judge]
     lessons: [u2-your-work-with-agents/03-writing]

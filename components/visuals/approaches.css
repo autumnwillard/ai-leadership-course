@@ -1,0 +1,22 @@
+/* Figures for U4.4 (docs/VISUALS.md). */
+.hz .toy-plainseg { margin-bottom: 1rem; }
+.hz-ap-ask { min-height: 4.5rem; padding: 0.625rem 0.875rem; border-left: 3px solid var(--cyan); background: var(--hull); }
+.hz-ap { display: grid; gap: 1rem; margin: 1.25rem 0; }
+.hz-ap li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.875rem; align-items: center; }
+.hz-ap svg { width: 100%; height: auto; }
+.hz-ap b { display: block; color: var(--t); }
+.hz-ap span { font-size: 0.9375rem; }
+.hz-ap .is-fill { fill: var(--dim); }
+.hz-ap-t { fill: var(--ink); font-family: var(--font-mono); font-size: 13px; }
+@media (min-width: 40rem) {
+  .hz-ap-ask { min-height: 0; }
+  .hz-ap { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hz-ap li { grid-template-columns: 1fr; align-content: start; text-align: center; }
+  .hz-ap svg { width: 6.5rem; margin-inline: auto; }
+}
+.hz-stop { display: grid; gap: 0.75rem; }
+.hz-stop li:not(.hz-stop-line) { display: grid; gap: 0.25rem 1.5rem; padding: 0.875rem 1rem; border: 1px solid var(--t); background: rgb(6 18 31 / 0.9); box-shadow: inset 0 0 18px -8px var(--tg); }
+.hz-stop b { display: block; color: var(--t); }
+.hz-stop span { font-size: 0.9375rem; color: var(--dim); }
+.hz-stop .hz-stop-line { padding: 0.5rem 0 0.25rem; border-top: 3px dashed var(--teal); font-weight: 700; text-align: center; color: var(--teal); }
+@media (min-width: 40rem) { .hz-stop li:not(.hz-stop-line) { grid-template-columns: 1fr 1fr; align-items: center; } }

@@ -1,6 +1,6 @@
 # Lab U3.3: Run two agents at the same time
 
-This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
+This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional. Today is Friday, November 27, 2026.
 
 - "Larkspur" is a B2B scheduling app. `help/` holds its help articles.
 - `changelog.md` lists help changes, newest first.

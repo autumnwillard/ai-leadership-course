@@ -68,7 +68,7 @@ lessons:
     objectives: [p5.errors]
   - slug: 04-a-20-case-eval-with-an-agent-grader
     title: "Check whether an AI can grade answers for you"
-    summary: "Mark 20 answers yourself, have an AI mark the same 20, and count how many of the bad ones it misses."
+    summary: "Mark 20 answers yourself, have an AI mark the same 20, and count how many of the bad ones it misses. Then find out what it needed to be told."
     goals:
       - text: "Measure how many bad answers an AI grader misses, by marking the same answers yourself."
         practice: "Mark eight answers, then check the grader"

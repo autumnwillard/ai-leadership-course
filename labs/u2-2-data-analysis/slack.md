@@ -1,6 +1,6 @@
-# #product-leads, Thu Nov 5
+# #product-leads, Thu Nov 5, 2026
 
-**Gwen (VP Product):** Hearing the new onboarding checklist bumped week-4 retention by about 10 points 🎉 I'd like to put that in the board update on Thu Nov 12. Priya, can someone confirm the number?
+**Gwen (VP Product):** Hearing the new onboarding checklist bumped week-4 retention by about 10 points 🎉 I'd like to put that in the board update on Thu Nov 12, 2026. Priya, can someone confirm the number?
 
 **Priya (PM):** Theo is out until Monday. I'll get it checked today.
 

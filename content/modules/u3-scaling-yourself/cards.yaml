@@ -37,11 +37,11 @@ cards:
     lesson: 02-two-agents-at-once
     objective: u3.parallel
     prompt: "You're an engineering manager, and you have three agents rewriting your team's setup guides. New hires will follow the guides next week. An agent takes about 10 minutes to write one, and you need 25 minutes to read it and try the steps. Four finished guides are waiting for you, and you approved the last one after a quick glance. A teammate suggests adding two more agents, so that it's all done by Friday. What do you do?"
-    answer: "Say no to more agents, and run fewer. The agents already write faster than I can check, so two more would only make the pile bigger, and I'd be tempted to skim. I'd stop starting new guides, go back to the one I only glanced at, and work through the four that are waiting. Then I'd run only as many agents as I can keep up with. If Friday matters, I'd choose the guides new hires need first, or ask someone else to help check."
+    answer: "Not yet, because four finished guides are waiting that nobody has checked, and two more agents would only make that pile bigger. I'd start nothing new, go back to the one I only glanced at, and work through the four. Then I'd add a check instead of an agent. Each agent could follow its own guide on a clean computer and show me what happened at every step, so that I'd only read the parts where a mistake would hurt. When nothing unchecked is waiting, I can start another one."
     rubric:
-      - "Sees that checking is what's slow, so more agents won't help."
+      - "Looks at the unchecked work that's waiting, and adds no agents while there's any."
       - "Goes back to the guide that was approved after a glance."
-      - "Runs only as many agents as they can properly check."
+      - "Gives the agents a check they can run, so there's less to read."
 
   # 03 · Stop an agent from breaking a rule
   - id: u3.c.test-the-hook
@@ -69,10 +69,11 @@ cards:
     lesson: 04-the-overnight-contract-small
     objective: u3.contract
     prompt: "You have photos of 400 handwritten recipe cards from your grandmother. The cards themselves are gone, so the photos are all your family has. You want an agent to type every recipe into a new folder overnight, while you're asleep. Some of the handwriting is very hard to read. What do you write in its instructions, and what limits do you set so that you're not relying on the instructions alone?"
-    answer: "The goal is to type up every card. It's finished when each photo has either a recipe or a question for me. It may add files to the new folder, and it may not change the photos. If it can't read something, it should leave that recipe, write down its question and go on to the next one. It should also log which photo each recipe came from and anything it was unsure of. Then I'd start it with a command that only lets it edit the new folder, so it can't damage the photos, and that limits its steps and spending."
+    answer: "The goal is to type up every card. It's finished when each photo has either a recipe or a question for me. It may add files to the new folder, and it may not change the photos. If it can't read something, it should leave that recipe, write down its question and go on to the next one. After each card, it should open the photo again and compare the amounts with what it typed. It should also log which photo each recipe came from and anything it was unsure of. Then I'd start it with a command that only lets it edit the new folder, so it can't damage the photos, and that limits its steps and spending."
     rubric:
       - "Says what finished means, and what the agent may and may not change."
       - "Tells it to write down a question and carry on when it can't read a card, so it doesn't guess."
+      - "Gives it a check it can do itself, such as comparing each recipe with its photo."
       - "Protects the photos with a limit in the command, as well as a line in the instructions."
 
   - id: u3.c.course-catalog
@@ -163,9 +164,9 @@ cards:
     lesson: 08-build-a-reviewer
     objective: u3.subagents
     prompt: "Every quarter you and your agent write a budget request, and the numbers in it have to match Finance's spreadsheet. This time you worked on it together for two days. You asked the same agent to check it, and it said everything was fine. Then Finance found an old number that you'd given the agent on the first day. What would you do next quarter to catch that, and how would you find out beforehand whether it works?"
-    answer: "Have a subagent check it, which is a second agent that hasn't seen our conversation. My agent had the old number from me, so it didn't question it. A subagent would only have the request and the spreadsheet to compare. I need this every quarter, so I'd save it as a reviewer. To test it, I'd use this quarter's request with the old number still in it, and one that I know was right. It should find the mistake in the first and report nothing in the second."
+    answer: "Have a new subagent check it, which is a second agent that hasn't seen our conversation. I'd say that I don't want a fork, because a fork has seen it. My agent had the old number from me, so it didn't question it. A subagent would only have the request and the spreadsheet to compare. I need this every quarter, so I'd save it as a reviewer. To test it, I'd use this quarter's request with the old number still in it, and one that I know was right. It should find the mistake in the first and report nothing in the second."
     rubric:
-      - "Uses a subagent that hasn't seen the conversation."
+      - "Uses a new subagent that hasn't seen the conversation, and not a fork."
       - "Explains that the first agent had no reason to question a number it was given."
       - "Tests it on a request with a known mistake and on one with none."
 

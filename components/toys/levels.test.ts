@@ -28,6 +28,12 @@ describe("levels toy", () => {
   test("suggesting everything is safe, but customers do the work", () => {
     expect(runWeek(all("suggest"))).toMatchObject({ late: 0, extra: 740 });
   });
+  test("wrong answers are never called harmless, and a good week still counts them", () => {
+    const w = runWeek(OURS);
+    expect(w.ends.answer).toMatchObject({ end: "accepted" });
+    expect(w.ends.answer.text).toContain("testing the answers");
+    expect(summary(w)).toContain("30 wrong answers still reached customers");
+  });
   test("approving every answer stops people reading the drafts that matter", () => {
     const w = runWeek({ ...OURS, answer: "draft" });
     expect(w.ends.message).toMatchObject({ end: "late" });

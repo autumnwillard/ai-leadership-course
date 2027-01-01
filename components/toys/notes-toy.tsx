@@ -32,6 +32,7 @@ export function NotesToy() {
           The agent has three jobs on three different days, and it forgets everything in between. <b>Choose where to put each of the five notes so that all three drafts come out right.</b> The drafts change as you choose.
         </>
       }
+      note="To keep this simple, the agent doesn't save any notes of its own here. A real one sometimes does."
     >
       <p className="toy-key is-list">
         <span><b>Tell it once:</b> you say it before the first job only. By the second job, the agent has forgotten.</span>

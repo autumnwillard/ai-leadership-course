@@ -13,7 +13,7 @@ async function clean(page: Page) {
 }
 
 for (const width of [1280, 390]) {
-  test(`night: leave instructions, then check three (${width}px)`, async ({ page }) => {
+  test(`night: leave instructions, then check two (${width}px)`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/m/u3-scaling-yourself/04-the-overnight-contract-small");
     await page.waitForLoadState("networkidle"); // hydrated, so the first key press counts
@@ -35,7 +35,8 @@ for (const width of [1280, 390]) {
     await tick(/Use your judgment/);
     await tick(/Don't pay anyone/);
     await tick(/Don't change the photos/);
-    await expect(t.getByRole("checkbox", { name: /double-check/ })).toBeDisabled();
+    await tick(/Be very careful/);
+    await expect(t.getByRole("checkbox", { name: /compare the two/ })).toBeDisabled();
     await tick(/enter a wrong amount/);
     await expect(status).toContainText("no limit like that");
     await clean(page);
@@ -53,14 +54,15 @@ for (const width of [1280, 390]) {
     await tick(/can't use the payment system/);
     await tick(/Don't pay anyone/);
     await tick(/Don't change the photos/);
+    await tick(/Be very careful/);
     await tick(/note what you saw/);
     await tick(/You're finished when/);
     await sleep();
     await expect(status).toContainText("an amount for all eight");
     await page.keyboard.press("Enter");
-    await open([5, 6, 7]);
+    await open([5, 7]);
     await button("Pay everyone").press("Enter");
-    await expect(status).toContainText("2 wrong amounts went out");
+    await expect(status).toContainText("3 wrong amounts went out");
     await expect(status).toContainText("guess");
     await shot("guessed");
 
@@ -70,15 +72,27 @@ for (const width of [1280, 390]) {
     await tick(/leave it blank/);
     await sleep();
     await expect(status).toContainText("with 2 questions");
+    await page.keyboard.press("Enter");
+    await open([5, 7]);
+    await button("Pay everyone").press("Enter");
+    await expect(status).toContainText("One wrong amount went out");
+    await expect(status).toContainText("find some of its own mistakes");
+
+    // Now the agent checks each amount, and finds its own typing mistake.
+    await button("Change what you left").press("Enter");
+    await tick(/compare the two/);
+    await sleep();
+    await expect(t.getByText("sees $18.50, and corrects the sheet")).toBeVisible();
     await shot("quiet");
     await page.keyboard.press("Enter");
-    await open([1, 3, 8]);
+    await open([1, 6]);
+    await expect(t.getByText("the same as the sheet")).toBeVisible();
     await button("Pay everyone").press("Enter");
-    await expect(status).toContainText("3 wrong amounts went out");
+    await expect(status).toContainText("2 wrong amounts went out");
     await button("Try the morning again").press("Enter");
-    await open([5, 6, 7]);
+    await open([5, 7]);
     await button(/^Open receipt 1/).press("Enter"); // out of time
-    await expect(button(/^Opened receipt/)).toHaveCount(3);
+    await expect(button(/^Opened receipt/)).toHaveCount(2);
     await clean(page);
     await shot("morning");
     await button("Pay everyone").press("Enter");

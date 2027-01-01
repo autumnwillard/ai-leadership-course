@@ -1,0 +1,143 @@
+id: u4-build-with-ai
+code: U4
+title: "Build with AI"
+block: use
+hours: 2.6
+summary: "Make something you'll use, have an agent prove that it works, hand over a bigger job in one go, and put AI inside what you built. You don't need to write any code."
+artifact: "a small tool you built for your own work, with checks that show it does what you meant"
+objectives:
+  - id: u4.make
+    text: "Turn a job you do by hand into a small working tool, by telling an agent what only you know and trying what it makes."
+  - id: u4.prove
+    text: "Have an agent test what it built the way a person would use it, and show you proof you can check in a few minutes."
+  - id: u4.handover
+    text: "Decide how much of a job to hand over in one go, and which decisions to settle before the agent starts."
+  - id: u4.better
+    text: "Compare working versions, and give feedback that makes the next one better."
+  - id: u4.aistep
+    text: "Mark examples of good and bad answers first, then build a step that uses AI and measure it against them."
+
+lessons:
+  - slug: 01-make-something-youll-use
+    title: "Make something you'll use"
+    summary: "Turn a job you do by hand into a small working tool, try it, and change it until it fits how you work."
+    goals:
+      - text: "Tell an agent the things about your job that it can't find out by itself, and leave the rest to it."
+        practice: "Tell it what only you know"
+      - text: "Get a tool changed by saying what happened and what you wanted."
+        practice: "Say what happened and what you wanted"
+      - text: "Choose a first tool to build that's small, that you'd use often, and that does no harm if it's wrong."
+        practice: "Choose a job of your own"
+    sources:
+      - fact: tell-claude-what-it-cant-see
+        for: "What to write down for an agent, and what it can find by itself"
+    minutes: 30
+    objectives: [u4.make]
+    lab:
+      id: u4-1
+      title: "Build a page that writes your weekly update"
+      minutes: 15
+      where: terminal
+      whereWhy: "The agent builds a page in the folder and tries it on the files there. You open the page by double-clicking it."
+      folder: u4-1-make-a-tool
+      mode: acceptEdits
+  - slug: 02-have-it-prove-it-works
+    title: "Have the agent prove that it works"
+    summary: "Ask for a try-out and cases where you know the answer, so you can check what was built without reading the code."
+    goals:
+      - text: "Find out if a tool gets things wrong by trying cases where you already know the answer."
+        practice: "Test the machine before you open"
+      - text: "Ask an agent to show you that what it made works, and to say what it hasn't checked."
+        practice: "Write the message that asks for proof"
+    sources:
+      - fact: try-the-app-over-tests
+        for: "Why using the finished thing tells you more than small tests"
+      - fact: ask-for-evidence
+        for: "Why to ask for a picture or a result"
+      - fact: fresh-reviewer-hasnt-seen-it
+        for: "Having an agent that didn't make it look for problems"
+      - fact: claude-code-chrome-extension
+        for: "How Claude Code can use your browser"
+      - fact: edit-deny-rule-has-gaps
+        for: "What a rule against editing a file does and doesn't stop"
+    minutes: 30
+    objectives: [u4.prove]
+    lab:
+      id: u4-2
+      title: "Get proof for a page that somebody else built"
+      minutes: 15
+      where: terminal
+      whereWhy: "The agent opens the page in a browser on your computer, uses it, and saves pictures you can look at."
+      folder: u4-2-prove-it
+      mode: acceptEdits
+  - slug: 03-hand-over-the-whole-job
+    title: "Hand over the whole job"
+    summary: "Work out how much to give an agent in one go, settle what only you can decide, and come back to finished work."
+    goals:
+      - text: "Decide whether to hand a job over whole, have the agent stop partway, or do it yourself."
+        practice: "How much should you hand over at once?"
+      - text: "Have an agent interview you, so that the decisions only you can make are settled before it starts."
+        practice: "Hand over a whole build"
+      - text: "Write one message that hands over a whole job, with a way for the agent to check its own work."
+        practice: "Write the handover for a job of your own"
+    sources:
+      - fact: wharton-delegate-three-variables
+        for: "The three things to compare, and the two examples"
+      - fact: claude-interviews-you
+        for: "Asking the agent to interview you"
+      - fact: auto-mode-classifier
+        for: "A second model checking each action in auto mode"
+    minutes: 35
+    objectives: [u4.handover]
+    lab:
+      id: u4-3
+      mode: acceptEdits
+      title: "Hand over the whole job"
+      minutes: 20
+      where: terminal
+      whereWhy: "The agent reads a folder of notes, builds a working page there and tries it in a browser while you're away."
+      folder: u4-3-test-shelf
+  - slug: 04-make-it-good
+    title: "Go from working to good"
+    summary: "Compare three working versions, say what's wrong in a way an agent can use, and know when to stop."
+    goals:
+      - text: "Ask for versions that work in different ways, so that you have a real choice."
+        practice: "Three versions to start from"
+      - text: "Give feedback that says what you were doing, what happened and what should happen."
+        practice: "Make it good by Saturday"
+      - text: "Decide when a tool is good enough to use, and what to leave for later."
+        practice: "Make it good by Saturday"
+    sources:
+      - fact: parallel-prototyping-study
+        for: "Why it helps to see several ideas before you polish one"
+    minutes: 25
+    objectives: [u4.better]
+  - slug: 05-put-ai-in-what-you-build
+    title: "Put AI inside what you build"
+    summary: "Mark what good answers look like first, then build a step that uses AI and see how it scores."
+    goals:
+      - text: "Pick the step in a job that needs AI, and leave the rest to an ordinary program."
+        practice: "Find the one step that needs AI"
+      - text: "Mark real examples before you build, and turn what you and a colleague disagree on into rules."
+        practice: "Mark the examples before you build"
+      - text: "Improve an AI step from the answers it got wrong, and decide when it's good enough to use."
+        practice: "Read what it got wrong, and fix the cause"
+    sources:
+      - fact: shopify-build-against-the-marks
+        for: "Two product managers grading the same conversation, and engineers testing against the grades"
+      - fact: claude-p-uses-your-plan
+        for: "What the lab's AI step counts toward"
+      - fact: claude-code-cost-is-an-estimate
+        for: "Why the cost is an estimate from list prices"
+      - fact: claude-products-need-api-key
+        for: "Why a product needs its own API key"
+    minutes: 35
+    objectives: [u4.aistep]
+    lab:
+      id: u4-5
+      title: "Build a tool that finds your promises"
+      minutes: 20
+      where: terminal
+      whereWhy: "The agent builds a small program in the lab folder, and the program asks Claude about one message at a time."
+      folder: u4-5-promise-finder
+      mode: acceptEdits

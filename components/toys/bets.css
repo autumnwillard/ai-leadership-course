@@ -1,4 +1,4 @@
-/* "Plan the first quarter" (P1.4): twelve weeks to spend on four ideas, and news each month. HUD tokens only. */
+/* "Plan the first quarter" and "Plan the second quarter" (P1.4): twelve weeks to spend, and news each month. HUD tokens only. */
 .bets-top, .bets-key, .bets-news, .bets-end, .bets-fates, .bets-ideas { --t: var(--cyan); --tg: rgb(95 230 255 / 0.4); }
 .toy .bets-h { margin-top: 1.25rem; scroll-margin-top: 12.5rem; font-family: var(--font-display); font-size: 1.125rem; }
 .bets-h:focus { outline: none; }
@@ -43,6 +43,14 @@
 .bets-ideas h5 small { display: block; font-weight: 400; font-size: 0.875rem; color: var(--cyan); }
 .bets-ideas li > p, .bets-ideas button { grid-column: 1 / -1; }
 .bets-ideas p { font-size: 0.9375rem; line-height: 1.45; }
+.bets-ideas details { grid-column: 1 / -1; }
+.bets-ideas summary { display: flex; align-items: center; min-height: 2.75rem; gap: 0.5rem; scroll-margin-top: 12.5rem; font-size: 0.9375rem; color: var(--cyan); cursor: pointer; list-style: none; }
+.bets-ideas summary::-webkit-details-marker { display: none; }
+.bets-ideas summary::before { content: "+"; width: 1.75rem; font-family: var(--font-display); font-size: 1.25rem; text-align: center; }
+.bets-ideas [open] summary::before { content: "−"; }
+.bets-ideas summary:hover { text-decoration: underline; }
+.bets-ideas details p { padding-block: 0.25rem; }
+.bets-ideas summary + p { padding-top: 0.5rem; }
 .bets-ideas .bets-need { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.875rem; color: var(--dim); }
 .bets-need span { display: flex; gap: 0.1875rem; }
 .bets-need i { width: 1.75rem; height: 0.625rem; border: 1px solid var(--flt); }
@@ -66,4 +74,5 @@
 
 @media (min-width: 40rem) {
   .bets-ideas, .bets-fates { grid-template-columns: 1fr 1fr; }
+  .bets-ideas > :last-child:nth-child(odd), .bets-fates > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 }

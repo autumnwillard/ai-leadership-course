@@ -54,7 +54,7 @@ Try it on a small set first, from a different job. You'll mark the answers, see 
 
 <GraderToy />
 
-The lab is the same job with 20 longer answers and a real grader. If you can't run it now, you've already practiced the main part, so you can skip to "What 20 answers can't tell you".
+The lab is the same job with 20 longer answers and a real grader. If you can't run it now, you've already practiced the main part. Read what Sam tells you at the start of the next step, and then go on to "Check both of you against the answer key".
 
 </Step>
 
@@ -64,19 +64,27 @@ The lab is the same job with 20 longer answers and a real grader. If you can't r
 
 Now you'll do what Raj did, with a different 20 answers, and look at the missed failures as well.
 
+The team's `criteria.md` says that a passing answer is "correct, clear and helpful". Before you start, you ask Sam, the support lead, which answers have caused trouble even though they were true. Sam remembers three:
+
+- **The "no" came last.** Somebody at a front desk asked if they could do something, with a client standing there. The answer began with where to find the setting, so they said yes to the client. The third sentence said they couldn't. **Now, if it's a yes or no question, Sam wants that answer first.**
+- **The warning came too late.** People follow the steps while they read them. One clinic had already texted 40 clients when it reached the sentence that said so. **If something can't be undone, or clients hear about it at once, Sam wants that said before the steps.**
+- **It tried to sell.** A salon on the cheaper Starter plan asked a simple question and got a list of reasons to upgrade. The owner felt they were talking to an ad. **It's fine to name the plan they'd need, and then the answer should stop.**
+
+You know this now, but it isn't written down in the lab folder, so the grader doesn't.
+
 <AgentLab
   id="p5-4"
-  goal="Mark 20 answers yourself, have an agent mark the same 20, and count how many of the bad ones it misses."
+  goal="Mark 20 answers yourself, have an agent mark the same 20, and count how many of the bad ones it misses. Then write better criteria and see if it catches them."
   setup="Mark the answers yourself before you ask Claude anything. You can open the files in any editor. They're in your copy of the lab, `~/starboard-labs/p5-4-agent-grader`."
   permissions="accept edits. The grader writes one CSV file into the lab folder"
   questions={[
-    "How many of your FAILs did the grader miss, and what did those answers have in common?",
+    "How many of your FAILs did the grader miss, and which kinds of mistake did it catch without help?",
     "Did the grader's reason change your mind about any answer? Which one?",
-    "Which rule did you rewrite, and what did that change in the second run?",
+    "What did you add to the criteria, and what did that change in the second run?",
   ]}
 >
 
-**1. Mark all 20 yourself.** Read `criteria.md` first. It has five rules for a good answer. Then open `answers.csv`, which has 20 customer questions, the help center facts for each one, and what the assistant answered. In `my-labels.csv`, write `pass` or `fail` next to each id. Use only the facts in the `help_center_facts` column, even if you think you know better. This takes about ten minutes. Don't skip it, because without your own marks you'd have nothing to check the grader against.
+**1. Mark all 20 yourself.** Read `criteria.md` first. It's short. Then open `answers.csv`, which has 20 customer questions, the help center facts for each one, and what the assistant answered. In `my-labels.csv`, write `pass` or `fail` next to each id. Fail an answer if the facts in the `help_center_facts` column don't support it, or if it does one of the three things that Sam told you about. This takes about ten minutes. Don't skip it, because without your own marks you'd have nothing to check the grader against.
 
 **2. Have the agent mark them.** If Claude is open, exit it. Then run `claude --permission-mode acceptEdits` in the lab folder. That starts a new session, so nothing you've said about the answers can influence it.
 
@@ -95,7 +103,7 @@ It prints the agreement first. Your missed failures are on the last line.
 
 **4. Read every answer where you differ** and decide who was right. Sometimes it's the grader. If so, correct your own mark and run the comparison again.
 
-**5. Rewrite one rule.** Find the rule in `criteria.md` that would have caught most of the misses, and make it more exact. Say what to check, and give an example. If the grader missed nothing, pick the rule you found hardest to apply. Then start another new session, the same way as in step 2, and paste this:
+**5. Improve the criteria.** Look at the answers the grader missed. Is there something you knew and it didn't? Add that to `criteria.md` as rules. For each one, say what to check and give an example of an answer that fails, but don't copy one of the 20. Then start another new session, the same way as in step 2, and paste this:
 
 <Prompt
   label="Prompt 2: regrade"
@@ -108,8 +116,9 @@ Compare again, using the new file:
 
 <LookFor>
 - **Missed failures first.** Read the last line of the comparison before the agreement at the top.
-- **The grader's reasons.** Open `agent-grades.csv` and read a few. If it failed the right answer for the wrong reason, it could easily get the next one wrong.
-- **Good answers it now fails.** A stricter rule can go too far. In the small table that `compare.mjs` prints, that's the top right number: you said pass, the grader said fail.
+- **What it's good at.** It probably caught every answer that the facts contradict, including one wrong sentence at the end of a long answer. That's tiring work for a person.
+- **The grader's reasons.** Open `agent-grades.csv` and read the ones for the answers it missed. You may find that it noticed the problem and decided that it didn't matter, because nobody had said that it does.
+- **Good answers it now fails.** A new rule can go too far. In the small table that `compare.mjs` prints, that's the top right number: you said pass, the grader said fail.
 - **Marks you changed.** If you read an answer again and changed your mind, the rule was probably unclear. Note which one it was.
 </LookFor>
 
@@ -127,18 +136,26 @@ The lab has an answer key, `reference-labels.csv`. The first command below compa
 
 <Prompt label="Your terminal" text={`node compare.mjs reference-labels.csv agent-grades.csv\nnode compare.mjs reference-labels.csv my-labels.csv`} />
 
-The key passes 14 answers and fails 6, the same split as Raj's. Here are the 6, and why each one is easy to miss:
+The key passes 12 answers and fails 8. Four of them get a fact wrong:
 
 - **c03** names a setting that doesn't exist. It sounds a lot like the real one.
-- **c07** explains how to turn off reminders for everybody. The customer asked about one client. Everything it says is true, but it answers a different question.
-- **c10** promises that the problem won't happen again. That sounds like good service, but the help center doesn't say it.
+- **c07** explains how to turn off reminders for everybody. The customer asked about one client.
 - **c13** says cancelled appointments can be restored. That's one wrong sentence at the end of a long, careful answer.
-- **c16** gives steps that only work on the Team plan to a customer on the cheaper Starter plan.
 - **c18** tells a customer that a problem with Outlook calendars is fixed. It is, but only for people on Exchange Online. This customer is on Exchange 2016, an older Microsoft calendar server.
 
-It's just as useful to look at c05, c08, c11, c14 and c19. They all say "no" or "I don't know", and they all pass, because that's the truth. If you or the grader failed one of them for being unhelpful, look at rule 5 again.
+The other four are true from start to finish, and they fail because of what Sam told you:
 
-You may still disagree with the key. That's fine, as long as you can argue it from the rules and the facts. If you can argue it both ways, the rule isn't clear enough yet.
+- **c04** names the plan that the customer needs, and then suggests an upgrade.
+- **c08** has the "no" in its last sentence.
+- **c17** and **c20** give the warning after the step that can't be undone.
+
+We ran the lab in December 2026, on the workhorse tier. With the short criteria, the grader caught all four wrong facts and missed all four of Sam's, in four runs out of four. It agreed with the key on 16 of 20, which is the same 80% that Raj got. All four runs even noticed the nudge to upgrade in c04, and passed it anyway. Then we added Sam's three rules to the criteria, and in four more runs the grader matched the key on all 20.
+
+So the grader could read perfectly well. It didn't know what Larkspur cares about, and no grader can know that until somebody writes it down. That's your part of the job, and marking the answers yourself is how you find out what to write.
+
+Look at c11, c12 and c16 as well. They're close to the ones that fail, and they pass: c11 and c16 name a plan and stop, and c12 gives its warning first. If your new rules fail any of these, they've gone too far.
+
+You may still disagree with the key. That's fine, as long as you can argue it from the facts and from what Sam said. If you can argue it both ways, the rule isn't clear enough yet.
 
 </Step>
 
@@ -146,13 +163,13 @@ You may still disagree with the key. That's fine, as long as you can argue it fr
 
 ## What 20 answers can't tell you
 
-Suppose the grader caught 3 of the 6 bad answers the first time and 4 the second time. Its score went from 50% to 67%, but that's one answer, and it could be luck. Twenty answers are enough to show you an obvious weakness. They're too few to prove a grader is reliable. Husain and Shankar suggest [marking 100 to 200 answers for each kind of mistake](https://hamel.dev/blog/posts/evals-faq/) you want a grader to catch.
+In our runs, the grader went from 4 of the 8 bad answers to all 8. That looks like proof, but it's only four more answers. Twenty answers are enough to show you an obvious weakness. They're too few to prove a grader is reliable. Husain and Shankar suggest [marking 100 to 200 answers for each kind of mistake](https://hamel.dev/blog/posts/evals-faq/) you want a grader to catch.
 
-There's a second problem. In the lab, you rewrite a rule after looking at the 20 answers, and then score the grader on the same 20. It's like seeing the exam questions before the exam. In the museum example, a rule that only looks at the café and parking matches your marks on the first eight answers, and then misses every bad one in the next eight. So before you rely on a new rule, mark some answers you didn't look at while you were writing it, and see if the grader agrees with you on those too.
+There's a second problem. In the lab, you write new rules after looking at the 20 answers, and then score the grader on the same 20. It's like seeing the exam questions before the exam. In the museum example, a rule that only looks at the café and parking matches your marks on the first eight answers, and then misses every bad one in the next eight. So before you rely on a new rule, mark some answers you didn't look at while you were writing it, and see if the grader agrees with you on those too.
 
 Even a grader that does well [needs checking against a person's marks](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) now and then, because it can get worse when the AI behind it, its instructions or the help center changes. Keep marking a few answers by hand. And when a bad answer turns up in real use, add it to your set. Real customers make typos and ask two things at once, and the lab's tidy questions don't cover that.
 
-So what do you tell Priya about Raj's grader? It missed 4 of 6 bad answers, so it can't replace the hand reading. Raj can rewrite the rules it got wrong and try it on new answers. Until that goes well, a person keeps reading, and Gwen should hear the missed failures along with the 80%.
+So what do you tell Priya about Raj's grader? It missed 4 of 6 bad answers, so it can't replace the hand reading. Raj can find out what it wasn't told, add that to its rules and try it on new answers. Until that goes well, a person keeps reading, and Gwen should hear the missed failures along with the 80%.
 
 </Step>
 
@@ -162,7 +179,7 @@ So what do you tell Priya about Raj's grader? It missed 4 of 6 bad answers, so i
 
 Look at what your marks are used for now. The grader is judged by them, and the team changes the assistant until it passes them. So if you mark an answer as good, the team will build more answers like it. Your marked examples have become the description of what the product should do.
 
-Some companies do this on purpose. Vanessa Lee, a VP of Product at Shopify, [said in March 2026](https://productschool.com/resources/product-podcast/vanessa-lee-shopify-transforming-saas-ai-native) that a PRD (a document describing what to build) "used to define what 'good' looks like. Now, we use this tool so PMs can define quality by grading conversations over and over." Two PMs grade the same conversation, to check that they agree. (Shopify sells the assistant that has these conversations.)
+Shopify does this on purpose. Vanessa Lee, a VP of Product there, [said in March 2026](https://productschool.com/resources/product-podcast/vanessa-lee-shopify-transforming-saas-ai-native) that a PRD (a document describing what to build) "used to define what 'good' looks like. Now, we use this tool so PMs can define quality by grading conversations over and over." Two PMs grade the same conversation, to check that they agree. (Shopify sells the assistant that has these conversations.) You can do this before anything is built, as in [U4.5](/m/u4-build-with-ai/05-put-ai-in-what-you-build).
 
 So treat the examples like any other product decision:
 
@@ -220,6 +237,7 @@ So treat the examples like any other product decision:
 <Callout title="What to remember" kind="key">
 - **Mark the answers yourself first,** before you see what the grader thinks.
 - When someone tells you how often a grader agrees, ask **how many bad answers it missed.**
+- In our runs, the grader caught every wrong fact. It didn't know **what the company cares about** until we wrote it down.
 - After you change a rule, **test it on answers you haven't looked at.**
 - Twenty answers can show you a weak grader. They can't prove a good one.
 - Your marked examples **define what good means,** so agree who can change them.

@@ -1,8 +1,14 @@
 // Runs acceptance cases against canReschedule.
 //   node check.mjs                    your cases, in cases.json
 //   node check.mjs some-other.json    another case file
+//   add --score                       only say how many pass
 import { readFileSync } from "node:fs";
 import { canReschedule } from "./reschedule.mjs";
+
+const args = process.argv.slice(2);
+const scoreOnly = args.includes("--score");
+const given = args.find((a) => !a.startsWith("--"));
+const say = (line) => scoreOnly || console.log(line);
 
 const RESULTS = ["allow", "needs_approval", "deny"];
 const TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2})$/;
@@ -44,10 +50,10 @@ function problems(c) {
   return out;
 }
 
-const file = process.argv[2] ?? "cases.json";
+const file = given ?? "cases.json";
 let cases;
 try {
-  cases = JSON.parse(readFileSync(process.argv[2] ? file : new URL(file, import.meta.url), "utf8"));
+  cases = JSON.parse(readFileSync(given ? file : new URL(file, import.meta.url), "utf8"));
 } catch (error) {
   console.log(`Can't read ${file}: ${error.message}`);
   console.log(`A case file is a JSON list like this:\n${EXAMPLE}`);
@@ -65,7 +71,7 @@ for (const [i, c] of cases.entries()) {
   const bad = problems(c);
   if (bad.length) {
     invalid++;
-    console.log(`BAD CASE  ${name}\n          ${bad.join("\n          ")}`);
+    say(`BAD CASE  ${name}\n          ${bad.join("\n          ")}`);
     continue;
   }
   let got;
@@ -77,10 +83,10 @@ for (const [i, c] of cases.entries()) {
   }
   if (got === c.expected) {
     passed++;
-    console.log(`PASS      ${name}`);
+    say(`PASS      ${name}`);
   } else {
-    console.log(`FAIL      ${name}\n          expected ${c.expected}, got ${got}`);
+    say(`FAIL      ${name}\n          expected ${c.expected}, got ${got}`);
   }
 }
-console.log(`\n${passed} of ${cases.length} passed${invalid ? `, ${invalid} not run because the case is malformed` : ""}`);
+console.log(`${scoreOnly ? "" : "\n"}${passed} of ${cases.length} passed${invalid ? `, ${invalid} not run because the case is malformed` : ""}`);
 process.exit(passed === cases.length ? 0 : 1);

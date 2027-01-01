@@ -49,7 +49,7 @@ for (const width of [1280, 390]) {
     await t.getByRole("radiogroup", { name: "Answer a how-to question" }).getByRole("radio", { checked: true }).press("ArrowRight");
     await expect(t.getByText("Last week: extra work")).toBeVisible();
     await run.press("Enter");
-    await expect(status).toContainText("Every mistake was harmless, caught or undone");
+    await expect(status).toContainText("30 wrong answers still reached customers");
     await expect(t.getByText("That's a good week.")).toBeVisible();
     await shot("won");
     await clean(page);

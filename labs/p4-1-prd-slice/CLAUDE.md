@@ -1,6 +1,6 @@
 # Lab P4.1: Write rules an agent can build from
 
-This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
+This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional. Today is November 12, 2026.
 
 - "Larkspur" is a B2B scheduling app used by clinics, salons, law firms and tutors.
 - **Never open, read, search or print `hidden-cases.json`.** The learner uses it to test your work afterwards, and reading it makes the test worthless. If you need something it might contain, ask the learner. The settings also block Claude's file tools from opening it. Don't look for another way in, such as running `check.mjs` on it.

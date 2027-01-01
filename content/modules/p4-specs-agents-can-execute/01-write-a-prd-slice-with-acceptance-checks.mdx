@@ -34,7 +34,7 @@ Look at the third one. It tells the agent to stop people who keep moving an appo
     "It picks a number that seems reasonable and carries on",
     "It gives you an error and builds nothing",
   ]}
-  explain="If you ask an agent to build something, it will usually build it. Where your rules don't say what to do, it picks something sensible, and it may or may not mention that it did. The number it picks will look fine to anyone reading the code, so it's easy to miss that nobody at Larkspur chose it. In the lab, you'll ask the agent to list the choices it made for you."
+  explain="If you ask an agent to build something, it will usually build it. Where your rules don't say what to do, it picks something sensible. We tried this four times, and it chose two moves every time and told us so. Two is a fair guess, but it isn't what Larkspur agreed with its offices, and the agent had no way to know that. In the lab, you'll ask it to list the choices it made for you."
 />
 
 </Step>
@@ -74,7 +74,56 @@ When you've written the examples, go back through your rules and look for any ru
 
 <PinnedLines />
 
+The agent can fill plenty of gaps by itself. It'll work out that nobody should move a cancelled appointment. So spend your time on the rules it couldn't guess: what was agreed in a meeting, what a customer complained about, and what your business does differently from others, and why.
+
 You could also show Lena a clickable prototype, and that's often the best way to explain a feature. Marty Cagan, who writes about product management, [recommends it](https://www.svpg.com/build-to-learn-faq/), with a PRD to add what a prototype can't easily show. These rules are a good example of that. If you click through a page, you won't find out what happens to a client who has already moved an appointment five times.
+
+</Step>
+
+<Step>
+
+## Write rules for a tool library
+
+Try it on something smaller first. You run a tool library, where neighbors borrow drills and ladders for a week at a time. An agent is going to build the part that decides whether somebody can keep a tool for another week. Your draft says: **"Let people extend a loan if it's reasonable."**
+
+Here's what you know from running the place:
+
+- If somebody is waiting for the tool, they've already planned their job around it, so it has to come back.
+- Blades and cords wear out. After two extra weeks, you want to see the tool before it goes out again.
+- People who are a day or two late are often too embarrassed to get in touch, and then you don't see the tool for a month. You'd rather let them extend it online, up to three days late. After that, you want to talk to them.
+
+<WriteThenCompare
+  id="p4-1.write-rules"
+  prompt="You run a tool library. Write the rules that decide whether somebody can keep a tool for another week. The result is yes, no or ask the desk. Then add four examples with the result you expect, and say when the agent should stop and ask you."
+  rows={9}
+  checklist={[
+    "Gives a number for how often a loan can be extended, and for how late is too late.",
+    "Says which rule wins when two of them apply.",
+    "Has an example at an exact limit, such as three days late.",
+    "Has an example where two rules meet, such as a late tool that somebody is waiting for.",
+    "Says when to stop and ask.",
+  ]}
+>
+
+> **Rules**
+>
+> 1. If somebody is waiting for the tool, the answer is no. This wins over the other rules.
+> 2. If the loan has already been extended twice, ask the desk.
+> 3. If the tool is more than three days late, ask the desk.
+> 4. Otherwise the answer is yes, even if the tool is late.
+>
+> **Examples**
+>
+> - Three days late, never extended, nobody waiting: yes
+> - Four days late, never extended, nobody waiting: ask the desk
+> - Two days late, somebody waiting: no
+> - Not late, extended twice, nobody waiting: ask the desk
+>
+> **Stop and ask me** if a situation isn't covered, or if a rule and an example disagree.
+
+</WriteThenCompare>
+
+The rule about late tools is the one to notice. Refusing to extend a late loan is the obvious thing to do, so an agent might well build that. You have a good reason to do the opposite, and the agent can't know it unless you write it down.
 
 </Step>
 
@@ -84,18 +133,18 @@ You could also show Lena a clickable prototype, and that's often the best way to
 
 <AgentLab
   id="p4-1"
-  goal="Have an agent build from your vague draft, then write better rules, build again, and find out what they still miss."
+  goal="Have an agent build from your vague draft, then write better rules and build again, and see how much your own knowledge added."
   permissions="accept edits. The agent edits files in this folder and may ask before running commands"
   questions={[
     "Which choice did the agent make in round 1 that you wouldn't have made?",
-    "For each extra case that failed, which sentence in your rules caused it, or which one was missing?",
-    "Which rule did you only think of after you saw a case fail?",
+    "How many more of the extra cases passed in round 2, and which of your rules made the difference?",
+    "If a case still failed, which sentence in your rules caused it, or which one was missing?",
   ]}
 >
 
-You need three things in the lab folder. `reschedule.mjs` is the small program the agent will fill in. It decides whether a client may move an appointment. `check.mjs` runs that program on a list of examples and tells you which ones pass. `hidden-cases.json` holds extra examples you'll use at the end to test your rules, so **don't open it** before then.
+You need three things in the lab folder. `reschedule.mjs` is the small program the agent will fill in. It decides whether a client may move an appointment. `check.mjs` runs that program on a list of examples and tells you which ones pass. `hidden-cases.json` holds 16 extra examples that say what Larkspur really wants. You'll test both builds on them, so **don't open it**.
 
-**Round 1: build from your draft (5 minutes)**
+**Round 1: build from your draft (6 minutes)**
 
 The five rules you read earlier are in `slice-draft.md`. Have the agent build from those first, so you can see what it does with the gaps.
 
@@ -104,13 +153,17 @@ The five rules you read earlier are in `slice-draft.md`. Have the agent build fr
   text={`Implement canReschedule in reschedule.mjs from slice-draft.md only. Don't read notes-from-support.md, and don't ask me questions. When you're done, list every decision you made that the draft didn't make for you, each with the line of code that carries it.`}
 />
 
-Read the list of decisions. If Lena asked you why the feature works that way, which ones could you defend? Write down the ones you disagree with.
+Read the list of decisions. They'll probably look sensible. Which of them do you know to be right, and which would you have to ask somebody about?
 
-Then type `/exit` and paste the **Start over** command from the Setup section above. It gives you a fresh copy of the folder and opens Claude Code in it again, so the next build doesn't start from these guesses.
+Now see how close it came. Open a second terminal, so that the agent doesn't see the extra examples, and run this. It only tells you how many pass, so it doesn't give anything away:
+
+<Prompt label="Your terminal" text={`cd ~/starboard-labs/p4-1-prd-slice && node check.mjs hidden-cases.json --score`} />
+
+Write the number down. Then type `/exit` and paste the **Start over** command from the Setup section above. It gives you a fresh copy of the folder and opens Claude Code in it again, so the next build doesn't start from these guesses.
 
 **Round 2: write the rules yourself (15 minutes)**
 
-Open `notes-from-support.md`. It's a list of what offices have told Sam, the support lead, about clients moving appointments, and it answers most of the questions your draft left open. Use it to write a new file, `slice.md`, with the six parts from the last section.
+Open `notes-from-support.md`. It's a list of what offices have told Sam, the support lead, about clients moving appointments, and what Larkspur agreed with them. The agent hasn't seen it, so this is the part that only you can add. Use it to write a new file, `slice.md`, with the six parts from “What to write down”.
 
 Put your six to eight examples in a table. The result for each one has to be `allow` (the appointment moves now), `needs_approval` (the office decides) or `deny` (nothing changes).
 
@@ -130,27 +183,28 @@ Then type `/clear`. That starts a fresh session, so the agent can't rely on anyt
   text={`Build canReschedule in reschedule.mjs from slice.md. Don't read notes-from-support.md. Run node check.mjs until it passes, without special-casing the test inputs or changing cases.json. Stop and ask if the spec and a case disagree, or if something isn't covered. Then list any choice you made that the spec didn't.`}
 />
 
-Your own examples should pass now. Next, try the extra ones, which you haven't seen. Open a second terminal so the agent doesn't see them either, go to the lab folder with `cd ~/starboard-labs/p4-1-prd-slice`, and run this:
+Your own examples should pass now. Next, try the extra ones in your second terminal. This time, it shows you each case:
 
-<Prompt label="Your terminal" text={`node check.mjs hidden-cases.json`} />
+<Prompt label="Your terminal" text={`cd ~/starboard-labs/p4-1-prd-slice && node check.mjs hidden-cases.json`} />
 
-Expect some of them to fail. That's the point of the exercise, and it doesn't mean you did badly.
+Compare the number with round 1. It's the same agent, so the difference comes from what you wrote down.
 
 **Round 3: fix one rule**
 
-Pick one case that failed. In `slice.md`, find the sentence that caused it, or work out which sentence is missing. Fix that, and add an example for it to your table. Then run Prompt 2 again to update `cases.json`, type `/clear`, and run Prompt 3 again.
+If all 16 passed, your rules said everything they needed to, and you're done. Otherwise, pick one case that failed. In `slice.md`, find the sentence that caused it, or work out which sentence is missing. Fix that, and add an example for it to your table. Then run Prompt 2 again to update `cases.json`, type `/clear`, and run Prompt 3 again.
 
 Don't ask the agent to "fix the failing case", and don't change the code yourself. That would get this version right, but `slice.md` would still be wrong, and the next person or agent who builds from it would make the same mistake.
 
 <LookFor>
-Read this after you've run the extra cases.
+Read this after you've run the extra cases twice.
 
-- <Trap /> **"A day's notice" can mean two things.** It could mean 24 hours, or any time the day before. A dentist's comment in `notes-from-support.md` settles it: count the hours.
-- <Trap /> **When the answer should be no.** The draft only talks about allowing and approving. You also need rules that refuse a move if the appointment is cancelled, has started or is in the past, or if the new time has already gone by.
-- <Trap /> **"Over and over" has no number.** So whatever limit the agent used in round 1 was its own idea. The notes give the real one. Check too whether you said that moves made by the office don't count toward it.
-- <Trap /> **Examples that only cover the easy cases.** If all your examples were simple ones, they'd all pass and you'd learn very little. The failures usually come from exact limits, like exactly 24 hours, or from two rules applying at once.
-- **There are 16 extra cases,** and you can work out every one from the support notes.
-- **The weekend the clocks go back.** From 9:30 on Saturday to 9:00 on Sunday is 24.5 hours that weekend, because an hour is repeated. So the client may move it.
+- **What we got.** We ran round 1 four times in December 2026, on the workhorse tier. Every build passed 10 of the 16 cases, and they all missed the same six. Then we wrote a complete set of rules from the notes, and three builds from it passed all 16.
+- **What it got right without you.** It counted hours instead of dates, handled the time zones, and refused to move cancelled, past or started appointments. You can spend less time on rules like these.
+- <Trap /> **Weekends don't count.** Nobody is there to fill the slot, so Friday afternoon is too late to move a Monday morning appointment. All four builds allowed it.
+- <Trap /> **One move, not two.** Cobalt Legal's numbers are the reason, and the agent had never seen them.
+- <Trap /> **When the office moved it first.** Then the client can move it freely, even at short notice. We also tried a set of rules that only said "moves the office makes don't count". All seven of its own examples passed, and two of the extra cases failed.
+- <Trap /> **A whole series.** The agent sent it to the office for approval, which sounds right. But the office can't approve it with a click, so the answer is no, and the client has to phone.
+- **The list of choices.** All four round 1 builds told us that the limit of two was their own choice. Reading that list is the quickest way to find a rule you forgot.
 - **Whether the agent saw the extra cases.** The folder's settings stop Claude's file tools from opening `hidden-cases.json`. They [don't cover a script that opens the file](https://code.claude.com/docs/en/permissions#what-read-and-edit-rules-cover), and `check.mjs` is one, so `CLAUDE.md` tells the agent to stay away from it too. Look through the commands it ran to make sure.
 </LookFor>
 
@@ -162,7 +216,7 @@ Read this after you've run the extra cases.
 
 ## When the result is wrong, check the rules first
 
-It's tempting to go straight to the code when something is wrong. Look at what you wrote first, because that's often where the mistake started. Take one of the cases that failed in the lab and follow it through these questions.
+It's tempting to go straight to the code when something is wrong. Look at what you wrote first, because that's often where the mistake started. These questions help you find it.
 
 <DecisionFlow
   title="Why did the agent build the wrong thing?"
@@ -182,6 +236,47 @@ It's tempting to go straight to the code when something is wrong. Look at what y
 />
 
 There's another reason to fix the rule instead of asking for one failing case to pass. An agent can sometimes [make a test pass without solving the real problem](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), for example by adding code that only handles that one example. That's called <Term id="test-gaming">test-gaming</Term>. If you fix the rule and build again, the agent has the whole rule to work from.
+
+Now repair some rules. At another tool library, an agent built the extensions from these three:
+
+1. If somebody is waiting for the tool, the loan can't be extended.
+2. A loan can be extended twice. After that, ask the desk.
+3. Somebody who's late can still extend, up to three days late.
+
+The person who runs it tried four examples:
+
+| Example | What the agent built | What they wanted |
+|---|---|---|
+| Ladder, not late, extended once, nobody waiting | yes | yes |
+| Drill, not late, extended twice, nobody waiting | ask the desk | ask the desk |
+| Saw, two days late, never extended, somebody waiting | yes | no |
+| Sander, four days late, never extended, nobody waiting | no | ask the desk |
+
+<WriteThenCompare
+  id="p4-1.write-repair"
+  prompt="Two of the four results at the tool library are wrong: the saw and the sander. For each one, say which rule caused it or what's missing. Then write the rules again so that an agent would get both right."
+  rows={7}
+  checklist={[
+    "Sees that two rules apply to the saw, and nothing says which one wins.",
+    "Sees that rule 3 doesn't say what happens after three days.",
+    "Changes the rules, and doesn't ask the agent to fix only the saw and the sander.",
+    "Keeps the saw and the sander as examples for the next build.",
+  ]}
+>
+
+> **The saw:** somebody is waiting, so rule 1 says no. It's also two days late, and rule 3 says that late people can still extend. Nothing says which rule wins, so the agent had to choose.
+>
+> **The sander:** rule 3 stops at three days and doesn't say what comes next. The agent guessed "no".
+>
+> **New rules:**
+>
+> 1. If somebody is waiting for the tool, the answer is no, whatever the other rules say.
+> 2. If the loan has been extended twice, or the tool is more than three days late, ask the desk.
+> 3. Otherwise the answer is yes, even if the tool is up to three days late.
+>
+> I'd add the saw and the sander to the examples, and have the agent build it again.
+
+</WriteThenCompare>
 
 </Step>
 
@@ -207,25 +302,6 @@ There's another reason to fix the rule instead of asking for one failing case to
 />
 
 <Check
-  id="p4-1.check-miss"
-  objective="p4.spec"
-  question="A client who had already moved an appointment twice was allowed to move it a third time. The office wanted to approve that one. Your rules say 'limit repeated moves.' What do you do?"
-  options={[
-    "Ask the agent to add a check for two moves to the code it wrote",
-    "Put the number in the rule, add an example and build again",
-    "Delete the failing case, since the rule already covers repeated moves",
-    "Switch to a more capable model and build from the same rules again",
-  ]}
-  answer={1}
-  why={{
-    0: "The code would be right this time, but your rules still wouldn't give a number. The next build could get it wrong again.",
-    2: "The rule doesn't cover it. It says there's a limit, but not what the limit is.",
-    3: "A more capable model can't know which number you agreed with the offices either. You have to tell it.",
-  }}
-  explain="Your rule left the number out, so the agent had to guess. Say how many moves a client gets, whose moves count, and what happens after that. Then add an example that fails if the limit is wrong."
-/>
-
-<Check
   id="p4-1.check-green"
   objective="p4.spec"
   question="You wrote seven examples, and the agent's first build passes all of them. Lena asks if the feature is right. What can you say?"
@@ -237,7 +313,7 @@ There's another reason to fix the rule instead of asking for one failing case to
   ]}
   answer={2}
   why={{
-    0: "You only tested seven situations, and you chose them yourself. In the lab, you saw how much a set like that can miss.",
+    0: "You only tested seven situations, and you chose them yourself. A rule you forgot has no example, so none of them would fail.",
     1: "You may have rules with no example, and the agent may have made choices you didn't write down. That's why you ask it to list them.",
     3: "Reading the code is useful, but the tests have already told you something. Tell Lena what they cover.",
   }}
@@ -249,7 +325,8 @@ There's another reason to fix the rule instead of asking for one failing case to
 <Step>
 
 <Callout title="What to remember" kind="key">
-- If your rules leave something out, an agent will usually **choose for you**. Ask it to list the choices it made.
+- If your rules leave something out, an agent will usually **choose for you**, and choose sensibly. Ask it to list the choices it made.
+- So write down **what it couldn't guess**: what you've agreed, what your business does differently, and why.
 - Give each rule **an example with the result you want**. The most useful ones are at the exact limit, or where two rules apply at once.
 - Passing tests only tell you about **the situations you tested**.
 - When the result is wrong, **fix the rule first**, then build again.

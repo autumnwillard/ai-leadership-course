@@ -1,0 +1,36 @@
+/* "Get the bills page right" and "Say what went wrong in July" (U4.1). HUD tokens only. */
+.fridge { display: grid; gap: 1.25rem; }
+@media (min-width: 48rem) { .fridge { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } }
+.fridge-page { align-self: start; padding: 0.875rem 1rem 1rem; border: 1px solid var(--azure); background: var(--void); --t: var(--cyan); --tg: transparent; }
+.fridge-page[data-look] { border: 2px solid var(--violet); border-radius: 1rem; background: linear-gradient(160deg, color-mix(in srgb, var(--violet) 22%, var(--void)), var(--void) 55%); }
+.fridge-page[data-look] h4 { letter-spacing: 0.12em; text-transform: uppercase; color: var(--violet); }
+.fridge-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+.toy .fridge-top h4 { font-family: var(--font-display); font-size: 1.25rem; }
+.fridge-top .toy-seg-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fridge-bills { margin: 0.25rem 0 0.5rem; font-size: 0.9375rem; color: var(--dim); }
+.fridge-page li { padding: 0.5rem 0; border-top: 1px solid var(--line); --t: var(--teal); }
+.fridge-page li[data-ok="false"] { --t: var(--amber); }
+.fridge-who { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) auto; align-items: baseline; gap: 0.5rem; }
+.fridge-who span { font-size: 0.875rem; color: var(--dim); }
+.fridge-who strong { font-family: var(--font-mono); font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+.fridge-says { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.9375rem; line-height: 1.4; color: var(--t); }
+.fridge svg.hz-i, .repair-mark svg.hz-i { width: 1.25rem; height: 1.25rem; stroke-width: 3; }
+.fridge-bank { display: flex; gap: 0.5rem; margin-top: 0.25rem; padding: 0.625rem 0.75rem; border: 1px dashed var(--amber); font-size: 0.9375rem; line-height: 1.4; --t: var(--amber); }
+.fridge-bank b { display: block; }
+
+.fridge-tell { display: grid; align-content: start; gap: 0.5rem; min-width: 0; }
+.fridge-tell legend { width: 100%; margin-bottom: 0.5rem; font-weight: 700; }
+.fridge-tell legend span { margin-left: 0.5rem; font-weight: 400; color: var(--cyan); }
+.fridge-tell label, .repair-says label { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: 0.625rem; padding: 0.5rem 0.75rem; border: 1px solid var(--edge); background: var(--plate); line-height: 1.4; cursor: pointer; }
+.fridge-tell label:hover, .repair-says label:hover { background: var(--sel-fill); }
+.fridge-tell label:has(input:checked), .repair-says label:has(input:checked) { border-color: var(--cyan); background: var(--sel-fill); box-shadow: inset 0 0 0 1px var(--cyan); }
+.fridge-tell label[data-off] { border-style: dashed; background: none; color: var(--dim); cursor: not-allowed; }
+.fridge-tell input, .repair-says input { width: 1.125rem; height: 1.125rem; margin-top: 0.1875rem; accent-color: var(--cyan); }
+
+.repair-says { display: grid; gap: 0.5rem; }
+.repair-says > span { font-weight: 700; }
+.repair-months { display: grid; gap: 0.75rem; margin-top: 1rem; }
+@media (min-width: 40rem) { .repair-months { grid-template-columns: 1fr 1fr; } }
+.repair-months > div { padding: 0.75rem 1rem; border: 1px dashed var(--red); background: var(--void); --t: var(--red); --tg: transparent; }
+.repair-months > div[data-ok="true"] { border: 1px solid var(--teal); --t: var(--teal); }
+.repair-mark { display: flex; align-items: center; gap: 0.375rem; margin-top: 0.375rem; font-weight: 700; color: var(--t); }

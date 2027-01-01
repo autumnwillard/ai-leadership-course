@@ -81,10 +81,10 @@ export function QuoteTrace() {
   );
 }
 
-const THEMES: { name: string; mentions: number; accounts: number; from: number; to: number; tone: Tone }[] = [
+const THEMES: { name: string; mentions: number; accounts: number | string; from: number; to: number; tone: Tone }[] = [
   { name: "Time zones", mentions: 4, accounts: 1, from: 2, to: 2, tone: "azure" },
   { name: "Outlook", mentions: 3, accounts: 3, from: 3, to: 1, tone: "azure" },
-  { name: "Self-serve", mentions: 5, accounts: 6, from: 1, to: 0, tone: "teal" },
+  { name: "Self-serve", mentions: 5, accounts: "5 or 6", from: 1, to: 0, tone: "teal" },
   { name: "AI assistant", mentions: 9, accounts: 1, from: 0, to: 3, tone: "amber" },
 ];
 
@@ -95,7 +95,7 @@ export function MentionsToAccounts() {
     <HoloFigure title="The most mentioned request came from one customer" caption="On the left is how often Theo’s draft says each one came up. On the right is how many different customers it came from.">
       <Scene
         h={212}
-        label="Theo's ranking by mentions: AI assistant 9, self-serve 5, time zones 4, Outlook 3. By number of customers: self-serve 6, Outlook 3, time zones 1, AI assistant 1."
+        label="Theo's ranking by mentions: AI assistant 9, self-serve 5, time zones 4, Outlook 3. By number of customers: self-serve 5 or 6, Outlook 3, time zones 1, AI assistant 1."
       >
         <text className="hz-t is-q" x="122" y="24" textAnchor="end">Mentions</text>
         <text className="hz-t is-q" x="218" y="24">Customers</text>

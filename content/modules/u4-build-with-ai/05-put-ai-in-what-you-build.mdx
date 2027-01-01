@@ -1,0 +1,228 @@
+import { JobToy, MissesToy, StandardToy } from "@/components/toys/aistep-toy";
+import { MarksStay } from "@/components/visuals/aistep";
+
+<Step>
+
+## Find the one step that needs AI
+
+You can ask an agent to build a tool, and it will write an ordinary program, which does the same thing every time. But you can also build a tool that asks AI a question while it runs. In this lesson you'll make one: decide which part needs AI, choose what a good answer looks like, and then have an agent build it and find out how good it is.
+
+Here's a job where AI helps. You work at the front desk of a repair shop for musical instruments, and customers describe the problem in a message. Some write two words, and some tell you how they met their cello. For each message, you write a ticket, which is one line on the screen at the workbench, so that the person doing the repair knows what to do. It takes you about an hour a day.
+
+You'd like a tool to do it. Somebody suggests that AI could run the whole thing.
+
+<JobToy />
+
+</Step>
+
+<Step>
+
+## Know when AI is worth it
+
+Writing the ticket is clearly worth giving to AI. Customers describe the same fault in hundreds of ways, a program can't follow them, and you can see at a glance if a ticket is wrong. The phone numbers and the order are the opposite: there's one right answer and an exact rule for it, so a program gets them right every time, at once and for nothing.
+
+The AI step has one big difference from the rest of your tool. A program that sorts by date either works or doesn't. An AI step answers in words, and its answers can be better or worse. Two people can read the same ticket, and one of them is happy with it while the other isn't. So before anybody builds it, decide what "good" means. The easiest way is to look at real examples and say which ones you'd want.
+
+</Step>
+
+<Step>
+
+## Mark the examples before you build
+
+Tomas runs the front desk on the days when you don't. Mark the tickets yourself first, so that you know what you think before you hear from Tomas.
+
+<StandardToy />
+
+</Step>
+
+<Step>
+
+## Turn a disagreement into a rule
+
+Five of those tickets were easy, because they were right or wrong. The other three were the useful ones. You and Tomas could both read them perfectly well, and you still wanted different things. Should a ticket guess? Should it talk about how somebody feels? Nobody had asked those questions before, and if you hadn't, the AI would have answered them for you, one way today and another way tomorrow.
+
+That's why it's worth asking a colleague to mark the same examples without seeing yours. Where you differ, talk about **why**, and write down what you decide as a rule that covers messages you haven't seen yet. If you can't agree, one person has to choose. A rule like "use good judgment" puts you back where you started.
+
+Shopify, which sells software for online stores, does this too. Vanessa Lee, a VP of Product there, says that two product managers [grade the same conversation with its AI assistant, to check that they agree](https://productschool.com/resources/product-podcast/vanessa-lee-shopify-transforming-saas-ai-native). [P5.4](/m/p5-shipping-ai-features/04-a-20-case-eval-with-an-agent-grader) shows what you can do with grades like those. With ten examples, you can just count.
+
+<Check
+  id="u4-5.check-disagree"
+  objective="u4.aistep"
+  question="You run a small travel agency, and you're building a tool that sums up hotel reviews in one sentence. You and a colleague each mark ten summaries. You disagree about two, and both of those leave out a complaint that only one guest made. What do you do?"
+  options={[
+    "Drop those two, and build it with the eight that you both agree on",
+    "Decide when a single complaint belongs in a summary, and write that down",
+    "Ask an AI which of you is right about the two summaries, and use its answer",
+    "Build it first, and see whether customers say that something is missing",
+  ]}
+  answer={1}
+  why={{
+    0: "You'd have the easy ones left. The tool will still meet a single complaint in its first week, and nobody has told it what to do.",
+    2: "It can list reasons for both sides, but it can't know what your agency wants to promise its customers.",
+    3: "A customer can't tell you about a complaint that they never saw. They'd find the mold when they got there.",
+  }}
+  explain="You both understood the summaries, so you want different things from them. That's a decision about your product. You might say that one complaint counts if it's about health or safety, and not if it's about the breakfast. Then both of you can use the rule, and so can the AI."
+/>
+
+</Step>
+
+<Step>
+
+## Read what it got wrong, and fix the cause
+
+Now you have marked examples and rules, so an agent can build the step and run it on them. The first try usually gets some wrong. Each miss tells you something, so read them before you change anything.
+
+<MissesToy />
+
+There were two useful questions to ask about each miss. **Did it need to know something?** It couldn't look up "same as last time", so you gave it the list of repairs. **Did it need to be told what you want?** Nobody had said that every ticket needs a date. Telling it to be careful did neither, and pasting in the right answers only helped with the messages that you already had.
+
+</Step>
+
+<Step>
+
+## Build one that finds your promises
+
+Now you'll do it with a real AI step. You're a product manager at <Term id="larkspur">Larkspur</Term>, a made-up company that sells a scheduling app. All week you write messages like "leave the refund with me", and some of those promises get forgotten. Your tool will read what you sent and list what you promised. If you can't run the lab now, you've already practiced each part, so you can go on to "Stop when it's good enough".
+
+<AgentLab
+  id="u4-5"
+  goal="Mark 12 messages, settle what counts as a promise, have an agent build a tool with one AI step, and make it better."
+  setup="When Claude opens, also open a second terminal in the same folder, `~/starboard-labs/u4-5-promise-finder`. You'll run the marking and the scoring there. They need Node, which you also need for this course."
+  permissions="accept edits. Claude writes the tool without asking, and asks before it runs it. Say yes when the command starts with node promises.mjs"
+  questions={[
+    "Which message did you and Marcus disagree about, and what did you decide?",
+    "What did the tool get wrong the first time, and could it have known better?",
+    "Which step in your own work is like this one: easy for you to judge, and impossible to write an exact rule for?",
+  ]}
+>
+
+**1. Mark the 12 messages.** In your second terminal:
+
+<Prompt label="Your terminal" text={`node marks.mjs`} />
+
+It shows one message at a time. Type `y` if there's a promise in it that you'd want on your list. You know two things about how your team talks. When somebody at Larkspur puts an idea **"on the list"**, it's a polite way to say no. And when you write **"noted"**, you mean that you'll do it. Keep both in mind while you mark, and don't tell the agent yet.
+
+**2. Compare with Marcus.** Marcus is the engineering manager, and would like to use the tool too.
+
+<Prompt label="Your terminal" text={`node marks.mjs marcus`} />
+
+Read the reasons, and decide each one. If Marcus convinces you, change your mark, for example with `node marks.mjs change m05`. Then write two to four rules. One might be "If I say that I'll try, it counts."
+
+**3. See what you could do without AI.** This scores a plain search for "I'll" and "I will":
+
+<Prompt label="Your terminal" text={`node marks.mjs search`} />
+
+**4. Have the agent build it.** Put your own rules at the end of this prompt before you send it:
+
+<Prompt
+  label="Prompt 1: build"
+  text={`Build me a small tool that finds the promises in messages I've sent, so that I don't forget one.
+
+Most of it is an ordinary program: read the file, leave out what isn't a promise, sort the rest by date, and print the list. Only one step needs AI: reading one message, deciding if there's a promise in it, and writing what I promised and by when. For that step, use askClaude from ask.mjs, once for each message. Keep what you tell the AI in instructions.md, in plain words, so that I can read it and change it.
+
+I'll run it like this: node promises.mjs messages.csv found.csv
+It prints my list and writes found.csv with the columns id, promise (yes or no), what and by, with one row for every message.
+
+Don't open my marks or the new messages. When it works, run it once on messages.csv. Then show me the list, tell me what the run cost, and name any message that my rules didn't settle.
+
+My rules for what counts as a promise:
+- `}
+/>
+
+The AI step runs on your own Claude Code, so there's no key to set up, and it [counts toward your plan](https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan). `ask.mjs` uses the fast tier and stops after 150 questions or an estimated $1, whichever comes first. You need about 50 questions. The agent that builds the tool uses more of your plan than the tool does.
+
+**5. Score it.** Type this in Claude. The `!` runs it as a command, so the agent sees the result too:
+
+<Prompt label="Score it" text={`! node marks.mjs score`} />
+
+**6. Read the misses.** For each one, ask the two questions: did it need to know something, or to be told what you want? Then finish this prompt with your answers, and send it:
+
+<Prompt
+  label="Prompt 2: improve"
+  text={`That's the score against my own marks. Change instructions.md so that it covers what I tell you below. The rules have to work for messages it hasn't seen, so don't use ids or copy whole messages. Then run it on messages.csv again and tell me which answers changed.
+
+What I know and hadn't told you:
+- `}
+/>
+
+Score it once more, the same way as in step 5.
+
+**7. Test it on new messages.** Mark eight more yourself first:
+
+<Prompt label="Your terminal" text={`node marks.mjs new`} />
+
+When you've marked all eight, run the tool and score it:
+
+<Prompt label="Your terminal" text={`node promises.mjs new-messages.csv new-found.csv\nnode marks.mjs score new`} />
+
+<LookFor>
+- **What the agent asked you.** It may point out that your rules don't settle "I'll put it on the list". That's a good question, and only you can answer it.
+- **How much is ordinary program.** Open `instructions.md`. It's the only part that the AI step reads, and you can change it yourself.
+- **The words as well as the score.** The score only compares yes and no. Read the printed list too. Would you know what to do from each line, and is the date right?
+- **Where it does worse than you'd like.** Is it still better than the plain search, and better than your memory?
+</LookFor>
+
+</AgentLab>
+
+We built this six times in December 2026, with our own marks and rules. The agent that built it was on the workhorse tier, and the AI step on the fast one. The first try matched our marks on 9 to 11 of the 12 messages. It missed "noted" all six times, and there was no way it could have known. After Prompt 2 it matched all 12, and then all 8 new ones, in every build. To check that this wasn't luck, we took the first five builds and ran their instructions three more times on the new messages, from before and after the change. The first ones got 100 of 120 answers right, and the improved ones 119 of 120. The plain search got 5 of 12.
+
+That's a good result on a small, tidy test. We'd put "noted" and "on the list" in the new messages on purpose, and your real ones will have phrases that nobody thought of.
+
+</Step>
+
+<Step>
+
+## Stop when it's good enough
+
+You could go on improving it for weeks, so decide before you start when you'll stop. Ask what you do now, and how much better the tool has to be to make the change worth it. For your promises, that's your memory, and finding most of them is already a big step up. At the repair shop, you got 8 in 10 right by hand, and agreed on 9.
+
+Count what it costs to run as well. In our lab, each question took between one and two seconds and cost about $0.0003 [at list prices](https://code.claude.com/docs/en/costs), so a thousand messages would cost about 30 cents. A longer text or a stronger model can cost many times that.
+
+<Check
+  id="u4-5.check-stop"
+  objective="u4.aistep"
+  question="You organize a food bank. A tool with an AI step reads donors' emails and writes what they're bringing and when. By hand, you get about 85 in 100 right. You said that you'd switch at 90. It now gets 93 of 100 emails that it hadn't seen, and the 7 it gets wrong are amounts like “a few crates”. What do you do?"
+  options={[
+    "Keep improving the instructions until it gets all 100 of the emails right",
+    "Go back to doing it by hand, because 7 donations would be written down wrong",
+    "Move to the strongest model, and use that one if its score is any higher",
+    "Start using it, and have it show you the emails that don't give a number",
+  ]}
+  answer={3}
+  why={{
+    0: "You'd spend weeks on the last few, and keep doing worse by hand in the meantime. “A few crates” may never have a right answer.",
+    1: "By hand, you get about 15 wrong. Going back would mean more mistakes.",
+    2: "A point or two more may not be worth a higher price on every email. A stronger model doesn't know how many crates there are either.",
+  }}
+  explain="It passed the score that you chose before you saw the result, on emails that it hadn't seen. What's left is one kind of miss, and it's easy to spot, so a person can look at those."
+/>
+
+</Step>
+
+<Step>
+
+## Keep the marks when the model changes
+
+You'll change your instructions, and the model behind them will change too. When somebody asks if you should move to a cheaper one, you can run it on the same marked examples and have an answer in a few minutes.
+
+<MarksStay />
+
+So save the examples next to the tool. When it gets something wrong in real use, mark that one and add it. Keep a few that you never look at while you're changing the instructions, because those give you the fairest score.
+
+**What would change at a company.** Your tool runs on your computer, for you. If a feature like this goes to customers, engineers connect it to the AI company directly, because [a product needs its own API key](https://code.claude.com/docs/en/legal-and-compliance), which is like a password for the software, and the company pays for every use. They'd also mark far more examples, decide what happens when the AI is wrong or slow, and keep reading its answers after launch. But it would start the same way, with people marking examples and agreeing on why. The module P5 takes it from there.
+
+</Step>
+
+<Step>
+
+<Callout title="What to remember" kind="key">
+- Give AI **the step that you can't write an exact rule for.** Leave the rest to an ordinary program.
+- **Mark about ten real examples before you build,** and have a colleague mark the same ones.
+- Where you disagree, **settle why, and write it down as a rule.** That's what decides what your product is.
+- For each miss, ask **if it needed to know something, or needed to be told what you want.**
+- Test on **examples it hasn't seen,** stop when it's enough better than what you do now, and keep the set.
+</Callout>
+
+**Try it this week:** think of something that you read and then sum up or sort by hand. Collect ten real ones, take out anything private, and write down what a good result would be for each. Then ask a colleague to do the same, and talk about the first one where you differ.
+
+</Step>
