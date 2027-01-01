@@ -1,7 +1,7 @@
-/* Figures for U2.4, U2.6, U2.7, J3.2 and L1.2 (u2b.tsx, gap-toy.tsx). */
+/* Figures for U2.7, U2.9, U2.1, J3.2 and L1.2 (u2b.tsx, gap-toy.tsx). */
 .hz .hz-u2b-mid { max-width: 27rem; }
 
-/* U2.4: the file on the left, what each part is for on the right. */
+/* U2.7: the file on the left, what each part is for on the right. */
 .hz-u2b-file { list-style: none; margin: 0; padding: 0; }
 .hz-u2b-file li { display: grid; }
 .hz-u2b-file code { display: block; padding: 0.625rem 0.875rem; border-left: 3px solid var(--t); background: rgb(6 18 31 / 0.9); font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.5; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -16,7 +16,7 @@
   .hz-u2b-file p::before { content: ""; position: absolute; left: -2.5rem; width: 2rem; top: 1.25rem; border-top: 2px solid var(--t); filter: drop-shadow(0 0 4px var(--tg)); }
 }
 
-/* U2.6: a path that narrows from row to row. The rows touch, so the edges join up. */
+/* U2.9: a path that narrows from row to row. The rows touch, so the edges join up. */
 .hz-u2b-path { list-style: none; margin: 0; padding: 0; }
 .hz-u2b-path li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); column-gap: 1rem; min-height: 8.25rem; }
 .hz-u2b-path .is-art { position: relative; }
@@ -27,12 +27,20 @@
 .hz-u2b-path small { display: block; margin-top: 0.125rem; font-size: 0.9375rem; color: var(--dim); }
 @media (min-width: 40rem) { .hz-u2b-path li { grid-template-columns: 13rem minmax(0, 1fr); column-gap: 2rem; } }
 
-/* U2.6: what the comparison tells you. */
+/* U2.9: what the comparison tells you. */
 .hz-u2b-then { list-style: none; margin: 1rem auto 0; padding: 0; max-width: 27rem; display: grid; gap: 0.75rem; }
 .hz-u2b-then li { display: flex; align-items: center; gap: 0.875rem; }
 .hz-u2b-then svg.hz-i { width: 2rem; height: 2rem; }
 .hz-u2b-then span { display: block; }
 .hz-u2b-then b { color: var(--t); }
+
+/* U2.1: what's in the folder, one row for each part. */
+.hz-u2b-parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.hz-u2b-parts li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0.875rem; padding-left: 0.75rem; border-left: 2px solid var(--t); }
+.hz-u2b-parts svg.hz-i { width: 2rem; height: 2rem; }
+.hz-u2b-parts b { color: var(--t); }
+.hz-u2b-parts code { margin-left: 0.375rem; font-family: var(--font-code); font-size: 0.875rem; color: var(--dim); }
+.hz-u2b-parts .eg { font-size: 0.9375rem; color: var(--dim); }
 
 /* J3.2: one mark per ticket. Shape as well as colour. */
 .hz-u2b-key { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-bottom: 1rem; font-size: 0.9375rem; color: var(--dim); }

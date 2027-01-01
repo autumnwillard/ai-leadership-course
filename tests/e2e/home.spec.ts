@@ -12,7 +12,7 @@ import { CORE, LESSONS, WRITTEN } from "./course";
 
 const SHOTS = process.env.SHOT_DIR;
 const NAV = { timeout: 60_000 };
-const U0 = ["u0-start-here/00-what-ai-is", "u0-start-here/01-what-changed-in-the-last-6-months", "u0-start-here/02-diagnostic", "u0-start-here/03-meet-larkspur"];
+const U0 = ["u0-start-here/04-do-one-of-your-own-jobs", "u0-start-here/00-what-ai-is", "u0-start-here/01-what-changed-in-the-last-6-months", "u0-start-here/02-diagnostic", "u0-start-here/03-meet-larkspur"];
 const U1 = ["u1-agent-craft/01-the-agent-loop-felt", "u1-agent-craft/02-goal-a-way-to-check-it"];
 
 async function sql(statements: { sql: string; args?: (string | number)[] }[]) {
@@ -296,8 +296,8 @@ test("finishing a module shows the module-complete state", async ({ page }) => {
   await expect(item(page, "Continue")).toContainText("U0 complete");
   await expect(readout(page).getByRole("heading", { name: "Module complete" })).toBeVisible();
   await expect(readout(page).getByRole("link", { name: /Next: U1\.1/ })).toBeVisible();
-  await expect(item(page, "Missions")).toContainText(`2/${CORE.length} core lessons · 2 optional`);
-  await expect(page.getByRole("img", { name: new RegExp(`4 done\\. Current lesson U1\\.1 `) })).toBeVisible();
+  await expect(item(page, "Missions")).toContainText(`3/${CORE.length} core lessons · 2 optional`);
+  await expect(page.getByRole("img", { name: new RegExp(`5 done\\. Current lesson U1\\.1 `) })).toBeVisible();
 });
 
 /** Mid-course: U0 and U1.1 done (U1.1's cards come due), U1.2 in progress. */

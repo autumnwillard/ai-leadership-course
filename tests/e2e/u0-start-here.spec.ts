@@ -47,7 +47,7 @@ async function expectSteps(page: Page) {
 
 test.describe.configure({ timeout: 240_000 });
 
-test("U0.3 timeline: sourced events, keyboard lane filter, checks, axe", async ({ page }) => {
+test("U0.4 timeline: sourced events, keyboard lane filter, checks, axe", async ({ page }) => {
   const errors = collectErrors(page);
   // Pin "today" so the Today marker and the Ahead label are deterministic.
   await page.clock.setFixedTime(new Date("2026-11-05T12:00:00"));
@@ -142,7 +142,7 @@ async function answer(page: Page, q: Q, correct: boolean) {
   await page.getByRole("button", { name: "Check answer" }).click();
 }
 
-test("U0.4 diagnostic: keyboard, recommendations, no mastery, badges on map and dashboard", async ({ page }) => {
+test("U0.5 diagnostic: keyboard, recommendations, no mastery, badges on map and dashboard", async ({ page }) => {
   const errors = collectErrors(page);
   await skipBoot(page);
   await page.goto(DIAGNOSTIC);

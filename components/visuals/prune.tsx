@@ -11,7 +11,7 @@ const PLACES: { name: string; path: string; icon: HoloIconName; tone: Tone; read
   { name: "A skill", path: "make-a-program", icon: "book", tone: "teal", read: [false, false, true] },
 ];
 
-/** U2.8: which places are read for every job, and which only when they're needed. */
+/** U3.12: which places are read for every job, and which only when they're needed. */
 export function WhenItsRead() {
   return (
     <HoloFigure title="Only the last two keep the agent's reading short" caption="The theater's three jobs again. The agent opens the seating plan, in the plans folder, only to answer the school. That's when it reads the file in that folder too.">

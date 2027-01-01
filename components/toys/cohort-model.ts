@@ -1,4 +1,4 @@
-/** "One spreadsheet, eight answers" (U2.2). Counts from labs/u2-2-data-analysis/usage-export.csv; the test checks them. */
+/** "One spreadsheet, eight answers" (U2.5). Counts from labs/u2-2-data-analysis/usage-export.csv; the test checks them. */
 export type Who = "all" | "self";
 export type Split = "date" | "saw";
 /** How many days of use in week four count as staying. */

@@ -2,7 +2,7 @@
 
 Interactive, local-first course on using, judging and leading with AI, for product and engineering managers. See [SPEC.md](SPEC.md), the approved outline in [docs/TOC.md](docs/TOC.md), and the visual design in [docs/DESIGN.md](docs/DESIGN.md).
 
-> All 89 lessons in the outline ([docs/TOC.md](docs/TOC.md)) are written. A lesson that's added to the outline before it's written shows as "Coming later" in the app, which never counts it in your progress.
+> All 92 lessons in the outline ([docs/TOC.md](docs/TOC.md)) are written. A lesson that's added to the outline before it's written shows as "Coming later" in the app, which never counts it in your progress.
 
 ## Run it
 
@@ -17,17 +17,17 @@ npm run dev        # author content: dev server with hot reload, http://localhos
 
 Both use port 3000, so run one at a time. They share the same database, so your progress carries across.
 
-Your progress, and what you write in the lessons' writing exercises, are stored locally in `data/course.db` (SQLite, gitignored). What you wrote is listed under **Your answers**, where you can copy it all as Markdown or delete it. The database is created and migrated automatically on first request.
+Your progress, your weekly job with your answers about it, and what you write in the lessons' writing exercises are stored locally in `data/course.db` (SQLite, gitignored). What you wrote, including your answers about your job, is listed under **Your answers**, where you can copy it all as Markdown or delete it. The database is created and migrated automatically on first request.
 
 ## Agent labs
 
-The app never calls an AI model. Agent labs give instructions to run in your own agent (Claude Code or chat). Terminal labs use the sample folders in `labs/`, which contain only fictional data. Each lab's setup command copies its folder to `~/starboard-labs/<folder>` (never overwriting an existing copy) and starts Claude Code there, so the session doesn't load this repo's own `CLAUDE.md`. A second "Start over" command replaces the copy with a fresh one.
+The app never calls an AI model. Agent labs give instructions to run in your own agent (Claude Code or chat). Terminal labs use the sample folders in `labs/`, which contain only fictional data. Each lab's setup command copies its folder to `~/starboard-labs/<folder>` (never overwriting an existing copy) and starts Claude Code there, so the session doesn't load this repo's own `CLAUDE.md`. A few labs also have a chat version, which works in any chatbot: the lesson shows the files it needs, to copy or download. A second "Start over" command replaces the copy with a fresh one.
 
 ## Authoring content
 
 - `content/course.yaml`: block and module order.
 - `content/modules/<module>/module.yaml`: module metadata, objectives, lessons, and lab metadata (where, model tier, effort, folder).
-- `content/modules/<module>/<lesson-slug>.mdx`: lesson body. Split into steps with `<Step>`. Components: `<Predict>`, `<Check>`, `<Callout>`, `<AgentLab id>` with `<Prompt>` and `<LookFor>`.
+- `content/modules/<module>/<lesson-slug>.mdx`: lesson body. Split into steps with `<Step>`. Components: `<Predict>`, `<Check>`, `<Callout>`, `<AgentLab id>` with `<Prompt>` and `<LookFor>`, `<InChat files>` inside it for a chat version (see `docs/LESSON-GUIDE.md`), and `<YourJob>` for something to do with the weekly job the learner picked (`lib/job.ts`).
 - `content/modules/<module>/cards.yaml`: review cards (format in `lib/content.ts`, `CardsMeta`). Each card is a situation with a model answer and a short rubric, mapped to one objective and one lesson; it joins the review queue once that lesson is completed. Keep ids stable: edits to the text keep the card's schedule, a new id starts it over, and a removed card is retired.
 - `docs/LESSON-GUIDE.md`: how lessons should feel. Read it before writing one. Toys live in `components/toys/`.
 - `content/data/models.yaml`: model tiers. Lessons name tiers, never specific models.

@@ -30,9 +30,17 @@ export type WrittenAnswer = {
 
 export type AnswerGroup = { title: string; answers: WrittenAnswer[] };
 
+/** One answer to home's weekly question about their job. `date` is ready to show. */
+export type JobLogEntry = { id: number; date: string; job: string; used: boolean; fixed: string | null };
+
 /** Everything they wrote, as one Markdown document. The answers go in as they were typed. */
-export function answersToMarkdown(groups: AnswerGroup[]): string {
+export function answersToMarkdown(groups: AnswerGroup[], log: JobLogEntry[] = []): string {
   const parts = ["# Your answers"];
+  if (log.length) parts.push("## Your weekly job");
+  for (const e of log) {
+    parts.push(`### ${e.date}`, `${e.job}: ${e.used ? "used AI" : "not this week"}`);
+    if (e.fixed) parts.push("> What did you have to fix?", e.fixed);
+  }
   for (const g of groups) {
     parts.push(`## ${g.title}`);
     for (const a of g.answers) parts.push(`### ${a.lesson}`, a.prompt.replace(/^/gm, "> "), a.text.trim());

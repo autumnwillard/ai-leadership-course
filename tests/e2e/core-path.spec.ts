@@ -4,13 +4,14 @@ import AxeBuilder from "@axe-core/playwright";
 import { CORE, coreFor, PLANNED, WRITTEN } from "./course";
 
 // The core path (lib/path.ts) beyond the map: a deeper lesson's page, the quiz it adds questions to,
-// home after a week away and at the end of the path, and "I can't run labs".
+// home after a week away and at the end of the path, and "I can't run a terminal".
 
 const SHOTS = process.env.SHOT_DIR;
 const NAV = { timeout: 60_000 };
 const DAY = 86_400_000;
+const TERMINAL_ONLY = "u1-agent-craft/05-off-the-rails";
 const DEEPER = "u1-agent-craft/03-context-that-persists";
-const FIRST = ["u0-start-here/00-what-ai-is", "u0-start-here/03-meet-larkspur", "u1-agent-craft/01-the-agent-loop-felt"];
+const FIRST = ["u0-start-here/04-do-one-of-your-own-jobs", "u0-start-here/00-what-ai-is", "u0-start-here/03-meet-larkspur", "u1-agent-craft/01-the-agent-loop-felt"];
 
 async function sql(statements: { sql: string; args?: (string | number | null)[] }[]) {
   const db = createClient({ url: "file:data/test.db", timeout: 5000 });
@@ -79,7 +80,7 @@ test("an optional lesson is labelled, goes on to the next one, and offers the ot
   await expect(more.getByRole("link", { name: /^U1\.6 / })).toBeFocused();
   await check(page, "deeper-links", more);
 
-  await page.goto(`/m/${FIRST[2]}`);
+  await page.goto(`/m/${FIRST[3]}`);
   await expect(meta(page)).toBeVisible(NAV);
   await expect(meta(page)).not.toContainText("Optional");
 
@@ -88,7 +89,7 @@ test("an optional lesson is labelled, goes on to the next one, and offers the ot
   const offer = page.locator("details", { hasText: "2 optional lessons in U1" });
   await expect(offer.getByRole("link")).toHaveCount(2, NAV);
   await expect(offer.getByRole("link").first()).toBeVisible();
-  await expect(page.getByRole("link", { name: "Next lesson" })).toHaveAttribute("href", "/m/u2-your-work-with-agents/01-research-and-synthesis");
+  await expect(page.getByRole("link", { name: "Next lesson" })).toHaveAttribute("href", "/m/u2-your-work-with-agents/07-your-agent-setup");
   await check(page, "optional-offer", offer);
 });
 
@@ -112,13 +113,13 @@ test("home says who it's for, how long it is and what's still planned", async ({
 });
 
 test("after a core lesson home goes on along the path, and finishing the module's core ones finishes it", async ({ page }) => {
-  await seed([...FIRST.map((k): [string] => [k]), [CORE[3].key, 2]]);
+  await seed([...FIRST.map((k): [string] => [k]), [CORE[4].key, 2]]);
   await page.goto("/");
   await expect(readout(page)).toContainText("Current mission", NAV);
   await expect(readout(page)).toContainText("Resume");
   await check(page, "home-active");
 
-  await seed([[CORE[3].key]]);
+  await seed([[CORE[4].key]]);
   await page.reload();
   await expect(readout(page).getByRole("link", { name: "Start" })).toHaveAttribute("href", "/m/u1-agent-craft/05-off-the-rails", NAV);
   await expect(readout(page).getByRole("link", { name: "2 optional lessons in U1" })).toBeVisible();
@@ -128,15 +129,15 @@ test("after a core lesson home goes on along the path, and finishing the module'
 });
 
 test("after a week away home says where they were and shows up to three cards due", async ({ page }) => {
-  await seed([...FIRST.map((k): [string] => [k]), [CORE[3].key, 2]], 6);
+  await seed([...FIRST.map((k): [string] => [k]), [CORE[4].key, 2]], 6);
   await page.goto("/");
   await expect(readout(page).getByRole("heading", { name: "Current mission" })).toBeVisible(NAV);
 
-  await seed([...FIRST.map((k): [string] => [k]), [CORE[3].key, 2]], 9);
+  await seed([...FIRST.map((k): [string] => [k]), [CORE[4].key, 2]], 9);
   await page.reload();
   await expect(readout(page).getByRole("heading", { name: "Welcome back" })).toBeVisible(NAV);
   await expect(readout(page)).toContainText(/You were on step 3 of \d+: \S/);
-  await expect(readout(page).getByRole("link", { name: "Resume" })).toHaveAttribute("href", `/m/${CORE[3].key}`);
+  await expect(readout(page).getByRole("link", { name: "Resume" })).toHaveAttribute("href", `/m/${CORE[4].key}`);
   const cards = await readout(page).getByRole("listitem").count();
   expect(cards).toBeGreaterThan(0);
   expect(cards).toBeLessThanOrEqual(3);
@@ -172,9 +173,9 @@ test("any two capstones finish the course", async ({ page }) => {
   await expect(page.locator(".mod-act")).toHaveCount(0);
 });
 
-test("“I can't run labs” hides labs and their time, stays on, and each lab can still be opened", async ({ page }) => {
+test("“I can't run a terminal” hides terminal labs and their time, stays on, and each lab can still be opened", async ({ page }) => {
   await page.goto("/m/u0-start-here/00-what-ai-is");
-  const toggle = page.getByRole("switch", { name: "I can’t run labs" });
+  const toggle = page.getByRole("switch", { name: "I can’t run a terminal" });
   await expect(toggle).toHaveAttribute("aria-checked", "false", NAV);
   await page.waitForLoadState("networkidle");
   await toggle.focus();
@@ -182,8 +183,8 @@ test("“I can't run labs” hides labs and their time, stays on, and each lab c
   await expect(toggle).toHaveAttribute("aria-checked", "true");
   await check(page, "u01-need", toggle);
 
-  await page.goto(`/m/${FIRST[2]}`);
-  const lab = page.getByRole("region", { name: "Watch an agent work" });
+  await page.goto(`/m/${TERMINAL_ONLY}`);
+  const lab = page.getByRole("region", { name: "Answer an agent that stops, or stop it yourself" });
   const show = page.getByRole("button", { name: "Show the lab" });
   await expect(show).toBeVisible(NAV);
   await expect(lab).toBeHidden();
@@ -199,7 +200,7 @@ test("“I can't run labs” hides labs and their time, stays on, and each lab c
   await expect(toggle).toHaveAttribute("aria-checked", "true", NAV);
   await check(page, "settings");
   await toggle.click();
-  await page.goto(`/m/${FIRST[2]}`);
+  await page.goto(`/m/${TERMINAL_ONLY}`);
   await expect(lab).toBeVisible(NAV);
   await expect(show).toBeHidden();
 });

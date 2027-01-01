@@ -107,7 +107,7 @@ test("Mark complete works from the top, can be undone, and Next goes on", async 
   await page.getByRole("link", { name: "Next lesson" }).click();
   await expect(page).toHaveURL(/\/06-make-a-skill-good$/, NAV);
   const between = page.getByRole("navigation", { name: "Previous and next" });
-  await between.getByRole("link", { name: /^Previous U2\.5/ }).click();
+  await between.getByRole("link", { name: /^Previous U2\.8/ }).click();
   await expect(page).toHaveURL(/\/03-writing$/, NAV);
 });
 

@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-// "Clear out the theater's file" (U2.8): lose, clear the file and win with the keyboard, on a phone and a desktop, then run axe.
+// "Clear out the theater's file" (U3.12): lose, clear the file and win with the keyboard, on a phone and a desktop, then run axe.
 const SHOTS = process.env.SHOT_DIR;
 test.describe.configure({ timeout: 90_000 });
 
@@ -15,7 +15,7 @@ async function clean(page: Page) {
 for (const width of [1280, 390]) {
   test(`prune: keeping or deleting everything loses, sorting it wins (${width}px)`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/m/u2-your-work-with-agents/08-shorten-claude-md");
+    await page.goto("/m/u3-scaling-yourself/08-shorten-claude-md");
     await page.waitForLoadState("networkidle"); // hydrated, so the first key press counts
     if (SHOTS) await page.addStyleTag({ content: ".lsn-bar,.topbar,nextjs-portal{display:none!important}" });
     const t = page.getByRole("region", { name: "Clear out the theater's file", exact: true });

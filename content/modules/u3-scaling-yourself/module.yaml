@@ -2,8 +2,8 @@ id: u3-scaling-yourself
 code: U3
 title: "Scaling yourself"
 block: use
-hours: 4.4
-summary: "Give agents more to do as they earn it: run two at once, stop them from breaking the rules that matter most, and leave one working while you're away."
+hours: 5.5
+summary: "Give agents more to do as they earn it: run two at once, stop them from breaking the rules that matter most, and leave one working while you're away. Later, you shorten the rules your agents read and share them with your team."
 artifact: "the folder you set up in U2, plus one automatic check and one set of instructions for a job you'd leave running"
 objectives:
   - id: u3.ladder
@@ -20,6 +20,8 @@ objectives:
     text: "Choose what to connect an agent to, limit what it can change in a system other people use, and check what it did there."
   - id: u3.debug
     text: "Trace an agent's mistake back to what caused it, and fix that so it doesn't come back."
+  - id: u2.claude-md
+    text: "Keep a CLAUDE.md short, share it with a team, and fix rules that contradict each other."
 
 lessons:
   - slug: 01-the-trust-ladder
@@ -344,3 +346,77 @@ lessons:
       where: terminal
       whereWhy: "Claude Code reads and changes a practice issue tracker on your computer, and you can open its record of every change."
       folder: u3-11-check-the-record
+  - slug: 08-shorten-claude-md
+    deeper: true
+    title: "Keep your CLAUDE.md short"
+    summary: "Take a file that has grown for a year, cut what isn't helping, and see whether the agent's work gets better or worse."
+    goals:
+      - text: "Decide for each line of a CLAUDE.md whether to keep it, move it or delete it."
+        practice: "Clear out a crowded file"
+      - text: "Rewrite a vague rule so that you can check whether the agent followed it."
+        practice: "Clear out a crowded file"
+    sources:
+      - fact: claude-md-loads-every-session
+        for: "The agent reading the whole file every time"
+      - fact: claude-md-under-200-lines
+        for: "Keeping the file under 200 lines"
+      - fact: claude-md-what-belongs
+        for: "What's worth a line in the file"
+      - fact: claude-md-concrete-rules
+        for: "Writing rules you can check"
+      - fact: claude-md-imports-load-too
+        for: "Why splitting the file doesn't make it lighter"
+      - fact: claude-md-path-rules
+        for: "Rules that load only for some files"
+      - fact: claude-md-doctor-trims
+        for: "Having Claude Code suggest cuts"
+      - fact: claude-md-important-wont-help
+        for: "Why writing IMPORTANT doesn't help"
+    minutes: 28
+    objectives: [u2.claude-md]
+    lab:
+      id: u2-8
+      mode: manual
+      title: "Keep your CLAUDE.md short"
+      minutes: 15
+      where: terminal
+      whereWhy: "Claude Code loads the file by itself, and you can compare its work before and after your cuts."
+      folder: u2-8-shorten
+  - slug: 09-share-claude-md
+    deeper: true
+    title: "Share rules with your team, and fix the ones that clash"
+    summary: "Put each rule where the right people's agents will read it. Then find the rules that contradict each other, fix them, and agree on how your team changes them."
+    goals:
+      - text: "Put a rule in the file that reaches the right people: the whole team, only you, or everyone at the company."
+        practice: "Set up three people's agents"
+      - text: "Find two rules that an agent can't both follow, and choose the right fix for them."
+        practice: "Find the rules that clash"
+      - text: "Decide what to do when a teammate wants to change the rules that everyone shares."
+        practice: "Agree on how the rules change"
+    sources:
+      - fact: claude-md-loads-every-session
+        for: "The places Claude Code looks for the file"
+      - fact: claude-md-local
+        for: "The file for your own notes on a project"
+      - fact: claude-code-reads-agents-md
+        for: "Using AGENTS.md instead"
+      - fact: claude-md-check-loaded
+        for: "Seeing which files an agent has read"
+      - fact: claude-md-is-context-not-enforcement
+        for: "Rules that need more than a shared file"
+      - fact: claude-md-files-combine
+        for: "All of your files being read together"
+      - fact: claude-md-conflict-either
+        for: "The agent following either of two rules that disagree"
+      - fact: claude-md-prompt-audit
+        for: "Having Claude Code look for contradictions"
+    minutes: 40
+    objectives: [u2.claude-md]
+    lab:
+      id: u2-10
+      mode: manual
+      title: "Find rules that contradict each other"
+      minutes: 15
+      where: terminal
+      whereWhy: "Claude Code loads three files of rules at once, and you can list which ones it read."
+      folder: u2-10-conflicts/customer-emails

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Panel } from "@/components/ui/panel";
 import { TrackQuestion } from "@/components/course/track-question";
+import { WeeklyJob } from "@/components/course/weekly-job";
 import { DisplayPrefs, LabsPref } from "@/components/shell/display-prefs";
 
 export const metadata: Metadata = { title: "Settings" };
@@ -13,7 +14,7 @@ export default function SettingsPage() {
       <header className="set-head">
         <p className="set-kicker">Ship systems</p>
         <h1 className="set-title">Settings</h1>
-        <p className="set-lede">How Starboard sounds and moves on this device, whether it shows labs, and which track you take. Sound and Motion are in the top bar too.</p>
+        <p className="set-lede">How Starboard sounds and moves on this device, which labs it shows, which track you take, and the job you do every week. Sound and Motion are in the top bar too.</p>
       </header>
 
       <Panel label="Display" meta="Saved in this browser">
@@ -23,6 +24,12 @@ export default function SettingsPage() {
       <Panel label="Your track" meta="Saved with your progress">
         <TrackQuestion inSettings />
       </Panel>
+
+      <div id="weekly-job" className="set-job">
+        <Panel label="Your weekly job" meta="Saved with your progress">
+          <WeeklyJob />
+        </Panel>
+      </div>
 
       <Panel label="Labs" meta="Saved in this browser">
         <LabsPref />
@@ -50,9 +57,9 @@ export default function SettingsPage() {
 
       <Panel label="Progress">
         <p className="set-note">
-          Your progress and what you write in lessons are saved on this computer, in the course&rsquo;s own folder. You can&rsquo;t
-          move them to another computer yet, but you can copy everything you&rsquo;ve written from{" "}
-          <Link href="/answers">Your answers</Link>.
+          Your progress, your weekly job and what you write are saved on this computer, in the course&rsquo;s own folder. You can&rsquo;t
+          move them to another computer yet, but you can copy or delete everything you&rsquo;ve written in{" "}
+          <Link href="/answers">Your answers</Link>, including your answers about your job.
         </p>
       </Panel>
     </div>

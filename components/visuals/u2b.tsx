@@ -5,9 +5,9 @@ import { HoloGlyph, HoloIcon, type HoloIconName } from "./icons";
 import { HoloSteps } from "./steps";
 import "./u2b.css";
 
-// Figures for U2.4, U2.6, U2.7, J3.2 and L1.2.
+// Figures for U2.7, U2.9, U2.1, J3.2 and L1.2.
 
-/* ---------- U2.4: the parts of a SKILL.md */
+/* ---------- U2.7: the parts of a SKILL.md */
 
 const PARTS: { code: string; tone: Tone; head: string; note: ReactNode }[] = [
   { code: "---\nname: feedback-digest", tone: "azure", head: "The name", note: "Use lowercase letters, numbers and hyphens, and give the folder the same name. You can type /feedback-digest to run the skill." },
@@ -40,7 +40,7 @@ export function SkillFile() {
   );
 }
 
-/* ---------- U2.4: fix the draft every week, or fix the skill once */
+/* ---------- U2.7: fix the draft every week, or fix the skill once */
 
 const FRI = [44, 128, 212, 296];
 
@@ -106,7 +106,7 @@ export function FixItOnce() {
   );
 }
 
-/* ---------- U2.6: what the agent holds, stage by stage */
+/* ---------- U2.9: what the agent holds, stage by stage */
 
 function Item({ y, h, tone, a, b, x, pages = 1 }: { y: number; h: number; tone: Tone; a: string; b?: string; x: number; pages?: number }) {
   return (
@@ -176,7 +176,7 @@ export function SkillLoads() {
   );
 }
 
-/* ---------- U2.6: open ground, a road, a rail */
+/* ---------- U2.9: open ground, a road, a rail */
 
 const PATHS: { job: string; how: string; eg: string; tone: Tone; art: ReactNode }[] = [
   {
@@ -239,7 +239,7 @@ export function PathWidths() {
   );
 }
 
-/* ---------- U2.6: test with and without */
+/* ---------- U2.9: test with and without */
 
 function Sheet({ x, y, w = 60, lines, tone }: { x: number; y: number; w?: number; lines: number[]; tone: Tone }) {
   return (
@@ -305,7 +305,34 @@ export function WithAndWithout() {
   );
 }
 
-/* ---------- U2.7: the log feeds the folder */
+/* ---------- U2.1: what's in the folder, and the loop that improves it */
+
+const IN_FOLDER: { icon: HoloIconName; tone: Tone; name: string; file: string; asks: string; eg: string }[] = [
+  { icon: "people", tone: "cyan", name: "The job and its readers", file: "CLAUDE.md", asks: "Who is this for, and what will they do with it?", eg: "“My director reads it before a 10 am meeting, to decide if she has to step in.”" },
+  { icon: "check", tone: "cyan", name: "Two or three rules", file: "CLAUDE.md", asks: "What would I correct if somebody else did this?", eg: "“The first line says yes or no: does she need to act?”" },
+  { icon: "flag", tone: "azure", name: "The steps", file: "steps.md", asks: "What do I start from, and what do I do with it?", eg: "“Sort the alerts into separate problems. One problem can set off many alerts.”" },
+  { icon: "copies", tone: "azure", name: "One good example", file: "example.md", asks: "What does a good one look like?", eg: "The summary from a week that went well, with the private details taken out." },
+  { icon: "note", tone: "amber", name: "A log", file: "log.md", asks: "What did I still have to fix?", eg: "“Took out a warning that no customer noticed.”" },
+];
+
+export function FolderParts() {
+  return (
+    <HoloFigure title="Each part of the folder answers a different question" caption="The examples are from a made-up engineering manager, who writes a summary every Monday of what broke the week before.">
+      <ul className="hz-u2b-parts">
+        {IN_FOLDER.map((p) => (
+          <li key={p.name} data-tone={p.tone}>
+            <HoloIcon name={p.icon} />
+            <div>
+              <p><b>{p.name}</b> <code>{p.file}</code></p>
+              <p>{p.asks}</p>
+              <p className="eg">{p.eg}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </HoloFigure>
+  );
+}
 
 function Node({ x, y, icon, tone, a, b }: { x: number; y: number; icon: HoloIconName; tone: Tone; a: string; b: string }) {
   return (
@@ -320,16 +347,16 @@ function Node({ x, y, icon, tone, a, b }: { x: number; y: number; icon: HoloIcon
 
 export function FolderLoop() {
   return (
-    <HoloFigure title="When you fix the same thing twice, add something to the folder" caption="Add a check if a script could catch it, and a rule or a skill if it couldn't. If you've only fixed it once, leave it in the log.">
+    <HoloFigure title="When you fix the same thing twice, change the folder" caption="If you've only fixed it once, leave it in the log.">
       <svg
         className="hz-u2b-mid"
         viewBox="0 0 340 372"
         role="img"
-        aria-label="A loop around your agent-setup folder. Do a real task, log what you fixed, and when you've made the same fix twice, add a check to the folder, or a rule if a script couldn't catch it. The next task starts with it."
+        aria-label="A loop around your weekly-job folder. Do the job, log what you fixed, and when you've made the same fix twice, add a rule or change a step. Next week's job starts with it."
       >
         <Projector cx={170} cy={218} rx={56} beam={62} />
         <g data-tone="cyan" className="hz-float amb"><HoloGlyph name="folder" x={170} y={176} size={66} /></g>
-        <text className="hz-t is-k" data-tone="cyan" x="170" y="254" textAnchor="middle">~/agent-setup</text>
+        <text className="hz-t is-k" data-tone="cyan" x="170" y="254" textAnchor="middle">weekly-job</text>
         <g data-tone="azure">
           <path className="hz-run amb" d="M202 34Q284 42 288 116" />
           <path className="hz-l" d="M282 109l6 9 6 -9" />
@@ -340,10 +367,10 @@ export function FolderLoop() {
           <path className="hz-run amb" d="M52 118Q56 42 136 34" />
           <path className="hz-l" d="M129 28l9 6 -9 6" />
         </g>
-        <Node x={170} y={32} icon="agent" tone="violet" a="Do a" b="real task" />
+        <Node x={170} y={32} icon="agent" tone="violet" a="Do this" b="week's job" />
         <Node x={288} y={150} icon="note" tone="azure" a="Log what" b="you fixed" />
         <Node x={170} y={300} icon="loop" tone="amber" a="Same fix" b="twice?" />
-        <Node x={52} y={150} icon="book" tone="teal" a="Add a check" b="or a rule" />
+        <Node x={52} y={150} icon="book" tone="teal" a="Add a rule or" b="fix a step" />
       </svg>
     </HoloFigure>
   );

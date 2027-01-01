@@ -42,8 +42,9 @@ lessons:
       id: u1-1
       title: "Watch an agent work"
       minutes: 15
-      where: terminal
-      whereWhy: "The agent needs to read and write files in the lab folder, so you can watch each step it takes."
+      where: either
+      whereWhy: "In a terminal, you watch the agent open the notes and take each step. In a chatbot, you paste the notes in yourself."
+      chat: true
       folder: u1-1-agent-loop
   - slug: 02-goal-a-way-to-check-it
     title: "Tell an agent what you want, and how to check it"
@@ -68,8 +69,9 @@ lessons:
       id: u1-2
       title: "Tell an agent what you want, and how to check it"
       minutes: 15
-      where: terminal
-      whereWhy: "The agent reads a CSV and notes in the lab folder and writes its summary there, so you can check its numbers against the files."
+      where: either
+      whereWhy: "In a terminal, the agent reads the files itself and runs a command to check its totals. In a chatbot, you paste them in and follow its sums."
+      chat: true
       folder: u1-2-goal-and-check
   - slug: 05-off-the-rails
     title: "Answer an agent that stops, or stop it yourself"

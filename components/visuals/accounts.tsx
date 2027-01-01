@@ -25,7 +25,7 @@ const ACCOUNTS: { icon: HoloIconName; name: string; tone: Tone; rows: [string, s
   },
 ];
 
-/** U2.1: the same paste into two kinds of account. */
+/** U2.4: the same paste into two kinds of account. */
 export function TwoAccounts() {
   return (
     <HoloFigure title="The same tool can treat the same file differently" caption="A personal account that you pay for is still a personal account.">

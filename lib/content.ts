@@ -29,9 +29,11 @@ const LabMeta = z.object({
   effortWhy: z.string().optional(),
   /** Folder under labs/ with sample data and a CLAUDE.md, if any. */
   folder: z.string().optional(),
+  /** The lesson has a chat version of it too (`<InChat>`), so "I can't run a terminal" doesn't hide it. */
+  chat: z.boolean().default(false),
   /** Permission mode the setup command starts Claude Code in. Never rely on the built-in default: it changes. */
   mode: LabMode.default("manual"),
-});
+}).refine((l) => !l.chat || (l.where === "either" && l.folder), "a lab with a chat version needs `where: either` and a folder");
 
 const LessonGoal = z.object({
   /** Finishes "After this lesson you can…", starting with a verb someone could watch you do. */
@@ -225,7 +227,7 @@ export async function getAllLessons() {
 export type OutlineLesson = {
   /** "<module>/<slug>" */
   key: string;
-  /** "U2.5" */
+  /** "U2.8" */
   code: string;
   href: string;
   module: ModuleMeta;

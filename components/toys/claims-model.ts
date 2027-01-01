@@ -1,4 +1,4 @@
-/** "As strong as your evidence" (U2.5). Four lines of a proposal. Each can say less or more, and four people act on what it says. */
+/** "As strong as your evidence" (U2.8). Four lines of a proposal. Each can say less or more, and four people act on what it says. */
 export type Level = 0 | 1 | 2;
 export type Say = { by: "Agent" | "You"; text: string };
 export type Line = {

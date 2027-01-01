@@ -1,4 +1,4 @@
-/* "Check five quotes" (U2.1): a summary on top, three closed interviews below. Lines light up when a search finds them. HUD tokens only. */
+/* "Check five quotes" (U2.4): a summary on top, three closed interviews below. Lines light up when a search finds them. HUD tokens only. */
 .quotes-paper { padding: 0.875rem 1rem 1rem; border: 1px solid var(--violet); background: var(--void); box-shadow: inset 0 0 22px -10px var(--violet); }
 .quotes-paper small, .quotes-files small, .quotes-marks small { font-size: 0.875rem; font-weight: 400; }
 .quotes-claim { font-weight: 700; font-size: 1.125rem; line-height: 1.4; }

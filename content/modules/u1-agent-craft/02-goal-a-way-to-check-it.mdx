@@ -175,6 +175,55 @@ We ran each request three times in December 2026, on the workhorse tier. All six
 
 Type `/clear`, then write the request in your own words, with a check the agent can run. You should end up with three customers: Northwind Dental, Brightpath Clinics and Harbor Physio. If Oakline Salons is there too, see whether you passed on what Sam told you. If Pinecrest Vet is, the agent included a problem that's already fixed.
 
+<InChat files={["context.md", "feedback/tickets.csv", "feedback/exit-survey.md", "feedback/sales-notes.md"]}>
+
+`context.md` explains the decision the team has to make. The other three are the support tickets, the comments from customers who cancelled, and the notes from sales and support.
+
+Start with the short request. Put this under the files and send it:
+
+<Prompt
+  label="Prompt 1: the one-liner"
+  text={`Today is Wednesday, November 4, 2026. Summarize the customer feedback I've given you about sync problems, so we can decide whether to fix sync before the redesign.`}
+/>
+
+Write down how many customers it says are affected, and what it thinks the team should do. Then start another new chat, so that it can't look back at this one, and give it the same files again.
+
+This time, put the brief under them. Before you send it, **replace the line in square brackets with what Lena told you**, in your own words. It's in the first step of this lesson if you need to look.
+
+<Prompt
+  label="Prompt 2: the brief, with what you know"
+  text={`Today is Wednesday, November 4, 2026.
+
+Goal: Priya and Marcus decide tomorrow whether to fix Outlook sync before shipping the sync redesign (see context.md). Write a summary that lets them make that call in two minutes.
+
+What isn't in the files: [what Lena told me at lunch]
+
+What counts: Outlook sync problems that are still open. Count customers, not tickets. Show separately who the three-week fix helps and who it doesn't.
+
+Output: first, the choices you made: what you counted, what you left out, and anything you had to guess. Then a table of customers (plan, dollars a year, renewal date, ticket IDs), totals for each group, and three bullets on what this means for the decision. Treat opinions from sales as opinions.
+
+Check: at the end, write out the sum for each group, one customer at a time, so I can follow it. Then list all 14 ticket IDs, and say for each one whether it's in the table or why you left it out.`}
+/>
+
+The check at the end is a different one from the terminal version. There, the agent runs a command that adds the numbers up from the file and shows you what came out. That's the main thing the terminal adds. Not every chatbot can do that, and "I've double-checked the total" doesn't show you anything. So this prompt asks for work that you can follow with your own eyes.
+
+When the answer comes, read its choices first. Then add up one of the two groups on a calculator. Last, pick two customers from the table, press **Read** next to `tickets.csv`, and look up their ticket numbers. Is each ticket about Outlook, and is it still open?
+
+<LookFor>
+- **The count was probably right both times.** Seven customers have an open Outlook problem, and they pay $166,800 a year between them.
+- **The split is what changed.** The fix doesn't help Brightpath or Meridian, who pay $120,000 a year. That leaves five customers it could help, who pay $46,800. If your second answer doesn't say that, check what you wrote about Lena.
+- **The advice should change with it.** Brightpath is the biggest customer, and its contract renews on January 15. If the first answer used that as a reason to fix Outlook first, the second one should say that fixing it first won't help Brightpath.
+- **What it had to guess.** Did it tell you that it doesn't know whether the other five are on Microsoft 365? That isn't in the files either, so it's a good question for Lena.
+
+We ran each request six times in December 2026 with the files pasted in, three times on the workhorse tier and three on the fast one. All twelve answers counted seven customers and about $166,800. With the short request, the workhorse tier said to fix Outlook first, as long as the fix covered Brightpath. The fast tier listed the facts and didn't say what to do. With the brief, all six separated out the $120,000 that the fix can't help, and all six said nobody has confirmed that the other five customers are on Microsoft 365.
+</LookFor>
+
+**Now write a brief yourself.** Sam, in Support, asks you: "Who should I phone before their contract comes up?" Sam only has time for customers who still have a calendar problem, with Outlook or Google, and whose contract renews by the end of March 2027. Sam also mentions that they spoke to Oakline Salons this morning, so that one's done.
+
+Start a new chat and give it `tickets.csv`. Then write the request in your own words. Say that today is November 4, 2026, and ask for something you can check, like the ticket numbers and a list of who was left out and why. You should end up with three customers: Northwind Dental, Brightpath Clinics and Harbor Physio. If Oakline Salons is there too, see whether you passed on what Sam told you. If Pinecrest Vet is, the chatbot included a problem that's already fixed.
+
+</InChat>
+
 </AgentLab>
 
 </Step>
@@ -224,14 +273,53 @@ Priya and Marcus still have to make the decision. Without what you knew, they'd 
 
 <Step>
 
+## Write the request for your own job
+
+Now do it for a job of your own. You'll use the request the next time the job comes around, so write it the way you'd send it.
+
+<YourJob>
+
+Write the whole request for it. Most jobs need all five parts: what it's for, what isn't written down, what counts, what you want back, and how to check it. Spend the most time on the second one, because you're the only person who can write it.
+
+</YourJob>
+
+<WriteThenCompare
+  id="u1-2.write-your-request"
+  prompt="Write the request you'd give an AI for one job you do every week. Say what it's for, what isn't written down anywhere, what counts, what you want back, and how to check it."
+  rows={8}
+  checklist={[
+    "It says who will use the result, and what for.",
+    "It has at least one thing that isn't written down anywhere.",
+    "It says what to include, or what to leave out.",
+    "It says what the result should look like, such as how long it is.",
+    "It asks for something you can check in a minute or two.",
+  ]}
+>
+
+Your job is probably a different one, so compare the parts and not the words. This one is for a short update that somebody sends their manager every Friday:
+
+> I've pasted in my team's notes from this week. Write my Friday update for my manager, who reads it on a phone just before a 3:00 call and wants to know if anything needs their help.
+>
+> What isn't in the notes: the new chairs will be two weeks late. The supplier phoned me about it this morning. I've already moved the training day, so nobody has to do anything.
+>
+> Only include what changed this week. Leave out work that's going as planned.
+>
+> Five lines at most, with anything my manager has to decide at the top. After each line, say which note it came from, so I can look it up. Under the update, list anything you weren't sure about.
+
+</WriteThenCompare>
+
+When you send yours, time yourself from start to finish, and count the minutes you spend checking. Then keep the request somewhere you can find it, because next week you only have to change what's new.
+
+</Step>
+
+<Step>
+
 <Callout title="What to remember" kind="key">
 - The agent can read the files. **Tell it what isn't in them**: what the work is for, what's been decided, and what somebody told you.
 - Give it **a check it can run**. If it made something you can open, have it **open it and use it**.
 - Ask it to **list the choices it made** at the top of the result. If the job is long or hard to redo, have it repeat the brief back before it starts.
 - Look up **a few of the items** behind any number you're going to use.
 </Callout>
-
-**Try it this week:** think of a job you'd normally hand over in one sentence. Add one thing that isn't written down anywhere, and one check the agent can run. Then look at the choices it lists, and see which ones you'd have made differently.
 
 If you notice you're putting the same line in every brief, you can save it in a file that the agent reads each time. U1.5, an optional lesson, shows you how.
 

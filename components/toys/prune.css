@@ -1,4 +1,4 @@
-/* "Clear out the theater's file" (U2.8): the file, drawn as heavy as it is, then three jobs done from it. HUD tokens only. */
+/* "Clear out the theater's file" (U3.12): the file, drawn as heavy as it is, then three jobs done from it. HUD tokens only. */
 .prune { --t: var(--cyan); padding: 0.75rem; border: 1px solid var(--line); background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 100%, var(--void); }
 .prune [data-tone="teal"] { --t: var(--teal); }
 .prune [data-tone="amber"] { --t: var(--amber); }

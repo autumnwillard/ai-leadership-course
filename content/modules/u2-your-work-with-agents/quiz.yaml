@@ -1,6 +1,6 @@
 # U2 module quiz. Format: see lib/content.ts (QuizMeta) and the notes in U1's quiz.yaml.
 title: "Your work with agents quiz"
-intro: "Twelve situations about using an agent for everyday work, from customer feedback to a shared CLAUDE.md. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
+intro: "Thirteen situations about using an agent for everyday work, from a folder for your own job to customer feedback. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
 pass: 0.8
 questions:
   - id: u2.q.residents-survey
@@ -148,73 +148,89 @@ questions:
   - id: u2.q.setup-log
     objective: u2.setup
     type: single
-    scenario: "You run a youth soccer club, and an agent works in a folder you've set up for it. The folder has a CLAUDE.md, which the agent reads for every job, and a skill with the steps for writing match reports. You also keep a log of what you've had to fix. In a match report, you changed \"Field 2\" to \"the field behind the school\", because new families don't know the numbers. You made the same change in an email about sign-ups. In another email, you moved Tuesday's practice to Thursday because of rain."
-    prompt: "What would you add to the folder?"
+    scenario: "You run a youth soccer club, and an agent writes your message to the families every week. It works from a folder with your rules, the steps and a message that went well. You also keep a log of what you've had to fix. Two weeks ago you changed \"Field 2\" to \"the field behind the school\", because new families don't know the numbers. Last week you did that again, and you also moved Tuesday's practice to Thursday because of rain."
+    prompt: "What would you change in the folder?"
     options:
-      - text: "A line in CLAUDE.md: \"Say where a field is. Don't use its number.\""
+      - text: "Add a rule: \"Say where a field is. Don't use its number.\""
         correct: true
-        why: "You've fixed this twice, in two kinds of writing. In CLAUDE.md, it applies to both of them and to whatever you write next."
-      - text: "A step in the match report skill that says to describe where each field is"
-        why: "That fixes the match reports. The next sign-up email could still send new families looking for Field 2."
-      - text: "Two lines in CLAUDE.md, one about field numbers and one about Thursday practice"
+        why: "You've fixed this twice, and it will matter every week. With the rule in the folder, the agent reads it before it writes the next message."
+      - text: "Nothing, but mention the fields when you ask for next week's message"
+        why: "That works for one week, if you remember. The week after, new families could be looking for Field 2 again."
+      - text: "Add two rules, one about field numbers and one about Thursday practice"
         why: "Practice only moved because of this week's rain. Next week, the agent could tell families to come on the wrong day."
-      - text: "Nothing until the same fix has come up in a few more jobs"
+      - text: "Nothing yet, until the same fix comes up again"
         why: "You've already made the correction twice. If you wait, you'll be making it again, or a family will go to the wrong field."
-    explain: "Ask two things about each fix in your log: has it happened twice, and does it matter for one kind of job or for all of them? The rain is worth keeping in the log, but it isn't a rule. If practice moves for good, that's when you'd write it down."
+    explain: "Ask two things about each fix in your log: has it happened twice, and will it still be true next week? The rain is worth keeping in the log, but it isn't a rule. If practice moves for good, that's when you'd write it down."
 
-  - id: u2.q.steps-crowd-file
-    objective: u2.claude-md
-    lesson: 08-shorten-claude-md
+  - id: u2.q.choir-prep
+    objective: u2.meetings
     type: single
-    scenario: "You own a bike repair shop, and an agent helps you answer customers. It reads the shop's CLAUDE.md at the start of every session. Half of that file is the 24 steps for counting your stock, which you do twice a year. Lately the agent has missed a rule that matters: don't give a price until we've looked at the bike. You want the file to be shorter, and you want the agent to find the stock steps by itself when you need them."
-    prompt: "What do you do with the 24 steps?"
+    scenario: "You run a community choir. Tonight you're meeting the owner of the hall where you rehearse, and you'd like to keep paying the same rent next year. You've pasted the rental contract and the owner's email into a chatbot and asked it to get you ready. Its advice is sensible, but it would suit anybody who rents a hall. You have five minutes left."
+    prompt: "What's the best use of them?"
     options:
-      - text: "Put them in stock-count.md, and add the line @stock-count.md to CLAUDE.md"
-        why: "The file looks shorter to you. But the agent reads a file linked with @ at the start too, so it has just as much to read."
-      - text: "Leave them in, but move them below the rules about customers"
-        why: "The agent still reads all 24 steps each time it answers a customer. The file is as long as before."
-      - text: "Delete them, and explain the count to the agent again when it's time"
-        why: "That makes the file shorter, but you'd have to remember 24 steps that are already written down and still right."
-      - text: "Make them a skill, with a description that says it's for the stock count"
+      - text: "Ask for ten more questions that the owner might bring up"
+        why: "You'd get more of the same. It's guessing from a contract and an email, and it still doesn't know anything about the two of you."
+      - text: "Tell it the owner was upset in March when you left the heating on"
         correct: true
-        why: "The agent opens a skill only for that kind of job. The rest of the year, it doesn't have to read the steps."
-    explain: "The steps are worth keeping, but most jobs don't need them. When you move something out of CLAUDE.md, ask when the agent will read it in its new place. Then test both jobs in new sessions: answer a customer, and start a stock count."
+        why: "It isn't in either document, and it will probably come up tonight. Now the AI can help you answer it."
+      - text: "Paste the same documents into a stronger model and compare"
+        why: "A stronger model would read the same two documents. What's missing is something that only you remember."
+      - text: "Ask it to make the advice shorter, so you can remember it"
+        why: "That's handy, but it would still be general advice. Tell it what's different about this meeting first."
+    explain: "When the advice would suit anybody, ask yourself what you know that it doesn't. Usually it's something that happened between the people in the room, or something that one of them promised."
 
-  - id: u2.q.shared-file-lines
-    objective: u2.claude-md
-    lesson: 09-share-claude-md
+  - id: u2.q.street-party
+    objective: u2.meetings
     type: multi
-    scenario: "You coordinate a food bank. You and six volunteers each use an agent to write messages to the families you deliver to, and you all work in one shared folder. You're writing its CLAUDE.md, the file of instructions that everyone's agent will read. Anyone who can open the folder can read the file, and new volunteers join every month."
-    prompt: "Which of these lines belong in the shared file? Select all that apply."
+    scenario: "You and your neighbors met to plan a street party. An AI turned the recording into a list, with the words that each line is based on. You're about to send the list to everybody."
+    prompt: "Which lines need to change first? Select all that apply."
     options:
-      - text: "Never promise an exact delivery time, because traffic changes the route."
+      - text: "\"Mia will borrow the tables by Friday.\" Based on: Mia, \"I'll get the tables from my office. Friday at the latest.\""
+        why: "Mia offered to do it and gave a day, so this line is fine."
+      - text: "\"Rui will book the band.\" Based on: Jo, \"Rui knows a band, so he could sort that out.\""
         correct: true
-        why: "You'd ask any new volunteer to do this. If one agent promises 3:00, a family may stay home from work for it."
-      - text: "Explain spreadsheets to me one step at a time."
-        why: "That's how you like to work. In a shared file, \"me\" is whoever is using the agent, so six other people would get it too."
-      - text: "The storeroom door code is 4471, in case a driver asks for it."
-        why: "Everyone who can open the folder could read the code. Write down who to ask for it."
-      - text: "Write every message in both English and Spanish."
+        why: "Jo suggested Rui. Nothing here shows that Rui said yes, so ask him first, or write \"nobody yet\"."
+      - text: "\"Decided: we start at 3:00.\" Based on: Jo, \"Three o'clock?\" Mia, \"Yes.\" Rui, \"Yes, perfect.\""
+        why: "Somebody asked, and the others said yes. You can write it down as decided."
+      - text: "\"Decided: we close the street to cars.\" Based on: Mia, \"I'd love that, if the city lets us.\""
         correct: true
-        why: "Families need this whoever is writing, so every volunteer's agent should have the rule."
-      - text: "Check anything Lee sends you, because Lee is careless with addresses."
-        why: "Lee can read this, and so can each new volunteer. If addresses need checking, make it a rule for everyone's."
-    explain: "For each line, ask whether you'd want a new volunteer to do it, and whether you'd be happy for everyone in the folder to read it. The line about spreadsheets can go in the file on your own computer, where only your agent will see it."
+        why: "It depends on the city, and nobody has asked yet. Somebody might tell the whole street that it's settled."
+    explain: "For each decision, look for people agreeing without an \"if\". For each name, look for that person saying they'd do it. The words next to each line make this quick, as long as you read them."
 
-  - id: u2.q.old-rule-clash
-    objective: u2.claude-md
-    lesson: 09-share-claude-md
+  - id: u2.q.recital-email
+    objective: u2.messages
     type: single
-    scenario: "You run a landscaping company, and an agent writes your price quotes. Some of them say the price is good for 30 days, and others say 14. You find the reason in your instruction files. The company's CLAUDE.md says \"Quotes are good for 30 days\", and the one in the quotes folder says \"Quotes are good for 14 days\". You changed it to 14 last spring, when plant prices started moving faster, and nobody updated the company's file. You look after both files."
-    prompt: "What's the best fix?"
+    scenario: "You run a music school. The spring recital has to move from May 8 to May 22, because the hall has double-booked you. You asked an AI to write to the parents, and told it only the two dates. The draft says: 'We're moving the recital from May 8 to May 22. I'm sorry for the change. We wanted to let you know as soon as possible, and we'll refund anyone who can't make the new date.' You found out about the hall two weeks ago. Tickets were free."
+    prompt: "What do you do with the draft?"
     options:
-      - text: "Add a line to the quotes folder's file saying that its rules come first"
-        why: "This may help, but the agent would still read the 30-day rule, so you couldn't count on getting 14."
-      - text: "Delete the 30-day line from the company's CLAUDE.md, so that only 14 is left"
+      - text: "Send it, because both dates are right and the tone is kind"
+        why: "The dates are right. But parents would read that you told them right away and that there are refunds, and neither is true."
+      - text: "Ask the AI to make it warmer, since parents will be annoyed"
+        why: "It would be a kinder email with the same two untrue lines in it. The parents still wouldn't know why the date moved."
+      - text: "Tell it about the hall, the two weeks and the free tickets, and ask again"
         correct: true
-        why: "That rule is out of date. Without it, the agent has only one number to use."
-      - text: "Put the 14-day rule in capitals, so that the agent knows it matters more"
-        why: "The agent would still have two rules that disagree, and it could follow either one."
-      - text: "Leave both files alone, since the more specific one wins"
-        why: "Neither file wins. The agent reads both together, which is why you've been getting both numbers."
-    explain: "The files can show you that two rules disagree, but they can't tell you which is right. You knew because you made the change. After you delete the line, ask for the same quote a few times in new sessions, because you sometimes got 14 before the fix too."
+        why: "Those are the facts it was missing. With them it can give the real reason and doesn't have to fill the space."
+      - text: "Ask the AI to check its own draft for anything untrue, and to take it out"
+        why: "It doesn't know when you found out, or that tickets were free, so it can't tell that those lines are wrong."
+    explain: "The AI wrote what emails like this usually say. Both added lines sound reasonable, and only you could know that they're wrong. Give it the facts, and then read the new draft for promises and reasons that aren't yours."
+
+  - id: u2.q.thread-reply
+    objective: u2.messages
+    type: multi
+    scenario: "You organize a neighborhood street fair. While you were away, the other organizers wrote 20 emails. Lee thinks the fair should end at 8 instead of 10. Noor needs to know by tonight, so that she can book the band. Tara wrote, 'I think we agreed to pay for the band's dinner?' You don't remember that. You asked an AI to read the thread and write your reply. You haven't told it anything else."
+    prompt: "Which lines do you stop and check before you send it? Select all that apply."
+    options:
+      - text: "\"Noor, I know you need an answer tonight.\""
+        why: "That's what Noor wrote, so this line only repeats something that's in the thread."
+      - text: "\"We'll finish at 8, so please book the band until then.\""
+        correct: true
+        why: "Ending at 8 was Lee's idea. This line makes the decision for you, and Noor will book the band because of it."
+      - text: "\"As we agreed, we'll pay for the band's dinner.\""
+        correct: true
+        why: "Tara wasn't sure, and you don't remember it. Here a guess has become something you've agreed to pay for."
+      - text: "\"I've already told the neighbors about the noise.\""
+        correct: true
+        why: "Nothing in the thread says so, and you haven't told the AI. If you haven't spoken to them, the others will think it's done."
+      - text: "\"Lee, thanks for raising the finishing time.\""
+        why: "Lee did raise it, and thanking somebody doesn't decide anything."
+    explain: "A reply written from the thread alone has to guess what you've decided. Ask for a summary of what's open first, make your decisions, and then ask for the reply."

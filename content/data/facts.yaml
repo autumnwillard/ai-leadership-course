@@ -9,7 +9,7 @@
 # Background and corrections: docs/research/fact-check.md
 
 # ---------------------------------------------------------------------------
-# U0.3 timeline: models, agents, adoption and regulation (May–Nov 2026)
+# U0.4 timeline: models, agents, adoption and regulation (May–Nov 2026)
 # ---------------------------------------------------------------------------
 
 - id: anthropic-merge-volume-may-sep
@@ -2485,7 +2485,7 @@
   tags: [e3]
 
 # ---------------------------------------------------------------------------
-# What AI companies do with what you paste (U2.1)
+# What AI companies do with what you paste (U2.4)
 # ---------------------------------------------------------------------------
 
 - id: openai-personal-and-business-training
@@ -3247,3 +3247,13 @@
   confidence: primary
   notes: '"Developers building products or services that interact with Claude''s capabilities, including those using the Agent SDK, should use API key authentication through Claude Console or a supported cloud provider." The page is undated.'
   tags: [u4]
+
+- id: chatbots-free-versions
+  claim: 'ChatGPT and Claude both have a free plan, with limits on how much you can use it.'
+  source: https://claude.com/pricing
+  sourceTitle: 'Claude, "Pricing"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'Claude: "Free for everyone", $0, with limited usage every 5 hours and every week. ChatGPT (https://chatgpt.com/pricing): "The free version of ChatGPT is available to everyone." Neither page is dated, and plans change often.'
+  tags: [u0]

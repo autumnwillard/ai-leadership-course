@@ -1,4 +1,4 @@
-/** "When does the agent open the skill?" (U2.6). Pick the lines of a skill's description, then see which requests open it. */
+/** "When does the agent open the skill?" (U2.9). Pick the lines of a skill's description, then see which requests open it. */
 export type LineId = "what" | "when" | "nick" | "not" | "vague" | "loud";
 export type AskId = "followup" | "actions" | "recap" | "agenda" | "invite" | "move";
 

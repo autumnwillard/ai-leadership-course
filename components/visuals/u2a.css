@@ -1,4 +1,4 @@
-/* U2.1–U2.3 figures. Widths are capped because the scenes are drawn for a phone. */
+/* U2.4–U2.6 figures. Widths are capped because the scenes are drawn for a phone. */
 .hz-stage > svg.hz-u2a-svg { max-width: 29rem; }
 .hz-u2a-gates { max-width: 34rem; margin: 0 auto; }
 .hz-u2a-gates li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: center; gap: 1rem; }

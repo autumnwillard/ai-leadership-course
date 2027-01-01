@@ -30,7 +30,7 @@ A course built around real agent labs: the app gives precise instructions, the l
 ## Capabilities and Constraints
 
 - Screens: Dashboard, Course map, Lesson (one scrolling page, sticky bar with Mark complete and Next), Module quiz (80% to pass, retake any time), Review (FSRS queue), Your answers (everything they wrote in lessons), Glossary, Progress, Settings, Labs index.
-- Curriculum: Use (U0–U4) → Judge (J1–J5) → Lead (L1) → Engineering (E1–E3) / Product (P1–P5) → Capstones. 89 lessons, 38 agent labs. Nothing is locked.
+- Curriculum: Use (U0–U4) → Judge (J1–J5) → Lead (L1) → Engineering (E1–E3) / Product (P1–P5) → Capstones. 92 lessons, 38 agent labs. Nothing is locked.
 - Per-objective mastery: Not started → Attempted → Familiar → Proficient → Mastered. Mastered needs a correct answer on a later spaced check, and levels decay.
 - Confidence rating (Guess / Unsure / Sure) on every check; confident wrong answers come back sooner.
 - No XP, leaderboards or punitive daily streaks.

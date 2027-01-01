@@ -1,4 +1,4 @@
-/** "Check five quotes" (U2.1). Three short interviews you can only read by searching, and a summary with five quotes in it. */
+/** "Check five quotes" (U2.4). Three short interviews you can only read by searching, and a summary with five quotes in it. */
 export type Mark = "exact" | "changed" | "missing";
 export type Pair = { q: string; a: string };
 export type Interview = { who: string; pairs: Pair[] };
@@ -55,8 +55,8 @@ export const QUOTES: Quote[] = [
     chips: ["nobody tries", "sell me anything", "quiet"],
     from: ["2.1"],
     wrong: {
-      changed: "You told Ines this one had been changed, so Ines left it out. Those were Pat's exact words, and they were the best thing anybody said about the library.",
-      missing: "You told Ines nobody said this, so Ines left it out. Those were Pat's exact words, and they were the best thing anybody said about the library.",
+      changed: "You told Yara this one had been changed, so Yara left it out. Those were Pat's exact words, and they were the best thing anybody said about the library.",
+      missing: "You told Yara nobody said this, so Yara left it out. Those were Pat's exact words, and they were the best thing anybody said about the library.",
     },
     after: { text: "It's warm, it's quiet, and nobody tries to sell me anything.", note: "Word for word" },
   },
@@ -67,8 +67,8 @@ export const QUOTES: Quote[] = [
     chips: ["I think Sunday", "Sunday opening", "would help me"],
     from: ["0.2"],
     wrong: {
-      exact: "Ines reads it out, and Dana stands up. “I said I don't think it would help me.” The summary had dropped the word “don't”.",
-      missing: "Ines leaves it out and tells the council that Dana said nothing about Sundays. But Dana did: “I don't think Sunday opening would help me.” The council needed to hear that.",
+      exact: "Yara reads it out, and Dana stands up. “I said I don't think it would help me.” The summary had dropped the word “don't”.",
+      missing: "Yara leaves it out and tells the council that Dana said nothing about Sundays. But Dana did: “I don't think Sunday opening would help me.” The council needed to hear that.",
     },
     after: { text: "I don't think Sunday opening would help me.", note: "Put back to what Dana said" },
   },
@@ -79,8 +79,8 @@ export const QUOTES: Quote[] = [
     chips: ["one more hour", "in the evening", "would help"],
     from: ["0.3"],
     wrong: {
-      changed: "You told Ines this one had been changed, so Ines left it out. Those were Dana's exact words, and the council never hears that Dana wants a later closing time.",
-      missing: "You told Ines nobody said this, so Ines left it out. Those were Dana's exact words, and the council never hears that Dana wants a later closing time.",
+      changed: "You told Yara this one had been changed, so Yara left it out. Those were Dana's exact words, and the council never hears that Dana wants a later closing time.",
+      missing: "You told Yara nobody said this, so Yara left it out. Those were Dana's exact words, and the council never hears that Dana wants a later closing time.",
     },
     after: { text: "Even one more hour in the evening would help.", note: "Word for word" },
   },
@@ -91,8 +91,8 @@ export const QUOTES: Quote[] = [
     chips: ["come every week", "would be perfect", "Sunday"],
     from: ["1.0", "1.3"],
     wrong: {
-      exact: "Ines reads it out, and Luis looks puzzled. “Sunday would be perfect for the book sale. I wasn't talking about opening hours.” The summary had joined two separate answers together.",
-      missing: "You told Ines that Luis never said this. Luis did say both halves, in answer to two different questions. Now Ines can't use the half that was fine, about coming every week.",
+      exact: "Yara reads it out, and Luis looks puzzled. “Sunday would be perfect for the book sale. I wasn't talking about opening hours.” The summary had joined two separate answers together.",
+      missing: "You told Yara that Luis never said this. Luis did say both halves, in answer to two different questions. Now Yara can't use the half that was fine, about coming every week.",
     },
     after: { text: "We come every week.", note: "The other half was about a book sale" },
   },
@@ -103,8 +103,8 @@ export const QUOTES: Quote[] = [
     chips: ["happily pay", "tax", "open all"],
     from: [],
     wrong: {
-      exact: "Ines reads it out, and Pat stands up. “I never said that.” Now the council doubts the other quotes too.",
-      changed: "Ines asks you what Pat really said about paying more tax. There's no such line for you to show, because Pat only mentioned picking up tax forms.",
+      exact: "Yara reads it out, and Pat stands up. “I never said that.” Now the council doubts the other quotes too.",
+      changed: "Yara asks you what Pat really said about paying more tax. There's no such line for you to show, because Pat only mentioned picking up tax forms.",
     },
     after: { note: "Taken out, because Pat never said it" },
   },
@@ -143,15 +143,15 @@ export function problem(quote: Quote, mark: Mark, queries: string[]): string | n
     const tried = new Set(queries.filter((q) => isPartOf(quote, q)).map((q) => words(q).join(" "))).size;
     if (tried >= 2) return null;
     return tried
-      ? "Ines asks if you're sure nobody said this. You only searched for one part of it, and that part could be the bit that was changed. Try at least two."
-      : "Ines asks if you're sure nobody said this. You haven't searched for any part of it, and one changed word is enough to hide a whole quote.";
+      ? "Yara asks if you're sure nobody said this. You only searched for one part of it, and that part could be the bit that was changed. Try at least two."
+      : "Yara asks if you're sure nobody said this. You haven't searched for any part of it, and one changed word is enough to hide a whole quote.";
   }
   const seen = new Set(queries.flatMap((q) => (search(q).tooMany ? [] : search(q).hits)));
   const found = quote.from.filter((id) => seen.has(id)).length;
   if (found === quote.from.length) return null;
   return found
-    ? "Ines asks where both halves of this come from. You've only found one of them."
-    : "Ines asks you to show where this is in the interviews. You marked it without finding the line.";
+    ? "Yara asks where both halves of this come from. You've only found one of them."
+    : "Yara asks you to show where this is in the interviews. You marked it without finding the line.";
 }
 
 export type Marks = Partial<Record<number, Mark>>;

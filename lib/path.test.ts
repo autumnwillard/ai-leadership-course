@@ -226,7 +226,7 @@ describe("the course's core path", () => {
   );
   it("holds the core Use lessons", () =>
     expect(lessons.filter((l) => l.block === "use" && isCore(l)).map((l) => l.code)).toEqual(
-      ["U0.1", "U0.2", "U1.1", "U1.2", "U1.3", "U1.4", "U2.1", "U2.2", "U2.3", "U2.4", "U3.1", "U3.2", "U4.1", "U4.2", "U4.3", "U4.4", "U4.5"],
+      ["U0.1", "U0.2", "U0.3", "U1.1", "U1.2", "U1.3", "U1.4", "U2.1", "U2.2", "U2.3", "U2.4", "U2.5", "U2.6", "U2.7", "U3.1", "U3.2", "U4.1", "U4.2", "U4.3", "U4.4", "U4.5"],
     ));
   it("puts a module's optional lessons after its core ones, so Next never skips a number", () => {
     const early = lessons.filter((l, i) => l.deeper && lessons.slice(i + 1).some((x) => !x.deeper && x.code.split(".")[0] === l.code.split(".")[0]));

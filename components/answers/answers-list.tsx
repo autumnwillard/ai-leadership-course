@@ -4,13 +4,14 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Check, CircleAlert, Copy, Trash2 } from "lucide-react";
+import { deleteJobCheckin } from "@/app/actions";
 import { Button, buttonClass } from "@/components/ui/button";
 import { Panel } from "@/components/ui/panel";
-import { answersToMarkdown, type AnswerGroup, type WrittenAnswer } from "@/lib/written";
+import { answersToMarkdown, type AnswerGroup, type JobLogEntry, type WrittenAnswer } from "@/lib/written";
 import { deleteAnswer, useLastSaved } from "@/lib/written-store";
 
-/** Every written answer by module, to copy, edit in its lesson or delete. `children` is the empty state. */
-export function AnswersList({ groups, readAt, children }: { groups: AnswerGroup[]; readAt: number; children: ReactNode }) {
+/** The weekly job's log, then every written answer by module, to copy, edit in its lesson or delete. `children` is the empty state. */
+export function AnswersList({ groups, log, readAt, children }: { groups: AnswerGroup[]; log: JobLogEntry[]; readAt: number; children: ReactNode }) {
   const router = useRouter();
   const lastSaved = useLastSaved();
   // A save can finish just after this page was read, or after it was kept for the Back button.
@@ -19,13 +20,14 @@ export function AnswersList({ groups, readAt, children }: { groups: AnswerGroup[
   }, [lastSaved, readAt, router]);
 
   const [deleted, setDeleted] = useState("");
-  const ids = groups.flatMap((g) => g.answers.map((a) => a.id));
+  const written = groups.flatMap((g) => g.answers.map((a) => a.id));
+  const ids = [...log.map((e) => logId(e.id)), ...written];
 
-  async function remove(a: WrittenAnswer) {
-    const i = ids.indexOf(a.id);
+  async function remove(id: string, name: string, del: () => Promise<unknown>) {
+    const i = ids.indexOf(id);
     const neighbor = ids[i + 1] ?? ids[i - 1];
-    await deleteAnswer(a.id);
-    setDeleted(`Deleted your answer for ${a.lesson}.`);
+    await del();
+    setDeleted(`Deleted your answer for ${name}.`);
     // The button that had focus is gone, so go to the next answer.
     document.getElementById(neighbor ? headingId(neighbor) : "answers-h")?.focus();
   }
@@ -41,16 +43,35 @@ export function AnswersList({ groups, readAt, children }: { groups: AnswerGroup[
         <>
           <div className="ans-all">
             <p>
-              <span className="num">{ids.length}</span> {ids.length === 1 ? "answer" : "answers"}
+              {written.length > 0 && (
+                <>
+                  <span className="num">{written.length}</span> {written.length === 1 ? "answer" : "answers"} from lessons
+                </>
+              )}
+              {written.length > 0 && log.length > 0 && " · "}
+              {log.length > 0 && (
+                <>
+                  <span className="num">{log.length}</span> about your job
+                </>
+              )}
             </p>
-            <CopyButton text={answersToMarkdown(groups)} size="md" variant="secondary">
+            <CopyButton text={answersToMarkdown(groups, log)} size="md" variant="secondary">
               Copy all as Markdown
             </CopyButton>
           </div>
+          {log.length > 0 && (
+            <Panel label="Your weekly job" meta={`Used AI ${log.filter((e) => e.used).length} of ${log.length} times`}>
+              <ul className="ans-log">
+                {log.map((e) => (
+                  <LogEntry key={e.id} entry={e} onDelete={() => remove(logId(e.id), e.date, () => deleteJobCheckin(e.id))} />
+                ))}
+              </ul>
+            </Panel>
+          )}
           {groups.map((g) => (
             <Panel key={g.title} label={g.title}>
               {g.answers.map((a) => (
-                <Answer key={a.id} answer={a} onDelete={() => remove(a)} />
+                <Answer key={a.id} answer={a} onDelete={() => remove(a.id, a.lesson, () => deleteAnswer(a.id))} />
               ))}
             </Panel>
           ))}
@@ -61,8 +82,52 @@ export function AnswersList({ groups, readAt, children }: { groups: AnswerGroup[
 }
 
 const headingId = (id: string) => `answer-${id}`;
+const logId = (id: number) => `job-${id}`;
+
+/** One week's answer about their job: the date, the job, yes or not, and what they fixed. */
+function LogEntry({ entry: e, onDelete }: { entry: JobLogEntry; onDelete: () => Promise<void> }) {
+  const id = headingId(logId(e.id));
+  return (
+    <li>
+      <p id={id} tabIndex={-1} className="ans-week">
+        <b>{e.date}</b> <span>{e.used ? "Used AI" : "Not this week"}</span>
+      </p>
+      <p className="ans-prompt">{e.job}</p>
+      {e.fixed && (
+        <p className="ans-fixed">
+          <span>What you fixed:</span> {e.fixed}
+        </p>
+      )}
+      <Deletable labelId={id} name={e.date} onDelete={onDelete} />
+    </li>
+  );
+}
 
 function Answer({ answer: a, onDelete }: { answer: WrittenAnswer; onDelete: () => Promise<void> }) {
+  return (
+    <article className="ans-item" aria-labelledby={headingId(a.id)}>
+      <h3 id={headingId(a.id)} tabIndex={-1}>
+        {a.lesson}
+      </h3>
+      <p className="ans-prompt">{a.prompt}</p>
+      <p className="ans-text">{a.text}</p>
+      <p className="ans-when">Last changed {a.changed}</p>
+      <Deletable labelId={headingId(a.id)} name={a.lesson} onDelete={onDelete}>
+        <CopyButton text={a.text} label={`your answer for ${a.lesson}`}>
+          Copy
+        </CopyButton>
+        {a.href && (
+          <Link href={a.href} className={buttonClass("ghost", "sm")}>
+            Open in lesson<span className="sr-only"> for {a.lesson}</span>
+          </Link>
+        )}
+      </Deletable>
+    </article>
+  );
+}
+
+/** An answer's buttons: `children`, then Delete, which asks first, in place. */
+function Deletable({ labelId, name, onDelete, children }: { labelId: string; name: string; onDelete: () => Promise<void>; children?: ReactNode }) {
   const [step, setStep] = useState<"idle" | "asking" | "deleting">("idle");
   const [failed, setFailed] = useState(false);
   const deleteRef = useRef<HTMLButtonElement>(null);
@@ -99,31 +164,18 @@ function Answer({ answer: a, onDelete }: { answer: WrittenAnswer; onDelete: () =
   }
 
   return (
-    <article className="ans-item" aria-labelledby={headingId(a.id)}>
-      <h3 id={headingId(a.id)} tabIndex={-1}>
-        {a.lesson}
-      </h3>
-      <p className="ans-prompt">{a.prompt}</p>
-      <p className="ans-text">{a.text}</p>
-      <p className="ans-when">Last changed {a.changed}</p>
+    <>
       {step === "idle" ? (
         <div className="ans-acts">
-          <CopyButton text={a.text} label={`your answer for ${a.lesson}`}>
-            Copy
-          </CopyButton>
-          {a.href && (
-            <Link href={a.href} className={buttonClass("ghost", "sm")}>
-              Open in lesson<span className="sr-only"> for {a.lesson}</span>
-            </Link>
-          )}
+          {children}
           <Button ref={deleteRef} variant="quiet" size="sm" onClick={ask}>
-            <Trash2 aria-hidden /> Delete<span className="sr-only"> your answer for {a.lesson}</span>
+            <Trash2 aria-hidden /> Delete<span className="sr-only"> your answer for {name}</span>
           </Button>
         </div>
       ) : (
         <div
           role="group"
-          aria-labelledby={`${headingId(a.id)}-ask`}
+          aria-labelledby={`${labelId}-ask`}
           className="ans-ask"
           onKeyDown={(e) => {
             if (e.key !== "Escape") return;
@@ -131,7 +183,7 @@ function Answer({ answer: a, onDelete }: { answer: WrittenAnswer; onDelete: () =
             if (step === "asking") keep();
           }}
         >
-          <p id={`${headingId(a.id)}-ask`}>Delete this answer? You can’t get it back.</p>
+          <p id={`${labelId}-ask`}>Delete this answer? You can’t get it back.</p>
           <div className="ans-acts">
             <Button variant="ghost" size="sm" onClick={confirm} aria-disabled={step === "deleting"}>
               <Trash2 aria-hidden /> Delete it
@@ -149,7 +201,7 @@ function Answer({ answer: a, onDelete }: { answer: WrittenAnswer; onDelete: () =
           </>
         )}
       </p>
-    </article>
+    </>
   );
 }
 

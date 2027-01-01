@@ -24,7 +24,7 @@ In the exercise, each note worked best in one of three places. Here's what they 
 
 **Put it in `CLAUDE.md`.** This is a plain text file that you keep in your project folder. Claude Code [reads it at the start of every session](https://code.claude.com/docs/en/memory), so it's a good place for "never name customers", which is true for updates and for release notes. Some other AI tools use a file called `AGENTS.md` for the same thing, and Claude Code usually [reads that one](https://code.claude.com/docs/en/memory#agents-md) if there's no `CLAUDE.md`.
 
-**Make it a skill.** A <Term id="skill">skill</Term> is a set of written steps for one kind of job. The agent [opens it when that job comes up](https://code.claude.com/docs/en/best-practices#put-team-procedures-in-skills). The 20 steps for publishing release notes belong here, because the agent doesn't need to read them when it's writing a Friday update. You'll make a skill of your own in U2.4.
+**Make it a skill.** A <Term id="skill">skill</Term> is a set of written steps for one kind of job. The agent [opens it when that job comes up](https://code.claude.com/docs/en/best-practices#put-team-procedures-in-skills). The 20 steps for publishing release notes belong here, because the agent doesn't need to read them when it's writing a Friday update. You'll make a skill of your own in U2.7.
 
 When you have a new note and you're not sure where it goes, ask these questions in order:
 
@@ -135,7 +135,7 @@ It's tempting to put everything in `CLAUDE.md`. But the agent reads the whole fi
 - **Leave out what the agent can see for itself,** such as which files are in the folder.
 - **Clear out old cautions.** Perhaps you once wrote "never change a file without asking me", because an older model made a mess. Anthropic says that one of its newest models [follows lines like that so closely](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#keep-caution-from-piling-up) that it keeps stopping to ask when it doesn't need to. So when you change models, or the agent keeps stopping, read through your rules and delete the ones you no longer need. Keep the ones about things you can't undo. In Claude Code, `/doctor prompt-audit` [looks for outdated rules](https://code.claude.com/docs/en/memory#audit-your-instruction-files) and suggests changes for you to approve.
 
-U2.8 shows you how to shorten a file that has already grown too long.
+U3.12 shows you how to shorten a file that has already grown too long.
 
 You can also choose who the rules are for by where you save the file:
 

@@ -37,6 +37,17 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+/* The weekly job's log: compact, because it grows by one a week. */
+.ans-log { list-style: none; margin: 0; padding: 0; }
+.ans-log li { position: relative; }
+.ans-log li + li { margin-top: 0.875rem; padding-top: 0.875rem; border-top: 1px solid var(--line-2); }
+.ans-week { display: flex; flex-wrap: wrap; gap: 0 0.75rem; margin: 0; outline: none; color: var(--dim); }
+.ans-week b { color: var(--fg); }
+.ans-log .ans-prompt { margin-top: 0.125rem; overflow-wrap: anywhere; }
+.ans-fixed { margin: 0.25rem 0 0; max-width: 68ch; line-height: 1.5; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ans-fixed span { color: var(--dim); }
+.ans-log .ans-acts { margin-top: 0.375rem; }
+.ans-log .ans-acts > .btn-quiet:first-child { margin-left: -0.875rem; } /* its label lines up with the text */
 .ans-when { margin: 0.5rem 0 0; font-size: var(--text-caption); color: var(--dim); }
 .ans-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem; margin-top: 0.875rem; }
 .ans-ask { margin-top: 0.875rem; }

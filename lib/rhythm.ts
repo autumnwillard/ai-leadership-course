@@ -4,7 +4,8 @@
  * low stretch of line.
  *
  * Activity is the `activity` table: one row per local day with a count of learning actions
- * (steps completed, checks answered, labs reflected on, cards reviewed).
+ * (steps completed, checks answered, labs reflected on, cards reviewed, and a yes to home's weekly
+ * question about the learner's own job).
  */
 
 /** The weekly goal, in active days. A rhythm, not a streak. */

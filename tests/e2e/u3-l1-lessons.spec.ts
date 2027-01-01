@@ -19,7 +19,7 @@ const LABS = [
   "u3-scaling-yourself/04-the-overnight-contract-small",
   "u3-scaling-yourself/05-debug-a-bad-session",
 ];
-const MANUAL_LABS = ["u3-scaling-yourself/07-brief-a-subagent", "u3-scaling-yourself/08-build-a-reviewer", "u3-scaling-yourself/10-change-a-shared-tool", "u3-scaling-yourself/11-check-a-connected-agent"];
+const MANUAL_LABS = ["u3-scaling-yourself/07-brief-a-subagent", "u3-scaling-yourself/08-build-a-reviewer", "u3-scaling-yourself/10-change-a-shared-tool", "u3-scaling-yourself/11-check-a-connected-agent", "u3-scaling-yourself/08-shorten-claude-md", "u3-scaling-yourself/09-share-claude-md"];
 const TOYS = [
   "u3-scaling-yourself/01-the-trust-ladder",
   "u3-scaling-yourself/06-when-to-use-a-subagent",

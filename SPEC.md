@@ -93,7 +93,8 @@ An optional "Explain more" expander is available for readers who want the full p
 
 ### 4.4 Progress and motivation
 - **Per-objective mastery:** Not started → Attempted → Familiar → Proficient → Mastered (Khan-style). Mastered requires a correct answer on a later spaced check, and levels decay.
-- **Skill map** visualization, a **weekly rhythm** goal, and time spent.
+- **Skill map** visualization, a **weekly rhythm** goal, and time spent. A day counts as active when the learner does something in a lesson, lab or review, or says they used AI for their weekly job.
+- **The weekly job:** in U0.1 the learner picks one job they do every week. Later lessons give them something to do with it (`<YourJob>`), and home asks once a week whether they used AI for it and what they had to fix. "Not this week" is a fine answer. Home asks from three days after they pick it, then a week after each answer, also once the course is finished.
 - **No** XP, leaderboards or punitive daily streaks.
 - **Review queue:** a single FSRS-scheduled queue (ts-fsrs) fed by in-lesson prompts and "Ask" cards in situational form. A "reviews due" badge appears on the dashboard.
 - **Export/import** of progress as JSON.
@@ -130,13 +131,13 @@ The app never calls an AI model and stores no API keys. Hands-on practice happen
 Detail, including wireframes: [`ui.md`](docs/research/ui.md).
 
 **Screens:**
-- **Dashboard (`/`):** continue, reviews due, weekly rhythm, skill-map summary.
+- **Dashboard (`/`):** continue, the weekly question about their job, reviews due, weekly rhythm, skill-map summary.
 - **Course map (`/map`):** modules and tracks, mastery per module.
 - **Lesson (`/m/[module]/[lesson]`):** steps on one scrolling page, nothing gated, with Mark complete and Next always in a sticky bar.
 - **Quiz:** module scenario quiz and results.
 - **Review (`/review`):** the flashcard queue.
-- **Your answers (`/answers`):** everything the learner wrote in lessons, by module, to copy, open in its lesson or delete.
-- **Glossary**, **Progress** and **Settings** (track, sound, motion, export/import).
+- **Your answers (`/answers`):** the log of their weekly job, and everything the learner wrote in lessons, by module, to copy, open in its lesson or delete.
+- **Glossary**, **Progress** and **Settings** (track, weekly job, sound, motion, export/import).
 - **Labs index (`/labs`):** all agent labs, filterable by where (chat/terminal), model tier and effort.
 
 **Principles:**
@@ -172,7 +173,7 @@ content/
   data/{models,prices,stats,regulation}.yaml   # volatile facts with source/date/confidence
 ```
 
-**DB tables (sketch):** `lesson_progress`, `attempts`, `mastery`, `cards`, `review_log`, `activity`, `settings`, `lab_reflections`, `written_answers`.
+**DB tables (sketch):** `lesson_progress`, `attempts`, `mastery`, `cards`, `review_log`, `activity`, `settings`, `lab_reflections`, `written_answers`, `job_checkins`.
 
 ## 7. Build plan (phases)
 1. **Skeleton:** scaffold the app, theme, content loader, `LessonShell` with `Step`/`Check`, and one sample lesson.
@@ -203,6 +204,6 @@ Phases 1–7 build the platform. Phase 8 is the bulk of the effort: good scenari
 0. **No in-app AI (pivot, 2026-11-04):** the app does not call models or hold API keys. Hands-on practice happens as agent labs: instructions for Claude Code or chat, stating where, model tier and effort when they matter (§4.5).
 1. **Capstone and artifact grading:** v1 uses self-scoring against a rubric and an expert exemplar. Agent-assisted feedback (running the rubric through Claude) may come later as a lab.
 2. **Content authoring:** Claude drafts all content from the research. The course owner approves only the overall structure (the lesson-level table of contents in [`docs/TOC.md`](docs/TOC.md)), not individual lessons.
-3. **Tracks (updated 2026-12-31):** everyone takes the shared lessons and two capstones. The learner then chooses the engineering track, the product track, or both. Only what they chose counts toward their core path, and the other track stays open as optional lessons. They're asked in U0.1 and on home, and can change it in Settings. Until they choose, neither track is counted, and choosing is the next step after the shared lessons.
+3. **Tracks (updated 2026-12-31):** everyone takes the shared lessons and two capstones. The learner then chooses the engineering track, the product track, or both. Only what they chose counts toward their core path, and the other track stays open as optional lessons. They're asked in U0.2 and on home, and can change it in Settings. Until they choose, neither track is counted, and choosing is the next step after the shared lessons.
 4. **Product track (2026-12-24):** expanded from three modules to five, adding how AI is changing product management (P1) and AI in the team's own process (P2). Prototyping, specs and AI features moved to P3, P4 and P5. Older research and review docs use the earlier numbers.
 5. **Model names:** lessons refer to model *tiers* generically ("frontier", "fast/cheap"). Specific names come from `content/data/models.yaml` after verification.

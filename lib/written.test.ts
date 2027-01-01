@@ -33,3 +33,13 @@ it("copies everything as Markdown, by module, with each answer as it was typed",
     "# Your answers\n\n## A1 Module\n\n### A1.1 First\n\n> Write\n> a reply.\n\nHi,\n\n- no\n\n### A1.2 Second\n\n> Write\n> a reply.\n\nYes\n",
   );
 });
+
+it("puts the weekly job's log first, with what they fixed", () => {
+  const log = [
+    { id: 2, date: "November 12, 2026", job: "Plan my week", used: true, fixed: "Two dates." },
+    { id: 1, date: "November 5, 2026", job: "Plan my week", used: false, fixed: null },
+  ];
+  expect(answersToMarkdown([], log)).toBe(
+    "# Your answers\n\n## Your weekly job\n\n### November 12, 2026\n\nPlan my week: used AI\n\n> What did you have to fix?\n\nTwo dates.\n\n### November 5, 2026\n\nPlan my week: not this week\n",
+  );
+});

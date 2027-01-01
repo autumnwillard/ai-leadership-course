@@ -2,9 +2,9 @@ id: u2-your-work-with-agents
 code: U2
 title: "Your work with agents"
 block: use
-hours: 4.25
-summary: "Use an agent for the work you already do: summarizing feedback, looking into numbers, writing, and opening your team's files. You learn what to tell an agent, how to check what matters in a few minutes, and you finish with a folder set up for your own job."
-artifact: "a folder for your own work, with your rules, the steps for one job, one connection to your documents, and a log of what you've had to fix"
+hours: 3.9
+summary: "Use AI for the work you already do: getting ready for meetings, writing emails and updates, summarizing feedback, looking into numbers, and opening your team's files. You learn what to tell it, how to check what matters in a few minutes, and you keep a folder set up for your own job."
+artifact: "a folder for one job you do every week, with your rules, the steps, a good example and a log of what you've had to fix, and a skill made from it"
 objectives:
   - id: u2.research
     text: "Have an agent summarize customer feedback, then check every quote and count against the original."
@@ -19,11 +19,62 @@ objectives:
   - id: u2.skill-quality
     text: "Tell whether a skill makes an agent's work better, and fix it if it doesn't."
   - id: u2.setup
-    text: "Set up a folder that gives an agent what it needs for your own work, and score it on evidence."
-  - id: u2.claude-md
-    text: "Keep a CLAUDE.md short, share it with a team, and fix rules that contradict each other."
+    text: "Write down what an agent needs for a job you do every week, and improve it from what you've had to fix."
+  - id: u2.meetings
+    text: "Get ready for a meeting with what only you know, and send a follow-up that says only what people agreed to."
+  - id: u2.messages
+    text: "Get help with a message or an update by giving the AI what only you know, and catch what it added before you send it."
 
 lessons:
+  - slug: 07-your-agent-setup
+    title: "Set up a folder for your own work"
+    summary: "Write down one job you do every week, so that an AI can help with it and you don't have to explain it again each time."
+    goals:
+      - text: "Write down what an agent needs to know about a job you do every week, and do the job with it."
+        practice: "Set up the folder for your job"
+      - text: "Decide from what you've had to fix what to write down for next time, and what to leave out."
+        practice: "Make next week easier than this week"
+    sources:
+      - fact: claude-md-loads-every-session
+        for: "Each session starting fresh, and the file it reads first"
+      - fact: claude-code-auto-memory
+        for: "The notes Claude Code saves for itself"
+      - fact: claude-code-which-feature
+        for: "Adding to your setup after the same mistake twice"
+      - fact: claude-md-is-context-not-enforcement
+        for: "Why you still check that your rules were followed"
+    minutes: 25
+    objectives: [u2.setup]
+    lab:
+      id: u2-7
+      title: "Set up a folder for your own work"
+      minutes: 15
+      where: either
+      chat: true
+      whereWhy: "In the terminal, the agent writes the files and reads them every time. In a chat, you keep one note and paste it in."
+      folder: u2-7-agent-setup
+  - slug: 10-meetings
+    title: "Use AI before and after a meeting"
+    summary: "Get ready for a real meeting in five minutes, then turn your notes into a follow-up that says only what people agreed to."
+    minutes: 20
+    objectives: [u2.meetings]
+    goals:
+      - text: "Tell an AI what the invitation leaves out, so that it can get you ready for a real meeting in five minutes."
+        practice: "Write down what the invitation leaves out"
+      - text: "Tell what was decided in a meeting from what was only discussed, and find jobs given to people who never said yes."
+        practice: "Send a follow-up that matches what people said"
+  - slug: 11-email-and-updates
+    title: "Get help with email and updates"
+    summary: "Write a message you've been putting off, answer a long thread, and turn rough notes into an update that people finish."
+    minutes: 20
+    objectives: [u2.messages]
+    goals:
+      - text: "Ask an AI for a difficult message by giving it the facts and the history that only you know."
+        practice: "Write the request for a broken promise"
+      - text: "Find the promises, dates and decisions in a draft that aren't yours."
+        practice: "Answer a long thread without agreeing to things"
+      - text: "Turn rough notes into an update that starts with what the reader has to do."
+        practice: "Turn rough notes into an update people finish"
   - slug: 01-research-and-synthesis
     title: "Check an agent's summary of customer feedback"
     summary: "Have an agent summarize a pile of customer feedback and check its own quotes, then decide what counts as the same problem and who really asked for what."
@@ -49,8 +100,9 @@ lessons:
       id: u2-1
       title: "Check an agent's summary of customer feedback"
       minutes: 15
-      where: terminal
-      whereWhy: "The agent reads the feedback in the lab folder, and runs a script that looks for its quotes in those files."
+      where: either
+      whereWhy: "In a terminal, the agent runs a script that looks up every quote. In a chatbot, you paste the feedback in and look up the quotes you'll use."
+      chat: true
       folder: u2-1-research-synthesis
   - slug: 02-data-analysis
     title: "Find out what's behind a number"
@@ -110,14 +162,16 @@ lessons:
       folder: u2-3-mcp-in-practice/desk
   - slug: 05-package-it
     title: "Turn a job you repeat into a skill"
-    summary: "Take the corrections you keep giving an agent, write them down as a skill, and test whether the next result is better."
-    minutes: 28
+    summary: "Take the corrections you keep giving an agent, write them down as a skill, and test whether the next result is better. Then make one for your own weekly job."
+    minutes: 30
     objectives: [u2.skill]
     goals:
       - text: "Go through what you corrected the last two times, and separate what's always true from what was only for that week."
         practice: "Decide which corrections to keep"
       - text: "Write instructions for a job you repeat, and test that an agent finds and follows them when you ask in plain words."
         practice: "Decide which corrections to keep"
+      - text: "Turn a job of your own into a skill, from the steps you wrote down and the things you've had to fix."
+        practice: "Make one for your own job"
     sources:
       - fact: claude-code-auto-memory
         for: "The notes Claude Code saves for itself"
@@ -192,106 +246,3 @@ lessons:
       where: terminal
       whereWhy: "You test a skill in fresh Claude Code sessions, rewrite its files, and run a script that checks the results."
       folder: u2-6-better-skills
-  - slug: 07-your-agent-setup
-    deeper: true
-    title: "Set up a folder for your own work"
-    summary: "Give an agent your rules, the steps for one job and the documents it needs, so you don't have to explain them every time."
-    goals:
-      - text: "Set up a folder that gives an agent your rules, the steps for one job, and access to documents you choose."
-        practice: "Build your folder"
-      - text: "Score that folder, pointing to the evidence for each score."
-        practice: "Build your folder"
-      - text: "Look at what you've had to correct, and decide what to write down for next time and where."
-        practice: "Use the log to decide what to add"
-    sources:
-      - fact: claude-code-auto-memory
-        for: "The notes Claude Code saves for itself"
-      - fact: claude-md-under-200-lines
-        for: "Why a long CLAUDE.md is followed less well"
-      - fact: claude-md-is-context-not-enforcement
-        for: "Why a rule that must never be missed needs a hook"
-      - fact: claude-code-which-feature
-        for: "Adding a rule, skill or connection as you need it"
-    minutes: 20
-    objectives: [u2.setup]
-    lab:
-      id: u2-7
-      title: "Set up a folder for your own work"
-      minutes: 15
-      where: terminal
-      whereWhy: "You build a folder that Claude Code starts in, with files and a connection it loads by itself."
-      folder: u2-7-agent-setup
-  - slug: 08-shorten-claude-md
-    deeper: true
-    title: "Keep your CLAUDE.md short"
-    summary: "Take a file that has grown for a year, cut what isn't helping, and see whether the agent's work gets better or worse."
-    goals:
-      - text: "Decide for each line of a CLAUDE.md whether to keep it, move it or delete it."
-        practice: "Clear out a crowded file"
-      - text: "Rewrite a vague rule so that you can check whether the agent followed it."
-        practice: "Clear out a crowded file"
-    sources:
-      - fact: claude-md-loads-every-session
-        for: "The agent reading the whole file every time"
-      - fact: claude-md-under-200-lines
-        for: "Keeping the file under 200 lines"
-      - fact: claude-md-what-belongs
-        for: "What's worth a line in the file"
-      - fact: claude-md-concrete-rules
-        for: "Writing rules you can check"
-      - fact: claude-md-imports-load-too
-        for: "Why splitting the file doesn't make it lighter"
-      - fact: claude-md-path-rules
-        for: "Rules that load only for some files"
-      - fact: claude-md-doctor-trims
-        for: "Having Claude Code suggest cuts"
-      - fact: claude-md-important-wont-help
-        for: "Why writing IMPORTANT doesn't help"
-    minutes: 28
-    objectives: [u2.claude-md]
-    lab:
-      id: u2-8
-      mode: manual
-      title: "Keep your CLAUDE.md short"
-      minutes: 15
-      where: terminal
-      whereWhy: "Claude Code loads the file by itself, and you can compare its work before and after your cuts."
-      folder: u2-8-shorten
-  - slug: 09-share-claude-md
-    deeper: true
-    title: "Share rules with your team, and fix the ones that clash"
-    summary: "Put each rule where the right people's agents will read it. Then find the rules that contradict each other, fix them, and agree on how your team changes them."
-    goals:
-      - text: "Put a rule in the file that reaches the right people: the whole team, only you, or everyone at the company."
-        practice: "Set up three people's agents"
-      - text: "Find two rules that an agent can't both follow, and choose the right fix for them."
-        practice: "Find the rules that clash"
-      - text: "Decide what to do when a teammate wants to change the rules that everyone shares."
-        practice: "Agree on how the rules change"
-    sources:
-      - fact: claude-md-loads-every-session
-        for: "The places Claude Code looks for the file"
-      - fact: claude-md-local
-        for: "The file for your own notes on a project"
-      - fact: claude-code-reads-agents-md
-        for: "Using AGENTS.md instead"
-      - fact: claude-md-check-loaded
-        for: "Seeing which files an agent has read"
-      - fact: claude-md-is-context-not-enforcement
-        for: "Rules that need more than a shared file"
-      - fact: claude-md-files-combine
-        for: "All of your files being read together"
-      - fact: claude-md-conflict-either
-        for: "The agent following either of two rules that disagree"
-      - fact: claude-md-prompt-audit
-        for: "Having Claude Code look for contradictions"
-    minutes: 40
-    objectives: [u2.claude-md]
-    lab:
-      id: u2-10
-      mode: manual
-      title: "Find rules that contradict each other"
-      minutes: 15
-      where: terminal
-      whereWhy: "Claude Code loads three files of rules at once, and you can list which ones it read."
-      folder: u2-10-conflicts/customer-emails

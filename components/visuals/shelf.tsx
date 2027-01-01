@@ -10,7 +10,7 @@ const FILES: { name: string; path: string; icon: HoloIconName; reach: [boolean, 
 ];
 const WHO = ["You, on this project", "You, on other projects", "Teammates on this project", "Everyone else at the company"];
 
-/** U2.9: which people's agents read each file, and that one session can read all four. */
+/** U3.13: which people's agents read each file, and that one session can read all four. */
 export function WhoReads() {
   return (
     <HoloFigure title="Each file reaches different people, and your agent may read all four" caption="Look down the “You, on this project” boxes. When you work on a shared project, your agent reads every one of these files that exists.">

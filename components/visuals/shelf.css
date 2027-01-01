@@ -1,4 +1,4 @@
-/* U2.9: one row for each file, with a lit box for everyone whose agent reads it. */
+/* U3.13: one row for each file, with a lit box for everyone whose agent reads it. */
 .hz-shelf { display: grid; gap: 1.125rem; }
 .hz-shelf-name { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0.625rem; align-items: center; }
 .hz-shelf-name .hz-i { width: 2.25rem; height: 2.25rem; }

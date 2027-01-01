@@ -29,7 +29,7 @@ const KINDS: { name: string; icon: HoloIconName; tone: Tone; rules: [string, str
   },
 ];
 
-/** U2.9: the three kinds of clash from the toy, each with its fix. */
+/** U3.13: the three kinds of clash from the toy, each with its fix. */
 export function ThreeClashes() {
   return (
     <HoloFigure title="How to fix a clash depends on where it came from">

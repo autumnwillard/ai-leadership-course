@@ -13,7 +13,7 @@ const VERDICT: Record<Verdict, { label: string; Icon: typeof CircleX; say: strin
   opinion: { label: "Opinion", Icon: CircleHelp, say: "That's more of an opinion. Write another, and see if you can end up somewhere false." },
 };
 
-/** U0.1: build a sentence the way a language model does, one likely piece at a time. */
+/** U0.2: build a sentence the way a language model does, one likely piece at a time. */
 export function NextWordToy() {
   const [picks, setPicks] = useState<number[]>([]);
   const [log, setLog] = useState<{ text: string; verdict: Verdict }[]>([]);

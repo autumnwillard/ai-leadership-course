@@ -5,7 +5,7 @@ import { FixItOnce, SkillFile } from "@/components/visuals/u2b";
 
 ## The same corrections, every Friday
 
-In this lesson you'll take a job you've done with an agent twice, along with everything you had to correct, and turn it into written instructions. Next time you ask for that job, the agent can open them and follow them.
+In this lesson you'll take a job you've done with an agent twice, along with everything you had to correct, and turn it into written instructions. Next time you ask for that job, the agent can open them and follow them. You'll practice on a made-up job first, and then make one for the job you do every week.
 
 Here's the job. You're a product manager at Larkspur, a made-up company that sells a scheduling app. Every Friday you post a digest, which is a short summary of what customers said that week in support tickets and survey comments. The designers and engineers on your team read it to see which problems customers are having, and it helps the team decide what to fix.
 
@@ -257,6 +257,41 @@ The agent will usually follow a skill, but nothing forces it to. That's why the 
 
 <Step>
 
+## Make one for your own job
+
+In U2.1 you set up a folder for a job you do every week. It already has most of what a skill needs: the steps, the rules, a good example, and a log of what you've fixed since. The folder only works when you start the agent there, though. As a skill, the job is ready wherever you're working, and the agent opens it when you ask.
+
+**If you use a chatbot,** the note you saved in U2.1 does the same work as a skill. Open your log, and if you've fixed something twice, add a rule for it to the note. Then do this week's job with it in a new chat. The steps below are for Claude Code.
+
+<YourJob>
+
+1. **Read your log first.** Have you fixed the same thing twice? That belongs in the skill. Leave out anything that was only true for one week. If you've only done the job once so far, do it again before you make the skill, because you'll know better what to put in.
+2. **Write down the words you'd use to ask for it,** such as "write my Monday summary". They go in the description.
+3. **Have the agent make the skill.** Start Claude Code in your folder, with `cd ~/weekly-job && claude --permission-mode manual`, and paste the prompt below. It asks before it saves the files, because they go outside your folder.
+4. **Test it on this week's job.** Start a new session in a different folder, and ask in those words. Don't mention the skill. Did the agent open it, and what would you still change?
+
+</YourJob>
+
+<Prompt
+  label="In your weekly-job folder"
+  text={`Turn the job in this folder into a skill, so that I can ask for it from any folder. Save it in ~/.claude/skills/, in a new folder with a short name for the job.
+
+- Description: say what it does and when to use it, in the words I'd type when I ask for it.
+- Take the steps and the rules from steps.md and CLAUDE.md. Copy example.md into the skill's folder, and say in SKILL.md to follow its layout.
+- Read log.md. If I've fixed the same thing twice and no rule covers it yet, add one. Leave out fixes I've only made once, and list them for me.
+- End with a step that checks the result against each rule before showing it to me.
+
+Keep SKILL.md under 40 lines, and don't put in anything that's only true for one week.`}
+/>
+
+Read `SKILL.md` before you use it, as you did with the digest. From then on, change the skill when you have to fix something twice, because the agent won't look in the old folder anymore.
+
+If you haven't set up a folder, start the agent in an empty one. Ask it to interview you about the job first, and then to write the skill.
+
+</Step>
+
+<Step>
+
 <Callout title="What to remember" kind="key">
 - When you've done a job **twice with the same corrections**, turn it into a skill.
 - Leave out anything that was **only true that week**.
@@ -265,8 +300,8 @@ The agent will usually follow a skill, but nothing forces it to. That's why the 
 - Test it in a **new session**, on **new input**. When the result is wrong, correct the skill too.
 </Callout>
 
-You now have a skill that works for the digest. To find out how to tell whether a skill is really helping, and how to improve one that isn't, take U2.6. It's optional.
+To find out how to tell whether a skill is really helping, and how to improve one that isn't, take U2.9. It's optional.
 
-**Try it this week:** think of something you've done with an agent twice, and turn it into a skill in the same way. Use it the next time the job comes up, and note what you still have to correct.
+**Try it this week:** the next time your weekly job comes up, ask for it in plain words and see whether the agent opens your skill. Add what you still have to fix to your log.
 
 </Step>

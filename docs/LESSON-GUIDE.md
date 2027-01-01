@@ -1,6 +1,6 @@
 # How lessons should feel
 
-Read this before writing or rebuilding a lesson. For the writing, the models are U0.1, U1.1 and P1.1. For the toys, they're U1.5, U3.1 and L1.2.
+Read this before writing or rebuilding a lesson. For the writing, the models are U0.2, U1.1 and P1.1. For the toys, they're U1.5, U3.1 and L1.2.
 
 ## What belongs in the course
 
@@ -66,6 +66,19 @@ sources:
 - **Say when numbers are invented**, in one short line.
 - **Everyone can use it.** Keyboard, touch, a 390px screen, motion off, and never colour alone.
 
+## Labs that also work in a chatbot
+
+Many readers can't install anything at work, so give a lab a chat version when its point survives without a terminal. Put `<InChat files={["context.md", "sources/tickets.csv"]}>` last inside the `<AgentLab>`, and set `where: either`, a `whereWhy` that covers both, and `chat: true` in `module.yaml`. U1.1, U1.2 and U2.4 are the examples.
+
+- **Any chatbot.** Don't count on attachments, web search, a paid plan or running code. Every step has to work by pasting.
+- **List only the files it needs**, by their path in the lab's folder. The page shows them to read, copy or download, and nothing else in `labs/` reaches the browser. Use `later={["draft.md"]}` for a file that belongs to a later step. Keep the total under about four pages, and if there's more, choose the part that carries the point and say so.
+- **Write its own steps.** A chatbot can't open a folder, run a script or show its steps, so ask what it had in front of it, what it guessed, what only you could tell it, and how you check it. Put today's date in the prompt if the story has one.
+- **The reader does the checking.** "I've checked it" from a chatbot shows nothing. Ask for work they can follow, like a sum written out, or have them search the original.
+- **Say in a sentence what the terminal version adds.**
+- **Run every prompt with the files pasted in**, several times on two tiers, before you keep it.
+
+Everything outside `<InChat>` belongs to the terminal version. Text that both kinds of reader need, like what was wrong with a draft, goes in the lesson after the lab.
+
 ## Analogies
 
 - **One per hard idea**, and stick with it. Start from something everyone knows.
@@ -115,7 +128,7 @@ Based on what the course owner likes in Bring Your Own Laptop (say what you're m
 
 ## Larkspur
 
-Larkspur is the made-up scheduling company, introduced in U0.2. Keep it thin.
+Larkspur is the made-up scheduling company, introduced in U0.3. Keep it thin.
 
 - The **problem** builds over time (the Outlook sync bug). The characters don't need backstories.
 - **Every detail affects a decision.** If it's only there for colour, cut it.

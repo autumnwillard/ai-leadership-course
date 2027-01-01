@@ -62,10 +62,10 @@ export function InstrumentDeck({ m }: { m: HomeModel }) {
           {r.items ? (
             <>
               <span className="num">{r.items}</span> {r.items === 1 ? "activity" : "activities"} this week. Each spike is one day&apos;s
-              steps, checks, labs and reviews. No streaks.
+              steps, checks, labs, reviews and using AI for your job. No streaks.
             </>
           ) : (
-            "No sessions yet this week. Any lesson step, check or review counts."
+            "No sessions yet this week. Any lesson step, check or review counts, and so does using AI for your weekly job."
           )}
         </p>
         <Waveform days={r.days} id="rhythm" />

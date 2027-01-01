@@ -1,4 +1,4 @@
-# Lab U2.6: Find out if a skill is helping, and fix it
+# Lab U2.9: Find out if a skill is helping, and fix it
 
 This folder is a practice sandbox for the AI Leadership Course. Everything here is fictional.
 

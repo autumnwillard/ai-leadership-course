@@ -1,0 +1,130 @@
+import { JobPicker, SecondMessageToy } from "@/components/toys/ownjob-toy";
+import { WeeklyPick } from "@/components/visuals/u0";
+
+<Step>
+
+## Pick a job you have to do this week
+
+You're going to do one of your own jobs with AI, right now. Allow about 15 minutes for the job. At the end you'll have something you can use, like an email that's ready to send. Any chatbot is fine: ChatGPT, Claude, Gemini, Copilot, or whatever you have at work.
+
+If you've never used one, search for one of those names and open its website. You may have to make an account, but you don't have to pay. [Claude](https://claude.com/pricing) and ChatGPT, for example, both have a free version. You type in the box and press Enter.
+
+Open your chatbot in another tab and look at the clock, because you'll want to know how long this took.
+
+**What not to paste:** leave out anything your company wouldn't want other people to see, and other people's private details, like their health or their pay. You can write "a client" instead of a name. At work, use an AI tool that your company allows.
+
+<JobPicker />
+
+Every request has the same few parts. You say what you need and who it's for, and you tell it what it should know, because it has never met you or the people you work with. Then you let it ask, so that it doesn't have to guess. If it does ask you something, a few words are enough. "I don't know yet" is a fine answer.
+
+**If you can't use AI at work,** pick a job from your own life. You could answer your landlord, plan a week of meals or compare two phone plans. And if you can't open a chatbot at all right now, there's [an email to practice on](#step-3) further down this page.
+
+</Step>
+
+<Step>
+
+## Read the answer, then send a second message
+
+Read the whole answer once. Then look at the one or two things on the "check this" list for your job.
+
+Some of it probably isn't right yet. That's normal, and you don't need to start again or fix it all by hand. Write back, the way you would to a colleague who'd sent you a draft. Say which part is wrong and why, and say what you wanted. You can copy this:
+
+<Prompt
+  label="Your second message"
+  text={`[This part] isn't right, because [what's wrong with it]. I wanted [what you wanted instead]. Change that and leave the rest as it is.`}
+/>
+
+For example, we had an AI turn some rough points into an update for a manager. It was fine, but the first line only said that time was short. So we wrote: "The first line isn't right, because my manager doesn't know what the part is for. I wanted it to say that one thing decides the date: a printer part that's due on the 9th." Here's how one of the new versions began:
+
+> One item decides whether we finish on time: a printer part for clinic 3, due on the 9th.
+
+Read the whole thing again when it comes back, because it can change more than you asked for. If one small thing is still wrong, fix it yourself. Then use it: send the email, or put the plan in your calendar.
+
+</Step>
+
+<Step>
+
+## Practice on a made-up email
+
+Here's one more to try, and it works right on this page. This time you can send the second message as often as you like and see what difference it makes.
+
+It's Tuesday. You're planning the summer party at work, and you told your colleague Ines that you'd send the budget today. You can't, because the caterer still owes you a price. You'll have it on Thursday morning. Everything else is settled, and comes to $8,400. Ines has just written to ask about the budget, because she's seeing Paul, who has to approve it, tomorrow at 2.
+
+You asked an AI to write back, and all you told it was that the budget isn't ready.
+
+<SecondMessageToy />
+
+"Make it better" sounds like a useful thing to say, but it gave the AI nothing new to write with. The first draft promised Ines an update before her meeting, which you'd never agreed to. We tried six messages that didn't say anything new about the budget, and every reply still promised her something for the next day. The promise only went away when we told it a fact.
+
+So when a draft isn't right, ask yourself what you know that the AI doesn't. It's often something so obvious to you that you didn't think of saying it.
+
+</Step>
+
+<Step>
+
+## Was it worth it?
+
+Look at the clock again. Count everything: writing the request, answering its questions, checking and fixing. Then make a guess at how long you'd have taken without AI.
+
+The first try can easily be slower, and that's useful to know. You were learning how to ask, and next time you'll already have a request that works. But if it's still slower after a few tries, do that job yourself and try AI on a different one.
+
+<WriteThenCompare
+  id="u0-1.write-time"
+  prompt="Write a short note about the job you just did with AI: what it was, how many minutes it took with checking included, how long you'd have taken without AI, and what you had to fix."
+  checklist={[
+    "It says how long it took, with the checking",
+    "It has a guess at how long it would have taken without AI",
+    "It names one thing you had to fix, or had to tell it",
+  ]}
+  rows={4}
+>
+
+We made this one up, to show you how short it can be:
+
+> Reply to a client who wants to launch early. 14 minutes, and 4 of those were checking. I'd have taken about 10 on my own. I had to take out an offer of a phone call, and I had to tell it why we can't go faster.
+
+It was slower this time. But next time this person will give the reason in the first message.
+
+</WriteThenCompare>
+
+</Step>
+
+<Step>
+
+## Choose one job to do with AI every week
+
+One job is a good start, but it gets easier when you do the same kind of job again and can use what you learned. So choose one that you do every week. Ask three questions about it:
+
+1. **Does it come back?** If it does, you can use the same request again and improve it a little each time.
+2. **Can you tell a good result when you see it?** You need to know the work well enough to notice when something is off.
+3. **Is a mistake easy to fix?** While you're learning, pick something that you'll read before anybody else does.
+
+<WeeklyPick />
+
+<Check
+  id="u0-1.check-weekly"
+  question="A friend who runs a small bike shop wants to start using AI for one job. Which one would you tell them to start with?"
+  options={[
+    "Naming the second shop, which opens next year",
+    "Sorting the week's customer questions by topic, to talk about on Monday",
+    "Sending price changes straight to all 900 customers",
+    "Checking whether the insurance covers e-bikes, which they've never understood",
+  ]}
+  answer={1}
+  why={{
+    0: "AI could help with ideas, but it only happens once. They couldn't use what they learned the next week.",
+    2: "It might come back often, but a wrong price would reach 900 people before anybody could fix it.",
+    3: "They couldn't tell a good answer from a bad one, and they'd only find out when they made a claim.",
+  }}
+  explain="It comes back every week, they know their customers' questions well enough to notice a mistake, and nobody is hurt if one question ends up under the wrong topic."
+/>
+
+Now choose yours. It doesn't have to be the job you just did.
+
+<WeeklyJob />
+
+Later lessons will come back to this job, and give you something small to do with it. Once a week, the home page will ask you how it's going. You can change it whenever you like.
+
+**Next up:** what was going on when the AI wrote that draft, and when to double-check what it tells you.
+
+</Step>

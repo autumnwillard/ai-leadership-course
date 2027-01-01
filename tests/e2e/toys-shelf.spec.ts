@@ -1,9 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-// U2.9: sort rules into files. Lose, retry and win with the keyboard, on a phone and a desktop, then run axe.
+// U3.13: sort rules into files. Lose, retry and win with the keyboard, on a phone and a desktop, then run axe.
 const SHOTS = process.env.SHOT_DIR;
-const LESSON = "/m/u2-your-work-with-agents/09-share-claude-md";
+const LESSON = "/m/u3-scaling-yourself/09-share-claude-md";
 test.describe.configure({ timeout: 90_000 });
 
 async function clean(page: Page) {

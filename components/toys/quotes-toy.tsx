@@ -70,7 +70,7 @@ export function QuotesToy() {
       title="Check five quotes before Monday"
       goal={
         <>
-          You work at a town library. The town council meets on Monday to decide if it will pay to open the library on Sundays. A colleague interviewed three visitors, and an agent summarized what they said. Ines, the library director, will read the summary&apos;s quotes out loud, with all three visitors in the room. <b>Search the interviews for each quote and mark what you find.</b>
+          You work at a town library. The town council meets on Monday to decide if it will pay to open the library on Sundays. A colleague interviewed three visitors, and an agent summarized what they said. Yara, the library director, will read the summary&apos;s quotes out loud, with all three visitors in the room. <b>Search the interviews for each quote and mark what you find.</b>
         </>
       }
       note="The library, the people and the interviews are invented."
@@ -97,7 +97,7 @@ export function QuotesToy() {
           </ol>
         )}
         <h4 ref={head} tabIndex={-1} className="quotes-h">
-          {!sent ? `Quote ${at + 1} of ${QUOTES.length}` : bad ? "At Monday's meeting" : "What Ines reads out on Monday"}
+          {!sent ? `Quote ${at + 1} of ${QUOTES.length}` : bad ? "At Monday's meeting" : "What Yara reads out on Monday"}
         </h4>
         {!sent ? (
           <>
@@ -194,7 +194,7 @@ export function QuotesToy() {
           </div>
           <div className="toy-row">
             {next < 0 ? (
-              <Button size="sm" onClick={() => go(() => setSent(true))}>Give the summary to Ines</Button>
+              <Button size="sm" onClick={() => go(() => setSent(true))}>Give the summary to Yara</Button>
             ) : (
               marks[at] && <Button size="sm" onClick={() => go(() => open(next))}>Next quote</Button>
             )}

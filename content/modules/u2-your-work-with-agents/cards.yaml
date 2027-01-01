@@ -131,81 +131,51 @@ cards:
   - id: u2.c.first-setup
     lesson: 07-your-agent-setup
     objective: u2.setup
-    prompt: "You manage the buildings at a college. Every Monday, an agent helps you write an update on repairs. You're setting up a folder so that it has what it needs each time. A friend offers you theirs: a CLAUDE.md with 180 lines of rules, eight skills, and a connection that can read and change everything on the shared drive. So far, you've had to tell your agent twice to use the buildings' full names, and you keep pasting in the repair log. What do you put in your folder?"
-    answer: "Start with what I've already needed. That's one rule in CLAUDE.md, \"Use each building's full name\", one skill with the steps for the Monday update, and a connection that can only read the folder with the repair log. My friend's rules and skills fit their job, and the agent would have to read all 180 lines every time. I'll keep a log of what I fix, and add something when I've made the same correction twice."
+    prompt: "You manage the buildings at a college. Every Monday, an agent helps you write an update on repairs for the heads of department. You want to set up a folder, so that you don't have to explain the job each time. A friend offers you theirs, with 180 lines of rules for their own work. So far, you've had to tell the agent twice to use the buildings' full names. Last week you also told it to leave out the library, which was closed. What do you put in your folder, and what do you do after next Monday's update?"
+    answer: "I'd say what the job is and who reads it: the heads of department, who need to know what's being repaired near them. Then one rule, \"Use each building's full name\", because I've corrected that twice. I'd add my steps, and one good update with the private details taken out. The library stays out, because it was only closed last week, and so do my friend's rules, which are about a different job. After next Monday's update, I'll write down what I had to fix. If it's the same thing a second time, I'll change a rule or a step."
     rubric:
-      - "Starts with the rule and the job they've already needed, and leaves out the friend's extras."
-      - "Limits the connection to reading the one folder the job needs."
-      - "Plans to add more when the same correction comes up twice."
+      - "Says what the job is and who reads it, and adds the steps and a good example."
+      - "Keeps the rule about names, and leaves out the library and the friend's rules."
+      - "Keeps a log, and changes the folder when the same fix comes up twice."
 
-  - id: u2.c.eight-with-a-zero
-    lesson: 07-your-agent-setup
-    objective: u2.setup
-    prompt: "A colleague at your language school has set up a folder for their agent, and wants to start using it today. They've scored it from 0 to 2 on each of five things. It got 2 for the rules, the skill, the connection and the log. It got 0 for safety, because it has a spreadsheet with students' names and phone numbers. \"It's ready,\" they say. \"You need 8 out of 10, and I've got 8.\" What do you tell them?"
-    answer: "It isn't ready yet, because it needs 8 points and no zeros. The good scores don't make up for having students' phone numbers in there. Take the spreadsheet out first, and use made-up students if the agent needs an example. If there's something the agent must never do, such as sending out a phone number, a line in CLAUDE.md isn't enough, because it can miss one. Make a note that it needs a permission rule or a hook, which can stop the agent."
+  # 10 · Use AI before and after a meeting
+  - id: u2.c.landlord-meeting
+    lesson: 10-meetings
+    objective: u2.meetings
+    prompt: "Tomorrow you have 20 minutes with your landlord about a kitchen that keeps leaking. You want a chatbot to help you get ready. You could paste in the lease and your emails about the leak. What else do you tell it, and what do you ask for?"
+    answer: "I'd tell it what I want to leave with: a date when somebody will fix the pipe. Then I'd add what isn't in the lease or the emails. The landlord said on the phone last winter that the pipes would be replaced, and they get defensive when I bring up the rent. I'd say that the second part is only my impression. Then I'd ask for the questions they're likely to ask me, what I should find out before tomorrow, and one sentence that asks for the date."
     rubric:
-      - "Says that a zero means it isn't ready, whatever the total is."
-      - "Takes the students' details out of the folder before using it."
-      - "Knows that a rule that must never be broken needs something that can stop the agent."
+      - "Names a result you could tell you'd got by the end of the meeting, such as a date."
+      - "Adds something that isn't in any document, like a promise made on the phone."
+      - "Asks for likely questions, what's missing, and the one decision to get."
 
-  # 08 · Keep your CLAUDE.md short
-  - id: u2.c.four-lines
-    lesson: 08-shorten-claude-md
-    objective: u2.claude-md
-    prompt: "You manage a small hotel, and an agent writes replies to guests. You're shortening its CLAUDE.md, the instructions it reads at the start of every session. It's July, and you've reached these four lines: \"The pool is closed for repairs until May 30.\" \"Our booking site says breakfast ends at 10:00, but it ends at 9:30.\" \"Keep replies to a reasonable length.\" \"Always be polite and professional.\" What do you do with each one, and why?"
-    answer: "Delete the pool line, because it's out of date and the agent might tell a guest that the pool is closed. Keep the breakfast line. The booking site is wrong, so the agent has no other way to know. Change \"a reasonable length\" to something I can check, such as \"under 80 words\". Delete \"polite and professional\", because the agent would do that anyway and I couldn't check it."
+  - id: u2.c.team-trip
+    lesson: 10-meetings
+    objective: u2.meetings
+    prompt: "You met three colleagues to plan a team trip. An AI turned your notes into this: \"Decided: we're going to the lake on June 4. Ana books the bus. Ben collects the money by Friday.\" You remember it like this. Everybody liked the lake, but Ana said June 4 only works if her project ships on time. Ana wasn't asked about the bus. Ben said, \"I'll collect the money by Friday.\" What do you change before you send it, and why?"
+    answer: "\"Ben collects the money by Friday. We're going to the lake. The date is still open: June 4 is the favorite, and it depends on Ana's project. Nobody has the bus yet. Ana, could you take it?\" The lake and Ben's job stay, because people said yes to those. June 4 had an \"if\" in it. And Ana never said she'd book the bus, so I'm asking."
     rubric:
-      - "Keeps the breakfast line, because the agent can't find that out for itself."
-      - "Deletes the line that's out of date and the one the agent would follow anyway."
-      - "Rewords the line about length so that you can check whether it was followed."
+      - "Moves June 4 to still open, and says what it's waiting for."
+      - "Takes Ana's name off the bus, or asks her, because she never agreed to it."
+      - "Keeps the lake and Ben's job as they are, since people did agree to those."
 
-  - id: u2.c.was-the-cut-safe
-    lesson: 08-shorten-claude-md
-    objective: u2.claude-md
-    prompt: "You run a small publishing company. An agent there writes back-cover text for books, emails to authors and a yearly sales report. Your assistant has cut its CLAUDE.md, the instructions it reads for every job, from 160 lines to 15. They tested the short version on one back cover, and it came out better than before. Now they want to delete the old file for good. What do you ask them to do first?"
-    answer: "Try the other jobs too. The back cover only tested the lines that it uses, so it can't show whether we cut something the author emails or the sales report need. Pick an email and a report we've already seen the agent do, run them again in new sessions with the short file, and compare. If something got worse, put that line back. Keep a copy of the old file for a week or two."
+  # 11 · Get help with email and updates
+  - id: u2.c.choir-tour
+    lesson: 11-email-and-updates
+    objective: u2.messages
+    prompt: "You lead a choir. You have to tell Maya, who has sung with you for nine years, that she won't have the solo on this summer's tour. In the spring you told her it was probably hers. Another singer suits the new program better. Maya will still sing in every concert, and you'd like her to lead the warm-ups. Two people have complained to you that she's often late. You ask an AI to help with the message. What do you put in your request?"
+    answer: "I'd say what Maya should know at the end: she doesn't have the solo, and I'd like her to lead the warm-ups. I'd give the true reason, which is the new program, and say that she's in every concert. I'd include the history, because she'll be thinking about what I told her in the spring. I'd leave out the complaints, or mark them 'for you only'. I'd add a few messages I've written, and ask for two versions with no promises or reasons of its own. Or I'd write it myself, and only ask what she might misread."
     rubric:
-      - "Points out that one job only tests the lines it uses."
-      - "Repeats the other jobs in new sessions, and compares them with earlier results."
-      - "Keeps a copy of the old file, and puts back any line that turns out to matter."
+      - "Tells the AI what was said in the spring, because Maya will remember it."
+      - "Gives the true reason, and keeps the complaints out of the message."
+      - "Asks it not to add promises or reasons, or writes it and asks only what could be misread."
 
-  # 09 · Share rules with your team, and fix the ones that clash
-  - id: u2.c.only-in-your-file
-    lesson: 09-share-claude-md
-    objective: u2.claude-md
-    prompt: "You and Dana sell homes for the same real estate company. You work in one shared folder, and you each have an agent that writes ads for the homes. Dana's ads keep calling neighborhoods \"safe\", which your company doesn't allow, and Dana has to fix them by hand. Yours never do that. In the CLAUDE.md on your own computer you find \"Never call a neighborhood safe\" and \"Show me three headlines before you write anything\", which is how you like to start. What do you do with each line, and how do you check that it worked?"
-    answer: "Suggest moving the rule about \"safe\" to the CLAUDE.md in the shared folder, because anyone who writes these ads has to follow it. Dana's agent has never seen it, since it's only on my computer. The headlines are how I like to work, so that line stays in my own file. Then Dana gets the latest copy of the folder, starts a new session and types /context all. The shared CLAUDE.md should be listed under Memory files."
+  - id: u2.c.allotment-update
+    lesson: 11-email-and-updates
+    objective: u2.messages
+    prompt: "You look after a community garden, and you send the members an update every month. You gave an AI your rough notes and said, \"Turn these into my update.\" It wrote a page with a heading for everything, from the new bench to the lost gloves. In the middle it says that members have to renew by Friday or lose their plot. What do you change in your request?"
+    answer: "I'd say who reads it and what they should do afterward: \"This is for members, who read it on their phones. They need to know that they have to renew by Friday. Put that first. Leave out what they don't need, use only what's in the notes, and keep it under 100 words.\" I'd also ask for a list of what it left out and any note it wasn't sure about. Then I'd check the date, and look for anything I didn't write."
     rubric:
-      - "Moves the rule about \"safe\" to the shared file, because everyone has to follow it."
-      - "Keeps the headlines line in their own file."
-      - "Has Dana check, in a new session, that the shared file was loaded."
-
-  - id: u2.c.surprise-rule
-    lesson: 09-share-claude-md
-    objective: u2.claude-md
-    prompt: "You lead a help desk at a hospital. Five of you use agents to answer staff who have computer problems, and all five agents read the same shared CLAUDE.md. This morning a nurse who had forgotten a password was told to restart the computer first. It turns out your teammate Lin added a line last night, \"Always start by asking them to restart\", and didn't tell anyone. What do you do about the line, and what do you agree on for next time?"
-    answer: "Ask Lin what went wrong to prompt it. Maybe several frozen computers only needed a restart. Then the rule could be \"If the computer is frozen, ask them to restart it first\", and we'd show that to the others before it goes in. For next time, one person looks after the file and says yes or no to each change. Every change comes with the mistake that prompted it, and the people it affects see it first."
-    rubric:
-      - "Asks what problem Lin was trying to fix before keeping or deleting the line."
-      - "Changes the line so that it only covers the cases it's meant for."
-      - "Agrees that one person looks after the file, and that others see a change and its reason first."
-
-  - id: u2.c.two-answers
-    lesson: 09-share-claude-md
-    objective: u2.claude-md
-    prompt: "You manage a dance studio, and an agent answers questions from students. On Tuesday it told one student they could cancel a class up to 24 hours before. On Thursday it told another it was 48 hours. Nobody has changed the agent's instructions. Your business partner thinks you need a better model. What would you look for first, how would you find it, and how would you know you'd fixed it?"
-    answer: "Look for two rules that disagree. The agent reads all of its instruction files together, and if one says 24 hours and another says 48, it may follow either one. Search every file, including my own and any in the folders above, or ask the agent to list the rules it has about canceling and which file each is in. Find out which number is right, and delete the other. Then ask the same question a few times in new sessions, because one right answer could be luck."
-    rubric:
-      - "Looks for two rules that disagree before changing the model."
-      - "Checks every instruction file, since the agent reads them all together."
-      - "Finds out which rule is right, removes the other, and tests a few times in new sessions."
-
-  - id: u2.c.rule-and-exception
-    lesson: 09-share-claude-md
-    objective: u2.claude-md
-    prompt: "You run guided hikes, and an agent replies to guests. Its instructions say \"Keep replies under 80 words\", because people read them on their phones. They also say \"When a guest asks what to bring, give the whole packing list\", which has 22 items. Some guests get the full list. Others get a short reply with half of it, and last week one of them arrived without a rain jacket. A coworker says to delete the word limit. What do you do?"
-    answer: "Keep both rules, because each is right for some replies. They only clash when a guest asks what to bring, since 22 items won't fit in 80 words. So say when each one applies: \"Keep replies under 80 words, unless the guest asks what to bring. Then give the whole packing list.\" If we deleted the limit, all the other replies could get long. Then ask about packing a few times in new sessions, and check that the whole list is there each time."
-    rubric:
-      - "Sees that the rules clash only when a guest asks what to bring."
-      - "Keeps both, and says when each one applies."
-      - "Explains what would be lost by deleting the word limit."
+      - "Says who the readers are and what they have to do, and puts that first."
+      - "Sets a length, and asks it to leave things out without adding any."
+      - "Checks what was left out or added before sending it."

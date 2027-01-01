@@ -1,14 +1,16 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-// "Check five quotes before Monday" (U2.1): lose, retry and win with the keyboard, on a phone and a desktop, then run axe.
+// "Check five quotes before Monday" (U2.4): lose, retry and win with the keyboard, on a phone and a desktop, then run axe.
 const SHOTS = process.env.SHOT_DIR;
 test.describe.configure({ timeout: 90_000 });
 
 async function clean(page: Page) {
-  await expect(page).toHaveTitle(/\S/); // Next drops it for a moment while it refreshes.
-  const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
-  expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+  // Next drops the page title for a moment while it refreshes, so scan again if that's when we looked.
+  await expect(async () => {
+    const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+  }).toPass({ timeout: 20_000 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 }
 
@@ -54,7 +56,7 @@ for (const width of [1280, 390]) {
     await press("happily pay");
     await expect(status).toContainText("No match");
     await press(/^Not there/);
-    await press("Give the summary to Ines");
+    await press("Give the summary to Yara");
     await expect(t.getByRole("heading", { name: "At Monday's meeting" })).toBeFocused();
     await expect(status).toContainText("book sale");
     await shot("lost");
@@ -64,7 +66,7 @@ for (const width of [1280, 390]) {
     await at(4);
     await press("would be perfect");
     await press(/^Changed/);
-    await press("Give the summary to Ines");
+    await press("Give the summary to Yara");
     await expect(status).toContainText("Every quote is safe to read out.");
     await expect(t.getByText("None of the three visitors asked for Sunday opening.")).toBeVisible();
     await shot("won");
@@ -80,7 +82,7 @@ test("quotes: guessing without searching loses", async ({ page }) => {
     await t.getByRole("button", { name: new RegExp(`^Quote ${i + 1}`) }).click();
     await t.locator(".quotes-marks").getByRole("button", { name: new RegExp(mark) }).click();
   }
-  await t.getByRole("button", { name: "Give the summary to Ines" }).click();
+  await t.getByRole("button", { name: "Give the summary to Yara" }).click();
   await expect(t.getByRole("status")).toContainText("without finding the line");
   await expect(t.getByRole("status")).toContainText("4 other quotes");
 });

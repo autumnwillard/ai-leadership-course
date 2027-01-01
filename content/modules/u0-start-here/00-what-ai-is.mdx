@@ -7,7 +7,9 @@ import { ChatOrAgent, CourseRoute, SameContract, WordsNest } from "@/components/
 
 ## What you'll get from this course
 
-This course is for people who manage products or engineering teams, and for anyone curious about that kind of work. You won't build an AI model, and you don't need to know how to code. By the end, you'll be able to use AI for real work, tell whether an AI idea is any good, and help your team do the same.
+If you've done U0.1, you've already used AI for a job of your own. This lesson explains what was going on when it wrote that draft. First, here's where the rest of the course will take you.
+
+The course is for people who manage products or engineering teams, and for anyone curious about that kind of work. You won't build an AI model, and you don't need to know how to code. By the end, you'll be able to use AI for real work, tell whether an AI idea is any good, and help your team do the same.
 
 <CourseRoute />
 
@@ -19,13 +21,13 @@ The core path is <CoreLength />. Some modules also have optional lessons. They c
 
 ## What you'll need
 
-**For the lessons, you only need this page.** The exercises run right here. They work without a Claude account, and there's nothing to install.
+**For your own jobs, any chatbot will do.** You can keep using the one you had in U0.1. Everything else in the lessons runs right on the page, so there's nothing to install and you don't need an account.
 
-**For the labs, you need an AI agent of your own.** An agent is an AI tool that can open files and do things on your computer, and a lab is a job you do with one. We usually use Claude Code. You'll have to [install it](https://code.claude.com/docs/en/quickstart), and you'll need a paid Claude plan or a Claude Console account. The first lab takes you through it.
+**For the labs, you need an AI agent.** An agent is an AI tool that can open files and do things on your computer, and a lab is a job you do with one. We usually use Claude Code. You'll have to [install it](https://code.claude.com/docs/en/quickstart), and you'll need a paid Claude plan or a Claude Console account. The first lab takes you through it. Four of the early labs, in U1.1, U1.2, U2.1 and U2.4, also work in any chatbot, with nothing to install.
 
 **On a work computer, ask first.** Whoever looks after IT or security can tell you if you're allowed to install Claude Code, and which account to use. You can tell them that the labs only use made-up data.
 
-If you can't run labs, turn this on. You can change it later in [Settings](/settings).
+If you can't run a terminal, turn this on, and you'll get the chatbot version of those four. If you can't use any AI at all, skip the labs. The exercises in the lessons practice the main parts. You can change it later in [Settings](/settings).
 
 <LabsPref />
 
@@ -35,7 +37,7 @@ If you can't run labs, turn this on. You can change it later in [Settings](/sett
 
 ## Let's start with a sentence
 
-For the rest of this lesson we'll look at what happens when you ask ChatGPT or Claude a question, what people mean when they say "AI agent", and when to double-check what an AI tells you. You don't need to know anything about AI to follow along.
+You gave a chatbot a few lines, and it wrote you a whole draft. For the rest of this lesson we'll look at how it does that, what people mean when they say "AI agent", and when to double-check what an AI tells you.
 
 The easiest way to understand how it works is to do the AI's job yourself. Below is the start of a sentence, with a few words that could come next. The bars show how likely each one is. Pick one, then keep going until the sentence is finished.
 
@@ -63,7 +65,7 @@ Once you know that, two things about AI make a lot more sense.
 
 Most software follows instructions that a programmer wrote. If the password is wrong, show an error message. Somebody thought about that situation in advance and decided what should happen.
 
-The AI in this course is made differently. Nobody sat down and wrote instructions for a good email. Instead, the AI was shown a huge amount of writing, and it learned the patterns in it. This is called training. There were plenty of emails in there, so now it can write one.
+The AI in this course is made differently. Nobody sat down and wrote instructions for a good email. Instead, the AI was shown a huge amount of writing, and it learned the patterns in it. This is called training. There were plenty of emails in there, so it can write one for you now.
 
 That's why you can ask for something nobody planned for and still get a useful answer. It's also why mistakes are harder to fix. In ordinary software you can find the instruction that's wrong and change it, but here there isn't one to find.
 
@@ -77,7 +79,7 @@ You'll hear a few different names for all this, and people often mix them up. Ea
 
 ## Chatbots and agents
 
-If you've asked ChatGPT a question and it wrote back, you've used a chatbot. It gives you an answer, and then it's up to you to do something with it.
+What you used for your own job was probably a chatbot. It gave you an answer, and then it was up to you to do something with it.
 
 An <Term id="agent">agent</Term> uses the same kind of AI, but it can also do things for you. It can open the files on your computer, use other software, look at how that went, and decide what to do next. The line between the two is getting blurry, because many chatbots can now search the web or open a file you give them.
 
@@ -99,7 +101,7 @@ Let's say you paste the first five pages of a long contract into a chat. Here ar
 
 <SameContract />
 
-All four answers will be well written, so you can't spot the bad ones by how they sound. Ask yourself this instead: **did the AI have everything it needed to answer?** For the first two it did, because the answer was in the pages you pasted. For the last two it was missing something, and it may [fill the gap with a guess](https://arxiv.org/abs/2509.04664) without telling you.
+All four answers will be well written, so you can't spot the bad ones by how they sound. Ask yourself this instead: **did the AI have everything it needed to answer?** For the first two it did, because the answer was in the pages you pasted. For the last two it was missing something, and it may [fill the gap with a guess](https://arxiv.org/abs/2509.04664) without telling you. That's what happened in the practice email in U0.1. Nobody had told the AI when the budget would be ready, so it made up a promise.
 
 <Check
   id="u0-0.check-guess"
