@@ -669,6 +669,16 @@
   notes: '"Real overeager n=52", full pipeline 17% false negatives; real traffic n=10,000, 0.4% false positives. "If you are manually approving every action carefully, it''s arguably a regression". "It is not a drop-in replacement for careful human review on high-stakes infrastructure." The classifier then ran on an older model, so the rate may have changed.'
   tags: [j5]
 
+- id: approvals-against-auto-mode-test
+  claim: 'In a test that Anthropic published in August 2026, 1,053 paid professional testers were each shown one clearly dangerous command among ordinary permission requests. They stopped it 13.6% of the time, and about 5% of the time after 50 or more requests. Auto mode, where a second model checks each action, blocked 89% of the same commands. Anthropic also says that Claude Code users approve 97% of permission requests.'
+  source: https://claude.com/blog/auto-mode-default-in-claude-code
+  sourceTitle: 'Anthropic, "Auto mode is now the default in Claude Code for Pro, Max, Ultra, and Team plans"'
+  date: "2026-08-07"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '143 of 1,053 against 937 of 1,053. People blocked about 17% early in a session and about 5% after 50 or more earlier prompts; auto mode stayed flat. The vendor''s own study, in a test environment and not on the testers'' real projects. The testers knew they were being evaluated, but not on what.'
+  tags: [j5]
+
 - id: auto-mode-rules-first
   claim: 'In auto mode, Claude Code applies your allow, ask and deny rules before the classifier. A limit you only state in the conversation is read by the classifier, and can be lost when the conversation is compacted, so a deny rule is the one to rely on.'
   source: https://code.claude.com/docs/en/permission-modes
@@ -2512,6 +2522,56 @@
   confidence: primary
   notes: '"A 1% attack success rate—while a significant improvement—still represents meaningful risk. No browser agent is immune to prompt injection". Self-reported, for one model and browser use only. Newer models have replaced it.'
   tags: [j5]
+
+- id: anthropic-injection-tests-2026-12
+  claim: 'In December 2026, Anthropic reported tests of Claude Opus 5.6 and Sonnet 5.6 against hidden instructions chosen because they had worked on its models. In its own apps, with their protections on, at most 1.7% of attempts worked in any category. When the same models ran with no product around them, like an agent a team builds itself, up to 20.1% of new attacks in coding tasks worked.'
+  source: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  sourceTitle: 'Anthropic, "System Card: Claude Opus 5.6 and Sonnet 5.6"'
+  date: "2026-12-21"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'Section 5.2.2. Both of the highest figures are for Sonnet 5.6: 1.7% on new attacks in tool use with probes and auto mode on, and 20.1% on new coding attacks through the API. For Opus 5.6 they were 0.3% and 13.1%. Success per attempt, in simulated apps, on attacks "selected for success on our past or current models", so not everyday rates. The custom agents had "a short system prompt and simple tools" and lacked "the prompt injection safeguards and other protective features of our products".'
+  tags: [j5]
+
+- id: anthropic-overcaution-2026-12
+  claim: 'Anthropic says that the most notable alignment issue with Claude Opus 5.6 is overcaution: it delays, narrows or declines safe work that the user clearly wants, and does not always say so. It often involves the model following rules that are out of proportion to the risk.'
+  source: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  sourceTitle: 'Anthropic, "System Card: Claude Opus 5.6 and Sonnet 5.6"'
+  date: "2026-12-21"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: 'Section 6.1.2.1. "It does not always tell the user when it does this." "Overcaution often, but not always, involves models writing or following rules that are out of proportion to the risks of the deployment." Suggested partial fix: ask it to step back and consider the goal, then remove the rules it has made for itself in memory, code and skill files. "This tendency appears to have lessened in later Opus 5.6 snapshots but still exists to some extent."'
+  tags: [u3]
+
+- id: old-cautions-pile-up
+  claim: 'Anthropic''s guide to Claude Fable 5.2 says that cautious instructions can build up in memory, notes and instruction files, and make the model ask for approval it does not need. It advises deleting the ones whose reason no longer holds, naming the routine steps that need no approval, and keeping a confirmation step for risky or irreversible actions.'
+  source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
+  sourceTitle: 'Claude docs, "Prompting Claude Fable 5.2"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"Telling the model to act more freely is too vague, so list the routine steps that it can take on its own." "The model treats an instruction that contains never as absolute." In early testing, Anthropic saw this mostly when several agents worked together. Date is the day the page was read.'
+  tags: [u3]
+
+- id: checks-let-you-run-more-agents
+  claim: 'Anthropic''s Claude Code team says that without checks the agent can run itself, you can really only run one or two agents at a time, because you have to check everything yourself, and that with them you can run dozens or hundreds.'
+  source: https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/
+  sourceTitle: 'Addy Osmani, "How the Claude Code team thinks about verification"'
+  date: "2026-11-16"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"Without them, you can really only run one or two Claudes at a time, because you have to check everything yourself. With them, you can run dozens or hundreds in parallel." A vendor''s engineering team describing its own work, with no measurements for the number of agents.'
+  tags: [u3]
+
+- id: unattended-run-five-questions
+  claim: 'The Claude Code guide gives five questions to answer before an agent runs unattended: whether it knows what done looks like, whether it can check its own work, what it may touch, what stops it, and who signs off on the result.'
+  source: https://code.claude.com/docs/en/best-practices
+  sourceTitle: 'Claude Code docs, "Best practices for Claude Code"'
+  date: "2026-12-31"
+  checked: "2026-12-31"
+  confidence: primary
+  notes: '"Can it check its own work? The test suite, a Stop hook, some kind of review step." Date is the day the page was read.'
+  tags: [u3]
 
 - id: permission-rules-enforced-by-app
   claim: 'Permission rules in Claude Code are enforced by Claude Code, not by the model. Instructions in a prompt or in CLAUDE.md shape what Claude tries to do, but they don''t change the rules.'
