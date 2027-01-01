@@ -1,0 +1,55 @@
+/* U0.1: the job picker, and the reply to Ines. HUD tokens only. */
+.oj-jobs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.oj-jobs label { display: flex; flex-direction: column; align-items: center; gap: 0.375rem; position: relative; padding: 0.75rem 0.5rem; border: 1px solid var(--edge); font-weight: 600; line-height: 1.3; text-align: center; cursor: pointer; }
+.oj-jobs input { position: absolute; top: 0.5rem; left: 0.5rem; width: 1.125rem; height: 1.125rem; accent-color: var(--cyan); }
+.oj-jobs svg.hz-i { width: 2.25rem; height: 2.25rem; --t: var(--azure); }
+.oj-jobs label:hover, .oj-lines label:hover { background: var(--sel-fill); }
+.oj-jobs label:has(input:checked), .oj-lines label:has(input:checked) { border-color: var(--cyan); background: var(--sel-fill); box-shadow: inset 0 0 0 1px var(--cyan); }
+.oj-jobs label:has(input:checked) svg.hz-i { --t: var(--cyan); }
+
+.oj-req { margin-top: 1rem; border: 1px solid var(--azure); background: var(--void); }
+.oj-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.5rem 0.875rem; border-bottom: 1px solid var(--line); }
+.oj-head .btn, .oj-lines .btn { min-height: 2.75rem; }
+.oj-req dl > div { display: grid; gap: 0.125rem 1rem; padding: 0.625rem 0.875rem; }
+.oj-req dl > div + div { border-top: 1px solid var(--line-2); }
+.oj-req dt { font-size: 0.9375rem; font-weight: 700; color: var(--teal); }
+.oj-req dd { white-space: pre-line; overflow-wrap: anywhere; }
+.oj-req mark { padding: 0 0.125rem; border-bottom: 2px dashed var(--amber); background: none; color: var(--amber); }
+.oj-copied { min-height: 1.5rem; margin: 0 0.875rem 0.625rem; font-size: 0.9375rem; color: var(--teal); }
+
+.oj-check { margin-top: 0.75rem; padding: 0.75rem 0.875rem; border: 1px solid var(--line); border-left: 3px solid var(--cyan); background: var(--plate); }
+.oj-check h4 { display: flex; align-items: center; gap: 0.5rem; }
+.oj-check svg.hz-i { flex: none; width: 1.75rem; height: 1.75rem; --t: var(--cyan); }
+.oj-check ul { display: grid; gap: 0.5rem; margin-top: 0.375rem; }
+
+.oj-chat { display: grid; gap: 0.875rem; }
+.oj-msg { min-width: 0; padding: 0.75rem 0.875rem; border: 1px solid var(--t); background: var(--void); }
+.oj-msg h4 { margin-bottom: 0.25rem; color: var(--t); }
+.oj-msg.is-you { --t: var(--azure); }
+.oj-msg.is-ai { --t: var(--violet); }
+.oj-quote { margin-top: 0.5rem; padding-left: 0.75rem; border-left: 2px solid var(--line); color: var(--dim); }
+.oj-reply { white-space: pre-line; }
+.oj-msg mark { background: none; color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+.oj-msg mark[data-mark="yours"] { text-decoration-color: var(--teal); }
+.oj-msg mark[data-mark="guess"] { text-decoration-color: var(--amber); text-decoration-style: dashed; }
+.oj-note { margin-top: 0.75rem; padding-top: 0.625rem; border-top: 1px solid var(--line); font-size: 0.9375rem; color: var(--dim); }
+.oj-key { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 0.75rem; font-size: 0.875rem; color: var(--dim); }
+
+.oj-lines { display: grid; gap: 0.375rem; min-width: 0; }
+.oj-lines legend { margin-bottom: 0.375rem; font-weight: 700; }
+.oj-lines legend span { font-weight: 400; color: var(--dim); }
+.oj-lines label { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0.5rem 0.75rem; border: 1px solid var(--edge); line-height: 1.4; cursor: pointer; }
+.oj-lines label:has(input:disabled) { color: var(--dim); cursor: default; }
+.oj-lines input { width: 1.125rem; height: 1.125rem; accent-color: var(--cyan); }
+.oj-lines .toy-row { margin-top: 0.375rem; }
+
+.oj-say { --t: var(--amber); }
+.oj-say[data-tone="teal"] { --t: var(--teal); }
+.oj-say:not(:empty) { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0.75rem; margin-top: 0.875rem; padding: 0.75rem; border: 1px solid var(--t); }
+.oj-say svg.hz-i { width: 2.25rem; height: 2.25rem; }
+.oj-say b { color: var(--t); }
+
+@media (min-width: 40rem) {
+  .oj-jobs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .oj-req dl > div { grid-template-columns: 9.5rem minmax(0, 1fr); }
+}

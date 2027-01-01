@@ -38,7 +38,7 @@
 
 # Shared: Use (14.1 h)
 
-### U0. Start here (0.6 h)
+### U0. Start here (0.8 h)
 1. ⭐ [C] **Do one of your own jobs.** Fifteen minutes in any chatbot, on a real job: pick one, ask for it, fix what's wrong, and time it. Then choose the weekly job to carry through the course.
 2. ⭐ **What AI is, and what this course is for.** The basics with no background assumed: how today's AI works, chat vs. agent, what it's good and bad at, and where the course takes you.
 3. ⭐ **Meet Larkspur, the company in the examples.** Try the made-up company's product, hit its bug and meet the people. Five minutes.

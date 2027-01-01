@@ -27,3 +27,11 @@
 @media (min-width: 48rem) { .hz-u0-route { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } }
 
 .hz-u0-cell { fill: var(--t); opacity: 0.8; }
+
+.hz-u0-week { width: 100%; max-width: 38rem; margin: 0 auto; border-collapse: collapse; }
+.hz-u0-week :is(th, td) { padding: 0.625rem 0.375rem; border-bottom: 1px solid var(--line); font-size: 0.9375rem; line-height: 1.35; text-align: center; vertical-align: middle; }
+.hz-u0-week thead th { vertical-align: bottom; font-weight: 600; color: var(--dim); }
+.hz-u0-week tbody th { text-align: left; font-weight: 600; }
+.hz-u0-week td { font-weight: 700; color: var(--t); }
+.hz-u0-week svg { display: block; width: 1.75rem; height: 1.75rem; margin: 0 auto 0.125rem; }
+.hz-u0-week .is-best th { box-shadow: inset 3px 0 0 var(--teal); padding-left: 0.75rem; color: var(--teal); }
