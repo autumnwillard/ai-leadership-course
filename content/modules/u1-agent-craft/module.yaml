@@ -121,8 +121,10 @@ lessons:
       id: u1-6
       title: "Check an agent's work in ten minutes"
       minutes: 10
-      where: terminal
-      whereWhy: "You review a git diff of real file changes and have the agent run a check script, which needs a terminal."
+      where: either
+      whereWhy: "In a terminal, you read the changes in git and the agent runs a check script. In a chatbot, you read the same changes written out, and it checks the list you made."
+      chat: true
+      agent: any
       folder: u1-4-review-output-fast
   - slug: 03-context-that-persists
     deeper: true
