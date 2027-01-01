@@ -1,5 +1,5 @@
 # P1 review cards. Format: see lib/content.ts (CardsMeta) and the notes in U1's cards.yaml.
-# Two per lesson. Ids are stable: renaming one starts its schedule over.
+# Two per lesson, and a third in lesson 4, for when the answer is yes. Ids are stable: renaming one starts its schedule over.
 cards:
   # 01 · What AI speeds up, and what it doesn't
   - id: p1.c.five-hours-back
@@ -37,9 +37,9 @@ cards:
     lesson: 02-who-builds-now
     objective: p1.build
     prompt: "You're an engineering manager at a company that makes software for dentists. From Monday, your boss wants all nine product managers to use AI agents to make small changes to the code themselves. You've already agreed which kinds of change they can make. One of your engineers, Yusuf, will review them, on top of reviewing the team's own work. What else do you want settled before Monday?"
-    answer: "First, how many of these changes Yusuf will review each week. Nine people could easily send more than Yusuf has time for, and the team's own reviews would fall behind. Second, for each change, which engineer has agreed to fix it if it breaks later, because a product manager may not understand the code. Third, an automatic check of every change for passwords and access keys, because an agent can put one in the code and a tired reviewer can miss it. I'd also give the agents access only to what they need."
+    answer: "First, which changes need Yusuf at all. Nine people could easily send more than one person has time for. Small ones that we can put back in minutes, like wording, could go out once the automatic tests and an AI reviewer pass them, and Yusuf would read a few each week. Until that's set up, I'd limit how many Yusuf gets. Second, for each change, which engineer has agreed to fix it if it breaks later, because a product manager may not understand the code. Third, an automatic check of every change for passwords and access keys, because an agent can put one in the code and a tired reviewer can miss it. I'd also give the agents access only to what they need."
     rubric:
-      - "Sets a limit on how many changes get reviewed each week."
+      - "Keeps the changes from piling up on Yusuf: small ones go out on automatic checks with a few read each week, or there's a limit for now."
       - "Has a named engineer agree to look after each change before it goes in."
       - "Has every change scanned automatically for passwords and keys, or limits what the agents can reach."
 
@@ -84,3 +84,13 @@ cards:
       - "Decides from the three weeks left and who would use it, and not from the seven weeks spent."
       - "Tells the team clearly that it's stopping, and what changed."
       - "Keeps what was learned, says what comes next, or tells the schools that were waiting."
+
+  - id: p1.c.library-books
+    lesson: 04-choose-what-to-build
+    objective: p1.choose
+    prompt: "You're the product manager for a public library's app. In the spring, you turned down an AI feature that suggests what to read next, because only one reader had asked for it. 200 readers have asked for bigger book covers. Over the summer, a librarian wrote suggestions by hand for 50 readers who hadn't borrowed anything in a year. 30 of them borrowed a book, and 22 are still borrowing every month. The librarian can't keep doing it after September. Your director says, \"We've already said no to that, and hardly anyone wants it.\" What do you say?"
+    answer: "No was the right answer in the spring, because we hadn't seen anybody use it. Now we have. 22 people who had stopped borrowing do it every month, and that tells me more than the 200 requests. People rarely ask for something they've never seen. If we wait, those readers lose it after September. I'd build a small version for readers who've stopped borrowing, and have the librarian check a sample of the suggestions. Before we start, I'd write down what we need, such as 15 of the next 50 still borrowing by the end of December. If we don't get there, we stop."
+    rubric:
+      - "Changes the answer because of what readers did, and not because of how many asked."
+      - "Says what would be lost by waiting."
+      - "Suggests a small version, with a result and a date that would make you stop."

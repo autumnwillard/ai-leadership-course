@@ -1,6 +1,6 @@
 # P1 module quiz. Format: see lib/content.ts (QuizMeta) and the notes in U1's quiz.yaml.
 title: "How AI is changing product management quiz"
-intro: "Nine situations about where AI saves time, which changes a PM can ship, whose advice to trust and what to build. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
+intro: "Ten situations about where AI saves time, which changes a PM can ship, whose advice to trust and what to build. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
 pass: 0.8
 questions:
   - id: p1.q.board-games
@@ -164,3 +164,21 @@ questions:
         correct: true
         why: "Some of what they learned about how sitters get paid will be useful for card payments too."
     explain: "Stopping was your decision, so tell them yourself and leave time for questions. Then tell the sitters who were waiting for it. If you keep it quiet, some of them will go on planning for something that will never arrive."
+
+  - id: p1.q.museum-audio
+    objective: p1.choose
+    lesson: 04-choose-what-to-build
+    type: single
+    scenario: "You're the product manager for a science museum's app. 90 visitors have asked for a darker map, and two have asked if they can put questions to the exhibits. In May, a guide answered visitors' typed questions by hand for four weeks. 60 families tried it, and 41 used it at every exhibit they stopped at. When you gave an AI the same questions, its answers about the exhibits were nearly all right, but it often got opening times and prices wrong. Summer, your busiest time, starts in six weeks. All of the feature would take ten weeks, and a version that only answers questions about the exhibits would take five."
+    prompt: "What do you do?"
+    options:
+      - text: "Make the map darker, because 45 times as many visitors have asked for that"
+        why: "Visitors couldn't ask for something they didn't know about. Two out of three families who tried the questions used them at every stop."
+      - text: "Build the version for exhibits now, and agree what you need to see by the end of July"
+        correct: true
+        why: "It does the part that the AI is good at, and it's ready for the busiest weeks. In July you'll know if it was worth it."
+      - text: "Build all of it, because the four weeks in May showed that families love it"
+        why: "It would miss most of the summer, and you'd spend the extra five weeks on the questions that the AI gets wrong."
+      - text: "Wait until the AI gets opening times and prices right too, and then build it"
+        why: "You don't need those to help families at the exhibits. If you wait, you lose the summer, and learn nothing from it."
+    explain: "Few people had asked, but the ones who tried it kept using it, and that's stronger evidence. Waiting had a cost as well, because the summer comes once a year. A small version lets you act on good evidence without betting everything on it. If July goes badly, you've spent five weeks and can stop."
