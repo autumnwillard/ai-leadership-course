@@ -13,7 +13,7 @@ Raj gave it to an <Term id="agent">agent</Term> and said to fix it. Ten minutes 
 
 On Thursday, two clinics complained again. Clients who can't come phone as soon as they get the text, but nobody is at the front desk at 8 in the evening. So a clinic hears about a canceled 9:00 appointment at 8:00 the next morning, when it's too late to give the slot to somebody else.
 
-The agent had chosen 8 pm itself. It even said so, near the end of a long summary that Raj skimmed. Sam could have given the right answer in a minute, but nobody asked.
+The agent had chosen 8 pm itself. It even said so, near the end of a long summary that Raj skimmed: "Is 8 pm the right limit? The ticket doesn't give hours, so I picked this." Sam could have answered in a minute, but nobody passed the question on.
 
 You could now make every ticket go through more steps. Before you do, try it with another team, where you can see what each step costs.
 
@@ -40,7 +40,7 @@ Two of the six tickets were fine with no steps at all, and that's normal. Anthro
 | **Give the agent its own copy** | The tool does it | Work that gets mixed up with somebody else's |
 | **Look at proof** | The agent shows it, and the engineer looks | A slip in what was built |
 
-The last two belong on **every ticket**. You can't tell from a ticket whether the agent will slip, or whose half-finished work is in the folder, and both steps are cheap. In Claude Code, a separate copy is one extra option when you start it, and [it leaves out changes that nobody has saved to git yet](https://code.claude.com/docs/en/worktrees#choose-the-base-branch). For proof, ask for [the command it ran and what came back](https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run), or a picture of the screen. "All tests pass" doesn't tell you much, as Raj found out. For a typo, looking at the proof takes a few seconds.
+The last two belong on **every ticket**. You can't tell from a ticket whether the agent will slip, or whose half-finished work is in the folder, and both steps are cheap. In Claude Code, a separate copy is one extra option when you start it, and [it leaves out changes that nobody has saved to git yet](https://code.claude.com/docs/en/worktrees#choose-the-base-branch). For proof, ask for [the command it ran and what came back](https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run), or a picture of the screen. "All tests pass" doesn't tell you much, as Raj found out. Read the end of the report as well. Agents usually say what they had to choose, and **if there's a question in there, somebody has to answer it before the work goes out**. For a typo, looking at the proof takes a few seconds.
 
 The first two **depend on the ticket**, so ask two questions about it:
 
@@ -113,7 +113,7 @@ The engineer didn't have to write this alone, and neither did Jordan. Jordan kne
   goal="Have an agent fix Sam's ticket twice: once with “fix it”, and once with the four steps. Then compare when each text goes out."
   permissions="accept edits for the first run and plan mode for the second. The agent may ask before it runs a command"
   questions={[
-    "Which choices did the agent make in the first run, and did it tell you about them?",
+    "Which questions did the agent ask at the end of the first run, and who should have answered them?",
     "Which question in the plan could only Sam have answered?",
     "How many minutes of your own time did each run take?",
   ]}
@@ -127,7 +127,7 @@ You need Node.js 22 or later, and git. Paste the setup command above into your t
 
 <Prompt label="Prompt 1: just fix it" text={`Fix the ticket in ticket.md. Don't commit it.`} />
 
-Read what the agent says at the end. Would you send this out? Decide before you go on, and then type `/exit`.
+Read what the agent says at the end, all of it. Write down each question it asks, and who at Larkspur could answer it. Would you send this out today? Decide before you go on, and then type `/exit`.
 
 **2. The same ticket, with the steps.** This opens Claude Code again, in plan mode and in its own copy of the project. The copy doesn't have Raj's work in it, or the fix you've just made.
 
@@ -168,14 +168,14 @@ Approve the plan when it matches. When the agent has finished, look at the list 
 <Prompt label="Your terminal" text={`cd ~/starboard-labs/e2-1-same-ticket-twice && node compare.mjs`} />
 
 <LookFor>
-We ran the first prompt twice, and the steps once.
+We ran the first prompt seven times in December 2026, and all of the steps once.
 
-- **The first run does good work.** Both times, the agent stopped the night texts, corrected the front desk's page as well, and added tests. If you only read the ticket, you'd say it was finished.
-- <Trap /> **The hour was a guess.** Both times, it chose 8 am to 8 pm. The comparison marked five of the eight texts as going out at a time Sam doesn't want. Yours may choose other hours.
-- **It told us.** Both summaries said that the hours were its own choice. Look for that in yours. It came after the work was done, among several other things to read.
-- <Trap /> **Raj's work is mixed in.** In the first version, the texts say "at undefined" where the clinic's name should be, because Raj hadn't finished. Both times, the agent warned us about it and left it alone. Somebody still has to pull the two changes apart.
-- **The plan asked for what only Sam knew.** Ours marked the hours, and whether to move a text earlier or later, as questions for Sam. With the answers, all eight texts went out when Sam wanted.
-- **What it cost.** Our plan listed eight choices, and somebody has to read them and ask Sam. For this ticket, that's worth it. For a typo, it wouldn't be.
+- **The first run does good work.** Every time, the agent stopped the night texts, corrected the front desk's page as well, and added tests. If you only read the ticket, you'd say it was finished.
+- <Trap /> **The hour was a guess.** It chose 8 am to 8 pm in seven runs out of seven. The comparison marks five of the eight texts as going out at a time Sam doesn't want. Yours may choose other hours.
+- **It told us, every time.** In the later runs it was a question for Sam at the end of the report: "Are 08:00 to 20:00 the right hours? The ticket doesn't give any, so I picked them." So the agent did its part. The mistake would be to ship the work with that question still open.
+- <Trap /> **Raj's work is mixed in.** In the first version, the texts say "at undefined" where the clinic's name should be, because Raj hadn't finished. Every time, the agent warned us about it and left it alone. Somebody still has to pull the two changes apart.
+- **The plan asked the same questions before building.** Ours marked the hours, and whether to move a text earlier or later, as questions for Sam. With the answers, all eight texts went out when Sam wanted.
+- **Either way, somebody asks Sam.** If you read the questions after the work is done, Sam's answer means a second round. That's fine for a change this small. With a plan, you ask before anything is built, but somebody has to read the plan. Ours listed eight choices.
 </LookFor>
 
 </AgentLab>
@@ -192,7 +192,7 @@ You can follow this part if you haven't done the lab. Drew has an appointment at
 
 A better agent wouldn't have solved this. It had two sensible options, and Anthropic's advice for that is plain: [Claude can't read your preference from the code](https://code.claude.com/docs/en/best-practices#write-a-specific-prompt), so if you care which one it picks, say so at the start. More tests wouldn't have helped either, because the agent would have tested for 8 pm.
 
-So what do you change on your team? Every ticket gets its own copy and a look at the proof, starting today. When Sam's next ticket comes in, Raj asks the two questions about it. If either answer is yes, somebody spends five minutes with Sam before the agent starts to build.
+So what do you change on your team? Every ticket gets its own copy and a look at the proof, starting today. Nothing goes out while a question in the agent's report is still open. When Sam's next ticket comes in, Raj asks the two questions about it. If either answer is yes, somebody spends five minutes with Sam before the agent starts to build.
 
 </Step>
 
@@ -200,6 +200,7 @@ So what do you change on your team? Every ticket gets its own copy and a look at
 
 <Callout title="What to remember" kind="key">
 - On **every ticket**, give the agent its own copy and look at proof that the work does what you wanted.
+- **Read the questions at the end of the agent's report,** and get them answered before the work goes out.
 - If **two people could read a ticket differently**, write down what you want and how you'll know.
 - If **the cause or a choice is still open**, read a plan before anything is built. It's the cheapest moment to find a wrong idea.
 - **A short ticket isn't always a clear one,** and a big one can be simple.

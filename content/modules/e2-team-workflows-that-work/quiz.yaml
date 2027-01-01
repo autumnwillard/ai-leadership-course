@@ -1,6 +1,6 @@
 # E2 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
 title: "Team workflows that work quiz"
-intro: "Twelve situations about getting good work out of agents as a team. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
+intro: "Thirteen situations about getting good work out of agents as a team. For each one, pick what you'd do and say how sure you are. You need 80% to pass, and you can retake it any time."
 pass: 0.8
 questions:
   # 01 · Give an agent the same ticket twice
@@ -39,6 +39,24 @@ questions:
         correct: true
         why: "The unfinished work isn't in that copy, so it can't go out with the agent's change."
     explain: "Nobody can tell from a ticket whose unfinished work is in the folder that day. A separate copy takes no thought and costs almost nothing, so do it every time and don't try to guess when it matters."
+
+  - id: e2.q.open-question
+    objective: e2.flow
+    lesson: 01-same-ticket-twice
+    type: single
+    scenario: "You manage the engineers behind an app for a chain of campsites. A ticket asked for a reminder to guests who haven't paid. An agent built it, all the tests pass, and the demo looks right. At the end of its report it says: \"The ticket doesn't say how long to wait, so I chose three days after booking. Is that right?\" The engineer wants to release it this afternoon."
+    prompt: "What do you do?"
+    options:
+      - text: "Release it, because the tests pass and three days sounds sensible"
+        why: "The tests check for three days because the agent chose three days. Nobody at the campsites has said that it's right."
+      - text: "Get an answer from the campsites first, and then release it"
+        correct: true
+        why: "The agent has told you exactly what it couldn't know. One short answer settles it, and the rest of the work is done."
+      - text: "Ask the agent to think again about how long guests should get"
+        why: "It might choose another number, but it would still be guessing. The answer isn't in the code."
+      - text: "Throw it away, and start over with a plan that somebody approves"
+        why: "The work is fine apart from one number. Get the answer, and change the number if you need to."
+    explain: "Agents often say what they had to choose. That only helps if somebody reads to the end and gets the question to the person who can answer it, before the work goes out."
 
   - id: e2.q.which-need-plan
     objective: e2.flow
