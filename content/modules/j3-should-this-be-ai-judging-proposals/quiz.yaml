@@ -1,6 +1,6 @@
 # J3 module quiz. Format: see lib/content.ts (QuizMeta) and U1's quiz.
 title: "Should this be AI? quiz"
-intro: "Eight situations about whether a job needs AI, and how much of a proposal to approve. For each one, pick what you'd do and say how sure you are. You need four right to pass, and you can retake it any time."
+intro: "Eight situations about whether a job needs AI, and how much of a proposal to approve. For each one, pick what you'd do and say how sure you are. You need seven right to pass, and you can retake it any time."
 pass: 0.8
 questions:
   # 01 · Decide if a job needs AI at all
