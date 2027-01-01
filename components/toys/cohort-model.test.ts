@@ -10,18 +10,19 @@ describe("cohort toy", () => {
       const days = lines
         .filter((l) => col(l, "created") >= "2026-09-14" === r.late && (col(l, "signup_source") === "self_serve") === r.self && (col(l, "onboarding") === "checklist") === r.saw)
         .map((l) => col(l, "active_days_d22_28"));
-      expect({ stayed: days.filter((d) => Number(d) > 0).length, left: days.filter((d) => d === "0").length, blank: days.filter((d) => d === "").length }).toEqual({ stayed: r.stayed, left: r.left, blank: r.blank });
+      expect({ stayed: days.filter((d) => Number(d) > 1).length, once: days.filter((d) => d === "1").length, left: days.filter((d) => d === "0").length }).toEqual({ stayed: r.stayed, once: r.once, left: r.left });
     }
-    expect(ROWS.reduce((n, r) => n + r.stayed + r.left + r.blank, 0)).toBe(lines.length);
+    const hadWeekFour = lines.filter((l) => col(l, "active_days_d22_28") !== "").length;
+    expect(hadWeekFour).toBe(110); // the toy and the lesson say so
+    expect(ROWS.reduce((n, r) => n + r.stayed + r.once + r.left, 0)).toBe(hadWeekFour);
   });
   test("gives the numbers the lesson quotes", () => {
-    const naive = answer({ who: "all", split: "date", blanks: "out" });
-    expect([naive.before.rate.toFixed(1), naive.after.rate.toFixed(1)]).toEqual(["53.4", "63.5"]);
-    expect(Math.round(answer({ who: "all", split: "date", blanks: "zero" }).after.rate)).toBe(38);
-    const team = answer({ who: "self", split: "saw", blanks: "out" });
-    expect([team.before.total, team.after.total, Math.round(team.diff)]).toEqual([60, 30, 3]);
+    const oneDay = answer({ who: "self", split: "saw", days: "one" });
+    expect([oneDay.before.stayed, oneDay.before.total, oneDay.after.stayed, oneDay.after.total, Math.round(oneDay.diff)]).toEqual([30, 60, 18, 30, 10]);
+    const team = answer({ who: "self", split: "saw", days: "two" });
+    expect([team.before.stayed, team.before.total, team.after.stayed, team.after.total, Math.round(team.diff)]).toEqual([30, 60, 16, 30, 3]);
   });
-  test("each headline has exactly one setting", () => {
-    for (const h of HEADLINES) expect(ALL.filter(h.found)).toHaveLength(1);
+  test("two settings give Gwen's number, and one gives each of the others", () => {
+    expect(HEADLINES.map((h) => ALL.filter(h.found).length)).toEqual([2, 1, 1]);
   });
 });

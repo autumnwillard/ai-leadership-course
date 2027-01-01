@@ -15,7 +15,6 @@
 .cohort-dots { display: flex; flex-wrap: wrap; align-content: start; gap: 5px; min-height: 8.75rem; margin-top: 0.5rem; }
 .cohort-dots i, .cohort-key i { display: inline-block; width: 11px; height: 11px; border: 1.5px solid var(--flt); border-radius: 50%; }
 .cohort-dots .is-in, .cohort-key .is-in { border-color: var(--teal); background: var(--teal); box-shadow: 0 0 6px var(--glow-t); }
-.cohort-dots .is-blank, .cohort-key .is-blank { border: 1.5px dashed var(--amber); border-radius: 0; }
 .cohort-key { margin-top: 0.75rem; font-size: 0.9375rem; color: var(--dim); }
 .cohort-key i { margin: 0 0.25rem 0 0.75rem; vertical-align: -1px; }
 .cohort-key i:first-child { margin-left: 0; }
