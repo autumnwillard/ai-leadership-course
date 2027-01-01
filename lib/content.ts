@@ -6,6 +6,7 @@ import { parse } from "yaml";
 import { z } from "zod";
 import { lessonToRevisit } from "./quiz";
 import { lessonTime, type Time } from "./time";
+import { parseExercises, type Exercise } from "./written";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
@@ -349,6 +350,19 @@ export async function getAllCards(): Promise<ReviewCardContent[]> {
     }
   }
   return out;
+}
+
+/** Every "write, then compare" exercise in the lessons, in course order. */
+export async function getWritingExercises(): Promise<(Exercise & { lessonKey: string })[]> {
+  "use cache";
+  const written = (await getOutline()).filter((l) => l.written);
+  const found = await Promise.all(
+    written.map(async ({ key }) => {
+      const source = await readFile(path.join(CONTENT_DIR, "modules", `${key}.mdx`), "utf8");
+      return parseExercises(source).map((e) => ({ ...e, lessonKey: key }));
+    }),
+  );
+  return found.flat();
 }
 
 export async function getTiers() {

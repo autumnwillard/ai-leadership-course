@@ -188,7 +188,7 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
 `components/shell/site-header.tsx` (server) with two client islands: `crumbs.tsx` and `hud-toggles.tsx`.
 
 - **Order:** brand (`STARBOARD`, Saira 125%, a link home) · a decorative rail · breadcrumbs · Back with an `Esc` hint · the reviews-due chip · Sound / Motion toggles · Settings.
-- **Breadcrumbs** (`nav[aria-label=Breadcrumb]`) are derived from the route: `/map` is Missions, `/glossary` Codex, `/labs` Labs, `/review` Review, `/settings` Settings, `/m/[module]` "U1 Agent craft", and a lesson "U1.5 Title". The last crumb is `aria-current="page"` and truncates with an ellipsis. Separators are CSS with empty alt text (`content: "/" / ""`). A new route gets its crumb in `SECTIONS` in `crumbs.tsx`.
+- **Breadcrumbs** (`nav[aria-label=Breadcrumb]`) are derived from the route: `/map` is Missions, `/glossary` Codex, `/labs` Labs, `/review` Review, `/answers` Your answers, `/settings` Settings, `/m/[module]` "U1 Agent craft", and a lesson "U1.5 Title". The last crumb is `aria-current="page"` and truncates with an ellipsis. Separators are CSS with empty alt text (`content: "/" / ""`). A new route gets its crumb in `SECTIONS` in `crumbs.tsx`.
 - **Back** goes one level up the crumb trail (not browser history), so it is predictable. **Esc** does the same, unless something else owns the key: a focused input, textarea, select or contenteditable, an open popover or dialog, the boot sequence, or a handler that already called `preventDefault()`. Components that use Esc must call `preventDefault()`. The listener is on `window`, so `document` listeners run first.
 - **Reviews due:** an amber `chip chip-due` link to `/review` ("△ 3 due", named "Review: 3 due", so the accessible name contains the visible text (2.5.3)). It's hidden at zero.
 - **Toggles** are `aria-pressed` buttons (`.tog`):
@@ -210,7 +210,7 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
 
 **Game menu** (`GameMenu`, a client island):
 
-- Real links, in this order: **Continue** (or **Start** for a new learner) to the next lesson, **Missions** `/map`, **Labs** `/labs`, **Review** `/review`, **Codex** `/glossary`, **Progress** `#deck` (it scrolls to and focuses the deck until `/progress` exists).
+- Real links, in this order: **Continue** (or **Start** for a new learner) to the next lesson, **Missions** `/map`, **Labs** `/labs`, **Review** `/review`, **Your answers** `/answers`, **Codex** `/glossary`, **Progress** `#deck` (it scrolls to and focuses the deck until `/progress` exists).
 - Each item has a label (Jura, `text-menu`, uppercase) and one status line of real data ("U2.2 Find out what's behind a number · step 2 of 6", "9/34 core lessons · 2 deeper", "3 due" chip). Missions is the only place on home that gives the lesson count.
 - **Selection:** hover and focus both select. The bracket (`.gm-sel`) is measured from the item's box and slides with `transform` over 340ms `--ease-hud`. It doesn't animate its first placement. The selected label turns cyan, 600 weight, 0.09em, with `glow-text`.
 - **Keys:** ArrowUp and ArrowDown move focus and wrap; Home and End jump. Enter and click **charge** the item, then navigate. Modified clicks (new tab) are left to the browser.
@@ -220,7 +220,7 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
 **Readout** (`.gm-read`, a `hud-panel`): server-rendered content per command (`components/home/readouts.tsx`), headed by an `h2#gm-read-h`.
 
 - Continue: the lesson code and title, summary, step pips with "Step N of M" and "~X min left" for a started lesson (the step count is the lesson's top-level `<Step>` blocks; time left is pro rata), else the module and minutes; "Agent lab · [T] Terminal"; and a solid Resume/Start/Begin `ChargeLink`. The menu's status line says "step N of M" too.
-- Missions: core lessons done per block. Labs: the next lab. Review: due cards with their prompts, or the next due time. Codex: the term count. Progress: objectives Proficient+, the quiz, rhythm and the diagnostic result.
+- Missions: core lessons done per block. Labs: the next lab. Review: due cards with their prompts, or the next due time. Your answers: how many are saved. Codex: the term count. Progress: objectives Proficient+, the quiz, rhythm and the diagnostic result.
 
 **States** (what comes next is decided in `lib/path.ts`, see §5.6):
 
@@ -263,6 +263,7 @@ All are self-hosted Fontsource variable packages (5.3.0), imported once in `app/
   | `missions` | lessons not yet done | `missions` |
   | `labs` | lab lessons | `labs` |
   | `review` | lessons with reviews due | `review` |
+  | `answers` | lessons they've written an answer in | `answers` |
   | `codex` | lessons that use glossary terms (`brain.terms`) | `codex` |
 
   A key set that matches nothing (no reviews due, say) dims the whole brain gently instead (`data-highlight="dim"`), so hover still visibly responds. With no block to light (course done), Continue lights everything (`all`).
@@ -322,6 +323,7 @@ Restyle these routes with the components above and the demo parts in `design/ref
 | `/m/[module]` | Module header in a `HudFrame`, module rows, objective gauges (`RingGauge`) | Hours and "N/M core lessons done" count the core path; deeper lessons are counted beside it. Rows and objectives taught only in deeper lessons say "Go deeper" |
 | `/m/[module]/[lesson]` | `08-lesson.js`, `04-lesson.css` | A HUD frame in the header band (grid texture, ticks) and an "In this lesson" rail that links to every step. Prose on `--plate`, nothing behind it. **The whole lesson is on the page and nothing is gated:** no placeholder lines, no button to get more. Each step fades in the first time it's scrolled to. The current step follows the scroll, and the furthest one is saved, so a return visit offers "Jump back in". The bar sticks to the bottom: pips and step name, **Mark complete** (always available, then "Completed · Undo") and **Next lesson**. A lesson off the core path has an "Optional" chip in its header. Previous and next, by name, close the page; from a core lesson they follow the core path, and from an optional one they go through the module in order. Below them, a closed "5 optional lessons in U2" list links the module's other optional lessons. On the last core lesson it's open and says they can be skipped. From a module's last core lesson on, the quiz is linked as well. An unwritten lesson's page says so in one sentence and links on. Check card: fieldset, [A]–[D] radio labels, a Guess/Unsure/Sure segmented radio group, and feedback as icon plus word plus explanation |
 | `/review` | `07-review.js` | Source chip, question, Show answer (charge), then Again/Hard/Good/Easy each with its real next interval, then a queue-clear state |
+| `/answers` (Your answers) | One panel per module, in course order, then answers whose lesson is gone | Each answer has its lesson, the prompt as it was, the text on `--plate`, and when it last changed, then Copy, Open in lesson and Delete. Delete asks first, in place, with focus on "Keep it"; Esc keeps it too. "Copy all as Markdown" sits above the panels. The empty state says where answers come from and links to the first exercise |
 | `/glossary` (Codex), `/labs`, `/m/[module]/quiz`, `/settings` | Panels, lists and chips from §5.4 | Settings also hosts Sound, Motion and "I can't run labs". The quiz asks about the core lessons, and about deeper ones once they're finished |
 
 **The core path** (`lib/path.ts`, pure and unit-tested): every written lesson is on it unless module.yaml says `deeper: true`. It decides what comes next, what counts as done, and which quiz questions are asked. Someone who left a deeper lesson unfinished is offered that one first. Nothing is locked or hidden. The rest come last in their module, under an "Optional lessons" heading on the module page and Missions, and carry the word "Optional" (`DeeperTag`) everywhere else, never color alone. `lib/path.test.ts` checks the order.

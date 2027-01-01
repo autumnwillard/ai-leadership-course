@@ -135,6 +135,7 @@ Detail, including wireframes: [`ui.md`](docs/research/ui.md).
 - **Lesson (`/m/[module]/[lesson]`):** steps on one scrolling page, nothing gated, with Mark complete and Next always in a sticky bar.
 - **Quiz:** module scenario quiz and results.
 - **Review (`/review`):** the flashcard queue.
+- **Your answers (`/answers`):** everything the learner wrote in lessons, by module, to copy, open in its lesson or delete.
 - **Glossary**, **Progress** and **Settings** (sound, motion, export/import).
 - **Labs index (`/labs`):** all agent labs, filterable by where (chat/terminal), model tier and effort.
 
@@ -171,7 +172,7 @@ content/
   data/{models,prices,stats,regulation}.yaml   # volatile facts with source/date/confidence
 ```
 
-**DB tables (sketch):** `lesson_progress`, `attempts`, `mastery`, `cards`, `review_log`, `activity`, `settings`, `lab_reflections`.
+**DB tables (sketch):** `lesson_progress`, `attempts`, `mastery`, `cards`, `review_log`, `activity`, `settings`, `lab_reflections`, `written_answers`.
 
 ## 7. Build plan (phases)
 1. **Skeleton:** scaffold the app, theme, content loader, `LessonShell` with `Step`/`Check`, and one sample lesson.

@@ -167,6 +167,18 @@ function menuItems(m: HomeModel): MenuItem[] {
       ),
     },
     {
+      key: "answers",
+      label: "Your answers",
+      href: "/answers",
+      status: m.answers.count ? (
+        <>
+          <Num>{m.answers.count}</Num> saved
+        </>
+      ) : (
+        "What you write in lessons"
+      ),
+    },
+    {
       key: "codex",
       label: "Codex",
       href: "/glossary",

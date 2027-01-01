@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes } from "react";
+import type { ComponentProps } from "react";
 
 /**
  * HUD buttons (DESIGN.md §4.1): 1px line, uppercase Jura, square corners. Use `buttonClass`
@@ -32,6 +32,6 @@ export function Button({
   size,
   className = "",
   ...props
-}: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; size?: Size }) {
+}: ComponentProps<"button"> & { variant?: Variant; size?: Size }) {
   return <button type="button" className={buttonClass(variant, size, className)} {...props} />;
 }

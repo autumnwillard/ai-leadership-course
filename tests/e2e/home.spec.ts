@@ -322,6 +322,7 @@ test("every menu item lights its own part of the brain, on hover and on focus", 
     ["Missions", "missions"], // lessons not done
     ["Labs", "labs"], // lab lessons
     ["Review", "review"], // lessons with reviews due
+    ["Your answers", "dim"], // nothing written yet
     ["Codex", "codex"], // lessons that use glossary terms
     ["Progress", "use"], // the focus module's block
   ];

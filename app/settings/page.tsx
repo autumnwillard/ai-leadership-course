@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Panel } from "@/components/ui/panel";
 import { DisplayPrefs, LabsPref } from "@/components/shell/display-prefs";
 
@@ -44,8 +45,9 @@ export default function SettingsPage() {
 
       <Panel label="Progress">
         <p className="set-note">
-          Your progress is saved on this computer, in the course&rsquo;s own folder. You can&rsquo;t export it or move it to
-          another computer yet.
+          Your progress and what you write in lessons are saved on this computer, in the course&rsquo;s own folder. You can&rsquo;t
+          move them to another computer yet, but you can copy everything you&rsquo;ve written from{" "}
+          <Link href="/answers">Your answers</Link>.
         </p>
       </Panel>
     </div>

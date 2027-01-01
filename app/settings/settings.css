@@ -65,6 +65,7 @@
 .set-keys dd .set-hint { display: block; }
 
 .set-note { margin: 0; color: var(--dim); line-height: 1.55; max-width: 60ch; }
+.set-note a { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
 .set-note + .set-note { margin-top: 0.5rem; }
 
 @media (max-width: 35rem) {
