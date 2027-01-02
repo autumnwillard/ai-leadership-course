@@ -22,7 +22,7 @@ lessons:
   - slug: 01-the-agent-loop-felt
     title: "Watch an agent work"
     summary: "Give an agent a small job twice, look at what it read, and tell it something that only you know."
-    minutes: 34
+    minutes: 38
     goals:
       - text: "Look back at the steps an agent took, find what it guessed, and send it to the file that has the answer."
         practice: "Find what the agent guessed"
@@ -39,8 +39,22 @@ lessons:
         for: "What Claude's desktop app can't do that a command can"
       - fact: claude-terminal-or-desktop
         for: "What's the same and what's different in the terminal and the desktop app"
+      - fact: claude-app-code-tab
+        for: "Claude Code being in the Code tab, apart from chat and Cowork"
+      - fact: claude-cowork-separate-setup
+        for: "Cowork not using your Claude Code setup"
+      - fact: claude-cowork-runs-in-cloud
+        for: "Cowork tasks running on Anthropic's computers"
       - fact: claude-agent-teams-terminal-only
         for: "Teams of agents working only in the terminal"
+      - fact: claude-agent-view
+        for: "Claude Code's own screen for several jobs in a terminal"
+      - fact: claude-code-vs-code
+        for: "Using Claude Code in VS Code"
+      - fact: t3-code-app
+        for: "What T3 Code does"
+      - fact: herdr-terminal
+        for: "What herdr does"
       - fact: claude-desktop-needs-plan
         for: "What you need to use Claude Code in the desktop app"
       - fact: claude-code-asks-to-trust-folder

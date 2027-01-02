@@ -22,7 +22,7 @@
 >
 > And again on 2026-12-31, at the owner's request, because three reviewers said the course wasn't the way to get somebody started: a new U0.1 on one of the learner's own jobs, one weekly job carried through the lessons and asked about on home, chat versions of four early labs, two everyday lessons in U2 (meetings; email and updates), and the folder lesson made core and moved to the front of U2. The two lessons on `CLAUDE.md` moved to the end of U3. Notes above use the older numbers.
 >
-> On 2027-01-01, at the owner's request, because learners have different tools: chat versions of four more labs (U1.4, U2.5, J4.3, P5.4), a label on every lab for the agents it works in, a setup for desktop apps and other agents, and a part in U1.1 on chat, desktop apps and the terminal, including what the terminal can do that an app can't. U0.2 says why the labs need a paid plan.
+> On 2027-01-01, at the owner's request, because learners have different tools: chat versions of four more labs (U1.4, U2.5, J4.3, P5.4), a label on every lab for the agents it works in, a setup for desktop apps and other agents, and a part in U1.1 on chat, desktop apps and the terminal, including what the terminal can do that an app can't, and other windows for agents (VS Code, T3 Code, herdr). U0.2 says why the labs need a paid plan.
 >
 > **Order:** Use → Judge → Lead, then a role track (Engineering, Product or both, which the learner chooses in U0.2), then capstones. Nothing is locked.
 >
