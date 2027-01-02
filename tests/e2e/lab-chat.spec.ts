@@ -104,10 +104,13 @@ for (const width of [1280, 390])
       expect(await fill("In a chatbot")).not.toBe("rgba(0, 0, 0, 0)");
       await page.unroute(/\.js(\?|$)/);
       await page.reload();
-      await page.waitForLoadState("networkidle");
       await expect(chat).toBeChecked();
-      await key(chat, "ArrowLeft");
-      await expect(setup).toBeVisible();
+      // Try until the page has hydrated. Not "networkidle": after a reload, link prefetches can hang for 30 s.
+      await expect(async () => {
+        await chat.check();
+        await key(chat, "ArrowLeft");
+        await expect(setup).toBeVisible({ timeout: 1_000 });
+      }).toPass(NAV);
       await clean(page);
       await shot(page, lab, `${folder}-terminal-${width}`);
     });
