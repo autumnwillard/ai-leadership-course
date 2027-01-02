@@ -3348,6 +3348,46 @@
   notes: 'That they are not in the desktop app is from https://code.claude.com/docs/en/desktop. Neither page is dated.'
   tags: [u1]
 
+- id: claude-agent-view
+  claim: 'Claude Code has a screen in the terminal, opened with claude agents, that shows all your background sessions and which ones need you. They keep running after you close it. It is a research preview.'
+  source: https://code.claude.com/docs/en/agent-view
+  sourceTitle: 'Claude Code docs, "Agent view"'
+  date: "2027-01-01"
+  checked: "2027-01-01"
+  confidence: primary
+  notes: '"Each background session is a full Claude Code conversation that keeps running without a terminal attached." The page is undated.'
+  tags: [u1]
+
+- id: claude-code-vs-code
+  claim: 'Claude Code has an extension that adds a chat panel to VS Code, next to your files. It shares its conversations and settings with the terminal version, and some commands work only in the terminal.'
+  source: https://code.claude.com/docs/en/vs-code
+  sourceTitle: 'Claude Code docs, "Use Claude Code in VS Code"'
+  date: "2027-01-01"
+  checked: "2027-01-01"
+  confidence: primary
+  notes: 'The sharing and the terminal-only commands are from https://code.claude.com/docs/en/vs-code-settings. The pages are undated.'
+  tags: [u1]
+
+- id: t3-code-app
+  claim: 'T3 Code is a free, open-source app that runs the coding agents on your computer, such as Claude Code and Codex, in one interface. You use your own subscription, and can also work from a phone or browser while that computer is awake.'
+  source: https://github.com/pingdotgg/t3code
+  sourceTitle: 'T3 Code, README'
+  date: "2027-01-01"
+  checked: "2027-01-01"
+  confidence: primary
+  notes: 'See also docs/user/README.md and docs/user/faq.md in the same repository: "To work from a phone or browser, keep that computer awake." It has a desktop, web and phone version.'
+  tags: [u1]
+
+- id: herdr-terminal
+  claim: 'herdr is a free, open-source program that keeps several agents in one terminal window, marks each as working, blocked or idle, and keeps them running after you close it. It runs Claude Code, Codex and others.'
+  source: https://github.com/herdrdev/herdr
+  sourceTitle: 'herdr, README'
+  date: "2027-01-01"
+  checked: "2027-01-01"
+  confidence: primary
+  notes: '"every pane is marked working, blocked, or idle." "keyboard and mouse, both first-class". Running agents stop if the herdr server or the computer restarts (https://herdr.dev/docs/session-state/).'
+  tags: [u1]
+
 - id: claude-code-needs-paid-account
   claim: 'To use Claude Code, you need a Pro, Max, Ultra, Team or Enterprise plan, a Claude Console account, or access through a supported cloud provider. The free plan is not on the list.'
   source: https://code.claude.com/docs/en/quickstart

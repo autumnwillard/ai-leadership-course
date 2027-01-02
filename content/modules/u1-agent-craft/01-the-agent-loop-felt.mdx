@@ -1,5 +1,6 @@
 import { TraceToy } from "@/components/toys/trace-toy";
 import { PlacesToy } from "@/components/toys/places-toy";
+import { WindowsToy } from "@/components/toys/windows-toy";
 import { ThreePlaces } from "@/components/visuals/places";
 import { AgentLoop, TwoPaths } from "@/components/visuals/u1";
 
@@ -82,7 +83,7 @@ For most jobs, it doesn't. The agent reads the same files, runs the same command
 | Let another program start the agent and use its answer | Yes | No |
 | Stop a run when it has spent a set amount | Yes, when it runs by itself | No |
 | See a page or a document next to the conversation | No, you open it yourself | Yes |
-| Keep several jobs going | A window for each one | All in one window |
+| Keep several jobs going in one window | Yes, in [a screen that's still a preview](https://code.claude.com/docs/en/agent-view) | Yes |
 
 **The third row is the biggest difference.** You start a terminal agent with a typed command, and a program can use that same command. Say customers write to you through a form. Each time a message arrives, a small program could start the agent, have it choose a topic for the message, and put the topic in a spreadsheet. Nobody has to be there. Teams do the same to have an agent read every code change before a person does. The app [waits for you to type](https://code.claude.com/docs/en/desktop#coming-from-the-cli), so it can't be one step in something bigger.
 
@@ -112,7 +113,29 @@ So if you work with an agent yourself, one job at a time, the app is a fine choi
   explain="The program that collects the reports has to start the agent, and for that it needs a command. For the other work, they can keep using the app."
 />
 
-### Why the labs use an agent, and why in a terminal
+</Step>
+
+<Step>
+
+## Other ways to work with an agent
+
+You might see somebody at work using an agent in something that's neither Claude's app nor a plain terminal. That's because the agent and the window you use it in are separate things. You can change the window and keep the same agent, the same plan and the same files.
+
+Here are three you may come across:
+
+- **A code editor.** Engineers often have one open all day, and Claude Code can [work in a panel in VS Code](https://code.claude.com/docs/en/vs-code), next to their files.
+- **An app for several agents.** [T3 Code](https://github.com/pingdotgg/t3code) is a free one. It runs the agents that are on your computer, from different companies, and you can also use it from your phone.
+- **A terminal made for agents.** [herdr](https://github.com/herdrdev/herdr) is free, too. It keeps several agents in one terminal window, and marks the ones that have stopped to ask you something.
+
+You don't need any of these for this course, and one agent doing one job is fine without them. They start to help when you have a few jobs going, or agents from more than one company.
+
+<WindowsToy />
+
+</Step>
+
+<Step>
+
+## Why the labs use an agent, and why in a terminal
 
 A chat is enough for a job like the one in U0.1. It's less help when a job has lots of files, when you want the AI to check its own work, or when you'll do the same thing again next week. That's why most of the labs use an agent. We start it in a terminal for three reasons:
 
