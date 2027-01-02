@@ -28,9 +28,8 @@
 .wn-all li { padding: 0.875rem 0; border-top: 1px solid var(--line); }
 .wn-all li > p { margin-bottom: 0.625rem; color: var(--dim); }
 @media (min-width: 40rem) {
-  .wn-qs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-  .wn-qs legend { display: flex; align-items: flex-end; min-height: 2.8em; line-height: 1.4; }
-  .wn-map { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .wn-qs { grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; }
+  .wn-map { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .wn-map li { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 0.375rem; text-align: center; }
   .wn-map svg.hz-i { grid-row: auto; }
   .wn-sides { grid-template-columns: 1fr 1fr; }

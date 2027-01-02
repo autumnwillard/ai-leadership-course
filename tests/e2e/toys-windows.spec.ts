@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-// "Find a way to work that suits you" (U1.1): answer by keyboard, change an answer, compare all five, then run axe.
+// "Find a way to work that suits you" (U1.1): answer by keyboard, change an answer, compare all six, then run axe.
 const SHOTS = process.env.SHOT_DIR;
 test.describe.configure({ timeout: 90_000 });
 
@@ -28,23 +28,25 @@ for (const width of [1280, 390]) {
       await t.screenshot({ path: `${SHOTS}/windows-${width}-${n}.png` });
     };
 
-    await pick("Clicking in an ordinary window");
-    await expect(t.getByText("2 more to answer.")).toBeVisible();
-    await pick("Usually one");
-    await pick("No, neither");
-    await expect(first("Claude's desktop app")).toBeVisible();
+    await pick("In documents, email and meetings");
+    await expect(t.getByText("3 more to answer.")).toBeVisible();
+    await pick("Making a prototype, or changing some code");
+    await pick("One. I'd like to follow along");
+    await pick("Just Claude, or none yet");
+    await expect(first("The Code tab in Claude's app")).toBeVisible();
     await expect(t.getByText("Also worth a look")).toHaveCount(0);
+    await shot("code");
 
     // Arrow keys move between the answers to one question.
-    await t.getByRole("radio", { name: "No, neither" }).press("ArrowDown");
+    await t.getByRole("radio", { name: "Just Claude, or none yet" }).press("ArrowDown");
     await expect(first("T3 Code")).toBeVisible();
     await shot("t3");
-    await pick("Typing commands");
-    await pick("Several");
+    await pick("In a terminal, typing commands");
+    await pick("A few, and I'll check on them");
     await expect(first("herdr")).toBeVisible();
     await clean(page);
 
-    await t.getByText("Compare all five").press("Enter");
+    await t.getByText("Compare all six").press("Enter");
     await expect(t.getByRole("heading", { name: "VS Code", exact: true })).toBeVisible();
     await clean(page);
     await shot("all");

@@ -1,14 +1,21 @@
-/** "Find a way to work that suits you" (U1.1). Five ways to use an agent, and which to try first. There's no wrong answer. */
-export type WindowId = "app" | "editor" | "t3" | "terminal" | "herdr";
+/** "Find a way to work that suits you" (U1.1). Six ways to use an agent, and which to try first. There's no wrong answer. */
+export type WindowId = "cowork" | "code" | "editor" | "t3" | "terminal" | "herdr";
 export type Option = { id: WindowId; name: string; what: string; good: string[]; less: string[] };
 
 export const OPTIONS: Option[] = [
   {
-    id: "app",
-    name: "Claude's desktop app",
-    what: "An ordinary window with buttons",
+    id: "cowork",
+    name: "Chat and Cowork in Claude's app",
+    what: "For documents, research and everyday jobs",
+    good: ["It makes documents, spreadsheets and slides that you can open and share.", "You can start something at your desk and check on it from your phone."],
+    less: ["It isn't Claude Code, and it doesn't use what you've set up there.", "It can only reach the folders on your computer while the app is open."],
+  },
+  {
+    id: "code",
+    name: "The Code tab in Claude's app",
+    what: "Claude Code, with buttons",
     good: ["There are no commands to learn.", "It shows pages, documents and changes next to the conversation."],
-    less: ["Its agent is Claude Code, so you can't add another company's.", "Another program can't start it."],
+    less: ["It only runs Claude, so you can't add another company's agent.", "Another program can't start it, and some newer features aren't there."],
   },
   {
     id: "editor",
@@ -43,65 +50,78 @@ export const option = (id: WindowId) => OPTIONS.find((o) => o.id === id)!;
 
 export const QUESTIONS = [
   {
-    id: "like",
-    ask: "How do you like to work?",
+    id: "day",
+    ask: "Where do you spend most of your workday?",
     answers: [
-      { id: "click", text: "Clicking in an ordinary window" },
-      { id: "type", text: "Typing commands" },
-      { id: "files", text: "In a code editor, with my files open" },
+      { id: "docs", text: "In documents, email and meetings" },
+      { id: "editor", text: "In a code editor, like VS Code" },
+      { id: "terminal", text: "In a terminal, typing commands" },
+    ],
+  },
+  {
+    id: "help",
+    ask: "What do you want help with first?",
+    answers: [
+      { id: "write", text: "Writing, research or planning" },
+      { id: "build", text: "Making a prototype, or changing some code" },
+      { id: "auto", text: "Something that should happen without me, like sorting each new customer message" },
     ],
   },
   {
     id: "many",
-    ask: "How many jobs will you give agents at once?",
+    ask: "How many things would you have it do at once?",
     answers: [
-      { id: "one", text: "Usually one" },
-      { id: "several", text: "Several" },
+      { id: "one", text: "One. I'd like to follow along" },
+      { id: "few", text: "A few, and I'll check on them" },
     ],
   },
   {
-    id: "need",
-    ask: "Do you need either of these?",
+    id: "ai",
+    ask: "Which AI do you use?",
     answers: [
-      { id: "none", text: "No, neither" },
-      { id: "companies", text: "Agents from more than one company" },
-      { id: "program", text: "A program that starts the agent when I'm not there" },
+      { id: "claude", text: "Just Claude, or none yet" },
+      { id: "both", text: "Claude and another one, like ChatGPT" },
     ],
   },
 ] as const;
 
-export type Answers = { like: "click" | "type" | "files"; many: "one" | "several"; need: "none" | "companies" | "program" };
+export type Answers = { day: "docs" | "editor" | "terminal"; help: "write" | "build" | "auto"; many: "one" | "few"; ai: "claude" | "both" };
 export type Match = { best: WindowId; why: string; also?: WindowId; alsoWhy?: string };
 
-const HOME = { click: "app", type: "terminal", files: "editor" } as const;
-
-export function match({ like, many, need }: Answers): Match {
-  if (need === "program") {
-    const why = "A program needs a command to start the agent, and this is where you have one.";
-    if (like !== "type") return { best: "terminal", why, also: HOME[like], alsoWhy: "For the jobs you do yourself, you can keep working the way you like." };
-    return many === "one" ? { best: "terminal", why } : { best: "terminal", why, also: "herdr", alsoWhy: "For the jobs you start yourself, it shows which agents need you." };
-  }
-  if (need === "companies") {
-    if (like === "type") return { best: "herdr", why: "You can keep typing, and have each company's agent in its own part of the same window.", also: "terminal", alsoWhy: "If you only use one agent at a time, you can start each of them here without installing anything else." };
-    if (like === "files" && many === "one") return { best: "editor", why: "You can add a panel for each company's agent, and they all work on the files you have open.", also: "t3", alsoWhy: "It's worth it if you get tired of switching between panels." };
+export function match({ day, help, many, ai }: Answers): Match {
+  if (help === "auto")
     return {
-      best: "t3",
-      why: many === "several" ? "You can see every job in one list, whichever company's agent is doing it." : "You can choose a different company's agent for each job and stay in the same window.",
-      also: HOME[like],
-      alsoWhy: like === "click" ? "If you find that you only use Claude, this is simpler." : "It's still the better place to edit the files yourself.",
+      best: "terminal",
+      why: `When a message comes in, a program has to start the agent, and it needs a command to do that.${day === "docs" ? " An engineer can help you set it up." : ""}`,
+      also: "cowork",
+      alsoWhy: "If it only has to happen at a set time, like every morning, you can schedule it here and skip the commands.",
     };
-  }
-  if (like === "type") {
+  if (help === "write")
+    return day === "docs"
+      ? { best: "cowork", why: "It's made for this kind of work, and you get back a file you can open and share." }
+      : {
+          best: "cowork",
+          why: "It's made for this kind of work, and you get back a file you can open and share.",
+          also: day,
+          alsoWhy: "If your documents are plain text files in a folder, an agent can work on them here, where you already are.",
+        };
+  if (day === "docs")
+    return ai === "both"
+      ? { best: "t3", why: "You can give each job to either company's agent, and you don't have to type commands.", also: "code", alsoWhy: "If you mostly use Claude, start here. It's simpler." }
+      : { best: "code", why: many === "one" ? "You say what you want, and see the page change next to the conversation." : "It lists all of your jobs at the side of one window, so you can see how each one is going." };
+  if (day === "editor") {
+    if (ai === "both" && many === "few") return { best: "t3", why: "You can see every job in one list, whichever company's agent is doing it.", also: "editor", alsoWhy: "It's still the better place to change the files yourself." };
+    if (ai === "both") return { best: "editor", why: "You can add a panel for each company's agent, next to the files you have open.", also: "t3", alsoWhy: "It's worth it if you get tired of switching between panels." };
     return many === "one"
-      ? { best: "terminal", why: "With one job at a time, you don't need anything on top of it." }
-      : { best: "herdr", why: "You can see all of your agents at once, and which ones are waiting for an answer.", also: "terminal", alsoWhy: "Claude Code has a screen like this of its own. Type claude agents to try it before you install anything." };
+      ? { best: "editor", why: "The agent works right next to the files you already have open." }
+      : { best: "editor", why: "You can have several conversations open next to your files.", also: "code", alsoWhy: "It lists all of your jobs at the side, which helps once you lose track of the tabs." };
   }
-  if (like === "files") {
-    return many === "one"
-      ? { best: "editor", why: "The agent works next to the files you already have open." }
-      : { best: "editor", why: "You can have several conversations open next to your files.", also: "app", alsoWhy: "It lists all of your jobs at the side, which helps once you lose track of the tabs." };
-  }
-  return many === "one"
-    ? { best: "app", why: "You can click your way through everything, and see the result next to the conversation." }
-    : { best: "app", why: "It lists all of your jobs at the side of one window.", also: "t3", alsoWhy: "It does this too, and you can add other companies' agents later." };
+  if (many === "few")
+    return {
+      best: "herdr",
+      why: ai === "both" ? "You can see both companies' agents at once, and which ones are waiting for an answer." : "You can see all of your agents at once, and which ones are waiting for an answer.",
+      also: "terminal",
+      alsoWhy: "Claude Code has a screen like this of its own. Type claude agents to try it before you install anything.",
+    };
+  return { best: "terminal", why: ai === "both" ? "You can start either company's agent by typing its name, so there's nothing else to install." : "You're already there, and for one job at a time you don't need anything else." };
 }

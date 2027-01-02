@@ -8,9 +8,9 @@ import { match, option, OPTIONS, QUESTIONS, type Answers, type Option, type Wind
 import "@/components/visuals/visuals.css";
 import "./windows.css";
 
-const ICON: Record<WindowId, HoloIconName> = { app: "window", editor: "code", t3: "copies", terminal: "terminal", herdr: "agent" };
+const ICON: Record<WindowId, HoloIconName> = { cowork: "note", code: "window", editor: "code", t3: "copies", terminal: "terminal", herdr: "agent" };
 
-/** U1.1: answer three questions, and see which way of working with an agent to try first. */
+/** U1.1: answer four questions, and see which way of working with an agent to try first. */
 export function WindowsToy() {
   const id = useId();
   const [picked, setPicked] = useState<Partial<Answers>>({});
@@ -20,7 +20,7 @@ export function WindowsToy() {
   return (
     <Toy
       title="Find a way to work that suits you"
-      goal="Answer three questions to see which one to try first. There's no wrong answer, and you can change yours to see what happens."
+      goal="Answer four questions about how you work, and see what to try first. There's no wrong answer, and you can change yours to see what happens."
       note="These are examples, and there are others. We checked what they do in January 2027."
     >
       <div className="wn-qs">
@@ -37,7 +37,7 @@ export function WindowsToy() {
         ))}
       </div>
 
-      <ul className="wn-map" aria-label="Five ways to work with an agent">
+      <ul className="wn-map" aria-label="Six ways to work with an agent">
         {OPTIONS.map((o) => {
           const role = m?.best === o.id ? "best" : m?.also === o.id ? "also" : undefined;
           return (
@@ -63,11 +63,11 @@ export function WindowsToy() {
             )}
           </>
         ) : (
-          <p className="wn-left">{left === 3 ? "Your suggestion will show up here." : `${left} more to answer.`}</p>
+          <p className="wn-left">{left === QUESTIONS.length ? "Your suggestion will show up here." : `${left} more to answer.`}</p>
         )}
       </div>
 
-      {left < 3 && (
+      {left < QUESTIONS.length && (
         <div className="toy-row">
           <button type="button" className={buttonClass("ghost", "sm")} onClick={() => setPicked({})}>
             Clear my answers
@@ -76,7 +76,7 @@ export function WindowsToy() {
       )}
 
       <details className="wn-all">
-        <summary>Compare all five</summary>
+        <summary>Compare all six</summary>
         <ul>
           {OPTIONS.map((o) => (
             <li key={o.id}>
